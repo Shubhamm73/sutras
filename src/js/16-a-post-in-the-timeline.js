@@ -22,7 +22,7 @@ function post(p,i){const t=TOP[p._k]||TOP.news,nL=LINKS(p).length;
 function briefCard(N){
  return `<section class="brief" data-id="cover" style="${vars(TOP.news)}">${stale()?`<small>Latest edition · ${esc(longDay(state.data.date))}</small><h3>${N.length?`Here’s ${esc(shortWk(state.data.date))}’s world.`:'You’re all caught up.'}</h3><p class="bold">Today’s edition (${esc(longDay(today()))}) isn’t out yet, so you’re reading ${esc(shortWk(state.data.date))}’s stories.</p>`:`<small>${esc(longDay(state.data.date))}</small><h3>${N.length?'Here’s your world today.':'You’re all caught up.'}</h3>`}${N.length?`<ol>${N.slice(0,3).map((p,i)=>`<li data-id="${esc(p.id)}"><b>0${i+1}</b><span>${esc(p.t)}</span></li>`).join('')}</ol>`:''}</section>`}
 /* the counters live on the You page, not on the cover of For you */
-function youStats(all){const g=doneToday();return `<div class="bst ystat">${readLine()}<span><b>${Math.min(g,GOAL)}/${GOAL}</b> ideas you knew today</span><span><b>${Object.keys(seen).length}</b> watched</span></div>`}
+function youStats(all){return ''}
 const divider=(h,s)=>`<div class="divd"><b>${esc(h)}</b>${s?`<span>${esc(s)}</span>`:''}</div>`;
 /* a Wisdom card credits its work: the title, the author and, when known, the year */
 const wkLine=p=>p.tp=='wis'&&p.wk?`<p class="wkc">${ic('book')}<span><i>${esc(p.wk.w)}</i> · ${esc(p.wk.a)}${p.wk.y?`, ${esc(String(p.wk.y).replace(/^-(\d+)/,'$1 BCE'))}`:''}</span></p>`:'';

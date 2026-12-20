@@ -14,8 +14,8 @@ html,body{overflow-x:clip}
 /* You's tabs (Saved, Liked, Notes, Highlights, Map, Your mix and the cog) no longer scroll sideways at any size:
    they sit in a grid of four, two rows, each label whole (his ask, 18 Dec night: no sideways swipe anywhere) */
 .ytabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}
-.ytabs button{min-width:0;padding:12px 4px;font-size:14.5px;white-space:nowrap}
-.ytabs em{font-size:13px}
+.ytabs button{min-width:0;padding:11px 2px;font-size:13.5px;white-space:nowrap}
+.ytabs em{font-size:12px}
 .ytabs .ygear{position:static;background:none;box-shadow:none;min-width:0}
 .ytabs button.on::after{width:40px}
 /* a story's part tabs: when they don't fit one row they wrap as chips and stop sticking to the top, so nothing in a

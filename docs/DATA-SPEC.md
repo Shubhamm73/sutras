@@ -1941,5 +1941,12 @@ reads about 135 words a minute plus a short pause between parts (16 Dec: 573 wor
 - **One card design everywhere (R10, app only):** `mkCard` renders in For you, Explore, Shelves, History, You and Search.
 - **Retire World now (R15, app only):** `d.world` stays parsed in day files for history compatibility, while `grpOf`,
   News, Search and Explore fold `world` into `News`. No `World now` tile is drawn.
+- **You: What you understand (R11, app only):** default first tab (`Overview`) shows ideas met, ideas you knew, due for
+  review, quiet days you learned (`dr_learn_days`, synced as `max`), topic breakdown (`SUBJ`/`TOP`) and saved words.
+- **`mkt` (R13, required from 2026-12-21, `MKT_FROM`, checked):** top-level list of exactly 5 market index rows
+  `{l, v, ch}` covering Sensex, Nifty 50, Gold, Brent and USD/INR for the laptop `Markets now` column. Wide laptop
+  screens (`>= 1280px`) also show `Today's outline` in the left margin (`data-tod` items with read ticks).
+- **Sunday card (R14, app only):** `Most of your reading` lists `SUBJ`/`TOP` topic names only; adds `3 ideas to keep`
+  and `3 quick recall questions` (Guess first format), fixed per week in `dr_wkcard`.
 
 

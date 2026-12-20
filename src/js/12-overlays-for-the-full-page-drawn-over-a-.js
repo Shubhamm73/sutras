@@ -62,7 +62,7 @@ const addDays=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);r
 const dayName=s=>{const d=new Date(s+'T12:00:00');return isNaN(d)?s:d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})};
 const slug=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
 const hash=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
-const state={data:DATA,yt:'saved',f:'all',lib:null,posts:[],days:{},index:[],det:null};
+const state={data:DATA,yt:'understand',f:'all',lib:null,posts:[],days:{},index:[],det:null};
 
 /* ---- carried over from the earlier app: data cleaning, progress and ranking ----
  */

@@ -91,16 +91,35 @@ const cyDay=d=>{const m=/^\d{4}-(\d\d)-(\d\d)$/.exec(d||'');return m?(+m[2])+' '
 function cdoneUpdate(){const t0=state.data.date||today();let ch=0;for(const [d,day] of Object.entries(state.days)){if(!day||d>=t0||CDONE[d])continue;
   const P=dayPosts(day).filter(p=>!p._tl&&!['news','markets','world'].includes(p.tp));if(P.length&&P.every(p=>rd[p.id])){CDONE[d]=1;ch=1}}if(ch)ls.set('dr_cdone',CDONE)}
 /* the You page (top-bar person icon): one tab per list kept on this device. To add a section later, add a row here. */
-const YOU_TABS=[['saved','Saved','mark',null],['liked','Liked','heartf',null]];
+const YOU_TABS=[['understand','Overview','bulb',['What you understand','Read or answer a few cards to build your topic map.']],['saved','Saved','mark',null],['liked','Liked','heartf',null]];
 /* Settings sits in its own tab, drawn as a cog (24yg-fit.js adds it last), so the lists start right under the tabs */
 YOU_TABS.push(['notes','Notes','pen',null]);
 /* highlights: lines picked out of stories (24h-highlights.js paints and saves them) */
 let hls=ls.get('dr_hl',{});const hlOf=id=>{const h=hls[id];return h&&Array.isArray(h._hl)?h._hl:[]};
 YOU_TABS.push(['hl','Highlights','pen',['No highlights yet','Select a few words in any story, then tap Highlight.']]);
-YOU_TABS[0][3]=['Nothing saved yet','Tap the bookmark on any post to keep it here.'];YOU_TABS[1][3]=['Nothing liked yet','Tap the heart on any post you enjoyed.'];YOU_TABS[2][3]=['No notes yet','Open any story and tap Note to keep a line for yourself.'];
+YOU_TABS[1][3]=['Nothing saved yet','Tap the bookmark on any post to keep it here.'];YOU_TABS[2][3]=['Nothing liked yet','Tap the heart on any post you enjoyed.'];YOU_TABS[3][3]=['No notes yet','Open any story and tap Note to keep a line for yourself.'];
+function youUnderstandHTML(all){
+ const m=known(),td=today(),seenIds=Object.keys(seen).filter(id=>seen[id]);
+ const met=seenIds.length,knew=Object.keys(prof.mast||{}).length;
+ const due=Object.entries(rev).filter(([,r])=>r&&r.due<=td).length;
+ const lDays=typeof learnDaysMap=='function'?Object.keys(learnDaysMap()).length:Object.keys(ls.get('dr_learn_days',{})||{}).length;
+ const byTp=new Map();
+ for(const id of seenIds){const p=m.get(id);if(!p)continue;const nm=SUBJ[p.tp]||(TOP[grpOf(p)]||{}).n;if(!nm)continue;const o=byTp.get(nm)||{met:0,knew:0,due:0};o.met++;if(prof.mast&&prof.mast[id])o.knew++;if(rev[id]&&rev[id].due<=td)o.due++;byTp.set(nm,o)}
+ const rows=[...byTp.entries()].sort((a,b)=>b[1].met-a[1].met||a[0].localeCompare(b[0]));
+ const wordsRaw=ls.get('dr_words',{}),wList=wordsRaw&&typeof wordsRaw=='object'?Object.entries(wordsRaw).filter(([,v])=>v&&v.m):[];
+ return `<section class="yund" aria-label="What you understand">
+ <div class="ygrid">
+  <div class="ycard"><b>${met}</b><span>Ideas met</span></div>
+  <div class="ycard"><b>${knew}</b><span>Ideas you knew</span></div>
+  <div class="ycard"><b>${due}</b><span>Due for review</span></div>
+  <div class="ycard"><b>${lDays}</b><span>${lDays==1?'Day':'Days'} you learned</span></div>
+ </div>
+ <div class="ysec"><h4>By topic</h4>${rows.length?`<div class="ytops">${rows.map(([nm,o])=>`<div class="ytr"><b>${esc(nm)}</b><span>${o.met} met · ${o.knew} known${o.due?` · ${o.due} due`:''}</span></div>`).join('')}</div>`:`<p class="yemp">Open a card or try Guess first to see your topics grow here.</p>`}</div>
+ <div class="ysec"><h4>Words you learned</h4>${wList.length?`<div class="ywds">${wList.map(([w,v])=>`<div class="ywd"><b>${esc(v.t||w)}</b><p>${esc(v.m)}</p>${v.e?`<small>${esc(v.e)}</small>`:''}</div>`).join('')}</div>`:`<p class="yemp">Tap any underlined term in a story and choose Keep to save it here.</p>`}</div>
+ </section>`}
 const marked=(S,all)=>all.filter(p=>S[p.id]).map((p,i)=>[p,+(S[p.id]._at||S[p.id]._sv||0),i]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]).map(x=>x[0]);
-function youHead(all){if(!YOU_TABS.some(t=>t[0]==state.yt))state.yt='saved';const n={saved:marked(saved,all).length,liked:marked(liked,all).length,notes:marked(notes,all).length,hl:marked(hls,all).length};
- return `<section class="you"><div class="yh"><span class="yav">${ic('user')}</span><div><h3>You</h3><p>Kept on this device only. Nothing here is shared or synced.</p></div></div>${youStats(all)}<div class="ytabs" role="tablist">${YOU_TABS.map(([k,l,i])=>k=='set'?`<button role="tab" data-yt="set" aria-label="${l}" title="${l}" aria-selected="${state.yt===k}" class="ygear${state.yt===k?' on':''}">${ic(i)}</button>`:`<button role="tab" data-yt="${k}" aria-selected="${state.yt===k}" class="${state.yt===k?'on':''}">${l}${n[k]!=null?` <em>${n[k]}</em>`:''}</button>`).join('')}</div>${state.yt=='set'?`<div class="yset">${setRows()}${appRows()}</div>`:''}</section>`}
+function youHead(all){if(!YOU_TABS.some(t=>t[0]==state.yt))state.yt='understand';const n={saved:marked(saved,all).length,liked:marked(liked,all).length,notes:marked(notes,all).length,hl:marked(hls,all).length};
+ return `<section class="you"><div class="yh"><span class="yav">${ic('user')}</span><div><h3>You</h3><p>Kept on this device only. Nothing here is shared or synced.</p></div></div><div class="ytabs" role="tablist">${YOU_TABS.map(([k,l,i])=>k=='set'?`<button role="tab" data-yt="set" aria-label="${l}" title="${l}" aria-selected="${state.yt===k}" class="ygear${state.yt===k?' on':''}">${ic(i)}</button>`:`<button role="tab" data-yt="${k}" aria-selected="${state.yt===k}" class="${state.yt===k?'on':''}">${l}${n[k]!=null?` <em>${n[k]}</em>`:''}</button>`).join('')}</div>${state.yt=='set'?`<div class="yset">${setRows()}${appRows()}</div>`:state.yt=='understand'?youUnderstandHTML(all):''}</section>`}
 const order=a=>[...a.filter(fresh),...a.filter(p=>!fresh(p))];
 function compose(){const Lx=lists(),{m,all,news,mk,learn}=Lx;const f=state.f=='world'?'news':state.f;let head='',list=[],tail='',seenL=[];
  if(f=='news'){list=order(news);head=mapBlock(Lx.td)}else if(f=='markets')list=order(mk);
@@ -108,7 +127,7 @@ function compose(){const Lx=lists(),{m,all,news,mk,learn}=Lx;const f=state.f=='w
  else if(f=='lessons'){/* tabs: Lessons, Economics, Finance, Wisdom, Shastras and Vedas (LTABS in 14) */const lt=state.lt|0,P=learn.filter(p=>p.tp!='poem'&&ltOf(p.tp)===lt);list=[...rankLearn(P.filter(fresh)),...P.filter(p=>!fresh(p))]}
  else if(f=='explore'){head=exploreHead(Lx);list=wanderStarts(Lx)}
  else if(f=='saved'){list=savedList(all)}
- else if(f=='you'){head=youHead(all);list=state.yt=='set'?[]:state.yt=='liked'?marked(liked,all):state.yt=='notes'?marked(notes,all):state.yt=='hl'?marked(hls,all):savedList(all)}
+ else if(f=='you'){head=youHead(all);list=state.yt=='set'||state.yt=='understand'?[]:state.yt=='liked'?marked(liked,all):state.yt=='notes'?marked(notes,all):state.yt=='hl'?marked(hls,all):savedList(all)}
  else if(f=='archive'){head=archHead(all);const k=state.lib;
   if(k=='saved')list=savedList(all);else if(k=='read')list=all.filter(p=>rd[p.id]).sort((a,b)=>rd[b.id]-rd[a.id]);else if(k=='watched')list=all.filter(p=>seen[p.id]).sort((a,b)=>String(seen[b.id]).localeCompare(String(seen[a.id])));
   else if(k=='starter')list=BASE.map(prep);else if(k=='week'){head+=digestCard(true);list=digestList()}else if(k){const d=k===state.data.date?state.data:state.days[k];list=d?dayPosts(d).map(p=>prep(m.get(p.id)||p)):[]}}

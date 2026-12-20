@@ -216,7 +216,7 @@ def check_day_fields(D):
         n = len(d.get(kind) or [])
         if not lo <= n <= hi:
             D.bad('day', f'{kind} has {n} cards; allowed {lo}-{hi}')
-    extra = set(d) - {'fmt', 'date', 'updated', 'note', 'listen', 'self', 'timeless', 'wow', 'memes', 'today', *KINDS}
+    extra = set(d) - {'fmt', 'date', 'updated', 'note', 'listen', 'self', 'timeless', 'wow', 'memes', 'today', 'mkt', *KINDS}
     if extra:
         D.bad('day', f'unknown top-level fields: {", ".join(sorted(extra))}')
 
@@ -1994,6 +1994,7 @@ def check(path, raw=None):
     check_hooks(D)
     check_pic_all(D)
     check_guess(D)
+    check_mkt(D)
     return D
 
 
@@ -2931,7 +2932,7 @@ def report(D):
     return False
 
 
-DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM', 'QUALITY_FROM', 'ONCE_FROM', 'TODAY_FROM', 'HOOK_FROM', 'PIC_ALL_FROM', 'GUESS_FROM')
+DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM', 'QUALITY_FROM', 'ONCE_FROM', 'TODAY_FROM', 'HOOK_FROM', 'PIC_ALL_FROM', 'GUESS_FROM', 'MKT_FROM')
 
 
 def apply_rules_as_of(day):
@@ -3466,6 +3467,34 @@ def check_guess(D):
         if not (isinstance(ask, dict) and isinstance(ask.get('o'), list) and 2 <= len(ask['o']) <= 3
                 and isinstance(ask.get('i'), int) and 0 <= ask['i'] < len(ask['o'])):
             D.bad(w, 'timeless ask needs o (2-3 choices) and valid index i for Guess first from ' + GUESS_FROM + ' (R9)')
+
+
+# ---------- R13 Markets now 5 indices (from 2026-12-21) ----------
+MKT_FROM = '2026-12-21'
+MKT_NEED = ('sensex', 'nifty', 'gold', 'brent', 'usd')
+
+
+def check_mkt(D):
+    d = D.d
+    ds = str(d.get('date', ''))
+    m = d.get('mkt')
+    if m is None:
+        if ds >= MKT_FROM:
+            D.bad('mkt', 'required from ' + MKT_FROM + ': 5 index rows (Sensex, Nifty 50, Gold, Brent, USD/INR) with {l, v, ch}')
+        return
+    if not isinstance(m, list) or len(m) != 5:
+        D.bad('mkt', f'mkt must list exactly 5 index rows (got {len(m) if isinstance(m, list) else type(m).__name__})')
+        return
+    labels = []
+    for i, x in enumerate(m):
+        if not (isinstance(x, dict) and isinstance(x.get('l'), str) and x['l'].strip() and x.get('v') not in (None, '') and isinstance(x.get('ch'), str) and x['ch'].strip()):
+            D.bad(f'mkt[{i}]', 'each mkt row needs {l, v, ch} (label, level, move)')
+        else:
+            labels.append(x['l'].lower())
+    joined = ' | '.join(labels)
+    for need in MKT_NEED:
+        if need not in joined:
+            D.bad('mkt', f'mkt missing index matching {need!r} (needs Sensex, Nifty 50, Gold, Brent, USD/INR)')
 
 
 # ---------- the Expert layer on every kind of post (Shubham, 19 Dec: "apart from the news, for other topics or lessons

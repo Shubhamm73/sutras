@@ -41,8 +41,8 @@ function runs(){const S=readDays(),t=today();let cur=0,d=S.has(t)?t:addDays(t,-1
 function myWeek(){const t=today(),m=wkStart(t),inW=d=>d&&d>=m&&d<=t,atW=v=>v&&inW(new Date(+(v._at||v._sv||0)+19800e3).toISOString().slice(0,10));
  const ids=Object.entries(seen).filter(([,d])=>inW(d)).map(([id])=>id),P=ids.map(id=>KN&&KN.get(id)).filter(Boolean);
  const learn=P.filter(p=>p._k=='lessons'||p._k=='poems'||SUBJ[p.tp]).length,dn=ls.get('dr_done',{});let qz=0;for(const [d,n] of Object.entries(dn))if(inW(d))qz+=+n||0;
- const T=new Map();for(const p of P){const l=SUBJ[p.tp]||(affOf(p)[0])||(TOP[p._k]||{}).n;if(l)T.set(l,(T.get(l)||0)+1)}
- const top=[...T].sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
+ const T=new Map();for(const p of P){const l=SUBJ[p.tp]||(TOP[grpOf(p)]||{}).n;if(l)T.set(l,(T.get(l)||0)+1)}
+ const top=[...T].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,3).map(x=>x[0]);
  return {n:ids.length,learn,qz,sv:Object.values(saved).filter(atW).length,hl:Object.values(hls).filter(atW).length,nt:Object.values(notes).filter(atW).length,top,...runs()}}
 function readLine(){const n=readDays().size,W=weekDots(),k=W.filter(x=>x.on).length,R=runs();
  return `${R.cur>=2?`<span class="dst" title="Longest: ${R.best} days"><b>${R.cur}</b>-day streak</span>`:''}<span class="drd"><b>${n}</b> ${n==1?'day':'days'} read<i class="wkd" role="img" aria-label="${k} of 7 days this week">${W.map(x=>`<i class="${x.on?'on':''}${x.now?' now':''}${x.fut?' fut':''}" title="${esc(dayName(x.d))}"></i>`).join('')}</i></span>`}
@@ -122,14 +122,29 @@ function lineSVG(pts){const W=460,H=96,px=10,py=14;if(pts.length<2)return '';con
  const X=i=>px+i*(W-2*px)/(pts.length-1),Y=v=>py+(H-2*py)*(1-(v-lo)/r);const a0=pts[0].v,a1=pts[pts.length-1].v,fl=Math.abs((a1-a0)/a0*100)<0.005;
  return `<svg class="wkl ${fl?'fl':a1>=a0?'up':'dn'}" viewBox="0 0 ${W} ${H+18}" role="img" aria-label="Sensex closes this week"><path class="ln" d="M${pts.map((p,i)=>X(i).toFixed(1)+' '+Y(p.v).toFixed(1)).join(' L')}"/>${pts.map((p,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="2.6"/><text x="${X(i).toFixed(1)}" y="${H+14}" text-anchor="${i==0?'start':i==pts.length-1?'end':'middle'}">${esc(new Date(p.d+'T12:00:00').toLocaleDateString('en-IN',{weekday:'short'}))}</text>`).join('')}</svg>`}
 const fmtN=(v,dec)=>(+v).toLocaleString('en-IN',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+function weekPack(D){
+ const w=wkStart((state.data&&state.data.date)||today()),c=ls.get('dr_wkcard',null);
+ if(c&&c.w===w&&Array.isArray(c.ideas)&&Array.isArray(c.qs)){
+  const ideas=c.ideas.map(id=>KN.get(id)).filter(Boolean),qs=c.qs.map(id=>KN.get(id)).filter(Boolean);
+  if(ideas.length||qs.length)return {ideas,qs};
+ }
+ const pool=[];
+ for(const d of D)for(const p of dayPosts(d)){if(p&&p.id)pool.push(prep(KN.get(p.id)||p))}
+ const sorted=[...pool].sort((a,b)=>String(b.d||'').localeCompare(String(a.d||''))||String(a.id).localeCompare(String(b.id)));
+ const ideas=sorted.filter(p=>(p._k=='lessons'||p._tl||p._k=='news')&&(p.take||p.hook)).slice(0,3);
+ const qs=sorted.filter(p=>(p._k=='lessons'||p._tl)&&typeof qDataOf=='function'&&qDataOf(p)).slice(0,3);
+ if(ideas.length||qs.length)ls.set('dr_wkcard',{w,ideas:ideas.map(p=>p.id),qs:qs.map(p=>p.id)});
+ return {ideas,qs}}
 function digestCard(inArch){const D=weekDays();if(!D.length)return '';const st=weekStory(D),sx=weekIndex(D,'Sensex'),[vp]=weekVerse();
- const W=weekDots(),k=W.filter(x=>x.on).length;let mk='';
+ const W=weekDots(),k=W.filter(x=>x.on).length,pack=weekPack(D);let mk='';
  if(sx.length>=2){const a=sx[0],b=sx[sx.length-1],ch=(b.v-a.v)/a.v*100;mk=`<div class="wkm"><div class="wkh"><b>Sensex</b><span class="${Math.abs(ch)<0.005?'':ch>=0?'up':'dn'}">${Math.abs(ch)<0.005?'Flat':(ch>=0?'+':'−')+Math.abs(ch).toFixed(2)+'%'} this week</span></div>${lineSVG(sx)}<p>Last close in each day’s feed: ${esc(fmtN(a.v,a.dec))} (${esc(dayName(a.d))}) to ${esc(fmtN(b.v,b.dec))} (${esc(dayName(b.d))})</p></div>`}
  const sid=st?st.last.id:'';
+ const ideasH=pack.ideas.length?`<div class="wkp"><small>3 ideas to keep</small><ul class="wkis">${pack.ideas.map(p=>`<li><button type="button" data-go="${esc(p.id)}"><b>${esc(String(p.sh||p.idea||p.t||'').replace(/\*/g,''))}</b><span>${esc(unmk(p.take||p.hook||''))}</span></button></li>`).join('')}</ul></div>`:'';
+ const qsH=pack.qs.length&&typeof guessHTML=='function'?`<div class="wkp"><small>3 quick recall questions</small><div class="wkqs">${pack.qs.map(p=>guessHTML(p,{cls:'qcard mkq wkrq',nm:p.idea?p.idea[0].toUpperCase()+p.idea.slice(1):(p.sh||'')})).join('')}</div></div>`:'';
  return `<section class="wkd-card" data-id="cover"><small>${inArch?'This week':'Sunday · your week'}</small><h3>The week in Sutras</h3>
  ${st?`<button class="wks" data-go="${esc(sid)}"><small>Biggest story${st.n>1?` · followed on ${st.n} days`:''}</small><b>${esc(st.last.c.t)}</b></button>`:''}
  ${mk}${vp?`<button class="wkv" data-go="${esc(vp.id)}"><small>Verse of the week</small><span lang="sa">${esc((vp.vr.dv||[])[0]||'')}</span><cite>${esc(vp.vr.src||'')}</cite></button>`:''}
- ${weekMine()}<p class="wkr">You read on ${k} of 7 days this week.</p></section>`}
+ ${ideasH}${qsH}${weekMine()}<p class="wkr">You read on ${k} of 7 days this week.</p></section>`}
 function weekMine(){const w=myWeek();if(!w.n&&!w.qz)return '';const pl=(n,a,b)=>`<b>${n}</b> ${n==1?a:b}`;
  const cells=[[w.n,'story read','stories read'],[w.learn,'lesson or poem','lessons and poems'],[w.qz,'idea you knew','ideas you knew'],[w.cur,'day in a row','days in a row']].filter(x=>x[0]>0);
  const kept=[w.sv&&`saved ${w.sv} ${w.sv==1?'story':'stories'}`,w.hl&&`highlighted ${w.hl} ${w.hl==1?'story':'stories'}`,w.nt&&`wrote ${w.nt} ${w.nt==1?'note':'notes'}`].filter(Boolean),and=kept.length>1?kept.slice(0,-1).join(', ')+' and '+kept[kept.length-1]:kept[0];

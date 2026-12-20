@@ -523,4 +523,8 @@ the morning review (section 12) judges items 3 to 6 and 8 too, after the day is 
   cards carry `o` (2 to 3 choices) and `i` (right index).
 - **No unread counts, no reading ring, varied adjacent looks, one card design, World folded into News:** enforced in the
   app and verified by `feel_check.mjs`.
+- **Laptop Markets now (`MKT_FROM = 2026-12-21`) [checked]:** top-level `mkt` carries exactly 5 `{l, v, ch}` rows
+  covering Sensex, Nifty 50, Gold, Brent and USD/INR.
+- **You Overview & Sunday card (R11, R14):** You opens on `What you understand`; Sunday card lists `SUBJ`/`TOP` topic
+  names only, 3 ideas to keep and 3 quick recall questions, fixed for the week.
 
