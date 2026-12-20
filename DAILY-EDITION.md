@@ -277,7 +277,8 @@ Writing (DATA-SPEC 3 to 5, QUALITY-RULES 1, 6a, 6b)
   day a figure lives on one card only: a lesson that uses today's news says "almost five times" or "rose
   sharply", never the news card's figure, and a market card's b never repeats a snapshot level. Each briefing
   part speaks only figures that are on the card it reads.
-- Every news card links to at least one other card today; a link that is your own analysis carries an:1.
+- Every news card links to at least one other card today; a link that is your own analysis carries an:1. A link to a
+  lesson or timeless card carries ev, the story's own words where the idea happens (from 21 Dec, see "Once only").
 - Every card has its detail frames (dt) where DATA-SPEC asks for them, each adding something new.
 Sections
 - News 8 to 10, markets 5 to 7 (first is the eight-tile snapshot), world 0 to 5 (only when something new happened,
@@ -395,6 +396,20 @@ Sections
     Prefer no link to a forced one; a news card still needs at least one true link, to a story or an idea.
   - Read the card at Expert before you finish: if Expert does not add something a curious reader would want, it is
     not done.
+- Once only, links with proof (Shubham, 19 Dec: "it should never repeat ever again"; DATA-SPEC 3.21, QUALITY-RULES
+  4o). Checked from 21 Dec. The 20 Dec edition taught coral bleaching and Simpson's paradox, which were already cards
+  in lib/timeless.json, retold the library's "salary from salt" under a new key, linked a cricket win to the Gita's
+  equanimity and a dark-matter map to the Doppler effect. Never again:
+  - Before you choose an idea, look it up: python3 scripts/check_day.py --ideas lists every idea already taught, and
+    lib/timeless.json holds the library. An idea already there is taken, whatever key or headline you give it.
+  - Every link from a story (news, markets, world) to an idea (a lesson or timeless card) carries "ev": the story's
+    own words, 6 words or more, copied exactly from its b, rl or xp, where the idea happens. Copy the sentence; do
+    not write a new one. If no sentence of the story shows the idea at work, there is no link: pick a story link
+    instead, or another idea the story truly shows.
+  - The Expert table gives figures the words do not. 20 Expert tables in the 20 Dec edition repeated a year or an amount
+    already in the Expert telling, How it works or What came before (Bloom filter: 1970 in the table and twice in the
+    text). Write the table last; any figure with 3 or more digits, a decimal or a % that rl.x, xp.how, xp.past or
+    xp.unk already says stays out of the table (or out of the words). The edition's own year does not count.
 - Signal over spin (Shubham, 19 Dec, his second list; DATA-SPEC 3.14 to 3.18, QUALITY-RULES 4m). Each is checked
   whenever a card carries it; tv is needed on at least 2 news or world stories from 21 Dec, the rest only where they
   truly apply. Never invent a figure, a date or a quote to fill one in: leave the field out instead.
@@ -504,6 +519,10 @@ where a source gives the figures. Never invent one to fill a field.
 table compares in columns ("cols") instead of repeating rows, no row label twice, no three rows that open alike; b,
 rl.x and xp never repeat each other; a quad with figures in the idea is a sourced chart instead; quiz answers sit in
 varied places; every link names how the story shows the idea.
+5l. Once only, links with proof (DATA-SPEC 3.21), from 21 Dec: run python3 scripts/check_day.py --ideas and look in
+lib/timeless.json before you write a lesson or timeless card, and pick only ideas that are in neither; give every
+story-to-idea link its "ev", the story's own sentence copied exactly where the idea happens, or drop the link; read
+each Expert table against rl.x and xp and take out any figure the words already give.
 5d. Wait, what? (DATA-SPEC 3.9), from 20 Dec: wow [{t, why, s: ["Source", "https://..."], k}] with 1 or 2 facts: t 60 to 220 characters, why 40 to 240, each from its own page read today, k only when it belongs to a card of the day, and no figure a card already gives.
 6. The listen script (DATA-SPEC section 12), the spoken briefing: 5 to 6 minutes when read, which is about 650 to 760 words of say in all (the voice reads about 135 words a minute). Hinglish, Hindi in Devanagari with English words in Roman letters, chapters in order, every figure taken from the card it reads. Give each news story 2 to 4 sentences, markets about a minute, one takeaway for each of the 5 lessons the briefing covers (see "Spoken briefing" in the rule list), the poem's lines and what they mean, and the verse's meaning and how to use it today. The checker rejects a script that would run under about 5 minutes or over about 6; it estimates the time from the word count and the number of parts, so its verdict is the one that counts, and a plain word count of 650 to 760 keeps you safely inside it.
 7. date is today, updated is now in IST with +05:30, note is one line under 200 characters.

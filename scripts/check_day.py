@@ -1135,6 +1135,9 @@ def list_ideas():
     print('\nbuilt-in starter lessons in the app:')
     for t in starter_titles():
         print('  ' + t)
+    print('\ntimeless library (lib/timeless.json), also taken:')
+    for c in library_cards():
+        print(f'  {c["key"]:32} {c.get("t", "")}')
 
 
 def check_veda(D, w, c):
@@ -1985,6 +1988,7 @@ def check(path, raw=None):
     check_xp_all(D)
     check_signal(D)
     check_quality(D)
+    check_once(D)
     return D
 
 
@@ -2920,7 +2924,7 @@ def report(D):
     return False
 
 
-DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM', 'QUALITY_FROM')
+DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM', 'QUALITY_FROM', 'ONCE_FROM')
 
 
 def apply_rules_as_of(day):
@@ -3200,6 +3204,118 @@ def check_quality(D):
     if n >= QUIZ_SPREAD[0] and max(pos.values()) / n > QUIZ_SPREAD[1]:
         a, k = pos.most_common(1)[0]
         D.bad('day', f'{k} of {n} quizzes have the right answer in place {a + 1}; vary where the right answer sits (no one place more than {int(QUIZ_SPREAD[1] * 100)}%)')
+
+
+# ---------- once only, and links with proof (Shubham, 19 Dec: "it should never repeat ever again"; 20 Dec review of
+# the first edition written alone: two lessons were already cards in lib/timeless.json, one timeless card retold a
+# library idea under a new key, and two news stories linked to ideas they do not show). From ONCE_FROM:
+# - no card of the day takes a key, or the idea behind a key, that a library card or an earlier day already has;
+# - a link from a story (news, markets, world) to an idea (a lesson or timeless card) carries ev: the story's own words,
+#   copied exactly from its b, rl or xp, where the idea happens. No such sentence means no link.
+# DATA-SPEC 3.21, QUALITY-RULES 4o, DAILY-EDITION "Once only, links with proof".
+ONCE_FROM = '2026-12-21'
+EV_LEN = (30, 220)
+
+
+def _keywords(k):
+    return {x for x in str(k or '').lower().split('-') if x and not x.isdigit() and x not in STOPW}
+
+
+def _evtext(t):
+    t = unicodedata.normalize('NFKC', str(t or '')).replace('*', '')
+    t = re.sub(r"[\u2018\u2019\u02bc]", "'", t)
+    t = re.sub(r'[\u201c\u201d]', '"', t)
+    return re.sub(r'\s+', ' ', t).strip().lower()
+
+
+def _tnums(t):
+    """the figures of a text that a reader would notice twice: 3 or more digits (years, amounts), decimals and
+    percentages; not part of a name (B-59, SPT-3G) and not a clock time"""
+    out = set()
+    for m in re.finditer(r'(?<![A-Za-z0-9:\-])\d[\d,]*(?:\.\d+)?(%?)(?![\d:])', str(t or '')):
+        x = m.group(0)
+        n = x.rstrip('%').replace(',', '')
+        if len(n.replace('.', '')) >= 3 or '.' in n or x.endswith('%'):
+            out.add(n)
+    return out
+
+
+def table_echo(c, year=''):
+    """figures of the Expert table that the Expert screen already says in words: each fact in one place"""
+    xp = c.get('xp') if isinstance(c.get('xp'), dict) else {}
+    dt = xp.get('data') if isinstance(xp.get('data'), dict) else {}
+    cells = set()
+    for r in dt.get('rows') or []:
+        if isinstance(r, list):
+            cells |= _tnums(' '.join(str(x) for x in r[1:]))
+    if not cells:
+        return []
+    rl = c.get('rl') if isinstance(c.get('rl'), dict) else {}
+    out = []
+    for name, text in (('rl.x', rl.get('x')), ('xp.how', xp.get('how')), ('xp.past', xp.get('past')), ('xp.unk', xp.get('unk'))):
+        same = sorted((cells & _tnums(text)) - {year})
+        if same:
+            out.append(f'xp.data repeats {", ".join(same[:4])} from {name}; each fact in one place: the table gives figures the words do not (or say it only in the words)')
+    return out
+
+
+def once_problems(d, ds):
+    """(where, problem) pairs for ONCE_FROM"""
+    out = []
+    lib = library_cards()
+    old = [(c['key'], 'lib/timeless.json', str(c.get('t', ''))) for c in lib]
+    old += [(e.get('k'), e.get('d'), str(e.get('t', ''))) for e in history_entries(before=ds) if e.get('k')]
+    libk = {c['key'] for c in lib}
+    libfp = [(set(fingerprint(str(c.get('t', '')))), c['key']) for c in lib]
+    for kind, i, c in all_cards(d):
+        w = where(kind, i, c)
+        k = c.get('key')
+        if k in libk:
+            out.append((w, f'key {k!r} is already a card in lib/timeless.json; a card never repeats, so teach a new idea'))
+            continue
+        fp = set(fingerprint(str(c.get('t', ''))))
+        hit = next((lk for f, lk in libfp if len(fp & f) > 4), None)
+        if hit:
+            out.append((w, f'headline is a near-duplicate of the library card {hit!r}; teach a new idea'))
+            continue
+        if kind in ('lessons', 'timeless'):
+            kw = _keywords(k)
+            for ok, od, ot in old:
+                okw = _keywords(ok)
+                if ok != k and len(okw) >= 2 and okw <= kw:
+                    out.append((w, f'key {k!r} retells {ok!r} ({od}: "{ot[:60]}"); the same idea under a new key is a repeat'))
+                    break
+    for kind, i, c in all_cards(d):
+        for p in table_echo(c, ds[:4]):
+            out.append((where(kind, i, c), p))
+    ideas = {c.get('key'): c for kind, i, c in all_cards(d) if kind in ('lessons', 'timeless')}
+    for kind, i, c in cards(d):
+        if kind not in ('news', 'markets', 'world'):
+            continue
+        w = where(kind, i, c)
+        rl = c.get('rl') if isinstance(c.get('rl'), dict) else {}
+        xp = c.get('xp') if isinstance(c.get('xp'), dict) else {}
+        story = _evtext(' '.join([str(c.get('b', ''))] + [str(v) for v in rl.values()] + [str(xp.get('how', '')), str(xp.get('past', ''))]))
+        for L in c.get('links') or []:
+            if not isinstance(L, dict) or L.get('to') not in ideas:
+                continue
+            ev = L.get('ev')
+            to = L.get('to')
+            if not isinstance(ev, str) or not ev.strip():
+                out.append((w, f'link to the idea {to!r} needs ev: the story\'s own words, copied exactly, where {to} happens; if no sentence of the story shows it, drop the link'))
+            elif not EV_LEN[0] <= len(ev) <= EV_LEN[1] or len(ev.split()) < 6:
+                out.append((w, f'link to {to!r}: ev is {len(ev)} characters and {len(ev.split())} words; {EV_LEN[0]} to {EV_LEN[1]} characters, 6 words or more'))
+            elif _evtext(ev) not in story:
+                out.append((w, f'link to {to!r}: ev is not the story\'s own words; copy the sentence from its b, rl or xp exactly: {ev[:70]!r}'))
+    return out
+
+
+def check_once(D):
+    ds = str(D.d.get('date', ''))
+    if ds < ONCE_FROM:
+        return
+    for w, p in once_problems(D.d, ds):
+        D.bad(w, p)
 
 
 # ---------- the Expert layer on every kind of post (Shubham, 19 Dec: "apart from the news, for other topics or lessons

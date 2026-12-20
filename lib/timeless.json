@@ -3791,51 +3791,6 @@
    }
   },
   {
-   "key": "coral-bleaching",
-   "tp": "nature",
-   "sh": "Coral bleaching",
-   "t": "Corals turn white when the sea gets too hot",
-   "hook": "A bleached reef isn’t dead yet, but it has lost the partners that feed it.",
-   "b": "Corals live with tiny algae inside their tissues that give them food and colour. When water stays too warm, the partnership breaks and corals expel the algae, turning white: *bleaching*. If temperatures fall soon, corals can recover; if not, many starve.",
-   "rl": {
-    "s": "Corals have tiny algae living inside them. The algae give the coral food and colour. When the water stays too warm for too long, the coral pushes the algae out. It turns white. This is *bleaching*. If the water cools soon, it can recover.",
-    "x": "The algae, zooxanthellae, supply much of a coral’s energy from photosynthesis. Under heat stress their photosynthesis makes harmful reactive oxygen, so the coral expels them. Scientists track risk in degree heating weeks, how much and how long water exceeds its normal summer maximum. Mass *bleaching* events have become more frequent as oceans warm, leaving less time for reefs to recover."
-   },
-   "take": "A partnership can break under stress before either partner dies.",
-   "see": "Water warms past a limit and the coral pushes out the algae that feed it.",
-   "s": [
-    [
-     "Coral bleaching (Wikipedia)",
-     "https://en.wikipedia.org/wiki/Coral_bleaching"
-    ]
-   ],
-   "v": {
-    "k": "quad",
-    "items": [
-     {
-      "l": "PARTNERS",
-      "v": "Algae",
-      "s": "Give food and colour"
-     },
-     {
-      "l": "TOO WARM",
-      "v": "White",
-      "s": "Algae are expelled"
-     },
-     {
-      "l": "COOLS SOON",
-      "v": "Recover",
-      "s": "Coral can bounce back"
-     },
-     {
-      "l": "STAYS HOT",
-      "v": "Starve",
-      "s": "Many corals die"
-     }
-    ]
-   }
-  },
-  {
    "key": "banyan-aerial-roots",
    "tp": "nature",
    "sh": "Banyan",
@@ -4102,55 +4057,6 @@
      "Earth's pull stretches it",
      "Drag on bulge slows spin",
      "Spin matches the orbit"
-    ]
-   }
-  },
-  {
-   "key": "word-salary",
-   "tp": "words",
-   "sh": "Salary",
-   "t": "Did Roman soldiers really get paid in salt?",
-   "hook": "The word salary is linked to salt, but the famous story behind it is shaky.",
-   "b": "Salary comes from Latin *salarium*, which is related to sal, salt. A popular story says Roman soldiers were paid in salt, or given money to buy it. Historians find little evidence for either, and the exact link between the word and salt is still unclear.",
-   "rl": {
-    "s": "Salary comes from the Latin word *salarium*. It is linked to sal, which means salt. Many say Roman soldiers were paid in salt. There is little proof of that. How salt and the word connect is still not clear.",
-    "x": "Roman writers never plainly say what *salarium* first paid for: salt itself, a soldier’s allowance, or something else. Pliny the Elder, writing in the first century, ties the word to salt, and later writers built the payroll story on that. Salt was valuable and taxed, and the Via Salaria near Rome was an old salt road, which is why the link feels natural. Linguists keep the root but doubt the tale."
-   },
-   "take": "A neat word story isn’t always a true one.",
-   "see": "Salt sits at the root of the word, but the payroll story above it is uncertain.",
-   "s": [
-    [
-     "“salary” (Wiktionary)",
-     "https://en.wiktionary.org/wiki/salary"
-    ],
-    [
-     "Salarium (Wikipedia)",
-     "https://en.wikipedia.org/wiki/Salarium"
-    ]
-   ],
-   "v": {
-    "k": "quad",
-    "items": [
-     {
-      "l": "ROOT",
-      "v": "Sal",
-      "s": "Latin for salt"
-     },
-     {
-      "l": "LATIN",
-      "v": "Salarium",
-      "s": "Related to sal"
-     },
-     {
-      "l": "LEGEND",
-      "v": "Salt pay",
-      "s": "Little proof for it"
-     },
-     {
-      "l": "LINK",
-      "v": "Unclear",
-      "s": "Still not settled"
-     }
     ]
    }
   },
@@ -5900,55 +5806,6 @@
       "l": "REMINDER",
       "v": "Subtract",
       "s": "taking away allowed"
-     }
-    ]
-   }
-  },
-  {
-   "key": "simpsons-paradox",
-   "tp": "big",
-   "sh": "Hidden groups",
-   "t": "A trend can reverse when you split the data into groups",
-   "hook": "Every department can favour one group while the whole university seems to favour the other.",
-   "b": "In 1973 Berkeley’s graduate admissions seemed to favour men. Split by department, most departments slightly favoured women; women had applied more to departments that rejected most applicants. This reversal is *Simpson’s paradox*: a hidden factor changes the story when groups are combined.",
-   "rl": {
-    "s": "In 1973, Berkeley seemed to admit more men than women to graduate study. But split by department, most slightly favoured women. Women had applied to the hardest departments. This is *Simpson’s paradox*.",
-    "x": "Peter Bickel and colleagues published the Berkeley analysis in Science in 1975. Edward Simpson described the effect in 1951, though Karl Pearson and Udny Yule had noticed it earlier. It shows up in medicine too: in a study of kidney stone treatments, one method did better for small stones and for large ones, yet worse overall, because doctors gave it the harder cases. *Simpson’s paradox* is why analysts hunt for hidden factors."
-   },
-   "take": "Before trusting a total, ask what groups are hiding inside it.",
-   "see": "Within each group one side leads, yet the combined total tips the other way.",
-   "s": [
-    [
-     "Simpson’s paradox (Wikipedia)",
-     "https://en.wikipedia.org/wiki/Simpson%27s_paradox"
-    ]
-   ],
-   "ask": {
-    "q": "Why did Berkeley’s overall numbers look biased against women?",
-    "a": "Women mostly applied to the most competitive departments, which turned down most applicants of both sexes."
-   },
-   "v": {
-    "k": "quad",
-    "items": [
-     {
-      "l": "OVERALL",
-      "v": "Men",
-      "s": "total seemed to favour"
-     },
-     {
-      "l": "DEPARTMENTS",
-      "v": "Women",
-      "s": "most slightly favoured"
-     },
-     {
-      "l": "HIDDEN",
-      "v": "Choice",
-      "s": "applied to tougher ones"
-     },
-     {
-      "l": "LESSON",
-      "v": "Split",
-      "s": "check groups in totals"
      }
     ]
    }
