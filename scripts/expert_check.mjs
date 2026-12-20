@@ -99,6 +99,11 @@ for (const day of DAYS) {
     await ctx.addInitScript(init(lvl, day));
     /* only the app's own files: outside pictures and fonts would make every load wait */
     await ctx.route(u => !String(u).startsWith(BASE), r => r.abort());
+    /* an older day is seen as it was on its own morning: that day is the newest file, and no later day exists yet */
+    const idx = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'index.json'), 'utf8'));
+    const asOf = {...idx, days: (idx.days || []).filter(x => String(x.date || x) <= day)};
+    await ctx.route(u => String(u).startsWith(BASE + 'data/latest.json'), r => r.fulfill({path: path.join(ROOT, 'data', `day-${day}.json`), contentType: 'application/json'}));
+    await ctx.route(u => String(u).startsWith(BASE + 'data/index.json'), r => r.fulfill({body: JSON.stringify(asOf), contentType: 'application/json'}));
     const page = await ctx.newPage();
     const errs = []; page.on('pageerror', e => errs.push(e.message));
     for (const [kind, p, id] of storiesOf(d)) {
