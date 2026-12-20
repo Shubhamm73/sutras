@@ -538,8 +538,9 @@ Shubham, 19 Dec: "it should never repeat ever again." Found in the first edition
   characters, 6 words or more, found word for word (ignoring *stars*, case and curly quotes) in that story's `b`, `rl`
   or `xp.how`/`xp.past`. It is the sentence where the idea happens. No such sentence, no link. The app does not show
   `ev`; it is the proof a reviewer reads.
-- `xp.data` never repeats a figure (3 or more digits, a decimal or a %) that `rl.x`, `xp.how`, `xp.past` or `xp.unk`
-  gives; the edition's own year does not count. Each fact in one place, on the Expert screen as everywhere.
+- `xp.data` (both row labels and values) never repeats a figure (3 or more digits, a decimal or a %) that `b`, `rl.x`,
+  `xp.how`, `xp.past` or `xp.unk` gives; the edition's own year does not count. Each fact in one place, on the Expert
+  screen as everywhere.
 
 ### 3.20 No garbage (from 20 Dec, checked: QUALITY_FROM)
 Shubham, 19 Dec: "I don't want garbage in my Sutras app ... make sure it never happens again."

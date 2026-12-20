@@ -3247,12 +3247,12 @@ def table_echo(c, year=''):
     cells = set()
     for r in dt.get('rows') or []:
         if isinstance(r, list):
-            cells |= _tnums(' '.join(str(x) for x in r[1:]))
+            cells |= _tnums(' '.join(str(x) for x in r))
     if not cells:
         return []
     rl = c.get('rl') if isinstance(c.get('rl'), dict) else {}
     out = []
-    for name, text in (('rl.x', rl.get('x')), ('xp.how', xp.get('how')), ('xp.past', xp.get('past')), ('xp.unk', xp.get('unk'))):
+    for name, text in (('b', c.get('b')), ('rl.x', rl.get('x')), ('xp.how', xp.get('how')), ('xp.past', xp.get('past')), ('xp.unk', xp.get('unk'))):
         same = sorted((cells & _tnums(text)) - {year})
         if same:
             out.append(f'xp.data repeats {", ".join(same[:4])} from {name}; each fact in one place: the table gives figures the words do not (or say it only in the words)')

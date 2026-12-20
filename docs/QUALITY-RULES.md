@@ -220,7 +220,7 @@ meme's origin true; the writer checks each against the page.
 - A link from a story to an idea quotes the story's own sentence where the idea happens (`ev`); no sentence, no link.
   The checker proves the quote is real; whether it truly shows the idea is the writer's judgment, and the quote makes
   a forced link plain to anyone reviewing.
-- The Expert table adds figures; it never repeats a year or an amount the Expert words already say.
+- The Expert table (both row labels and values) adds figures; it never repeats a year or an amount that `b`, `rl.x` or the Expert words already say.
 
 ## 4n. No garbage: tables, repeats, pictures, quizzes, links (from 20 Dec) **[checked]**
 - A table says each thing once and compares side by side (`cols`), never the same rows for two things back to back.
