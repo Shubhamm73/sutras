@@ -14,10 +14,9 @@ function renderOutline(){
  if(!side)return;
  let box=side.querySelector('.tout');
  if(dev.dataset.v!=='lp'){box&&box.remove();return}
- const Lx=lists(),tdList=Array.isArray(state.data&&state.data.today)&&state.data.today.length?state.data.today.map(ref=>Lx.td.find(p=>p.key===ref)).filter(Boolean):[];
- const rows=tdList.length?tdList:Lx.td.slice(0,12);
+ const Lx=lists(),rows=typeof pickTodayOutline=='function'?pickTodayOutline(Lx):[];
  if(!rows.length){box&&box.remove();return}
- const html=`<div class="tout" aria-label="Today’s outline"><h5>Today’s outline</h5>${rows.slice(0,12).map(p=>`<button type="button" class="tot${rd[p.id]?' done':''}" data-tod="${esc(p.id)}"><i aria-hidden="true">${rd[p.id]?ic('chk'):''}</i><span>${esc(String(p.sh||p.idea||p.t||'').replace(/\*/g,''))}</span></button>`).join('')}</div>`;
+ const html=`<div class="tout" aria-label="Today’s outline"><h5>Today’s outline</h5>${rows.slice(0,12).map(r=>`<button type="button" class="tot${r.done?' done':''}" data-tod="${esc(r.id)}"${r.kind!=='card'?` data-todk="${r.kind}"`:''}><i aria-hidden="true">${r.done?ic('chk'):''}</i><span>${esc(r.title)}</span></button>`).join('')}</div>`;
  if(box)box.outerHTML=html;else{const h=side.querySelector('.hint');if(h)h.insertAdjacentHTML('beforebegin',html);else side.insertAdjacentHTML('beforeend',html)}
 }
 function rail(){renderOutline();if(dev.dataset.v!=='lp')return;const {mk,news,learn}=lists(),Ls=learn.find(p=>p.tp!='poem'&&fresh(p))||learn.find(p=>p.tp!='poem'),Nw=news.find(p=>p.dt&&p.dt.w&&p.dt.w.pts);

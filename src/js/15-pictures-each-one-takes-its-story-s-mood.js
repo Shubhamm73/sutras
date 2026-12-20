@@ -6,7 +6,7 @@ const artT=(spec,cap,p)=>{if(!spec)return '';const tn=p?toneOf(p):'steady',pal=T
  /* under an overlay of facts or links, the scene's own words would collide with it, so the scene goes without them */
  if(spec.ov&&spec.bare&&svg)svg=svg.replace(/<g [^>]*class="[^"]*\blb\b[^"]*"[^>]*>[\s\S]*?<\/g>/g,'').replace(/<g transform="translate\([^)]*\)"><rect [^>]*height="20" rx="10"[^>]*\/>\s*<text[\s\S]*?<\/text><\/g>/g,'').replace(/<text\b[\s\S]*?<\/text>/g,'');
  if(spec.ov&&svg)svg=svg.slice(0,svg.lastIndexOf('</svg>'))+spec.ov+'</svg>';
- return `<figure class="md t-${tn}${spec.s=='kit'?' kit':''}${spec.s=='line'?' line line-'+(spec.k||'news'):''}"${pal?` style="--ac:${pal.ac};--bg2:${pal.bg2};--bg3:${pal.bg3};--fg:${pal.fg}"`:''}>${svg}<i class="fx" aria-hidden="true"></i></figure>`};
+ return `<figure class="md t-${tn}${spec.s=='kit'?' kit':''}${spec.s=='line'?' line line-'+(spec.k||'news'):''}"${pal?` style="--ac:${tc(pal.ac,'fg')};--bg2:${tc(pal.bg2,'bg')};--bg3:${tc(pal.bg3,'bg')};--fg:${tc(pal.fg,'fg')}"`:''}>${svg}<i class="fx" aria-hidden="true"></i></figure>`};
 /* where the words sit in a drawn scene (in 360x200 units), so a crop never cuts a label in half */
 const aBoxes=svg=>{const out=[],st=[[0,0,1,0]],re=/<(\/?)(g|text)\b([^>]*)>/g;let m;
  while((m=re.exec(svg))){const [,cl,tag,at]=m,t=st[st.length-1];

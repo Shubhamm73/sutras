@@ -28,9 +28,10 @@ function themeSwap(c, use) {
     }
     const L = lerp(X, l), [r2, g2, b2] = toRgb(.57, l > .5 ? .2 : .1, L); return fmt(r2, g2, b2, 1); // a hint of X's blue-grey
   }
-  // colours: keep hue; foreground colours get dark enough to read on white (contrast 3.2 or more)
+  // colours: keep hue; foreground colours get dark enough to read at >=4.5:1 even on light tinted panels
   if (use == 'bg' && a < .5) return c; // tints stay as they are
-  let L = l; if (use == 'fg' || use == 'bd') { let k = 0; while (k++ < 40) { const [x, y, z] = toRgb(h, s, L); if ((1.05) / (lum(x, y, z) + .05) >= 3.2) break; L -= .02 } }
+  let L = l; if (use == 'fg') { let k = 0; while (k++ < 50 && L > .04) { const [x, y, z] = toRgb(h, s, L); if ((1.05) / (lum(x, y, z) + .05) >= 5.2) break; L = Math.max(.04, L - .02) } }
+  else if (use == 'bd') { let k = 0; while (k++ < 40 && L > .06) { const [x, y, z] = toRgb(h, s, L); if ((1.05) / (lum(x, y, z) + .05) >= 3.2) break; L = Math.max(.06, L - .02) } }
   else if (use == 'bg' && l > .75) L = Math.min(l, .72);
   const [x, y, z] = toRgb(h, Math.min(1, s * (L < l ? 1.05 : 1)), L); return fmt(x, y, z, a);
 }

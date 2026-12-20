@@ -45,6 +45,39 @@ const lowContrast = () => {
     if (cr < 2.2) { const k = el.className + '|' + t.slice(0, 24); if (!seen.has(k)) { seen.add(k); out.push(`${t.slice(0, 40)} (${typeof el.className === 'string' ? el.className.split(' ')[0] : el.tagName}, contrast ${cr.toFixed(1)})`); } } }
   return out.slice(0, 12);
 };
+/* R12: in light mode, pictures, open story page, and story mode must be light (lum > 0.5) with SVG text contrast >= 4.5 */
+const lightSurfacesCheck = () => {
+  const rgb = s => { const m = String(s).match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[\s,/]+/).map(parseFloat); return {r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1}; };
+  const L = c => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(c.r) + .7152 * f(c.g) + .0722 * f(c.b); };
+  const blend = (fg, bg) => ({r: bg.r * (1 - fg.a) + fg.r * fg.a, g: bg.g * (1 - fg.a) + fg.g * fg.a, b: bg.b * (1 - fg.a) + fg.b * fg.a, a: 1});
+  const bgOf = el => { let base = {r: 255, g: 255, b: 255, a: 1}, layers = []; for (let e = el; e; e = e.parentElement) { const c = rgb(getComputedStyle(e).backgroundColor); if (c && c.a > 0) { layers.push(c); if (c.a >= .99) { base = c; layers.pop(); break; } } } for (const c of layers.reverse()) base = blend(c, base); return base; };
+  const bad = [], seen = new Set();
+  for (const sel of ['figure.md', '.dp.open', '.cine:not([hidden])']) {
+    for (const el of document.querySelectorAll(sel)) {
+      const r = el.getBoundingClientRect(); if (!r.width || !r.height || r.bottom < 0 || r.top > innerHeight) continue;
+      if (getComputedStyle(el).visibility === 'hidden') continue;
+      const bg = bgOf(el); const l = L(bg);
+      if (l <= 0.5) { const k = sel + '|' + el.className; if (!seen.has(k)) { seen.add(k); bad.push(`dark surface ${sel} (lum ${l.toFixed(2)})`); } }
+    }
+  }
+  for (const fig of document.querySelectorAll('figure.md svg, .viz svg')) {
+    const r = fig.getBoundingClientRect(); if (!r.width || !r.height || r.bottom < 0 || r.top > innerHeight) continue;
+    const host = fig.closest('figure.md, .viz'); if (!host || getComputedStyle(host).visibility === 'hidden') continue;
+    const bg = bgOf(host);
+    for (const tx of fig.querySelectorAll('text, tspan')) {
+      const txt = [...tx.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim();
+      if (txt.length < 2) continue;
+      const tr = tx.getBoundingClientRect(); if (!tr.width || !tr.height || tr.bottom < 0 || tr.top > innerHeight) continue;
+      const cs = getComputedStyle(tx); if (cs.visibility === 'hidden' || +cs.opacity === 0) continue;
+      const op = (+cs.opacity || 1) * (+cs.fillOpacity || 1);
+      const fg0 = rgb(cs.fill); if (!fg0) continue;
+      const fg = blend({...fg0, a: Math.min(1, fg0.a * op)}, bg);
+      const a = L(fg), b = L(bg), cr = (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+      if (cr < 4.5) { const k = txt.slice(0, 20); if (!seen.has(k)) { seen.add(k); bad.push(`svg text "${k}" contrast ${cr.toFixed(2)} < 4.5`); } }
+    }
+  }
+  return bad.slice(0, 10);
+};
 for (const mode of ['light', 'dark']) for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'tablet-landscape', true], [1280, 800, 'laptop', false]]) {
   const ctx = await browser.newContext({viewport: {width: W, height: H}, deviceScaleFactor: 2, hasTouch: touch, isMobile: touch && W < 600, serviceWorkers: 'block', timezoneId: 'Asia/Kolkata'});
   /* the same order of posts on every run: For you shuffles per app session (dr_shuf), so a fixed seed keeps runs comparable */
@@ -62,7 +95,7 @@ for (const mode of ['light', 'dark']) for (const [W, H, name, touch] of [[390, 8
   const E = (f, a) => page.evaluate(f, a);
   const tag = `${mode}-${name}`;
   const shot = async k => { await wait(500); await page.screenshot({path: path.join(OUT, `theme-${tag}-${k}.jpg`), type: 'jpeg', quality: 60, scale: 'css'});
-    if (mode === 'light') { const bad = await E(lowContrast); for (const b of bad) problems.push(`${tag} ${k}: hard to read: ${b}`); } };
+    if (mode === 'light') { const bad = await E(lowContrast); for (const b of bad) problems.push(`${tag} ${k}: hard to read: ${b}`); const sbad = await E(lightSurfacesCheck); for (const b of sbad) problems.push(`${tag} ${k}: ${b}`); } };
   const go = async f => { await E(f => { const b = [...document.querySelectorAll(`[data-f="${f}"]`)].find(b => b.offsetParent); if (b) b.click(); else if (typeof setF === 'function') setF(f); }, f); await wait(900); await E(() => scrollTo(0, 0)); };
   try {
     await shot('01-feed');

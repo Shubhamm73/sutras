@@ -23,7 +23,7 @@ function outB(p){const o=p.out;if(!o||!o.r)return '';let d=o.since;try{d=new Dat
 
 /* Guess first on a big-number card: three options, then the number */
 const GSK=new Set(ls.get('dr_gs',[]));
-{const _b=mkBody;mkBody=function(p){const h=_b(p);if(!p||!p.gs||GSK.has(p.id)||!h.includes('<div class="bign">'))return h;
+{const _b=mkBody;mkBody=function(p,lk){const h=_b(p,lk);if(!p||!p.gs||GSK.has(p.id)||!h.includes('<div class="bign">'))return h;
  return h.replace(/<div class="bign"><b>([\s\S]*?)<\/b>/,(m,v)=>`<div class="bign gsw" data-gs="${esc(p.id)}"><b class="gsh" aria-label="Hidden until you guess">?</b><div class="gso" role="group" aria-label="Guess first"><small>Guess first</small>${p.gs.o.map((o,i)=>`<button type="button" data-gsi="${i}">${esc(o)}</button>`).join('')}</div><b class="gsv" hidden>${v}</b>`)}}
 dev.addEventListener('click',e=>{const b=e.target.closest('[data-gsi]');if(!b)return;e.stopPropagation();e.preventDefault();const w=b.closest('[data-gs]'),p=w&&byId(w.dataset.gs);if(!p||!p.gs)return;
  const i=+b.dataset.gsi,ok=i===p.gs.a;GSK.add(p.id);ls.set('dr_gs',[...GSK].slice(-400));buzz(6);

@@ -6,9 +6,10 @@ const LFF="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sa
 const l1=n=>(+n).toFixed(1).replace(/\.0$/,'');
 /* labels: never smaller than 9.5 in the 360-wide picture (a phone shows it near 1:1) and never fainter than .72, so small
    chart words stay readable (audit, 19 Dec); a label with a width (mw) still shrinks to fit it */
-const lT=(x,y,t,o)=>{o={ff:LFF,...(o||{})};if(o.fs&&o.fs<10)o.fs=+(o.fs+1.5).toFixed(1);if(o.op!=null&&o.op>=.5&&o.op<.72)o.op=.72;return aT(l1(x),l1(y),t,o)};
+const lT=(x,y,t,o)=>{o={ff:LFF,...(o||{})};if(o.fs&&o.fs<10)o.fs=+(o.fs+1.5).toFixed(1);if(isLt()){if(o.f&&o.f!=='var(--fg)')o.op=1;else if(o.op!=null&&o.op<.86)o.op=.86}else if(o.op!=null&&o.op>=.5&&o.op<.72)o.op=.72;return aT(l1(x),l1(y),t,o)};
 const lD=d=>` style="--d:${(+d).toFixed(2)}s"`;
-const UPC='#00ba7c',DNC='#f4212e';
+const upC=()=>isLt()?'#006e49':'#00ba7c',dnC=()=>isLt()?'#c01824':'#f4212e';
+const LGI=()=>isLt()?'#0f1419':'#fff',LBGK=()=>isLt()?'#f6f8fa':'#0b0d10';
 /* a drawn line: draws itself in once (class lnd) */
 const lP=(d,o)=>{o=o||{};return `<path class="lnd" pathLength="1" d="${d}" fill="none" stroke="${o.c||'var(--fg)'}" stroke-opacity="${o.op??1}" stroke-width="${o.w||1.4}" stroke-linecap="${o.cap||'round'}" stroke-linejoin="round"${lD(o.d||0)}/>`};
 /* anything else fades in once (class lnf) */
@@ -90,17 +91,17 @@ function lIconFor(o){return lKey(o.kick,1)||(!LGEN.has(o.base)&&LSC[o.base])||lK
 
 /* ---- the quiet backgrounds: each story gets one, chosen by its section and its own id ---- */
 const LBG={
- grid:(t,h)=>`<defs><pattern id="aKlng" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#fff" stroke-opacity=".055" stroke-width=".6"/></pattern></defs><rect x="0" y="${t}" width="360" height="${h}" fill="url(#aKlng)"/>`,
- dots:(t,h)=>`<defs><pattern id="aKlnd" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M1.5 1.5h.01" stroke="#fff" stroke-opacity=".18" stroke-width="1.4" stroke-linecap="round"/></pattern></defs><rect x="0" y="${t}" width="360" height="${h}" fill="url(#aKlnd)"/>`,
- rings:(t,h,s)=>{const cx=s%2?352:8,cy=t+h-6;return `<g fill="none" stroke="#fff" stroke-width=".7">${[40,80,120,160,200,240,280].map((r,i)=>`<path d="${lCirc(cx,cy,r)}" stroke-opacity="${(.09-i*.01).toFixed(3)}"/>`).join('')}</g>`},
- lines:(t,h)=>{let d='';for(let y=t+12;y<t+h;y+=14)d+=`M0 ${y}H360`;return `<path d="${d}" stroke="#fff" stroke-opacity=".045" stroke-width=".6"/>`},
- contour:(t,h,s)=>{let o='';for(let i=0;i<7;i++){const y=t+h*.25+i*h*.1,a=6+i*1.5;let d=`M-10 ${l1(y)}`;for(let x=-10;x<=370;x+=30)d+=`L${x} ${l1(y+a*Math.sin((x+s*13+i*40)/60))}`;o+=`<path d="${d}" fill="none" stroke="#fff" stroke-opacity="${(.04+i*.008).toFixed(3)}" stroke-width=".8"/>`}return o},
- meridian:(t,h,s)=>{const cx=s%2?300:60,cy=t+h/2,r=h*.62;let o=`<g fill="none" stroke="#fff" stroke-opacity=".06" stroke-width=".7"><path d="${lCirc(cx,cy,r)}"/>`;for(const k of [.35,.7])o+=`<path d="M${cx} ${l1(cy-r)}A${l1(r*k)} ${l1(r)} 0 0 0 ${cx} ${l1(cy+r)}A${l1(r*k)} ${l1(r)} 0 0 0 ${cx} ${l1(cy-r)}"/>`;for(const k of [-.5,0,.5])o+=`<path d="M${l1(cx-r*Math.sqrt(1-k*k))} ${l1(cy+r*k)}H${l1(cx+r*Math.sqrt(1-k*k))}"/>`;return o+'</g>'}};
+ grid:(t,h)=>`<defs><pattern id="aKlng" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="${LGI()}" stroke-opacity="${isLt()?'.08':'.055'}" stroke-width=".6"/></pattern></defs><rect x="0" y="${t}" width="360" height="${h}" fill="url(#aKlng)"/>`,
+ dots:(t,h)=>`<defs><pattern id="aKlnd" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M1.5 1.5h.01" stroke="${LGI()}" stroke-opacity="${isLt()?'.22':'.18'}" stroke-width="1.4" stroke-linecap="round"/></pattern></defs><rect x="0" y="${t}" width="360" height="${h}" fill="url(#aKlnd)"/>`,
+ rings:(t,h,s)=>{const cx=s%2?352:8,cy=t+h-6;return `<g fill="none" stroke="${LGI()}" stroke-width=".7">${[40,80,120,160,200,240,280].map((r,i)=>`<path d="${lCirc(cx,cy,r)}" stroke-opacity="${(.11-i*.012).toFixed(3)}"/>`).join('')}</g>`},
+ lines:(t,h)=>{let d='';for(let y=t+12;y<t+h;y+=14)d+=`M0 ${y}H360`;return `<path d="${d}" stroke="${LGI()}" stroke-opacity="${isLt()?'.07':'.045'}" stroke-width=".6"/>`},
+ contour:(t,h,s)=>{let o='';for(let i=0;i<7;i++){const y=t+h*.25+i*h*.1,a=6+i*1.5;let d=`M-10 ${l1(y)}`;for(let x=-10;x<=370;x+=30)d+=`L${x} ${l1(y+a*Math.sin((x+s*13+i*40)/60))}`;o+=`<path d="${d}" fill="none" stroke="${LGI()}" stroke-opacity="${(.055+i*.01).toFixed(3)}" stroke-width=".8"/>`}return o},
+ meridian:(t,h,s)=>{const cx=s%2?300:60,cy=t+h/2,r=h*.62;let o=`<g fill="none" stroke="${LGI()}" stroke-opacity="${isLt()?'.09':'.06'}" stroke-width=".7"><path d="${lCirc(cx,cy,r)}"/>`;for(const k of [.35,.7])o+=`<path d="M${cx} ${l1(cy-r)}A${l1(r*k)} ${l1(r)} 0 0 0 ${cx} ${l1(cy+r)}A${l1(r*k)} ${l1(r)} 0 0 0 ${cx} ${l1(cy-r)}"/>`;for(const k of [-.5,0,.5])o+=`<path d="M${l1(cx-r*Math.sqrt(1-k*k))} ${l1(cy+r*k)}H${l1(cx+r*Math.sqrt(1-k*k))}"/>`;return o+'</g>'}};
 const LBGS={news:['rings','lines','contour'],mkt:['grid','lines'],world:['meridian','dots'],lesson:['grid','dots'],poem:['contour','dots']};
-const lBack=(o,t,h)=>{const s=hsh(o.id||o.cap||'x'),L=LBGS[o.k]||LBGS.news,b=L[s%L.length];return `<rect x="0" y="${t}" width="360" height="${h}" fill="#0b0d10"/><rect x="0" y="${t}" width="360" height="${h}" fill="var(--ac)" fill-opacity=".045"/>`+LBG[b](t,h,s)};
+const lBack=(o,t,h)=>{const s=hsh(o.id||o.cap||'x'),L=LBGS[o.k]||LBGS.news,b=L[s%L.length];return `<rect x="0" y="${t}" width="360" height="${h}" fill="${LBGK()}"/><rect x="0" y="${t}" width="360" height="${h}" fill="var(--ac)" fill-opacity="${isLt()?'.055':'.045'}"/>`+LBG[b](t,h,s)};
 
 /* ---- the key fact: a label, the figure, a line under it, and a second fact below ---- */
-function lFacts(F,x,y,w){if(!F||!F.length)return '';const [l,v]=F[0],vs=String(v??''),n=lNumOf(vs),sg=/^[+−-]/.test(vs.trim()),c=sg&&n?n<0?DNC:UPC:'var(--fg)';
+function lFacts(F,x,y,w){if(!F||!F.length)return '';const [l,v]=F[0],vs=String(v??''),n=lNumOf(vs),sg=/^[+−-]/.test(vs.trim()),c=sg&&n?n<0?dnC():upC():'var(--fg)';
  let fs=aFs(vs,34,w,LFF,16),uw=Math.min(w,aW(vs,fs)+4),vt;
  const two=n==null&&/\s/.test(vs.trim())&&aW(vs,34,LFF)>w*1.25;
  let uy=47;if(two){let L=lWrap(vs,20,w,2);if(/\u2026|\.\.\.$/.test(L[L.length-1]||'')||L.join(' ').length<vs.trim().length-1)L=lWrap(vs,16,w,3);const f0=L.length>2?16:20;fs=Math.min(...L.map(t=>aFs(t,f0,w,LFF,12)));const lh=Math.round(fs*1.15);uw=Math.min(w,Math.max(...L.map(t=>aW(t,fs,LFF)))+4);vt=L.map((t,i)=>lT(x,y+20+fs*.2+i*lh,t,{fs,fw:800,f:c,a:'start'})).join('');uy=Math.round(y+20+fs*.2+(L.length-1)*lh+12)}
@@ -115,7 +116,7 @@ const lKick=(ic,t,x,y,w)=>lIcon(ic,x,y-11,.62,{d:.05,w:1.5})+lF(lT(x+21,y+1,Stri
 const LCH={};
 LCH.bars=(v,R)=>{const I=(v.items||[]).filter(i=>lNumOf(i.v)!=null).slice(0,5);if(I.length<1)return '';const vals=I.map(i=>lNumOf(i.v)),neg=vals.some(n=>n<0)||v.k=='dbars';
  const mx=Math.max(...vals.map(Math.abs),v.lim||0)||1,rh=Math.min(28,R.h/I.length),y0=R.y+(R.h-rh*I.length)/2;let s='';
- I.forEach((it,i)=>{const n=vals[i],y=y0+i*rh,hi=it.hi,vs=lFmt(n,v,neg),vw=aW(vs,9.5)+6,c=neg?(n<0?DNC:UPC):hi?'var(--ac)':'var(--fg)';
+ I.forEach((it,i)=>{const n=vals[i],y=y0+i*rh,hi=it.hi,vs=lFmt(n,v,neg),vw=aW(vs,9.5)+6,c=neg?(n<0?dnC():upC()):hi?'var(--ac)':'var(--fg)';
   s+=lF(lT(R.x,y+9,it.l,{fs:9,fw:hi?700:500,op:hi?.95:.62,a:'start',mw:R.w-vw-4})+lT(R.x+R.w,y+9,vs,{fs:9.5,fw:700,f:c,a:'end'}),.1+i*.08);
   s+=lP(`M${R.x} ${l1(y+16)}H${R.x+R.w}`,{op:.08,w:4.5,cap:'butt'});
   if(neg){const cx=R.x+R.w/2,L=Math.max(1.5,R.w/2*Math.abs(n)/mx);s+=lP(`M${l1(cx)} ${l1(y+16)}H${l1(cx+(n<0?-L:L))}`,{c,op:hi?1:.8,w:4.5,cap:'butt',d:.25+i*.1})}
@@ -144,10 +145,10 @@ LCH.donut=(v,R)=>{const I=(v.items||[]).filter(i=>lNumOf(i.v)>0).slice(0,4);if(!
  return s};
 LCH.gauge=(v,R)=>{const mx=+v.max||100,n=lNumOf(v.v)||0,f=Math.max(0,Math.min(1,n/mx)),cx=R.x+R.w/2,r=Math.min(R.w/2-6,R.h*.48),cy=R.y+r+8;
  let s=lP(lArc(cx,cy,r,Math.PI,2*Math.PI),{op:.18,w:6,cap:'butt'})+lP(lArc(cx,cy,r,Math.PI,Math.PI+Math.max(.02,f)*Math.PI),{c:'var(--ac)',w:6,cap:'butt',d:.2,t:1});
- for(let i=0;i<=10;i++){const t=Math.PI+i/10*Math.PI;s+=`<path d="M${l1(cx+(r-12)*Math.cos(t))} ${l1(cy+(r-12)*Math.sin(t))}L${l1(cx+(r-(i%5?15:19))*Math.cos(t))} ${l1(cy+(r-(i%5?15:19))*Math.sin(t))}" stroke="#fff" stroke-opacity=".3" stroke-width=".8"/>`}
- if(v.t!=null){const t=Math.PI+Math.min(1,+v.t/mx)*Math.PI;s+=lP(`M${l1(cx+(r+5)*Math.cos(t))} ${l1(cy+(r+5)*Math.sin(t))}L${l1(cx+(r-5)*Math.cos(t))} ${l1(cy+(r-5)*Math.sin(t))}`,{c:DNC,w:1.6,d:.4})}
+ for(let i=0;i<=10;i++){const t=Math.PI+i/10*Math.PI;s+=`<path d="M${l1(cx+(r-12)*Math.cos(t))} ${l1(cy+(r-12)*Math.sin(t))}L${l1(cx+(r-(i%5?15:19))*Math.cos(t))} ${l1(cy+(r-(i%5?15:19))*Math.sin(t))}" stroke="var(--fg)" stroke-opacity=".35" stroke-width=".8"/>`}
+ if(v.t!=null){const t=Math.PI+Math.min(1,+v.t/mx)*Math.PI;s+=lP(`M${l1(cx+(r+5)*Math.cos(t))} ${l1(cy+(r+5)*Math.sin(t))}L${l1(cx+(r-5)*Math.cos(t))} ${l1(cy+(r-5)*Math.sin(t))}`,{c:dnC(),w:1.6,d:.4})}
  const t=Math.PI+f*Math.PI;s+=lP(`M${cx} ${cy}L${l1(cx+(r-22)*Math.cos(t))} ${l1(cy+(r-22)*Math.sin(t))}`,{w:1.8,d:.7});
- s+=lF(`<path d="${lCirc(cx,cy,2.6)}" fill="#fff" fill-opacity=".8"/>`,.7);const vs=lFmt(n,v);s+=lF(lT(cx,cy+28,vs,{fs:20,fw:800})+lT(cx,cy+43,v.l||'',{fs:9,fw:600,op:.6,mw:R.w}),.5);
+ s+=lF(`<path d="${lCirc(cx,cy,2.6)}" fill="var(--fg)" fill-opacity=".85"/>`,.7);const vs=lFmt(n,v);s+=lF(lT(cx,cy+28,vs,{fs:20,fw:800})+lT(cx,cy+43,v.l||'',{fs:9,fw:600,op:.6,mw:R.w}),.5);
  if(v.sub&&cy+56<R.y+R.h+12)s+=lF(lT(cx,cy+56,v.sub,{fs:8.5,fw:500,op:.5,mw:R.w}),.7);return s};
 LCH.stat=(v,R)=>{const n=lNumOf(v.v),vs=lFmt(n,v),cx=R.x+R.w/2,cy=R.y+R.h*.42,r=Math.min(R.w*.42,R.h*.4);let s='';
  if(v.of){const f=Math.max(0,Math.min(1,n/+v.of));s+=lP(lCirc(cx,cy,r),{op:.15,w:5})+lP(lArc(cx,cy,r,-Math.PI/2,-Math.PI/2+f*2*Math.PI*.999),{c:'var(--ac)',w:5,cap:'butt',d:.2,t:1})}
@@ -155,7 +156,7 @@ LCH.stat=(v,R)=>{const n=lNumOf(v.v),vs=lFmt(n,v),cx=R.x+R.w/2,cy=R.y+R.h*.42,r=
  s+=lF(lT(cx,cy+7,vs,{fs:aFs(vs,22,r*1.6,LFF,11),fw:800}),.45);
  lWrap(v.l||'',9,R.w,2).forEach((t,i)=>{s+=lF(lT(cx,cy+r+16+i*12,t,{fs:9,fw:600,op:.6,mw:R.w}),.6)});return s};
 LCH.snapshot=(v,R)=>{const T=(v.tiles||[]).slice(0,4);if(!T.length)return '';const rh=R.h/T.length,mxc=Math.max(.01,...T.map(t=>Math.abs(lNumOf(t.c)||0)));let s='';
- T.forEach((t,i)=>{const y=R.y+i*rh+rh/2+3,c=lNumOf(t.c)||0,cc=Math.abs(c)<.005?'var(--fg)':c<0?DNC:UPC,cs=(c>0?'+':c<0?'−':'')+Math.abs(c).toFixed(2)+'%';
+ T.forEach((t,i)=>{const y=R.y+i*rh+rh/2+3,c=lNumOf(t.c)||0,cc=Math.abs(c)<.005?'var(--fg)':c<0?dnC():upC(),cs=(c>0?'+':c<0?'−':'')+Math.abs(c).toFixed(2)+'%';
   if(i)s+=lP(`M${R.x} ${l1(R.y+i*rh)}H${R.x+R.w}`,{op:.12,w:.7,d:.05*i});
   s+=lF(lT(R.x,y,t.l,{fs:9.5,fw:600,op:.75,a:'start',mw:R.w*.42})+lT(R.x+R.w,y,cs,{fs:10,fw:700,f:cc,a:'end'}),.1+i*.1);
   /* the day's move as a bar from a centre line, to the scale of the biggest move on the board (no made-up trend line) */
@@ -175,7 +176,7 @@ LCH.council=(v,R)=>{const n=Math.min(+v.n||15,30),p=(v.p||[]).length,cx=R.x+R.w/
  P.forEach(([x,y],i)=>{s+=pi.has(i)?lF(`<path d="${lCirc(x,y,4.6)}" fill="var(--ac)"/>`,.2+i*.03):lP(lCirc(x,y,4.6),{op:.5,w:1.2,d:.1+i*.03})});
  s+=lF(lT(cx,cy+18,`${p} permanent seats can veto`,{fs:9.5,fw:700,f:'var(--ac)',mw:R.w})+lT(cx,cy+31,(v.p||[]).join(' · '),{fs:8.5,fw:500,op:.6,mw:R.w}),.6);return s};
 /* several lines of one label as one text with a span per line: fewer text boxes for the browser to lay out (Tap lag) */
-const lTL=(x,y,L,lh,o)=>L.length?`<text text-anchor="${o.a||'middle'}" font-weight="${o.fw||700}" fill="${o.f||'var(--fg)'}" fill-opacity="${o.op||1}" font-family="${LFF}">${L.map((u,i)=>{u=unmk(u);return `<tspan x="${l1(x)}" y="${l1(y+i*lh)}" font-size="${aFs(u,o.fs,o.mw,LFF)}">${ae(u)}</tspan>`}).join('')}</text>`:'';
+const lTL=(x,y,L,lh,o)=>L.length?`<text text-anchor="${o.a||'middle'}" font-weight="${o.fw||700}" fill="${o.f||'var(--fg)'}" fill-opacity="${isLt()?(o.f&&o.f!=='var(--fg)'?1:Math.max(.86,o.op||1)):(o.op||1)}" font-family="${LFF}">${L.map((u,i)=>{u=unmk(u);return `<tspan x="${l1(x)}" y="${l1(y+i*lh)}" font-size="${aFs(u,o.fs,o.mw,LFF)}">${ae(u)}</tspan>`}).join('')}</text>`:'';
 LCH.quad=(v,R)=>{const I=(v.items||[]).slice(0,4);if(!I.length)return '';const cols=v.cols||(R.w>220?Math.min(4,I.length):2),rows=Math.ceil(I.length/cols),cw=R.w/cols,ch=Math.min(R.h/rows,rows==1?96:70),oy=Math.max(0,(R.h-rows*ch)/2);let s='';
  I.forEach((it,i)=>{const x=R.x+(i%cols)*cw,y=R.y+oy+Math.floor(i/cols)*ch,w=cw-6,h=ch-6;
   s+=lP(`M${l1(x+6)} ${l1(y)}H${l1(x+w-6)}Q${l1(x+w)} ${l1(y)} ${l1(x+w)} ${l1(y+6)}V${l1(y+h-6)}Q${l1(x+w)} ${l1(y+h)} ${l1(x+w-6)} ${l1(y+h)}H${l1(x+6)}Q${l1(x)} ${l1(y+h)} ${l1(x)} ${l1(y+h-6)}V${l1(y+6)}Q${l1(x)} ${l1(y)} ${l1(x+6)} ${l1(y)}`,{op:.22,w:1,d:.1+i*.1});

@@ -84,6 +84,46 @@ function pickToday12(Lx){
   else if(gN.length)push(gN.shift());else if(gR.length)push(gR.shift());else if(gM.length)push(gM.shift())}
  return seq
 }
+function pickTodayOutline(Lx){
+ const td=state.data.date||today(),tdi=new Set(Lx.td.map(p=>p.id)),isHid=p=>typeof hid!='undefined'&&!!hid[p.id];
+ const isOff=p=>typeof mixOf=='function'&&p.tp&&mixOf(p.tp)=='off';
+ const okO=p=>p&&!isHid(p)&&!isOff(p);
+ const wOrder=a=>{if(typeof mixW!='function')return shuf(a);return shuf(a).map((p,i)=>[p,mixW(p.tp),i]).sort((x,y)=>y[1]-x[1]||x[2]-y[2]).map(x=>x[0])};
+ const wowPool=(state.data.wow||[]).map((w,i)=>({...w,d:td,id:'wow:'+td+':'+i})).filter(w=>typeof HBX=='undefined'||!HBX.has(w.id));
+ const mmPool=(typeof memesOf=='function'?memesOf(state.data):[]).filter(m=>typeof HBX=='undefined'||!HBX.has(m.id));
+ const out=[],used=new Set();
+ const take=p=>{if(!p||used.has(p.id)||!okO(p))return false;used.add(p.id);out.push({id:p.id,title:String(p.sh||p.idea||p.t||'').replace(/\*/g,''),done:!!rd[p.id],kind:'card'});return true};
+ const edToday=Array.isArray(state.data.today)&&state.data.today.length?state.data.today:null;
+ if(edToday){
+  for(const ref of edToday){
+   if(out.length>=12)break;
+   if(/^wow:\d+$/.test(ref)){const idx=+ref.split(':')[1];const w=wowPool.find(x=>x.id==='wow:'+td+':'+idx)||wowPool[0];if(w&&!used.has(w.id)){used.add(w.id);out.push({id:w.id,title:'Wait, what?',done:false,kind:'wow'})}continue}
+   const mm=mmPool.find(x=>x.key===ref||x.id==='meme:'+td+':'+ref);if(mm&&!used.has(mm.id)){used.add(mm.id);out.push({id:mm.id,title:String(mm.t||'Today’s meme').slice(0,28),done:false,kind:'meme'});continue}
+   const p=Lx.td.find(x=>x.key===ref)||byKey[ref];if(p)take(p)
+  }
+  return out
+ }
+ const nPool=(typeof mineFirst=='function'?mineFirst(shuf(Lx.news.filter(okO))):shuf(Lx.news.filter(okO)));
+ for(const p of nPool){if(out.length>=3)break;take(p)}
+ const mU=Lx.mk.filter(okO),snap=mU.filter(p=>p.v&&p.v.k=='snapshot');
+ const mPick=snap[0]||shuf(mU)[0];if(mPick)take(mPick);
+ const tdL=Lx.learn.filter(p=>tdi.has(p.id)&&!p._tl&&okO(p));
+ const dayNum=+((/\d\d$/.exec(td)||['0'])[0])||0;
+ const firstW=dayNum%2===0?'wis':'veda',secondW=firstW==='wis'?'veda':'wis';
+ const pickFrom=pred=>{const c=wOrder(tdL.filter(p=>!used.has(p.id)&&pred(p)));return c[0]||null};
+ take(pickFrom(p=>MONEY_TP.has(p.tp)));
+ take(pickFrom(p=>SCI_TP.has(p.tp)));
+ take(pickFrom(p=>MIND_TP.has(p.tp)));
+ take(pickFrom(p=>p.tp===firstW)||pickFrom(p=>p.tp===secondW));
+ take(pickFrom(p=>p.tp==='poem')||pickFrom(p=>p.tp===secondW)||pickFrom(p=>p.tp===firstW));
+ const tdTL=shuf(Lx.learn.filter(p=>tdi.has(p.id)&&p._tl&&okO(p)));
+ const libTL=shuf(Lx.learn.filter(p=>!tdi.has(p.id)&&p._tl&&okO(p)));
+ if(tdTL[0])take(tdTL[0]);else if(libTL[0])take(libTL[0]);
+ if(wowPool[0]&&out.length<12)out.push({id:wowPool[0].id,title:'Wait, what?',done:false,kind:'wow'});
+ if(mmPool[0]&&out.length<12)out.push({id:mmPool[0].id,title:String(mmPool[0].t||'Today’s meme').slice(0,28),done:false,kind:'meme'});
+ if(out.length<12)for(const pool of [nPool,shuf(tdL),mU,tdTL,libTL])for(const p of pool){if(out.length>=12)break;take(p)}
+ return out.slice(0,12)
+}
 /* posts carried over from an earlier edition into today's For you (compose fills it); a day whose lessons and poems are
    all read is remembered on this device (dr_cdone) so the app stops fetching it at every open */
 const CY=new Set(),CDONE=ls.get('dr_cdone',{});

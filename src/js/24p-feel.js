@@ -190,6 +190,7 @@ amb();
 /* ---- light mode and pure black: the whole app changes together in one soft cross-fade, and the choice stays on this device ---- */
 function setTheme(on){const go=()=>{const ss=document.getElementById('ltcss');if(ss)ss.media=on?'all':'not all';document.documentElement.classList.toggle('lt',!!on);const t=$('meta[name="theme-color"]'),b=$('meta[name="apple-mobile-web-app-status-bar-style"]');if(t)t.content=on?'#ffffff':'#000000';if(b)b.content=on?'default':'black-translucent';
   dev.style.cssText=vars(TOP[state.f]||TOP.news)+';--hh:'+(hdr.offsetHeight||56)+'px';const y=PG.scrollTop;render(true);rail();PG.scrollTop=y;
+  if(state.det){const p=state.det,bd0=dp.querySelector('.dbody'),ds=bd0?bd0.scrollTop:0;dp.style.cssText=vars(TOP[p._k]||TOP.news)+';'+fontVars(p);dp.innerHTML=page(p);const h=dp.querySelector('.dhd');if(h&&!h.querySelector('.cgo')){const b=document.createElement('button');b.className='cgo';b.setAttribute('aria-label','Story mode');b.innerHTML=`${aic('play')}<span>Story mode</span>`;h.insertBefore(b,h.querySelector('.tone'))}const bd=dp.querySelector('.dbody');if(bd)bd.scrollTop=ds;if(secIO)dp.querySelectorAll('.dsec').forEach(s=>{s.classList.add('in','on');secIO.observe(s)});if(typeof ideaMark=='function')idle(()=>ideaMark(p))}
 };
  if(document.startViewTransition&&!RM.matches)document.startViewTransition(go);else go()}
 

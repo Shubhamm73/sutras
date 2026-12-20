@@ -1,29 +1,67 @@
-/* light mode, by hand: what the automatic light twins can't reach (colours written inside drawn pictures and overlays) */
-html.lt svg:not(:is(.md,.cine,.ill) *) :is([fill="#fff"],[fill="#ffffff"],[fill="#e7e9ea"]){fill:#0f1419}
-html.lt svg:not(:is(.md,.cine,.ill) *) :is([stroke="#fff"],[stroke="#ffffff"]){stroke:#0f1419}
-html.lt svg:not(:is(.md,.cine,.ill) *) :is([fill="#000"],[fill="#000000"]){fill:#fff}
-html.lt svg:not(:is(.md,.cine,.ill) *) [stop-color="#000"]{stop-color:#fff}
-/* pictures keep their dark look on the white page: a soft edge so they sit on it like photos */
-html.lt figure.md{box-shadow:0 0 0 1px #0f14191a}
-html.lt .bgl{opacity:.35}
+/* light mode, by hand: pictures, charts, story overlay, and all cards render light with >=4.5:1 text contrast */
+html.lt svg:not(.md.kit svg) :is([fill="#fff"],[fill="#ffffff"],[fill="#e7e9ea"],[fill="#eef2f8"]){fill:#0f1419}
+html.lt svg:not(.md.kit svg) :is([stroke="#fff"],[stroke="#ffffff"]){stroke:#0f1419}
+html.lt svg:not(.md.kit svg) :is([fill="#0b0d10"]){fill:#f6f8fa}
+html.lt svg:not(.md.kit svg) :is([fill="#000"],[fill="#000000"]){fill:#ffffff}
+html.lt svg:not(.md.kit svg) [stop-color="#000"]{stop-color:#ffffff}
+html.lt figure.md,html.lt body figure.md.line{background:#f6f8fa;color:#0f1419;box-shadow:0 0 0 1px #0f141918}
+html.lt figure.md .fx{opacity:.06}
+html.lt .viz{background:#f6f8fa;color:#0f1419}
+html.lt .viz .ts{opacity:.86}
+html.lt .cine,html.lt .lbx{background:#ffffff;color:#0f1419}
+html.lt .cine .cbars i{background:#0f141926}
+html.lt .cine .cbars i b{background:#0f1419}
+html.lt .dp,html.lt body .dp.open{background:#ffffff;color:#0f1419}
+html.lt .bgl{opacity:.25}
 html.lt ::selection{background:#1d9bf033}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.32s;animation-timing-function:cubic-bezier(.32,.72,0,1)}
 /* switches as in X's light theme: white knob, grey track, blue when on (body raises these above the made-up twins) */
 html.lt body .tg2{background:#cfd9de}
 html.lt body .tg2.on{background:#1d9bf0}
 html.lt body .tg2>i{background:#fff;box-shadow:0 1px 3px #0f14193d}
-/* the special cards in light mode, tuned by hand (audit, 19 Dec): the verse on warm parchment, the question card on a cool
-   tint, Wait, what? on a soft amber wash with a darker gold that reads on white, memes on a soft slate wash */
+/* the special cards in light mode, tuned by hand: >=4.5:1 ink on every panel */
 html.lt body .post.mkc .mkvr{background:linear-gradient(180deg,#fff8ee,#fdf1df 75%);border-color:#e8d0ad}
 html.lt body .post.mkc .mkvr .dv{color:#4a2500}
-html.lt body .post.mkc .mkvr .mken{color:#7a4c18}
-html.lt body .post.mkc .mkvr .mksrc{color:#8a5a22}
-html.lt body .post.mkc .mkvr .glw{border-bottom-color:#c46a00}
+html.lt body .post.mkc .mkvr .mken{color:#6b4112}
+html.lt body .post.mkc .mkvr .mksrc{color:#6f4616}
+html.lt body .post.mkc .mkvr .glw{border-bottom-color:#b86000}
 html.lt body .post.mkc .mkvr .glb{background:#fff3e0;border-color:#e8d0ad;color:#4a2500}
 html.lt body .post.mkc .mkvr .vkt .glc{border-color:#e8d0ad;color:#4a2500}
-html.lt body .post.mkc .qcard.mkq{background:#f7f9fc;border-color:color-mix(in srgb,var(--ac) 28%,#dfe4ea)}
+html.lt body .post.mkc .qcard.mkq{background:#f7f9fc;border-color:color-mix(in srgb,var(--ac) 30%,#cfd9de)}
+html.lt body .post.mkc .mkst li,html.lt body .post.mkc .mkba>div{background:#f7f9f9;border-color:#cfd9de;color:#0f1419}
+html.lt body .post.mkc .mkba .b b{color:#a81520}
+html.lt body .post.mkc .mkba .a b{color:#006e49}
+html.lt body .gfo{background:#ffffff;border-color:#cfd9de;color:#0f1419}
+html.lt body .gfo.ok{background:#e6f6ef;border-color:#006e49;color:#063b27}
+html.lt body .gfo.bad{background:#fdecef;border-color:#a81520;color:#520b11}
+html.lt body .gfk button{background:#f7f9f9;border-color:#cfd9de;color:#0f1419}
+html.lt body .gfk button[data-gk="1"]{border-color:#006e49;color:#006e49}
+html.lt body .xpl{background:#f7f9fc;border-color:#cfd9de;color:#0f1419}
+html.lt body .xps p,html.lt body .xpd th,html.lt body .xpk dd{color:#2c3640}
+html.lt body .ycard,html.lt body .ytr,html.lt body .ywd{background:#f7f9f9;border-color:#cfd9de;color:#0f1419}
+html.lt body .tout{border-color:#eff3f4}
+html.lt body .tot{color:#0f1419}
+html.lt body .tot.done{color:#536471}
+html.lt body .lvb.lvb-c{background:#eff3f4;border-color:#cfd9de}
+html.lt body .lvb.lvb-c button{color:#3b4854}
+html.lt body .lvb.lvb-c button.on{background:#0f1419;color:#ffffff}
+html.lt body .post.mkc .mine,html.lt body .feedin .bkc .bkn{color:#3b3214}
 html.lt body .feedin .wowc{background:linear-gradient(180deg,#fffbeb,#fff 75%)}
-html.lt body .feedin .wowc .wtg{color:#b45309}
-html.lt body .feedin .wowc .wln button{color:#b45309;border-color:#b4530966}
+html.lt body .feedin .wowc .wtg{color:#8c4200}
+html.lt body .feedin .wowc .wln button{color:#8c4200;border-color:#8c420088}
+html.lt body .feedin .wowc .wwy{color:#2c3640}
 html.lt body .feedin .memc{background:linear-gradient(180deg,#f3f7ff,#fff 70%)}
-html.lt body .feedin .memc .mtg{color:#1d6fd6}
+html.lt body .feedin .memc .mtg{color:#1558b0}
+html.lt body .mstov{background:#ffffff;color:#0f1419}
+html.lt body .onec,html.lt body .drec,html.lt body .callc,html.lt body .fexp,html.lt body .youb,html.lt body .ssfar{background:#f7f9fc;border-color:#cfd9de;color:#0f1419}
+html.lt body .mkbs .mksd .y h5{color:#006e49}
+html.lt body .mkbs .mksd .n h5{color:#a81520}
+html.lt body .mktick b.up,html.lt body .mkiv .up,html.lt body .up{color:#006e49}
+html.lt body .mktick b.dn,html.lt body .mkiv .dn,html.lt body .dn{color:#a81520}
+html.lt body .post.mkc .ph1.mkm b,html.lt body .mkbs .mkm b,html.lt body .post.mkc .pl,html.lt body .post.mkc .pl.mkh,html.lt body .post.mkc .mkq .aq,html.lt body .post.mkc .mkq .aa p,html.lt body .post.mkc .bign+.pl,html.lt body .post.mkc .mkpoem,html.lt body .post.mkc .mkqt p,html.lt body .post.mkc .mktick b,html.lt body .mkbq,html.lt body .mksd>div,html.lt body .feedin .brc .brt b,html.lt body .feedin .brc .brr,html.lt body .feedin .bkc .bkt,html.lt body .lcard.mkt .lmeta b{color:#0f1419}
+html.lt body .post.mkc .bign span,html.lt body .post.mkc .mkby,html.lt body .post.mkc .mkqt cite,html.lt body .post.mkc .mktick small,html.lt body .post.mkc .acts.mka .act,html.lt body .post.mkc .acts.mka .pmo,html.lt body .mkbf,html.lt body .mkbs .mkm,html.lt body .feedin .wowc .wft,html.lt body .feedin .brc .brt,html.lt body .feedin .bkc .btg,html.lt body .lcard.mkt .lmeta{color:#536471}
+html.lt body .lcard.mkt .lplay{background:#0f1419;color:#ffffff}
+html.lt body .mkvote button{border-color:#cfd9de;color:#0f1419}
+html.lt body .mkvote button.on{background:#0f1419;color:#ffffff}
+html.lt body .feedin .brc .brn{background:#f7f9f9}
+html.lt body .feedin .brc .av,html.lt body .feedin .bkc .av,html.lt body .mkbs .av{background:#eff3f4}
