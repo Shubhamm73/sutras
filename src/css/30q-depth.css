@@ -21,3 +21,12 @@
 .fullb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 4px;padding:10px 14px;min-height:44px;border:1px solid #2f3336;border-radius:999px;color:var(--xt,#e7e9ea);text-decoration:none;font-weight:700;font-size:15px}
 .fullb svg{width:18px;height:18px;flex:none;color:var(--xb,#1d9bf0)}
 .fullb small{font-weight:500;color:var(--xg,#71767b);font-size:13px;overflow-wrap:anywhere}
+/* R6: compact level switch beside meta row + capped hero diagram so first sentence sits above the fold */
+.dtop .ph1.ph1-lv{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.lvb.lvb-c{display:inline-flex;margin:0 0 0 auto;padding:2px;gap:2px;border-radius:99px;border:1px solid #2f3336;background:#ffffff08;width:auto}
+.lvb.lvb-c button{min-height:24px;padding:0 8px;font-size:11px;font-weight:700;border-radius:99px;border:0;background:none;color:var(--mu,#8b98a5);white-space:nowrap}
+.lvb.lvb-c button.on{background:var(--ac);color:#000}
+.dtop h1{margin:6px 0 8px}
+.dtop figure.md{margin:6px 0 10px}
+.dtop figure.md svg{display:block;width:100%;height:auto;max-height:min(36vh,260px);margin:0 auto}
+.dtop .lvt{margin:8px 0 10px}

@@ -30,13 +30,7 @@ dev.addEventListener('click',e=>{const b=e.target.closest('[data-gsi]');if(!b)re
  w.querySelectorAll('[data-gsi]').forEach(x=>{const k=+x.dataset.gsi;x.disabled=true;x.classList.toggle('ok',k===p.gs.a);x.classList.toggle('no',k===i&&!ok)});
  w.querySelector('.gsh').remove();const v=w.querySelector('.gsv');v.hidden=false;w.classList.add('gsd');w.querySelector('.gso small').textContent=ok?'You had it':'The answer'},true);
 
-/* a steps picture, one step at a time: the story's picture says the whole chain, the stepper walks it */
-function stepB(p){const v=p.v||{};if(v.k!='steps')return '';const I=(v.items||[]).slice(0,5).map(x=>typeof x=='string'?{l:x}:x).filter(x=>x&&x.l);if(I.length<2)return '';
- return `<div class="stp" data-stp="0" role="group" aria-label="Walk the steps"><div class="stpn">${I.map((x,i)=>`<button type="button" data-st="${i}" class="${i?'':'on'}" aria-label="Step ${i+1}">${i+1}</button>`).join('<i></i>')}</div>${I.map((x,i)=>`<p class="stpt"${i?' hidden':''}><b>${esc(x.l)}</b>${x.s?` ${esc(x.s)}`:''}</p>`).join('')}<button type="button" class="stpgo" data-stn="1">Next step ›</button></div>`}
-{const _pg=page;page=function(p){const h=_pg(p);if(!p||!p.v||p.v.k!='steps')return h;const s=stepB(p);if(!s)return h;const i=h.indexOf('</figure>');return i<0?h:h.slice(0,i+9)+s+h.slice(i+9)}}
-dp.addEventListener('click',e=>{const b=e.target.closest('[data-st],[data-stn]');if(!b)return;const w=b.closest('.stp');if(!w)return;e.stopPropagation();
- const P=w.querySelectorAll('.stpt'),n=P.length;let i=+w.dataset.stp;i=b.dataset.st!=null?+b.dataset.st:(i+1)%n;w.dataset.stp=i;buzz(4);
- P.forEach((x,k)=>x.hidden=k!==i);w.querySelectorAll('[data-st]').forEach((x,k)=>{x.classList.toggle('on',k===i);x.classList.toggle('done',k<i)});w.querySelector('.stpgo').textContent=i==n-1?'Start again ›':'Next step ›'},true);
+/* R6: duplicate step walker folded out — steps show once inside the diagram or N9 4-frame explainer */
 
 /* Guess first on a Wait, what? fact: the pick shows right or wrong, then the fact */
 dev.addEventListener('click',e=>{const b=e.target.closest('[data-wgi]');if(!b)return;e.stopPropagation();e.preventDefault();const c=b.closest('.wowc'),w=c&&wowAll().find(x=>x.id===c.dataset.wid);if(!w||!w.gs)return;

@@ -4,5 +4,6 @@
 .phf img{display:block;width:100%;height:100%;object-fit:cover}
 .phf figcaption{margin-top:4px;font-size:11px;line-height:1.3;color:var(--mu,#8b98a5);overflow-wrap:anywhere}
 .phf figcaption a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-.phf.pg{margin:12px 0 8px}
-.phf.pg .phi{max-height:420px}
+.phf.pg{margin:8px 0 8px}
+.phf.pg .phi{max-height:min(36vh,260px)}
+.phf.pg img{max-height:min(36vh,260px);object-fit:cover}
