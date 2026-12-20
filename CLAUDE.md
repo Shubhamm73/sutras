@@ -89,6 +89,9 @@ Where things live
   card; the chips and the time chooser fold into the briefing row; One thing is the first card and the Sunday card, Daily
   recall and Make a call stand between later cards (DATA-SPEC 3.4). Anything new for the top of For you goes between the
   cards through FT_SLOT there, never above the first card. Every card has Read; a photo tap on For you opens the story.
+- The side menu on tablet and laptop stays where it is while the feed scrolls (his ask, 20 Dec night): position sticky
+  in src/css/30w-top.css, the last word on .side; a menu taller than the screen scrolls inside itself. Never set .side back
+  to relative or absolute; feel_check ("finish") scrolls the feed and fails when the menu moves.
 - A correction or redo gets a later `updated` from scripts/import_day.py, and the app (01-standalone, __drNet; 25-start)
   takes a newer copy of the same day when the network brings it, so a phone that opened the morning copy is not stuck on it.
 - scripts/check_day.py is one module: a new helper never reuses a name already defined in it (grep "^def name" first).

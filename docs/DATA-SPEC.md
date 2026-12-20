@@ -249,6 +249,9 @@ Nothing new goes in a day file for these; they reuse fields already described, s
   card 9 (what a short list leaves over goes after its last card). On For you the Sunday card is short: the biggest story,
   3 ideas to keep, the days read and "The whole week ›", which opens Past days, This week (the chart, the verse, the recall
   questions, your numbers and the map stay there). The first card starts within the first screen at every size.
+- On tablet and laptop the side menu (For you, Explore, Listen, You, and the laptop's Today's outline) stays where it is
+  while the feed scrolls, so any place is one tap away from deep in the feed; a menu taller than the screen scrolls inside
+  itself (src/css/30w-top.css).
 - A story's page reads in this order: the section line, the headline, the photo, the words (at the chosen reading level,
   then the Expert part and Read the full story), and only then the diagram, the For you line, the figures and the parts.
 - Daily recall never asks about a card already on For you that day (today's posts and the ones back for review), and a
