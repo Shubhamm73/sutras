@@ -143,6 +143,9 @@ Upgrading safely: rules every change follows
 - The checker is the gate. python3 scripts/check_day.py --all must pass, with the checks in 6 below, before every
   push. If it fails, don't push: fix the change, or revert it.
 - AGENTS.md and CLAUDE.md stay word for word the same: change both in the same commit. Checks fails if they differ.
+- No notifications, ever: no push, reminder, badge or permission prompt (Shubham, 20 Dec 2026).
+- No read-aloud of single cards; the spoken briefing is the only audio (Shubham, 20 Dec 2026).
+- Today is 12 new posts plus up to 3 review cards (Shubham, 20 Dec 2026).
 - Test the part, then the whole (the owner's standing rule). While you fix one thing, run only the checks that
   cover it, not every check on every push. Put [part: NAMES] in the commit message, NAMES being any of feel,
   scroll, render, tap and theme (comma-separated) or none, and the work-branch workflows run just those parts; or

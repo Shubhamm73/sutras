@@ -67,6 +67,9 @@ Root cause, from the Gansu quake story: every part (headline, hook, text, number
 - No owl mascot.
 - Poems keep Roman script.
 - Test the part, then the whole (his rule, 18 Dec): while fixing, run only the checks for the part changed ([part: ...] in the commit message, or a workflow's inputs); run everything once at the end, and only that full run counts for main (AGENTS.md).
+- No notifications, ever: no push, reminder, badge or permission prompt (Shubham, 20 Dec 2026).
+- No read-aloud of single cards; the spoken briefing is the only audio (Shubham, 20 Dec 2026).
+- Today is 12 new posts plus up to 3 review cards (Shubham, 20 Dec 2026).
 
 ## Rename to Sutras (15 Dec, his voice asks)
 - [x] 35. Every name a reader sees says Sutras (title, install name, install sheet, poem credit, docs). Drive inbox, day file names and saved-data keys keep the old name.

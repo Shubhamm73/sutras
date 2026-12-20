@@ -16,6 +16,9 @@ under "What the checkers cannot verify".
 - Headlines say what happened, in words and with no numbers (section 5): "The Fed raises rates again", not
   "Fed makes a move"; the figure goes in the text, picture or strip. No clickbait, no questions as headlines on
   news, no exclamation marks.
+- No notifications, ever: no push, reminder, badge or permission prompt (Shubham, 20 Dec 2026).
+- No read-aloud of single cards; the spoken briefing is the only audio (Shubham, 20 Dec 2026).
+- Today is 12 new posts plus up to 3 review cards (Shubham, 20 Dec 2026).
 
 ## 1a. Insight on the card face (from 18 Dec) **[checked]**
 
