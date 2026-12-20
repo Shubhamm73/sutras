@@ -26,8 +26,8 @@ async function acSignOut(){const c=acCfg(),s=AC.s;AC.s=null;acSave();AC.err='';t
    three months for removals), so a like taken back on the phone stays taken back on the laptop.
    max: counts per day, the larger wins. prof: per-topic counts, the larger wins. walk: trails, both kept.
    whole: the newer copy wins. Settings, text size, place in the list and searches stay on each device. */
-const ACK={dr_saved:'ids',dr_liked:'ids',dr_notes:'ids',dr_hl:'ids',dr_hid:'ids',dr_read:'ids',dr_seen:'ids',dr_rev:'ids',dr_lean:'ids',
- dr_act:'max',dr_done:'max',dr_prof:'prof',dr_walk:'walk',dr_mix:'whole',dr_verse:'whole'};
+const ACK={dr_saved:'ids',dr_liked:'ids',dr_notes:'ids',dr_hl:'ids',dr_hid:'ids',dr_read:'ids',dr_seen:'ids',dr_rev:'ids',dr_lean:'ids',dr_guess:'ids',
+ dr_act:'max',dr_done:'max',dr_learn_days:'max',dr_prof:'prof',dr_walk:'walk',dr_mix:'whole',dr_verse:'whole'};
 let acSM=ls.get('dr_sm',null);if(!acSM||typeof acSM!='object')acSM={m:{},w:{}};if(!acSM.m)acSM.m={};if(!acSM.w)acSM.w={};
 const acHave={},acHaveAll=()=>{for(const k in ACK)if(ACK[k]=='ids'){const v=ls.get(k,{});acHave[k]=new Set(v&&typeof v=='object'?Object.keys(v):[])}};
 let acSMT=0;const acSMsave=()=>{clearTimeout(acSMT);acSMT=setTimeout(()=>ls.set('dr_sm',acSM),400)};
@@ -64,7 +64,7 @@ function acMerge(L,R){if(!R||!isObj(R.v))return L;const v={},m={},w={};
 function acApply(M){let ch=false;for(const k in ACK){if(!(k in M.v))continue;const s=JSON.stringify(M.v[k]);if(s===JSON.stringify(ls.get(k,null)))continue;ch=true;ACRAW(k,M.v[k]);
   if(ACK[k]=='ids')acHave[k]=new Set(Object.keys(M.v[k]||{}));const x=M.v[k];
   switch(k){case 'dr_saved':saved=x;break;case 'dr_liked':liked=x;break;case 'dr_notes':notes=x;break;case 'dr_hl':hls=x;break;case 'dr_hid':hid=x;break;
-   case 'dr_read':rd=x;break;case 'dr_seen':seen=x;break;case 'dr_rev':rev=x;break;case 'dr_lean':lean=x;break;case 'dr_act':act=x;break;
+   case 'dr_read':rd=x;break;case 'dr_seen':seen=x;break;case 'dr_rev':rev=x;break;case 'dr_lean':lean=x;break;case 'dr_guess':guesses=x;break;case 'dr_act':act=x;break;
    case 'dr_prof':prof=x;['t','c','fx','miss','mast','deep'].forEach(f=>{if(!isObj(prof[f]))prof[f]={}});break;case 'dr_walk':walk=x;break;case 'dr_mix':mix=x;mixFix();break;case 'dr_verse':keepV=x;break}}
  acSM.m=M.m;acSM.w=M.w;acPrune();ACRAW('dr_sm',acSM);return ch}
 async function acPull(){const c=acCfg(),r=await fetch(c.url+'/rest/v1/sutras_state?select=data&user_id=eq.'+encodeURIComponent(AC.s.id),{headers:acHdr(true),cache:'no-store'});

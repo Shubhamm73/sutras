@@ -26,7 +26,7 @@ function hidePost(p){hid[p.id]=Date.now();hidSave();buzz(10);const el=cardEl(p),
 msh.addEventListener('click',e=>{const p=mshP;if(e.target===msh){mshClose();return}
  const lb=e.target.closest('[data-mlv]');if(lb&&p){const l=lb.dataset.mlv,was=lvOf(p);if(l==was)return;lvSet(p,l);buzz(6);
   lb.parentNode.querySelectorAll('button').forEach(x=>{const on=x.dataset.mlv==l;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});
-  const paint=()=>{const el=cardEl(p),pl=el&&el.querySelector('.pl');if(pl)pl.innerHTML=hl(sents(bOf(p))[0]||'')};paint();
+  const paint=()=>{if(p.hook)return;const el=cardEl(p),pl=el&&el.querySelector('.pl');if(pl)pl.innerHTML=hl(sents(bOf(p))[0]||'')};paint();
   toast(`This card reads ${LVN[l].toLowerCase()} now`,()=>{lvSet(p,was);paint()});return}
  const b=e.target.closest('[data-mo]');if(!b)return;const k=b.dataset.mo;if(k=='close'||!p){mshClose();return}
  mshClose();

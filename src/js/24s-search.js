@@ -73,9 +73,12 @@ function sxSnip(p,ex,rel){const parts=[p.b,p.hook,(p.lines||[]).join(' · '),p.v
  const s=sents(parts[0]||'')[0]||parts[0]||'';return s.length>200?s.slice(0,197)+'…':s}
 const SXT=[['Top',()=>1],['Latest',()=>1],['News',p=>p._k=='news'||p._k=='world'],['Markets',p=>p._k=='markets'],['Learn',p=>p._k=='lessons'||p._k=='poems']];
 const sxDay=p=>p.d?(p.d===today()?'Today':p.d===addDays(today(),-1)?'Yesterday':dayName(p.d)):'Starter';
-function sxRow(x,i,ex,rel){const p=x.p,t=TOP[p._k]||TOP.news,tag=p._k=='lessons'?subjOf(p):(p.sh||'');
- const title=p._k=='poems'&&!p.t?(p.lines||[])[0]||'':p.t;
- return `<button class="sxr-row" data-sid="${esc(p.id)}" style="${vars(t)};--i:${Math.min(i,10)}"><span class="av">${ic(t.ic)}</span><span class="sxr-b"><span class="sxr-m"><b>${esc(t.n)}</b><span>·</span><span>${esc(sxDay(p))}</span>${tag?`<span>·</span><span class="tg">${esc(tag)}</span>`:''}</span><span class="sxr-t">${sxMark(title,ex,rel)}</span><span class="sxr-s">${sxMark(sxSnip(p,ex,rel),ex,rel)}</span>${x.why?`<span class="sxr-w">${ic('link')}Related: matched <mark class="sxr">${esc(x.why)}</mark></span>`:''}</span></button>`}
+function sxRow(x,i,ex,rel){const p=prep(x.p);
+ const pre=x.why?`<div class="sxr-w">${ic('link')}Related: matched <mark class="sxr">${esc(x.why)}</mark></div>`:'';
+ let h=typeof mkCard=='function'?mkCard(p,'sxr-row',pre):'';
+ if(h){const sn=sxMark(p.hook||sxSnip(p,ex,rel),ex,rel);h=h.replace(/<p class="pl([^"]*)">[\s\S]*?<\/p>/,(_,c)=>`<p class="pl${c}">${sn}</p>`);return h}
+ const t=TOP[p._k]||TOP.news,tag=p._k=='lessons'?subjOf(p):(p.sh||''),title=p._k=='poems'&&!p.t?(p.lines||[])[0]||'':p.t;
+ return `<button class="sxr-row" data-sid="${esc(p.id)}" style="${vars(t)};--i:${Math.min(i,10)}"><span class="av">${ic(t.ic)}</span><span class="sxr-b"><span class="sxr-m"><b>${esc(t.n)}</b><span>·</span><span>${esc(sxDay(p))}</span>${tag?`<span>·</span><span class="tg">${esc(tag)}</span>`:''}</span><span class="sxr-t">${sxMark(title,ex,rel)}</span><span class="sxr-s">${sxMark(sxSnip(p,ex,rel),ex,rel)}</span>${pre}</span></button>`}
 /* trending: the topics with the most stories in the last three days, with how many posts each has in the app */
 function sxTrend(){const idx=sxIndex(),since=addDays(state.data.date||today(),-2),out=[];
  for(const g of SG){const R=g.slice(1).map(t=>sxRe(t,false));let n=0,rc=0;for(const x of idx){if(R.some(r=>{r.lastIndex=0;return r.test(x.T)||(r.lastIndex=0,r.test(x.B))})){n++;if(x.d>=since)rc++}}if(n)out.push({l:g[0],n,rc})}

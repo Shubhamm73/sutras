@@ -91,7 +91,7 @@ const TONE={'g20-miami':'tense','hormuz-mines':'tense','serbia-blast':'grim','in
  'huawei-ascend':'steady','be-govt':'tense','voyager-back':'upbeat','mk-snap-1214':'steady','jp-tankan':'upbeat','oil-mon':'steady','us-10y':'hopeful','cb-week':'steady',
  'in-flows':'tense','earn-week':'steady','w-hormuz':'tense'};
 const TONES=['grim','tense','steady','hopeful','upbeat'];
-const grpOf=p=>p._k||(['news','markets','world'].includes(p.tp)?p.tp:p.tp=='poem'?'poems':'lessons');
+const grpOf=p=>p._k||(p.tp=='world'?'news':['news','markets'].includes(p.tp)?p.tp:p.tp=='poem'?'poems':'lessons');
 /* the mood comes from the card's own tone, then the routine's mood tag, then today's hand-set list, then the words themselves */
 const toneOf=p=>{if(!p)return 'steady';if(p._tn)return p._tn;return p._tn=toneRaw(p)};
 const toneRaw=p=>{if(TONES.includes(p.tone))return p.tone;const g=grpOf(p),m=String(p.mood||'').toLowerCase(),tt=(p.t||'')+' '+(p.sh||'');

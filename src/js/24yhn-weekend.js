@@ -5,6 +5,6 @@
 const WKND=()=>{const d=new Date().getDay();return d===0||d===6};
 const LEAN=c=>c&&(c._tl||c.arc||['phys','chem','envs','mnat','anim','hist','how','big','story','nature','words','philo','wis','veda'].includes(c.tp)||c._k=='poems');
 {const _c=compose;compose=function(){const r=_c.apply(this,arguments);if(state.f!='all'||!r||!Array.isArray(r.list)||!WKND()||(typeof FF!='undefined'&&FF!='all'))return r;
- const L=r.list,td=state.data&&state.data.date,hard=c=>c&&(c._k=='news'||c._k=='world'),head=[],lean=[],rest=[];let nh=0;
- for(const c of L){if(c.d!==td){rest.push(c);continue}if(hard(c)&&nh<2){head.push(c);nh++}else if(LEAN(c))lean.push(c);else rest.push(c)}
- const carried=rest.filter(c=>c.d!==td),today=rest.filter(c=>c.d===td);r.list=[...head,...lean,...today,...carried];r.wknd=1;return r}}
+ const L=r.list,hard=c=>c&&(c._k=='news'||c._k=='world'),head=[],lean=[],rest=[],carried=[];let nh=0;
+ for(const c of L){if(CY.has(c.id)){carried.push(c);continue}if(hard(c)&&nh<2){head.push(c);nh++}else if(LEAN(c))lean.push(c);else rest.push(c)}
+ r.list=[...head,...lean,...rest,...carried];r.wknd=1;return r}}

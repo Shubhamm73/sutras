@@ -28,6 +28,6 @@ function tlMore(){const box=fin.querySelector('.tlx');if(!box||!tlQ.length||stat
  LIST.push(...n);state.posts.push(...n);els.forEach(el=>{visIO.observe(el);nearIO.observe(el);farIO.observe(el)});smil(box,0);
  if(!tlQ.length){const s=fin.querySelector('.tls');if(s)s.remove();if(tlIO){tlIO.disconnect();tlIO=null}box.insertAdjacentHTML('afterend',divider('That’s every timeless card for now','New ones arrive every morning.'))}}
 {const _r=render;render=function(keep){_r(keep);if(state.f=='all'){if(TL.st==2)tlTail()}else if(tlIO){tlIO.disconnect();tlIO=null}}}
-/* an "ask" card: a question first, and the answer when you tap Show me */
-function askB(p,full){if(!p||!p.ask)return '';return `<div class="ask${full?' full':''}"><p class="aq">${esc(p.ask.q)}</p><button class="showme" type="button">${ic('eye')}<span>Show me</span></button><p class="aa" hidden>${hl(p.ask.a)}</p></div>`}
+/* an "ask" card: Guess first when choices exist, Show me fallback for legacy cards */
+function askB(p,full){if(!p||!p.ask)return '';return guessHTML(p,{cls:`ask${full?' full':''}`})}
 dev.addEventListener('click',e=>{const b=e.target.closest('.showme');if(!b)return;e.stopPropagation();e.preventDefault();const a=b.parentNode.querySelector('.aa');if(!a)return;a.hidden=false;b.remove();buzz(6)},true);

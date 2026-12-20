@@ -508,9 +508,10 @@ def check_cards(D):
                     D.bad(w, 'dt.d has neither p nor pts; leave dt.d out instead')
         if kind == 'lessons':
             q = c.get('q')
-            if not (isinstance(q, dict) and isinstance(q.get('o'), list) and 3 <= len(q['o']) <= 4
+            qlo, qhi = (2, 3) if str(D.d.get('date', '')) >= GUESS_FROM else (3, 4)
+            if not (isinstance(q, dict) and isinstance(q.get('o'), list) and qlo <= len(q['o']) <= qhi
                     and isinstance(q.get('a'), int) and 0 <= q['a'] < len(q['o']) and q.get('q') and q.get('w')):
-                D.bad(w, 'lesson quiz q needs q, 3-4 options o, a valid answer index a and why w')
+                D.bad(w, f'lesson quiz q needs q, {qlo}-{qhi} options o, a valid answer index a and why w')
             if c.get('lv') not in (1, 2, 3):
                 D.bad(w, 'lesson lv must be 1, 2 or 3')
             for f in ('hook', 'b', 'take', 'try'):
@@ -1990,6 +1991,9 @@ def check(path, raw=None):
     check_quality(D)
     check_once(D)
     check_today(D)
+    check_hooks(D)
+    check_pic_all(D)
+    check_guess(D)
     return D
 
 
@@ -2069,7 +2073,7 @@ TIMELESS_FROM = '2026-12-19'
 TIMELESS_COUNT = (7, 10)
 TIMELESS_TOPICS = ('hist', 'how', 'big', 'story', 'nature', 'words')
 TL_MIN_TOPICS = 4
-TL_FIELDS = {'key', 'tp', 'sh', 't', 'hook', 'b', 'take', 'see', 's', 'go', 'ask', 'v', 'rl', 'xp'}  # xp: the expert layer, required from XP_ALL_FROM
+TL_FIELDS = {'key', 'tp', 'sh', 't', 'hook', 'b', 'take', 'see', 's', 'go', 'ask', 'v', 'rl', 'xp', 'ph', 'look', 'ba'}  # xp: the expert layer, required from XP_ALL_FROM
 TL_LIMITS = {'sh': (3, 16), 't': (12, 89), 'hook': (40, 109), 'b': (160, 379), 'take': (20, 150), 'ask.q': (15, 150), 'ask.a': (15, 200)}
 LIBRARY = os.path.join(ROOT, 'lib', 'timeless.json')
 KEY_RX = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
@@ -2115,8 +2119,10 @@ def timeless_card_problems(c):
         out.append('stars go only in b')
     ask = c.get('ask')
     if ask is not None:
-        if not isinstance(ask, dict) or set(ask) != {'q', 'a'}:
-            out.append('ask is {q, a}: the question, and the answer behind Show me')
+        if not isinstance(ask, dict) or set(ask) not in ({'q', 'a'}, {'q', 'a', 'o', 'i'}):
+            out.append('ask is {q, a} or {q, a, o, i} (o: 2-3 choices, i: right index)')
+        elif 'o' in ask and not (isinstance(ask.get('o'), list) and 2 <= len(ask['o']) <= 3 and all(isinstance(x, str) and x.strip() for x in ask['o']) and isinstance(ask.get('i'), int) and 0 <= ask['i'] < len(ask['o'])):
+            out.append('ask.o needs 2-3 non-empty choices and ask.i a valid integer index')
         elif not str(ask.get('q', '')).rstrip().endswith('?'):
             out.append('ask.q is a question and ends with ?')
         elif str(ask.get('a', '')).strip().lower() in b.lower():
@@ -2925,7 +2931,7 @@ def report(D):
     return False
 
 
-DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM', 'QUALITY_FROM', 'ONCE_FROM', 'TODAY_FROM')
+DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM', 'QUALITY_FROM', 'ONCE_FROM', 'TODAY_FROM', 'HOOK_FROM', 'PIC_ALL_FROM', 'GUESS_FROM')
 
 
 def apply_rules_as_of(day):
@@ -3350,6 +3356,7 @@ def check_today(D):
     wows = {f'wow:{i}' for i in range(len(d.get('wow') or []))}
     memes = {m.get('key') for m in (d.get('memes') or []) if isinstance(m, dict) and isinstance(m.get('key'), str)}
     n_news = n_mkt = n_tl = n_wow = n_meme = n_money = n_sci = n_mind = n_wv = n_poem = 0
+    wv_tps = set()
     for ref in td:
         if ref in wows:
             n_wow += 1
@@ -3369,6 +3376,7 @@ def check_today(D):
             elif k == 'lessons':
                 if tp in ('wis', 'veda'):
                     n_wv += 1
+                    wv_tps.add(tp)
                 elif tp in MONEY_SLOT:
                     n_money += 1
                 elif tp in SCI_SLOT:
@@ -3389,9 +3397,75 @@ def check_today(D):
         D.bad('today', f'needs 1 wow pick (wow:0 or wow:1; got {n_wow})')
     if n_meme != 1:
         D.bad('today', f'needs 1 meme key pick (got {n_meme})')
-    if n_money < 1 or n_sci < 1 or n_mind < 1 or n_wv < 1 or (n_poem + n_wv < 2):
-        D.bad('today', f'lessons+poem slots need 1 money ({n_money}), 1 science ({n_sci}), 1 mind ({n_mind}), 1 wis|veda and 1 poem or other wis|veda (poem={n_poem}, wv={n_wv})')
+    if n_money < 1 or n_sci < 1 or n_mind < 1 or n_wv < 1 or (n_poem == 0 and len(wv_tps) < 2) or (n_poem + n_wv < 2):
+        D.bad('today', f'lessons+poem slots need 1 money ({n_money}), 1 science ({n_sci}), 1 mind ({n_mind}), 1 wis|veda and 1 poem or the other of wis|veda (poem={n_poem}, wv={sorted(wv_tps)})')
 
+
+# ---------- R3 Hook first (20 Dec owner decision, from 2026-12-21) ----------
+HOOK_FROM = '2026-12-21'
+WIRE_OPEN = re.compile(r'^(An international|The Union|According to|Officials said|In a statement|Authorities)', re.I)
+
+
+def check_hooks(D):
+    ds = str(D.d.get('date', ''))
+    if ds < HOOK_FROM:
+        return
+    for kind in ('news', 'markets', 'world', 'lessons', 'timeless'):
+        for i, c in enumerate(D.d.get(kind) or []):
+            if not isinstance(c, dict):
+                continue
+            w = where(kind, i, c)
+            hk = str(c.get('hook') or '').strip()
+            if not hk:
+                D.bad(w, 'hook is required from ' + HOOK_FROM + ' (8-18 words, concrete opener)')
+                continue
+            nw = len(hk.split())
+            if not 8 <= nw <= 18:
+                D.bad(w, f'hook has {nw} words; must be 8 to 18 words (R3)')
+            if WIRE_OPEN.search(hk):
+                D.bad(w, f'hook uses a wire-style opener: {hk[:48]!r} (R3)')
+
+
+# ---------- R8 A picture on every lesson and timeless card (from 2026-12-21) ----------
+PIC_ALL_FROM = '2026-12-21'
+
+
+def check_pic_all(D):
+    ds = str(D.d.get('date', ''))
+    if ds < PIC_ALL_FROM:
+        return
+    for kind in ('lessons', 'timeless'):
+        for i, c in enumerate(D.d.get(kind) or []):
+            if not isinstance(c, dict):
+                continue
+            w = where(kind, i, c)
+            has_ph = isinstance(c.get('ph'), dict) and bool(c['ph'].get('u'))
+            has_v = isinstance(c.get('v'), dict) and bool(c['v'].get('k'))
+            if not (has_ph or has_v):
+                D.bad(w, 'every lesson and timeless card needs a photo (ph) or drawn diagram (v) from ' + PIC_ALL_FROM + ' (R8)')
+            see = str(c.get('see') or '').strip()
+            if len(see.split()) < 6:
+                D.bad(w, f'see caption has {len(see.split())} words; needs a teaching line of 6+ words (R8)')
+            elif see.lower() in {str(c.get('t') or '').strip().lower(), str(c.get('sh') or '').strip().lower()}:
+                D.bad(w, 'see caption repeats the title or short tag instead of teaching something (R8)')
+
+
+# ---------- R9 Guess first (from 2026-12-21) ----------
+GUESS_FROM = '2026-12-21'
+
+
+def check_guess(D):
+    ds = str(D.d.get('date', ''))
+    if ds < GUESS_FROM:
+        return
+    for i, c in enumerate(D.d.get('timeless') or []):
+        if not isinstance(c, dict) or not c.get('ask'):
+            continue
+        w = where('timeless', i, c)
+        ask = c['ask']
+        if not (isinstance(ask, dict) and isinstance(ask.get('o'), list) and 2 <= len(ask['o']) <= 3
+                and isinstance(ask.get('i'), int) and 0 <= ask['i'] < len(ask['o'])):
+            D.bad(w, 'timeless ask needs o (2-3 choices) and valid index i for Guess first from ' + GUESS_FROM + ' (R9)')
 
 
 # ---------- the Expert layer on every kind of post (Shubham, 19 Dec: "apart from the news, for other topics or lessons

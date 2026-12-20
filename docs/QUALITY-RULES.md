@@ -510,3 +510,17 @@ the morning review (section 12) judges items 3 to 6 and 8 too, after the day is 
    example is true and told fairly, and whether a Wisdom card's summary, credit, year and quote match the work.
 9. Whether a timeless card (section 4c) is true to its sources, really new (the same idea under new words passes the
    checker) and calls a legend or disputed origin disputed. The same goes for every card added to lib/timeless.json.
+
+## 13. 20 Dec 2026 upgrades (from 21 Dec) **[checked]**
+
+- **Finite Today (`TODAY_FROM = 2026-12-21`) [checked]:** `today` names exactly 12 unique picks (3 news/world, 1 markets,
+  4 lessons [money, science, mind, wis|veda], 1 poem or the other of wis|veda, 1 timeless, 1 `wow:0|1`, 1 meme key).
+- **Hook first (`HOOK_FROM = 2026-12-21`) [checked]:** every news, markets, world, lesson and timeless card carries a
+  concrete `hook` of 8 to 18 words with no wire-style opener.
+- **Picture on every lesson & timeless card (`PIC_ALL_FROM = 2026-12-21`) [checked]:** every lesson and timeless card
+  carries a photo (`ph`) or diagram (`v`) and a teaching `see` line of at least 6 words.
+- **Guess first (`GUESS_FROM = 2026-12-21`) [checked]:** lesson quizzes offer 2 to 3 choices (one right); timeless `ask`
+  cards carry `o` (2 to 3 choices) and `i` (right index).
+- **No unread counts, no reading ring, varied adjacent looks, one card design, World folded into News:** enforced in the
+  app and verified by `feel_check.mjs`.
+

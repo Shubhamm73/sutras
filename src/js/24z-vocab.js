@@ -4,3 +4,5 @@ globalThis.DR_VOCAB=()=>({cardFields:Object.keys(san({})),scenes:Object.keys(SC)
 globalThis.DR_PICTURE=p=>{prep(p);return mainArt(p)};
 /* For you's order as paced (24yhp-pace.js), for the feel check and local tests: [id, hard news, sombre, carried] */
 globalThis.DR_PACE=()=>(LIST||[]).map(p=>[p.id,paceHard(p),paceHeavy(p),CY.has(p.id)]);
+/* Card look names on For you (24ym-mockup.js), for checking no two adjacent cards share a look */
+globalThis.DR_LOOKS=()=>[...document.querySelectorAll('.feedin > article.post.mkc')].map(e=>e.dataset.look||'');

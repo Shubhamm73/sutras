@@ -116,3 +116,31 @@ html.fy .hdr .rit{display:none}
 .mkbft .mkbf{margin:0;flex:1 1 180px;min-width:0}
 .mkbs .mkbft .bsr.mkbr{display:inline-flex;width:auto;margin:0;padding:6px 12px;border:1px solid #9aa5ff55;border-radius:999px;flex:none}
 .mkbs .mkbft .bsr.mkbr b{font-size:13px;font-weight:700;color:#9aa5ff;white-space:nowrap}
+/* R9 Guess first */
+.gfw .gft{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);margin-bottom:6px}
+.gfos{display:grid;gap:8px;margin-top:12px}
+.gfo{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;padding:10px 12px;border:1px solid #2f3336;border-radius:12px;background:#ffffff08;color:#e7e9ea;font:500 14.5px/20px var(--xf);cursor:pointer;transition:border-color .15s,background .15s,opacity .15s}
+.gfo i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:99px;background:#ffffff14;font-style:normal;font-size:11px;font-weight:800;color:var(--ac)}
+.gfo:hover:not(:disabled){border-color:var(--ac);background:#ffffff10}
+.gfo.ok{border-color:#00ba7c;background:#00ba7c22;color:#e7fff5}.gfo.ok i{background:#00ba7c;color:#000}
+.gfo.bad{border-color:#f4212e;background:#f4212e22;color:#ffe7e9}.gfo.bad i{background:#f4212e;color:#fff}
+.gfo.dim{opacity:.55}
+.gfk{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid #2f3336}
+.gfk .gfl,.gfk .gfd{font-size:13px;color:#8b98a5;margin-right:auto}
+.gfk button{min-height:32px;padding:0 12px;border-radius:99px;border:1px solid #2f3336;background:#ffffff0a;color:#e7e9ea;font:700 12.5px var(--xf);cursor:pointer}
+.gfk button[data-gk="1"]{border-color:#00ba7c88;color:#6ef0c2}
+/* R7 steps & before/after card looks */
+.post.mkc .mkst{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:6px}
+.post.mkc .mkst li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid #2f3336;border-radius:12px;background:#ffffff06;font-size:14px;line-height:19px;color:#e7e9ea}
+.post.mkc .mkst i{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:99px;background:color-mix(in srgb,var(--ac) 20%,transparent);color:var(--ac);font-style:normal;font-size:11px;font-weight:800}
+.post.mkc .mkba{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px}
+.post.mkc .mkba>div{border:1px solid #2f3336;border-radius:12px;padding:10px 11px;background:#ffffff06;min-width:0}
+.post.mkc .mkba .b{border-left:3px solid #f4212e}.post.mkc .mkba .a{border-left:3px solid #00ba7c}
+.post.mkc .mkba b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8b98a5;margin-bottom:4px}
+.post.mkc .mkba .b b{color:#ff8a90}.post.mkc .mkba .a b{color:#5fe0b5}
+.post.mkc .mkba span{font-size:14px;line-height:19px;color:#e7e9ea}
+@media (max-width:460px){.post.mkc .mkba{grid-template-columns:1fr}}
+/* R10 Search results drawn as mkc cards */
+.sxbody article.post.mkc.sxr-row{width:100%;text-align:left;border-radius:0;cursor:pointer}
+.sxbody article.post.mkc.sxr-row .sxr-w{display:inline-flex;align-items:center;gap:4px;margin-bottom:4px;font-size:12px;color:#8b98a5}
+.sxbody article.post.mkc.sxr-row .mdh{display:none}

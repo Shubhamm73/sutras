@@ -45,7 +45,17 @@ const tselB=()=>{const l=tlimGet();return `<div class="tsel" role="group" aria-l
     if(j<0)break;const [q]=ord.splice(j,1);ord.splice(i,0,q);XSET.add(q.id);run=0}}
   idx.forEach((i,k)=>{r.list[i]=ord[k]})}
  const lim=tlimGet();TLIM.cut=0;TLIM.n=0;
- if(lim){let s=0;const out=[];for(const p of r.list){const c=cardSecs(p);if(out.length&&s+c>lim*60)break;out.push(p);s+=c}
+ if(lim){
+  if(lim===20&&(typeof FF=='undefined'||FF==='all')){
+   let curS=r.list.reduce((a,p)=>a+cardSecs(p),0);
+   if(curS<lim*60){
+    const have=new Set(r.list.map(p=>p.id)),extra=[...((r.Lx&&r.Lx.td)||[]),...((typeof TL!='undefined'&&TL.c)||[])].filter(p=>p&&!have.has(p.id)&&unread(p)&&!hid[p.id]&&(!p.tp||mixOf(p.tp)!='off'));
+    const cyAt=r.list.findIndex(p=>CY.has(p.id)),ins=cyAt<0?r.list.length:cyAt,added=[];
+    for(const p of extra){if(curS>=lim*60)break;have.add(p.id);added.push(prep(p));curS+=cardSecs(p)}
+    if(added.length)r.list.splice(ins,0,...added);
+   }
+  }
+  let s=0;const out=[];for(const p of r.list){const c=cardSecs(p);if(out.length&&s+c>lim*60)break;out.push(p);s+=c}
   if(out.length<r.list.length){TLIM.cut=lim;TLIM.n=out.length;r.list=out;r.seenL=[]}}
  r.head=(r.head||'')+tselB();return r}}
 dev.addEventListener('click',e=>{const b=e.target.closest('[data-tlim]');if(!b)return;e.stopPropagation();const v=+b.dataset.tlim||0;tlimSet(v);buzz(6);render(true)},true);

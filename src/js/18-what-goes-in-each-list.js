@@ -115,20 +115,30 @@ function compose(){const Lx=lists(),{m,all,news,mk,learn}=Lx;const f=state.f=='w
  else{
   CY.clear();
   const td=state.data.date||today(),tdi=new Set(Lx.td.map(p=>p.id)),isHid=p=>typeof hid!='undefined'&&!!hid[p.id];
-  const todayList=pickToday12(Lx),used=new Set(todayList.map(p=>p.id));
-  list=[...todayList];
-  /* R2: at most 3 older cards — due reviews first (even if marked read), then oldest unread lessons/poems */
-  const due=Object.entries(rev).filter(([id,r])=>r&&r.due<=td&&m.has(id)&&!used.has(id)).map(([id,r])=>({p:prep({...m.get(id),_rev:1}),due:r.due}))
-   .filter(x=>!isHid(x.p)).sort((a,b)=>String(a.due).localeCompare(String(b.due))||String(a.p.id).localeCompare(String(b.p.id))).map(x=>x.p);
-  const older=[];
-  for(const p of due){if(older.length>=3)break;older.push(p);used.add(p.id);CY.add(p.id)}
-  if(older.length<3){
-   const oldPool=learn.filter(p=>!tdi.has(p.id)&&!p._tl&&p.d&&p.d<td&&unread(p)&&!rev[p.id]&&!used.has(p.id)&&!isHid(p));
-   const byD={};for(const p of oldPool)(byD[p.d]=byD[p.d]||[]).push(p);
-   for(const d of Object.keys(byD).sort()){for(const p of shuf(byD[d])){if(older.length>=3)break;older.push(p);used.add(p.id);CY.add(p.id)}if(older.length>=3)break}
+  if(typeof FF!='undefined'&&FF!='all'){
+   /* R1: filter chips expose every unread card of today (and timeless/wow/memes via 24yi/24yn), never truncated to Today 12 */
+   list=shuf(Lx.td.filter(p=>unread(p)&&!isHid(p)));
+   TODAY_META.newCards=list.length;TODAY_META.wow=0;TODAY_META.meme=0;TODAY_META.newTotal=list.length;TODAY_META.rev=0;
+  }else{
+   const todayList=pickToday12(Lx),used=new Set(todayList.map(p=>p.id));
+   list=[...todayList];
+   /* R2: at most 3 older cards — due reviews first (rev[id].due <= td or seen 1/3/7/21d ago), then oldest unread lessons/poems */
+   const revDue=Object.entries(rev).filter(([id,r])=>r&&r.due<=td&&m.has(id)&&!used.has(id)).map(([id,r])=>({p:prep({...m.get(id),_rev:1}),due:r.due}))
+    .filter(x=>!isHid(x.p)).sort((a,b)=>String(a.due).localeCompare(String(b.due))||String(a.p.id).localeCompare(String(b.p.id))).map(x=>x.p);
+   const seenDates=new Set([1,3,7,21].map(n=>addDays(td,-n)));
+   const seenDue=learn.filter(p=>!tdi.has(p.id)&&!p._tl&&p.d&&p.d<td&&!rev[p.id]&&!used.has(p.id)&&!isHid(p)&&typeof seen[p.id]=='string'&&seenDates.has(seen[p.id]))
+    .sort((a,b)=>String(seen[a.id]).localeCompare(String(seen[b.id]))||String(a.id).localeCompare(String(b.id)))
+    .map(p=>prep({...p,_rev:1}));
+   const older=[],due=[...revDue,...seenDue];
+   for(const p of due){if(older.length>=3)break;if(used.has(p.id))continue;older.push(p);used.add(p.id);CY.add(p.id)}
+   if(older.length<3){
+    const oldPool=learn.filter(p=>!tdi.has(p.id)&&!p._tl&&p.d&&p.d<td&&unread(p)&&!rev[p.id]&&!used.has(p.id)&&!isHid(p));
+    const byD={};for(const p of oldPool)(byD[p.d]=byD[p.d]||[]).push(p);
+    for(const d of Object.keys(byD).sort()){for(const p of shuf(byD[d])){if(older.length>=3)break;older.push(p);used.add(p.id);CY.add(p.id)}if(older.length>=3)break}
+   }
+   list.push(...older);
+   TODAY_META.newCards=todayList.length;TODAY_META.wow=TODAY_WOW?1:0;TODAY_META.meme=TODAY_MEME?1:0;TODAY_META.newTotal=todayList.length+TODAY_META.wow+TODAY_META.meme;TODAY_META.rev=older.length;
   }
-  list.push(...older);
-  TODAY_META.newCards=todayList.length;TODAY_META.wow=TODAY_WOW?1:0;TODAY_META.meme=TODAY_MEME?1:0;TODAY_META.newTotal=todayList.length+TODAY_META.wow+TODAY_META.meme;TODAY_META.rev=older.length;
   head=listenCard()+(isSun(today())&&state.data.date>=addDays(today(),-1)?digestCard():'')+briefCard(news.filter(unread))+verseCard()}
  return {head,list,seenL,Lx}}
 function archHead(all){const days=[...new Set([state.data.date,...state.index.map(x=>x.date)].filter(Boolean))].sort().reverse();

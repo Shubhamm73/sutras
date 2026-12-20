@@ -1918,3 +1918,28 @@ reads about 135 words a minute plus a short pause between parts (16 Dec: 573 wor
 - Spoken, not read: short sentences, warm and calm, no "breaking", no exclamation marks in grim news. The
   one-fact-one-place rule (section 5.2) does not apply here, since this is the cards read aloud.
 
+## 8. 20 Dec 2026 upgrades (from 21 Dec, checked where marked)
+
+- **`today` (R1, required from 2026-12-21, `TODAY_FROM`, checked):** top-level list of exactly 12 unique picks for For you:
+  3 `news`/`world` keys, 1 `markets` key, 4 `lessons` keys (1 money: `micro|macro|money|fin`, 1 science:
+  `phys|chem|envs|mnat|anim|how|math|stat|cs|ml|ai|bio`, 1 mind: `psych|pers|game|ethics|philo|grit|hist|big|story|nature|words|power`,
+  1 `wis` or `veda`), 1 `poems` key (or the other of `wis`/`veda`), 1 `timeless` key, 1 `wow:0` or `wow:1`, and 1 `memes` key.
+  Everything else stays reachable via Explore shelves, filter chips and Search.
+- **Review carry cap (R2, app only):** at most 3 older cards follow Today under `Back for review` (no count): due reviews first
+  (`rev` on 1, 3, 7 and 21 days, or lessons/poems first seen 1, 3, 7 or 21 days ago), then oldest unread lessons/poems.
+- **Hook first (R3, required from 2026-12-21, `HOOK_FROM`, checked):** cards on `news`, `markets`, `world`, `lessons` and
+  `timeless` lead with `hook`: 8 to 18 words, concrete, no wire-style openers (`An international`, `The Union`,
+  `According to`, `Officials said`, `In a statement`, `Authorities`).
+- **No unread counts or rings (R4, app only):** Explore shelves show `New today` or blank; the header reading ring is removed.
+- **`look` and `ba` (R7, optional):** `look` names one of `pic`, `num`, `q`, `quote`, `steps`, `ba`; `ba` is
+  `{b: [label, text], a: [label, text]}`. For you avoids placing two adjacent cards with the same `data-look`.
+- **Picture on every lesson & timeless card (R8, required from 2026-12-21, `PIC_ALL_FROM`, checked):** every lesson and
+  timeless card carries `ph` or a valid `v` diagram, plus a teaching `see` line of 6+ words (never equal to `t` or `sh`).
+- **Guess first (R9, required from 2026-12-21, `GUESS_FROM`, checked):** lessons' `q.o` holds 2 to 3 choices (3 to 4 before
+  21 Dec). Timeless `ask` adds `o` (2 to 3 choices) and `i` (right index); legacy `{q, a}` cards keep a Show me fallback.
+  Guesses persist on device in `dr_guess` (synced as `ids`).
+- **One card design everywhere (R10, app only):** `mkCard` renders in For you, Explore, Shelves, History, You and Search.
+- **Retire World now (R15, app only):** `d.world` stays parsed in day files for history compatibility, while `grpOf`,
+  News, Search and Explore fold `world` into `News`. No `World now` tile is drawn.
+
+
