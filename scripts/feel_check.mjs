@@ -566,6 +566,13 @@ for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'table
   else if (pc.l >= 2) { if (pc.r) problems.push(`finish ${name}: For you shows three hard-news cards in a row ${pc.r} time(s)`); if (pc.g) problems.push(`finish ${name}: hard news follows a sombre story ${pc.g} time(s)`); }
   { const fc = await E(async () => { const t = document.querySelector('.feedin .lcard [data-ftog="chips"]'); const r0 = document.querySelector('.ffc'); if (t && r0 && r0.hidden) { t.click(); await new Promise(z => setTimeout(z, 250)); } const r = document.querySelector('.ffc'); if (!r) return null; const R = r.getBoundingClientRect(); return {over: r.scrollWidth - r.clientWidth, cut: [...r.children].filter(b => { const x = b.getBoundingClientRect(); return x.left < R.left - 1 || x.right > R.right + 1; }).map(b => b.textContent)}; });
     if (fc && (fc.over > 1 || fc.cut.length)) problems.push(`finish ${name}: the For you chips scroll sideways or cut ${fc.cut.join(', ') || 'a chip'} short`); }
+  /* tablet and laptop: the side menu stays put while the feed scrolls (his ask, 20 Dec night), and fits the screen */
+  { const sd = await E(async () => { const s = document.querySelector('.side'); if (!s || getComputedStyle(s).display === 'none' || !s.offsetWidth) return null;
+      const y0 = scrollY; scrollTo(0, 2400); await new Promise(r => setTimeout(r, 400)); const R = s.getBoundingClientRect(), moved = scrollY - y0;
+      const out = {top: Math.round(R.top), bottom: Math.round(R.bottom), vh: innerHeight, moved}; scrollTo(0, y0); await new Promise(r => setTimeout(r, 300)); return out; });
+    if (sd && sd.moved > 200) { if (Math.abs(sd.top) > 1) problems.push(`finish ${name}: the side menu scrolled with the feed (its top at ${sd.top} px after scrolling down)`);
+      if (sd.bottom > sd.vh + 1) problems.push(`finish ${name}: the side menu runs past the bottom of the screen (${sd.bottom} of ${sd.vh} px)`); }
+    else if (sd) console.log(`NOTE ${name}: the feed was too short to test the side menu while scrolling`); }
   if (!(await E(() => !!document.querySelector('.feedin .half [data-half]')))) problems.push(`finish ${name}: a story left half-read does not come back under Pick up where you left off`);
   else { await S('pick-up'); await E(() => document.querySelector('.feedin .half [data-half]').click()); await wait(900);
     const hs = await E(() => ({open: (document.querySelector('.dp.open') || {}).dataset?.id || '', y: (document.querySelector('.dp.open .dbody') || {}).scrollTop || 0}));

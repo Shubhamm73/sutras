@@ -2515,6 +2515,11 @@ html.lt body .fexpd button.on{background:#0f1419;border-color:#0f1419;color:#fff
 .post.mkc .acts.mka .act.dd{color:#e7e9ea}
 .lcard.mkt .lmeta{min-width:0}
 .lcard.mkt .ltb[data-ftog="tsel"]:not(:has(span)){padding:0;justify-content:center;width:34px}
+/* the side menu on tablet and laptop stays where it is while the feed scrolls (his ask, 20 Dec night: "it should not scroll
+   up, it should stay in their position"); 19-x-look.css had set it back to position:relative, so it rode up with the posts.
+   A menu taller than the screen (the laptop's Today's outline) scrolls inside itself, never the page under it. */
+.vtb .side,.vlp .side{position:sticky;top:0;height:100vh;height:100dvh;align-self:flex-start;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.vtb .side::-webkit-scrollbar,.vlp .side::-webkit-scrollbar{display:none}
 /* light mode, by hand: pictures, charts, story overlay, and all cards render light with >=4.5:1 text contrast */
 html.lt svg:not(.md.kit svg) :is([fill="#fff"],[fill="#ffffff"],[fill="#e7e9ea"],[fill="#eef2f8"]){fill:#0f1419}
 html.lt svg:not(.md.kit svg) :is([stroke="#fff"],[stroke="#ffffff"]){stroke:#0f1419}
