@@ -46,7 +46,8 @@ function weekIdeas(){const since=Date.now()-7*864e5,P=kmRead(since);if(!P.length
  const ser=P.filter(p=>p.arc).map(p=>{const parts=arcParts(p),last=parts[parts.length-1];return last&&last.arc.i<last.arc.of&&last.arc.next?last:null}).filter(Boolean)[0];
  return `<div class="wki"><small>Your week in ideas</small><p><b>${P.length}</b> ${P.length==1?'idea':'ideas'}${w?`, <b>${w}</b> ${w==1?'trail':'trails'} followed`:''}, and how they link. No scores.</p>${kmSVG(P,since,1)}
  ${cl?`<div class="wkc2"><small>One line to carry</small><p>${esc(cl)}</p></div>`:''}${ser?`<p class="wks2">Next in “${esc(ser.arc.n)}”: ${esc(ser.arc.next)}</p>`:''}<button type="button" class="wkg2" data-ymap="1">Open your map ›</button></div>`}
-{const _d=digestCard;digestCard=function(inArch){const h=_d(inArch);if(!h)return h;const b=weekIdeas();return b?h.replace('<p class="wkr">',()=>b+'<p class="wkr">'):h}}
+{const _d=digestCard;digestCard=function(inArch){const h=_d(inArch);if(!h||!inArch)return h;const b=weekIdeas();return b?h.replace('<p class="wkr">',()=>b+'<p class="wkr">'):h}}
+dev.addEventListener('click',e=>{const b=e.target.closest('[data-wkfull]');if(!b)return;e.stopPropagation();if(state.det)closeP();setF('archive','week')},true);
 dev.addEventListener('click',e=>{const b=e.target.closest('[data-ymap]');if(!b)return;e.stopPropagation();if(state.det)closeP();state.yt='map';if(state.f=='you')render();else setF('you')},true);
 
 /* ---- share as a picture: drawn on the phone, no screenshot clutter, with a link back ---- */

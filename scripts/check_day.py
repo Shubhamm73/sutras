@@ -3474,6 +3474,15 @@ def check_guess(D):
         if not (isinstance(ask, dict) and isinstance(ask.get('o'), list) and 2 <= len(ask['o']) <= 3
                 and isinstance(ask.get('i'), int) and 0 <= ask['i'] < len(ask['o'])):
             D.bad(w, 'timeless ask needs o (2-3 choices) and valid index i for Guess first from ' + GUESS_FROM + ' (R9)')
+    # a Guess first card shows its question alone above the choices, so it is a whole question that ends in "?", never a
+    # sentence stem to finish ("Occam's razor favours...", 20 Dec night: it read as cut off on For you)
+    for kind, key in (('lessons', 'q'), ('timeless', 'ask')):
+        for i, c in enumerate(D.d.get(kind) or []):
+            if not isinstance(c, dict) or not isinstance(c.get(key), dict):
+                continue
+            q = str(c[key].get('q', '')).strip()
+            if q and (not q.endswith('?') or q.endswith(('...', '\u2026')) or len(q) < 12):
+                D.bad(where(kind, i, c), f'{key}.q must be a whole question ending in "?", not a stem to finish ({q[:60]!r}), from {GUESS_FROM} (R9)')
 
 
 # ---------- R13 Markets now 5 indices (from 2026-12-21) ----------

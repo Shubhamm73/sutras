@@ -530,7 +530,8 @@ each Expert table against rl.x and xp and take out any figure the words already 
   ("An international", "The Union", "According to", "Officials said", "In a statement", "Authorities").
 - Picture on every lesson & timeless card (PIC_ALL_FROM): ph or a valid v chart, plus a teaching see line of 6+ words.
 - Guess first (GUESS_FROM): 2 to 3 choices on lesson q.o (one right); add o (2 to 3 choices) and i (right index) on every
-  timeless ask card.
+  timeless ask card. Write q.q and ask.q as a whole question ending in "?" ("Which explanation does Occam's razor
+  favour?"), never a stem to finish ("Occam's razor favours..."): the card shows the question alone above its choices.
 - Optional look (pic|num|q|quote|steps|ba) and ba ({b:[l,t],a:[l,t]}) to vary adjacent card looks.
 - mkt (MKT_FROM): top-level list of 5 verified index rows {l, v, ch} covering Sensex, Nifty 50, Gold, Brent and USD/INR.
 - one (ONE_FROM): top-level {t, b (10 to 60 words), see (20 to 120 chars), from (today card key), optional v}.
@@ -543,6 +544,11 @@ each Expert table against rl.x and xp and take out any figure the words already 
 - you (YOU_FROM): on every news and markets card, 5 to 25 words naming a concrete India daily-life impact (prices, fuel,
   rupee, EMI, jobs, taxes, bills, Nifty, etc.); no vague filler ("could impact markets", "may affect investors", etc.).
 - frames (FRAMES_FROM): on every how lesson or timeless card (tp == "how"), 4 distinct 14 to 100 char step captions.
+- How For you shows the day (app, nothing to write): only the briefing row and the Morning stories strip sit above the
+  first card; one is the first card; the Sunday card, Daily recall and Make a call stand between later cards (DATA-SPEC
+  3.4). So the first card of today must be worth the reader's first glance: one's t and b are plain, short and concrete.
+- A correction or redo of a day already live: scripts/import_day.py gives it a later updated by itself, so phones that
+  opened the earlier copy pick up the new one; never set updated back to the old time.
 5d. Wait, what? (DATA-SPEC 3.9), from 20 Dec: wow [{t, why, s: ["Source", "https://..."], k}] with 1 or 2 facts: t 60 to 220 characters, why 40 to 240, each from its own page read today, k only when it belongs to a card of the day, and no figure a card already gives.
 6. The listen script (DATA-SPEC section 12), the spoken briefing: 5 to 6 minutes when read, which is about 650 to 760 words of say in all (the voice reads about 135 words a minute). Hinglish, Hindi in Devanagari with English words in Roman letters, chapters in order, every figure taken from the card it reads. Give each news story 2 to 4 sentences, markets about a minute, one takeaway for each of the 5 lessons the briefing covers (see "Spoken briefing" in the rule list), the poem's lines and what they mean, and the verse's meaning and how to use it today. The checker rejects a script that would run under about 5 minutes or over about 6; it estimates the time from the word count and the number of parts, so its verdict is the one that counts, and a plain word count of 650 to 760 keeps you safely inside it.
 7. date is today, updated is now in IST with +05:30, note is one line under 200 characters.

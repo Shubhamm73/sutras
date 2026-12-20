@@ -94,6 +94,21 @@ def main(argv):
             fail(f'{ds} is not newer than the newest published day {newest}')
         if not (today - timedelta(days=1) <= dd <= today):
             fail(f'{ds} is not today or yesterday in India ({today})')
+    if (redo or correct) and os.path.exists(out):
+        # a correction or a redo always carries a later `updated` than the copy it replaces, still on its own day, so a
+        # phone that opened the earlier copy of today takes the new one when the network brings it (app: 25-start, __drNet)
+        prev = json.load(open(out, encoding='utf-8')).get('updated', '')
+        end = datetime(dd.year, dd.month, dd.day, 23, 59, 59, tzinfo=IST)
+        now = datetime.now(IST).replace(microsecond=0)
+        cand = min(now, end)
+        try:
+            pv = datetime.fromisoformat(prev)
+            if cand <= pv:
+                cand = min(pv + timedelta(seconds=1), end)
+        except ValueError:
+            pass
+        if str(d.get('updated', '')) <= cand.isoformat():
+            d['updated'] = cand.isoformat()
     text = compact(d)
     D = check_day.check(out, text)
     if not check_day.report(D):

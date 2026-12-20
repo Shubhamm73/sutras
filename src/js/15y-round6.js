@@ -145,6 +145,13 @@ function weekPack(D){
  return {ideas,qs}}
 function digestCard(inArch){const D=weekDays();if(!D.length)return '';const st=weekStory(D),sx=weekIndex(D,'Sensex'),[vp]=weekVerse();
  const W=weekDots(),k=W.filter(x=>x.on).length,pack=weekPack(D);let mk='';
+ /* on For you the Sunday card is short (his ask, 20 Dec: "a whole pile of things, then the post started"): the biggest story,
+    3 ideas to keep and one line; the whole week (chart, verse, recall questions, your numbers, the map) opens from it */
+ if(!inArch){const sid0=st?st.last.id:'';
+  const ideas0=pack.ideas.length?`<ul class="wkis">${pack.ideas.map(p=>`<li><button type="button" data-go="${esc(p.id)}"><b>${esc(String(p.sh||p.idea||p.t||'').replace(/\*/g,''))}</b><span>${esc(unmk(p.take||p.hook||''))}</span></button></li>`).join('')}</ul>`:'';
+  return `<section class="wkd-card wkd-s" data-id="cover"><small>Sunday · your week</small><h3>The week in Sutras</h3>
+ ${st?`<button class="wks" data-go="${esc(sid0)}"><small>Biggest story${st.n>1?` · followed on ${st.n} days`:''}</small><b>${esc(st.last.c.t)}</b></button>`:''}
+ ${ideas0?`<div class="wkp"><small>3 ideas to keep</small>${ideas0}</div>`:''}<div class="wkft"><p class="wkr">You read on ${k} of 7 days this week.</p><button type="button" class="wkfull" data-wkfull="1">The whole week ›</button></div></section>`}
  if(sx.length>=2){const a=sx[0],b=sx[sx.length-1],ch=(b.v-a.v)/a.v*100;mk=`<div class="wkm"><div class="wkh"><b>Sensex</b><span class="${Math.abs(ch)<0.005?'':ch>=0?'up':'dn'}">${Math.abs(ch)<0.005?'Flat':(ch>=0?'+':'−')+Math.abs(ch).toFixed(2)+'%'} this week</span></div>${lineSVG(sx)}<p>Last close in each day’s feed: ${esc(fmtN(a.v,a.dec))} (${esc(dayName(a.d))}) to ${esc(fmtN(b.v,b.dec))} (${esc(dayName(b.d))})</p></div>`}
  const sid=st?st.last.id:'';
  const ideasH=pack.ideas.length?`<div class="wkp"><small>3 ideas to keep</small><ul class="wkis">${pack.ideas.map(p=>`<li><button type="button" data-go="${esc(p.id)}"><b>${esc(String(p.sh||p.idea||p.t||'').replace(/\*/g,''))}</b><span>${esc(unmk(p.take||p.hook||''))}</span></button></li>`).join('')}</ul></div>`:'';

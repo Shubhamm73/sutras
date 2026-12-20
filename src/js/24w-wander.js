@@ -31,7 +31,9 @@ function wAuto(p,skip){const w=wW([p.t,p.idea,p.sh].filter(Boolean).join(' '));i
  for(const c of wCands()){if(skip.has(c.k))continue;let n=0;for(const x of w)if(c.w.has(x))n++;if(!n)continue;const s=n*2+(c.tp==p.tp?1:0)+(c.d!==p.d?.5:0);if(s>=3)R.push([c.k,s])}
  return R.sort((a,b)=>b[1]-a[1]||String(a[0]).localeCompare(String(b[0]))).slice(0,6).map(x=>x[0])}
 function wItems(p){if(!p)return [];if(WX.bk!==byKey){const n=Object.keys(byKey).length;WX.bk=byKey;WX.cw=null;if(n!==WX.bn){WX.bn=n;WX.c.clear()}}const id=daySeed()+'|'+p.id+'|'+(WX.h?1:0);if(WX.c.has(id))return WX.c.get(id);
- const out=[],skip=new Set([p.key,p.id].filter(Boolean)),add=(k,w)=>{if(!k||skip.has(k)||out.length>=3)return;const n=wNode(k);if(!n||n.id===p.id)return;skip.add(k);out.push({...n,w:w||''})};
+ const out=[],skip=new Set([p.key,p.id].filter(Boolean)),add=(k,w)=>{if(!k||skip.has(k)||out.length>=3)return;const n=wNode(k);if(!n||n.id===p.id)return;skip.add(k);
+  /* two ideas can share a short name ("Attention" the lesson and "Attention" the timeless card): one chip per name */
+  const lb=String(wLabel(n)).trim().toLowerCase();if(out.some(o=>o.id===n.id||String(wLabel(o)).trim().toLowerCase()===lb))return;out.push({...n,w:w||''})};
  (p.go||[]).forEach(g=>add(g.to,g.w));LINKS(p).forEach(l=>add(l.to,l.r));
  if(p.ref)add(p.ref,'The idea this one builds on');if(p.fu&&p.fu.k)add(p.fu.k,'How this story began');
  if(out.length<3)wAuto(p,skip).forEach(k=>add(k,''));

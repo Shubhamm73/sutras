@@ -16,18 +16,20 @@ function drWordItems(allWords,seed){
   out.push({kind:'word',id:'word:'+slug,t:w.t||slug,o,a:rot,ans:w.m+(w.e?' — '+w.e:'')});
  }
  return out}
+/* cards already on For you today (today's posts and the ones back for review) never show again as a recall question */
+let DR_EX=new Set();
 function drPick(){
  const st=drLoad();if(st.skip)return [];
  const td=today(),m=known(),seenDates=new Set([1,3,7,21].map(n=>addDays(td,-n))),seed=daySeed();
  const doneSet=new Set(st.done);
  const cands=[];
  for(const [id,r] of Object.entries(rev)){
-  if(!r||r.due>td||doneSet.has(id))continue;
+  if(!r||r.due>td||doneSet.has(id)||DR_EX.has(id))continue;
   const p=m.get(id);if(p&&typeof qDataOf=='function'&&qDataOf(p))cands.push({kind:'card',id,p,pri:0});
  }
  for(const [id,d] of Object.entries(seen)){
   const ds=typeof d=='number'?ymd(new Date(d)):typeof d=='string'?d:'';
-  if(!ds||!seenDates.has(ds)||doneSet.has(id)||cands.some(c=>c.id===id))continue;
+  if(!ds||!seenDates.has(ds)||doneSet.has(id)||DR_EX.has(id)||cands.some(c=>c.id===id))continue;
   const p=m.get(id);if(p&&typeof qDataOf=='function'&&qDataOf(p))cands.push({kind:'card',id,p,pri:1});
  }
  const wordsRaw=ls.get('dr_words',{}),wEntries=wordsRaw&&typeof wordsRaw=='object'?Object.entries(wordsRaw).filter(([k,v])=>v&&v.m&&!doneSet.has('word:'+k)):[];
@@ -45,7 +47,7 @@ function drHTML(){
  }).join('');
  return `<section class="drec" aria-label="Daily recall"><div class="drech"><b>${aic('spark')}<span>Daily recall</span></b><button type="button" class="drecsk" data-drskip="1">Skip for today</button></div><p class="drecs">Quick check from earlier days. Answer what you know; skip the rest.</p><div class="drecl">${body}</div></section>`}
 {const _c=compose;compose=function(){const r=_c.apply(this,arguments);if(!r||state.f!=='all'||(typeof FF!='undefined'&&FF!=='all')||typeof r.head!='string')return r;
- const d=drHTML();if(d)r.head+=d;return r}}
+ DR_EX=new Set((r.list||[]).map(p=>p&&p.id));const d=drHTML();if(d)r.head+=d;return r}}
 dev.addEventListener('click',e=>{
  const sk=e.target.closest('[data-drskip]');
  if(sk){e.stopPropagation();e.preventDefault();const st=drLoad();st.skip=true;drSave(st);const box=sk.closest('.drec');if(box)box.remove();buzz(6);return}
