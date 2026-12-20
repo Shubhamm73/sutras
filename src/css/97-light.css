@@ -7,7 +7,7 @@ html.lt svg:not(.md.kit svg) [stop-color="#000"]{stop-color:#ffffff}
 html.lt figure.md,html.lt body figure.md.line{background:#f6f8fa;color:#0f1419;box-shadow:0 0 0 1px #0f141918}
 html.lt figure.md .fx{opacity:.06}
 html.lt .viz{background:#f6f8fa;color:#0f1419}
-html.lt .viz .ts{opacity:.86}
+html.lt .viz .ts,html.lt figure.md .ts,html.lt svg .ts{fill:#3f4d59;opacity:1}
 html.lt .cine,html.lt .lbx{background:#ffffff;color:#0f1419}
 html.lt .cine .cbars i{background:#0f141926}
 html.lt .cine .cbars i b{background:#0f1419}

@@ -6,7 +6,7 @@ const longDay=s=>{const d=new Date(s+'T12:00:00');return isNaN(d)?s:d.toLocaleDa
 const shortWk=s=>{const d=new Date(s+'T12:00:00');return isNaN(d)?s:d.toLocaleDateString('en-GB',{weekday:'long'})};
 const whenOf=p=>CY.has(p.id)?'From '+cyDay(p.d):p._k=='poems'?'Sit with this':p._tl?'Timeless':p.d&&p.d!==state.data.date?dayName(p.d):p.when?String(p.when).split(',')[0]:stale()?dayName(state.data.date):'Today';
 function partsOf(p){const dt=p.dt||{};return 1+(dt.d?1:0)+(dt.e?1:0)+(dt.m?1:0)+(dt.n?1:0)+(dt.w||p.why||p.take?1:0)+(p._k=='lessons'||LINKS(p).length?1:0)+(p.sides?1:0)+(p.arc?1:0)}
-function post(p,i){const t=TOP[p._k]||TOP.news,nL=LINKS(p).length;
+function post(p,i){if(typeof mkCard=='function')return '<article class="post"></article>';const t=TOP[p._k]||TOP.news,nL=LINKS(p).length;
  const tag=p._rev?'Review':p._k=='lessons'?subjOf(p):(p.sh||'');
  let body;
  if(p._k=='poems')body=`<div class="pq">${(p.lines||[]).map(esc).join('<br>')}<cite>${esc(String(p.by||'').split(',')[0])}</cite></div>`;

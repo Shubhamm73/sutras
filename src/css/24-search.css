@@ -99,5 +99,7 @@ mark.sxr{background:none;color:var(--rlx);font-weight:650}
 .rail .sres .sxh{font-size:18px;padding:12px 16px 4px}
 /* the search icon in the top bar shows on phone and tablet; on a laptop the right column has the box */
 .vlp .hb.sxo{display:none}
+.sxmore{display:block;width:calc(100% - 32px);margin:14px 16px 20px;min-height:42px;border-radius:999px;border:1px solid var(--xl);background:transparent;color:var(--xt);font:700 14px var(--xf);cursor:pointer}
+.sxmore:active{background:#ffffff12}
 /* reduced motion: no slides or stagger */
 @media (prefers-reduced-motion:reduce){.sx *,.sx{animation:none!important}.sxln{transition:none}}

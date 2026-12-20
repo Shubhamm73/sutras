@@ -54,15 +54,18 @@ function sxExpand(q){const n=sxN(q).trim(),ws=n.split(/\s+/).filter(Boolean),ex=
   if(terms.some(t=>t===n||ws.some(w=>t===w||t===w.replace(/s$/,'')||(w.length>2&&t.startsWith(w)&&!t.includes(' ')))))terms.forEach(t=>{if(!ex.has(t)&&t!==n)rel.add(t)})}
  return {n,ex:[...ex],rel:[...rel]}}
 function sxRun(q){const {n,ex,rel}=sxExpand(q);if(!ex.length)return {r:[],ex,rel,on:[]};const on=rel.filter(t=>!SX.off[t]);
+ const idx=sxIndex(),offK=Object.keys(SX.off).filter(k=>SX.off[k]).sort().join(','),ck=SX.idxN+'|'+n+'|'+offK;
+ if(SX.lastK===ck&&SX.lastR)return SX.lastR;
  const exR=ex.map(w=>sxRe(w,w.length>2)),phR=ex.length>1?sxRe(n,false):null,rR=on.map(t=>[t,sxRe(t,false)]),r=[];
- for(const x of sxIndex()){let sc=0,why=null,hitEx=0;
+ for(const x of idx){let sc=0,why=null,hitEx=0;
   for(const R of exR){R.lastIndex=0;if(R.test(x.T)){sc+=6;hitEx++}else{R.lastIndex=0;if(R.test(x.B)){sc+=3;hitEx++}else{R.lastIndex=0;if(R.test(x.O)){sc+=1.5;hitEx++}}}}
   if(phR){phR.lastIndex=0;if(phR.test(x.T+' '+x.B))sc+=5}
   /* every typed word should be there; a story with only some of them ranks lower */
   if(hitEx&&hitEx<ex.length)sc*=.5;
   if(!hitEx)for(const [t,R] of rR){R.lastIndex=0;if(R.test(x.T)){sc+=2;why=why||t}else{R.lastIndex=0;if(R.test(x.B)){sc+=1;why=why||t}else{R.lastIndex=0;if(R.test(x.O)){sc+=.4;why=why||t}}}}
   if(sc)r.push({p:x.p,sc,ex:!!hitEx,why:hitEx?null:why,d:x.d})}
- r.sort((a,b)=>(b.ex-a.ex)||(b.sc-a.sc)||String(b.d).localeCompare(String(a.d)));return {r,ex,rel,on}}
+ r.sort((a,b)=>(b.ex-a.ex)||(b.sc-a.sc)||String(b.d).localeCompare(String(a.d)));
+ const res={r,ex,rel,on};SX.lastK=ck;SX.lastR=res;return res}
 /* marks the words in a piece of text: typed words one way, related words another */
 function sxMark(s,ex,rel){s=String(s||'');const hits=[];const scan=(w,k)=>{const R=sxRe(w,k==0&&w.length>2);for(const m of s.matchAll(R)){const a=m.index+m[1].length;hits.push([a,a+m[2].length,k])}};
  ex.forEach(w=>scan(w,0));rel.forEach(w=>scan(w,1));hits.sort((a,b)=>a[0]-b[0]||a[2]-b[2]);let o='',i=0;
@@ -80,9 +83,9 @@ function sxRow(x,i,ex,rel){const p=prep(x.p);
  const t=TOP[p._k]||TOP.news,tag=p._k=='lessons'?subjOf(p):(p.sh||''),title=p._k=='poems'&&!p.t?(p.lines||[])[0]||'':p.t;
  return `<button class="sxr-row" data-sid="${esc(p.id)}" style="${vars(t)};--i:${Math.min(i,10)}"><span class="av">${ic(t.ic)}</span><span class="sxr-b"><span class="sxr-m"><b>${esc(t.n)}</b><span>·</span><span>${esc(sxDay(p))}</span>${tag?`<span>·</span><span class="tg">${esc(tag)}</span>`:''}</span><span class="sxr-t">${sxMark(title,ex,rel)}</span><span class="sxr-s">${sxMark(sxSnip(p,ex,rel),ex,rel)}</span>${pre}</span></button>`}
 /* trending: the topics with the most stories in the last three days, with how many posts each has in the app */
-function sxTrend(){const idx=sxIndex(),since=addDays(state.data.date||today(),-2),out=[];
+function sxTrend(){const idx=sxIndex();if(SX.trend&&SX.trendN===SX.idxN)return SX.trend;const since=addDays(state.data.date||today(),-2),out=[];
  for(const g of SG){const R=g.slice(1).map(t=>sxRe(t,false));let n=0,rc=0;for(const x of idx){if(R.some(r=>{r.lastIndex=0;return r.test(x.T)||(r.lastIndex=0,r.test(x.B))})){n++;if(x.d>=since)rc++}}if(n)out.push({l:g[0],n,rc})}
- return out.sort((a,b)=>b.rc-a.rc||b.n-a.n).slice(0,8)}
+ SX.trend=out.sort((a,b)=>b.rc-a.rc||b.n-a.n).slice(0,8);SX.trendN=SX.idxN;return SX.trend}
 const sxTrendHTML=()=>{const T=sxTrend();return T.length?`<h4 class="sxh">Trending in your stories</h4>${T.map((t,i)=>`<button class="sxtr" data-sq="${esc(t.l)}" style="--i:${i}"><small>${i+1} · Trending</small><b>${esc(t.l)}</b><small>${t.n} ${t.n==1?'post':'posts'}</small></button>`).join('')}`:''};
 const sxRecentHTML=()=>SX.recent.length?`<div class="sxh2"><h4 class="sxh">Recent</h4><button class="sxclr" data-sclr="1">Clear all</button></div>${SX.recent.map((t,i)=>`<div class="sxrc" style="--i:${i}"><button class="sxrq" data-sq="${esc(t)}">${ic('clock')}<span>${esc(t)}</span></button><button class="sxrx" data-sdel="${esc(t)}" aria-label="Remove ${esc(t)}">${ic('xx')}</button></div>`).join('')}`:'';
 function sxSuggest(q){const n=sxN(q).trim();if(!n)return '';const {r}=sxRun(q);
@@ -94,7 +97,8 @@ function sxResults(){const {r,ex,rel,on}=sxRun(SX.q),f=(SXT.find(t=>t[0]==SX.tab
  let L=r.filter(x=>f(x.p));if(SX.tab=='Latest')L=[...L].sort((a,b)=>String(b.d).localeCompare(String(a.d))||b.sc-a.sc);
  const chips=rel.length?`<div class="sxrel" role="group" aria-label="Related topics included"><span>Also searching</span>${rel.slice(0,14).map(t=>`<button data-srel="${esc(t)}" class="${SX.off[t]?'':'on'}" aria-pressed="${!SX.off[t]}">${esc(t)}${ic(SX.off[t]?'plus':'xx')}</button>`).join('')}</div>`:'';
  const nd=new Set(L.map(x=>x.d)).size;
- const list=L.length?`<p class="sxcount">${L.length} ${L.length==1?'post':'posts'}${nd>1?` across ${nd} days`:''}</p>`+L.slice(0,80).map((x,i)=>sxRow(x,i,ex,on)).join(''):
+ const lim=SX.lim||8,more=L.length>lim?`<button type="button" class="sxmore" data-smore="${lim+8}">Show more results (${L.length-lim} left)</button>`:'';
+ const list=L.length?`<p class="sxcount">${L.length} ${L.length==1?'post':'posts'}${nd>1?` across ${nd} days`:''}</p>`+L.slice(0,lim).map((x,i)=>sxRow(x,i,ex,on)).join('')+more:
   `<div class="sxnone"><h3>No results for “${esc(SX.q)}”</h3><p>${r.length?'Nothing in this tab. Try Top, or another tab.':'Try a shorter word or a different spelling, or pick a topic below.'}</p></div>${r.length?'':sxTrendHTML()}`;
  return chips+list+(SX.loading?sxSkel(2):'')}
 /* ---- the screen ---- */
@@ -120,7 +124,7 @@ let sxLoadP=null;
 function sxLoadAll(){if(sxLoadP)return sxLoadP;const want=state.index.map(x=>x.date).filter(d=>d&&d!==state.data.date&&!state.days[d]);if(!want.length)return Promise.resolve();
  SX.loading=true;sxLoadP=(async()=>{for(let i=0;i<want.length;i+=4)await Promise.all(want.slice(i,i+4).map(loadDay));KN=known();SX.loading=false;sxLoadP=null;if(SX.open)sxDraw();if(!railRes.hidden&&rIn.value.trim())railIn2Draw()})();return sxLoadP}
 let sxPushed=false;
-function openSearch(q,how){if(state.det)closeP(true);const was=SX.open;SX.open=true;SX.tab=how&&how.tab||'Top';SX.off={};SX.q=q||'';SX.typing=!q;KN=known();sxIndex();sxLoadAll();
+function openSearch(q,how){if(state.det)closeP(true);const was=SX.open;SX.open=true;SX.tab=how&&how.tab||'Top';SX.lim=8;SX.off={};SX.q=q||'';SX.typing=!q;KN=known();sxIndex();sxLoadAll();
  sxEl.hidden=false;sxIn.value=SX.q;dev.classList.add('sxon');if(dev.dataset.v=='lp')document.documentElement.classList.add('lock');
  if(!was){sxEl.classList.remove('in');sxEl.offsetWidth;sxEl.classList.add('in');try{history.pushState({srch:1},'');sxPushed=true}catch(e){sxPushed=false}}
  sxDraw();sxBody.scrollTop=0;if(!q&&!wide())setTimeout(()=>{try{sxIn.focus({preventScroll:true})}catch(e){sxIn.focus()}},60);if(q)sxKeep(q)}
@@ -128,16 +132,17 @@ function closeSearch(silent){if(!SX.open)return;SX.open=false;sxEl.classList.add
  if(sxPushed&&!silent){sxPushed=false;try{history.back()}catch(e){}}else sxPushed=false;
  try{sxIn.blur()}catch(e){}setTimeout(()=>{if(!SX.open){sxEl.hidden=true;sxEl.classList.remove('out','in');sxBody.innerHTML=''}},RM.matches?0:260);if(wide()){rIn.value='';railRes.hidden=true}}
 function sxKeep(q){q=String(q).trim().slice(0,60);if(!q)return;SX.recent=[q,...SX.recent.filter(x=>x.toLowerCase()!=q.toLowerCase())].slice(0,8);ls.set('dr_recent',SX.recent)}
-function sxGo(q){q=String(q||'').trim();if(!q)return;SX.q=q;SX.typing=false;SX.tab='Top';SX.off={};sxIn.value=q;sxKeep(q);if(!SX.open)openSearch(q);else{sxDraw();sxBody.scrollTop=0}try{sxIn.blur()}catch(e){}}
+function sxGo(q){q=String(q||'').trim();if(!q)return;SX.q=q;SX.typing=false;SX.tab='Top';SX.lim=8;SX.off={};sxIn.value=q;sxKeep(q);if(!SX.open)openSearch(q);else{sxDraw();sxBody.scrollTop=0}try{sxIn.blur()}catch(e){}}
 let sxT=0;
-sxIn.addEventListener('input',()=>{SX.q=sxIn.value;SX.typing=true;clearTimeout(sxT);sxT=setTimeout(sxDraw,60)});
+sxIn.addEventListener('input',()=>{SX.q=sxIn.value;SX.typing=true;clearTimeout(sxT);sxT=setTimeout(sxDraw,120)});
 sxIn.addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();sxGo(sxIn.value)}else if(e.key=='Escape'){e.stopPropagation();closeSearch()}});
 sxIn.addEventListener('focus',()=>{if(SX.q){SX.typing=true;sxDraw()}});
 sxEl.addEventListener('click',e=>{const T=e.target;e.stopPropagation();
  if(T.closest('.sxc,.sxbk')){closeSearch();return}
  if(T.closest('.sxx')){SX.q='';sxIn.value='';SX.typing=true;sxDraw();sxIn.focus();return}
- const tb=T.closest('[data-stab]');if(tb){if(SX.tab==tb.dataset.stab){sxBody.scrollTo({top:0,behavior:beh()});return}SX.tab=tb.dataset.stab;buzz(8);sxTabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===tb));sxLine(true);sxBody.innerHTML=sxResults();sxBody.scrollTop=0;return}
- const rl=T.closest('[data-srel]');if(rl){const k=rl.dataset.srel;SX.off[k]=!SX.off[k];const y=sxBody.scrollTop;sxBody.innerHTML=sxResults();sxBody.scrollTop=y;sxBody.classList.add('still');setTimeout(()=>sxBody.classList.remove('still'),40);return}
+ const sm=T.closest('[data-smore]');if(sm){SX.lim=+sm.dataset.smore||16;const y=sxBody.scrollTop;sxBody.innerHTML=sxResults();sxBody.scrollTop=y;return}
+ const tb=T.closest('[data-stab]');if(tb){if(SX.tab==tb.dataset.stab){sxBody.scrollTo({top:0,behavior:beh()});return}SX.tab=tb.dataset.stab;SX.lim=8;buzz(8);sxTabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===tb));sxLine(true);sxBody.innerHTML=sxResults();sxBody.scrollTop=0;return}
+ const rl=T.closest('[data-srel]');if(rl){const k=rl.dataset.srel;SX.off[k]=!SX.off[k];SX.lim=8;const y=sxBody.scrollTop;sxBody.innerHTML=sxResults();sxBody.scrollTop=y;sxBody.classList.add('still');setTimeout(()=>sxBody.classList.remove('still'),40);return}
  const dl=T.closest('[data-sdel]');if(dl){SX.recent=SX.recent.filter(x=>x!==dl.dataset.sdel);ls.set('dr_recent',SX.recent);sxDraw();return}
  if(T.closest('[data-sclr]')){SX.recent=[];ls.set('dr_recent',[]);sxDraw();return}
  const sq=T.closest('[data-sq]');if(sq){sxGo(sq.dataset.sq);return}

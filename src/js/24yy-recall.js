@@ -26,7 +26,8 @@ function drPick(){
   const p=m.get(id);if(p&&typeof qDataOf=='function'&&qDataOf(p))cands.push({kind:'card',id,p,pri:0});
  }
  for(const [id,d] of Object.entries(seen)){
-  if(typeof d!=='string'||!seenDates.has(d)||doneSet.has(id)||cands.some(c=>c.id===id))continue;
+  const ds=typeof d=='number'?ymd(new Date(d)):typeof d=='string'?d:'';
+  if(!ds||!seenDates.has(ds)||doneSet.has(id)||cands.some(c=>c.id===id))continue;
   const p=m.get(id);if(p&&typeof qDataOf=='function'&&qDataOf(p))cands.push({kind:'card',id,p,pri:1});
  }
  const wordsRaw=ls.get('dr_words',{}),wEntries=wordsRaw&&typeof wordsRaw=='object'?Object.entries(wordsRaw).filter(([k,v])=>v&&v.m&&!doneSet.has('word:'+k)):[];

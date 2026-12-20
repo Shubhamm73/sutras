@@ -398,8 +398,8 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
       if (u.origin !== SB || u.searchParams.get('provider') !== 'google' || u.searchParams.get('redirect_to') !== BASE) problems.push(`${name}: Sign in with Google went to ${u.origin}${u.pathname} (redirect ${u.searchParams.get('redirect_to')})`); }
     for (const e of errs) problems.push(`mix ${name}: ${e}`);
     await ctx.close(); } }
-/* unread lessons, verses and poems from earlier days stay on For you under "Still unread from earlier days", each
-   marked "From 17 Dec"; no news, markets or world story carries over; one read in its story is gone after a reload */
+/* unread lessons, verses and poems from earlier days return by review (at most 3 a day) under "Back for review" with no count,
+   each marked "From 17 Dec"; no news, markets or world story carries over; one read in its story is gone after a reload */
 for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'tablet-landscape', true], [1280, 800, 'laptop', false]]) {
   const ctx = await browser.newContext({viewport: {width: W, height: H}, deviceScaleFactor: 2, hasTouch: touch, isMobile: touch && W < 600, serviceWorkers: 'block', timezoneId: 'Asia/Kolkata'});
   await ctx.addInitScript(`(()=>{const R=Date,off=new R('${NEWEST}T08:00:00+05:30').getTime()-R.now();class D extends R{constructor(...a){super(...(a.length?a:[R.now()+off]))}static now(){return R.now()+off}}window.Date=D;try{sessionStorage.setItem('dr_shuf','checks')}catch(e){}try{localStorage.setItem('dr_kn',JSON.stringify(['x']))}catch(e){}})()`);
@@ -409,10 +409,12 @@ for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'table
   const c = await E(newest => { const feed = document.querySelector('.feedin'), hd = feed && feed.querySelector('.cyhd'), A = [...(feed ? feed.querySelectorAll(':scope > article.post') : [])];
     const old = A.filter(a => { const m = /^[nm]:(\d{4}-\d\d-\d\d):/.exec(a.dataset.id); return m && m[1] !== newest; }).map(a => a.dataset.id);
     if (!hd) return {hd: false, old}; const after = A.filter(a => hd.compareDocumentPosition(a) & 4), car = after.filter(a => /^From /.test((a.querySelector('.wh') || {}).textContent || ''));
-    return {hd: true, old, n: car.length, first: car[0] && car[0].dataset.id, when: car[0] && car[0].querySelector('.wh').textContent, news: car.filter(a => /^[nmw]:/.test(a.dataset.id)).map(a => a.dataset.id)}; }, NEWEST);
+    return {hd: true, hdText: hd.textContent.trim(), old, n: car.length, first: car[0] && car[0].dataset.id, when: car[0] && car[0].querySelector('.wh').textContent, news: car.filter(a => /^[nmw]:/.test(a.dataset.id)).map(a => a.dataset.id)}; }, NEWEST);
   if (c.old.length) problems.push(`carry ${name}: news or markets from an earlier day shows on For you (${c.old.slice(0, 3).join(', ')})`);
-  if (!c.hd) problems.push(`carry ${name}: For you has no "Still unread from earlier days" run, though earlier editions have unread lessons`);
-  else { if (!c.n) problems.push(`carry ${name}: no card under "Still unread from earlier days" says which day it is from`);
+  if (!c.hd) problems.push(`carry ${name}: For you has no "Back for review" run, though earlier editions have unread lessons`);
+  else { if (!c.n) problems.push(`carry ${name}: no card under "Back for review" says which day it is from`);
+    if (c.n > 3) problems.push(`carry ${name}: For you showed ${c.n} review/carried cards (R2 cap is 3)`);
+    if (!/Back for review/.test(c.hdText) || /\d/.test(c.hdText)) problems.push(`carry ${name}: carry heading reads "${c.hdText}", expected "Back for review" with no count`);
     if (c.news.length) problems.push(`carry ${name}: a news, markets or world story carried over (${c.news.slice(0, 3).join(', ')})`);
     if (c.when && !/^From \d{1,2} [A-Z][a-z]{2}$/.test(c.when)) problems.push(`carry ${name}: the day label reads "${c.when}", not like "From 17 Dec"`);
     await E(() => document.querySelector('.cyhd').scrollIntoView({block: 'start'})); await wait(500);
@@ -478,7 +480,7 @@ for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'table
       if (!ids.length) problems.push(`home ${name}: the News chip shows nothing`); else if (ids.some(id => !/^[nw]:/.test(id))) problems.push(`home ${name}: the News chip shows a post that is not news (${ids.find(id => !/^[nw]:/.test(id))})`);
       await S('news-chip'); await wide('on the News chip'); }
     if (chips.includes('wow')) { await pick('wow'); if (!(await E(() => document.querySelectorAll('.feedin .wowc').length))) problems.push(`home ${name}: the Wait, what? chip shows no fact`); await S('wow-chip'); }
-    if (chips.includes('all')) { await pick('all'); if (!(await E(() => document.querySelectorAll('.feedin > article.post').length > 10))) problems.push(`home ${name}: All did not bring the whole feed back`); }
+    if (chips.includes('all')) { await pick('all'); const an = await E(() => document.querySelectorAll('.feedin > article.post').length); if (an < 10 || an > 15) problems.push(`home ${name}: All showed ${an} posts (expected 10-15 for finite Today)`); }
     if (!(await E(() => !!document.querySelector('.feedin > .wowc')))) problems.push(`home ${name}: today's Wait, what? fact does not show on For you`);
     const th = await E(() => { const b = document.querySelector('.feedin > .brc'); if (!b) return null; b.scrollIntoView({block: 'center'}); return b.querySelectorAll('[data-hopen]').length; });
     if (th === null) console.log(`NOTE home ${name}: no The thread box (no news card of the day links to a lesson)`);
@@ -487,13 +489,28 @@ for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'table
       if (!bk) problems.push(`home ${name}: no Back again card for a card liked four days ago`);
       else { await wait(300); await S('back-again'); await E(() => document.querySelector('.feedin > .bkc').click()); await wait(900);
         if (!(await E(() => !!document.querySelector('.dp.open')))) problems.push(`home ${name}: tapping Back again opened nothing`); else { await E(() => history.back()); await wait(700); } } }
-    const qc = await E(() => { const c = document.querySelector('.feedin .qcard'); if (!c) return null; c.scrollIntoView({block: 'center'}); return c.closest('article').querySelectorAll('.act.qz').length; });
+    const qc = await E(() => { const c = document.querySelector('.feedin > article .qcard'); if (!c) return null; c.scrollIntoView({block: 'center'}); const ar = c.closest('article'); return {dup: ar ? ar.querySelectorAll('.act.qz').length : 0, hasGf: !!c.querySelector('.gfo[data-gf]')}; });
     if (qc === null) console.log(`NOTE home ${name}: no question card`);
-    else { if (qc) problems.push(`home ${name}: a question card has two Show me buttons`); await wait(300);
-      await E(() => document.querySelector('.feedin .qcard .showme').click()); await wait(400);
-      const st = await E(() => ({shown: !document.querySelector('.feedin .qcard .aa[hidden]') || !!document.querySelector('.feedin .qcard .aa:not([hidden])'), open: !!document.querySelector('.dp.open')}));
-      if (!st.shown) problems.push(`home ${name}: Show me on a question card did not show the answer`); if (st.open) { problems.push(`home ${name}: Show me on a question card opened the story`); await E(() => history.back()); await wait(600); }
-      await S('question-card'); }
+    else { if (qc.dup) problems.push(`home ${name}: a question card has two Show me buttons`); await wait(300);
+      if (qc.hasGf) {
+        const gfId = await E(() => { const b = document.querySelector('.feedin > article .qcard .gfo[data-gf]'); const id = b.dataset.gf; b.click(); return id; }); await wait(400);
+        const st = await E(id => { const c = document.querySelector(`.feedin > article .qcard[data-gfid="${CSS.escape(id)}"]`); return {shown: !!c && !!c.querySelector('.aa:not([hidden])'), gfk: !!c && !!c.querySelector('.gfk [data-gk]'), open: !!document.querySelector('.dp.open'), saved: !!JSON.parse(localStorage.getItem('dr_guess') || '{}')[id]}; }, gfId);
+        if (!st.shown) problems.push(`home ${name}: Guess first choice did not reveal the answer`);
+        if (!st.gfk) problems.push(`home ${name}: Guess first answer did not show I knew it / Not yet`);
+        if (!st.saved) problems.push(`home ${name}: Guess first choice was not saved in dr_guess`);
+        if (st.open) { problems.push(`home ${name}: Guess first choice opened the story`); await E(() => history.back()); await wait(600); }
+        await S('question-card');
+        await E(id => { const b = document.querySelector(`.feedin > article .qcard[data-gfid="${CSS.escape(id)}"] .gfk [data-gk="0"]`); if (b) b.click(); }, gfId); await wait(250);
+        const revOk = await E(id => !!JSON.parse(localStorage.getItem('dr_rev') || '{}')[id], gfId);
+        if (!revOk) problems.push(`home ${name}: Not yet on Guess first did not schedule review in dr_rev`);
+        await page.reload({waitUntil: 'networkidle'}); await page.waitForSelector('article.post'); await page.waitForTimeout(1800);
+        const persisted = await E(id => !!JSON.parse(localStorage.getItem('dr_guess') || '{}')[id], gfId);
+        if (!persisted) problems.push(`home ${name}: Guess first choice did not persist after reload`);
+      } else {
+        await E(() => document.querySelector('.feedin > article .qcard .showme').click()); await wait(400);
+        const st = await E(() => ({shown: !document.querySelector('.feedin > article .qcard .aa[hidden]') || !!document.querySelector('.feedin > article .qcard .aa:not([hidden])'), open: !!document.querySelector('.dp.open')}));
+        if (!st.shown) problems.push(`home ${name}: Show me on a question card did not show the answer`); if (st.open) { problems.push(`home ${name}: Show me on a question card opened the story`); await E(() => history.back()); await wait(600); }
+        await S('question-card'); } }
     const gl = await E(() => { const w = document.querySelector('.feedin .glw'); if (!w) return null; w.scrollIntoView({block: 'center'}); w.click(); return 1; });
     if (gl === null) console.log(`NOTE home ${name}: no verse with tappable words today`);
     else { await wait(400); const st = await E(() => ({b: (document.querySelector('.feedin .glb') || {}).textContent || '', open: !!document.querySelector('.dp.open')}));
@@ -570,6 +587,325 @@ for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'table
   for (const e of errs) problems.push(`finish ${name}: ${e}`);
   console.log(`DONE finish ${name}: pacing, pick up, why this card${touch ? '' : ', shortcuts'}, Explore, reading line, trails, Calm motion`);
   await ctx.close(); }
+/* 25 upgrades verification block (R1-R15, N1-N10): runs across phone (390x844), tablet landscape (1024x768), and laptop (1440x900) */
+{
+  const prevDays = [...(index.days || []).map(d => d.date || d)].sort().filter(d => d < NEWEST);
+  const d1 = prevDays[prevDays.length - 1] || NEWEST;
+  const d3 = prevDays[Math.max(0, prevDays.length - 3)] || d1;
+  let oldLessonId = null, oldLessonId2 = null;
+  try {
+    const j1 = JSON.parse(fs.readFileSync(path.join(ROOT, `data/day-${d1}.json`), 'utf8'));
+    if ((j1.lessons || [])[0]) oldLessonId = 'x:' + j1.lessons[0].key;
+    const j3 = JSON.parse(fs.readFileSync(path.join(ROOT, `data/day-${d3}.json`), 'utf8'));
+    if ((j3.lessons || [])[0]) oldLessonId2 = 'x:' + j3.lessons[0].key;
+  } catch (e) {}
+  let latestDay = {};
+  try { latestDay = JSON.parse(fs.readFileSync(path.join(ROOT, `data/day-${NEWEST}.json`), 'utf8')); } catch (e) {}
+  const callKey = (latestDay.call && latestDay.call.key) || 'chinakuri-panel-army-divers';
+  const callBy = (latestDay.call && latestDay.call.by) || '2027-01-04';
+  const callQ = (latestDay.call && latestDay.call.q) || 'Will the test inquiry report arrive on time?';
+  const fuCard = (latestDay.news || []).find(n => n.fu) || null;
+  const youCard = (latestDay.news || []).find(n => n.you) || null;
+  const frCard = (latestDay.timeless || []).find(t => Array.isArray(t.frames) && t.frames.length === 4)
+    || (latestDay.lessons || []).find(l => Array.isArray(l.frames) && l.frames.length === 4) || null;
+  const subjNames = new Set(['News', 'Markets', 'World', 'Lessons', 'Poems', 'Wisdom', 'Vedas', 'Shastras', 'Timeless', 'Economics', 'Finance', 'Game theory', 'Psychology', 'Persuasion', 'Ethics', 'Maths', 'Computer science', 'AI', 'Machine learning', 'Philosophy', 'Physics', 'Chemistry', 'Environment', 'Earth & nature', 'Animals', 'Mind & grit', 'Science', 'Mind', 'Money', 'Microeconomics', 'Macroeconomics', 'Statistics', 'How things work', 'Poetry']);
+
+  for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'tablet-landscape', true], [1440, 900, 'laptop', false]]) {
+    const ctx = await browser.newContext({viewport: {width: W, height: H}, deviceScaleFactor: 2, hasTouch: touch, isMobile: touch && W < 600, serviceWorkers: 'block', timezoneId: 'Asia/Kolkata'});
+    await ctx.addInitScript(`(()=>{const R=Date,off=new R('${NEWEST}T09:00:00+05:30').getTime()-R.now();class D extends R{constructor(...a){super(...(a.length?a:[R.now()+off]))}static now(){return R.now()+off}}window.Date=D;try{sessionStorage.setItem('dr_shuf','checks')}catch(e){}try{localStorage.setItem('dr_kn',JSON.stringify(['x']))}catch(e){}
+      ${oldLessonId ? `try{localStorage.setItem('dr_seen',JSON.stringify({${JSON.stringify(oldLessonId)}:D.now()-864e5${oldLessonId2 && oldLessonId2 !== oldLessonId ? `,${JSON.stringify(oldLessonId2)}:D.now()-3*864e5` : ''}}))}catch(e){}` : ''}
+      ${oldLessonId ? `try{localStorage.setItem('dr_read',JSON.stringify({${JSON.stringify(oldLessonId)}:D.now()-864e5${oldLessonId2 && oldLessonId2 !== oldLessonId ? `,${JSON.stringify(oldLessonId2)}:D.now()-3*864e5` : ''}}))}catch(e){}` : ''}
+      try{localStorage.setItem('dr_calls',JSON.stringify({${JSON.stringify(NEWEST+'|'+callKey)}:{pick:'yes',q:${JSON.stringify(callQ)},by:${JSON.stringify(callBy)},d:'${NEWEST}'}}))}catch(e){}
+    })()`);
+    await ctx.route(/\/data\/(day-[\d-]+|latest)\.json/, async route => {
+      const r = await route.fetch(); let j; try { j = await r.json(); } catch (e) { return route.fulfill({response: r}); }
+      if (j && j.date === NEWEST) {
+        if (!j.call) j.call = {key: callKey, q: callQ, by: callBy};
+        j.call.res = [{d: NEWEST, key: callKey, outcome: 'yes', note: 'Test resolution confirmed.'}];
+      }
+      route.fulfill({response: r, json: j});
+    });
+    const page = await ctx.newPage(); const errs = [];
+    page.on('pageerror', e => errs.push('pageerror: ' + e.message));
+    const E = (f, a) => page.evaluate(f, a), S = k => page.screenshot({path: path.join(OUT, `${name}-50-${k}.jpg`), type: 'jpeg', quality: 62, scale: 'css'});
+    const wide = async what => { const o = await E(() => document.documentElement.scrollWidth - innerWidth); if (o > 1) problems.push(`up ${name} ${what}: page runs ${o}px sideways`); };
+
+    await page.goto(BASE, {waitUntil: 'networkidle'}); await page.waitForSelector('article.post'); await page.waitForTimeout(2200);
+    await wide('initial');
+
+    /* R4: no unread counts anywhere, no reading ring on any tab */
+    const r4 = await E(() => ({
+      unread: (document.body.innerText.match(/\b\d+\s+unread\b/gi) || []).slice(0, 5),
+      ring: (() => { const r = document.querySelector('.hdr .rit'); return r ? getComputedStyle(r).display : 'none'; })(),
+    }));
+    if (r4.unread.length) problems.push(`up ${name} R4: unread count shown on For you: ${r4.unread.join(', ')}`);
+    if (r4.ring !== 'none') problems.push(`up ${name} R4: reading ring visible on For you`);
+
+    /* R7: no two adjacent For you cards share a look */
+    const looks = await E(() => window.DR_LOOKS ? window.DR_LOOKS() : null);
+    if (!looks || !looks.length) problems.push(`up ${name} R7: DR_LOOKS missing or empty`);
+    else {
+      for (let i = 1; i < looks.length; i++) {
+        if (looks[i] && looks[i] === looks[i - 1]) problems.push(`up ${name} R7: adjacent cards ${i - 1} and ${i} share look "${looks[i]}"`);
+      }
+    }
+
+    /* N2: One thing to understand today renders first on For you with SVG */
+    const n2 = await E(() => {
+      const o = document.querySelector('.feedin .onec');
+      if (!o) return null;
+      return {hasSvg: !!o.querySelector('svg'), go: !!o.querySelector('.onego[data-hopen]')};
+    });
+    if (!n2) problems.push(`up ${name} N2: .onec One thing to understand today missing on For you`);
+    else if (!n2.hasSvg) problems.push(`up ${name} N2: .onec has no diagram SVG`);
+
+    /* N3: Daily recall shows once a day with <= 3 items, skippable */
+    const n3 = await E(() => {
+      const d = document.querySelector('.feedin .drec');
+      if (!d) return null;
+      return {n: d.querySelectorAll('.drecq, .drecw').length, skip: !!d.querySelector('[data-drskip]')};
+    });
+    if (!n3) problems.push(`up ${name} N3: .drec Daily recall missing with seeded earlier reads`);
+    else {
+      if (n3.n < 1 || n3.n > 3) problems.push(`up ${name} N3: .drec has ${n3.n} items (expected 1-3)`);
+      if (!n3.skip) problems.push(`up ${name} N3: .drec has no skip button`);
+    }
+
+    /* N6: Make a call shows resolved outcome when call.res matches dr_calls */
+    const n6 = await E(() => {
+      const r = document.querySelector('.feedin .callres');
+      return {callc: !!document.querySelector('.feedin .callc'), res: r ? r.textContent.trim() : ''};
+    });
+    if (!n6.callc) problems.push(`up ${name} N6: .callc Make a call card missing`);
+    if (!/You said yes\. It happened\./i.test(n6.res)) problems.push(`up ${name} N6: resolved call banner mismatch (${n6.res})`);
+
+    /* R14: Sunday card (2026-12-20 is Sunday) fixed, topic names only, 3 ideas, 3 recall */
+    const r14 = await E(() => {
+      const w = document.querySelector('.wkd-card');
+      if (!w) return null;
+      const topLine = (w.textContent.match(/Most of your reading:\s*([^.]+)\./) || [])[1] || '';
+      return {
+        ideas: w.querySelectorAll('.wkis li').length,
+        qs: w.querySelectorAll('.wkrq').length,
+        topLine,
+        text: w.innerText.replace(/\s+/g, ' ').slice(0, 400),
+      };
+    });
+    if (r14) {
+      if (r14.ideas !== 3) problems.push(`up ${name} R14: Sunday card shows ${r14.ideas} ideas (expected 3)`);
+      if (r14.qs !== 3) problems.push(`up ${name} R14: Sunday card shows ${r14.qs} recall questions (expected 3)`);
+    }
+
+    /* N10: Share takeaway generates 1080x1350 image < 300 KB */
+    const n10 = await E(async () => window.DR_SHAREPIC ? await window.DR_SHAREPIC() : null);
+    if (!n10) problems.push(`up ${name} N10: DR_SHAREPIC returned null`);
+    else if (n10.width !== 1080 || n10.height !== 1350 || !n10.size || n10.size >= 300 * 1024) {
+      problems.push(`up ${name} N10: share picture invalid (${JSON.stringify(n10)})`);
+    }
+
+    /* R13: Laptop 1440x900 5-index Markets now + left-margin Today's outline */
+    if (W >= 1400) {
+      const r13 = await E(() => ({
+        mkt: [...document.querySelectorAll('.rbox .mk.idx span')].map(s => s.textContent.trim()),
+        tout: document.querySelectorAll('.tout [data-tod]').length,
+      }));
+      if (r13.mkt.length !== 5) problems.push(`up ${name} R13: Markets now shows ${r13.mkt.length} index rows (expected 5: ${r13.mkt.join(', ')})`);
+      if (r13.tout < 8 || r13.tout > 12) problems.push(`up ${name} R13: Today outline shows ${r13.tout} items (expected 8-12)`);
+      await S('laptop-columns');
+      await wide('laptop-columns');
+    }
+
+    /* Phone-only checks: R5 (60s hold still), N1 (Morning stories), R6 (first screen + no .stp) */
+    if (name === 'phone') {
+      /* N1: Morning stories open < 100 ms, <= 12w line, dims viewed, Back closes */
+      const n1 = await E(() => new Promise(res => {
+        const b = document.querySelector('.mstb[data-msi]');
+        if (!b) return res(null);
+        const id = b.dataset.ms, t0 = performance.now();
+        b.click();
+        const dt = performance.now() - t0;
+        const ov = document.querySelector('.mstov:not([hidden])');
+        const ln = ov && ov.querySelector('.mstln') ? ov.querySelector('.mstln').textContent.trim() : '';
+        res({openMs: dt, shown: !!ov, wc: ln ? ln.split(/\s+/).length : 0, ln, hasPic: !!(ov && ov.querySelector('.mstpic svg, .mstpic img')), readMore: !!(ov && ov.querySelector('.mstm')), seen: b.classList.contains('seen') || (JSON.stringify(localStorage.getItem('dr_mseen') || '').includes(id))});
+      }));
+      if (!n1) problems.push('up phone N1: no .mstb Morning stories button');
+      else {
+        if (!n1.shown) problems.push('up phone N1: tapping .mstb did not open .mstov');
+        if (n1.openMs > 100) problems.push(`up phone N1: Morning stories opened in ${n1.openMs.toFixed(1)} ms (> 100 ms)`);
+        if (n1.wc < 1 || n1.wc > 12) problems.push(`up phone N1: frame line has ${n1.wc} words (expected 1-12): "${n1.ln}"`);
+        if (!n1.hasPic) problems.push('up phone N1: Morning story frame has no picture');
+        if (!n1.readMore) problems.push('up phone N1: Morning story frame has no Read more button');
+        await S('stories');
+        await E(() => history.back()); await wait(500);
+        if (await E(() => !!document.querySelector('.mstov:not([hidden])'))) problems.push('up phone N1: Back did not close Morning stories');
+      }
+
+      /* R5: 60-second feed stability check */
+      await E(() => scrollTo(0, 0)); await wait(300);
+      const snap = () => E(() => ({
+        y: window.scrollY,
+        ids: [...document.querySelectorAll('.feedin > article.post')].map(a => a.dataset.id),
+        txt: [...document.querySelectorAll('.feedin > article.post .ptx, .feedin > article.post .aq, .feedin > article.post .bgn')].map(el => el.textContent.trim().slice(0, 80)),
+        chips: [...document.querySelectorAll('.ffc [data-ff]')].map(b => b.textContent.trim()),
+        wk: (document.querySelector('.wkd-card') || {}).innerText || '',
+      }));
+      const s0 = await snap();
+      await wait(60000);
+      const s1 = await snap();
+      if (JSON.stringify(s0) !== JSON.stringify(s1)) {
+        problems.push(`up phone R5: For you mutated during 60s idle (y ${s0.y}->${s1.y}, ids ${s0.ids.length}->${s1.ids.length})`);
+      } else console.log('OK phone R5: For you held completely still for 60s');
+    }
+
+    /* N3 skip persistence check */
+    if (n3 && n3.skip) {
+      await E(() => { const b = document.querySelector('.feedin [data-drskip]'); if (b) b.click(); }); await wait(250);
+      if (await E(() => !!document.querySelector('.feedin .drec'))) problems.push(`up ${name} N3: skip did not remove .drec`);
+    }
+
+    /* R15: Explore has no "World now" tile; R4: no unread counts on Explore; R10: .post.mkc */
+    await E(() => { const b = [...document.querySelectorAll('[data-f="explore"]')].find(x => x.offsetParent); b && b.click(); }); await wait(600);
+    const ex = await E(() => ({
+      worldTile: [...document.querySelectorAll('.shelves button, .xsh b, .xsh h4, h3, h4, b')].some(el => /^World now$/i.test(el.textContent.trim())),
+      unread: (document.body.innerText.match(/\b\d+\s+unread\b/gi) || []).slice(0, 3),
+      ring: (() => { const r = document.querySelector('.hdr .rit'); return r ? getComputedStyle(r).display : 'none'; })(),
+      legacy: document.querySelectorAll('.feedin .post:not(.mkc) .act.qz').length,
+      mkc: document.querySelectorAll('.feedin .post.mkc').length,
+    }));
+    if (ex.worldTile) problems.push(`up ${name} R15: Explore still shows "World now" tile`);
+    if (ex.unread.length) problems.push(`up ${name} R4: Explore shows unread count: ${ex.unread.join(', ')}`);
+    if (ex.ring !== 'none') problems.push(`up ${name} R4: Explore shows reading ring`);
+    if (ex.legacy) problems.push(`up ${name} R10: Explore has ${ex.legacy} legacy cards`);
+
+    /* R10: Search uses unified .post.mkc */
+    const sr = await E(() => {
+      const i = document.querySelector('.sxi, input[type="search"]');
+      if (!i) return null;
+      const b = document.querySelector('.hdr .hsb, [aria-label="Search"]');
+      if (b && !i.offsetParent) b.click();
+      return true;
+    });
+    if (sr) {
+      await wait(300);
+      await E(() => {
+        const i = document.querySelector('.sxi, input[type="search"]');
+        if (i) { i.value = 'rupee'; i.dispatchEvent(new Event('input', {bubbles: true})); }
+      }); await wait(400);
+      const sres = await E(() => ({mkc: document.querySelectorAll('.sx .post.mkc, .sres .post.mkc').length, legacy: document.querySelectorAll('.sx .post:not(.mkc), .sres .post:not(.mkc)').length}));
+      if (sres.legacy) problems.push(`up ${name} R10: Search renders ${sres.legacy} non-mkc cards`);
+      await E(() => { const x = document.querySelector('.sx .sxx, .sxb'); if (x) x.click(); else history.back(); }); await wait(300);
+    }
+
+    /* R6, N4, N5, N8: Open a 20 Dec story (fu + you + gloss) */
+    const openKey = (fuCard && fuCard.key) || (youCard && youCard.key) || null;
+    if (openKey) {
+      await E(() => { const b = [...document.querySelectorAll('[data-f="all"]')].find(x => x.offsetParent); b && b.click(); }); await wait(500);
+      const opened = await E(id => {
+        const a = document.querySelector(`.feedin article.post[data-id="${CSS.escape(id)}"]`);
+        if (a) { a.click(); return true; }
+        const o = document.querySelector(`[data-hopen="${CSS.escape(id)}"]`);
+        if (o) { o.click(); return true; }
+        return false;
+      }, 'n:' + NEWEST + ':' + openKey);
+      if (opened) {
+        await wait(900);
+        const st = await E(() => {
+          const lvt = document.querySelector('.dp.open .dbody .lvt');
+          const fig = document.querySelector('.dp.open .dbody .dph, .dp.open .dbody .md');
+          return {
+            open: !!document.querySelector('.dp.open'),
+            lvtTop: lvt ? lvt.getBoundingClientRect().top : 9999,
+            vh: innerHeight,
+            figH: fig ? fig.getBoundingClientRect().height : 0,
+            lvc: !!document.querySelector('.dp.open .lvb.lvb-c'),
+            stp: document.querySelectorAll('.dp.open .stp').length,
+            ssfar: !!document.querySelector('.dp.open .ssfar'),
+            youb: !!document.querySelector('.dp.open .youb'),
+            gl: !!document.querySelector('.dp.open mark.ky-gl'),
+          };
+        });
+        if (st.open) {
+          if (name === 'phone' && st.lvtTop >= st.vh) problems.push(`up phone R6: first sentence below fold (top ${Math.round(st.lvtTop)} >= ${st.vh})`);
+          if (name === 'phone' && st.figH > st.vh * 0.45) problems.push(`up phone R6: hero figure height ${Math.round(st.figH)} > 45% of ${st.vh}`);
+          if (st.stp) problems.push(`up ${name} R6: duplicate .stp step walker rendered (${st.stp})`);
+          if (!st.lvc) problems.push(`up ${name} R6: compact .lvb-c level switch missing`);
+          if (fuCard && !st.ssfar) problems.push(`up ${name} N4: .ssfar Story so far strip missing on ${fuCard.key}`);
+          if (youCard && !st.youb) problems.push(`up ${name} N8: .youb Why this matters missing on ${openKey}`);
+          if (st.gl) {
+            await E(() => document.querySelector('.dp.open mark.ky-gl').click()); await wait(300);
+            const gp = await E(() => {
+              const p = document.querySelector('.ipk');
+              const k = p && p.querySelector('[data-wkeep]');
+              if (k) k.click();
+              return {shown: !!(p && !p.hidden && getComputedStyle(p).display !== 'none'), kept: Object.keys(JSON.parse(localStorage.getItem('dr_words') || '{}')).length};
+            });
+            if (!gp.shown) problems.push(`up ${name} N5: tapping mark.ky-gl did not open .ipk gloss`);
+            if (!gp.kept) problems.push(`up ${name} N5: Keep word did not save to dr_words`);
+            await E(() => history.back()); await wait(300);
+            if (!(await E(() => !!document.querySelector('.dp.open')))) problems.push(`up ${name} N5: Back closed story instead of .ipk first`);
+          }
+          await E(() => history.back()); await wait(500);
+        }
+      }
+    }
+
+    /* N9: 4-frame explainer advances on tap */
+    if (frCard) {
+      const fid = ((latestDay.timeless || []).includes(frCard) ? 't:' : 'x:') + frCard.key;
+      await E(() => { const b = [...document.querySelectorAll('[data-f="all"]')].find(x => x.offsetParent); b && b.click(); }); await wait(400);
+      const okF = await E(id => {
+        const a = document.querySelector(`[data-id="${CSS.escape(id)}"], [data-hopen="${CSS.escape(id)}"]`);
+        if (a) { a.click(); return true; }
+        return false;
+      }, fid);
+      if (okF) {
+        await wait(800);
+        const fx = await E(() => {
+          const box = document.querySelector('.dp.open .fexp');
+          if (!box) return null;
+          const b0 = box.dataset.fi;
+          const nx = box.querySelector('[data-fnext]');
+          if (nx) nx.click();
+          return {b0, b1: box.dataset.fi};
+        });
+        if (!fx) problems.push(`up ${name} N9: .fexp 4-frame explainer missing on ${fid}`);
+        else if (fx.b0 === fx.b1) problems.push(`up ${name} N9: tapping Next frame did not advance (${fx.b0} -> ${fx.b1})`);
+        await E(() => history.back()); await wait(500);
+      }
+    }
+
+    /* R11: You opens on "What you understand" with topic rows and no reading ring */
+    await E(() => { const b = [...document.querySelectorAll('[data-f="you"]')].find(x => x.offsetParent); b && b.click(); }); await wait(600);
+    const y = await E(() => ({
+      yund: !!document.querySelector('.yund'),
+      ring: (() => { const r = document.querySelector('.hdr .rit'); return r ? getComputedStyle(r).display : 'none'; })(),
+      unread: (document.body.innerText.match(/\b\d+\s+unread\b/gi) || []).slice(0, 3),
+    }));
+    if (!y.yund) problems.push(`up ${name} R11: You page missing .yund "What you understand"`);
+    if (y.ring !== 'none') problems.push(`up ${name} R4: You header shows reading ring`);
+    if (y.unread.length) problems.push(`up ${name} R4: You shows unread count: ${y.unread.join(', ')}`);
+    await S('you-understand');
+
+    /* N7: End-of-day check appears in .cup after reading a card with a question today */
+    if (name === 'phone') {
+      await E(() => { const b = [...document.querySelectorAll('[data-f="all"]')].find(x => x.offsetParent); b && b.click(); }); await wait(500);
+      await E(() => {
+        const qa = [...document.querySelectorAll('.feedin > article.post.mkc')].find(a => a.querySelector('.qcard') || /^[xt]:/.test(a.dataset.id || ''));
+        const rd = qa && qa.querySelector('.acts .act.rd');
+        if (rd) rd.click();
+      }); await wait(2000);
+      const eod = await E(() => {
+        const c = document.querySelector('.feedin .cup .eodc');
+        return {cup: !!document.querySelector('.feedin .cup'), eod: !!c, streak: /streak/i.test((document.querySelector('.feedin') || {}).innerText || '')};
+      });
+      if (eod.cup && !eod.eod) problems.push('up phone N7: .cup End-of-day check .eodc missing after marking card read today');
+      if (eod.streak) problems.push('up phone N7: streak text appeared on For you');
+    }
+
+    for (const e of errs) problems.push(`up ${name}: ${e}`);
+    await ctx.close();
+  }
+}
 await browser.close(); server.close();
 let miss = 0;
 for (const r of results) { const bad = r.p95 > 34 || r.slow > 0.15; if (bad) miss++;

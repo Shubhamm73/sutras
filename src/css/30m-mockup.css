@@ -103,6 +103,9 @@ html.fy .hdr .rit{display:none}
 /* smooth scrolling: blocks off screen are skipped like the posts, with sizes close to what they draw */
 .post.mkc{contain-intrinsic-size:auto 330px}
 .feedin .wowc,.feedin .brc,.feedin .bkc,.mkbs{content-visibility:auto;contain-intrinsic-size:auto 220px}
+.feedin .wkd-card,.feedin .drec,.feedin .callc,.feedin .callres,.feedin .cup,.feedin .onec{content-visibility:auto;contain-intrinsic-size:auto 280px}
+.feedin .mstor,.feedin .lcard,.feedin .ffc{contain:layout style paint}
+.sx .post{content-visibility:auto;contain-intrinsic-size:auto 260px}
 .mkbs{contain-intrinsic-size:auto 520px}
 /* key terms no word of the verse took (sandhi hid them): shown as words to tap under the meaning */
 .vkt{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px 0 0}

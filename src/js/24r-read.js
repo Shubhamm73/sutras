@@ -10,7 +10,7 @@ function rdBtns(p){dev.querySelectorAll('.act.rd').forEach(x=>{const host=x.clos
 /* the card folds away: it fades first (on the compositor), then its space closes; the list never jumps */
 function dropCard(p){if(state.f!=='all')return;const el=fin.querySelector(`.post[data-id="${CSS.escape(p.id)}"]`),bs=fin.querySelector(`.mkbs[data-sid="${CSS.escape(p.id)}"]`);
  LIST=LIST.filter(x=>x.id!==p.id);state.posts=state.posts.filter(x=>x.id!==p.id);if(!el){bs&&bs.remove();return}
- const done=()=>{if(!el.isConnected)return;visIO.unobserve(el);nearIO.unobserve(el);farIO.unobserve(el);vis.delete(el);if(curEl===el){curEl=null;curP=null}el.remove();bs&&bs.isConnected&&bs.remove();if(!LIST.length)render(true);else pickCur()};
+ const done=()=>{if(!el.isConnected)return;visIO.unobserve(el);nearIO.unobserve(el);farIO.unobserve(el);vis.delete(el);if(curEl===el){curEl=null;curP=null}el.remove();bs&&bs.isConnected&&bs.remove();if(typeof refreshEod=='function')refreshEod();if(!LIST.length)render(true);else pickCur()};
  if(RM.matches){done();return}
  el.style.height=el.offsetHeight+'px';el.classList.add('rdgo');if(bs){bs.style.height=bs.offsetHeight+'px';bs.classList.add('rdgo')}
  requestAnimationFrame(()=>requestAnimationFrame(()=>{el.classList.add('rdgo2');bs&&bs.classList.add('rdgo2');setTimeout(done,460)}))}

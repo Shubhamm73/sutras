@@ -61,12 +61,16 @@ function saveNoteForm(f){const p=state.det;if(!p)return;const t=setNote(p,f.quer
 
 /* ---------- 6. story follow-ups ---------- */
 const FUP={news:'n',markets:'m'};
-function fuFind(d,k){if(!d||!k)return null;for(const p of KN.values())if(p.d===d&&p.key===k)return p;return null}
+let FU_KN=null,FU_MAP=new Map(),FWD_MAP=new Map();
+function fuIdx(){if(FU_KN===KN)return;FU_KN=KN;FU_MAP=new Map();FWD_MAP=new Map();
+ for(const p of KN.values()){if(p.d&&p.key)FU_MAP.set(p.d+'|'+p.key,p);
+  if(p.fu&&p.fu.d&&p.fu.k){const k=p.fu.d+'|'+p.fu.k,prev=FWD_MAP.get(k);if(!prev||p.d>prev.d)FWD_MAP.set(k,p)}}}
+function fuFind(d,k){if(!d||!k)return null;fuIdx();return FU_MAP.get(d+'|'+k)||null}
 function fuIds(q){const f=q&&q.fu;if(!f)return [];const pre=FUP[q.tp];if(pre)return [pre+':'+f.d+':'+f.k];
  return [...new Set([...Object.keys(saved),...Object.keys(liked),...Object.keys(notes)])].filter(id=>id.startsWith('w:'+f.k+':'))}
 /* did you like or save any earlier card this one follows? */
 function fuMine(p){let q=p,i=0;while(q&&q.fu&&i++<6){for(const id of fuIds(q)){if(saved[id])return 'saved';if(liked[id])return 'liked'}q=fuFind(q.fu.d,q.fu.k)}return null}
-function fwdOf(p){if(!p||!p.key||!p.d)return null;let best=null;for(const q of KN.values())if(q.fu&&q.fu.d===p.d&&q.fu.k===p.key&&q.id!==p.id&&(!best||q.d>best.d))best=q;return best}
+function fwdOf(p){if(!p||!p.key||!p.d)return null;fuIdx();const q=FWD_MAP.get(p.d+'|'+p.key);return q&&q.id!==p.id?q:null}
 /* N4: the whole story so far: walk back up to 7 earlier parts (fu + earlier go links fallback), oldest first */
 function fuChain(b){const c=[];let x=b,seenIds=new Set();
  while(x&&c.length<7&&!seenIds.has(x.id)){seenIds.add(x.id);c.unshift(x);

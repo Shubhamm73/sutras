@@ -17,8 +17,8 @@ function mshOpen(p,from){if(!p)return;prep(p);mshP=p;mshFrom=from||null;const t=
  ${mshRow('open','book','Open the full story')}${mshRow('hide','eyeoff','Not for me','Hide this card. It stays in History.')}${mshRow('share','share','Share')}${mshRow('copy','copy','Copy text')}
  <button class="mcl" data-mo="close">Cancel</button></div>`;
  msh.hidden=false;document.documentElement.classList.add('lock');buzz(8);requestAnimationFrame(()=>{msh.classList.add('on');const f=msh.querySelector('.mrow');f&&f.focus({preventScroll:true})})}
-function mshClose(){if(msh.hidden)return;msh.classList.remove('on');if(!state.det)document.documentElement.classList.remove('lock');const back=mshFrom;mshP=null;mshFrom=null;
- setTimeout(()=>{if(!msh.classList.contains('on')){msh.hidden=true;msh.innerHTML=''}},RM.matches?0:260);if(back&&back.isConnected)try{back.focus({preventScroll:true})}catch(e){}}
+function mshClose(){if(msh.hidden)return;msh.classList.remove('on');const back=mshFrom;mshP=null;mshFrom=null;
+ setTimeout(()=>{if(!msh.classList.contains('on')){msh.hidden=true;msh.innerHTML='';if(!state.det&&!SX.open)document.documentElement.classList.remove('lock')}},RM.matches?0:260);if(back&&back.isConnected)try{back.focus({preventScroll:true})}catch(e){}}
 function cardEl(p){return fin.querySelector(`.post[data-id="${CSS.escape(p.id)}"]`)}
 function hidePost(p){hid[p.id]=Date.now();hidSave();buzz(10);const el=cardEl(p),bs=fin.querySelector(`.mkbs[data-sid="${CSS.escape(p.id)}"]`);
  if(state.f==='all')dropCard(p);else if(el){LIST=LIST.filter(x=>x.id!==p.id);el.style.height=el.offsetHeight+'px';el.classList.add('rdgo');if(bs){bs.style.height=bs.offsetHeight+'px';bs.classList.add('rdgo')}requestAnimationFrame(()=>requestAnimationFrame(()=>{el.classList.add('rdgo2');bs&&bs.classList.add('rdgo2');setTimeout(()=>{if(el.isConnected){visIO.unobserve(el);nearIO.unobserve(el);farIO.unobserve(el);vis.delete(el);el.remove()}bs&&bs.isConnected&&bs.remove()},460)}))}
@@ -106,6 +106,7 @@ function eodCheckB(){const t0=dayStart(),m=known(),seenI=new Set(),cand=[];
  cand.sort((a,b)=>hsh(daySeed()+'|eod|'+a.id)-hsh(daySeed()+'|eod|'+b.id));
  return `<div class="eodc"><small>End-of-day check</small>${cand.slice(0,3).map(p=>guessHTML(p,{cls:'qcard mkq eodq',nm:p.idea?cap1(p.idea):(p.sh||'')})).join('')}</div>`}
 {const _cu=caughtUp;caughtUp=function(list,sub){const h=_cu(list,sub).replace('<b>You’re all caught up</b>','<b>A good place to stop</b>').replace(`<span>${esc(sub)}</span></div>`,()=>`<span class="cun">That’s everything new today. What follows is optional.</span>${eodCheckB()}${carryB(list)}<div class="tzh">${teaseB()}</div><span>${esc(sub)}</span></div>`);return h}}
+function refreshEod(){const cup=fin.querySelector('.cup');if(!cup||typeof eodCheckB!='function')return;const old=cup.querySelector('.eodc'),h=eodCheckB();if(!h){old&&old.remove();return}if(old)old.outerHTML=h;else{const cry=cup.querySelector('.cry');if(cry)cry.insertAdjacentHTML('beforebegin',h);else cup.insertAdjacentHTML('beforeend',h)}}
 /* R5: fill tomorrow's question only when the tail is empty and below the screen (never shifts visible cards) */
 {const _t=tlTail;tlTail=function(){_t();const h=fin.querySelector('.cup .tzh');if(h&&!h.firstChild&&h.getBoundingClientRect().top>innerHeight){const b=teaseB();if(b)h.innerHTML=b}}}
 /* the question asked yesterday (or earlier) comes first in For you while it is unread */

@@ -18,7 +18,7 @@ const REV_DAYS=[0,1,3,7,21];
 let guesses=ls.get('dr_guess',{});if(!guesses||typeof guesses!='object')guesses={};
 function learnDaysMap(){const raw=ls.get('dr_learn_days',{});if(Array.isArray(raw)){const m={};for(const d of raw)if(/^\d{4}-\d\d-\d\d$/.test(d))m[d]=1;ls.set('dr_learn_days',m);return m}return raw&&typeof raw=='object'?raw:{}}
 function markLearnDay(){const m=learnDaysMap(),td=today();m[td]=(+m[td]||0)+1;ls.set('dr_learn_days',m)}
-function revUpdate(id,ok){if(!id)return;if(ok){const n=((rev[id]&&rev[id].n)||0)+1;if(n>=REV_DAYS.length)delete rev[id];else rev[id]={n,due:addDays(today(),REV_DAYS[n])};markLearnDay()}else{rev[id]={n:1,due:addDays(today(),1)};markLearnDay()}}
+function revUpdate(id,ok){if(!id)return;if(ok){const n=((rev[id]&&rev[id].n)||0)+1;if(n>=REV_DAYS.length)delete rev[id];else rev[id]={n,due:addDays(today(),REV_DAYS[n])};markLearnDay()}else{rev[id]={n:1,due:addDays(today(),1)};markLearnDay()}ls.set('dr_rev',rev)}
 function saveGuess(id,pick,ok){if(!id)return;guesses[id]={p:pick,ok:ok?1:0,at:Date.now()};ls.set('dr_guess',guesses)}
 function qDataOf(p){if(!p)return null;
  if(p.ask&&p.ask.q){return {q:p.ask.q,o:Array.isArray(p.ask.o)&&p.ask.o.length>=2?p.ask.o:null,a:+(p.ask.i|0),ans:p.ask.a||''}}

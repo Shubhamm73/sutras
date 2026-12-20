@@ -6,7 +6,7 @@ const LFF="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sa
 const l1=n=>(+n).toFixed(1).replace(/\.0$/,'');
 /* labels: never smaller than 9.5 in the 360-wide picture (a phone shows it near 1:1) and never fainter than .72, so small
    chart words stay readable (audit, 19 Dec); a label with a width (mw) still shrinks to fit it */
-const lT=(x,y,t,o)=>{o={ff:LFF,...(o||{})};if(o.fs&&o.fs<10)o.fs=+(o.fs+1.5).toFixed(1);if(isLt()){if(o.f&&o.f!=='var(--fg)')o.op=1;else if(o.op!=null&&o.op<.86)o.op=.86}else if(o.op!=null&&o.op>=.5&&o.op<.72)o.op=.72;return aT(l1(x),l1(y),t,o)};
+const lT=(x,y,t,o)=>{o={ff:LFF,...(o||{})};if(o.fs&&o.fs<10)o.fs=+(o.fs+1.5).toFixed(1);if(isLt()){o.op=1}else if(o.op!=null&&o.op>=.5&&o.op<.72)o.op=.72;return aT(l1(x),l1(y),t,o)};
 const lD=d=>` style="--d:${(+d).toFixed(2)}s"`;
 const upC=()=>isLt()?'#006e49':'#00ba7c',dnC=()=>isLt()?'#c01824':'#f4212e';
 const LGI=()=>isLt()?'#0f1419':'#fff',LBGK=()=>isLt()?'#f6f8fa':'#0b0d10';
@@ -176,7 +176,7 @@ LCH.council=(v,R)=>{const n=Math.min(+v.n||15,30),p=(v.p||[]).length,cx=R.x+R.w/
  P.forEach(([x,y],i)=>{s+=pi.has(i)?lF(`<path d="${lCirc(x,y,4.6)}" fill="var(--ac)"/>`,.2+i*.03):lP(lCirc(x,y,4.6),{op:.5,w:1.2,d:.1+i*.03})});
  s+=lF(lT(cx,cy+18,`${p} permanent seats can veto`,{fs:9.5,fw:700,f:'var(--ac)',mw:R.w})+lT(cx,cy+31,(v.p||[]).join(' · '),{fs:8.5,fw:500,op:.6,mw:R.w}),.6);return s};
 /* several lines of one label as one text with a span per line: fewer text boxes for the browser to lay out (Tap lag) */
-const lTL=(x,y,L,lh,o)=>L.length?`<text text-anchor="${o.a||'middle'}" font-weight="${o.fw||700}" fill="${o.f||'var(--fg)'}" fill-opacity="${isLt()?(o.f&&o.f!=='var(--fg)'?1:Math.max(.86,o.op||1)):(o.op||1)}" font-family="${LFF}">${L.map((u,i)=>{u=unmk(u);return `<tspan x="${l1(x)}" y="${l1(y+i*lh)}" font-size="${aFs(u,o.fs,o.mw,LFF)}">${ae(u)}</tspan>`}).join('')}</text>`:'';
+const lTL=(x,y,L,lh,o)=>L.length?`<text text-anchor="${o.a||'middle'}" font-weight="${o.fw||700}" fill="${o.f||'var(--fg)'}" fill-opacity="${isLt()?1:(o.op||1)}" font-family="${LFF}">${L.map((u,i)=>{u=unmk(u);return `<tspan x="${l1(x)}" y="${l1(y+i*lh)}" font-size="${aFs(u,o.fs,o.mw,LFF)}">${ae(u)}</tspan>`}).join('')}</text>`:'';
 LCH.quad=(v,R)=>{const I=(v.items||[]).slice(0,4);if(!I.length)return '';const cols=v.cols||(R.w>220?Math.min(4,I.length):2),rows=Math.ceil(I.length/cols),cw=R.w/cols,ch=Math.min(R.h/rows,rows==1?96:70),oy=Math.max(0,(R.h-rows*ch)/2);let s='';
  I.forEach((it,i)=>{const x=R.x+(i%cols)*cw,y=R.y+oy+Math.floor(i/cols)*ch,w=cw-6,h=ch-6;
   s+=lP(`M${l1(x+6)} ${l1(y)}H${l1(x+w-6)}Q${l1(x+w)} ${l1(y)} ${l1(x+w)} ${l1(y+6)}V${l1(y+h-6)}Q${l1(x+w)} ${l1(y+h)} ${l1(x+w-6)} ${l1(y+h)}H${l1(x+6)}Q${l1(x)} ${l1(y+h)} ${l1(x)} ${l1(y+h-6)}V${l1(y+6)}Q${l1(x)} ${l1(y)} ${l1(x+6)} ${l1(y)}`,{op:.22,w:1,d:.1+i*.1});

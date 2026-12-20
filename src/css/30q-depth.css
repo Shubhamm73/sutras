@@ -27,6 +27,6 @@
 .lvb.lvb-c button{min-height:24px;padding:0 8px;font-size:11px;font-weight:700;border-radius:99px;border:0;background:none;color:var(--mu,#8b98a5);white-space:nowrap}
 .lvb.lvb-c button.on{background:var(--ac);color:#000}
 .dtop h1{margin:6px 0 8px}
-.dtop figure.md{margin:6px 0 10px}
-.dtop figure.md svg{display:block;width:100%;height:auto;max-height:min(36vh,260px);margin:0 auto}
+.dtop figure.md{margin:6px 0 10px;background:#0b0d10}
+.dtop figure.md svg{display:block;width:auto;max-width:100%;height:auto;max-height:min(36vh,260px);margin:0 auto}
 .dtop .lvt{margin:8px 0 10px}

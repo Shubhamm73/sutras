@@ -23,7 +23,7 @@ ipk.addEventListener('click',e=>{const b=e.target.closest('[data-wkeep]');if(!b)
  if(words[k]){delete words[k];b.classList.remove('on');b.textContent='Keep word';toast('Removed from Words you learned')}
  else{words[k]={t:b.dataset.wt,m:b.dataset.wm,e:b.dataset.we,from:b.dataset.wf,at:Date.now()};b.classList.add('on');b.textContent='Kept in You';toast('Saved under You · Words you learned')}
  ls.set('dr_words',words);buzz(6)},true);
-{const _o=open;open=function(p,how){_o(p,how);if(p)requestAnimationFrame(()=>wireGloss(p))}}
+{const _o=open;open=function(p,how){_o(p,how);if(p)setTimeout(()=>idle(()=>wireGloss(p)),360)}}
 dp.addEventListener('click',e=>{if(e.target.closest('.lvb button[data-lvl]')&&state.det){const p=state.det;setTimeout(()=>wireGloss(p),60)}});
 
 /* N9: How it works in 4 frames — reuses 15t-line-kit.js icon/drawing primitives, still under Calm motion */
