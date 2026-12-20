@@ -527,4 +527,11 @@ the morning review (section 12) judges items 3 to 6 and 8 too, after the day is 
   covering Sensex, Nifty 50, Gold, Brent and USD/INR.
 - **You Overview & Sunday card (R11, R14):** You opens on `What you understand`; Sunday card lists `SUBJ`/`TOP` topic
   names only, 3 ideas to keep and 3 quick recall questions, fixed for the week.
+- **Morning stories (`STORIES_FROM = 2026-12-21`) [checked]:** at least 8 cards carry a 4 to 12 word `stl` line; no
+  autoplay, Back closes overlay, viewed frames dim.
+- **One thing to understand today (`ONE_FROM = 2026-12-21`) [checked]:** top-level `one` (`t`, `b` 10–60 words, `see`,
+  `from` card key today, optional `v`) draws first on For you with its diagram.
+- **Daily recall & End-of-day check (N3, N7):** one recall surface per day at the top of For you (skippable, max 3);
+  up to 3 end-of-day questions from today's read cards on `A good place to stop`; days learned stay only in You.
+
 

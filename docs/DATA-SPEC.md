@@ -1948,5 +1948,16 @@ reads about 135 words a minute plus a short pause between parts (16 Dec: 573 wor
   screens (`>= 1280px`) also show `Today's outline` in the left margin (`data-tod` items with read ticks).
 - **Sunday card (R14, app only):** `Most of your reading` lists `SUBJ`/`TOP` topic names only; adds `3 ideas to keep`
   and `3 quick recall questions` (Guess first format), fixed per week in `dr_wkcard`.
+- **Morning stories (`stl`, N1, required from 2026-12-21, `STORIES_FROM`, checked):** optional card field `stl` (4 to 12
+  plain words; at least 8 cards per day from 21 Dec). The top strip opens a full-screen swipe/tap overlay (8 to 10
+  frames from Today, no autoplay, viewed frames dimmed in `dr_mseen`, Back closes via `ovPush('mstor')`).
+- **One thing to understand today (`one`, N2, required from 2026-12-21, `ONE_FROM`, checked):** top-level
+  `{t, b (10 to 60 words), see (20 to 120 chars), from (today card key), optional v (chart)}`. Draws first on For you
+  with a diagram and a button into the story it explains.
+- **Daily recall (N3, app only):** single recall surface once per day (`dr_drec`) at the top of For you, up to 3 Guess
+  first questions from due `rev` cards, cards seen 1/3/7/21 days ago and saved `dr_words`. Skippable for the day.
+- **End-of-day check (N7, app only):** on `A good place to stop`, up to 3 Guess first questions from cards read today
+  before `One line to carry` and `Tomorrow`; answering updates quiet `dr_learn_days` shown only inside You.
+
 
 

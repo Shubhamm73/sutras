@@ -216,7 +216,7 @@ def check_day_fields(D):
         n = len(d.get(kind) or [])
         if not lo <= n <= hi:
             D.bad('day', f'{kind} has {n} cards; allowed {lo}-{hi}')
-    extra = set(d) - {'fmt', 'date', 'updated', 'note', 'listen', 'self', 'timeless', 'wow', 'memes', 'today', 'mkt', *KINDS}
+    extra = set(d) - {'fmt', 'date', 'updated', 'note', 'listen', 'self', 'timeless', 'wow', 'memes', 'today', 'mkt', 'one', *KINDS}
     if extra:
         D.bad('day', f'unknown top-level fields: {", ".join(sorted(extra))}')
 
@@ -1995,6 +1995,8 @@ def check(path, raw=None):
     check_pic_all(D)
     check_guess(D)
     check_mkt(D)
+    check_one(D)
+    check_stories(D)
     return D
 
 
@@ -2074,7 +2076,7 @@ TIMELESS_FROM = '2026-12-19'
 TIMELESS_COUNT = (7, 10)
 TIMELESS_TOPICS = ('hist', 'how', 'big', 'story', 'nature', 'words')
 TL_MIN_TOPICS = 4
-TL_FIELDS = {'key', 'tp', 'sh', 't', 'hook', 'b', 'take', 'see', 's', 'go', 'ask', 'v', 'rl', 'xp', 'ph', 'look', 'ba'}  # xp: the expert layer, required from XP_ALL_FROM
+TL_FIELDS = {'key', 'tp', 'sh', 't', 'hook', 'b', 'take', 'see', 's', 'go', 'ask', 'v', 'rl', 'xp', 'ph', 'look', 'ba', 'stl'}  # xp: the expert layer, required from XP_ALL_FROM
 TL_LIMITS = {'sh': (3, 16), 't': (12, 89), 'hook': (40, 109), 'b': (160, 379), 'take': (20, 150), 'ask.q': (15, 150), 'ask.a': (15, 200)}
 LIBRARY = os.path.join(ROOT, 'lib', 'timeless.json')
 KEY_RX = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
@@ -2932,7 +2934,7 @@ def report(D):
     return False
 
 
-DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM', 'QUALITY_FROM', 'ONCE_FROM', 'TODAY_FROM', 'HOOK_FROM', 'PIC_ALL_FROM', 'GUESS_FROM', 'MKT_FROM')
+DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM', 'QUALITY_FROM', 'ONCE_FROM', 'TODAY_FROM', 'HOOK_FROM', 'PIC_ALL_FROM', 'GUESS_FROM', 'MKT_FROM', 'ONE_FROM', 'STORIES_FROM')
 
 
 def apply_rules_as_of(day):
@@ -3495,6 +3497,60 @@ def check_mkt(D):
     for need in MKT_NEED:
         if need not in joined:
             D.bad('mkt', f'mkt missing index matching {need!r} (needs Sensex, Nifty 50, Gold, Brent, USD/INR)')
+
+
+# ---------- N2 One thing to understand today (from 2026-12-21) ----------
+ONE_FROM = '2026-12-21'
+
+
+def check_one(D):
+    d = D.d
+    ds = str(d.get('date', ''))
+    o = d.get('one')
+    if o is None:
+        if ds >= ONE_FROM:
+            D.bad('one', 'required from ' + ONE_FROM + ': {"t", "b" (<=60 words), "see", "from" (today card key), optional "v"}')
+        return
+    if not isinstance(o, dict):
+        D.bad('one', 'one must be an object {t, b, see, from, optional v}')
+        return
+    t, b, see, frm = o.get('t'), o.get('b'), o.get('see'), o.get('from')
+    if not isinstance(t, str) or not (5 <= len(t.strip()) <= 100):
+        D.bad('one.t', 'must be 5-100 characters')
+    if not isinstance(b, str) or not (10 <= len(b.split()) <= 60):
+        D.bad('one.b', f'must be 10-60 words (got {len(b.split()) if isinstance(b, str) else 0})')
+    if not isinstance(see, str) or not (20 <= len(see.strip()) <= 120):
+        D.bad('one.see', 'must be 20-120 characters teaching what the diagram shows')
+    keys = {c.get('key') for _, _, c in all_cards(d) if isinstance(c, dict) and c.get('key')}
+    if not isinstance(frm, str) or frm not in keys:
+        D.bad('one.from', f'from {frm!r} must match a card key in today\'s edition')
+    if o.get('v') is not None:
+        check_chart(D, 'one.v', o['v'], 'one')
+
+
+# ---------- N1 Morning stories (from 2026-12-21) ----------
+STORIES_FROM = '2026-12-21'
+
+
+def check_stories(D):
+    d = D.d
+    ds = str(d.get('date', ''))
+    n_stl = 0
+    for kind, i, c in all_cards(d):
+        s = c.get('stl')
+        if s is None:
+            continue
+        w = where(kind, i, c)
+        if not isinstance(s, str):
+            D.bad(w, 'stl must be a plain string of 4-12 words')
+            continue
+        wc = len(s.split())
+        if not (4 <= wc <= 12):
+            D.bad(w, f'stl must be 4-12 words for morning story frames (got {wc})')
+        else:
+            n_stl += 1
+    if ds >= STORIES_FROM and n_stl < 8:
+        D.bad('stl', f'required from {STORIES_FROM}: at least 8 cards must carry stl (4-12 word story frame line); got {n_stl}')
 
 
 # ---------- the Expert layer on every kind of post (Shubham, 19 Dec: "apart from the news, for other topics or lessons

@@ -100,7 +100,12 @@ function carryB(list){const t0=dayStart(),line=p=>p&&(p.take||p.why);let r=null,
  for(const [id,ts] of Object.entries(rd))if(ts>=t0&&ts>at){const p=byId(id);if(line(p)){r=p;at=ts}}
  if(!r)r=[...list,...LIST].find(p=>p._k=='news'&&line(p));if(!r)return '';
  return `<div class="cry"><small>One line to carry</small><p>${hl(r.take||r.why)}</p></div>`}
-{const _cu=caughtUp;caughtUp=function(list,sub){const h=_cu(list,sub).replace('<b>You’re all caught up</b>','<b>A good place to stop</b>').replace(`<span>${esc(sub)}</span></div>`,()=>`<span class="cun">That’s everything new today. What follows is optional.</span>${carryB(list)}<div class="tzh">${teaseB()}</div><span>${esc(sub)}</span></div>`);return h}}
+function eodCheckB(){const t0=dayStart(),m=known(),seenI=new Set(),cand=[];
+ for(const [id,ts] of Object.entries(rd)){if(+ts<t0||seenI.has(id))continue;seenI.add(id);const p=m.get(id)||byId(id);if(p&&typeof qDataOf=='function'&&qDataOf(p))cand.push(prep(p))}
+ if(!cand.length||typeof guessHTML!='function')return '';
+ cand.sort((a,b)=>hsh(daySeed()+'|eod|'+a.id)-hsh(daySeed()+'|eod|'+b.id));
+ return `<div class="eodc"><small>End-of-day check</small>${cand.slice(0,3).map(p=>guessHTML(p,{cls:'qcard mkq eodq',nm:p.idea?cap1(p.idea):(p.sh||'')})).join('')}</div>`}
+{const _cu=caughtUp;caughtUp=function(list,sub){const h=_cu(list,sub).replace('<b>You’re all caught up</b>','<b>A good place to stop</b>').replace(`<span>${esc(sub)}</span></div>`,()=>`<span class="cun">That’s everything new today. What follows is optional.</span>${eodCheckB()}${carryB(list)}<div class="tzh">${teaseB()}</div><span>${esc(sub)}</span></div>`);return h}}
 /* R5: fill tomorrow's question only when the tail is empty and below the screen (never shifts visible cards) */
 {const _t=tlTail;tlTail=function(){_t();const h=fin.querySelector('.cup .tzh');if(h&&!h.firstChild&&h.getBoundingClientRect().top>innerHeight){const b=teaseB();if(b)h.innerHTML=b}}}
 /* the question asked yesterday (or earlier) comes first in For you while it is unread */
