@@ -15,7 +15,7 @@ on:
         required: false
         default: ''
       day:
-        description: 'Render only this day (YYYY-MM-DD); empty means every day'
+        description: 'Render only these days (YYYY-MM-DD); empty means the newest day and 19 Dec'
         required: false
         default: ''
 permissions:
@@ -50,14 +50,16 @@ jobs:
       - name: Scroll smoothness
         if: always() && (env.PART == ',all,' || contains(env.PART, ',scroll,'))
         run: node scripts/scroll_perf.mjs
-      - name: Render check, every day, phone tablet laptop
+      - name: Render check, newest day and a sample day, phone tablet laptop
         if: always() && (env.PART == ',all,' || contains(env.PART, ',render,'))
         env:
           SIZE: ${{ github.event.inputs.size }}
           DAY: ${{ github.event.inputs.day }}
         run: |
           a=(); for z in ${SIZE:-390x844 1024x768 1280x800}; do a+=(--size "$z"); done
-          for d in $DAY; do a+=(--day "$d"); done
+          # Shubham, 20 Dec: old editions do not change; draw the newest day and 19 Dec (every post type) unless a day is given
+          newest=$(ls data/day-*.json | sort | tail -1 | sed 's/.*day-\(.*\)\.json/\1/')
+          for d in ${DAY:-$(printf '%s\n' "$newest" 2026-12-19 | sort -u)}; do a+=(--day "$d"); done
           node scripts/render_check.mjs "${a[@]}" --out render-check
       - name: Put the feel screenshots on this work branch (never on main) so they can be looked at
         if: always() && github.ref != 'refs/heads/main' && startsWith(github.ref, 'refs/heads/claude/') && (env.PART == ',all,' || contains(env.PART, ',feel,'))

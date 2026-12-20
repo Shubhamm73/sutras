@@ -150,6 +150,10 @@ Upgrading safely: rules every change follows
   The local checks in 6 still run before every push. Once the fix works, run everything once: a push with no
   [part:] tag, so Feel check, Tap lag and Theme shots run in full, and Checks started by hand with no inputs. Only
   that full run counts for going to main; a part run never does, and no check is skipped in it.
+- Old editions don't change (the owner, 20 Dec: checking all 8 days every run wastes his time and money). The browser
+  checks (render_check, expert_check) in Checks and Feel check draw only the newest edition, any day the push
+  changed (a correction), and one fixed sample day, 2026-12-19, which has every post type. Every day still passes
+  check_day --all. Never widen them back to every day; to look at an old day, start Checks by hand with that day.
 
 Before you push
 6. Run the checks (first, once: npm i --no-save jsdom playwright-core pngjs): node tools/build.mjs --check, node scripts/vocab.cjs --check,
