@@ -69,7 +69,7 @@ for (const [W, H, rate, name] of [[390, 844, 4, 'phone'], [1440, 900, 2, 'laptop
   /* a phone is scrolled by a finger, not a wheel: the same swipe as a real thumb, with no pointer resting on the cards */
   if (name === 'phone') await run('feed, down by finger', () => finger(cdp, 4000, W, H));
   await cdp.send('Emulation.setCPUThrottlingRate', {rate: 1});
-  const btn = await page.$('article.post .act.dd'); if (btn) { await btn.click(); await page.waitForTimeout(900); }
+  const btn = await page.$('article.post .act.dd, article.post.mkc .av'); if (btn) { await btn.click(); await page.waitForTimeout(900); }
   await cdp.send('Emulation.setCPUThrottlingRate', {rate});
   if (btn) await run('full story, down', () => wheel(page, 3000, 120));
   await ctx.close();
