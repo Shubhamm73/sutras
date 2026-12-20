@@ -191,7 +191,7 @@ for (const [W, H] of SIZES) {
       await card.screenshot({path: shot}); shots.push(shot);
       /* full story */
       if (!FEED_ONLY) {
-        const btn = await card.$('.act.dd');
+        const btn = (await card.$('.act.dd')) || (await card.$('.av'));
         if (btn) {
           await btn.click(); const opened = Date.now();
           await page.waitForSelector('.dp.open', {timeout: 5000}).catch(() => {});
@@ -313,7 +313,7 @@ for (const [W, H] of SIZES) {
     /* locators, not element handles: a card far off screen has its picture rebuilt when it comes back near */
     const nF = await page.locator('article.post figure.md').count();
     if (!nF) at('feed', 'no picture found to tap'); else await tryClose('feed', page.locator('article.post figure.md').nth(Math.min(2, nF - 1)));
-    const hosts = await page.$$('article.post .act.dd');
+    const hosts = await page.$$('article.post .act.dd, article.post.mkc .av');
     const dd = hosts[Math.min(1, hosts.length - 1)];
     if (dd) {
       await dd.scrollIntoViewIfNeeded(); await dd.click(); await page.waitForSelector('.dp.open', {timeout: 5000}).catch(() => {});

@@ -241,8 +241,8 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
     if (!(await page.evaluate(() => !!document.querySelector('.dp.open .srl')))) problems.push('series: the story page has no part "The series"');
     else { await page.evaluate(() => document.querySelector('.dp .srl').closest('.dsec').scrollIntoView({block: 'center'})); await wait(600); await page.screenshot({path: path.join(OUT, 'phone-23-series.jpg'), type: 'jpeg', quality: 62, scale: 'css'}); } }
   /* share as a picture from the ⋯ sheet, then the map of what was read (two cards marked read first) */
-  /* two cards marked read from their stories (For you's cards carry Read, not Mark read, as the mockup has them) */
-  for (let i = 0; i < 2; i++) { await page.evaluate(i => { const b = document.querySelectorAll('.feedin > article.post .act.dd')[i]; if (b) b.click(); }, i); await wait(1000);
+  /* two cards marked read from their stories (opened by tapping the card; For you's Mark as read is tapped further down) */
+  for (let i = 0; i < 2; i++) { await page.evaluate(i => { const b = document.querySelectorAll('.feedin > article.post .av')[i]; if (b) b.click(); }, i); await wait(1000);
     await page.evaluate(() => { const b = document.querySelector('.dp.open .act.rd'); if (b && b.getAttribute('aria-pressed') !== 'true') b.click(); }); await wait(300); await page.keyboard.press('Escape'); await wait(800); }
   await page.evaluate(() => { const b = document.querySelector('article.post .pmo'); b.scrollIntoView({block: 'center'}); b.click(); }); await wait(500);
   if (!(await page.evaluate(() => !!document.querySelector('.msh [data-mo="pic"]')))) problems.push('share as a picture: no row in the ⋯ sheet');
@@ -449,15 +449,25 @@ for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'table
     /* the cards look as the mockup drew them (his ask, 19 Dec): no headline on a card, Read, Like, Save, Share and More under
        each, the top a single row with the briefing and the date, no cover list or verse box, questions with Show me */
     const mk = await E(() => { const A = [...document.querySelectorAll('.feedin > article.post')];
-      return {n: A.length, h3: A.filter(a => a.querySelector('h3')).length, read: A.filter(a => a.querySelector('.acts .act.dd')).length, more: A.filter(a => a.querySelector('.acts .pmo')).length,
+      return {n: A.length, h3: A.filter(a => a.querySelector('h3')).length, read: A.filter(a => a.querySelector('.acts .act.rd')).length, more: A.filter(a => a.querySelector('.acts .pmo')).length,
         top: !!document.querySelector('.feedin .lcard.mkt'), cover: !!document.querySelector('.feedin .brief, .feedin .vkeep'), q: document.querySelectorAll('.feedin .mkq').length, qt: document.querySelectorAll('.feedin .mkqt').length,
         twin: A.some((a, i) => i && a.querySelector('.mkq') && A[i - 1].querySelector('.mkq') && a.previousElementSibling === A[i - 1]), ring: (() => { const r = document.querySelector('.hdr .rit'); return r ? getComputedStyle(r).display : 'none'; })()}; });
     if (mk.h3) problems.push(`home ${name}: ${mk.h3} cards on For you lead with a headline; the mockup leads with the interesting part`);
-    if (mk.read < mk.n || mk.more < mk.n) problems.push(`home ${name}: not every card on For you has Read and More (${mk.read} and ${mk.more} of ${mk.n})`);
+    if (mk.read < mk.n || mk.more < mk.n) problems.push(`home ${name}: not every card on For you has Mark as read and More (${mk.read} and ${mk.more} of ${mk.n})`);
     if (!mk.top) problems.push(`home ${name}: For you does not open with the briefing row (play, date, new today)`);
     if (mk.cover) problems.push(`home ${name}: For you still shows the cover list or the verse box the mockup dropped`);
     if (!mk.q) problems.push(`home ${name}: no question card with Show me on For you`);
     if (mk.twin) problems.push(`home ${name}: two question cards sit next to each other`);
+    /* Mark as read on a For you card (his ask, 20 Dec): one tap marks it read and the card leaves For you at once, no opening */
+    const mr = await E(async () => { const a = document.querySelector('.feedin > article.post.mkc'); const b = a && a.querySelector('.acts .act.rd'); if (!b) return {err: 'no Mark as read button'};
+      const id = a.dataset.id, label = b.textContent.trim(); b.click(); await new Promise(r => setTimeout(r, 2600));
+      const rd = JSON.parse(localStorage.getItem('dr_read') || '{}');
+      return {label, read: !!rd[id], gone: !document.querySelector(`.feedin > article.post[data-id="${CSS.escape(id)}"]`), story: !!document.querySelector('.dp.open')}; });
+    if (mr.err) problems.push(`home ${name}: ${mr.err} on a For you card`);
+    else { if (mr.label !== 'Mark as read') problems.push(`home ${name}: the card's button reads "${mr.label}", not "Mark as read"`);
+      if (!mr.read || !mr.gone) problems.push(`home ${name}: Mark as read did not ${!mr.read ? 'mark the post read' : 'take the card off For you'}`);
+      if (mr.story) problems.push(`home ${name}: Mark as read opened the story`); }
+    await S('mark-as-read');
     if (!mk.qt && wisQt) problems.push(`home ${name}: the day's Wisdom quote does not show as a quote card`);
     if (mk.ring !== 'none') problems.push(`home ${name}: the reading ring shows on For you`);
     { const ww = await E(() => { const w = document.querySelector('.feedin > .wowc'); if (!w) return null; const y = w.querySelector('.wwy'); const before = y ? getComputedStyle(y).display : ''; w.click(); const after = y ? getComputedStyle(y).display : ''; w.click(); return {before, after}; });

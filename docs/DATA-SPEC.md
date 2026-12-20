@@ -235,7 +235,7 @@ Nothing new goes in a day file for these; they reuse fields already described, s
   questions side by side); a
   timeless story shows its `hook`; a `veda` card shows `vr.dv` in its own panel with `vr.en`, `vr.src` and the `sk` words
   to tap; a Wisdom card with `qt` shows `qt.q` as a quote with `qt.by` and the work from `wk`; a poem shows its lines and `by`. Then the series line (`arc`),
-  the For you line (`mine`), up to three Wander chips, and Read, Like, Save, Share and More. A news card's `sides` is
+  the For you line (`mine`), up to three Wander chips, and Mark as read, Like, Save, Share and More. A news card's `sides` is
   its own Both sides card right after it, both cases with I lean yes, Not sure and I lean no (dr_lean) and a button
   to read both cases in full. Wait, what? shows the fact and its source, and its `why` on a tap. The Thread and Back
   again are cards of their own. The top of For you is one row: play the briefing, the edition's date, how many new

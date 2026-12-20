@@ -283,6 +283,7 @@ His asks on 18 Dec night
 The live For you and mockup-flow/ side by side at phone size (19 Dec edition). Every gap found, and what changed.
 - [x] M1. Cards led with a long headline under a hook line. Now they lead with the interesting part only, as the mockup does: a news card with its first sentence and picture, the full headline in the story.
 - [x] M2. Under every card the buttons were "N parts", Mark read, Like, Save, Share, with ⋯ up in the name line. Now: Read, Like, Save, Share and More, as the mockup has them (Mark read stays in the story).
+- [x] M2b (20 Dec, his ask). For you's Read button is now Mark as read: one tap marks the post read and folds the card off For you (Undo in the toast); tapping the card still opens the story. feel_check taps it.
 - [x] M3. Number strips and Why it matters sat on every news card. They live in the story now; the card stays short.
 - [x] M4. Only one lesson in three was a question card, and it also kept its headline and picture. Now every lesson and timeless question is a question card with Show me in place and the answer (the idea in capitals, then why) under it, as the mockup draws it; a lesson right after a question leads with its hook instead, so two question cards never sit together.
 - [x] M5. The big number sat beside the headline, text and figure strip. Now the figure leads alone at the mockup's size with its label and the hook; only plain figures qualify (no "5th, 2024").

@@ -45,7 +45,7 @@
 .post.mkc .acts.mka{display:flex;justify-content:space-between;align-items:center;max-width:330px;margin:2px 0 4px -6px}
 .post.mkc .acts.mka .act{display:flex;align-items:center;gap:4px;height:34px;min-width:0;padding:0 6px;border-radius:99px;font-size:13px;color:#71767b}
 .post.mkc .acts.mka .act svg,.post.mkc .acts.mka .pmo svg{width:19px;height:19px}
-.post.mkc .acts.mka .act.dd span{display:inline;font-size:13px}
+.post.mkc .acts.mka .act.dd span,.post.mkc .acts.mka .act.rd span{display:inline;font-size:13px;white-space:nowrap}
 .post.mkc .acts.mka .pmo{position:static;display:grid;place-items:center;width:34px;height:34px;margin-left:auto;border-radius:99px;color:#71767b;background:none}
 .post.mkc .acts.mka .act.lv.on{color:#f91880}.post.mkc .acts.mka .act.sv.on{color:#1d9bf0}
 @media (hover:hover){.post.mkc .acts.mka .act:hover,.post.mkc .acts.mka .pmo:hover{color:#1d9bf0;background:#1d9bf01a}}
