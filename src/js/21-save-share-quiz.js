@@ -14,14 +14,15 @@ async function share(p){const url=location.origin+location.pathname+'#p='+encode
  try{await navigator.clipboard.writeText(text+'\n\n'+url);toast('Copied to share')}catch(e){toast('Sharing isn’t allowed here')}}
 /* Show me (his pick, 18 Dec: no quiz that feels like school): think first, tap Show me to see the answer and why,
    then say whether you had it. "I knew it" counts as right; "Not yet" brings the idea back for review tomorrow. */
+const REV_DAYS=[0,1,3,7,21];
+function markLearnDay(){const d=ls.get('dr_learn_days',[]);const td=today();if(Array.isArray(d)&&!d.includes(td)){d.push(td);ls.set('dr_learn_days',d.slice(-400))}else if(!Array.isArray(d))ls.set('dr_learn_days',[td])}
+function revUpdate(id,ok){if(!id)return;if(ok){const n=((rev[id]&&rev[id].n)||0)+1;if(n>=REV_DAYS.length)delete rev[id];else rev[id]={n,due:addDays(today(),REV_DAYS[n])};markLearnDay()}else{rev[id]={n:1,due:addDays(today(),1)};markLearnDay()}}
 function answer(b){const qz=b.closest('.quiz'),p=state.det;if(!qz||!p||!p.q)return;
  if(b.classList.contains('qshow')){if(qz.classList.contains('shown'))return;qz.classList.add('shown','done');const li=qz.querySelectorAll('.qo li')[p.q.a];if(li)li.classList.add('ok');
   qz.querySelector('.ex').innerHTML=esc(p.q.w||'');b.remove();const k=qz.querySelector('.qk');if(k)k.hidden=false;buzz(6);return}
  const k=b.closest('.qk');if(!k||!b.dataset.k||qz.classList.contains('told'))return;qz.classList.add('told');const r=b.dataset.k==='1';
- k.innerHTML=`<span>${r?'Nice. It counts toward today.':'It will come back for review tomorrow.'}</span>`;
+ k.innerHTML=`<span>${r?'Nice. Scheduled for review later.':'It will come back for review tomorrow.'}</span>`;
  const s=tstat(p.tp);
- if(r){s.r++;prof.mast[p.id]=brief(p);delete prof.miss[p.id];const d=ls.get('dr_done',{});d[today()]=(d[today()]||0)+1;ls.set('dr_done',d);
-  if(rev[p.id]){const n=(rev[p.id].n||1)+1;if(n>3)delete rev[p.id];else rev[p.id]={n,due:addDays(today(),[0,1,3,7][n])}}
-  if(d[today()]===GOAL)setTimeout(()=>toast(GOAL+' ideas you knew today'),900)}
- else{s.w++;prof.miss[p.id]=brief(p);delete prof.mast[p.id];rev[p.id]={n:1,due:addDays(today(),1)}}
+ if(r){s.r++;prof.mast[p.id]=brief(p);delete prof.miss[p.id];const d=ls.get('dr_done',{});d[today()]=(d[today()]||0)+1;ls.set('dr_done',d);revUpdate(p.id,true)}
+ else{s.w++;prof.miss[p.id]=brief(p);delete prof.mast[p.id];revUpdate(p.id,false)}
  persist();hdrStats()}

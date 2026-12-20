@@ -71,7 +71,7 @@ function sxMark(s,ex,rel){s=String(s||'');const hits=[];const scan=(w,k)=>{const
 function sxSnip(p,ex,rel){const parts=[p.b,p.hook,(p.lines||[]).join(' · '),p.vr&&p.vr.en,p.why,p.take].filter(Boolean).map(String);const all=[...ex,...rel];
  for(const t of parts){const ss=sents(t).length?sents(t):[t];for(const s of ss){const n=sxN(s);if(all.some(w=>{const R=sxRe(w,ex.includes(w)&&w.length>2);return R.test(n)}))return s.length>200?s.slice(0,197)+'…':s}}
  const s=sents(parts[0]||'')[0]||parts[0]||'';return s.length>200?s.slice(0,197)+'…':s}
-const SXT=[['Top',()=>1],['Latest',()=>1],['News',p=>p._k=='news'],['Markets',p=>p._k=='markets'],['World now',p=>p._k=='world'],['Learn',p=>p._k=='lessons'||p._k=='poems']];
+const SXT=[['Top',()=>1],['Latest',()=>1],['News',p=>p._k=='news'||p._k=='world'],['Markets',p=>p._k=='markets'],['Learn',p=>p._k=='lessons'||p._k=='poems']];
 const sxDay=p=>p.d?(p.d===today()?'Today':p.d===addDays(today(),-1)?'Yesterday':dayName(p.d)):'Starter';
 function sxRow(x,i,ex,rel){const p=x.p,t=TOP[p._k]||TOP.news,tag=p._k=='lessons'?subjOf(p):(p.sh||'');
  const title=p._k=='poems'&&!p.t?(p.lines||[])[0]||'':p.t;

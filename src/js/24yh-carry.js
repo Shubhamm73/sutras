@@ -6,6 +6,5 @@ let CYF=null;
 {const _c=compose;compose=function(){const r=_c.apply(this,arguments);CYF=null;
   if(state.f=='all'&&r&&r.list){const f=r.list.find(p=>p&&CY.has(p.id));if(f)CYF=f.id}return r}}
 {const _p=post;post=function(p,i){const h=_p(p,i);if(!p||p.id!==CYF)return h;
-  const n=[...CY].filter(id=>!rd[id]).length;
-  return `<div class="cyhd" role="separator"><b>Still unread from earlier days</b><span>${n==1?'One post':n+' posts'} you haven’t read yet. Read one and it moves to History.</span></div>`+h}}
+  return `<div class="cyhd" role="separator"><b>Back for review</b><span>A few ideas from earlier days.</span></div>`+h}}
 {const _m=markRead;markRead=function(p,on=true){const r=_m(p,on);if(r&&!on&&p&&p.d&&CDONE[p.d]){delete CDONE[p.d];ls.set('dr_cdone',CDONE)}return r}}

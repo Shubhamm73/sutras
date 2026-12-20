@@ -19,9 +19,71 @@ function lists(){const m=known();KN=m;const all=[...m.values()].map(prep);byKey=
  for(const p of [...all].reverse())if(p.key)byKey[p.key]=p;
  const td=dayPosts(state.data).map(p=>prep(m.get(p.id)||p));td.forEach(p=>{if(p.key)byKey[p.key]=p});
  try{assignLooks(td,(state.data.date||'')+'|'+(state.data.updated||''))}catch(e){}
- return {m,all,td,news:td.filter(p=>p.tp=='news'),mk:td.filter(p=>p.tp=='markets'),wd:td.filter(p=>p.tp=='world'),learn:all.filter(p=>(p.q||p.tp=='poem'||p._tl)&&!aside(p))}}
+ return {m,all,td,news:td.filter(p=>p.tp=='news'||p.tp=='world'),mk:td.filter(p=>p.tp=='markets'),wd:[],learn:all.filter(p=>(p.q||p.tp=='poem'||p._tl)&&!aside(p))}}
 /* saved posts, the one saved most recently first (each save keeps its own time) */
 const savedList=all=>marked(saved,all);
+/* R1: Finite Today slots + R2: review/carry set */
+const MONEY_TP=new Set(['micro','macro','money','fin']);
+const SCI_TP=new Set(['phys','chem','envs','mnat','anim','how','math','stat','cs','ml','ai','bio']);
+const MIND_TP=new Set(['psych','pers','game','ethics','philo','grit','hist','big','story','nature','words','power']);
+const TODAY_META={newCards:0,wow:0,meme:0,newTotal:0,rev:0};
+let TODAY_WOW=null,TODAY_MEME=null;
+function pickToday12(Lx){
+ const td=state.data.date||today(),tdi=new Set(Lx.td.map(p=>p.id)),isHid=p=>typeof hid!='undefined'&&!!hid[p.id];
+ const isOff=p=>typeof mixOf=='function'&&p.tp&&mixOf(p.tp)=='off';
+ const okC=p=>p&&unread(p)&&!isHid(p)&&!isOff(p);
+ const wOrder=a=>{if(typeof mixW!='function')return shuf(a);return shuf(a).map((p,i)=>[p,mixW(p.tp),i]).sort((x,y)=>y[1]-x[1]||x[2]-y[2]).map(x=>x[0])};
+ const wowPool=(state.data.wow||[]).map((w,i)=>({...w,d:td,id:'wow:'+td+':'+i})).filter(w=>typeof HBX=='undefined'||!HBX.has(w.id));
+ const mmPool=(typeof memesOf=='function'?memesOf(state.data):[]).filter(m=>typeof HBX=='undefined'||!HBX.has(m.id));
+ TODAY_WOW=null;TODAY_MEME=null;
+ const out=[],used=new Set(),take=p=>{if(!p||used.has(p.id)||!okC(p))return false;used.add(p.id);out.push(p);return true};
+ const edToday=Array.isArray(state.data.today)&&state.data.today.length?state.data.today:null;
+ if(edToday){
+  for(const ref of edToday){
+   if(/^wow:\d+$/.test(ref)){const idx=+ref.split(':')[1];const w=wowPool.find(x=>x.id==='wow:'+td+':'+idx)||wowPool[0];if(w&&!TODAY_WOW)TODAY_WOW=w;continue}
+   const mm=mmPool.find(x=>x.key===ref||x.id==='meme:'+td+':'+ref);if(mm){if(!TODAY_MEME)TODAY_MEME=mm;continue}
+   const p=Lx.td.find(x=>x.key===ref)||byKey[ref];if(p&&okC(p))take(p)
+  }
+  const slotMax=12-(TODAY_WOW?1:0)-(TODAY_MEME?1:0);
+  if(out.length>slotMax)out.length=slotMax;
+  return out
+ }
+ /* Fallback deterministic slot rule: 3 news/world, 1 markets, 4 lessons (money, science, mind, wis|veda), 1 poem|other, 1 timeless, 1 wow, 1 meme */
+ const nPool=(typeof mineFirst=='function'?mineFirst(shuf(Lx.news.filter(okC))):shuf(Lx.news.filter(okC)));
+ for(const p of nPool){if(out.length>=3)break;take(p)}
+ const mU=Lx.mk.filter(okC),snap=mU.filter(p=>p.v&&p.v.k=='snapshot');
+ const mPick=snap[0]||shuf(mU)[0];if(mPick)take(mPick);
+ const tdL=Lx.learn.filter(p=>tdi.has(p.id)&&!p._tl&&okC(p));
+ const dayNum=+((/\d\d$/.exec(td)||['0'])[0])||0;
+ const firstW=dayNum%2===0?'wis':'veda',secondW=firstW==='wis'?'veda':'wis';
+ const pickFrom=pred=>{const c=wOrder(tdL.filter(p=>!used.has(p.id)&&pred(p)));return c[0]||null};
+ take(pickFrom(p=>MONEY_TP.has(p.tp)));
+ take(pickFrom(p=>SCI_TP.has(p.tp)));
+ take(pickFrom(p=>MIND_TP.has(p.tp)));
+ take(pickFrom(p=>p.tp===firstW)||pickFrom(p=>p.tp===secondW));
+ take(pickFrom(p=>p.tp==='poem')||pickFrom(p=>p.tp===secondW)||pickFrom(p=>p.tp===firstW));
+ const tdTL=shuf(Lx.learn.filter(p=>tdi.has(p.id)&&p._tl&&okC(p)));
+ const libTL=shuf(Lx.learn.filter(p=>!tdi.has(p.id)&&p._tl&&okC(p)));
+ if(tdTL[0])take(tdTL[0]);else if(libTL[0])take(libTL[0]);
+ if(wowPool[0])TODAY_WOW=wowPool[0];
+ if(mmPool[0])TODAY_MEME=mmPool[0];
+ const maxCards=12-(TODAY_WOW?1:0)-(TODAY_MEME?1:0);
+ if(out.length<maxCards){
+  for(const pool of [nPool,shuf(tdL),mU,tdTL,libTL]){
+   for(const p of pool){if(out.length>=maxCards)break;take(p)}
+   if(out.length>=maxCards)break
+  }
+ }
+ /* Interleave gently: news, markets, lessons, timeless */
+ const gN=out.filter(p=>p._k=='news'||p._k=='world'),gM=out.filter(p=>p._k=='markets'),gR=out.filter(p=>!gN.includes(p)&&!gM.includes(p));
+ const seq=[];const pat='NMLRLNRLRL';let pi=0;
+ const q={N:[...gN],M:[...gM],L:[...gR],R:[...gR]};
+ const seenSeq=new Set();const push=p=>{if(p&&!seenSeq.has(p.id)){seenSeq.add(p.id);seq.push(p)}};
+ while(gN.length||gM.length||gR.length){const k=pat[pi++%pat.length];
+  if(k=='N'&&gN.length)push(gN.shift());else if(k=='M'&&gM.length)push(gM.shift());else if((k=='L'||k=='R')&&gR.length)push(gR.shift());
+  else if(gN.length)push(gN.shift());else if(gR.length)push(gR.shift());else if(gM.length)push(gM.shift())}
+ return seq
+}
 /* posts carried over from an earlier edition into today's For you (compose fills it); a day whose lessons and poems are
    all read is remembered on this device (dr_cdone) so the app stops fetching it at every open */
 const CY=new Set(),CDONE=ls.get('dr_cdone',{});
@@ -40,11 +102,8 @@ const marked=(S,all)=>all.filter(p=>S[p.id]).map((p,i)=>[p,+(S[p.id]._at||S[p.id
 function youHead(all){if(!YOU_TABS.some(t=>t[0]==state.yt))state.yt='saved';const n={saved:marked(saved,all).length,liked:marked(liked,all).length,notes:marked(notes,all).length,hl:marked(hls,all).length};
  return `<section class="you"><div class="yh"><span class="yav">${ic('user')}</span><div><h3>You</h3><p>Kept on this device only. Nothing here is shared or synced.</p></div></div>${youStats(all)}<div class="ytabs" role="tablist">${YOU_TABS.map(([k,l,i])=>k=='set'?`<button role="tab" data-yt="set" aria-label="${l}" title="${l}" aria-selected="${state.yt===k}" class="ygear${state.yt===k?' on':''}">${ic(i)}</button>`:`<button role="tab" data-yt="${k}" aria-selected="${state.yt===k}" class="${state.yt===k?'on':''}">${l}${n[k]!=null?` <em>${n[k]}</em>`:''}</button>`).join('')}</div>${state.yt=='set'?`<div class="yset">${setRows()}${appRows()}</div>`:''}</section>`}
 const order=a=>[...a.filter(fresh),...a.filter(p=>!fresh(p))];
-function compose(){const Lx=lists(),{m,all,news,mk,wd,learn}=Lx,f=state.f;let head='',list=[],tail='',seenL=[];
- if(f=='news'){list=order(news);head=mapBlock(Lx.td)}else if(f=='markets')list=order(mk);else if(f=='world'){list=order(wd);if(!list.length){/* no new world story today (stories are never copied forward): show the last week's, newest first */
-  const wk=new Date(Date.parse((state.data.date||today())+'T12:00:00')-7*864e5).toISOString().slice(0,10);
-  list=all.filter(p=>p.tp=='world'&&p.d&&p.d<(state.data.date||'')&&p.d>=wk).sort((a,b)=>String(b.d).localeCompare(String(a.d))).slice(0,8);
-  head=divider('No new world story today',list.length?'Earlier this week':'New world stories appear when something changes.')}}
+function compose(){const Lx=lists(),{m,all,news,mk,learn}=Lx;const f=state.f=='world'?'news':state.f;let head='',list=[],tail='',seenL=[];
+ if(f=='news'){list=order(news);head=mapBlock(Lx.td)}else if(f=='markets')list=order(mk);
  else if(f=='poems'){const P=learn.filter(p=>p.tp=='poem');list=[...rankLearn(P.filter(fresh)),...P.filter(p=>!fresh(p))]}
  else if(f=='lessons'){/* tabs: Lessons, Economics, Finance, Wisdom, Shastras and Vedas (LTABS in 14) */const lt=state.lt|0,P=learn.filter(p=>p.tp!='poem'&&ltOf(p.tp)===lt);list=[...rankLearn(P.filter(fresh)),...P.filter(p=>!fresh(p))]}
  else if(f=='explore'){head=exploreHead(Lx);list=wanderStarts(Lx)}
@@ -53,20 +112,23 @@ function compose(){const Lx=lists(),{m,all,news,mk,wd,learn}=Lx,f=state.f;let he
  else if(f=='archive'){head=archHead(all);const k=state.lib;
   if(k=='saved')list=savedList(all);else if(k=='read')list=all.filter(p=>rd[p.id]).sort((a,b)=>rd[b.id]-rd[a.id]);else if(k=='watched')list=all.filter(p=>seen[p.id]).sort((a,b)=>String(seen[b.id]).localeCompare(String(seen[a.id])));
   else if(k=='starter')list=BASE.map(prep);else if(k=='week'){head+=digestCard(true);list=digestList()}else if(k){const d=k===state.data.date?state.data:state.days[k];list=d?dayPosts(d).map(p=>prep(m.get(p.id)||p)):[]}}
- else{const due=Object.entries(rev).filter(([id,r])=>r&&r.due<=today()&&m.has(id)).map(([id])=>({...m.get(id),_rev:1})).slice(0,3);
-  /* today's unread posts, each pool shuffled; the market snapshot stays first among markets; older lessons and poems
-     come only while never opened, after today's (so the list does not fill with every day's lessons) */
-  const tdi=new Set(Lx.td.map(p=>p.id)),mU=mk.filter(unread),snap=mU.filter(p=>p.v&&p.v.k=='snapshot');
-  const q={N:mineFirst(shuf(news.filter(unread))),W:mineFirst(shuf(wd.filter(unread))),M:[...snap,...shuf(mU.filter(p=>!snap.includes(p)))],R:due.filter(unread),
-   L:shuf(learn.filter(p=>tdi.has(p.id)&&unread(p)&&!rev[p.id]))};
-  const pat='NLMLNWLRNLMLNWLL';let i=0;while(Object.values(q).some(x=>x.length)){const k=pat[i++%pat.length];if(q[k].length)list.push(q[k].shift())}
-  /* then every unread lesson, verse and poem from earlier editions, newest day first, until it is read (his ask, 18 Dec);
-     news, markets and world stories never carry over (DATA-SPEC 3.4). The built-in starter lessons come last, while
-     never opened. */
-  CY.clear();const t0=state.data.date||today(),old=learn.filter(p=>!tdi.has(p.id)&&!p._tl&&p.d&&p.d<t0&&unread(p)&&!rev[p.id]),byD={};
-  for(const p of old)(byD[p.d]=byD[p.d]||[]).push(p);
-  for(const d of Object.keys(byD).sort().reverse())for(const p of shuf(byD[d])){CY.add(p.id);list.push(p)}
-  list.push(...shuf(learn.filter(p=>!tdi.has(p.id)&&!p._tl&&!p.d&&fresh(p)&&unread(p)&&!rev[p.id])));
+ else{
+  CY.clear();
+  const td=state.data.date||today(),tdi=new Set(Lx.td.map(p=>p.id)),isHid=p=>typeof hid!='undefined'&&!!hid[p.id];
+  const todayList=pickToday12(Lx),used=new Set(todayList.map(p=>p.id));
+  list=[...todayList];
+  /* R2: at most 3 older cards — due reviews first (even if marked read), then oldest unread lessons/poems */
+  const due=Object.entries(rev).filter(([id,r])=>r&&r.due<=td&&m.has(id)&&!used.has(id)).map(([id,r])=>({p:prep({...m.get(id),_rev:1}),due:r.due}))
+   .filter(x=>!isHid(x.p)).sort((a,b)=>String(a.due).localeCompare(String(b.due))||String(a.p.id).localeCompare(String(b.p.id))).map(x=>x.p);
+  const older=[];
+  for(const p of due){if(older.length>=3)break;older.push(p);used.add(p.id);CY.add(p.id)}
+  if(older.length<3){
+   const oldPool=learn.filter(p=>!tdi.has(p.id)&&!p._tl&&p.d&&p.d<td&&unread(p)&&!rev[p.id]&&!used.has(p.id)&&!isHid(p));
+   const byD={};for(const p of oldPool)(byD[p.d]=byD[p.d]||[]).push(p);
+   for(const d of Object.keys(byD).sort()){for(const p of shuf(byD[d])){if(older.length>=3)break;older.push(p);used.add(p.id);CY.add(p.id)}if(older.length>=3)break}
+  }
+  list.push(...older);
+  TODAY_META.newCards=todayList.length;TODAY_META.wow=TODAY_WOW?1:0;TODAY_META.meme=TODAY_MEME?1:0;TODAY_META.newTotal=todayList.length+TODAY_META.wow+TODAY_META.meme;TODAY_META.rev=older.length;
   head=listenCard()+(isSun(today())&&state.data.date>=addDays(today(),-1)?digestCard():'')+briefCard(news.filter(unread))+verseCard()}
  return {head,list,seenL,Lx}}
 function archHead(all){const days=[...new Set([state.data.date,...state.index.map(x=>x.date)].filter(Boolean))].sort().reverse();

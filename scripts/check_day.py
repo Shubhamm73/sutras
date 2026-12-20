@@ -216,7 +216,7 @@ def check_day_fields(D):
         n = len(d.get(kind) or [])
         if not lo <= n <= hi:
             D.bad('day', f'{kind} has {n} cards; allowed {lo}-{hi}')
-    extra = set(d) - {'fmt', 'date', 'updated', 'note', 'listen', 'self', 'timeless', 'wow', 'memes', *KINDS}
+    extra = set(d) - {'fmt', 'date', 'updated', 'note', 'listen', 'self', 'timeless', 'wow', 'memes', 'today', *KINDS}
     if extra:
         D.bad('day', f'unknown top-level fields: {", ".join(sorted(extra))}')
 
@@ -1989,6 +1989,7 @@ def check(path, raw=None):
     check_signal(D)
     check_quality(D)
     check_once(D)
+    check_today(D)
     return D
 
 
@@ -2924,7 +2925,7 @@ def report(D):
     return False
 
 
-DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM', 'QUALITY_FROM', 'ONCE_FROM')
+DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM', 'QUALITY_FROM', 'ONCE_FROM', 'TODAY_FROM')
 
 
 def apply_rules_as_of(day):
@@ -3316,6 +3317,81 @@ def check_once(D):
         return
     for w, p in once_problems(D.d, ds):
         D.bad(w, p)
+
+
+# ---------- R1 Finite Today (20 Dec owner decision, from 2026-12-21) ----------
+# Every edition chooses the 12 items of Today: 3 news/world, 1 markets, 4 lessons (money, science, mind, wis|veda),
+# 1 poem (or the other of wis|veda), 1 timeless, 1 wow:0|1, 1 meme key.
+TODAY_FROM = '2026-12-21'
+MONEY_SLOT = {'micro', 'macro', 'money', 'fin'}
+SCI_SLOT = {'phys', 'chem', 'envs', 'mnat', 'anim', 'how', 'math', 'stat', 'cs', 'ml', 'ai', 'bio'}
+MIND_SLOT = {'psych', 'pers', 'game', 'ethics', 'philo', 'grit', 'hist', 'big', 'story', 'nature', 'words', 'power'}
+
+
+def check_today(D):
+    d = D.d
+    ds = str(d.get('date', ''))
+    td = d.get('today')
+    if td is None:
+        if ds >= TODAY_FROM:
+            D.bad('today', 'required from ' + TODAY_FROM + ': list 12 picks (3 news, 1 markets, 4 lessons, 1 poem/verse, 1 timeless, 1 wow:0|1, 1 meme key)')
+        return
+    if not isinstance(td, list) or len(td) != 12 or not all(isinstance(x, str) and x.strip() for x in td):
+        D.bad('today', f'today must be a list of exactly 12 strings (got {len(td) if isinstance(td, list) else type(td).__name__})')
+        return
+    if len(set(td)) != 12:
+        D.bad('today', 'today contains duplicate entries')
+        return
+    by_k = {}
+    for k in ('news', 'world', 'markets', 'lessons', 'poems', 'timeless'):
+        for c in d.get(k) or []:
+            if isinstance(c, dict) and isinstance(c.get('key'), str):
+                by_k[c['key']] = (k, c)
+    wows = {f'wow:{i}' for i in range(len(d.get('wow') or []))}
+    memes = {m.get('key') for m in (d.get('memes') or []) if isinstance(m, dict) and isinstance(m.get('key'), str)}
+    n_news = n_mkt = n_tl = n_wow = n_meme = n_money = n_sci = n_mind = n_wv = n_poem = 0
+    for ref in td:
+        if ref in wows:
+            n_wow += 1
+        elif ref in memes:
+            n_meme += 1
+        elif ref in by_k:
+            k, c = by_k[ref]
+            tp = c.get('tp', '')
+            if k in ('news', 'world'):
+                n_news += 1
+            elif k == 'markets':
+                n_mkt += 1
+            elif k == 'timeless':
+                n_tl += 1
+            elif k == 'poems':
+                n_poem += 1
+            elif k == 'lessons':
+                if tp in ('wis', 'veda'):
+                    n_wv += 1
+                elif tp in MONEY_SLOT:
+                    n_money += 1
+                elif tp in SCI_SLOT:
+                    n_sci += 1
+                elif tp in MIND_SLOT:
+                    n_mind += 1
+                else:
+                    D.bad('today', f'lesson {ref!r} ({tp!r}) does not fit a Today lesson slot')
+        else:
+            D.bad('today', f'unknown pick {ref!r} (must match a key in this edition, wow:0|1, or a meme key)')
+    if n_news != 3:
+        D.bad('today', f'needs 3 news/world picks (got {n_news})')
+    if n_mkt != 1:
+        D.bad('today', f'needs 1 markets pick (got {n_mkt})')
+    if n_tl != 1:
+        D.bad('today', f'needs 1 timeless pick (got {n_tl})')
+    if n_wow != 1:
+        D.bad('today', f'needs 1 wow pick (wow:0 or wow:1; got {n_wow})')
+    if n_meme != 1:
+        D.bad('today', f'needs 1 meme key pick (got {n_meme})')
+    if n_money < 1 or n_sci < 1 or n_mind < 1 or n_wv < 1 or (n_poem + n_wv < 2):
+        D.bad('today', f'lessons+poem slots need 1 money ({n_money}), 1 science ({n_sci}), 1 mind ({n_mind}), 1 wis|veda and 1 poem or other wis|veda (poem={n_poem}, wv={n_wv})')
+
 
 
 # ---------- the Expert layer on every kind of post (Shubham, 19 Dec: "apart from the news, for other topics or lessons

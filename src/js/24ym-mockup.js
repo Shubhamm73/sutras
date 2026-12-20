@@ -51,16 +51,19 @@ dev.addEventListener('click',e=>{const w=e.target.closest('.wowc');if(!w||e.targ
 {const _p=post;post=function(p,i){const h=_p(p,i);if(!p||state.f!='all')return h;const a=h.indexOf('<article class="post'),b=h.lastIndexOf('</article>');if(a<0||b<a)return h;
  return h.slice(0,a)+mkCard(p)+(FF=='all'?mkSides(p):'')+h.slice(b+10)}}
 /* the top of For you: one row with the briefing, the date and how many new cards today (no cover list, no verse box) */
-function mkToday(n){const on=typeof LX!='undefined'&&LX.a&&!LX.a.paused,j=typeof LX!='undefined'&&LX.j;
- return `<section class="lcard mkt${on?' on':''}" data-id="cover" role="button" tabindex="0" aria-label="Open today’s briefing"><button class="lplay" aria-label="${on?'Pause':'Play'} today’s briefing">${aic(on?'pause':'play')}</button><div class="lmeta"><b>${esc(longDay(state.data.date))}</b><span>${n} new today${j?` · ${Math.max(1,Math.round(j.dur/60))} min briefing`:''}</span></div></section>`}
+function mkToday(){const on=typeof LX!='undefined'&&LX.a&&!LX.a.paused,j=typeof LX!='undefined'&&LX.j;
+ const cnt=`${TODAY_META.newTotal} new today${TODAY_META.rev?` · ${TODAY_META.rev} review`:''}`;
+ return `<section class="lcard mkt${on?' on':''}" data-id="cover" role="button" tabindex="0" aria-label="Open today’s briefing"><button class="lplay" aria-label="${on?'Pause':'Play'} today’s briefing">${aic(on?'pause':'play')}</button><div class="lmeta"><b>${esc(longDay(state.data.date))}</b><span>${cnt}${j?` · ${Math.max(1,Math.round(j.dur/60))} min briefing`:''}</span></div></section>`}
 /* never two cards of the same kind in a row (the mockup's rule): a lesson right after a question leads with its hook */
 const mkKind=p=>p._k=='poems'?'poem':p.tp=='veda'&&p.vr?'verse':mkQt(p)?'quote':(p._k=='lessons'||p._tl)&&(p.ask||p.q&&p.q.q)?'q':p._k=='markets'&&p.art&&(p.art.tick||[]).length?'board':HM.big.has(p.id)?'num':'s';
 {const _c=compose;compose=function(){const r=_c.apply(this,arguments);if(state.f!='all'||!r)return r;
  MK.hk.clear();let last='';for(const p of r.list||[]){const k=mkKind(p);if(k==last&&k=='q'){MK.hk.add(p.id);last='s'}else last=k}
  if(FF!='all'||typeof r.head!='string')return r;
- const n=(r.list||[]).filter(p=>p.d===state.data.date&&!p._tl).length;
+ const newCards=(r.list||[]).filter(p=>!CY.has(p.id)).length,revN=(r.list||[]).filter(p=>CY.has(p.id)).length;
+ TODAY_META.newCards=newCards;TODAY_META.wow=typeof TODAY_WOW!='undefined'&&TODAY_WOW&&!HBX.has(TODAY_WOW.id)&&newCards>0?1:0;TODAY_META.meme=typeof TODAY_MEME!='undefined'&&TODAY_MEME&&!HBX.has(TODAY_MEME.id)&&newCards>0?1:0;
+ TODAY_META.newTotal=newCards+TODAY_META.wow+TODAY_META.meme;TODAY_META.rev=revN;
  r.head=r.head.replace(/<section class="brief"[\s\S]*?<\/section>/,'').replace(/<section class="vkeep[\s\S]*?<\/section>/,'');
- r.head=/<section class="lcard/.test(r.head)?r.head.replace(/<section class="lcard[\s\S]*?<\/section>/,()=>mkToday(n)):r.head.replace(/(<div class="ffc"[\s\S]*?<\/div>)/,m=>m+mkToday(n));
+ r.head=/<section class="lcard/.test(r.head)?r.head.replace(/<section class="lcard[\s\S]*?<\/section>/,()=>mkToday()):r.head.replace(/(<div class="ffc"[\s\S]*?<\/div>)/,m=>m+mkToday());
  return r}}
 {const _r=render;render=function(){const x=_r.apply(this,arguments);document.documentElement.classList.toggle('fy',state.f=='all');return x}}
 /* a card read or hidden on For you leaves in place, so two question cards can meet; the lower one then leads with its hook, as compose does */

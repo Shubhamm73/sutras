@@ -25,7 +25,7 @@ if(typeof FFS!='undefined'&&!FFS.some(f=>f[0]=='memes'))FFS.splice(FFS.findIndex
 {const _c=compose;compose=function(){const r=_c.apply(this,arguments);MMH.at={};if(state.f!='all'||!r)return r;
   if(typeof FF!='undefined'&&FF=='memes'){r.list=[];const A=memesAll();r.head=(r.head||'')+(A.map(memeB).join('')||empty('No memes yet','They come with each morning’s edition.'));r.seenL=[];return r}
   if(typeof FF!='undefined'&&FF!='all')return r;
-  const M=memesOf(state.data),L=r.list||[];[2,8,15,22,29,36].forEach((at,j)=>{if(M[j]&&L[at])MMH.at[L[at].id]=M[j]});return r}}
+  const M=typeof TODAY_MEME!='undefined'&&TODAY_MEME?[TODAY_MEME]:[],L=r.list||[];if(M[0]){const at=L[2]||L[L.length-1];if(at)MMH.at[at.id]=M[0]}return r}}
 {const _p=post;post=function(p,i){const h=_p(p,i);return p&&MMH.at[p.id]&&state.f=='all'?memeB(MMH.at[p.id])+h:h}}
 /* GIFs and clips play only while on screen; a tap plays or pauses; a YouTube clip loads only when tapped */
 const mmIO=typeof IntersectionObserver!='undefined'?new IntersectionObserver(es=>{for(const e of es){const v=e.target;

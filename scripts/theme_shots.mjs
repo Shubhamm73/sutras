@@ -75,7 +75,6 @@ for (const mode of ['light', 'dark']) for (const [W, H, name, touch] of [[390, 8
     await E(() => { const q = document.querySelector('.dp .act.qz'); q && q.click(); }); await wait(700); await shot('07-quiz-or-story');
     await page.keyboard.press('Escape'); await wait(500); await page.keyboard.press('Escape'); await wait(700);
     await go('markets'); await shot('08-markets');
-    await go('world'); await shot('09-world-now');
     await go('lessons'); await shot('10-lessons');
     for (const [n, k] of [[1, '11a-economics'], [2, '11b-finance'], [3, '11c-wisdom'], [4, '11d-shastras-vedas']]) {
       await E(n => { const b = document.querySelector(`.htabs [data-lt="${n}"]`); b && b.click(); }, n); await wait(800); await shot(k); }

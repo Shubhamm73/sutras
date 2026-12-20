@@ -59,8 +59,8 @@ const figLike=v=>{if(typeof v!='string'||v.length>14)return false;v=v.trim();ret
     else r.list=r.list.filter(p=>ffOf(p)==FF);
     r.seenL=[];return r}
   r.head=chipsB()+r.head;const L=r.list;
-  const W=(state.data.wow||[]).map((w,i)=>({...w,d:state.data.date,id:'wow:'+state.data.date+':'+i}));
-  [4,11].forEach((at,j)=>{if(W[j]&&L[at])HM.wowAt[L[at].id]=W[j]});
+  const W=typeof TODAY_WOW!='undefined'&&TODAY_WOW?[TODAY_WOW]:[];
+  if(W[0]){const at=L[4]||L[L.length-1];if(at)HM.wowAt[at.id]=W[0]}
   const b=backPick();if(b&&L[7]&&!L.some(p=>p.id===b)){HM.back=b;HM.backAt=L[7].id}
   const br=L.find(p=>(p._k=='news'||p._k=='world')&&p.d===state.data.date&&(p.links||[]).some(l=>byKey[l.to]&&byKey[l.to]._k=='lessons'));if(br)HM.bridge=br.id;
   let n=0,m=0;for(const p of L){if(p._k=='news'&&!(p.sb&&p.sb.length)&&(p.facts||[]).length&&figLike(p.facts[0][1])){if(n++%3==0)HM.big.add(p.id)}

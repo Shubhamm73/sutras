@@ -203,12 +203,8 @@ function liveTimes(){}
 {const _h=hdrStats;hdrStats=function(){_h();ritual()}}
 function freshMarks(){}
 
-/* ---- the quiet daily ritual: a small ring in the top bar fills as you read today, built on the days-read count ---- */
-function ritual(){const k=$('.hdr .rit')||(()=>{const b=document.createElement('button');b.className='hb rit';b.setAttribute('aria-label','Today’s reading');$('.hdr .sub').insertBefore(b,$('.hdr .sub .hb.sxo'));return b})();
- const n=Math.min(5,act[today()]||0),done=n>=5,c=2*Math.PI*8;k.classList.toggle('done',done);k.setAttribute('aria-label',done?'You’ve read today':'Today’s reading: '+n+' of 5');
- k.innerHTML=`<svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8" class="rt0"/><circle cx="11" cy="11" r="8" class="rt1" style="stroke-dasharray:${c.toFixed(1)};stroke-dashoffset:${(c*(1-n/5)).toFixed(1)}"/>${done?'<path d="M7.4 11.3l2.4 2.4 4.8-5" class="rtc"/>':''}</svg>`}
-dev.addEventListener('click',e=>{if(!e.target.closest('.hb.rit'))return;e.stopPropagation();const n=readDays().size,w=weekDots().filter(x=>x.on).length,r=act[today()]||0;
- const R=runs(),sk=R.cur>=2?` · ${R.cur}-day streak`:'';toast(r>=5?`Read today${sk} · ${w} ${w==1?'day':'days'} this week · ${n} in all`:`${r} of 5 stories today${sk} · ${w} ${w==1?'day':'days'} this week`)},true);
+/* R4: no reading ring or unread count in the header */
+function ritual(){const k=$('.hdr .rit');if(k)k.remove()}
 
 /* ---- story mode: full screen, one part at a time, tap to move on; it follows the spoken briefing where it covers the story ---- */
 const cine=document.createElement('div');cine.className='cine';cine.hidden=true;cine.setAttribute('role','dialog');cine.setAttribute('aria-label','Story mode');document.body.appendChild(cine);
@@ -271,9 +267,8 @@ function ctxRestore(){const c=ls.get('dr_ctx',null);if(!c||c.d!==state.data.date
 function skelPosts(n){let h='';for(let i=0;i<n;i++)h+=`<div class="skp" aria-hidden="true"><i class="sa"></i><div><i class="s1"></i><i class="s2"></i><i class="s3"></i>${i%2?'':'<i class="sf"></i>'}</div></div>`;return h}
 
 /* ---- the end of For you: a calm moment with a one-line recap of the day ---- */
-function caughtUp(list,sub){const r=act[today()]||0,n=list.length,w=weekDots().filter(x=>x.on).length,k={};let cy=0;for(const p of list){if(CY.has(p.id)){cy++;continue}const x=p._k||'news';k[x]=(k[x]||0)+1}
- const parts=[['news','news'],['markets','markets'],['world','world'],['lessons','lessons'],['poems','poems']].filter(([x])=>k[x]).map(([x,l])=>k[x]+' '+l);if(cy)parts.push(cy+' from earlier days');
- return `<div class="cup" role="note"><i class="cupi">${ic('chk')}</i><b>You’re all caught up</b><p>${esc(parts.join(' · '))}${r?` · you read ${r} today`:''}${w>1?` · ${w} days this week`:''}</p><span>${esc(sub)}</span></div>`}
+function caughtUp(list,sub){const parts=[];if(typeof TODAY_META!='undefined'&&state.f=='all'&&TODAY_META.newTotal){parts.push(TODAY_META.newTotal+' new today');if(TODAY_META.rev)parts.push(TODAY_META.rev+' review')}else{const k={};let cy=0;for(const p of list){if(CY.has(p.id)){cy++;continue}const x=p._k||'news';k[x]=(k[x]||0)+1}parts.push(...[['news','news'],['markets','markets'],['world','world'],['lessons','lessons'],['poems','poems']].filter(([x])=>k[x]).map(([x,l])=>k[x]+' '+l));if(cy)parts.push(cy+' review')}
+ return `<div class="cup" role="note"><i class="cupi">${ic('chk')}</i><b>You’re all caught up</b><p>${esc(parts.join(' · '))}</p><span>${esc(sub)}</span></div>`}
 
 /* after each list is drawn: fresh dots */
 {const _r=render;render=function(keep){_r(keep);idle(freshMarks)}}

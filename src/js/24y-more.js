@@ -106,7 +106,8 @@ function carryB(list){const t0=dayStart(),line=p=>p&&(p.take||p.why);let r=null,
 /* the question asked yesterday (or earlier) comes first in For you while it is unread */
 {const _c=compose;compose=function(){const r=_c();if(state.f==='all'&&TZ.id&&TZ.d&&TZ.d<today()&&!hid[TZ.id]&&!rd[TZ.id]){
   let q=(KN&&KN.get(TZ.id))||TL.c.find(x=>x.id===TZ.id);if(!q&&TZ.c){q=TZ.c;q._tl=1}
-  if(q&&!r.list.some(x=>x.id===q.id))r.list.unshift(prep(q))}return r}}
+  if(q&&!r.list.some(x=>x.id===q.id)){const pq=prep(q),ti=r.list.findIndex(x=>x._tl&&!CY.has(x.id));
+   if(ti>=0)r.list[ti]=pq;else{const ni=r.list.filter(x=>!CY.has(x.id)).length;if(ni>=10-(typeof TODAY_WOW!='undefined'&&TODAY_WOW?1:0)-(typeof TODAY_MEME!='undefined'&&TODAY_MEME?1:0)){const li=r.list.findLastIndex?r.list.findLastIndex(x=>!CY.has(x.id)):ni-1;if(li>=0)r.list[li]=pq;else r.list.unshift(pq)}else r.list.unshift(pq)}}}return r}}
 
 /* ---- calmer after 10 pm: no markets and no grim news in For you until 5 am, a warmer screen; one tap shows everything ---- */
 if(SET.calm==null){SET.calm=true;setSave()}
