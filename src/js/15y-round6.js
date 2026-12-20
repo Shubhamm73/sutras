@@ -90,14 +90,14 @@ function toggleDeep(b,p){const x=b.nextElementSibling;if(!x)return;const o=x.hid
  if(o&&p){prof.deep[p.id]=brief(p);tstat(p.tp).dp++;persist()}}
 
 /* ---------- 5. a verse to keep ---------- */
-function weekVerse(){const w=wkStart(today());
+function weekVerse(){const w=wkStart(state.data&&state.data.date||today());
  if(keepV&&keepV.w===w){const p=KN.get(keepV.id)||keepV.p;if(p&&p.vr)return [p,true]}
+ const wv=ls.get('dr_wv',null);if(wv&&wv.w===w&&wv.p)return [KN.get(wv.id)||wv.p,false];
  const V=[...KN.values()].filter(p=>p.tp=='veda'&&p.vr&&p.d);
- const inW=V.filter(p=>wkStart(p.d)===w).sort((a,b)=>a.d.localeCompare(b.d));
- /* the week's verse is the first one of the week; once Monday's is known it is kept, so it never changes while older days load */
- const wv=ls.get('dr_wv',null);if(wv&&wv.w===w&&wv.p&&(!inW.length||inW[0].d>=wv.p.d))return [KN.get(wv.id)||wv.p,false];
- if(inW.length){const p=inW[0];if(p.d===w){const {_rev,_k,_id,_tn,...keep}=p;ls.set('dr_wv',{w,id:p.id,p:keep})}return [p,false]}
- const recent=V.filter(p=>p.d>=addDays(today(),-7)).sort((a,b)=>b.d.localeCompare(a.d));return recent.length?[recent[0],false]:[null,false]}
+ const inW=V.filter(p=>wkStart(p.d)===w).sort((a,b)=>a.d.localeCompare(b.d)||a.id.localeCompare(b.id));
+ const pick=inW.length?inW[0]:V.filter(p=>p.d>=addDays(state.data&&state.data.date||today(),-7)).sort((a,b)=>b.d.localeCompare(a.d)||a.id.localeCompare(b.id))[0];
+ if(pick){const {_rev,_k,_id,_tn,...keep}=pick;ls.set('dr_wv',{w,id:pick.id,p:keep});return [pick,false]}
+ return [null,false]}
 function verseCard(){const [p,kept]=weekVerse();if(!p)return '';const dv=(p.vr.dv||[]).slice(0,4);
  return `<section class="vkeep post0" data-id="${esc(p.id)}" style="${vars(TOP[p.tp]||TOP.news)}"><small>${aic('pin')}${kept?'Your verse this week':'Verse of the week'}</small><div class="vdv" lang="sa">${dv.map(l=>`<span>${esc(l)}</span>`).join('')}</div><cite>${esc(p.vr.src||'')}</cite></section>`}
 function toggleKeep(p,b){const w=wkStart(today()),on=keepV&&keepV.w===w&&keepV.id===p.id;
@@ -112,8 +112,8 @@ function weekStory(D){const cs=[];D.forEach(d=>(d.news||[]).forEach((c,i)=>cs.pu
  const byDK=new Map(cs.map(x=>[x.d+'|'+x.c.key,x]));
  const root=x=>{let r=x,n=0;while(r.c.fu&&byDK.has(r.c.fu.d+'|'+r.c.fu.k)&&n++<10)r=byDK.get(r.c.fu.d+'|'+r.c.fu.k);return r};
  const G=new Map();for(const x of cs){const r=root(x),k=r.d+'|'+r.c.key;if(!G.has(k))G.set(k,[]);G.get(k).push(x)}
- let best=null,bs=-1;for(const g of G.values()){const s=g.reduce((a,x)=>a+(x.c.links||[]).length+(x.i===0?3:x.i<3?1:0),0)+4*(g.length-1);if(s>bs){bs=s;best=g}}
- if(!best)return null;best.sort((a,b)=>a.d.localeCompare(b.d));return {last:best[best.length-1],n:best.length,first:best[0]}}
+ let best=null,bestK='',bs=-1;for(const [k,g] of G.entries()){const s=g.reduce((a,x)=>a+(x.c.links||[]).length+(x.i===0?3:x.i<3?1:0),0)+4*(g.length-1);if(s>bs||(s===bs&&k.localeCompare(bestK)<0)){bs=s;bestK=k;best=g}}
+ if(!best)return null;best.sort((a,b)=>a.d.localeCompare(b.d)||a.id.localeCompare(b.id));return {last:best[best.length-1],n:best.length,first:best[0]}}
 function weekIndex(D,name){const pts=[];for(const d of D){const v=d.markets&&d.markets[0]&&d.markets[0].v;const t=v&&v.k=='snapshot'&&(v.tiles||[]).find(x=>x.l===name);
  if(t&&isFinite(+t.v)){if(pts.length&&pts[pts.length-1].v===+t.v)continue;pts.push({d:d.date,v:+t.v,dec:t.dec??2})}}return pts}
 function lineSVG(pts){const W=460,H=96,px=10,py=14;if(pts.length<2)return '';const vs=pts.map(p=>p.v),mid=(Math.min(...vs)+Math.max(...vs))/2,
@@ -149,7 +149,7 @@ async function listenLoad(again){const dt=state.data&&state.data.date;if(!dt||(L
  if(!j)try{const m=await (await caches.open('sutras-audio')).match(u);if(m)j=await m.json()}catch(e){}
  if(!j||j.date!==dt||!Array.isArray(j.parts)||!j.parts.length||!(j.dur>0))return;
  if(LX.a&&LX.j&&LX.j.date!==dt)stopListen();
- LX.j=j;if(state.f=='all'&&!fin.querySelector('.lcard')){const b=fin.querySelector('.brief');if(b)b.insertAdjacentHTML('beforebegin',listenCard())}
+ LX.j=j;if(state.f=='all'&&!fin.querySelector('.lcard')&&!(typeof __drFirstDone!='undefined'&&__drFirstDone)){const b=fin.querySelector('.brief');if(b)b.insertAdjacentHTML('beforebegin',listenCard())}
  if(!(navigator.connection&&navigator.connection.saveData))setTimeout(()=>idle(()=>audioURL(dt,true)),6000)}
 async function audioURL(dt,warm){const u='data/audio/brief-'+dt+'.mp3';let res=null;
  try{const c=await caches.open('sutras-audio');res=await c.match(u);if(!res){const r=await fetch(u);if(!r.ok)return null;await c.put(u,r.clone());res=r;
@@ -239,5 +239,5 @@ function r6init(){if($('.lsh'))return;
  addEventListener('pagehide',savePos);document.addEventListener('visibilitychange',()=>{if(document.hidden)savePos();else listenLoad(true)})}
 function r6after(){listenLoad();if(LX.cur&&LX.a&&(!LX.a.paused||LX.a.currentTime>0)){const c=partCard(LX.cur);if(c)markReading(c.id)}if(LX.a)onTime()}
 
-/* earlier days arrive after the first paint: put the right verse of the week in place without redrawing the feed */
-function r6days(){KN=known();const el=fin&&fin.querySelector('.vkeep');if(!el)return;const [p]=weekVerse();if(p&&el.dataset.id!==p.id){const t=document.createElement('div');t.innerHTML=verseCard();if(t.firstElementChild)el.replaceWith(t.firstElementChild)}}
+/* R5: feed holds still — do not replace .vkeep after first paint */
+function r6days(){KN=known()}

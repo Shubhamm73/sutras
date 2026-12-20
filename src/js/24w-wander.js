@@ -29,8 +29,8 @@ function wCands(){if(WX.cw)return WX.cw;const m=new Map();
  return WX.cw=[...m.values()]}
 function wAuto(p,skip){const w=wW([p.t,p.idea,p.sh].filter(Boolean).join(' '));if(!w.size)return [];const R=[];
  for(const c of wCands()){if(skip.has(c.k))continue;let n=0;for(const x of w)if(c.w.has(x))n++;if(!n)continue;const s=n*2+(c.tp==p.tp?1:0)+(c.d!==p.d?.5:0);if(s>=3)R.push([c.k,s])}
- return R.sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>x[0])}
-function wItems(p){if(!p)return [];if(WX.bk!==byKey){const n=Object.keys(byKey).length;WX.bk=byKey;WX.cw=null;if(n!==WX.bn){WX.bn=n;WX.c.clear()}}const id=p.id+'|'+(WX.h?1:0);if(WX.c.has(id))return WX.c.get(id);
+ return R.sort((a,b)=>b[1]-a[1]||String(a[0]).localeCompare(String(b[0]))).slice(0,6).map(x=>x[0])}
+function wItems(p){if(!p)return [];if(WX.bk!==byKey){const n=Object.keys(byKey).length;WX.bk=byKey;WX.cw=null;if(n!==WX.bn){WX.bn=n;WX.c.clear()}}const id=daySeed()+'|'+p.id+'|'+(WX.h?1:0);if(WX.c.has(id))return WX.c.get(id);
  const out=[],skip=new Set([p.key,p.id].filter(Boolean)),add=(k,w)=>{if(!k||skip.has(k)||out.length>=3)return;const n=wNode(k);if(!n||n.id===p.id)return;skip.add(k);out.push({...n,w:w||''})};
  (p.go||[]).forEach(g=>add(g.to,g.w));LINKS(p).forEach(l=>add(l.to,l.r));
  if(p.ref)add(p.ref,'The idea this one builds on');if(p.fu&&p.fu.k)add(p.fu.k,'How this story began');
@@ -49,13 +49,13 @@ function wanOn(p){const I=wItems(p);if(!I.length)return '';
  return I.map(n=>{const t=wTop(n);return `<button class="lk wlk" data-wk="${esc(n.k)}" style="${vars(t)}"><div class="av">${ic(t.ic)}</div><span><small>${esc(n.w||t.n)} · ${esc(wWhen(n))}</small><b>${esc(String(n.t).replace(/\*/g,''))}</b></span></button>`}).join('')}
 /* in a story: ready ideas go straight in; ideas still to be worked out fill in just after the page has opened,
    so the tap only draws the page (the section is at the end of the story, out of sight while it opens) */
-const wHas=p=>WX.bk===byKey&&WX.c.has(p.id+'|'+(WX.h?1:0));
-function wanSec(p){if(wHas(p))return wanOn(p);setTimeout(()=>idle(()=>{if(state.det!==p)return;const el=dp.querySelector('.wono');if(!el)return;let h=wanOn(p);if(!h&&!WX.h){wLoadHist().then(()=>{if(state.det!==p)return;const e2=dp.querySelector('.wono');if(!e2)return;WX.c.delete(p.id+'|0');WX.c.delete(p.id+'|1');const h2=wanOn(p);if(h2)e2.outerHTML=h2;else{const s=e2.closest('.dsec');if(s){const c=dp.querySelector(`.prog button[data-s="${s.dataset.s}"]`);c&&c.remove();s.remove()}else e2.remove()}}).catch(()=>{});return}if(h)el.outerHTML=h;else{const s=el.closest('.dsec');if(s){const c=dp.querySelector(`.prog button[data-s="${s.dataset.s}"]`);c&&c.remove();s.remove()}else el.remove()}}),360);return '<div class="wono"></div>'}
+const wHas=p=>WX.bk===byKey&&WX.c.has(daySeed()+'|'+p.id+'|'+(WX.h?1:0));
+function wanSec(p){if(wHas(p))return wanOn(p);setTimeout(()=>idle(()=>{if(state.det!==p)return;const el=dp.querySelector('.wono');if(!el)return;let h=wanOn(p);if(!h&&!WX.h){wLoadHist().then(()=>{if(state.det!==p)return;const e2=dp.querySelector('.wono');if(!e2)return;WX.c.delete(daySeed()+'|'+p.id+'|0');WX.c.delete(daySeed()+'|'+p.id+'|1');const h2=wanOn(p);if(h2)e2.outerHTML=h2;else{const s=e2.closest('.dsec');if(s){const c=dp.querySelector(`.prog button[data-s="${s.dataset.s}"]`);c&&c.remove();s.remove()}else e2.remove()}}).catch(()=>{});return}if(h)el.outerHTML=h;else{const s=el.closest('.dsec');if(s){const c=dp.querySelector(`.prog button[data-s="${s.dataset.s}"]`);c&&c.remove();s.remove()}else el.remove()}}),360);return '<div class="wono"></div>'}
 /* the ideas you came through, at the top of the story */
 function wTrail(){if(!WT.length)return '';const L=WT.map((id,i)=>{const q=byId(id);return q?`<button data-wt="${i}">${esc(wLabel(q))}</button>`:''}).join(`<i aria-hidden="true">›</i>`);
  return `<nav class="wtr" aria-label="Your trail">${ic('wander')}<span class="wtl">Your trail</span>${L}</nav>`}
-/* when the archive arrives, the chips already on screen fill in */
-function wRefresh(){const H=innerHeight;fin.querySelectorAll('.post').forEach(el=>{if(el.getBoundingClientRect().top<H)return;const p=byId(el.dataset.id);if(!p||el.querySelector('.wan'))return;const h=wanRow(p);if(!h)return;const at=el.querySelector('.acts');if(at)at.insertAdjacentHTML('beforebegin',h)})}
+/* R5: never mutate For you cards after first paint; only fill off-screen cards on other views */
+function wRefresh(){if(state.f==='all')return;const H=innerHeight;fin.querySelectorAll('.post').forEach(el=>{if(el.getBoundingClientRect().top<H)return;const p=byId(el.dataset.id);if(!p||el.querySelector('.wan'))return;const h=wanRow(p);if(!h)return;const at=el.querySelector('.acts');if(at)at.insertAdjacentHTML('beforebegin',h)})}
 /* find the card for a key, loading its day first when it is not on the device yet */
 async function wFind(k){let n=wNode(k);if(!n&&!WX.h){await wLoadHist();n=wNode(k)}if(!n)return null;
  if(n.id){const q=byId(n.id)||KN.get(n.id)||BASE.find(x=>x.id===n.id)||TL.c.find(x=>x.id===n.id);if(q)return prep(q)}
@@ -89,4 +89,3 @@ function exploreHead(Lx){const n=a=>a.filter(unread).length,tile=(f,lbl,i,sub,ex
  ${tile('poems','Poems','heart',un('All read',Lx.learn.filter(p=>p.tp=='poem'&&unread(p)).length))}</div>
  <!--xrh--><h4 class="xgh">Look back</h4><div class="xg xgb">${tile('archive','Past days','arch','Every edition so far')}</div></section>${divider('Wander into something older','Ideas from earlier days you haven’t opened')}`}
 function wanderStarts(Lx){const tdi=new Set(Lx.td.map(p=>p.id));return shuf(Lx.all.filter(p=>!tdi.has(p.id)&&unread(p)&&fresh(p)&&(p.q||p.tp=='poem'||p.tp=='wis'||p.tp=='veda'))).slice(0,10)}
-setTimeout(()=>idle(wLoadHist),2500);

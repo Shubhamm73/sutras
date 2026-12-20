@@ -3,29 +3,37 @@
 function newer(d){return d&&(d.updated||d.date)>(state.data.updated||state.data.date)}
 function adopt(d){if(state.data.date!==d.date)state.days[state.data.date]=state.data;state.data=d}
 function takePending(){if(!pending)return;adopt(pending);pending=null;newp.hidden=true;newp.classList.remove('top');setF('all');render();rail()}
-function first(){lay();render();rail();lay();setTimeout(layLater,400);setTimeout(layLater,1500);const m=location.hash.match(/^#p=(.+)$/);if(m){const p=byId(decodeURIComponent(m[1]));if(p){history.replaceState(null,'',location.pathname+location.search);open(p)}}else if(!ctxRestore())restorePlace();
+let __drFirstDone=false;
+function first(){__drFirstDone=true;lay();render();rail();lay();setTimeout(layLater,400);setTimeout(layLater,1500);const m=location.hash.match(/^#p=(.+)$/);if(m){const p=byId(decodeURIComponent(m[1]));if(p){history.replaceState(null,'',location.pathname+location.search);open(p)}}else if(!ctxRestore())restorePlace();
  if(document.fullscreenEnabled)$('.fs').hidden=false;document.fonts&&document.fonts.ready.then(lay)}
+async function preloadBeforeFirst(){try{
+ const tasks=[tlLoad().catch(()=>null),listenLoad().catch(()=>null)];
+ const _db=await window.claude?.use?.('db');
+ if(_db){db=_db;const ix=await timed(db.doc('feed/index').get()).catch(()=>null);
+  if(ix&&ix.exists){const days=(ix.data()||{}).days;if(Array.isArray(days))state.index=days.filter(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.date)).slice(-400).map(x=>({date:x.date}))}
+  const past=state.index.map(x=>x.date).filter(x=>x!==state.data.date).sort().reverse().slice(0,6);
+  tasks.push(...past.map(loadDay),wLoadHist().catch(()=>null))}
+ await Promise.race([Promise.all(tasks),new Promise(r=>setTimeout(r,900))])}catch(e){}}
 /* back on the app after a while: if the day changed or a newer file is out, catch up */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;hdrStats();
  if(stale())fetch('data/latest.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{const d=j&&clean(j);if(!newer(d))return;
-  if(PG.scrollTop<10&&!state.det){adopt(d);render();rail()}else{pending=d;newp.hidden=false}}).catch(()=>{});
- else if(PG.scrollTop<10&&!state.det&&$('.brief .bold'))render(true)});
+  if(PG.scrollTop<10&&!state.det){adopt(d);render();rail()}else{pending=d;newp.hidden=false}}).catch(()=>{})});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(curP){logView(curP,performance.now()-t0);t0=performance.now()}ls.set('dr_prof',prof);ls.set('dr_seen',seen);ls.set('dr_read',rd);flush()}});
 r6init();lay();
-if(window.__drBoot){window.__drBoot.then(j=>{const d=j&&clean(j);if(newer(d))adopt(d)}).catch(()=>{}).finally(first)}else first();
+if(window.__drBoot){window.__drBoot.then(j=>{const d=j&&clean(j);if(newer(d))adopt(d)}).catch(()=>{}).then(preloadBeforeFirst).finally(first)}else preloadBeforeFirst().finally(first);
 /* a weak signal may have opened an older saved day: once the network answers in full, today's edition takes its place */
 setTimeout(()=>{if(!stale()||!navigator.onLine)return;fetch('data/latest.json?t='+Date.now()+'&full=1',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{const d=j&&clean(j);if(!newer(d))return;
  try{localStorage.setItem('dailyreels-latest',JSON.stringify(j))}catch(e){}if(PG.scrollTop<10&&!state.det){adopt(d);render();rail()}else{pending=d;newp.hidden=false}}).catch(()=>{})},3000);
-(async()=>{try{if(window.__drBoot)await window.__drBoot.catch(()=>{});db=await window.claude?.use?.('db');if(!db)return;
- const [snap,ix,pf]=await Promise.all([timed(db.doc('feed/latest').get()).catch(()=>null),timed(db.doc('feed/index').get()).catch(()=>null),timed(db.doc('feed/profile').get()).catch(()=>null)]);
+(async()=>{try{if(window.__drBoot)await window.__drBoot.catch(()=>{});db=db||await window.claude?.use?.('db');if(!db)return;
+ const [snap,ix,pf]=await Promise.all([timed(db.doc('feed/latest').get()).catch(()=>null),state.index.length?Promise.resolve(null):timed(db.doc('feed/index').get()).catch(()=>null),timed(db.doc('feed/profile').get()).catch(()=>null)]);
  if(pf){profReady=true;if(pf.exists&&!Object.keys(prof.t).length){const t=(pf.data()||{}).topics||{};for(const [k,s] of Object.entries(t))if(AT.includes(k)&&s)prof.t[k]={v:+s.views||0,dw:(+s.sec||0)*1000,s:+s.saves||0,dp:+s.deeper||0,r:+s.right||0,w:+s.wrong||0,sk:+s.skips||0}}}
  if(ix&&ix.exists){const days=(ix.data()||{}).days;if(Array.isArray(days))state.index=days.filter(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.date)).slice(-400).map(x=>({date:x.date}))}
  const d=snap&&snap.exists?clean(snap.data()):null;
  /* the last week always; older days only while one of their lessons or poems is unread (For you carries those) */
- const past=state.index.map(x=>x.date).filter(x=>x!==(d||state.data).date&&x!==state.data.date).sort().reverse().filter((x,i)=>i<7||!CDONE[x]);
+ const past=state.index.map(x=>x.date).filter(x=>x!==(d||state.data).date&&x!==state.data.date&&!state.days[x]).sort().reverse().filter((x,i)=>i<7||!CDONE[x]);
  for(let i=0;i<past.length;i+=6)await Promise.all(past.slice(i,i+6).map(loadDay));try{cdoneUpdate()}catch(e){}try{r6days()}catch(e){}
  if(newer(d)){if(PG.scrollTop<10&&!state.det){adopt(d);render();rail()}else{pending=d;newp.hidden=false}}
- else if(!state.det&&(state.f=='archive'||PG.scrollTop<10))render(true);
+ else if(!state.det&&state.f=='archive')render(true);
  if(profReady)sync()}catch(e){}})();
 
 /* scroll check, only with ?perf=1 in the address: scrolls the feed and shows frame times */

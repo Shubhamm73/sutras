@@ -3,9 +3,9 @@
 const fresh=p=>!seen[p.id];
 /* For you shows only unread posts, in an order shuffled once per app session (24r-read.js) */
 const unread=p=>!rd[p.id];
-let SHUF=0;function newShuffle(){SHUF=(Math.random()*4294967295)>>>0;try{sessionStorage.setItem('dr_shuf',String(SHUF))}catch(e){}}
-try{SHUF=+sessionStorage.getItem('dr_shuf')||0}catch(e){}if(!SHUF)newShuffle();
-const shuf=a=>a.map(p=>[hsh(SHUF+'|'+p.id),p]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+let SHUF=0;function daySeed(){return hsh('day|'+((typeof state!='undefined'&&state.data&&state.data.date)||today()))}
+function newShuffle(){SHUF=daySeed();try{sessionStorage.setItem('dr_shuf',String(SHUF))}catch(e){}}
+const shuf=a=>{const sd=daySeed();return a.map(p=>[hsh(sd+'|'+(p.key||p.id)),p]).sort((x,y)=>x[0]-y[0]||String(x[1].id||'').localeCompare(String(y[1].id||''))).map(x=>x[1])};
 /* a built-in lesson steps aside when a daily lesson teaches the same idea, so the Lessons list never shows it twice:
    the same named idea ("Anchoring: ..." or a whole title), or two or more of the same content words ("Loss aversion: why
    a fall hurts ..." and "Losses hurt about twice ..."). A built-in lesson that steps aside stays in the archive and search. */

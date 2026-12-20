@@ -186,23 +186,22 @@ function affSort(a){if(a.length<4)return a;const keep=a.slice(0,2),rest=a.slice(
 const AMB=[[0,[2,3,8]],[5,[3,3,6]],[7,[8,5,3]],[10,[5,4,3]],[13,[4,4,4]],[17,[6,4,3]],[20,[3,3,7]],[24,[2,3,8]]];
 function ambNow(){const d=new Date(),h=d.getHours()+d.getMinutes()/60;let i=0;while(i<AMB.length-2&&AMB[i+1][0]<=h)i++;const [h0,a]=AMB[i],[h1,b]=AMB[i+1],k=(h-h0)/(h1-h0);return a.map((x,j)=>Math.round(x+(b[j]-x)*k))}
 function amb(){const c=SET.amb?ambNow():[0,0,0],r=document.documentElement.style;r.setProperty('--bk',`rgb(${c.join(',')})`);r.setProperty('--bka',`rgba(${c.join(',')},.85)`);document.documentElement.classList.toggle('amb',!!SET.amb)}
-amb();setInterval(amb,5*60e3);
+amb();
 /* ---- light mode and pure black: the whole app changes together in one soft cross-fade, and the choice stays on this device ---- */
 function setTheme(on){const go=()=>{const ss=document.getElementById('ltcss');if(ss)ss.media=on?'all':'not all';document.documentElement.classList.toggle('lt',!!on);const t=$('meta[name="theme-color"]'),b=$('meta[name="apple-mobile-web-app-status-bar-style"]');if(t)t.content=on?'#ffffff':'#000000';if(b)b.content=on?'default':'black-translucent';
   dev.style.cssText=vars(TOP[state.f]||TOP.news)+';--hh:'+(hdr.offsetHeight||56)+'px';const y=PG.scrollTop;render(true);rail();PG.scrollTop=y;
 };
- if(document.startViewTransition&&!RM.matches)document.startViewTransition(go);else go()}document.addEventListener('visibilitychange',()=>{if(!document.hidden)amb()});
+ if(document.startViewTransition&&!RM.matches)document.startViewTransition(go);else go()}
 
-/* ---- fresh markers: a soft dot on stories that arrived since the last visit, and a live "updated" time ---- */
+/* ---- fresh markers kept quiet (R5: no dots or ticking header times after first draw) ---- */
 const KNOWN0=new Set(ls.get('dr_kn',null)||[]),firstVisit=!ls.get('dr_kn',null);
 const isNew=p=>!firstVisit&&p&&p.d&&!KNOWN0.has(p.id)&&!seen[p.id];
 function knSave(){try{const ids=[...new Set([...KNOWN0,...dayPosts(state.data).map(p=>p.id)])].slice(-600);ls.set('dr_kn',ids)}catch(e){}}
 addEventListener('pagehide',knSave);document.addEventListener('visibilitychange',()=>{if(document.hidden)knSave()});
 const ago=s=>{const t=Date.parse(s);if(!t)return '';const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+'m ago':m<36*60?Math.round(m/60)+'h ago':Math.round(m/1440)+'d ago'};
-function liveTimes(){const u=state.data&&state.data.updated,dt=$('.dte');if(!dt||!u||stale())return;const a=ago(u);if(a)dt.textContent=dayName(state.data.date)+' · updated '+a}
-setInterval(liveTimes,60e3);
-{const _h=hdrStats;hdrStats=function(){_h();liveTimes();ritual()}}
-function freshMarks(){if(firstVisit)return;fin.querySelectorAll('.post:not(.nwk)').forEach(el=>{el.classList.add('nwk');const p=byId(el.dataset.id);if(isNew(p)){el.classList.add('nw');const w=el.querySelector('.ph1 .wh');if(w&&!w.querySelector('.nwd'))w.insertAdjacentHTML('afterbegin','<i class="nwd" title="New since your last visit"></i>')}})}
+function liveTimes(){}
+{const _h=hdrStats;hdrStats=function(){_h();ritual()}}
+function freshMarks(){}
 
 /* ---- the quiet daily ritual: a small ring in the top bar fills as you read today, built on the days-read count ---- */
 function ritual(){const k=$('.hdr .rit')||(()=>{const b=document.createElement('button');b.className='hb rit';b.setAttribute('aria-label','Today’s reading');$('.hdr .sub').insertBefore(b,$('.hdr .sub .hb.sxo'));return b})();

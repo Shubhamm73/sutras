@@ -8,12 +8,12 @@
 const READ_MS=2500;
 function rdBtns(p){dev.querySelectorAll('.act.rd').forEach(x=>{const host=x.closest('[data-id]');if(host&&host.dataset.id===p.id||x.closest('.dp')&&state.det===p){const on=!!rd[p.id];x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);x.setAttribute('aria-label',on?'Mark as unread':'Mark as read');const s=x.querySelector('span');if(s)s.textContent=on?'Read':x.closest('.mka')?'Mark as read':'Mark read'}})}
 /* the card folds away: it fades first (on the compositor), then its space closes; the list never jumps */
-function dropCard(p){if(state.f!=='all')return;const el=fin.querySelector(`.post[data-id="${CSS.escape(p.id)}"]`);
- LIST=LIST.filter(x=>x.id!==p.id);state.posts=state.posts.filter(x=>x.id!==p.id);if(!el)return;
- const done=()=>{if(!el.isConnected)return;visIO.unobserve(el);nearIO.unobserve(el);farIO.unobserve(el);vis.delete(el);if(curEl===el){curEl=null;curP=null}el.remove();if(!LIST.length)render(true);else pickCur()};
+function dropCard(p){if(state.f!=='all')return;const el=fin.querySelector(`.post[data-id="${CSS.escape(p.id)}"]`),bs=fin.querySelector(`.mkbs[data-sid="${CSS.escape(p.id)}"]`);
+ LIST=LIST.filter(x=>x.id!==p.id);state.posts=state.posts.filter(x=>x.id!==p.id);if(!el){bs&&bs.remove();return}
+ const done=()=>{if(!el.isConnected)return;visIO.unobserve(el);nearIO.unobserve(el);farIO.unobserve(el);vis.delete(el);if(curEl===el){curEl=null;curP=null}el.remove();bs&&bs.isConnected&&bs.remove();if(!LIST.length)render(true);else pickCur()};
  if(RM.matches){done();return}
- el.style.height=el.offsetHeight+'px';el.classList.add('rdgo');
- requestAnimationFrame(()=>requestAnimationFrame(()=>{el.classList.add('rdgo2');setTimeout(done,460)}))}
+ el.style.height=el.offsetHeight+'px';el.classList.add('rdgo');if(bs){bs.style.height=bs.offsetHeight+'px';bs.classList.add('rdgo')}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{el.classList.add('rdgo2');bs&&bs.classList.add('rdgo2');setTimeout(done,460)}))}
 function toggleRead(p,b){const on=!rd[p.id];markRead(p,on);rdBtns(p);hdrStats();
  b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');
  if(on&&!b.closest('.dp')&&state.f==='all'){dropCard(p);toast('Marked as read. It stays in History.',()=>{markRead(p,false);render(true)})}
@@ -26,6 +26,4 @@ let rdIO=null,rdT=0;
  rdT=setTimeout(()=>{if(state.det!==p||rd[p.id])return;const body=dp.querySelector('.dbody'),S=dp.querySelectorAll('.dsec'),last=S[S.length-1];if(!body||!last)return;
   rdIO=new IntersectionObserver(es=>{const e=es[es.length-1];clearTimeout(rdT);if(!e.isIntersecting)return;const left=READ_MS-(performance.now()-t0);if(left<=0)mark();else rdT=setTimeout(mark,left)},{root:body,threshold:.5});rdIO.observe(last)},700)}}
 {const _c=closeP;closeP=function(silent){const p=state.det;rdIO&&rdIO.disconnect();clearTimeout(rdT);_c(silent);if(p&&rd[p.id]&&state.f==='all'&&LIST.some(x=>x.id===p.id))setTimeout(()=>{if(!state.det)dropCard(p)},420)}}
-/* a new order when the app comes back after a long time away, if the reader is near the top */
-{let hidAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){hidAt=Date.now();return}
- if(hidAt&&Date.now()-hidAt>18e5&&state.f==='all'&&!state.det&&PG.scrollTop<innerHeight){newShuffle();render()}})}
+/* R5: feed holds still for the day — no reshuffle/redraw on visibility return */

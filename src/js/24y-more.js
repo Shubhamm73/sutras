@@ -20,8 +20,8 @@ function mshOpen(p,from){if(!p)return;prep(p);mshP=p;mshFrom=from||null;const t=
 function mshClose(){if(msh.hidden)return;msh.classList.remove('on');if(!state.det)document.documentElement.classList.remove('lock');const back=mshFrom;mshP=null;mshFrom=null;
  setTimeout(()=>{if(!msh.classList.contains('on')){msh.hidden=true;msh.innerHTML=''}},RM.matches?0:260);if(back&&back.isConnected)try{back.focus({preventScroll:true})}catch(e){}}
 function cardEl(p){return fin.querySelector(`.post[data-id="${CSS.escape(p.id)}"]`)}
-function hidePost(p){hid[p.id]=Date.now();hidSave();buzz(10);const el=cardEl(p);
- if(state.f==='all')dropCard(p);else if(el){LIST=LIST.filter(x=>x.id!==p.id);el.style.height=el.offsetHeight+'px';el.classList.add('rdgo');requestAnimationFrame(()=>requestAnimationFrame(()=>{el.classList.add('rdgo2');setTimeout(()=>{if(el.isConnected){visIO.unobserve(el);nearIO.unobserve(el);farIO.unobserve(el);vis.delete(el);el.remove()}},460)}))}
+function hidePost(p){hid[p.id]=Date.now();hidSave();buzz(10);const el=cardEl(p),bs=fin.querySelector(`.mkbs[data-sid="${CSS.escape(p.id)}"]`);
+ if(state.f==='all')dropCard(p);else if(el){LIST=LIST.filter(x=>x.id!==p.id);el.style.height=el.offsetHeight+'px';el.classList.add('rdgo');if(bs){bs.style.height=bs.offsetHeight+'px';bs.classList.add('rdgo')}requestAnimationFrame(()=>requestAnimationFrame(()=>{el.classList.add('rdgo2');bs&&bs.classList.add('rdgo2');setTimeout(()=>{if(el.isConnected){visIO.unobserve(el);nearIO.unobserve(el);farIO.unobserve(el);vis.delete(el);el.remove()}bs&&bs.isConnected&&bs.remove()},460)}))}
  toast('Hidden. It stays in History.',()=>{delete hid[p.id];hidSave();render(true)})}
 msh.addEventListener('click',e=>{const p=mshP;if(e.target===msh){mshClose();return}
  const lb=e.target.closest('[data-mlv]');if(lb&&p){const l=lb.dataset.mlv,was=lvOf(p);if(l==was)return;lvSet(p,l);buzz(6);
@@ -82,28 +82,12 @@ addEventListener('keydown',e=>{if(e.key=='Escape'&&!ipk.hidden){e.stopImmediateP
 /* a new reading level redraws the text, so the marks go back on */
 dp.addEventListener('click',e=>{if(e.target.closest('.lvb button[data-lvl]')&&state.det){const p=state.det;setTimeout(()=>idle(()=>ideaMark(p)),60)}});
 
-/* ---- Remember this?: once a day, after the third card of For you, a card you read on an earlier day comes back
-   because one of today's builds on it ---- */
+/* ---- Remember this? helper kept for N3 (daily recall replaces delayed feed injection) ---- */
 const dayStart=()=>{const d=new Date();d.setHours(0,0,0,0);return +d};
-/* "Tuesday" within the last week, "9 Dec" before that */
 function rDay(d){if(!/^\d{4}-\d\d-\d\d$/.test(d||'')||d===state.data.date)return '';const x=new Date(d+'T12:00:00'),age=(Date.now()-x)/864e5;
  return x.toLocaleDateString('en-IN',age<6.5?{weekday:'long'}:{day:'numeric',month:'short'})}
-function recallPick(){const st=ls.get('dr_recall',{}),td=today();if(st.d===td){if(st.x)return null;const p=byId(st.id),o=byId(st.o);return p&&o&&unread(p)?{p,o,w:st.w||''}:null}
- const t0=dayStart(),cand=LIST.filter(p=>p.d===state.data.date&&unread(p)).slice(0,24);
- for(const p of cand)for(const n of wItems(p))if(n.id&&rd[n.id]&&rd[n.id]<t0){const o=byId(n.id);if(o){ls.set('dr_recall',{d:td,id:p.id,o:o.id,w:n.w||''});return {p,o,w:n.w||''}}}
- return null}
-function recallPut(){if(state.f!=='all'||state.det||fin.querySelector('.rcl'))return;const posts=fin.querySelectorAll(':scope > .post');if(posts.length<4)return;const after=posts[2];
- if(after.getBoundingClientRect().bottom<innerHeight)return;/* never pushes what is on screen */
- const R=recallPick();if(!R||!fin.contains(after))return;const {p,o}=R,t=TOP[o._k]||TOP.news,day=rDay(o.d);
- after.insertAdjacentHTML('afterend',`<section class="rcl" style="${vars(t)}" data-rp="${esc(p.id)}" data-ro="${esc(o.id)}" aria-label="Remember this?"><div class="rch">${ic('refresh')}<small>Remember this?</small><button class="rcx" aria-label="Not now">${ic('x2')}</button></div>
- <p>${day?`On ${esc(day)} you read`:'You read'} <b>“${esc(String(o.t||(o.lines||[])[0]||'').replace(/\*/g,''))}”</b>.</p>
- <button class="rcq" type="button">How does today connect?</button>
- <div class="rca" hidden><p>Today’s <b>“${esc(String(p.t||'').replace(/\*/g,''))}”</b> ${R.w?`connects to it: ${esc(R.w.charAt(0).toLowerCase()+R.w.slice(1))}.`:'builds on the same idea.'}</p><div class="rcb"><button data-rgo="p">Read today’s story</button><button data-rgo="o">Revisit the old one</button></div></div></section>`)}
-{const _r=render;render=function(keep){_r(keep);if(state.f==='all')setTimeout(()=>idle(recallPut),900)}}
-dev.addEventListener('click',e=>{const c=e.target.closest('.rcl');if(!c)return;e.stopPropagation();
- if(e.target.closest('.rcx')){const st=ls.get('dr_recall',{});st.x=1;ls.set('dr_recall',st);c.style.height=c.offsetHeight+'px';c.classList.add('rdgo');requestAnimationFrame(()=>requestAnimationFrame(()=>{c.classList.add('rdgo2');setTimeout(()=>c.remove(),460)}));return}
- if(e.target.closest('.rcq')){const a=c.querySelector('.rca');a.hidden=false;e.target.closest('.rcq').remove();buzz(6);return}
- const g=e.target.closest('[data-rgo]');if(g){const q=byId(g.dataset.rgo=='p'?c.dataset.rp:c.dataset.ro);if(q)open(q)}},true);
+function recallPick(){return null}
+function recallPut(){}
 
 /* ---- the end of today's For you: a good place to stop, one line to carry, and tomorrow's question ---- */
 let TZ=ls.get('dr_tease',{});
@@ -117,11 +101,8 @@ function carryB(list){const t0=dayStart(),line=p=>p&&(p.take||p.why);let r=null,
  if(!r)r=[...list,...LIST].find(p=>p._k=='news'&&line(p));if(!r)return '';
  return `<div class="cry"><small>One line to carry</small><p>${hl(r.take||r.why)}</p></div>`}
 {const _cu=caughtUp;caughtUp=function(list,sub){const h=_cu(list,sub).replace('<b>You’re all caught up</b>','<b>A good place to stop</b>').replace(`<span>${esc(sub)}</span></div>`,()=>`<span class="cun">That’s everything new today. What follows is optional.</span>${carryB(list)}<div class="tzh">${teaseB()}</div><span>${esc(sub)}</span></div>`);return h}}
-/* the library arrives a moment after the list: tomorrow's question fills in then */
-let RCX=0;
-{const _t=tlTail;tlTail=function(){_t();const h=fin.querySelector('.cup .tzh');if(h&&!h.firstChild){const b=teaseB();if(b)h.innerHTML=b}
- /* Remember this? can also come from a library card: look once more when the library has arrived */
- if(TL.st==2&&!RCX){RCX=1;setTimeout(()=>idle(()=>{if(state.f!=='all'||state.det||fin.querySelector('.rcl'))return;try{lists()}catch(e){}recallPut()}),600)}}}
+/* R5: fill tomorrow's question only when the tail is empty and below the screen (never shifts visible cards) */
+{const _t=tlTail;tlTail=function(){_t();const h=fin.querySelector('.cup .tzh');if(h&&!h.firstChild&&h.getBoundingClientRect().top>innerHeight){const b=teaseB();if(b)h.innerHTML=b}}}
 /* the question asked yesterday (or earlier) comes first in For you while it is unread */
 {const _c=compose;compose=function(){const r=_c();if(state.f==='all'&&TZ.id&&TZ.d&&TZ.d<today()&&!hid[TZ.id]&&!rd[TZ.id]){
   let q=(KN&&KN.get(TZ.id))||TL.c.find(x=>x.id===TZ.id);if(!q&&TZ.c){q=TZ.c;q._tl=1}
