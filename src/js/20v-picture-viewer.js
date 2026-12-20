@@ -25,7 +25,7 @@ document.addEventListener('click',e=>{const T=e.target;if(!lbOpen()||!T.closest(
  const go=T.closest('[data-lbgo]');if(go){const q=byId(go.dataset.lbgo);if(q&&lbPushed){lbAfter=q;closeLB()}else{closeLB();if(q)open(q)}return}
  if(T.closest('.lbc')||!T.closest('.lbin figure,.lbt p,.lbt small'))closeLB()});
 /* Back closes the picture first; a waiting story opens once the picture's own step is gone */
-function lbPop(){if(lbSkip){lbSkip=false;return true}if(lbAfter){const q=lbAfter;lbAfter=null;closeLB(true);open(q);return true}if(lbOpen()){closeLB(true);return true}return false}
+function lbPop(){if(lbAfter){const q=lbAfter;lbAfter=null;lbSkip=false;closeLB(true);open(q);return true}if(lbSkip){lbSkip=false;return true}if(lbOpen()){closeLB(true);return true}return false}
 
 /* swipe the full-screen picture up or down to close it; only the picture closes, the story or feed stays where it was */
 /* the picture follows the finger while it is dragged (transform and opacity only), closes past 90 px or on a quick flick,

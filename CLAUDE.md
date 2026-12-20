@@ -84,6 +84,13 @@ Where things live
   today (src/js/24yv-stories.js, src/css/30u-stories.css), Daily recall (src/js/24yy-recall.js), Make a call
   (src/js/24yw-call.js, src/css/30v-call.css), Words I learned & 4-frame explainer (src/js/24yx-words.js). Finite 12+3
   Today, 5-index Markets now + left Today outline, Guess first, full light mode, and <300 KB share-card images.
+- The top of For you (20 Dec night, his ask: "a whole pile of things, then the post started"): src/js/24yz-top.js with
+  src/css/30w-top.css runs after every other For you wrapper. Only the briefing row and Morning stories sit above the first
+  card; the chips and the time chooser fold into the briefing row; One thing is the first card and the Sunday card, Daily
+  recall and Make a call stand between later cards (DATA-SPEC 3.4). Anything new for the top of For you goes between the
+  cards through FT_SLOT there, never above the first card. Every card has Read; a photo tap on For you opens the story.
+- A correction or redo gets a later `updated` from scripts/import_day.py, and the app (01-standalone, __drNet; 25-start)
+  takes a newer copy of the same day when the network brings it, so a phone that opened the morning copy is not stuck on it.
 - scripts/check_day.py is one module: a new helper never reuses a name already defined in it (grep "^def name" first).
   A second def silently replaces the first for every rule that uses it (20 Dec: a new _plain broke the reading-level
   rules; 19 Dec: a new _words broke check_insight).

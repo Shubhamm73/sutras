@@ -312,7 +312,14 @@ for (const [W, H] of SIZES) {
     await page.evaluate(() => (document.scrollingElement || document.documentElement).scrollTop = 0);
     /* locators, not element handles: a card far off screen has its picture rebuilt when it comes back near */
     const nF = await page.locator('article.post figure.md').count();
-    if (!nF) at('feed', 'no picture found to tap'); else await tryClose('feed', page.locator('article.post figure.md').nth(Math.min(2, nF - 1)));
+    /* on For you a tap on a card's picture opens its story (20 Dec night: no extra step before reading); the full-screen
+       viewer is the story page's, checked below */
+    if (!nF) at('feed', 'no picture found to tap');
+    else { const fg = page.locator('article.post figure.md').nth(Math.min(2, nF - 1));
+      for (let k = 0; k < 4; k++) { try { await fg.scrollIntoViewIfNeeded({timeout: 3000}); break; } catch (e) { await page.waitForTimeout(400); } }
+      await fg.click({position: {x: 12, y: 12}}); const st = await page.waitForSelector('.dp.open', {timeout: 3000}).then(() => true).catch(() => false);
+      if (!st) at('feed', 'tapping a card\'s picture did not open its story'); if (await page.$('.lbx.open')) at('feed', 'tapping a card\'s picture opened the picture viewer, not the story');
+      await page.keyboard.press('Escape'); await page.waitForTimeout(500); }
     const hosts = await page.$$('article.post .act.dd, article.post.mkc .av');
     const dd = hosts[Math.min(1, hosts.length - 1)];
     if (dd) {

@@ -235,11 +235,24 @@ Nothing new goes in a day file for these; they reuse fields already described, s
   questions side by side); a
   timeless story shows its `hook`; a `veda` card shows `vr.dv` in its own panel with `vr.en`, `vr.src` and the `sk` words
   to tap; a Wisdom card with `qt` shows `qt.q` as a quote with `qt.by` and the work from `wk`; a poem shows its lines and `by`. Then the series line (`arc`),
-  the For you line (`mine`), up to three Wander chips, and Mark as read, Like, Save, Share and More. A news card's `sides` is
+  the For you line (`mine`), up to three Wander chips, and Read (opens the story), Mark read, Like, Save, Share and More. A tap on a card's photo or picture on For you opens the story (the full-screen picture viewer is on the story page). A news card's `sides` is
   its own Both sides card right after it, both cases with I lean yes, Not sure and I lean no (dr_lean) and a button
   to read both cases in full. Wait, what? shows the fact and its source, and its `why` on a tap. The Thread and Back
   again are cards of their own. The top of For you is one row: play the briefing, the edition's date, how many new
   cards today; no cover list, no verse box and no reading ring on For you. Never two question cards in a row.
+- The top of For you (20 Dec night, his ask: "a whole pile of things, then the post started"; src/js/24yz-top.js,
+  src/css/30w-top.css; feel_check "top of For you"): above the first card sit only the briefing row and the Morning stories
+  strip (and, after 10 pm, the one-line calm note). The briefing row carries two small buttons: a clock that folds
+  "How long have you got?" out under it (it shows the limit, such as "10 min", once one is set) and a filter that folds the
+  chips out. Everything else stands between the cards, in fixed places: One thing to understand today is the first card;
+  Pick up where you left off after card 1; the Sunday card after card 5; Daily recall after card 7; Make a call after
+  card 9 (what a short list leaves over goes after its last card). On For you the Sunday card is short: the biggest story,
+  3 ideas to keep, the days read and "The whole week ›", which opens Past days, This week (the chart, the verse, the recall
+  questions, your numbers and the map stay there). The first card starts within the first screen at every size.
+- A story's page reads in this order: the section line, the headline, the photo, the words (at the chosen reading level,
+  then the Expert part and Read the full story), and only then the diagram, the For you line, the figures and the parts.
+- Daily recall never asks about a card already on For you that day (today's posts and the ones back for review), and a
+  card's Wander chips never repeat a name.
 - Polish from the 19 Dec audit (app only, no new field; src/js/24yo-polish.js, src/css/30s-polish.css and the files
   named): a verse's word takes an `sk` term when it holds the term once the marks sandhi changes are set aside
   (virama, visarga, anusvara, dandas; a voiced last letter, t to d; or the term's stem), and any `sk` term no word
@@ -1936,7 +1949,8 @@ reads about 135 words a minute plus a short pause between parts (16 Dec: 573 wor
 - **Picture on every lesson & timeless card (R8, required from 2026-12-21, `PIC_ALL_FROM`, checked):** every lesson and
   timeless card carries `ph` or a valid `v` diagram, plus a teaching `see` line of 6+ words (never equal to `t` or `sh`).
 - **Guess first (R9, required from 2026-12-21, `GUESS_FROM`, checked):** lessons' `q.o` holds 2 to 3 choices (3 to 4 before
-  21 Dec). Timeless `ask` adds `o` (2 to 3 choices) and `i` (right index); legacy `{q, a}` cards keep a Show me fallback.
+  21 Dec). The question (`q.q`, and a timeless `ask.q`) is a whole question ending in `?`, never a stem to finish such as
+  "Occam's razor favours...": the card shows it alone above the choices. Timeless `ask` adds `o` (2 to 3 choices) and `i` (right index); legacy `{q, a}` cards keep a Show me fallback.
   Guesses persist on device in `dr_guess` (synced as `ids`).
 - **One card design everywhere (R10, app only):** `mkCard` renders in For you, Explore, Shelves, History, You and Search.
 - **Retire World now (R15, app only):** `d.world` stays parsed in day files for history compatibility, while `grpOf`,
@@ -1947,15 +1961,17 @@ reads about 135 words a minute plus a short pause between parts (16 Dec: 573 wor
   `{l, v, ch}` covering Sensex, Nifty 50, Gold, Brent and USD/INR for the laptop `Markets now` column. Wide laptop
   screens (`>= 1280px`) also show `Today's outline` in the left margin (`data-tod` items with read ticks).
 - **Sunday card (R14, app only):** `Most of your reading` lists `SUBJ`/`TOP` topic names only; adds `3 ideas to keep`
-  and `3 quick recall questions` (Guess first format), fixed per week in `dr_wkcard`.
+  and `3 quick recall questions` (Guess first format), fixed per week in `dr_wkcard`. On For you only the short card shows
+  (biggest story, 3 ideas to keep, days read, The whole week ›) after card 5; the whole card is in Past days, This week (3.4).
 - **Morning stories (`stl`, N1, required from 2026-12-21, `STORIES_FROM`, checked):** optional card field `stl` (4 to 12
   plain words; at least 8 cards per day from 21 Dec). The top strip opens a full-screen swipe/tap overlay (8 to 10
   frames from Today, no autoplay, viewed frames dimmed in `dr_mseen`, Back closes via `ovPush('mstor')`).
 - **One thing to understand today (`one`, N2, required from 2026-12-21, `ONE_FROM`, checked):** top-level
-  `{t, b (10 to 60 words), see (20 to 120 chars), from (today card key), optional v (chart)}`. Draws first on For you
-  with a diagram and a button into the story it explains.
-- **Daily recall (N3, app only):** single recall surface once per day (`dr_drec`) at the top of For you, up to 3 Guess
-  first questions from due `rev` cards, cards seen 1/3/7/21 days ago and saved `dr_words`. Skippable for the day.
+  `{t, b (10 to 60 words), see (20 to 120 chars), from (today card key), optional v (chart)}`. Draws as the first card
+  on For you (under the briefing row and Morning stories) with a diagram and a button into the story it explains.
+- **Daily recall (N3, app only):** single recall surface once per day (`dr_drec`) after card 7 on For you, up to 3 Guess
+  first questions from due `rev` cards, cards seen 1/3/7/21 days ago and saved `dr_words`, never a card already on For you
+  that day. Skippable for the day.
 - **End-of-day check (N7, app only):** on `A good place to stop`, up to 3 Guess first questions from cards read today
   before `One line to carry` and `Tomorrow`; answering updates quiet `dr_learn_days` shown only inside You.
 - **Story so far (`fu`, N4, `FU_FROM = 2026-12-21`, checked):** follow-ups point to an earlier day (`fu.d < date`); the

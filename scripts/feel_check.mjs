@@ -325,7 +325,11 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
     /* How long have you got? 2 minutes trims For you and ends on "That's your 2 minutes"; Keep going lifts it */
     const n0 = await E(() => document.querySelectorAll('.feedin > article.post').length);
     if (!(await E(() => !!document.querySelector('.tsel [data-tlim="2"]')))) problems.push(`${name}: no "How long have you got?" choice above For you`);
-    else { await E(() => scrollTo(0, 0)); await wait(300); await S('time-chooser');
+    else { await E(() => scrollTo(0, 0)); await wait(300);
+      /* the time chooser folds out of the clock button on the briefing row (20 Dec night) */
+      if (await E(() => !!document.querySelector('.feedin .lcard [data-ftog="tsel"]'))) { await page.click('.feedin .lcard [data-ftog="tsel"]'); await wait(300); }
+      else problems.push(`${name}: no clock button on the briefing row to open "How long have you got?"`);
+      await S('time-chooser');
       slow('time chooser', await clickMs(page, '.tsel [data-tlim="2"]')); await wait(700);
       const t = await E(() => ({n: document.querySelectorAll('.feedin > article.post').length, end: !!document.querySelector('.tgo'), b: (document.querySelector('.cup b') || {}).textContent || ''}));
       if (!(t.n < n0)) problems.push(`${name}: 2 minutes left ${t.n} of ${n0} posts in For you`);
@@ -460,13 +464,39 @@ for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'table
     if (mk.cover) problems.push(`home ${name}: For you still shows the cover list or the verse box the mockup dropped`);
     if (!mk.q) problems.push(`home ${name}: no question card with Show me on For you`);
     if (mk.twin) problems.push(`home ${name}: two question cards sit next to each other`);
+    /* The top of For you (his ask, 20 Dec night: "a whole pile of things, then the post started"): only the briefing row and
+       Morning stories (and the night note) above the first card; the chips and the time chooser fold into the briefing row;
+       the first card starts in the first screen. Every card has Read, which opens the story, and a tap on a card's photo opens
+       the story too; no card shows the same Wander chip twice. DATA-SPEC 3.4 and 8. */
+    const tp = await E(() => { const f = document.querySelector('.feedin'); const kids = [...f.children]; const i = kids.findIndex(k => k.matches('article.post, section.onec'));
+      const above = kids.slice(0, i < 0 ? kids.length : i).filter(k => !k.hidden && getComputedStyle(k).display !== 'none').map(k => k.className.split(' ')[0]);
+      const first = kids[i]; const top = first ? first.getBoundingClientRect().top : 1e9;
+      const dup = [...document.querySelectorAll('.feedin .wan')].some(w => { const L = [...w.querySelectorAll('.wch')].map(b => b.textContent.trim().toLowerCase()); return new Set(L).size < L.length; });
+      const reads = [...document.querySelectorAll('.feedin > article.post.mkc')].filter(a => a.querySelector('.acts .act.dd')).length, n = document.querySelectorAll('.feedin > article.post.mkc').length;
+      return {above, top, vh: innerHeight, dup, reads, n}; });
+    { const bad = tp.above.filter(c => !['lcard', 'mstor', 'calm'].includes(c));
+      if (bad.length) problems.push(`home ${name}: above the first post sits more than the briefing row and Morning stories (${bad.join(', ')})`);
+      if (tp.top > tp.vh * 0.75) problems.push(`home ${name}: the first post starts ${Math.round(tp.top)} px down, past the first screen (${tp.vh} px)`);
+      if (tp.dup) problems.push(`home ${name}: a card shows the same Wander chip twice`);
+      if (tp.reads < tp.n) problems.push(`home ${name}: ${tp.n - tp.reads} of ${tp.n} cards on For you have no Read button`); }
+    const ftg = await E(async () => { const b = document.querySelector('.feedin .lcard [data-ftog="chips"]'), c = document.querySelector('.feedin .ffc');
+      if (!b || !c) return {err: 'no filter button on the briefing row'}; const h0 = c.hidden; b.click(); await new Promise(r => setTimeout(r, 250)); const h1 = c.hidden; b.click(); return {h0, h1, story: !!document.querySelector('.dp.open')}; });
+    if (ftg.err) problems.push(`home ${name}: ${ftg.err}`); else { if (!ftg.h0 || ftg.h1) problems.push(`home ${name}: the filter button does not fold the chips in and out`); if (ftg.story) problems.push(`home ${name}: the filter button opened the briefing or a story`); }
+    const ro = await E(async () => { const a = [...document.querySelectorAll('.feedin > article.post.mkc')].find(x => x.querySelector('.acts .act.dd')); if (!a) return {err: 1};
+      a.querySelector('.acts .act.dd').click(); await new Promise(r => setTimeout(r, 900)); const open = !!document.querySelector('.dp.open'); history.back(); await new Promise(r => setTimeout(r, 700));
+      const ph = [...document.querySelectorAll('.feedin > article.post.mkc figure.phf, .feedin > article.post.mkc figure.md')][0]; let po = null;
+      if (ph) { ph.dispatchEvent(new MouseEvent('click', {bubbles: true})); await new Promise(r => setTimeout(r, 900)); po = {story: !!document.querySelector('.dp.open'), lb: !!document.querySelector('.lbx.open')}; history.back(); await new Promise(r => setTimeout(r, 700)); }
+      return {open, po}; });
+    if (ro.err) problems.push(`home ${name}: no card with a Read button`);
+    else { if (!ro.open) problems.push(`home ${name}: Read on a card did not open the story`); if (ro.po && (!ro.po.story || ro.po.lb)) problems.push(`home ${name}: a tap on a card's photo did not open the story`); }
+    await S('top-of-for-you');
     /* Mark as read on a For you card (his ask, 20 Dec): one tap marks it read and the card leaves For you at once, no opening */
     const mr = await E(async () => { const a = document.querySelector('.feedin > article.post.mkc'); const b = a && a.querySelector('.acts .act.rd'); if (!b) return {err: 'no Mark as read button'};
       const id = a.dataset.id, label = b.textContent.trim(); b.click(); await new Promise(r => setTimeout(r, 2600));
       const rd = JSON.parse(localStorage.getItem('dr_read') || '{}');
       return {label, read: !!rd[id], gone: !document.querySelector(`.feedin > article.post[data-id="${CSS.escape(id)}"]`), story: !!document.querySelector('.dp.open')}; });
     if (mr.err) problems.push(`home ${name}: ${mr.err} on a For you card`);
-    else { if (mr.label !== 'Mark as read') problems.push(`home ${name}: the card's button reads "${mr.label}", not "Mark as read"`);
+    else { if (mr.label !== 'Mark read') problems.push(`home ${name}: the card's button reads "${mr.label}", not "Mark read"`);
       if (!mr.read || !mr.gone) problems.push(`home ${name}: Mark as read did not ${!mr.read ? 'mark the post read' : 'take the card off For you'}`);
       if (mr.story) problems.push(`home ${name}: Mark as read opened the story`); }
     await S('mark-as-read');
@@ -534,7 +564,7 @@ for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'table
     for (let i = 0; i < L.length; i++) { if (!L[i][1]) l++; if (i >= 2 && L[i][1] && L[i - 1][1] && L[i - 2][1]) r++; if (i >= 1 && L[i - 1][2] && L[i][1]) g++; } return {r, g, l}; });
   if (!pc) problems.push(`finish ${name}: the pacing hook DR_PACE is missing`);
   else if (pc.l >= 2) { if (pc.r) problems.push(`finish ${name}: For you shows three hard-news cards in a row ${pc.r} time(s)`); if (pc.g) problems.push(`finish ${name}: hard news follows a sombre story ${pc.g} time(s)`); }
-  { const fc = await E(() => { const r = document.querySelector('.ffc'); if (!r) return null; const R = r.getBoundingClientRect(); return {over: r.scrollWidth - r.clientWidth, cut: [...r.children].filter(b => { const x = b.getBoundingClientRect(); return x.left < R.left - 1 || x.right > R.right + 1; }).map(b => b.textContent)}; });
+  { const fc = await E(async () => { const t = document.querySelector('.feedin .lcard [data-ftog="chips"]'); const r0 = document.querySelector('.ffc'); if (t && r0 && r0.hidden) { t.click(); await new Promise(z => setTimeout(z, 250)); } const r = document.querySelector('.ffc'); if (!r) return null; const R = r.getBoundingClientRect(); return {over: r.scrollWidth - r.clientWidth, cut: [...r.children].filter(b => { const x = b.getBoundingClientRect(); return x.left < R.left - 1 || x.right > R.right + 1; }).map(b => b.textContent)}; });
     if (fc && (fc.over > 1 || fc.cut.length)) problems.push(`finish ${name}: the For you chips scroll sideways or cut ${fc.cut.join(', ') || 'a chip'} short`); }
   if (!(await E(() => !!document.querySelector('.feedin .half [data-half]')))) problems.push(`finish ${name}: a story left half-read does not come back under Pick up where you left off`);
   else { await S('pick-up'); await E(() => document.querySelector('.feedin .half [data-half]').click()); await wait(900);
@@ -693,7 +723,9 @@ for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'table
     });
     if (r14) {
       if (r14.ideas !== 3) problems.push(`up ${name} R14: Sunday card shows ${r14.ideas} ideas (expected 3)`);
-      if (r14.qs !== 3) problems.push(`up ${name} R14: Sunday card shows ${r14.qs} recall questions (expected 3)`);
+      /* on For you the Sunday card is the short one (20 Dec night): no recall questions there, The whole week opens the rest */
+      if (r14.qs !== 0) problems.push(`up ${name} R14: For you's Sunday card shows ${r14.qs} recall questions (the short card has none; they are in This week)`);
+      if (!(await E(() => !!document.querySelector('.wkd-card [data-wkfull]')))) problems.push(`up ${name} R14: For you's Sunday card has no "The whole week" button`);
     }
 
     /* N10: Share takeaway generates 1080x1350 image < 300 KB */

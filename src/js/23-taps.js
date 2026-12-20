@@ -24,7 +24,7 @@ dev.addEventListener('click',e=>{const T=e.target;
  if(T.closest('[data-mall]')){mapSelect(null);return}
  const mg=T.closest('[data-mgo]');if(mg){const q=byKey[mg.dataset.mgo];if(q)open(KN.get(q.id)||q);return}
  const go=T.closest('[data-go]');if(go){const q=byId(go.dataset.go);if(q){dp.classList.add('swap');setTimeout(()=>{dp.classList.remove('swap');open(q)},200)}return}
- const fg=T.closest('figure.md,figure.phf');if(fg&&!fg.closest('.lbx,.box')&&!T.closest('a,button,[data-msel],[data-mall],[data-mgo],[data-go],.vzb')&&(p||T.closest('.dp'))){openLB(fg,T.closest('.dp')?state.det:p);return}
+ const fg=T.closest('figure.md,figure.phf');if(fg&&!fg.closest('.lbx,.box')&&!T.closest('a,button,[data-msel],[data-mall],[data-mgo],[data-go],.vzb')&&(T.closest('.dp')||p&&!T.closest('.post.mkc'))){openLB(fg,T.closest('.dp')?state.det:p);return}
  if(T.closest('a'))return;
  const tod=T.closest('[data-tod]');if(tod){const id=tod.dataset.tod,k=tod.dataset.todk;if(k=='wow'||k=='meme'){const go=()=>{const sel=k=='wow'?`.wowc[data-wid="${CSS.escape(id)}"]`:`.memc[data-mid="${CSS.escape(id)}"],.memc`;const el=fin.querySelector(sel);if(el)el.scrollIntoView({block:'center',behavior:beh()})};if(state.f!='all'){setF('all');setTimeout(go,80)}else go();return}const q=byId(id)||KN.get(id);if(q)open(q);return}
  if(T.closest('.sres [data-id],.rail [data-id]')&&p){open(p);$('.sres').hidden=true;return}

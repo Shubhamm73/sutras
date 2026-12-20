@@ -520,18 +520,24 @@ the morning review (section 12) judges items 3 to 6 and 8 too, after the day is 
 - **Picture on every lesson & timeless card (`PIC_ALL_FROM = 2026-12-21`) [checked]:** every lesson and timeless card
   carries a photo (`ph`) or diagram (`v`) and a teaching `see` line of at least 6 words.
 - **Guess first (`GUESS_FROM = 2026-12-21`) [checked]:** lesson quizzes offer 2 to 3 choices (one right); timeless `ask`
-  cards carry `o` (2 to 3 choices) and `i` (right index).
+  cards carry `o` (2 to 3 choices) and `i` (right index). Every `q.q` and `ask.q` is a whole question ending in `?`;
+  a stem to finish ("Occam's razor favours...") reads as cut off on the card.
+- **The top of For you (20 Dec night):** only the briefing row and Morning stories above the first card; the first card
+  starts within the first screen at phone, tablet and laptop sizes; every card has Read; a photo tap opens the story; no
+  card repeats a Wander chip. Enforced in the app and verified by `feel_check.mjs` (DATA-SPEC 3.4).
+- **Corrections reach every phone:** a correction or a redo always carries a later `updated` than the copy it replaces
+  (scripts/import_day.py sets it), so a phone that opened the earlier copy takes the new one.
 - **No unread counts, no reading ring, varied adjacent looks, one card design, World folded into News:** enforced in the
   app and verified by `feel_check.mjs`.
 - **Laptop Markets now (`MKT_FROM = 2026-12-21`) [checked]:** top-level `mkt` carries exactly 5 `{l, v, ch}` rows
   covering Sensex, Nifty 50, Gold, Brent and USD/INR.
 - **You Overview & Sunday card (R11, R14):** You opens on `What you understand`; Sunday card lists `SUBJ`/`TOP` topic
-  names only, 3 ideas to keep and 3 quick recall questions, fixed for the week.
+  names only, 3 ideas to keep and 3 quick recall questions, fixed for the week (on For you only the short card shows).
 - **Morning stories (`STORIES_FROM = 2026-12-21`) [checked]:** at least 8 cards carry a 4 to 12 word `stl` line; no
   autoplay, Back closes overlay, viewed frames dim.
 - **One thing to understand today (`ONE_FROM = 2026-12-21`) [checked]:** top-level `one` (`t`, `b` 10–60 words, `see`,
-  `from` card key today, optional `v`) draws first on For you with its diagram.
-- **Daily recall & End-of-day check (N3, N7):** one recall surface per day at the top of For you (skippable, max 3);
+  `from` card key today, optional `v`) draws as the first card on For you with its diagram.
+- **Daily recall & End-of-day check (N3, N7):** one recall surface per day after card 7 on For you (skippable, max 3, never a card already on For you that day);
   up to 3 end-of-day questions from today's read cards on `A good place to stop`; days learned stay only in You.
 - **Story so far (`FU_FROM = 2026-12-21`) [checked]:** follow-ups point strictly earlier; up to 7 parts tappable on card
   and story top.

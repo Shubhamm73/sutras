@@ -6,7 +6,7 @@
    is opened (a new session), and again on coming back after 30 minutes away while near the top of the list.
    The order holds while the app stays open, so nothing jumps under the reader's thumb. */
 const READ_MS=2500;
-function rdBtns(p){dev.querySelectorAll('.act.rd').forEach(x=>{const host=x.closest('[data-id]');if(host&&host.dataset.id===p.id||x.closest('.dp')&&state.det===p){const on=!!rd[p.id];x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);x.setAttribute('aria-label',on?'Mark as unread':'Mark as read');const s=x.querySelector('span');if(s)s.textContent=on?'Read':x.closest('.mka')?'Mark as read':'Mark read'}});if(typeof renderOutline=='function')renderOutline()}
+function rdBtns(p){dev.querySelectorAll('.act.rd').forEach(x=>{const host=x.closest('[data-id]');if(host&&host.dataset.id===p.id||x.closest('.dp')&&state.det===p){const on=!!rd[p.id];x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);x.setAttribute('aria-label',on?'Mark as unread':'Mark as read');const s=x.querySelector('span');if(s)s.textContent=x.closest('.mka')?(on?'Done':'Mark read'):(on?'Read':'Mark read')}});if(typeof renderOutline=='function')renderOutline()}
 /* the card folds away: it fades first (on the compositor), then its space closes; the list never jumps */
 function dropCard(p){if(state.f!=='all')return;const el=fin.querySelector(`.post[data-id="${CSS.escape(p.id)}"]`),bs=fin.querySelector(`.mkbs[data-sid="${CSS.escape(p.id)}"]`);
  LIST=LIST.filter(x=>x.id!==p.id);state.posts=state.posts.filter(x=>x.id!==p.id);if(!el){bs&&bs.remove();return}

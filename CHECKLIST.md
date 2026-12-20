@@ -346,3 +346,17 @@ Audit of main 0141b0a (sutras-audit in the project folder). Each finding checked
 - [x] N4–N6, N8–N10. Story so far strip (`FU_FROM`), Words I learned (`gloss`, `GLOSS_FROM`), Make a call (`call`, `CALL_FROM`), Why this matters to you (`you`, `YOU_FROM`), 4-frame interactive explainer (`frames`, `FRAMES_FROM`), Share the takeaway (`1080x1350`, `< 300 KB`).
 - [ ] Real hardware checks by owner: Safari on MacBook, Chrome on Mac at 120 Hz, and Chrome on Samsung S23 Ultra (Android).
 
+
+## Fix round (his ask, 20 Dec night: "now there is a whole pile of things, then the post started ... fix each and everything")
+Found by the cross-check of the 25 upgrades on the live app (phone size, Sunday 20 Dec). Each item checked in the app before it is ticked.
+- [x] F1. The top of For you: only the briefing row and Morning stories above the first card; the chips and "How long have you got?" fold into two buttons on the briefing row; One thing is the first card; Pick up where you left off after card 1, the Sunday card after card 5, Daily recall after card 7, Make a call after card 9 (src/js/24yz-top.js, src/css/30w-top.css). feel_check fails when anything else sits above the first card or the first card starts past the first screen.
+- [x] F2. The Sunday card on For you is short: biggest story, 3 ideas to keep, days read and The whole week ›, which opens Past days, This week, where the chart, verse, recall questions, numbers and map stay.
+- [x] F3. Read on every card opens the story (Mark read stays beside it, M2b); a tap on a card's photo opens the story, not the picture viewer; the viewer's Read the story now opens the story (it only closed the picture). feel_check taps both.
+- [x] F4. One thing to understand today, Make a call and Why this matters to you did not show on a phone that had opened the morning copy of 20 Dec: the corrected day kept the same updated time and the app keeps the first copy it opened. Corrections and redos now get a later updated (scripts/import_day.py), and the app takes a newer copy of the same day when the network brings it. 20 Dec re-published with a later updated.
+- [x] F5. Unstyled Show me buttons in the recall questions: one style for a Show me anywhere outside a card.
+- [x] F6. A card showed the Wander chip "Attention" twice (two ideas with the same short name): one chip per name.
+- [x] F7. The used-cars question showed twice (Sunday recall and the feed): the recall questions left For you's Sunday card, and Daily recall never asks about a card already on For you that day.
+- [x] F8. Five lesson questions of 14 to 16 Dec were stems to finish ("Occam's razor favours..."), read as cut off: rewritten as whole questions (corrections of 14, 15 and 16 Dec), and check_day.py refuses a stem from 21 Dec (GUESS_FROM).
+- [x] F9. A double dot in a story's top line on a phone ("World news · · Dec 19").
+- [x] F10. A story's words now come before its diagram (headline, photo, words, then the diagram).
+- [x] F11. The nine upgrades not checked in the cross-check, checked in the app: no unread counts (R4), one card design in Explore (R10), You opens on What you understand (R11), Markets now with five index rows and Today's outline on a laptop (R13), no World now tile (R15), underlined words open their gloss (N5), the 4-frame explainer on a how card (N9), Share as a picture (N10); light mode (R12) by Theme shots.
