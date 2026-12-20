@@ -73,7 +73,7 @@ function ipkHide(){if(ipk.hidden)return;ipk.classList.remove('on');if(ipkAt)ipkA
 dp.addEventListener('click',e=>{const s=e.target.closest('.go[data-ik]');if(!s)return;e.stopPropagation();e.preventDefault();if(ipkAt===s){ipkHide();return}ipkHide();ipkShow(s)},true);
 dp.addEventListener('keydown',e=>{const s=e.target.closest&&e.target.closest('.go[data-ik]');if(s&&(e.key=='Enter'||e.key==' ')){e.preventDefault();ipkHide();ipkShow(s)}});
 ipk.addEventListener('click',e=>{if(!e.target.closest('.ipg'))return;const s=ipkAt;ipkHide();if(s)wGo(s.dataset.ik,s)});
-document.addEventListener('pointerdown',e=>{if(!ipk.hidden&&!e.target.closest('.ipk,.go[data-ik]'))ipkHide()},{passive:true,capture:true});
+document.addEventListener('pointerdown',e=>{if(!ipk.hidden&&!e.target.closest('.ipk,.go[data-ik],mark.ky-gl'))ipkHide()},{passive:true,capture:true});
 dp.addEventListener('scroll',ipkHide,{passive:true,capture:true});
 addEventListener('keydown',e=>{if(e.key=='Escape'&&!ipk.hidden){e.stopImmediatePropagation();ipkHide()}},true);
 /* marked after the page has slid in, so opening a story does no extra work in its moving frames */

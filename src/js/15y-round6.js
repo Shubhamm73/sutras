@@ -67,15 +67,19 @@ function fuIds(q){const f=q&&q.fu;if(!f)return [];const pre=FUP[q.tp];if(pre)ret
 /* did you like or save any earlier card this one follows? */
 function fuMine(p){let q=p,i=0;while(q&&q.fu&&i++<6){for(const id of fuIds(q)){if(saved[id])return 'saved';if(liked[id])return 'liked'}q=fuFind(q.fu.d,q.fu.k)}return null}
 function fwdOf(p){if(!p||!p.key||!p.d)return null;let best=null;for(const q of KN.values())if(q.fu&&q.fu.d===p.d&&q.fu.k===p.key&&q.id!==p.id&&(!best||q.d>best.d))best=q;return best}
-function fuTag(p){if(!p.fu)return '';const m=fuMine(p);
- return `<button class="fu" data-fu="${esc(p.fu.d+'|'+p.fu.k)}">${aic('up')}<span>${m?`Update on a story you ${m}`:`Follows ${esc(dayName(p.fu.d))}’s story`}</span></button>`}
+/* N4: the whole story so far: walk back up to 7 earlier parts (fu + earlier go links fallback), oldest first */
+function fuChain(b){const c=[];let x=b,seenIds=new Set();
+ while(x&&c.length<7&&!seenIds.has(x.id)){seenIds.add(x.id);c.unshift(x);
+  let nxt=x.fu?fuFind(x.fu.d,x.fu.k):null;
+  if(!nxt&&Array.isArray(x.go)&&x.d){for(const g of x.go){const q=g&&byKey[g.to];if(q&&q.d&&q.d<x.d&&['news','markets','world'].includes(q.tp)&&!seenIds.has(q.id)){nxt=q;break}}}
+  x=nxt}
+ return {c,more:!!x}}
+function storySoFarStrip(p,compact){if(!p||!p.fu)return '';const b=fuFind(p.fu.d,p.fu.k);if(!b)return compact?`<button class="fu" data-fu="${esc(p.fu.d+'|'+p.fu.k)}">${aic('up')}<span>Follows ${esc(dayName(p.fu.d))}’s story</span></button>`:`<button class="fuban" data-fu="${esc(p.fu.d+'|'+p.fu.k)}">${aic('up')}<span><small>The story so far</small><b>Open ${esc(dayName(p.fu.d))}’s card</b></span></button>`;
+ const ch=fuChain(b),steps=ch.c;
+ return `<div class="ssfar${compact?' ssfar-c':''}" role="group" aria-label="Story so far"><small>${aic('up')}Story so far${ch.more?' · earlier parts':''}</small><div class="ssfr">${steps.map((x,i)=>`<button type="button" class="ssfi" data-go="${esc(x.id)}"><i>${esc(dayName(x.d))}</i><span>${esc(String(x.sh||x.t||'').replace(/\*/g,''))}</span></button>`).join('')}${compact?'':`<span class="ssfi cur"><i>Today</i><span>${esc(String(p.sh||p.t||'').replace(/\*/g,''))}</span></span>`}</div></div>`}
+function fuTag(p){if(!p.fu)return '';const m=fuMine(p);if(m)return `<button class="fu" data-fu="${esc(p.fu.d+'|'+p.fu.k)}">${aic('up')}<span>Update on a story you ${m}</span></button>`;return storySoFarStrip(p,true)}
 function fwdTag(p){const q=fwdOf(p);if(!q)return '';return `<button class="fu fwd${seen[q.id]?'':' new'}" data-go="${esc(q.id)}">${aic('spark')}<span>${seen[q.id]?'Update':'New update'} · ${esc(dayName(q.d))}</span></button>`}
-/* the whole story so far: walk back up to four earlier parts, oldest first, each a row to open (18 Dec) */
-function fuChain(b){const c=[];let x=b;while(x&&c.length<4&&!c.includes(x)){c.unshift(x);x=x.fu?fuFind(x.fu.d,x.fu.k):null}return {c,more:!!x}}
-function fuBanners(p){const q=fwdOf(p),b=p.fu?fuFind(p.fu.d,p.fu.k):null;let h='';const ch=b?fuChain(b):{c:[]};
- if(ch.c.length>1)h+=`<div class="fuch" role="group" aria-label="The story so far"><small>${aic('up')}The story so far · ${ch.c.length} earlier parts${ch.more?', and more before':''}</small>${ch.c.map((x,i)=>`<button class="fucr${i==ch.c.length-1?' last':''}" data-go="${esc(x.id)}"><i>${esc(dayName(x.d))}</i><b>${esc(x.t)}</b></button>`).join('')}</div>`;
- else if(b)h+=`<button class="fuban" data-go="${esc(b.id)}">${aic('up')}<span><small>The story so far · ${esc(dayName(b.d))}</small><b>${esc(b.t)}</b></span></button>`;
- else if(p.fu)h+=`<button class="fuban" data-fu="${esc(p.fu.d+'|'+p.fu.k)}">${aic('up')}<span><small>The story so far</small><b>Open ${esc(dayName(p.fu.d))}’s card</b></span></button>`;
+function fuBanners(p){const q=fwdOf(p);let h=p.fu?storySoFarStrip(p,false):'';
  if(q)h+=`<button class="fuban fw" data-go="${esc(q.id)}">${aic('spark')}<span><small>What happened next · ${esc(dayName(q.d))}</small><b>${esc(q.t)}</b></span></button>`;
  return h?`<div class="fubans">${h}</div>`:''}
 function openFu(v){const [d,k]=v.split('|'),q=fuFind(d,k);if(q){open(q);return}

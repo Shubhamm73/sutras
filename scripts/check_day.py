@@ -216,7 +216,7 @@ def check_day_fields(D):
         n = len(d.get(kind) or [])
         if not lo <= n <= hi:
             D.bad('day', f'{kind} has {n} cards; allowed {lo}-{hi}')
-    extra = set(d) - {'fmt', 'date', 'updated', 'note', 'listen', 'self', 'timeless', 'wow', 'memes', 'today', 'mkt', 'one', *KINDS}
+    extra = set(d) - {'fmt', 'date', 'updated', 'note', 'listen', 'self', 'timeless', 'wow', 'memes', 'today', 'mkt', 'one', 'call', *KINDS}
     if extra:
         D.bad('day', f'unknown top-level fields: {", ".join(sorted(extra))}')
 
@@ -1997,6 +1997,11 @@ def check(path, raw=None):
     check_mkt(D)
     check_one(D)
     check_stories(D)
+    check_story_so_far(D)
+    check_gloss(D)
+    check_call(D)
+    check_you(D)
+    check_frames(D)
     return D
 
 
@@ -2076,7 +2081,7 @@ TIMELESS_FROM = '2026-12-19'
 TIMELESS_COUNT = (7, 10)
 TIMELESS_TOPICS = ('hist', 'how', 'big', 'story', 'nature', 'words')
 TL_MIN_TOPICS = 4
-TL_FIELDS = {'key', 'tp', 'sh', 't', 'hook', 'b', 'take', 'see', 's', 'go', 'ask', 'v', 'rl', 'xp', 'ph', 'look', 'ba', 'stl'}  # xp: the expert layer, required from XP_ALL_FROM
+TL_FIELDS = {'key', 'tp', 'sh', 't', 'hook', 'b', 'take', 'see', 's', 'go', 'ask', 'v', 'rl', 'xp', 'ph', 'look', 'ba', 'stl', 'gloss', 'frames'}  # xp: the expert layer, required from XP_ALL_FROM
 TL_LIMITS = {'sh': (3, 16), 't': (12, 89), 'hook': (40, 109), 'b': (160, 379), 'take': (20, 150), 'ask.q': (15, 150), 'ask.a': (15, 200)}
 LIBRARY = os.path.join(ROOT, 'lib', 'timeless.json')
 KEY_RX = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
@@ -2934,7 +2939,7 @@ def report(D):
     return False
 
 
-DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM', 'QUALITY_FROM', 'ONCE_FROM', 'TODAY_FROM', 'HOOK_FROM', 'PIC_ALL_FROM', 'GUESS_FROM', 'MKT_FROM', 'ONE_FROM', 'STORIES_FROM')
+DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM', 'QUALITY_FROM', 'ONCE_FROM', 'TODAY_FROM', 'HOOK_FROM', 'PIC_ALL_FROM', 'GUESS_FROM', 'MKT_FROM', 'ONE_FROM', 'STORIES_FROM', 'FU_FROM', 'GLOSS_FROM', 'CALL_FROM', 'YOU_FROM', 'FRAMES_FROM')
 
 
 def apply_rules_as_of(day):
@@ -3551,6 +3556,162 @@ def check_stories(D):
             n_stl += 1
     if ds >= STORIES_FROM and n_stl < 8:
         D.bad('stl', f'required from {STORIES_FROM}: at least 8 cards must carry stl (4-12 word story frame line); got {n_stl}')
+
+
+# ---------- N4 Story so far (from 2026-12-21) ----------
+FU_FROM = '2026-12-21'
+
+
+def check_story_so_far(D):
+    d = D.d
+    ds = str(d.get('date', ''))
+    if ds < FU_FROM:
+        return
+    for kind, i, c in all_cards(d):
+        fu = c.get('fu')
+        if fu is None:
+            continue
+        w = where(kind, i, c)
+        if not (isinstance(fu, dict) and isinstance(fu.get('d'), str) and isinstance(fu.get('k'), str)):
+            D.bad(w, 'fu must be {"d": "YYYY-MM-DD", "k": "earlier card key"}')
+        elif fu['d'] >= ds:
+            D.bad(w, f'fu.d {fu["d"]} must be earlier than {ds}')
+
+
+# ---------- N5 Words I learned / gloss (from 2026-12-21) ----------
+GLOSS_FROM = '2026-12-21'
+GLOSS_STAR_RX = re.compile(r'\*([^*\n]{2,40})\*')
+
+
+def check_gloss(D):
+    d = D.d
+    ds = str(d.get('date', ''))
+    for kind, i, c in all_cards(d):
+        w = where(kind, i, c)
+        gl = c.get('gloss')
+        gmap = {}
+        if gl is not None:
+            if not isinstance(gl, list) or len(gl) > 6:
+                D.bad(w, 'gloss must be a list of up to 6 [term, meaning, example] triples')
+            else:
+                for gi, item in enumerate(gl):
+                    if not (isinstance(item, list) and len(item) == 3 and all(isinstance(x, str) and x.strip() for x in item)):
+                        D.bad(w, f'gloss[{gi}] must be [term, meaning, example] non-empty strings')
+                    elif len(item[0]) > 40 or len(item[1]) > 120 or len(item[2]) > 140:
+                        D.bad(w, f'gloss[{gi}] exceeds lengths (40/120/140 chars)')
+                    else:
+                        gmap[item[0].strip().lower()] = True
+        if ds >= GLOSS_FROM and kind in ('news', 'markets', 'world', 'lessons', 'timeless'):
+            marks = []
+            for txt in (c.get('b'), (c.get('rl') or {}).get('s') if isinstance(c.get('rl'), dict) else '', (c.get('rl') or {}).get('x') if isinstance(c.get('rl'), dict) else ''):
+                if isinstance(txt, str):
+                    for m in GLOSS_STAR_RX.findall(txt):
+                        t = m.strip()
+                        if t and not re.fullmatch(r'[\d.,+%₹$€£−–-]+', t) and t.lower() not in [x.lower() for x in marks]:
+                            marks.append(t)
+            for mk in marks:
+                if mk.lower() not in gmap:
+                    D.bad(w, f'missing gloss entry [term, meaning, example] for marked term *{mk}* (N5, from {GLOSS_FROM})')
+
+
+# ---------- N6 Make a call (from 2026-12-21) ----------
+CALL_FROM = '2026-12-21'
+CALL_LOADED = re.compile(r'\b(obviously|clearly|disaster|inevitable|guaranteed|definitely|doom|miracle)\b', re.I)
+
+
+def check_call(D):
+    d = D.d
+    ds = str(d.get('date', ''))
+    c = d.get('call')
+    if c is None:
+        if ds >= CALL_FROM:
+            D.bad('call', 'required from ' + CALL_FROM + ': {"q": "...?", "by": "YYYY-MM-DD", "key": "today news/markets key"}')
+        return
+    if not isinstance(c, dict):
+        D.bad('call', 'call must be an object {q, by, key, optional res}')
+        return
+    q, by, key = c.get('q'), c.get('by'), c.get('key')
+    if not isinstance(q, str) or not (15 <= len(q.strip()) <= 140) or not q.strip().endswith('?'):
+        D.bad('call.q', 'must be a 15-140 char question ending with ?')
+    elif CALL_LOADED.search(q):
+        D.bad('call.q', 'must use neutral wording (avoid loaded terms like obviously/disaster/guaranteed)')
+    try:
+        gap = (date.fromisoformat(str(by)) - date.fromisoformat(ds)).days
+        if not (1 <= gap <= 90):
+            D.bad('call.by', f'check date {by!r} must be 1-90 days after {ds}')
+    except ValueError:
+        D.bad('call.by', f'must be a valid YYYY-MM-DD date after {ds}')
+    valid_keys = {x.get('key') for k, _, x in all_cards(d) if k in ('news', 'markets', 'world') and isinstance(x, dict) and x.get('key')}
+    if not isinstance(key, str) or key not in valid_keys:
+        D.bad('call.key', f'key {key!r} must match a news/markets card in today\'s edition')
+    res = c.get('res')
+    if res is not None:
+        if not isinstance(res, list):
+            D.bad('call.res', 'res must be a list of {d, key, outcome, note}')
+        else:
+            for ri, r in enumerate(res):
+                if not (isinstance(r, dict) and isinstance(r.get('d'), str) and isinstance(r.get('key'), str) and (r.get('outcome') or r.get('res')) in ('yes', 'no') and isinstance(r.get('note'), str) and r['note'].strip()):
+                    D.bad(f'call.res[{ri}]', 'each resolution needs {d, key, outcome: yes|no, note}')
+
+
+# ---------- N8 Why this matters to you (from 2026-12-21) ----------
+YOU_FROM = '2026-12-21'
+YOU_VAGUE = re.compile(r'\b(could impact markets|may affect investors|could affect the economy|remains to be seen|time will tell|global uncertainty|markets could react)\b', re.I)
+YOU_ANCHOR = re.compile(r'\b(india|indian|rupee|petrol|diesel|fuel|lpg|gas|emi|loan|rent|gold|silver|tax|taxes|salary|salaries|job|jobs|price|prices|grocer|food|fare|fares|ticket|tickets|bill|bills|power|electricity|bank|banks|nifty|sensex|saving|savings|import|imports|export|exports|phone|phones|medicine|medicines|farmer|farmers|student|students|flight|flights|train|trains|pension|deposit|deposits|mortgage|inflation|wage|wages|factory|factories|retail|buyer|buyers|driver|drivers|commuter|commuters|household|households|investor|investors|fund|funds|duty|tariff|rate|rates|interest|cost|costs|upi|rbi|sebi|gst)\b', re.I)
+
+
+def check_you(D):
+    d = D.d
+    ds = str(d.get('date', ''))
+    for kind, i, c in all_cards(d):
+        if kind not in ('news', 'markets'):
+            continue
+        w = where(kind, i, c)
+        y = c.get('you')
+        if y is None:
+            if ds >= YOU_FROM:
+                D.bad(w, f'missing you ("Why this matters to you", <=25 concrete India words) required from {YOU_FROM}')
+            continue
+        if not isinstance(y, str):
+            D.bad(w, 'you must be a plain string (<=25 words)')
+            continue
+        wc = len(y.split())
+        if not (5 <= wc <= 25):
+            D.bad(w, f'you must be 5-25 words (got {wc})')
+        if YOU_VAGUE.search(y):
+            D.bad(w, f'you uses a vague banned phrase ({YOU_VAGUE.search(y).group()!r}); name a concrete India impact')
+        if not YOU_ANCHOR.search(y):
+            D.bad(w, 'you must name a concrete India daily-life anchor (prices, fuel, rupee, EMI, jobs, taxes, bills, Nifty, etc.)')
+
+
+# ---------- N9 How it works in 4 frames (from 2026-12-21) ----------
+FRAMES_FROM = '2026-12-21'
+
+
+def check_frames(D):
+    d = D.d
+    ds = str(d.get('date', ''))
+    for kind, i, c in all_cards(d):
+        if kind not in ('lessons', 'timeless'):
+            continue
+        w = where(kind, i, c)
+        fr = c.get('frames')
+        if fr is None:
+            if ds >= FRAMES_FROM and c.get('tp') == 'how':
+                D.bad(w, f'how-it-works card requires frames (4 captions, 14-100 chars each) from {FRAMES_FROM}')
+            continue
+        if not isinstance(fr, list) or len(fr) != 4:
+            D.bad(w, 'frames must be a list of exactly 4 captions')
+            continue
+        norms = set()
+        for fi, cap in enumerate(fr):
+            if not isinstance(cap, str) or not (14 <= len(cap.strip()) <= 100):
+                D.bad(w, f'frames[{fi}] must be 14-100 characters')
+            else:
+                k = cap.strip().lower()
+                if k in norms:
+                    D.bad(w, f'frames[{fi}] repeats an earlier frame caption')
+                norms.add(k)
 
 
 # ---------- the Expert layer on every kind of post (Shubham, 19 Dec: "apart from the news, for other topics or lessons

@@ -533,5 +533,17 @@ the morning review (section 12) judges items 3 to 6 and 8 too, after the day is 
   `from` card key today, optional `v`) draws first on For you with its diagram.
 - **Daily recall & End-of-day check (N3, N7):** one recall surface per day at the top of For you (skippable, max 3);
   up to 3 end-of-day questions from today's read cards on `A good place to stop`; days learned stay only in You.
+- **Story so far (`FU_FROM = 2026-12-21`) [checked]:** follow-ups point strictly earlier; up to 7 parts tappable on card
+  and story top.
+- **Words I learned (`GLOSS_FROM = 2026-12-21`) [checked]:** every non-numeric `*marked term*` in `b`/`rl` carries a
+  `gloss` triple `[term, meaning, example]` (40/120/140 chars max); kept words sync and join recall.
+- **Make a call (`CALL_FROM = 2026-12-21`) [checked]:** one neutral daily prediction (`?`, 15–140 chars, `by` 1–90 days
+  ahead, `key` today); resolved items show outcome banners to readers who picked.
+- **Why this matters to you (`YOU_FROM = 2026-12-21`) [checked]:** every `news` and `markets` card carries 5 to 25 words
+  with a concrete India daily-life anchor and no banned vague phrases.
+- **How it works in 4 frames (`FRAMES_FROM = 2026-12-21`) [checked]:** every `how` lesson/timeless card carries 4
+  distinct 14–100 char captions for the interactive 4-frame explainer.
+- **Share the takeaway (N10):** Share builds a `1080x1350` image under 300 KB with idea, picture, mark and link back.
+
 
 

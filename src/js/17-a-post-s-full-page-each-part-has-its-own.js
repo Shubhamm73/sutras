@@ -3,7 +3,9 @@
 function page(p){const t=TOP[p._k]||TOP.news,dt=p.dt||{},isL=p._k=='lessons',isP=p._k=='poems',isW=p.tp=='wis',S=[];
  /* a lesson from 17 Dec: how it works, a real example, the worked numbers, where it goes wrong, how to use it in life */
  const para=x=>x&&x.p?`<p>${hl(sents(x.p).join(' '))}</p>`:'';
- if(dt.d)S.push({l:dt.d.h||(isW?'The big idea':isL?'How it works':isP?'Behind the poem':'The background'),h:`<p>${hl(sents(dt.d.p).join(' '))}</p>${(dt.d.pts||[]).length?`<ol class="tln">${dt.d.pts.map((x,i)=>`<li><em>${i+1}</em><span>${hl(x)}</span></li>`).join('')}</ol>`:''}`});
+ const hasFr=Array.isArray(p.frames)&&p.frames.length===4&&typeof framesHTML=='function';
+ if(dt.d)S.push({l:dt.d.h||(isW?'The big idea':isL?'How it works':isP?'Behind the poem':'The background'),h:`<p>${hl(sents(dt.d.p).join(' '))}</p>${hasFr?framesHTML(p):(dt.d.pts||[]).length?`<ol class="tln">${dt.d.pts.map((x,i)=>`<li><em>${i+1}</em><span>${hl(x)}</span></li>`).join('')}</ol>`:''}`});
+ else if(hasFr)S.push({l:'How it works in 4 frames',h:framesHTML(p)});
  if(dt.e)S.push({l:dt.e.h||(isW?'From the work':'A real example'),h:para(dt.e)});
  if(dt.n)S.push({l:dt.n.h||(isP?'Words to know':isL?'Worked example':'By the numbers'),h:tiles(dt.n.f,isP)+vsB(dt.n)+(dt.n.p?`<p class="sp">${hl(sents(dt.n.p).join(' '))}</p>`:'')});
  if(dt.m)S.push({l:dt.m.h||(isW?'Where it can mislead':'Watch out'),h:`<div class="wo">${para(dt.m)}</div>`});
@@ -16,9 +18,10 @@ function page(p){const t=TOP[p._k]||TOP.news,dt=p.dt||{},isL=p._k=='lessons',isP
  if(isL&&(p.try||p.q))S.push({l:'Use it',h:(p.try?`<div class="why"><b class="wh">Try it today</b>${hl(p.try)}</div>`:'')+(p.q?`<div id="qz">${guessHTML(p,{cls:'quiz qcard mkq'})}</div>`:'')});
  {const WO=wanSec(p);if(WO)S.push({l:'Wander on',h:WO})}
  const sn={},src=[...(p.s||[]),...((dt.s)||[])].filter(s=>s&&ok(s[1])&&!sn[s[1]]&&(sn[s[1]]=1)).slice(0,6);
- const fig=(()=>{try{return mainArt(p)}catch(e){return ''}})();
+ const fig=(()=>{try{return mainArt(hasFr&&p.v&&p.v.k==='steps'?{...p,v:{}}:p)}catch(e){return ''}})();
+ const youH=p.you?`<div class="youb"><b class="wh">Why this matters to you</b><p>${hl(p.you)}</p></div>`:'';
  const top=isP?`<div class="pq">${(p.lines||[]).map(esc).join('<br>')}<cite>${esc(p.by||'')}</cite></div><h1>${kin(p,p.t)}</h1>${fig}${p.rl?`<p class="lvt">${hl(bOf(p))}</p>`:`<p class="lvt">${hl(p.b||'')}</p>`}${glB(p)}`
-  :`${arcTag(p)}<h1>${kin(p,p.t)}${stTag(p)}</h1>${wkLine(p)}${fig}<p class="lvt">${hl(bOf(p))}</p>${verseB(p,1)}${skB(p)}${termB(p)}${saidB(p)}${p.qt?`<blockquote class="pq pqx">${esc(p.qt.q)}${p.qt.by?`<cite>${esc(p.qt.by)}</cite>`:''}</blockquote>`:''}${p.sb&&p.sb.length?sbB(p):isL?'':tiles(p.facts)}${isW&&p.amp?`<div class="why amp"><b class="wh">What it strengthens</b>${hl(p.amp)}</div>`:''}${rememberB(p)}`;
+  :`${arcTag(p)}<h1>${kin(p,p.t)}${stTag(p)}</h1>${wkLine(p)}${fig}<p class="lvt">${hl(bOf(p))}</p>${youH}${verseB(p,1)}${skB(p)}${termB(p)}${saidB(p)}${p.qt?`<blockquote class="pq pqx">${esc(p.qt.q)}${p.qt.by?`<cite>${esc(p.qt.by)}</cite>`:''}</blockquote>`:''}${p.sb&&p.sb.length?sbB(p):isL?'':tiles(p.facts)}${isW&&p.amp?`<div class="why amp"><b class="wh">What it strengthens</b>${hl(p.amp)}</div>`:''}${rememberB(p)}`;
  const tn=toneOf(p),lvc=p.rl?lvBar(p).replace('class="lvb"','class="lvb lvb-c"'):'';
  return `<div class="dhd"><button class="back" aria-label="Back">${ic('back')}</button><div class="dht"><b>${esc(t.n)}</b><small>${S.length+1} parts${p.sh?' · '+esc(p.sh):''}</small></div><span class="tone t-${tn}">${TNAME[tn]}</span></div>
  <div class="dbody ${areaOf(p)}">${wTrail()}<div class="dtop"><div class="ph1 ph1-lv"><b>${esc(t.n)}</b><span>·</span><span>${esc(whenOf(p))}</span>${lvc}</div>${top}${fuBanners(p)}

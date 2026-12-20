@@ -16,7 +16,7 @@ dev.addEventListener('click',e=>{const T=e.target;
  const rb=T.closest('.act.rd');if(rb){const q=T.closest('.dp')?state.det:p;if(q)toggleRead(q,rb);return}
  const lv=T.closest('.act.lv');if(lv){const q=T.closest(".dp")?state.det:p;if(q)toggleLike(q,lv);return}
  const sv=T.closest('.act.sv');if(sv){const q=T.closest('.dp')?state.det:p;if(q)toggleSave(q,sv);return}
- const sh=T.closest('.act.sh');if(sh){const q=T.closest('.dp')?state.det:p;if(q)share(q);return}
+ const sh=T.closest('.act.sh');if(sh){const q=T.closest('.dp')?state.det:p;if(q)(typeof sharePic=='function'?sharePic(q):share(q));return}
  const qb=T.closest('.quiz button');if(qb){answer(qb);return}
  if(T.closest('.dp .act.qz')){jumpTo(dp.querySelector('#qz'));return}
  const ch=T.closest('.prog button');if(ch){jumpTo(dp.querySelector(`.dsec[data-s="${ch.dataset.s}"]`));return}

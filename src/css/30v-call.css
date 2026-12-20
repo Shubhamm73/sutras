@@ -1,0 +1,55 @@
+/* ---------- N4 Story so far, N5 gloss words, N6 Make a call, N8 Why this matters, N9 4-frame explainer ---------- */
+.ssfar{margin:6px 0 10px;padding:10px 12px;border:1px solid #2f3336;border-radius:14px;background:#101216}
+.ssfar-c{margin:4px 0 8px;padding:8px 10px}
+.ssfar>small{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ac,#1d9bf0);margin-bottom:6px}
+.ssfar>small svg{width:13px;height:13px}
+.ssfr{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ssfr::-webkit-scrollbar{display:none}
+.ssfi{flex:0 0 auto;max-width:190px;display:grid;gap:2px;padding:6px 10px;border:1px solid #2f3336;border-radius:10px;background:#0a0b0d;color:#e7e9ea;text-align:left;cursor:pointer}
+.ssfi.cur{border-color:var(--ac,#1d9bf0);cursor:default}
+.ssfi i{font-style:normal;font-size:10.5px;font-weight:700;color:#8b98a5;text-transform:uppercase;letter-spacing:.05em}
+.ssfi span{font-size:12.5px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* N5 clickable gloss terms */
+mark.ky.ky-gl{cursor:pointer;text-decoration:underline dotted;text-decoration-color:var(--ac,#1d9bf0);text-underline-offset:3px}
+.ipk .ipex{font-style:italic;color:#9aa3ad;font-size:13px;margin:2px 0 6px}
+.ipk .ipkeep.on{background:#00ba7c;color:#000}
+/* N6 Make a call */
+.callc,.callres{margin:8px 16px 12px;padding:14px;border:1px solid #2f3336;border-radius:16px;background:#101216}
+.callres{border-color:#00ba7c88;background:#00ba7c14}
+.callres b{font-size:15px;color:#e7e9ea}
+.callres p{margin:4px 0 0;font-size:13.5px;color:#c4c9ce}
+.callhd{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1d9bf0;margin-bottom:6px}
+.callhd svg{width:14px;height:14px}
+.callhd small{margin-left:auto;font-weight:600;color:#8b98a5;text-transform:none;letter-spacing:0}
+.callq{margin:0 0 10px;font-size:16px;font-weight:700;line-height:1.35;color:#e7e9ea}
+.callbs{display:flex;gap:8px}
+.callbs button{flex:1;min-height:36px;border-radius:99px;border:1px solid #2f3336;background:#ffffff08;color:#e7e9ea;font:700 13.5px var(--xf);cursor:pointer}
+.callbs button.on{background:#1d9bf0;border-color:#1d9bf0;color:#fff}
+.callst{margin:8px 0 0;font-size:12.5px;color:#8b98a5}
+.callgo{margin-top:8px;padding:0;border:0;background:none;color:#1d9bf0;font:700 13px var(--xf);cursor:pointer}
+/* N8 Why this matters to you */
+.youb{margin:10px 0 12px;padding:10px 14px;border-left:3px solid var(--ac,#1d9bf0);border-radius:0 12px 12px 0;background:color-mix(in srgb,var(--ac,#1d9bf0) 8%,#101216)}
+.youb .wh{display:block;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ac,#1d9bf0);margin-bottom:4px}
+.youb p{margin:0;font-size:15px;line-height:1.45;color:#e7e9ea}
+/* N9 4-frame interactive explainer */
+.fexp{margin:10px 0 6px;border:1px solid #2f3336;border-radius:16px;overflow:hidden;background:#0b0d10}
+.fexpg{cursor:pointer}
+.fexpg svg.fexps{display:block;width:100%;height:auto}
+.fexpc{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-top:1px solid #2f3336}
+.fexpd{display:flex;gap:6px}
+.fexpd button{width:28px;height:28px;border-radius:99px;border:1px solid #2f3336;background:none;color:#8b98a5;font:700 12px var(--xf);cursor:pointer}
+.fexpd button.on{background:var(--ac,#1d9bf0);border-color:var(--ac,#1d9bf0);color:#fff}
+.fexpn{min-height:30px;padding:0 12px;border-radius:99px;border:1px solid var(--ac,#1d9bf0);background:none;color:var(--ac,#1d9bf0);font:700 12.5px var(--xf);cursor:pointer}
+html.cm .fexp *,html.cm .ssfar *{transition:none!important}
+/* Light mode adjustments */
+html.lt body .ssfi,html.lt body .callbs button,html.lt body .fexpd button{background:#ffffff;border-color:#cfd9de;color:#0f1419}
+html.lt body .ssfi.cur{border-color:#0b5cad}
+html.lt body .callq,html.lt body .callres b,html.lt body .youb p{color:#0f1419}
+html.lt body .callres{background:#e6f6ef;border-color:#006e49}
+html.lt body .callres p,html.lt body .callst,html.lt body .callhd small,html.lt body .ssfi i{color:#536471}
+html.lt body .callhd,html.lt body .callgo{color:#0b5cad}
+html.lt body .callbs button.on{background:#0b5cad;border-color:#0b5cad;color:#fff}
+html.lt body .youb{background:#f3f8ff;border-left-color:var(--ac,#0b5cad)}
+html.lt body .fexp{background:#f6f8fa;border-color:#cfd9de}
+html.lt body .fexpc{border-top-color:#cfd9de}
+html.lt body .fexpd button.on{background:#0f1419;border-color:#0f1419;color:#fff}

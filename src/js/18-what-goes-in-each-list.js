@@ -98,7 +98,7 @@ function pickTodayOutline(Lx){
   for(const ref of edToday){
    if(out.length>=12)break;
    if(/^wow:\d+$/.test(ref)){const idx=+ref.split(':')[1];const w=wowPool.find(x=>x.id==='wow:'+td+':'+idx)||wowPool[0];if(w&&!used.has(w.id)){used.add(w.id);out.push({id:w.id,title:'Wait, what?',done:false,kind:'wow'})}continue}
-   const mm=mmPool.find(x=>x.key===ref||x.id==='meme:'+td+':'+ref);if(mm&&!used.has(mm.id)){used.add(mm.id);out.push({id:mm.id,title:String(mm.t||'Today’s meme').slice(0,28),done:false,kind:'meme'});continue}
+   const mm=mmPool.find(x=>x.key===ref||x.id==='meme:'+td+':'+ref);if(mm&&!used.has(mm.id)){used.add(mm.id);const mt=String(mm.t||'Today’s meme').trim();out.push({id:mm.id,title:mt.length>26?mt.slice(0,26).replace(/\s+\S*$/,'')+'…':mt,done:false,kind:'meme'});continue}
    const p=Lx.td.find(x=>x.key===ref)||byKey[ref];if(p)take(p)
   }
   return out
@@ -120,7 +120,7 @@ function pickTodayOutline(Lx){
  const libTL=shuf(Lx.learn.filter(p=>!tdi.has(p.id)&&p._tl&&okO(p)));
  if(tdTL[0])take(tdTL[0]);else if(libTL[0])take(libTL[0]);
  if(wowPool[0]&&out.length<12)out.push({id:wowPool[0].id,title:'Wait, what?',done:false,kind:'wow'});
- if(mmPool[0]&&out.length<12)out.push({id:mmPool[0].id,title:String(mmPool[0].t||'Today’s meme').slice(0,28),done:false,kind:'meme'});
+ if(mmPool[0]&&out.length<12){const mt=String(mmPool[0].t||'Today’s meme').trim();out.push({id:mmPool[0].id,title:mt.length>26?mt.slice(0,26).replace(/\s+\S*$/,'')+'…':mt,done:false,kind:'meme'})}
  if(out.length<12)for(const pool of [nPool,shuf(tdL),mU,tdTL,libTL])for(const p of pool){if(out.length>=12)break;take(p)}
  return out.slice(0,12)
 }

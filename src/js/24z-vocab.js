@@ -6,3 +6,5 @@ globalThis.DR_PICTURE=p=>{prep(p);return mainArt(p)};
 globalThis.DR_PACE=()=>(LIST||[]).map(p=>[p.id,paceHard(p),paceHeavy(p),CY.has(p.id)]);
 /* Card look names on For you (24ym-mockup.js), for checking no two adjacent cards share a look */
 globalThis.DR_LOOKS=()=>[...document.querySelectorAll('.feedin > article.post.mkc')].map(e=>e.dataset.look||'');
+/* Share-card image generator metadata (N10), so feel_check can assert <300 KB without triggering a download */
+globalThis.DR_SHAREPIC=async p=>{if(typeof buildShareBlob!='function')return null;const x=await buildShareBlob(p||state.posts[0]);return x?{size:x.size,type:x.type,width:x.width,height:x.height}:null};

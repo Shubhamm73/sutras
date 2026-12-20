@@ -48,6 +48,9 @@ const san=p=>{p=p&&typeof p=='object'?p:{};const lg=typeof p.key=='string'&&/\s/
  ask:p.ask&&typeof p.ask=='object'&&typeof p.ask.q=='string'&&typeof p.ask.a=='string'&&p.ask.q.trim()?(Array.isArray(p.ask.o)&&p.ask.o.length>=2&&p.ask.o.length<=3?(x=>({q:str(p.ask.q,160),a:str(p.ask.a,240),o:x.o,i:x.a}))(qMix({o:p.ask.o.slice(0,3).map(v=>str(String(v),80)),a:Math.min(p.ask.o.length-1,Math.max(0,+p.ask.i|0))},p.key||p.t)):{q:str(p.ask.q,160),a:str(p.ask.a,240)}):undefined,
  look:['pic','num','q','quote','steps','ba'].includes(p.look)?p.look:undefined,
  stl:str(p.stl,96)||undefined,
+ you:str(p.you,180)||undefined,
+ gloss:Array.isArray(p.gloss)?p.gloss.slice(0,6).filter(g=>Array.isArray(g)&&g.length>=3&&typeof g[0]=='string'&&typeof g[1]=='string').map(g=>[str(g[0],40),str(g[1],120),str(String(g[2]||''),140)]):undefined,
+ frames:Array.isArray(p.frames)&&p.frames.length===4&&p.frames.every(x=>typeof x=='string'&&x.trim())?p.frames.map(x=>str(x,100)):undefined,
  ba:p.ba&&typeof p.ba=='object'&&Array.isArray(p.ba.b)&&Array.isArray(p.ba.a)&&p.ba.b.length>=2&&p.ba.a.length>=2?{b:[str(String(p.ba.b[0]),28),str(String(p.ba.b[1]),140)],a:[str(String(p.ba.a[0]),28),str(String(p.ba.a[1]),140)]}:undefined,
  q:p.q&&Array.isArray(p.q.o)?qMix({q:str(p.q.q,160),o:p.q.o.slice(0,4).map(o=>str(o,80)),a:Math.min(3,Math.max(0,+p.q.a|0)),w:str(p.q.w,200)},p.key||p.t):undefined}};
 const clean=d=>{if(!d||typeof d.date!='string'||!/^\d{4}-\d\d-\d\d$/.test(d.date)||!Array.isArray(d.news)||!Array.isArray(d.markets))return null;
@@ -61,7 +64,8 @@ const clean=d=>{if(!d||typeof d.date!='string'||!/^\d{4}-\d\d-\d\d$/.test(d.date
   memes:Array.isArray(d.memes)?d.memes.slice(0,8).filter(m=>m&&typeof m.m=='string'&&typeof m.t=='string'&&Array.isArray(m.s)&&ok(m.s[1])).map(m=>({key:str(m.key,60),t:str(m.t,100),k:['pic','gif','clip'].includes(m.k)?m.k:'pic',m:m.m,w:Math.max(1,+m.w|0),h:Math.max(1,+m.h|0),by:str(m.by,60),s:[str(String(m.s[0]),60),m.s[1]],why:str(m.why,220),alt:str(m.alt,170),xp:sxp(m.xp)})):[],
   today:Array.isArray(d.today)?d.today.slice(0,12).map(x=>str(String(x),80)).filter(Boolean):undefined,
   mkt:Array.isArray(d.mkt)?d.mkt.slice(0,8).filter(x=>x&&typeof x.l=='string'&&x.v!=null).map(x=>({l:str(x.l,24),v:str(String(x.v),20),ch:str(String(x.ch||''),20)})):undefined,
-  one:d.one&&typeof d.one=='object'&&typeof d.one.t=='string'&&typeof d.one.b=='string'&&typeof d.one.from=='string'?{t:str(d.one.t,100),b:str(d.one.b,380),see:str(d.one.see||'',120),v:d.one.v&&typeof d.one.v=='object'?sv(d.one.v):undefined,from:sk(d.one.from)}:undefined}};
+  one:d.one&&typeof d.one=='object'&&typeof d.one.t=='string'&&typeof d.one.b=='string'&&typeof d.one.from=='string'?{t:str(d.one.t,100),b:str(d.one.b,380),see:str(d.one.see||'',120),v:d.one.v&&typeof d.one.v=='object'?sv(d.one.v):undefined,from:sk(d.one.from)}:undefined,
+  call:d.call&&typeof d.call=='object'&&typeof d.call.q=='string'&&typeof d.call.by=='string'&&typeof d.call.key=='string'?{q:str(d.call.q,140),by:str(d.call.by,10),key:sk(d.call.key),res:Array.isArray(d.call.res)?d.call.res.slice(0,8).filter(r=>r&&r.key&&['yes','no'].includes(r.outcome||r.res)).map(r=>({d:str(String(r.d||''),10),key:sk(r.key),outcome:r.outcome||r.res,note:str(String(r.note||''),140)})):(['yes','no'].includes(d.call.res)?d.call.res:undefined)}:undefined}};
 let db=null,pending=null,profReady=false,inflight=false,dirty=false,syncT;
 function compact(){const tps={};for(const tp of AT){const s=prof.t[tp];tps[tp]=s?{w:+weight(tp).toFixed(2),views:s.v,sec:Math.round(s.dw/1000),saves:s.s,deeper:s.dp,right:s.r,wrong:s.w,skips:s.sk}:{w:1,views:0,sec:0,saves:0,deeper:0,right:0,wrong:0,skips:0}}
  const L=(o,n)=>Object.values(o).sort((a,b)=>String(b.at||'').localeCompare(String(a.at||''))).slice(0,n).map(x=>({k:x.k||'',t:x.t||'',tp:x.tp||''}));

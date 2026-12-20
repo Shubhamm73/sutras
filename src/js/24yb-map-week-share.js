@@ -52,26 +52,48 @@ dev.addEventListener('click',e=>{const b=e.target.closest('[data-ymap]');if(!b)r
 /* ---- share as a picture: drawn on the phone, no screenshot clutter, with a link back ---- */
 function wrapTxt(g,t,w,max){const W=String(t).split(/\s+/),L=[];let s='';for(const x of W){const n=s?s+' '+x:x;if(g.measureText(n).width>w&&s){L.push(s);s=x;if(L.length==max)break}else s=n}if(L.length<max&&s)L.push(s);
  if(L.length==max&&W.join(' ')!==L.join(' ')){let l=L[max-1];while(l&&g.measureText(l+'…').width>w)l=l.replace(/\s*\S+$/,'');L[max-1]=l+'…'}return L}
-async function sharePic(p){if(!p)return;prep(p);const C=document.createElement('canvas');C.width=1080;C.height=1350;const g=C.getContext('2d'),t=TOP[p._k]||TOP.news,ac=p._tl?'#b69cff':t.ac;
- /* each kind in its own type (audit, 19 Dec): lessons, wisdom, poems and timeless titles in Fraunces, a verse in the
-    Devanagari face, and the Sutras mark with the address at the foot */
- const ff=getComputedStyle(document.body).fontFamily||'system-ui,sans-serif',isL=p._k=='lessons'||p._k=='poems'||p._tl,FR="'DR Fraunces',Georgia,serif",DV="'DR Devanagari','Noto Serif Devanagari',serif";
- try{await Promise.all([document.fonts.load(`700 66px ${FR}`),document.fonts.load(`500 44px ${DV}`,'सू'),document.fonts.load(`700 24px 'DR Space Grotesk'`)])}catch(e){}try{await document.fonts.ready}catch(e){}
- g.fillStyle='#000';g.fillRect(0,0,1080,1350);const gr=g.createRadialGradient(940,120,0,940,120,760);gr.addColorStop(0,ac+'40');gr.addColorStop(1,ac+'00');g.fillStyle=gr;g.fillRect(0,0,1080,1350);
- g.fillStyle=ac;g.fillRect(96,120,64,8);
- const lab=(p._k=='lessons'?subjOf(p):p._tl?'Timeless':t.n)||'Sutras';try{g.letterSpacing='3px'}catch(e){}g.font=`800 30px ${ff}`;g.fillText(String(lab).toUpperCase(),96,184);try{g.letterSpacing='0px'}catch(e){}
- let y=270;g.fillStyle='#e7e9ea';g.font=isL?`700 66px ${FR}`:`800 68px ${ff}`;for(const l of wrapTxt(g,unmk(p.t||''),888,5)){g.fillText(l,96,y);y+=84}
- if(p.tp=='veda'&&p.vr&&(p.vr.dv||[]).length){y+=20;g.fillStyle='#ffd9a3';g.font=`500 44px ${DV}`;for(const l of p.vr.dv.slice(0,4))for(const w of wrapTxt(g,l,888,2)){g.fillText(w,96,y);y+=66}y+=6}
- y+=30;g.fillStyle='#c4c8cc';g.font=`400 42px ${ff}`;
- const body=p.lines&&p.lines.length?p.lines.join(' / '):sents(unmk(bOf(p))).slice(0,2).join(' ');for(const l of wrapTxt(g,body,888,Math.max(3,Math.floor((1010-y)/60)))){g.fillText(l,96,y);y+=60}
- const tk=p.take||p.why?unmk(p.take||p.why):'';if(tk&&y<1000){y+=36;g.fillStyle=ac;g.fillRect(96,y-34,6,Math.min(3,Math.floor((1150-y)/52))*52+4);g.fillStyle='#e7e9ea';g.font=`italic 500 38px ${ff}`;for(const l of wrapTxt(g,tk,850,Math.min(3,Math.floor((1150-y)/52)))){g.fillText(l,126,y);y+=52}}
- g.fillStyle='#2f3336';g.fillRect(96,1214,888,2);
- const host=(location.host+location.pathname).replace(/\/$/,'');g.font=`500 28px ${ff}`;const hw=g.measureText(host).width+44;
- g.strokeStyle='#3a3f44';g.lineWidth=2;g.beginPath();if(g.roundRect)g.roundRect(96,1236,hw,52,26);else g.rect(96,1236,hw,52);g.stroke();g.fillStyle='#aab4be';g.fillText(host,118,1271);
- g.fillStyle=ac;g.font=`600 64px ${DV}`;g.textAlign='right';g.fillText('सू',984,1282);g.textAlign='left';
- const blob=await new Promise(r=>C.toBlob(r,'image/png'));if(!blob){toast('Couldn’t draw the picture');return}
- const file=new File([blob],'sutras-'+(p.key||'card')+'.png',{type:'image/png'}),url=location.origin+location.pathname+'#p='+encodeURIComponent(p.id);
- try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:unmk(p.t||''),text:url});return}}catch(e){if(e&&e.name=='AbortError')return}
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast('Picture saved to your downloads')}
+async function svgToImg(p,ac){
+ try{
+  const h=mainArt(p);const m=h&&h.match(/<svg[\s\S]*<\/svg>/);if(!m)return null;
+  let svg=m[0].replace(/style="--d:[^"]*"/g,'').replace(/var\(--ac\)/g,ac).replace(/var\(--fg\)/g,'#eef2f8').replace(/var\(--bg2\)/g,'#161b22').replace(/var\(--bg3\)/g,'#0b0d10').replace(/var\(--mu\)/g,'#8b98a5').replace(/var\(--up\)/g,'#00ba7c').replace(/var\(--dn\)/g,'#f4212e');
+  if(!/xmlns=/.test(svg))svg=svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ');
+  if(!/width=/.test(svg))svg=svg.replace('<svg ','<svg width="900" height="500" ');
+  const url='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  return await new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=url});
+ }catch(e){return null}
+}
+async function buildShareBlob(p){if(!p)return null;prep(p);const C=document.createElement('canvas');C.width=1080;C.height=1350;const g=C.getContext('2d');if(!g)return null;
+ const t=TOP[p._k]||TOP.news,ac=p._tl?'#b69cff':t.ac;
+ const ff=getComputedStyle(document.body).fontFamily||'system-ui,sans-serif',FR="'DR Fraunces',Georgia,serif",DV="'DR Devanagari','Noto Serif Devanagari',serif";
+ try{await Promise.all([document.fonts.load(`700 58px ${FR}`),document.fonts.load(`500 44px ${DV}`,'सू'),document.fonts.load(`700 24px 'DR Space Grotesk'`)])}catch(e){}try{await document.fonts.ready}catch(e){}
+ g.fillStyle='#0a0c10';g.fillRect(0,0,1080,1350);const gr=g.createRadialGradient(940,120,0,940,120,780);gr.addColorStop(0,ac+'40');gr.addColorStop(1,ac+'00');g.fillStyle=gr;g.fillRect(0,0,1080,1350);
+ g.fillStyle=ac;g.fillRect(88,88,64,8);
+ const lab=(p._k=='lessons'?subjOf(p):p._tl?'Timeless':t.n)||'Sutras';g.font=`800 28px ${ff}`;g.fillText(String(lab).toUpperCase(),88,148);
+ /* card picture drawn cleanly on the share card */
+ const artImg=await svgToImg(p,ac);let y=210;
+ if(artImg){const px=88,pw=904,ph=460;g.save();g.beginPath();if(g.roundRect)g.roundRect(px,y,pw,ph,24);else g.rect(px,y,pw,ph);g.clip();g.fillStyle='#0b0d10';g.fillRect(px,y,pw,ph);g.drawImage(artImg,px,y,pw,ph);g.restore();g.strokeStyle='#2f3336';g.lineWidth=2;g.beginPath();if(g.roundRect)g.roundRect(px,y,pw,ph,24);else g.rect(px,y,pw,ph);g.stroke();y+=ph+56}
+ else y=260;
+ /* one-line idea (take or hook, falling back to title/lines) */
+ const idea=unmk(p.take||p.hook||(p.lines&&p.lines.length?p.lines.join(' / '):p.t||''));
+ g.fillStyle='#eef2f8';g.font=`700 54px ${FR}`;for(const l of wrapTxt(g,idea,904,4)){g.fillText(l,88,y);y+=68}
+ if(p.t&&unmk(p.t)!==idea&&y<1090){y+=22;g.fillStyle='#9aa5b1';g.font=`600 32px ${ff}`;for(const l of wrapTxt(g,unmk(p.t),904,2)){g.fillText(l,88,y);y+=42}}
+ if(p.tp=='veda'&&p.vr&&(p.vr.dv||[]).length&&y<1080){y+=24;g.fillStyle='#ffd9a3';g.font=`500 38px ${DV}`;for(const l of p.vr.dv.slice(0,2)){g.fillText(l,88,y);y+=54}}
+ g.fillStyle='#2f3336';g.fillRect(88,1208,904,2);
+ const link=(location.host+location.pathname).replace(/\/$/,'')+'#p='+encodeURIComponent(p.id||'');
+ const shortLink=link.length>46?(location.host+location.pathname).replace(/\/$/,''):link;
+ g.font=`500 26px ${ff}`;const hw=Math.min(720,g.measureText(shortLink).width+40);
+ g.strokeStyle='#3a3f44';g.lineWidth=2;g.beginPath();if(g.roundRect)g.roundRect(88,1232,hw,50,25);else g.rect(88,1232,hw,50);g.stroke();g.fillStyle='#aab4be';g.fillText(shortLink,108,1266);
+ g.fillStyle='#eef2f8';g.font=`700 28px ${ff}`;g.textAlign='right';g.fillText('Sutras',916,1266);
+ g.fillStyle=ac;g.font=`600 54px ${DV}`;g.fillText('सू',992,1274);g.textAlign='left';
+ let blob=await new Promise(r=>C.toBlob(r,'image/png')),ext='png';
+ if(!blob||blob.size>=295*1024){blob=await new Promise(r=>C.toBlob(r,'image/jpeg',0.84));ext='jpg'}
+ if(blob&&blob.size>=295*1024){blob=await new Promise(r=>C.toBlob(r,'image/jpeg',0.72));ext='jpg'}
+ if(!blob)return null;
+ const url=location.origin+location.pathname+'#p='+encodeURIComponent(p.id);
+ const file=new File([blob],'sutras-'+(p.key||'card')+'.'+ext,{type:blob.type});
+ return {blob,file,url,width:C.width,height:C.height,size:blob.size,type:blob.type}}
+async function sharePic(p){const res=await buildShareBlob(p);if(!res){if(typeof share=='function')return share(p);toast('Couldn’t draw the picture');return}
+ try{if(navigator.canShare&&navigator.canShare({files:[res.file]})){await navigator.share({files:[res.file],title:unmk(p.t||''),text:res.url});return}}catch(e){if(e&&e.name=='AbortError')return}
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(res.blob);a.download=res.file.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast('Picture saved to your downloads')}catch(e){if(typeof share=='function')share(p)}}
 {const _o=mshOpen;mshOpen=function(p,from){_o(p,from);const s=msh.querySelector('[data-mo="share"]');if(s&&!msh.querySelector('[data-mo="pic"]'))s.insertAdjacentHTML('afterend',mshRow('pic','image','Share as a picture','A clean image of this card, with a link back'))}}
 msh.addEventListener('click',e=>{const b=e.target.closest('[data-mo="pic"]');if(!b)return;e.stopImmediatePropagation();const p=mshP;mshClose();if(p)setTimeout(()=>sharePic(p),60)},true);

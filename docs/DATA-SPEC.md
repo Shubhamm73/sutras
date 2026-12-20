@@ -1958,6 +1958,24 @@ reads about 135 words a minute plus a short pause between parts (16 Dec: 573 wor
   first questions from due `rev` cards, cards seen 1/3/7/21 days ago and saved `dr_words`. Skippable for the day.
 - **End-of-day check (N7, app only):** on `A good place to stop`, up to 3 Guess first questions from cards read today
   before `One line to carry` and `Tomorrow`; answering updates quiet `dr_learn_days` shown only inside You.
+- **Story so far (`fu`, N4, `FU_FROM = 2026-12-21`, checked):** follow-ups point to an earlier day (`fu.d < date`); the
+  app walks up to 7 earlier parts (`fu` plus earlier `go` links fallback) as a tappable strip on card and story top.
+- **Words I learned (`gloss`, N5, required from 2026-12-21, `GLOSS_FROM`, checked):** list of up to 6
+  `[term, meaning, example]` triples (max 40/120/140 chars), required for every non-numeric `*marked term*` in `b`/`rl`.
+  Tapping an underlined term opens its gloss peek with `Keep word` (`dr_words`, synced in `ACK` as `ids`), listed in
+  You Overview and fed into Daily recall (N3).
+- **Make a call (`call`, N6, required from 2026-12-21, `CALL_FROM`, checked):** top-level
+  `{q (neutral question ending with ?), by (YYYY-MM-DD, 1–90 days ahead), key (today news/markets card key), optional res: [{d, key, outcome: yes|no, note}]}`.
+  Picks live in `dr_calls` (synced in `ACK` as `ids`).
+- **Why this matters to you (`you`, N8, required from 2026-12-21, `YOU_FROM`, checked):** on every `news` and `markets`
+  card, 5 to 25 words naming a concrete India daily-life impact (prices, fuel, rupee, EMI, jobs, taxes, bills, Nifty,
+  etc.), banning vague filler. Shown under the story's opening.
+- **How it works in 4 frames (`frames`, N9, required on `tp == 'how'` from 2026-12-21, `FRAMES_FROM`, checked):** exactly
+  4 distinct captions (14 to 100 chars each). Draws an interactive 4-frame line-art explainer (still under Calm motion,
+  never duplicating steps).
+- **Share the takeaway (N10, app only):** Share renders a `1080x1350` image card with the one-line idea (`take`/`hook`),
+  vector card picture, Sutras/`सू` mark, and `#p=` link back, encoded PNG or JPEG guaranteed under 300 KB.
+
 
 
 
