@@ -215,6 +215,13 @@ devices), a meme has no `xp` (why it spread, where it comes from, a page on its 
 (why it is true underneath, a primary page) (DATA-SPEC 3.12). What it cannot judge: whether a poem's reading is apt or a
 meme's origin true; the writer checks each against the page.
 
+## 4o. Once only, links with proof (from 21 Dec) **[checked]**
+- An idea already in the library or taught on an earlier day is never taught again, under any key or headline.
+- A link from a story to an idea quotes the story's own sentence where the idea happens (`ev`); no sentence, no link.
+  The checker proves the quote is real; whether it truly shows the idea is the writer's judgment, and the quote makes
+  a forced link plain to anyone reviewing.
+- The Expert table adds figures; it never repeats a year or an amount the Expert words already say.
+
 ## 4n. No garbage: tables, repeats, pictures, quizzes, links (from 20 Dec) **[checked]**
 - A table says each thing once and compares side by side (`cols`), never the same rows for two things back to back.
 - b, the expert telling and every part of the expert layer say different things.

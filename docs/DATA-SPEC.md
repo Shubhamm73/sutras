@@ -54,7 +54,7 @@ A past day's file is never deleted or overwritten by the daily run. Plain text o
 | `ty` | lettering style, optional — section 5 |
 | `art` | picture plan — section 6. Required on news, markets and poems. Optional on World now (it draws its own panel) and lessons (chalkboard fallback) |
 | `prop` | the story's subject, drawn small on its section pages: one of `oil chip coins bank capitol parl factory ship blast storm tree globe dish house wheat car`, or `flags:xx` / `flags:xx,yy` (2 flags max) |
-| `links` | `[{to, r <90, an:1 if it is our analysis}]`; every `to` is a key in this day; each news card links to at least one card |
+| `links` | `[{to, r <90, an:1 if it is our analysis, ev: on a story-to-idea link from 21 Dec, the story's own words where the idea happens (3.21)}]`; every `to` is a key in this day; each news card links to at least one card |
 | `s` | sources `[[name, https url], ...]` from pages actually read that day |
 | `go` | from 19 Dec, checked (section 3.1): 2 or 3 onward ideas `[{to, w}]`; `to` a key today, on an earlier day or of a built-in lesson, at least one beyond today; `w` 20 to 80 characters, what the reader finds there |
 | `rl` | from 19 Dec, checked (section 3.3): on news, markets, world, lessons and timeless cards, `{s, x}`: `b` told simply and told in expert depth |
@@ -528,6 +528,18 @@ hi and now between them. The story's page draws them on one line, today marked. 
 exactly; the card hides that figure until the reader picks (no points, nothing kept but that it was answered). On a
 fact the right option appears in `t`. A steps picture (`v.k` steps) needs nothing new: its story page lets the reader
 walk it one step at a time.
+
+### 3.21 Once only, links with proof (from 21 Dec, checked: ONCE_FROM)
+Shubham, 19 Dec: "it should never repeat ever again." Found in the first edition written alone (20 Dec).
+- No card takes a key that `lib/timeless.json` has, a headline that nearly matches a library card's, and no lesson or
+  timeless card takes a key that contains every word of a library or earlier key (`word-salary-salt` retells
+  `word-salary`). An idea already taught is taken, whatever the key.
+- A link from a news, markets or world card to a lesson or timeless card of the day carries `ev`: 30 to 220
+  characters, 6 words or more, found word for word (ignoring *stars*, case and curly quotes) in that story's `b`, `rl`
+  or `xp.how`/`xp.past`. It is the sentence where the idea happens. No such sentence, no link. The app does not show
+  `ev`; it is the proof a reviewer reads.
+- `xp.data` never repeats a figure (3 or more digits, a decimal or a %) that `rl.x`, `xp.how`, `xp.past` or `xp.unk`
+  gives; the edition's own year does not count. Each fact in one place, on the Expert screen as everywhere.
 
 ### 3.20 No garbage (from 20 Dec, checked: QUALITY_FROM)
 Shubham, 19 Dec: "I don't want garbage in my Sutras app ... make sure it never happens again."
