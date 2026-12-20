@@ -335,3 +335,14 @@ Audit of main 0141b0a (sutras-audit in the project folder). Each finding checked
 ## Back like a phone app (19 Dec: "swiping is making the whole app come out ... rather than going to the back screen")
 - [x] C1. Back (Android's gesture, the browser's Back, an iOS edge swipe when installed) closes the top layer: a story, a picture, search, the ⋯ menu, the idea peek, the briefing player, story mode, the install guide. A tab or a shelf takes a step, so Back from a shelf returns to Explore and Back from any tab returns to For you. Only For you with nothing open leaves the app. Tested in Android and iPhone emulation and on a laptop browser.
 - [ ] C2. Not tested on his S23 or a real iPhone: the real back gesture and the installed iOS edge swipe.
+
+## 25 upgrades (20 Dec 2026, owner-approved)
+- [x] R0. Standing rules recorded: no notifications ever, no single-card read-aloud, Today = 12 new + up to 3 review cards.
+- [x] R1–R2, R4, R15. Finite 12+3 Today (`today`, `TODAY_FROM`), max 3 review/carried cards under "Back for review" (no count), zero unread counts/rings, World now folded into News.
+- [x] R5. Feed holds still: deterministic daily shuffle, bounded preload, no post-paint redraws or timers.
+- [x] R3, R6–R10. Hook first (`HOOK_FROM`), story words on first screen (compact level switch, capped hero media, no duplicate steps), 6 varied looks (`look`, `ba`), picture+`see` on every lesson/timeless (`PIC_ALL_FROM`), unified Guess first (`GUESS_FROM`), one `mkCard` design everywhere.
+- [x] R11–R14. You opens on "What you understand", full light mode (`>= 4.5:1` contrast on pictures/charts/overlays), 5-index Markets now (`MKT_FROM`) + left Today outline, fixed Sunday card with topic names only + 3 ideas + 3 recall questions.
+- [x] N1–N3, N7. Morning stories (`stl`, `STORIES_FROM`), One thing to understand today (`one`, `ONE_FROM`), single Daily recall surface, End-of-day check on "A good place to stop".
+- [x] N4–N6, N8–N10. Story so far strip (`FU_FROM`), Words I learned (`gloss`, `GLOSS_FROM`), Make a call (`call`, `CALL_FROM`), Why this matters to you (`you`, `YOU_FROM`), 4-frame interactive explainer (`frames`, `FRAMES_FROM`), Share the takeaway (`1080x1350`, `< 300 KB`).
+- [ ] Real hardware checks by owner: Safari on MacBook, Chrome on Mac at 120 Hz, and Chrome on Samsung S23 Ultra (Android).
+

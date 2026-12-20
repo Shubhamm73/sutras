@@ -523,6 +523,26 @@ varied places; every link names how the story shows the idea.
 lib/timeless.json before you write a lesson or timeless card, and pick only ideas that are in neither; give every
 story-to-idea link its "ev", the story's own sentence copied exactly where the idea happens, or drop the link; read
 each Expert table against rl.x and xp and take out any figure the words already give.
+5m. 20 Dec 2026 upgrades (DATA-SPEC section 8, QUALITY-RULES section 13), from 21 Dec:
+- today (TODAY_FROM): list exactly 12 unique picks for For you: 3 news/world keys, 1 markets key, 4 lessons keys (1 money,
+  1 science, 1 mind, 1 wis or veda), 1 poem key (or the other of wis/veda), 1 timeless key, 1 wow:0|1, 1 meme key.
+- hook (HOOK_FROM): 8 to 18 concrete words on every news, markets, world, lesson and timeless card; no wire openers
+  ("An international", "The Union", "According to", "Officials said", "In a statement", "Authorities").
+- Picture on every lesson & timeless card (PIC_ALL_FROM): ph or a valid v chart, plus a teaching see line of 6+ words.
+- Guess first (GUESS_FROM): 2 to 3 choices on lesson q.o (one right); add o (2 to 3 choices) and i (right index) on every
+  timeless ask card.
+- Optional look (pic|num|q|quote|steps|ba) and ba ({b:[l,t],a:[l,t]}) to vary adjacent card looks.
+- mkt (MKT_FROM): top-level list of 5 verified index rows {l, v, ch} covering Sensex, Nifty 50, Gold, Brent and USD/INR.
+- one (ONE_FROM): top-level {t, b (10 to 60 words), see (20 to 120 chars), from (today card key), optional v}.
+- stl (STORIES_FROM): 4 to 12 plain words on at least 8 cards a day for the Morning stories frames.
+- fu (FU_FROM): follow-ups point strictly earlier (fu.d < date) for the Story so far strip.
+- gloss (GLOSS_FROM): [term, meaning, example] triples (max 40/120/140 chars, up to 6 per card) for every non-numeric
+  *marked term* in b or rl.
+- call (CALL_FROM): top-level neutral prediction {q (15 to 140 chars ending with ?), by (YYYY-MM-DD, 1 to 90 days
+  ahead), key (today news/markets card key), optional res: [{d, key, outcome: yes|no, note}]}.
+- you (YOU_FROM): on every news and markets card, 5 to 25 words naming a concrete India daily-life impact (prices, fuel,
+  rupee, EMI, jobs, taxes, bills, Nifty, etc.); no vague filler ("could impact markets", "may affect investors", etc.).
+- frames (FRAMES_FROM): on every how lesson or timeless card (tp == "how"), 4 distinct 14 to 100 char step captions.
 5d. Wait, what? (DATA-SPEC 3.9), from 20 Dec: wow [{t, why, s: ["Source", "https://..."], k}] with 1 or 2 facts: t 60 to 220 characters, why 40 to 240, each from its own page read today, k only when it belongs to a card of the day, and no figure a card already gives.
 6. The listen script (DATA-SPEC section 12), the spoken briefing: 5 to 6 minutes when read, which is about 650 to 760 words of say in all (the voice reads about 135 words a minute). Hinglish, Hindi in Devanagari with English words in Roman letters, chapters in order, every figure taken from the card it reads. Give each news story 2 to 4 sentences, markets about a minute, one takeaway for each of the 5 lessons the briefing covers (see "Spoken briefing" in the rule list), the poem's lines and what they mean, and the verse's meaning and how to use it today. The checker rejects a script that would run under about 5 minutes or over about 6; it estimates the time from the word count and the number of parts, so its verdict is the one that counts, and a plain word count of 650 to 760 keeps you safely inside it.
 7. date is today, updated is now in IST with +05:30, note is one line under 200 characters.

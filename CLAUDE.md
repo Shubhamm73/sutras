@@ -80,6 +80,10 @@ Where things live
 - Once only (DATA-SPEC 3.21, from 21 Dec): check_once (ONCE_FROM) refuses a card whose key or idea is already in
   lib/timeless.json or on an earlier day, and a story-to-idea link without ev, the story's own words copied exactly, and an Expert table that repeats
   a figure of rl.x or xp (table_echo).
+- 25 upgrades of 20 Dec 2026 (DATA-SPEC section 8, QUALITY-RULES section 13, from 21 Dec): Morning stories & One thing
+  today (src/js/24yv-stories.js, src/css/30u-stories.css), Daily recall (src/js/24yy-recall.js), Make a call
+  (src/js/24yw-call.js, src/css/30v-call.css), Words I learned & 4-frame explainer (src/js/24yx-words.js). Finite 12+3
+  Today, 5-index Markets now + left Today outline, Guess first, full light mode, and <300 KB share-card images.
 - scripts/check_day.py is one module: a new helper never reuses a name already defined in it (grep "^def name" first).
   A second def silently replaces the first for every rule that uses it (20 Dec: a new _plain broke the reading-level
   rules; 19 Dec: a new _words broke check_insight).
@@ -124,7 +128,7 @@ Where things live
 
 New rules and their start dates
 - A rule that makes days stricter starts on a date: a constant in scripts/check_day.py (DEEP, SOFT_FROM,
-  LISTEN_FROM, BRIEF_LESSONS_FROM, SNAP_FROM, XCHECK_FROM, INSIGHT_FROM, GATE_FROM, PICTURE_FROM, GO_FROM, TIMELESS_FROM, RL_FROM, WOW_FROM, LOOKS_FROM, BIG_FROM, LEVELS_FROM, MEMES_FROM, SCI_FROM, PHOTO_FROM, XP_ALL_FROM, SIGNAL_FROM, QUALITY_FROM, ONCE_FROM) that the check compares with the day's
+  LISTEN_FROM, BRIEF_LESSONS_FROM, SNAP_FROM, XCHECK_FROM, INSIGHT_FROM, GATE_FROM, PICTURE_FROM, GO_FROM, TIMELESS_FROM, RL_FROM, WOW_FROM, LOOKS_FROM, BIG_FROM, LEVELS_FROM, MEMES_FROM, SCI_FROM, PHOTO_FROM, XP_ALL_FROM, SIGNAL_FROM, QUALITY_FROM, ONCE_FROM, TODAY_FROM, HOOK_FROM, PIC_ALL_FROM, GUESS_FROM, MKT_FROM, ONE_FROM, STORIES_FROM, FU_FROM, GLOSS_FROM, CALL_FROM, YOU_FROM, FRAMES_FROM) that the check compares with the day's
   date, and the same date in the rules files ("from 18 Dec"). Published days were made before the rule, so
   without a start date they would all fail check_day.py --all, and Checks on main would go red. Set the start to
   the first day not yet published (normally tomorrow in India, or today if today's edition is not out yet), never
