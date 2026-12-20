@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: npm i --no-save --no-audit --no-fund playwright-core
-      - run: mkdir -p /tmp/shots/expert && (timeout 2400 node scripts/expert_check.mjs --day 2026-12-20 --full --out /tmp/shots/expert 2>&1 | tee /tmp/shots/expert/log.txt) || true
+      - run: mkdir -p /tmp/shots/expert && (timeout 2400 node scripts/expert_check.mjs --day 2026-12-19 --day 2026-12-20 --out /tmp/shots/expert 2>&1 | tee /tmp/shots/expert/log.txt) || true
       - name: Commit the shots to this branch
         run: |
           L=$(cat _audit/label 2>/dev/null || echo run)
