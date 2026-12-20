@@ -1,13 +1,14 @@
 name: Checks
 # Runs on every push to main and on demand: AGENTS.md and CLAUDE.md match, the build is current, the vocabulary list is current,
-# every day file passes the day checker, the timeless library passes its checker, and every card renders cleanly in Chrome at phone and laptop size.
+# every day file passes the day checker, the timeless library passes its checker, and the newest edition, any changed day and
+# one fixed sample day render cleanly in Chrome at phone and laptop size and show their whole Expert layer.
 on:
   push:
     branches: [main]
   workflow_dispatch:
     inputs:
       day:
-        description: Only this day (YYYY-MM-DD); empty means every day
+        description: Only these days (YYYY-MM-DD, space-separated); empty means the newest, any changed day and 19 Dec
         required: false
         default: ''
       size:
@@ -37,16 +38,35 @@ jobs:
         run: python3 scripts/check_day.py --all
       - name: The timeless library passes its checker
         run: python3 scripts/check_library.py
-      - name: Every card renders cleanly
+      - name: Pick the days to draw
+        # Shubham, 20 Dec: old editions do not change, so the browser checks draw only the newest edition, any day this
+        # push changed (a correction), and one fixed older day as a sample of every post type for app-wide changes.
+        # Every day still passes the day checker above. A day given by hand replaces all of this.
         env:
           DAY: ${{ github.event.inputs.day }}
+          BEFORE: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -n "$DAY" ]; then echo "DAYS=$DAY" >> "$GITHUB_ENV"; exit 0; fi
+          newest=$(ls data/day-*.json | sort | tail -1 | sed 's/.*day-\(.*\)\.json/\1/')
+          changed=""
+          if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
+            changed=$(gh api "repos/${{ github.repository }}/compare/$BEFORE...${{ github.sha }}" --jq '.files[].filename' 2>/dev/null \
+              | sed -n 's/^data\/day-\([0-9-]*\)\.json$/\1/p' || true)
+          fi
+          days=$(printf '%s\n' "$newest" $changed 2026-12-19 | sort -u | tr '\n' ' ')
+          echo "Drawing: $days"; echo "DAYS=$days" >> "$GITHUB_ENV"
+      - name: Every card renders cleanly
+        env:
           SIZE: ${{ github.event.inputs.size }}
         run: |
-          a=(); for d in $DAY; do a+=(--day "$d"); done
+          a=(); for d in $DAYS; do a+=(--day "$d"); done
           for z in $SIZE; do a+=(--size "$z"); done
           node scripts/render_check.mjs "${a[@]}" --out render-check
       - name: Expert shows its whole layer on every story
-        run: node scripts/expert_check.mjs --out render-check/expert
+        run: |
+          a=(); for d in $DAYS; do a+=(--day "$d"); done
+          node scripts/expert_check.mjs "${a[@]}" --out render-check/expert
       - name: Keep the screenshots
         if: always()
         uses: actions/upload-artifact@v4
