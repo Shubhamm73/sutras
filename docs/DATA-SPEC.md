@@ -615,7 +615,8 @@ App only (no new field):
   poems; Quizzes off drops Daily recall and Make a call. No list means everything. You, Settings, "Your interests".
 - **A new reader's For you (days 1 to 3):** no Back for review cards, no Daily recall, no "It's late" note on day 1;
   the first post is a news story with a photo (not a grim one when there is a choice), the Wait, what? fact above it,
-  and One thing after the third post. Cards carry only Read, Save and Share, with no Wander chips, no series line and
+  and One thing after the third post (after these moves, and the move of One thing's card for everyone, the pacing rule
+  and the quote rule apply again and the looks are chosen again). Cards carry only Read, Save and Share, with no Wander chips, no series line and
   no "The thread" box.
 - **The reading line (everyone):** a thin line along the bottom of the briefing row fills as today's posts are read.
   The end card says how many of today's posts were read ("You've read 3 of today's posts", in place of "N new today"), offers **Share today in 3** (a 1080x1920 picture of the first

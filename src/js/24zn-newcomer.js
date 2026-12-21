@@ -100,8 +100,9 @@ if(NW.on&&NW.day===1&&typeof calmOff!='undefined')calmOff=true;
   if(S&&S[-1]&&r.list.length>3){S[2]=[...S[-1],...(S[2]||[])];delete S[-1]}
   if(typeof HM!='undefined'&&HM.wowAt){const w=Object.values(HM.wowAt)[0];HM.wowAt={};if(w&&r.list[0])HM.wowAt[r.list[0].id]=w}
  }
- /* the looks were chosen for the order before these moves: choose them again so no two neighbours share one (R7) */
- if(typeof assignFeedLooks=='function')assignFeedLooks(r.list);
+ /* the moves above come after the pacing and the quote rule: apply both again (neither moves the first post), then choose
+    the looks again so no two neighbours share one (R7) */
+ nwRefit(r.list);
  /* the count on the briefing row follows what is really in the list */
  if(typeof TODAY_META!='undefined'){const nc=r.list.filter(p=>!CY.has(p.id)).length,rv=r.list.length-nc,nt=nc+(TODAY_META.wow||0)+(TODAY_META.meme||0);
   TODAY_META.newCards=nc;TODAY_META.rev=rv;TODAY_META.newTotal=nt;
@@ -110,6 +111,7 @@ if(NW.on&&NW.day===1&&typeof calmOff!='undefined')calmOff=true;
  r.head=r.head.replace(/(<section class="lcard[^>]*>)([\s\S]*?)(<\/section>)/,(m,a,b,c)=>a+b+pgBar(r.list)+c);
  return r}}
 
+function nwRefit(L){if(typeof paceList=='function')paceList(L);if(typeof quoteApart=='function')quoteApart(L);if(typeof assignFeedLooks=='function')assignFeedLooks(L)}
 /* ---- 8: today's reading line ---- */
 const pgCount=list=>{const L=(list||LIST).filter(p=>p&&!CY.has(p.id)&&!p._rev);return [L.filter(p=>rd[p.id]).length,L.length]};
 function pgBar(list){const [n,t]=pgCount(list);if(!t)return '';const w=Math.round(100*n/t);
@@ -148,7 +150,7 @@ dev.addEventListener('click',e=>{const gb=e.target.closest('[data-gf]');if(gb){c
 /* a challenge link: that card comes first on For you, under a line that says who asked */
 {const _c=compose;compose=function(){const r=_c.apply(this,arguments);if(!CHL||!r||state.f!=='all'||(typeof FF!='undefined'&&FF!=='all')||!Array.isArray(r.list))return r;
  const p=byId(CHL.id)||(typeof KN!='undefined'&&KN.get(CHL.id));if(!p||!qDataOf(p))return r;const pp=prep(p);
- r.list=[pp,...r.list.filter(x=>x.id!==pp.id)];CHLF=pp.id;if(typeof assignFeedLooks=='function')assignFeedLooks(r.list);return r}}
+ r.list=[pp,...r.list.filter(x=>x.id!==pp.id)];CHLF=pp.id;nwRefit(r.list);return r}}
 let CHLF=null;
 {const _p=post;post=function(p,i){const h=_p(p,i);if(!p||!CHL||p.id!==CHLF||state.f!=='all')return h;
  return `<div class="chhd" role="note">${aic('spark')}<span><b>A friend challenged you.</b> Make your guess, then see theirs.</span></div>`+h}}
