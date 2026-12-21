@@ -583,6 +583,49 @@ everything, only what you haven't read, or skips the news. On Saturdays and Sund
 science and nature, history and series after the first two news stories (24yhn-weekend.js). You, Settings, Export to
 Markdown saves notes, highlights, the kept verse and saved trails as one file. src/js/24ys-signal.js, 24yt-curious.js.
 
+### 3.22 New readers and word of mouth (the 21 Dec newcomer review; `en` and `one.from` checked from 22 Dec)
+Friends who opened Sutras on 20 Dec saw "For you" with no name or promise, a macroeconomics lesson three times on the
+first screen, fifteen kinds of card and labels only the owner knew, and closed it as "one more app". The owner chose
+all 14 changes with their defaults. Two touch the day file; the rest are app only (src/js/00n-newcomer.js,
+src/js/24zn-newcomer.js, src/css/30x-newcomer.css).
+Day file:
+- **`en` on every poem (from 22 Dec, `EN_FROM`, checked):** the poem's meaning in one plain English sentence, 8 to 30
+  words, no stars or line breaks, ending in `.`, `!` or `?`, never the Roman-script lines again. For you shows it under
+  the lines as "Meaning" (a day before 22 Dec shows the first sentence of `b` there instead).
+- **`one.from` is a story (from 22 Dec, `ONE_STORY_FROM`, checked):** One thing to understand today explains a
+  `news`, `world` or `markets` card, never a lesson (21 Dec: the trilemma lesson sat right under One thing about the
+  trilemma). The app also keeps the card that `from` names no higher than 7th on For you, for every day.
+App only (no new field):
+- **New reader:** a device with no Sutras data at all when it first opens the app. `dr_first` keeps the India date of
+  that open; days 1 to 3 are its new-reader days (`html.nw`). A device that already held Sutras data, and any test
+  browser (`navigator.webdriver`), is an existing reader, so the owner's view and the screen checks are as before.
+  `?fresh=1` shows the new reader's app in that tab only (sessionStorage `dr_peek`; `?fresh=0` ends it), saving
+  nothing on the device.
+- **Welcome screen (day 1, until a pick):** the mark, "Sutras", the promise "10 minutes a day that leave you sharper
+  about the world, then it stops.", one line on what is inside, and "Pick what you like": News (always), Markets &
+  money, Science & nature, Mind & wisdom, Verses & poems, Quizzes (News, Science & nature, Mind & wisdom and Quizzes
+  picked to begin with). Start, or "see today in 60 seconds" (Morning stories from frame 1). Back closes it as Start.
+- **Interests (`dr_int`, synced as a whole):** For you leaves out the cards of groups not picked: Markets & money is
+  markets and `micro macro money fin`; Science & nature is `phys chem envs mnat anim how math stat cs ml ai bio nature`;
+  Mind & wisdom is `psych pers game ethics philo grit hist big story words power wis`; Verses & poems is `veda` and
+  poems; Quizzes off drops Daily recall and Make a call. No list means everything. You, Settings, "Your interests".
+- **A new reader's For you (days 1 to 3):** no Back for review cards, no Daily recall, no "It's late" note on day 1;
+  the first post is a news story with a photo (not a grim one when there is a choice), the Wait, what? fact above it,
+  and One thing after the third post. Cards carry only Read, Save and Share, with no Wander chips, no series line and
+  no "The thread" box.
+- **The reading line (everyone):** a thin line along the bottom of the briefing row fills as today's posts are read.
+  The end card says "You read N of today's M posts", offers **Share today in 3** (a 1080x1920 picture of the first
+  news hook, the Wait, what? fact and One thing's title, under 300 KB) and, once 3 posts are read and the app is not
+  installed, "Add Sutras to your home screen" (the browser's own install, no permission prompt).
+- **After a guess (everyone):** "Challenge a friend" shares `?c=CARD&a=PICK`; the friend sees that card first under
+  "A friend challenged you", then which answer their friend picked. Once 10 readers have answered, "N% of M readers
+  got this right" shows above it.
+- **Counts with no names (everyone, once supabase/counts.sql is run; docs/ACCOUNTS.md):** per day, card and event,
+  one number: open, new1 to new3, welcome, tour, r3, r6, r9, all, end, t3, install, challenge, g0 to g2. Each at most
+  once a day per device; none from a test browser or `?fresh=1`. privacy.html says so.
+- **A shared link:** index.html carries og: and twitter: tags; the picture is data/og.png, drawn each publish by
+  scripts/og_image.py (import-day.yml) from the day's `one.t`, else the first news `hook`.
+
 ## 4. Fields by kind
 
 **News and markets**: `big` (news, from 20 Dec, required on every news card with `facts`: 40 to 120 characters, no digits, one plain sentence on what the first fact's figure counts, such as "The Senate's vote to override the veto, with only one senator on the president's side"; For you shows it under the figure when it draws the card's number big; never a 4-word run from `t` or `hook`), `when`, `hook` <110, `b` <380, `why` <260, `facts` (≤3 pairs, label ≤14, value ≤12),

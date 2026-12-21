@@ -116,6 +116,15 @@ jobs:
         if: steps.go.outputs.go == 'yes'
         run: python3 scripts/import_day.py /tmp/incoming.json ${{ steps.day.outputs.redo == 'yes' && '--redo' || '' }}
 
+      - name: Draw the picture a shared link shows
+        # DATA-SPEC 3.22: data/og.png carries the day's idea for WhatsApp and other link previews. No AI, no key.
+        # A failure here never holds the day back: the previous picture simply stays.
+        if: steps.go.outputs.go == 'yes'
+        continue-on-error: true
+        run: |
+          python3 -m pip install -q pillow fonttools brotli
+          python3 scripts/og_image.py data/latest.json data/og.png
+
       - name: Every card of the day renders cleanly
         # pushed days only: whoever pushed can fix the file and push again. The Drive backup keeps checker-only.
         # A push whose message has [inbox dry run] runs this on that day even if it is already published, and publishes nothing.

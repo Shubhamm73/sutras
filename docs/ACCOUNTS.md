@@ -30,3 +30,14 @@ If sign-in stops working
 - Only some people can sign in: the Google app is still in Testing; Publish app (step 2).
 - Sync says it can't reach your account: the table or its rules are missing; run step 4 again.
 Signed-out reading is never affected: the app keeps everything on the device first and syncs on top.
+
+Counts with no names (from 21 Dec 2026; DATA-SPEC 3.22)
+The app counts, per day, a few events with no name, account or device number: opens, how many of the day's posts
+were read, the end card reached, shares of Today in 3 and challenges, and the answer letter picked on a guess. They
+show "62% of readers got this right" under a guess once 10 readers have answered, and tell the owner where new
+readers stop. Setting it up is one step, on the same Supabase project as sign-in:
+6. Supabase, SQL Editor: run supabase/counts.sql (safe to run again). Nothing else changes: the app finds the two
+   functions by itself within a day.
+Until step 6 is done the app gets "not found", waits a day before asking again, and shows no counts. To read the
+counts: the last query at the bottom of supabase/counts.sql, in the SQL Editor. To stop them: drop the two functions
+(drop function public.sutras_bump(date, text, text); drop function public.sutras_tally_get(text);).

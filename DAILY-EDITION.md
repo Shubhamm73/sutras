@@ -324,7 +324,8 @@ Sections
   invented or misquoted; respectful, not preachy, no claims that a text proves modern science.
 - Poems in Roman script (Hindi and Urdu in English letters) with word notes, original ("Original for Sutras") or
   truly public domain with the poet and years. Never copyrighted lines. Never glorify despair, self-harm or giving
-  up; a sad poem ends on reflection, dignity or a small way forward.
+  up; a sad poem ends on reflection, dignity or a small way forward. From 22 Dec every poem has en: its meaning in one
+  plain English sentence of 8 to 30 words (DATA-SPEC 3.22), shown under the lines for readers who don't read Hindi.
 - Timeless cards, from 19 Dec (DATA-SPEC 3.2, QUALITY-RULES 4c): 7 to 10 short cards in `timeless` that will still
   be worth reading in ten years: history (hist), how things work (how), big ideas (big), true stories (story),
   nature (nature) and words (words, where a word comes from). At least 4 of the 6 topics, never two of one topic
@@ -501,13 +502,13 @@ Write the whole day to a working file outside the repository first (for example 
 2. Every card: a key never used before, a headline with no numbers, sources from pages read today, 1 or 2 key words in b marked with stars, a picture planned from the story's own facts with its see sentence (every lesson with its diagram v; see "A picture that says something"), lettering and motion that fit its tone, links between related cards, and go: 2 or 3 onward ideas, at least one beyond today (see "Wander on"). One fact lives in one place on a card.
 3. Tone is honest. Deaths and disasters are grim, quiet and respectful, and show the response, never the hurt. No cheerful scenes, skies, poses or motions on grim or tense cards.
 4. Lessons: one idea each, never taught before (check python3 scripts/check_day.py --ideas), tied to today's news when there is an honest link. Every lesson has all its parts, full but brisk: hook, b, dt.d (how it works, with 3 or 4 steps), dt.e (a real example), dt.m (watch out), dt.w (in your life), take, try, a quiz with one clearly right answer, idea and an https source. Economics (macro), Finance (fin, with fs, turning sides) and one Wisdom card (wis, with wk, amp and one short quote in qt) every day, as in the list above and DATA-SPEC 11.4, 11.7 and 11.8. A chart with four boxes (quad) has a short label, one big word and a short caption in each box.
-5. Poems in Roman script (Hindi and Urdu in English letters) with word notes; a sad poem ends on reflection, dignity or a small way forward.
+5. Poems in Roman script (Hindi and Urdu in English letters) with word notes; a sad poem ends on reflection, dignity or a small way forward. From 22 Dec each poem has en: what it means, in one plain English sentence of 8 to 30 words, not the lines again (DATA-SPEC 3.22).
 5a. Timeless cards (DATA-SPEC 3.2): key, tp, sh, t, hook, b with one *key phrase*, take, see, 1 to 3 sources, go and rl; ask {q, a} on at least two and v (a chart that shows the idea: steps or quad when it has no numbers) on every card, from 20 Dec. No other field, no digits in t or see.
 5b. Reading levels (DATA-SPEC 3.3): write rl {s, x} for every news, markets, world, lessons and timeless card once its b is final: s simple (100 to 320 characters, at most 40 longer than b, about 12 words a sentence), x expert (220 to 600, at least 40 longer than b). Write them last, after the card's other parts, so they repeat nothing that already sits there.
 5c. Both sides (DATA-SPEC 3.5): on 1 or 2 news or world cards write sides {q, yes: {l, pts: [2]}, no: {l, pts: [2]}}: q 30 to 140 characters ending in ?, labels 3 to 28 characters, points 40 to 170 characters, no figures or stars, sides about equal in length. At least one lesson a day is a series part and carries arc (DATA-SPEC 3.6, from 20 Dec). Where a card plainly touches money, tech, business, health, exams, home or travel, add mine {area: one line} (DATA-SPEC 3.8); at least 2 news, world or markets cards a day carry it from 20 Dec, so pick the stories where the link is plain.
 5e. Memes (DATA-SPEC 3.11), from 20 Dec: memes [{key, t, k, m, w, h, by, s: ["Site", "https://the post"], why, alt}] with 3 to 6 of them: t 12 to 90 characters in our words, k pic, gif or clip, m on the original host, w and h in pixels, by the maker, why 40 to 200, alt 20 to 160, from at least 2 sites and 2 kinds, none shown before.
 5f. Expert layer and full story (DATA-SPEC 3.12), from 20 Dec: on every news, markets, world and lessons card write xp {how, data: {cap, rows, s}, past, unk, terms, src} from pages you read today (research the mechanism, a table of context figures, the history and what is uncertain while you research the story, STEP 3), keep rl.s at most 80% of b, and on every news, markets and world story set full to the one page in s that tells the whole story.
-5g. Photos (DATA-SPEC 3.13): on every news card from 20 Dec, and on world, markets, timeless and the six topics of 19 Dec only where a photo truly shows what the card is about, write ph {u, w, h, by, lic, pg, alt}: u the photo file at 320 to 1280 pixels wide on Commons, Unsplash, Pexels or NASA images, pg its own page, by and lic as that page states them, alt 20 to 160 characters on what it shows. Never one an earlier day used.
+5g. Photos (DATA-SPEC 3.13; from 22 Dec the event, the people or the exact place it names before any generic venue, QUALITY-RULES 4l): on every news card from 20 Dec, and on world, markets, timeless and the six topics of 19 Dec only where a photo truly shows what the card is about, write ph {u, w, h, by, lic, pg, alt}: u the photo file at 320 to 1280 pixels wide on Commons, Unsplash, Pexels or NASA images, pg its own page, by and lic as that page states them, alt 20 to 160 characters on what it shows. Never one an earlier day used.
 5h. The six topics of 19 Dec (DATA-SPEC 4.1): one lesson each of phys, chem, envs, mnat, anim and grit, every part as for any lesson, a source page, headline and real example no earlier day used.
 5i. Expert on every post (DATA-SPEC 3.12), from 20 Dec: xp on every timeless card (the full layer, as for a lesson);
 on every poem rl {s, x} and xp {how, past, terms, unk and src where you have them}; on every meme xp {how, past, src};
@@ -535,6 +536,9 @@ each Expert table against rl.x and xp and take out any figure the words already 
 - Optional look (pic|num|q|quote|steps|ba) and ba ({b:[l,t],a:[l,t]}) to vary adjacent card looks.
 - mkt (MKT_FROM): top-level list of 5 verified index rows {l, v, ch} covering Sensex, Nifty 50, Gold, Brent and USD/INR.
 - one (ONE_FROM): top-level {t, b (10 to 60 words), see (20 to 120 chars), from (today card key), optional v}.
+  From 22 Dec (ONE_STORY_FROM) from names a news, world or markets card: One thing is the idea that makes one of
+  today's stories make sense, never a re-run of a lesson in Today. Keep t under 70 characters and worth a tap: it is
+  also the picture a shared link shows (data/og.png) and a line of Share today in 3 (DATA-SPEC 3.22).
 - stl (STORIES_FROM): 4 to 12 plain words on at least 8 cards a day for the Morning stories frames.
 - fu (FU_FROM): follow-ups point strictly earlier (fu.d < date) for the Story so far strip.
 - gloss (GLOSS_FROM): [term, meaning, example] triples (max 40/120/140 chars, up to 6 per card) for every non-numeric
@@ -547,6 +551,9 @@ each Expert table against rl.x and xp and take out any figure the words already 
 - How For you shows the day (app, nothing to write): only the briefing row and the Morning stories strip sit above the
   first card; one is the first card; the Sunday card, Daily recall and Make a call stand between later cards (DATA-SPEC
   3.4). So the first card of today must be worth the reader's first glance: one's t and b are plain, short and concrete.
+  A new reader (their first 3 days, DATA-SPEC 3.22) sees the Wait, what? fact first, then a news story with a photo,
+  and One thing after the third post: so the first wow fact is the day's best true surprise, and at least one news
+  story that is not grim has a photo of its own subject.
 - A correction or redo of a day already live: scripts/import_day.py gives it a later updated by itself, so phones that
   opened the earlier copy pick up the new one; never set updated back to the old time.
 5d. Wait, what? (DATA-SPEC 3.9), from 20 Dec: wow [{t, why, s: ["Source", "https://..."], k}] with 1 or 2 facts: t 60 to 220 characters, why 40 to 240, each from its own page read today, k only when it belongs to a card of the day, and no figure a card already gives.

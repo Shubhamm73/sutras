@@ -361,3 +361,21 @@ Found by the cross-check of the 25 upgrades on the live app (phone size, Sunday 
 - [x] F10. A story's words now come before its diagram (headline, photo, words, then the diagram).
 - [x] F11. The nine upgrades not checked in the cross-check, checked in the app: no unread counts (R4), one card design in Explore (R10), You opens on What you understand (R11), Markets now with five index rows and Today's outline on a laptop (R13), no World now tile (R15), underlined words open their gloss (N5), the 4-frame explainer on a how card (N9), Share as a picture (N10); light mode (R12) by Theme shots.
 - [x] F12. (his ask, 20 Dec night, before going live) On tablet and laptop the left side menu stays where it is while the feed scrolls, so any option is one tap away from deep in the feed. 19-x-look.css had set it back to position:relative; it is sticky again (src/css/30w-top.css), and a menu taller than the screen scrolls inside itself. feel_check scrolls the feed at tablet landscape and laptop and fails when the menu moves.
+
+## Newcomer round (his ask, 21 Dec: friends saw "one more app"; all 14 changes, all defaults; DATA-SPEC 3.22)
+Built in src/js/00n-newcomer.js, src/js/24zn-newcomer.js and src/css/30x-newcomer.css. Look at it as a new reader with
+?fresh=1 (that tab only). Real phones, Safari and 120 Hz are Shubham's checks.
+- [x] 1. Welcome screen on the first open: the name, the promise, pick what you like, Start or the 60-second tour.
+- [x] 2. Link previews: og and twitter tags; data/og.png drawn each publish by scripts/og_image.py (no AI, no key).
+- [x] 3. One idea once: One thing explains a news, world or markets story from 22 Dec (ONE_STORY_FROM); its card sits 7th or later.
+- [x] 4. A new reader's first 3 days: no Back for review, Daily recall, series line or first-night note.
+- [x] 5. A new reader's For you opens on the Wait, what? fact and a news story with a photo; One thing after post 3.
+- [x] 6. A new reader's cards: Read, Save and Share only; no Wander chips, no The thread box.
+- [x] 7. Interests decide For you (dr_int, You, Settings); every poem shows its meaning (en from 22 Dec, EN_FROM).
+- [x] 8. The reading line on the briefing row; the end card says how many of today's posts were read.
+- [x] 9. Challenge a friend after a guess; how readers answered once the counts are set up.
+- [x] 10. Share today in 3 (1080x1920, under 300 KB) on the end card.
+- [x] 11. Photos show the story's own subject before a generic venue (QUALITY-RULES 4l, the morning review).
+- [x] 12. Add Sutras to your home screen on the end card, once 3 posts are read and it isn't installed.
+- [x] 13. Today in 60 seconds from the welcome screen opens Morning stories at its first frame.
+- [ ] 14. Counts with no names: code is in; waits for Shubham to run supabase/counts.sql (docs/ACCOUNTS.md step 6).
