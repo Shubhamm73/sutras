@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Sutras has moved</title>
+<meta name="description" content="10 minutes a day that leave you sharper about the world, then it stops.">
+<meta property="og:title" content="Sutras">
+<meta property="og:description" content="10 minutes a day that leave you sharper about the world, then it stops.">
+<meta property="og:url" content="NEW_ADDRESS">
+<meta property="og:image" content="NEW_ADDRESSdata/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="NEW_ADDRESSdata/og.png">
+<link rel="canonical" href="NEW_ADDRESS">
+<style>
+html,body{margin:0;height:100%;background:#000;color:#e7e9ea;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;text-align:center}
+.b{max-width:420px}h1{font-size:28px;margin:0 0 12px}p{margin:0 0 24px;color:#8b9096}
+a.go{display:inline-block;background:#e7e9ea;color:#0f1419;font-weight:700;padding:14px 28px;border-radius:999px;text-decoration:none}
+@media (prefers-color-scheme:light){html,body{background:#fff;color:#0f1419}p{color:#536471}a.go{background:#0f1419;color:#fff}}
+</style>
+</head>
+<body>
+<main><div class="b">
+<h1>Sutras has moved</h1>
+<p id="say">Opening Sutras at its new address…</p>
+<a class="go" id="go" href="NEW_ADDRESS">Open Sutras</a>
+</div></main>
+<script>
+(function(){
+ var NEW='NEW_ADDRESS';
+ var go=document.getElementById('go'),say=document.getElementById('say');
+ /* pack this browser's saved reading (dr_ keys, never the sign-in) into the fragment, which no server ever sees */
+ var d={},n=0;
+ try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+  if(/^dr_[a-z0-9_]{1,40}$/.test(k)&&k!=='dr_acct'){d[k]=localStorage.getItem(k);n++}}}catch(e){}
+ var q=location.search||'',to=NEW+q;
+ if(n){try{var s=JSON.stringify(d),u=new TextEncoder().encode(s),b='';
+  for(var j=0;j<u.length;j+=8192)b+=String.fromCharCode.apply(null,u.subarray(j,j+8192));
+  to+='#carry=v1.'+btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}catch(e){}}
+ go.href=to;
+ /* the old offline copy steps aside (sw.js next to this page), so this page is what the old icon opens from now on */
+ try{if(navigator.serviceWorker)navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}
+ var installed=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+ if(installed){say.textContent=n?'Your reading comes with you. After it opens, add Sutras to your home screen again from there, then you can remove this old icon.':'After it opens, add Sutras to your home screen again from there, then you can remove this old icon.';go.textContent=n?'Move to Sutras':'Open Sutras'}
+ else location.replace(to);
+})();
+</script>
+</body>
+</html>

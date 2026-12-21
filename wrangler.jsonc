@@ -1,0 +1,11 @@
+// Cloudflare Worker that serves Sutras (static files only, no script: requests are free and unlimited on the free plan).
+// The folder dist/ is made by node tools/publish.mjs; .github/workflows/deploy.yml runs both and then wrangler deploy.
+{
+  "name": "sutras",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // a missing file answers 404: the app's offline copy (sw.js) reads a 404 on the page as "the app has moved"
+    "not_found_handling": "none"
+  }
+}

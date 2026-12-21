@@ -67,6 +67,15 @@ jobs:
         run: |
           a=(); for d in $DAYS; do a+=(--day "$d"); done
           node scripts/expert_check.mjs "${a[@]}" --out render-check/expert
+      - name: The published build (minified, as visitors get it) renders the newest day
+        # DATA-SPEC 3.24: tools/publish.mjs minifies the page; this draws that copy, so nothing ships that only breaks once minified.
+        # It replaces index.html and sw.js in this throwaway checkout only.
+        run: |
+          npm i --no-save --no-audit --no-fund esbuild@0.24
+          node tools/publish.mjs
+          cp dist/index.html index.html && cp dist/sw.js sw.js
+          newest=$(ls data/day-*.json | sort | tail -1 | sed 's/.*day-\(.*\)\.json/\1/')
+          node scripts/render_check.mjs --day "$newest" --out render-check/published
       - name: Keep the screenshots
         if: always()
         uses: actions/upload-artifact@v4

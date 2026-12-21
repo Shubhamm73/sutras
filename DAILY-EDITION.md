@@ -666,6 +666,11 @@ STEP 7. WATCH IT GO LIVE, AND FIX IT IF IT DOESN'T
    publishing workflow takes today's day at any hour until midnight IST. Fixing a day after it is live, or
    undoing a change, is in AGENTS.md "If something breaks".
 
+6. From the move to Cloudflare (DATA-SPEC 3.24), "Deploy to Cloudflare" runs after "Import today's feed" and after the
+   spoken briefing. It deploys nothing until the repository has its two Cloudflare secrets, and says so in a notice; that
+   is not a failure. Once it deploys, a failed "Deploy to Cloudflare" run means the day is on main but not on the new
+   address: run it again without changes (rerun-failed-jobs, as in 5).
+
 STEP 8. REVIEW YOUR OWN RUN AS A NEWCOMER, AND FIX THE RULES' WORDING
 After the day is live (or after you stopped), look back at this run as someone who knew nothing about Sutras and
 was given only the one-line prompt at the top of this file.

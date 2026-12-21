@@ -381,6 +381,8 @@ and kind; the writer checks every claim against its page.
 
 - Every card renders in Chrome at 390x844 and 1440x900 with no console errors, no cut-off text and no blank
   pictures, in the feed and in its full story. **[checked by render_check]**
+- The same holds for what visitors are served: the minified build from tools/publish.mjs renders the newest day at
+  390x844 and 1440x900 with no console errors (DATA-SPEC 3.24). **[checked by render_check in Checks, published build]**
 - Tapping a picture opens it full screen; the cross, Back or Escape closes only the picture and keeps your
   place in the feed or the story. **[checked by render_check]**
 - A card's picture plays the first time it is reached scrolling down; scrolling back up shows it finished.

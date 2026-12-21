@@ -1,8 +1,11 @@
 /* Sutras service worker: the app opens offline, and each day's news is always fetched fresh first. */
 const V='dr-v15',SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon.svg','./fonts/inter-latin.woff2'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).catch(()=>{}));self.skipWaiting()});
+/* a host that answers ./index.html with a redirect to ./ (Cloudflare does) gives a "redirected" copy, which a browser refuses
+   to open as a page; clean() keeps the same page without that mark, so the offline copy always opens */
+const clean=res=>res&&res.redirected?res.blob().then(b=>new Response(b,{status:res.status,statusText:res.statusText,headers:res.headers})):Promise.resolve(res);
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>fetch(u,{cache:'no-cache'}).then(clean).then(res=>{if(res&&res.ok)return c.put(u,res)}).catch(()=>{})))).catch(()=>{}));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&!k.startsWith('sutras-audio')).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
-const put=(name,req,res)=>{if(res&&(res.ok||res.type==='opaque')){const c=res.clone();caches.open(name).then(x=>x.put(req,c)).catch(()=>{})}return res};
+const put=(name,req,res)=>{if(res&&(res.ok||res.type==='opaque')){const c=res.clone();clean(c).then(k=>caches.open(name).then(x=>x.put(req,k))).catch(()=>{})}return res};
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
  if(u.origin!==location.origin)return;
  /* the spoken briefing keeps its own offline copy (the app saves it in the sutras-audio cache) */
