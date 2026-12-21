@@ -1940,7 +1940,9 @@ reads about 135 words a minute plus a short pause between parts (16 Dec: 573 wor
   3 `news`/`world` keys, 1 `markets` key, 4 `lessons` keys (1 money: `micro|macro|money|fin`, 1 science:
   `phys|chem|envs|mnat|anim|how|math|stat|cs|ml|ai|bio`, 1 mind: `psych|pers|game|ethics|philo|grit|hist|big|story|nature|words|power`,
   1 `wis` or `veda`), 1 `poems` key (or the other of `wis`/`veda`), 1 `timeless` key, 1 `wow:0` or `wow:1`, and 1 `memes` key.
-  Everything else stays reachable via Explore shelves, filter chips and Search.
+  Everything else stays reachable via Explore shelves, filter chips and Search. **From 2026-12-22 (`WISTODAY_FROM`,
+  checked):** the Wisdom card (`wis`) is always one of the 12, because For you shows only Today's picks and the quote
+  card (3.10) is drawn from it; the other of those two picks is the verse (`veda`) or the poem.
 - **Review carry cap (R2, app only):** at most 3 older cards follow Today under `Back for review` (no count): due reviews first
   (`rev` on 1, 3, 7 and 21 days, or lessons/poems first seen 1, 3, 7 or 21 days ago), then oldest unread lessons/poems.
 - **Hook first (R3, required from 2026-12-21, `HOOK_FROM`, checked):** cards on `news`, `markets`, `world`, `lessons` and

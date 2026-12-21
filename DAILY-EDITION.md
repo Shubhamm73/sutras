@@ -526,6 +526,8 @@ each Expert table against rl.x and xp and take out any figure the words already 
 5m. 20 Dec 2026 upgrades (DATA-SPEC section 8, QUALITY-RULES section 13), from 21 Dec:
 - today (TODAY_FROM): list exactly 12 unique picks for For you: 3 news/world keys, 1 markets key, 4 lessons keys (1 money,
   1 science, 1 mind, 1 wis or veda), 1 poem key (or the other of wis/veda), 1 timeless key, 1 wow:0|1, 1 meme key.
+  From 22 Dec (WISTODAY_FROM) one of them is always the Wisdom card (wis), so its quote card shows on For you; the other
+  pick is the verse (veda) or the poem.
 - hook (HOOK_FROM): 8 to 18 concrete words on every news, markets, world, lesson and timeless card; no wire openers
   ("An international", "The Union", "According to", "Officials said", "In a statement", "Authorities").
 - Picture on every lesson & timeless card (PIC_ALL_FROM): ph or a valid v chart, plus a teaching see line of 6+ words.

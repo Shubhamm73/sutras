@@ -2939,7 +2939,7 @@ def report(D):
     return False
 
 
-DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM', 'QUALITY_FROM', 'ONCE_FROM', 'TODAY_FROM', 'HOOK_FROM', 'PIC_ALL_FROM', 'GUESS_FROM', 'MKT_FROM', 'ONE_FROM', 'STORIES_FROM', 'STORYPIC_FROM', 'FU_FROM', 'GLOSS_FROM', 'CALL_FROM', 'YOU_FROM', 'FRAMES_FROM')
+DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM', 'QUALITY_FROM', 'ONCE_FROM', 'TODAY_FROM', 'WISTODAY_FROM', 'HOOK_FROM', 'PIC_ALL_FROM', 'GUESS_FROM', 'MKT_FROM', 'ONE_FROM', 'STORIES_FROM', 'STORYPIC_FROM', 'FU_FROM', 'GLOSS_FROM', 'CALL_FROM', 'YOU_FROM', 'FRAMES_FROM')
 
 
 def apply_rules_as_of(day):
@@ -3337,6 +3337,7 @@ def check_once(D):
 # Every edition chooses the 12 items of Today: 3 news/world, 1 markets, 4 lessons (money, science, mind, wis|veda),
 # 1 poem (or the other of wis|veda), 1 timeless, 1 wow:0|1, 1 meme key.
 TODAY_FROM = '2026-12-21'
+WISTODAY_FROM = '2026-12-22'
 MONEY_SLOT = {'micro', 'macro', 'money', 'fin'}
 SCI_SLOT = {'phys', 'chem', 'envs', 'mnat', 'anim', 'how', 'math', 'stat', 'cs', 'ml', 'ai', 'bio'}
 MIND_SLOT = {'psych', 'pers', 'game', 'ethics', 'philo', 'grit', 'hist', 'big', 'story', 'nature', 'words', 'power'}
@@ -3407,6 +3408,10 @@ def check_today(D):
         D.bad('today', f'needs 1 meme key pick (got {n_meme})')
     if n_money < 1 or n_sci < 1 or n_mind < 1 or n_wv < 1 or (n_poem == 0 and len(wv_tps) < 2) or (n_poem + n_wv < 2):
         D.bad('today', f'lessons+poem slots need 1 money ({n_money}), 1 science ({n_sci}), 1 mind ({n_mind}), 1 wis|veda and 1 poem or the other of wis|veda (poem={n_poem}, wv={sorted(wv_tps)})')
+    # the Wisdom quote card is one of For you's looks (DATA-SPEC 3.10) and For you shows only Today's picks, so the Wisdom
+    # card is always one of them (21 Dec: Today took the verse and the poem, and the quote card was missing)
+    if ds >= WISTODAY_FROM and 'wis' not in wv_tps:
+        D.bad('today', f'from {WISTODAY_FROM}: Today must include the Wisdom card (tp wis), so its quote card shows on For you; take the verse or the poem as the other pick')
 
 
 # ---------- R3 Hook first (20 Dec owner decision, from 2026-12-21) ----------
