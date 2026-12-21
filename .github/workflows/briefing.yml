@@ -23,7 +23,7 @@ on:
 
 permissions:
   contents: write
-  pages: write
+  actions: write
 
 concurrency:
   group: briefing
@@ -88,4 +88,5 @@ jobs:
           git diff --cached --quiet && { echo "Nothing new."; exit 0; }
           git commit -m "Spoken briefing for $D"
           git push origin HEAD:main || { git pull --rebase origin main && git push origin HEAD:main; }
-          sleep 60; gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null || true
+          # a push made by this workflow starts no other workflow by itself: put the briefing on the live site (DATA-SPEC 3.24)
+          gh workflow run deploy.yml --ref main

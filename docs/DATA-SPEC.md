@@ -671,11 +671,12 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
   scripts and styles and sw.js are minified (no comments, short names); the repository keeps the readable code. Nothing
   else (rules, docs, scripts/, src/, mockups, labs, workflows) is ever published there. `--plain` skips the minifying.
 - **Where:** the Cloudflare Worker `sutras` (wrangler.jsonc, static files only), deployed by .github/workflows/deploy.yml
-  ("Deploy to Cloudflare") on every push to main, after "Import today's feed" and "Make the spoken briefing", and by hand.
+  ("Deploy to Cloudflare") on every push to main and by hand; "Import today's feed" and "Make the spoken briefing" start it
+  after their own pushes, and the import waits for the day to show on the Worker.
   Live at https://sutras.singh-shubhamm73.workers.dev/ since 21 Dec (link previews in src/head.html point there). Without
   the secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID it deploys nothing. The old address
-  https://shubhamm73.github.io/sutras/ serves the repository from main until the owner sets Pages to GitHub Actions and
-  the workflow "Old address" makes it the move page.
+  https://shubhamm73.github.io/sutras/ is the move page (tools/old-address/, put there by the workflow "Old address"; GitHub
+  Pages publishes from GitHub Actions, not from the branch, so it never serves the repository's files).
 - **The offline copy and redirects:** a host may answer ./index.html with a redirect to ./ (Cloudflare does); sw.js stores
   such answers without the "redirected" mark (clean), because a browser refuses to open a redirected copy as a page.
 - **Carrying reading over (src/js/00c-carry.js, runs before 00n-newcomer.js):** a link ending `#carry=v1.<base64url JSON of

@@ -39,7 +39,7 @@ on:
 
 permissions:
   contents: write
-  pages: write
+  actions: write
 
 concurrency:
   group: import-day
@@ -178,11 +178,12 @@ jobs:
           D: ${{ steps.day.outputs.date }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          URL="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/data/latest.json"
+          # the live site is the Cloudflare Worker (DATA-SPEC 3.24); a push made by this workflow starts no other workflow by
+          # itself, so it starts "Deploy to Cloudflare" and waits for the day to show there
+          URL="https://sutras.singh-shubhamm73.workers.dev/data/latest.json"
+          gh workflow run deploy.yml --ref main
           for i in $(seq 1 20); do
             sleep 30
             if curl -fsSL "$URL?t=$(date +%s)" | python3 -c "import json,sys;sys.exit(0 if json.load(sys.stdin).get('date')=='$D' else 1)"; then echo "Live: latest.json shows $D"; exit 0; fi
-            # Pushes made by this workflow may not start a Pages build by themselves: ask for one once.
-            if [ "$i" = 4 ]; then gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null || true; fi
           done
           echo "::error::latest.json on the live site still does not show $D after 10 minutes."; exit 1

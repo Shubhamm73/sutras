@@ -1,15 +1,12 @@
 name: Deploy to Cloudflare
 # Publishes the app to the Cloudflare Worker "sutras" (wrangler.jsonc): node tools/publish.mjs makes dist/ with only the files
-# visitors need, minified, and wrangler deploys it. Runs on every push to main, after "Import today's feed" and "Make the spoken
-# briefing" (their own pushes start no workflow by themselves), and by hand. Until the repository has the two secrets
+# visitors need, minified, and wrangler deploys it. Runs on every push to main and by hand; "Import today's feed" and "Make the
+# spoken briefing" start it after their own pushes (which start no workflow by themselves). Until the repository has the two secrets
 # CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID it does nothing and says so; GitHub Pages keeps serving the site meanwhile.
 # Undo for a bad deploy: run this by hand with plain set to true (readable code), or roll back in Cloudflare's dashboard.
 on:
   push:
     branches: [main]
-  workflow_run:
-    workflows: ["Import today's feed", "Make the spoken briefing"]
-    types: [completed]
   workflow_dispatch:
     inputs:
       plain:
@@ -23,7 +20,6 @@ concurrency:
   cancel-in-progress: true
 jobs:
   deploy:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:

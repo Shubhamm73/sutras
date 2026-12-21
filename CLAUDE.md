@@ -224,7 +224,7 @@ data/ by hand: every fix is a new commit.
 - The site broke after a change to the app: find the commit (git log --oneline -20 origin/main), then
   git revert --no-edit THAT_SHA on a fresh copy of main (it puts back the old index.html too), run
   node tools/build.mjs --check and python3 scripts/check_day.py --all, push to main and confirm "Checks" and
-  "pages build and deployment" pass. Phones fetch the page and the day files fresh whenever they are online, so
+  "Deploy to Cloudflare" pass. Phones fetch the page and the day files fresh whenever they are online, so
   they get the fix on their next open; only if the broken change touched icons, fonts or other files the offline
   copy keeps (sw.js, "saved copy first") raise V in sw.js by one (dr-v15 to dr-v16) in the same fix.
 - A day already live has a wrong fact, figure or source: only on the person's own ask. Write the corrected day in
