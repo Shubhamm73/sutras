@@ -627,6 +627,8 @@ App only (no new field):
 - **Counts with no names (everyone, once supabase/counts.sql is run; docs/ACCOUNTS.md):** per day, card and event,
   one number: open, new1 to new3, welcome, tour, r3, r6, r9, all, end, t3, install, challenge, g0 to g2. Each at most
   once a day per device; none from a test browser or `?fresh=1`. privacy.html says so.
+- **Today's outline (laptop, everyone):** each row reads as a headline (`t`) or, for a lesson or timeless card, its idea
+  (`idea`), cut at about 70 characters; never the short name (`sh`), which only means something once the post is read.
 - **A shared link:** index.html carries og: and twitter: tags; the picture is data/og.png, drawn each publish by
   scripts/og_image.py (import-day.yml) from the day's `one.t`, else the first news `hook`.
 
