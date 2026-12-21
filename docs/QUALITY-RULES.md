@@ -515,6 +515,7 @@ the morning review (section 12) judges items 3 to 6 and 8 too, after the day is 
 
 - **Finite Today (`TODAY_FROM = 2026-12-21`) [checked]:** `today` names exactly 12 unique picks (3 news/world, 1 markets,
   4 lessons [money, science, mind, wis|veda], 1 poem or the other of wis|veda, 1 timeless, 1 `wow:0|1`, 1 meme key).
+  From 22 Dec (`WISTODAY_FROM`) [checked] the Wisdom card is always one of them, so the quote card shows on For you.
 - **Hook first (`HOOK_FROM = 2026-12-21`) [checked]:** every news, markets, world, lesson and timeless card carries a
   concrete `hook` of 8 to 18 words with no wire-style opener.
 - **Picture on every lesson & timeless card (`PIC_ALL_FROM = 2026-12-21`) [checked]:** every lesson and timeless card

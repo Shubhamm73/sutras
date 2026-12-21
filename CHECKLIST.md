@@ -366,3 +366,4 @@ Found by the cross-check of the 25 upgrades on the live app (phone size, Sunday 
 - [x] S1. A story not yet watched has a bright ring in its topic's colour; a watched one (or one already read) turns grey and slides to the right end when the stories close, so the fresh ones always sit on the left of For you's top row.
 - [x] S2. Every circle shows a picture: the story's photo, else a fitting icon for its topic on the topic's colour (no more plain globes); a photo that fails to load turns into the icon.
 - [x] S3. check_day.py refuses, from 22 Dec (STORYPIC_FROM), a lesson or timeless topic with no story icon and a news story with no photo; feel_check checks the rings, the icons, the move to the right and its frame times.
+- [x] S4. Feel check found For you of 21 Dec without the Wisdom quote card: Today allowed the verse and the poem with no Wisdom card. From 22 Dec (WISTODAY_FROM) check_day.py requires the Wisdom card in Today.
