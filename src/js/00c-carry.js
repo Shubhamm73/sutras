@@ -1,4 +1,4 @@
-/* ---------- Reading carried over from the old address (the move to Cloudflare, his ask of 21 Dec; DATA-SPEC 3.23) ----------
+/* ---------- Reading carried over from the old address (the move to Cloudflare, his ask of 21 Dec; DATA-SPEC 3.24) ----------
    Saved reading lives in each browser under one address. The page left at the old address (tools/old-address/index.html)
    packs this device's Sutras data into the link it opens here: #carry=v1.<base64url of a JSON object of key: saved text>.
    Runs before 00n-newcomer.js, so a carried reader is never shown the welcome screen again. Only keys that start dr_ are

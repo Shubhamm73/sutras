@@ -1592,6 +1592,16 @@ HINDI_PART_MIN = 0.25   # each briefing part: at least this share of its letters
 HINDI_ALL = (0.45, 0.92)  # the whole briefing: Hindi in Devanagari with English words in Roman (DATA-SPEC 12)
 ROMAN_HINDI = set('hai hain aur ka ki ke ko se mein nahi nahin yeh ye woh kya tha thi bhi lekin aap hum karo kar raha '
                   'rahi gaya gayi diya liya hota hoti sakta sakte jab tab apna apni apne kyunki yahan wahan'.split())
+# From BRIEF_EN_FROM (Shubham, 21 Dec: listeners from the South and others who know little Hindi could not follow the
+# briefing): news, markets, world, lessons, open, close and the verse's meaning are mostly English, about 80%, with Hindi
+# only as short, common words anyone across India knows (अच्छा, मतलब, यानी), still in Devanagari for the voice. A poem
+# is read in its original lines, then its meaning in plain English (its en); the shloka is read from vr.dv, then its
+# meaning in English (DATA-SPEC 12).
+BRIEF_EN_FROM = '2026-12-22'
+BRIEF_HI_PART_MAX = 0.30    # each part: at most this share of its words in Hindi (Devanagari)
+BRIEF_HI_ALL = (0.05, 0.25)  # those parts together: Hindi words between these shares, so it stays Hinglish, mostly English
+BRIEF_HI_RUN = 3            # at most this many Hindi words in a row: short common words, never a Hindi sentence
+BRIEF_TOKEN = re.compile(r"[A-Za-z]+(?:['’][A-Za-z]+)?|[\u0900-\u0963\u0971-\u097F]+")
 URL_DATE = re.compile(r'(?<!\d)(20\d\d)[/-](0[1-9]|1[0-2])[/-](0[1-9]|[12]\d|3[01])(?!\d)')
 TWO_PART_SUFFIX = {'co.uk', 'org.uk', 'ac.uk', 'gov.uk', 'co.in', 'gov.in', 'nic.in', 'org.in', 'ac.in', 'com.au', 'net.au',
                    'org.au', 'gov.au', 'co.nz', 'co.jp', 'co.za', 'com.br', 'com.cn', 'com.sg', 'com.hk', 'com.pk', 'com.tr',
@@ -1717,6 +1727,270 @@ def check_picture(D):
                 if cap and len(wrap_lines(cap, 8, 59)) > 2:
                     D.bad(w, f'quad caption {cap!r} needs more than 2 lines in its box, so the app cuts it (about 13 characters a line)')
 
+# ---------- plain English (Shubham, 21 Dec: "the explanation is very tough to follow ... I am getting lost") ----------
+# From PLAIN_FROM every card's everyday text (the Standard level: t aside, hook, b, why, you, rl.s, a lesson's take, try and
+# sections, one.b, a Wait, what? fact) is written so a 14-year-old follows it on one read: short sentences with one idea
+# each, the point first, every hard word explained the first time, one thing to try today. Poems and the verse card keep
+# their own words; the Expert level (rl.x, xp) may go deeper (DATA-SPEC 3.23, QUALITY-RULES 15).
+PLAIN_FROM = '2026-12-22'
+PLAIN_SENT_MAX = 24      # words in any one sentence
+PLAIN_SENT_MEAN = 16     # average words a sentence, over a card's everyday text
+PLAIN_GRADE_MAX = 8.0    # Flesch-Kincaid grade of a card's everyday text (names left out): a 14-year-old reads it
+PLAIN_OPEN = (6, 20)     # words in b's first sentence, which says what happened or what the idea is
+PLAIN_OPEN_BAN = re.compile(r'^(Following|Despite|Amid|Amidst|Developed by|Even as|Against|In a move|Citing|Buoyed|Spurred|'
+                            r'Notwithstanding|Having|Building on|On the back of|In the wake of)\b', re.I)
+PLAIN_TRY_WHEN = re.compile(r'\b(today|tonight|this morning|this evening|this afternoon|this week|tomorrow|next time|'
+                            r'the next time|when you|next)\b', re.I)
+PLAIN_EXPLAINED = re.compile(r'\b(means|meaning|mean|that is|i\.e\.|in other words|is when|are when|which is|which are|'
+                             r'is a|is the|are the|is how|or simply|works like|is like|are like|called|known as)\b|\(', re.I)
+# words that stop a reader who is not in the trade, unless the same or the next sentence says what they mean
+PLAIN_JARGON = re.compile(r'\b(capital flows?|capital flight|exchange rates?|peg(?:ged|s)?|currency pegs?|yields?|bond yields?|'
+                          r'carry trades?|liquidity|arbitrage|contagion|benchmark|consolidation|fiscal|monetary|'
+                          r'quantitative|tightening|easing|basis points?|bps|derivatives?|leverage|leveraged|volatility|'
+                          r'hedg(?:e|es|ing|ed)|equit(?:y|ies)|treasur(?:y|ies)|sovereign|deficit|surplus|inflation|deflation|'
+                          r'recession|stagflation|GDP|margins?|valuations?|dividends?|earnings|outflows?|inflows?|reserves|'
+                          r'central bank|repo rate|policy rate|rate hike|rate cut|tariffs?|sanctions|ceasefire|coalition|'
+                          r'algorithm|neural network|cryptograph\w*|hash(?:es|ing)?|encryption|protocol|latency|bandwidth|'
+                          r'dataset|training data|parameters|inference|retrieval|embedding|regression|overfitting|'
+                          r'heuristics?|cognitive|bias|paradox|equilibrium|incentives?|externalit(?:y|ies)|elasticity|'
+                          r'marginal|opportunity cost|utility|axiom|theorem|probability|distribution|median|logarithm\w*|'
+                          r'electrochemi\w*|oxidation|electrolyte|catalyst|molecules?|photosynthesis|metabolism|'
+                          r'evolution(?:ary)?|ecosystems?|biodiversity|emissions|albedo|troposphere|stratosphere|'
+                          r'jet stream|pressure gradient|velocity|momentum|friction|kinetic|thermodynamic\w*|'
+                          r'echolocation|frequency|wavelength|ultrasonic|epistemolog\w*|empiric\w*|induction|deduction|'
+                          r'utilitarian\w*|deontolog\w*|autonomy|jurisdiction|indictment|plaintiff|injunction|'
+                          r'dewatering|borehole|methane|pathogen|antibod(?:y|ies)|contacts|transmission|incubation)\b', re.I)
+PLAIN_SKIP_TP = {'veda'}
+
+
+def _plain_sents(t):
+    t = re.sub(r'\s+', ' ', _plain(t)).strip()
+    if not t:
+        return []
+    t = re.sub(r'(?<=\b[A-Z])\.(?=[A-Z]\.)|(?<=\bU)\.(?=S\b)|(?<=\bMr)\.|(?<=\bDr)\.|(?<=\bMrs)\.|(?<=\bvs)\.|(?<=\bSt)\.', '', t)
+    return [x.strip() for x in re.split(r'(?<=[.!?;])\s+|(?<=[.!?])$', t) if x.strip()]
+
+
+def _plain_wordlist(t):
+    return re.findall(r"[A-Za-z][A-Za-z'’\-]*|\d[\d,.%]*", _plain(t))
+
+
+def _plain_syl(w):
+    w = w.lower().strip("'’-")
+    if not w:
+        return 0
+    if len(w) <= 3:
+        return 1
+    w = re.sub(r'(?:[^laeiouy]es|[^laeiouy]ed|[^laeiouy]e)$', '', w)
+    w = re.sub(r'^y', '', w)
+    return max(1, len(re.findall(r'[aeiouy]{1,2}', w)))
+
+
+def _plain_grade(sents):
+    """Flesch-Kincaid grade over these sentences. Figures and capitalised names inside a sentence are left out of the
+    syllable count, since a long place name is not hard English; they still count as words for sentence length."""
+    nw = ns = sy = sw = 0
+    for x in sents:
+        ws = _plain_wordlist(x)
+        if not ws:
+            continue
+        ns += 1
+        nw += len(ws)
+        for i, w in enumerate(ws):
+            if w[0].isdigit() or (i and w[0].isupper()) or (w.isupper() and len(w) > 1):
+                continue
+            sy += _plain_syl(w)
+            sw += 1
+    if not ns or not sw:
+        return 0.0, 0.0
+    return 0.39 * nw / ns + 11.8 * sy / sw - 15.59, nw / ns
+
+
+def _plain_texts(kind, c):
+    """(name, text) of a card's everyday text, and whether each piece is a list item."""
+    out = [('hook', c.get('hook')), ('b', c.get('b')), ('why', c.get('why')), ('you', c.get('you')),
+           ('rl.s', (c.get('rl') or {}).get('s') if isinstance(c.get('rl'), dict) else None)]
+    if kind == 'timeless' and isinstance(c.get('ask'), dict):
+        out.append(('ask.a', c['ask'].get('a')))
+    if kind == 'lessons':
+        out += [('take', c.get('take')), ('try', c.get('try'))]
+        for sk, sec in (c.get('dt') or {}).items() if isinstance(c.get('dt'), dict) else []:
+            if isinstance(sec, dict):
+                out.append((f'dt.{sk}.p', sec.get('p')))
+                for k, x in enumerate(sec.get('pts') or []):
+                    out.append((f'dt.{sk}.pts[{k}]', x))
+    if isinstance(c.get('mine'), dict):
+        out += [(f'mine.{k}', v) for k, v in c['mine'].items()]
+    out += [(f'links[{k}].r', l.get('r')) for k, l in enumerate(c.get('links') or []) if isinstance(l, dict)]
+    return [(n, str(t)) for n, t in out if isinstance(t, str) and t.strip()]
+
+
+def _plain_card(D, w, kind, c, opening=True):
+    texts = _plain_texts(kind, c)
+    gl = {_plain(g[0]).lower() for g in c.get('gloss') or [] if isinstance(g, list) and g}
+    allsents, explained = [], set()
+    for name, t in texts:
+        ss = _plain_sents(t)
+        allsents += ss
+        for k, x in enumerate(ss):
+            n = len(_plain_wordlist(x))
+            if n > PLAIN_SENT_MAX:
+                D.bad(w, f'{name}: a sentence of {n} words ({x[:50]!r}...); keep each sentence to one idea, {PLAIN_SENT_MAX} words '
+                         f'at most (plain English, DATA-SPEC 3.23)')
+            if name in ('hook', 'b', 'why', 'take', 'rl.s', 'you') or name.startswith('dt.'):
+                for m in PLAIN_JARGON.finditer(_plain(x)):
+                    term = m.group(0).lower()
+                    if m.start() > 0 and m.group(0)[0].isupper() and not m.group(0).isupper():
+                        continue  # a name (Sextus Empiricus), not the word
+                    if term in explained or any(term in g or g in term for g in gl):
+                        continue
+                    near = x + ' ' + (ss[k + 1] if k + 1 < len(ss) else '')
+                    if PLAIN_EXPLAINED.search(near):
+                        explained.add(term)
+                        continue
+                    D.bad(w, f'{name}: “{m.group(0)}” is a hard word for a reader outside the trade; say what it means in '
+                             f'the same or the next sentence (“... which means ...”), make it the card’s gloss, or use a plain word')
+                    explained.add(term)
+    t = c.get('t')
+    if isinstance(t, str):  # the headline: no hard word the card does not explain
+        for m in PLAIN_JARGON.finditer(_plain(t)):
+            term = re.sub(r's$', '', m.group(0).lower())
+            if (m.start() > 0 and m.group(0)[0].isupper() and not m.group(0).isupper()) \
+                    or any(term == re.sub(r's$', '', x) for x in explained) or any(term in g or g in term for g in gl):
+                continue
+            D.bad(w, f't: “{m.group(0)}” in the headline is a hard word the card never explains; use a plain word or explain it in b')
+            break
+    g, mean = _plain_grade(allsents)
+    if mean > PLAIN_SENT_MEAN:
+        D.bad(w, f'its sentences average {mean:.1f} words; plain English averages {PLAIN_SENT_MEAN} or fewer (DATA-SPEC 3.23)')
+    if g > PLAIN_GRADE_MAX:
+        D.bad(w, f'it reads at grade {g:.1f}; write so a 14-year-old follows it on one read (grade {PLAIN_GRADE_MAX:.0f} or '
+                 f'lower): shorter sentences, everyday words (DATA-SPEC 3.23)')
+    b = c.get('b')
+    if opening and isinstance(b, str) and b.strip():
+        first = (_plain_sents(b) or [''])[0]
+        n = len(_plain_wordlist(first))
+        if not PLAIN_OPEN[0] <= n <= PLAIN_OPEN[1]:
+            D.bad(w, f'b opens with a sentence of {n} words; its first sentence says what happened or what the idea is, in '
+                     f'{PLAIN_OPEN[0]} to {PLAIN_OPEN[1]} words')
+        if PLAIN_OPEN_BAN.search(first.strip()):
+            D.bad(w, f'b opens with a lead-in clause ({first.split()[0]} ...); open with what happened or what the idea is')
+
+
+def check_plain(D):
+    d = D.d
+    if str(d.get('date', '')) < PLAIN_FROM:
+        return
+    for kind, i, c in all_cards(d):
+        if kind == 'poems' or c.get('tp') in PLAIN_SKIP_TP:
+            continue
+        w = where(kind, i, c)
+        _plain_card(D, w, kind, c)
+        if kind == 'lessons':
+            t = c.get('try')
+            if not isinstance(t, str) or not t.strip():
+                D.bad(w, 'a lesson ends with try: one thing to do or notice today (plain English, DATA-SPEC 3.23)')
+            else:
+                n = len(_plain_wordlist(t))
+                if not 6 <= n <= 25 or len(_plain_sents(t)) > 2:
+                    D.bad(w, f'try is one small act in 6 to 25 words, one or two sentences (it has {n} words)')
+                if not PLAIN_TRY_WHEN.search(t):
+                    D.bad(w, 'try says when to do it: today, tonight, this week, next time ... (one thing to try or notice today)')
+    for j, f in enumerate(d.get('wow') or []):
+        if isinstance(f, dict):
+            _plain_card(D, f'wow[{j}]', 'wow', {'b': f.get('t'), 'why': f.get('why')}, opening=False)
+    o = d.get('one')
+    if isinstance(o, dict) and isinstance(o.get('b'), str):
+        _plain_card(D, 'one', 'one', {'b': o.get('b')})
+
+
+def _brief_mix(say):
+    """(Hindi words, all words, longest run of Hindi words in a row) of a briefing part; digits and dandas are not words."""
+    toks = BRIEF_TOKEN.findall(say)
+    hi = run = top = 0
+    for t in toks:
+        if DEVA.search(t):
+            hi, run = hi + 1, run + 1
+            top = max(top, run)
+        else:
+            run = 0
+    return hi, len(toks), top
+
+
+def _brief_norm(t):
+    return re.sub(r'\s+', ' ', re.sub(r"[^\w\s\u0900-\u097F']", ' ', str(t or '').lower())).strip()
+
+
+def check_brief_en(D):
+    """From BRIEF_EN_FROM: the spoken briefing is mostly English, and poems and the shloka carry an English meaning
+    straight after the original (DATA-SPEC 12, QUALITY-RULES 12)."""
+    d = D.d
+    if str(d.get('date', '')) < BRIEF_EN_FROM:
+        return
+    L = d.get('listen')
+    if not (isinstance(L, dict) and isinstance(L.get('parts'), list)):
+        return
+    byk = {c.get('key'): c for _, _, c in cards(d)}
+    hi_all = all_all = 0
+    for j, p in enumerate(L['parts']):
+        if not isinstance(p, dict) or not isinstance(p.get('say'), str):
+            continue
+        w, ch, say, c = f'listen.parts[{j}]', p.get('ch'), p['say'], byk.get(p.get('to')) or {}
+        if ch == 'poems':
+            lines = [str(x) for x in c.get('lines') or [] if str(x).strip()]
+            en = str(c.get('en') or '').strip()
+            if not en:
+                D.bad(w, f'the poem {p.get("to")} has no en, so the briefing cannot give its meaning in English')
+                continue
+            ns, ne = _brief_norm(say), _brief_norm(en)
+            at = ns.find(ne)
+            if at < 0:
+                D.bad(w, 'a poem is read in its original lines, then its meaning in plain English: say carries the card’s en, '
+                         'word for word, straight after the lines (DATA-SPEC 12)')
+                continue
+            before = ns[:at]
+            lw = sum(len(BRIEF_TOKEN.findall(x)) for x in lines)
+            if _is_english_lines(lines):
+                miss = [x for x in lines if _brief_norm(x) and _brief_norm(x) not in before]
+                if miss:
+                    D.bad(w, f'an English poem is read in its own lines before its meaning; missing {miss[0][:40]!r}')
+            else:
+                dv = sum(1 for t in BRIEF_TOKEN.findall(before) if DEVA.search(t))
+                if lw and not 0.7 * lw <= dv <= 1.5 * lw:
+                    D.bad(w, f'a Hindi or Urdu poem is read in its original lines, written in Devanagari for the voice, before its '
+                             f'English meaning: {dv} Devanagari words before en for {lw} words of lines')
+            tail = ns[at + len(ne):]
+            hi, n, top = _brief_mix(tail)
+        elif ch == 'verse':
+            first = re.split(r'(?<=[.!?])\s|[।॥]', say.strip(), maxsplit=1)[0]
+            fw = BRIEF_TOKEN.findall(first)
+            if DEVA.search(first) or len(fw) < 6:
+                D.bad(w, 'after the shloka (read from vr.dv) comes its meaning in plain English: say opens with an English '
+                         'sentence of 6 words or more, no Devanagari in it (DATA-SPEC 12)')
+            hi, n, top = _brief_mix(say)
+        else:
+            hi, n, top = _brief_mix(say)
+        hi_all, all_all = hi_all + hi, all_all + n
+        if n and hi / n > BRIEF_HI_PART_MAX:
+            D.bad(w, f'{round(100 * hi / n)}% of its words are Hindi; from {BRIEF_EN_FROM} the briefing is mostly English (at most '
+                     f'{int(BRIEF_HI_PART_MAX * 100)}% Hindi words a part), Hindi only as short common words such as मतलब or यानी')
+        if top > BRIEF_HI_RUN:
+            D.bad(w, f'{top} Hindi words in a row; keep Hindi to short common words (at most {BRIEF_HI_RUN} in a row) so a '
+                     f'listener who knows little Hindi follows every sentence')
+    if all_all:
+        sh = hi_all / all_all
+        if not BRIEF_HI_ALL[0] <= sh <= BRIEF_HI_ALL[1]:
+            D.bad('listen', f'{round(100 * sh)}% of its words (poem lines aside) are Hindi; the briefing keeps between '
+                            f'{int(BRIEF_HI_ALL[0] * 100)}% and {int(BRIEF_HI_ALL[1] * 100)}%: mostly English, still with a few '
+                            f'common Hindi words (DATA-SPEC 12)')
+
+
+def _is_english_lines(lines):
+    w = re.findall(r"[A-Za-z']+", ' '.join(lines).lower())
+    common = {'the', 'a', 'is', 'it', 'and', 'of', 'to', 'in', 'were', 'was', 'i', 'you', 'my', 'we', 'be', 'that', 'on', 'for', 'with'}
+    return bool(w) and not any(DEVA.search(x) for x in lines) and sum(x in common for x in w) / len(w) > 0.2
+
+
 def check_gate(D):
     d = D.d
     ds = str(d.get('date', ''))
@@ -1789,20 +2063,21 @@ def check_gate(D):
     L = d.get('listen')
     if isinstance(L, dict) and isinstance(L.get('parts'), list):
         dev_all = lat_all = 0
+        old_mix = str(d.get('date', '')) < BRIEF_EN_FROM  # from BRIEF_EN_FROM the mix is mostly English (check_brief_en)
         for j, p in enumerate(L['parts']):
             say = p.get('say') if isinstance(p, dict) else None
             if not isinstance(say, str):
                 continue
             dev, lat = len(DEVA.findall(say)), len(re.findall(r'[A-Za-z]', say))
             dev_all, lat_all = dev_all + dev, lat_all + lat
-            if dev + lat and dev / (dev + lat) < HINDI_PART_MIN:
+            if old_mix and dev + lat and dev / (dev + lat) < HINDI_PART_MIN:
                 D.bad(f'listen.parts[{j}]', f'only {round(100 * dev / (dev + lat))}% of its letters are Devanagari; the briefing is '
                                             f'Hinglish, Hindi in Devanagari with English words in Roman (at least {int(HINDI_PART_MIN * 100)}%)')
             rh = [x for x in re.findall(r'[a-z]+', say.lower()) if x in ROMAN_HINDI]
             if len(rh) >= 3 and len(set(rh)) >= 2:
                 D.bad(f'listen.parts[{j}]', f'Hindi written in Roman letters ({", ".join(sorted(set(rh))[:4])}); the voice cannot read '
                                             f'it: write Hindi in Devanagari (DATA-SPEC 12)')
-        if dev_all + lat_all:
+        if old_mix and dev_all + lat_all:
             sh = dev_all / (dev_all + lat_all)
             if not HINDI_ALL[0] <= sh <= HINDI_ALL[1]:
                 D.bad('listen', f'{round(100 * sh)}% of its letters are Devanagari; Hinglish keeps between {int(HINDI_ALL[0] * 100)}% and '
@@ -1973,6 +2248,8 @@ def check(path, raw=None):
     check_against_past(D)
     check_lessons_deep(D)
     check_gate(D)
+    check_brief_en(D)
+    check_plain(D)
     check_picture(D)
     check_go(D)
     check_timeless(D)
@@ -2941,7 +3218,7 @@ def report(D):
     return False
 
 
-DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM', 'QUALITY_FROM', 'ONCE_FROM', 'TODAY_FROM', 'WISTODAY_FROM', 'HOOK_FROM', 'PIC_ALL_FROM', 'GUESS_FROM', 'MKT_FROM', 'ONE_FROM', 'STORIES_FROM', 'STORYPIC_FROM', 'FU_FROM', 'GLOSS_FROM', 'CALL_FROM', 'YOU_FROM', 'FRAMES_FROM', 'ONE_STORY_FROM', 'EN_FROM')
+DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM', 'QUALITY_FROM', 'ONCE_FROM', 'TODAY_FROM', 'WISTODAY_FROM', 'HOOK_FROM', 'PIC_ALL_FROM', 'GUESS_FROM', 'MKT_FROM', 'ONE_FROM', 'STORIES_FROM', 'STORYPIC_FROM', 'FU_FROM', 'GLOSS_FROM', 'CALL_FROM', 'YOU_FROM', 'FRAMES_FROM', 'ONE_STORY_FROM', 'EN_FROM', 'BRIEF_EN_FROM', 'PLAIN_FROM')
 
 
 def apply_rules_as_of(day):

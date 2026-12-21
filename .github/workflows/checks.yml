@@ -68,7 +68,7 @@ jobs:
           a=(); for d in $DAYS; do a+=(--day "$d"); done
           node scripts/expert_check.mjs "${a[@]}" --out render-check/expert
       - name: The published build (minified, as visitors get it) renders the newest day
-        # DATA-SPEC 3.23: tools/publish.mjs minifies the page; this draws that copy, so nothing ships that only breaks once minified.
+        # DATA-SPEC 3.24: tools/publish.mjs minifies the page; this draws that copy, so nothing ships that only breaks once minified.
         # It replaces index.html and sw.js in this throwaway checkout only.
         run: |
           # one install with the tools above: npm drops other --no-save packages when it installs one alone

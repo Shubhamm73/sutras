@@ -371,8 +371,10 @@ and kind; the writer checks every claim against its page.
 
 - A story that moves on gets a follow-up card with `fu` pointing to its last card, telling only what is new.
   Checked: the earlier card exists within 14 days and no figure is repeated.
-- The `listen` script is Hinglish (Devanagari Hindi with English words in Roman), in chapter order, 5 to 6
-  minutes when read (about 650 to 760 words; Shubham, 16 Dec), every figure taken from the card it reads. Checked. Not checked: that it sounds natural and kind;
+- The `listen` script, from 22 Dec, is mostly English (about 80%) in short plain sentences, with Hindi only as short,
+  common words in Devanagari (मतलब, यानी, अच्छा); until 21 Dec it was Hinglish led by Hindi. Each poem is read in its
+  own lines, then its `en`; the verse's `say` opens with its meaning in English (DATA-SPEC 12). **[checked]** In
+  chapter order, 5 to 6 minutes when read (about 650 to 760 words; Shubham, 16 Dec), every figure taken from the card it reads. Checked. Not checked: that it sounds natural and kind;
   read it aloud in your head once.
 
 ## 10. On screen
@@ -380,7 +382,7 @@ and kind; the writer checks every claim against its page.
 - Every card renders in Chrome at 390x844 and 1440x900 with no console errors, no cut-off text and no blank
   pictures, in the feed and in its full story. **[checked by render_check]**
 - The same holds for what visitors are served: the minified build from tools/publish.mjs renders the newest day at
-  390x844 and 1440x900 with no console errors (DATA-SPEC 3.23). **[checked by render_check in Checks, published build]**
+  390x844 and 1440x900 with no console errors (DATA-SPEC 3.24). **[checked by render_check in Checks, published build]**
 - Tapping a picture opens it full screen; the cross, Back or Escape closes only the picture and keeps your
   place in the feed or the story. **[checked by render_check]**
 - A card's picture plays the first time it is reached scrolling down; scrolling back up shows it finished.
@@ -480,9 +482,12 @@ From the day of 19 December 2026, a day goes live only after three gates, whoeve
      already cited in the last 60 days.
    - One fact, one place, for exact figures: a figure with 3 or more significant digits and a decimal point
      (2.75, 1.25) appears on one card only (the markets snapshot chart aside).
-   - Hinglish that is really Hinglish: each part of the spoken briefing is at least a quarter Devanagari letters,
-     the whole script is 45% to 92% Devanagari letters, and Hindi words are written in Devanagari, never in Roman
-     letters ("hai", "aur", "nahi").
+   - The briefing's language. Until 21 Dec, Hinglish led by Hindi: each part at least a quarter Devanagari letters,
+     the whole script 45% to 92%. From 22 Dec (`BRIEF_EN_FROM`, Shubham, 21 Dec: listeners who know little Hindi
+     could not follow), mostly English: each part at most 30% Hindi words, never more than 3 Hindi words in a row,
+     the whole script (poem lines aside) 5% to 25% Hindi words; a poem's part carries its lines, then its `en` word
+     for word; the verse's `say` opens with a plain English sentence of its meaning. Always: Hindi words are written
+     in Devanagari, never in Roman letters ("hai", "aur", "nahi").
    - The writer's self-score `self` (DATA-SPEC section 2, docs/GOLD.md): every point 4 or more, and `weak` names
      the weakest card by key.
 2. **The live source check** (`scripts/check_day.py --live`, run by the publishing workflows): every source page
@@ -586,3 +591,32 @@ passing on (DATA-SPEC 3.22).
   in 3, Challenge a friend and the counts with no names are app behaviour; feel_check opens the app with `?fresh=1`
   and taps through them (welcome, interests, Start, the reading line, a guess, Challenge a friend, the end card).
 
+## 15. Plain English (from 22 Dec) **[checked]**
+
+Shubham, 21 Dec: the explanations across the app were "very tough to follow"; even he got lost and could not see the
+whole picture. A feed for learning that can't be followed misses its whole purpose. So every card's everyday text
+(DATA-SPEC 3.23: headline, hook, b, why, you, mine, rl.s, a lesson's take, try and sections, a timeless card's ask
+answer, links' r, One thing, Wait, what?) is written for a 14-year-old reading once. Poems and the verse card keep
+their own words; the Expert level may go deeper.
+
+- **Short sentences, one idea each (`PLAIN_SENT_MAX` 24, `PLAIN_SENT_MEAN` 16) [checked].** About 15 words a sentence.
+  Split any sentence that carries "while", "as", "yet" or a dash joining two facts.
+- **Reading grade 8 or lower (`PLAIN_GRADE_MAX`) [checked].** Everyday words: "rose" not "climbed nine basis points",
+  "money rushes out" not "capital flight".
+- **The point first (`PLAIN_OPEN`, `PLAIN_OPEN_BAN`) [checked].** b's first sentence, 6 to 20 words, says what
+  happened or what the idea is. Then why it matters to the reader's own life, then the detail.
+- **Every hard word explained (`PLAIN_JARGON`) [checked].** In the same or the next sentence, as a gloss, or replaced
+  by a plain word. A headline uses no hard word its card leaves unexplained.
+- **One thing to try today (`PLAIN_TRY_WHEN`) [checked].** Every lesson's try is one small act, 6 to 25 words, saying
+  when.
+- **One picture in the mind [not checked: the writer and the morning review].** One concrete example or number the
+  reader can picture.
+- **Same truth [not checked: the writer and the morning review].** Simpler words never change a fact or a figure;
+  every figure stays exactly as its source has it.
+
+Before (21 Dec, as first published), the Bank of Japan card's b: "The Bank of Japan’s quarter-point rate hike takes
+effect today—its highest policy benchmark since 1995 and third increase this year. Even so, the yen stayed stubbornly
+weak as investors focused on wide interest-rate gaps with the United States."
+After (the 21 Dec correction): "The Bank of Japan, which sets the country's interest rates, has raised its main rate
+again. This rate hike takes effect today. The rate is now the highest since 1995. Still, the yen stayed weak.
+Investors earn much more interest in the United States, so money keeps flowing there."

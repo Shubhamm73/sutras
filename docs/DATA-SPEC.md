@@ -35,7 +35,7 @@ A past day's file is never deleted or overwritten by the daily run. Plain text o
 - `note` — one line on the day, < 200 characters.
 - `wow` — from 20 Dec, required: 1 or 2 "Wait, what?" facts (section 3.9).
 - `self` (from 19 Dec, required) — the writer's own score of the day against the gold cards in `docs/GOLD.md`:
-  `{"story": 4, "picture": 5, "depth": 4, "hinglish": 5, "verse": 5, "weak": "..."}`. Each point is a whole number
+  `{"story": 4, "picture": 5, "depth": 4, "hinglish": 5, "verse": 5, "weak": "..."}`. (`hinglish` scores the briefing's language: from 22 Dec, mostly English that anyone across India follows, section 12.) Each point is a whole number
   1–5 for the day as a whole (5 = as good as the gold card of its kind); every point must be at least 4, or the
   checker refuses the day. `weak` is one line, 30–240 characters, naming the weakest card by its key and what was
   done to lift it. The app never shows it; the reviewer reads it (QUALITY-RULES 12).
@@ -633,7 +633,39 @@ App only (no new field):
 - **A shared link:** index.html carries og: and twitter: tags; the picture is data/og.png, drawn each publish by
   scripts/og_image.py (import-day.yml) from the day's `one.t`, else the first news `hook`.
 
-### 3.23 Publishing only the app, and reading carried to a new address (his ask of 21 Dec; app only, nothing in a day file)
+### 3.23 Plain English (from 22 Dec, checked: PLAIN_FROM; app: the screen stays awake)
+
+Shubham, 21 Dec: "the explanation is very tough to follow ... I am getting lost and I can't follow the whole
+picture". Features and looks are worth nothing if a story or lesson can't be followed and used. So every card's
+everyday text is written so a 14-year-old follows it on one read. Everyday text means the Standard level and the
+card face: `t`, `hook`, `b`, `why`, `you`, `mine`, `rl.s`, a lesson's `take`, `try` and `dt` sections, a timeless
+card's `ask.a`, each link's `r`, `one.b` and a Wait, what? fact's `t` and `why`. Poems and the Shastras and Vedas card
+(`veda`) keep their own words; the Expert level (`rl.x`, `xp`) may go deeper, in clear words. Checked from 22 Dec
+(scripts/check_day.py `check_plain`):
+
+- **Short sentences, one idea each:** no sentence over 24 words (`PLAIN_SENT_MAX`); a card's sentences average 16 words
+  or fewer (`PLAIN_SENT_MEAN`). A list point counts as a sentence.
+- **Reading grade 8 or lower** (`PLAIN_GRADE_MAX`): the Flesch-Kincaid grade of the card's everyday text, with figures
+  and capitalised names inside a sentence left out of the syllable count (a long place name is not hard English).
+- **The point first:** `b` opens with a sentence of 6 to 20 words (`PLAIN_OPEN`) saying what happened or what the idea
+  is, never with a lead-in clause such as "Following", "Despite", "Amid", "Developed by" or "Even as"
+  (`PLAIN_OPEN_BAN`). Then why it matters to the reader's own life (`why`, `you`), then the detail.
+- **Every hard word explained:** a word on the trade list (`PLAIN_JARGON`: yield, peg, carry trade, liquidity,
+  benchmark, equilibrium, bias, borehole ...) is explained in the same or the next sentence ("... called a borehole",
+  "... which means ...", "... is the interest the government pays"), is one of the card's `gloss` terms, or is
+  replaced by a plain word. In the headline it must be a word the card explains or glosses.
+- **One thing to try today:** every lesson but `veda` has `try`, 6 to 25 words in one or two sentences, saying when
+  (`PLAIN_TRY_WHEN`: today, tonight, this week, next time ...).
+- Not checked, for the writer and the morning review: one concrete example or number the reader can picture; every
+  fact and figure exactly as the sources have them (simpler words, same truth); no stacked clauses or wire-style
+  phrasing.
+
+The screen stays awake (app only, Shubham, 21 Dec: "it is very frustrating to keep ... moving the screen to keep it
+awake"): while a story's page or the spoken briefing is open, src/js/24zw-wake.js holds a Screen Wake Lock, lets it go
+when the page or briefing closes or the tab is hidden, and takes it again when the tab comes back while one is still
+open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden video). `globalThis.DR_WAKE()` reports
+`{want, held}` for scripts/feel_check.mjs.
+### 3.24 Publishing only the app, and reading carried to a new address (his ask of 21 Dec; app only, nothing in a day file)
 - **What visitors are served:** `node tools/publish.mjs` makes `dist/` with only index.html, sw.js, manifest.webmanifest,
   privacy.html, the icons, fonts/, data/ and lib/, and `_headers` (no-cache on the page, sw.js and day files). The page's
   scripts and styles and sw.js are minified (no comments, short names); the repository keeps the readable code. Nothing
@@ -1979,15 +2011,25 @@ reads about 135 words a minute plus a short pause between parts (16 Dec: 573 wor
 ]}
 ```
 
-- **Checked from 19 Dec (QUALITY-RULES 12):** each part is at least 25% Devanagari letters, the whole script 45%–92%,
-  and Hindi written in Roman letters (hai, aur, nahi...) is refused.
-- **Language: Hinglish, the way Shubham talks.** Hindi in Devanagari with English words left in Roman letters,
-  in the same sentence: "India और US ने अपनी पहली trade deal पर बातचीत लगभग पूरी कर ली है।" Names, brands,
-  market and tech words stay English. Never write Hindi in Roman letters (the voice cannot read it). An English
-  poem is quoted in English, a Hindi one in Devanagari.
+- **Language from 22 Dec: mostly English (Shubham, 21 Dec).** About 80% English in short, plain spoken sentences (the
+  same plain words as the cards, section 3.23), with Hindi only as short, common words anyone across India knows
+  (अच्छा, मतलब, यानी, बस, चलिए), written in Devanagari so the voice says them right: "India and the US have almost
+  finished talks on their first trade deal, यानी the deal could be signed soon." Checked from 22 Dec (`BRIEF_EN_FROM`,
+  `check_brief_en`): each part at most 30% Hindi words and never more than 3 Hindi words in a row; the whole script,
+  poem lines aside, 5% to 25% Hindi words; Hindi written in Roman letters (hai, aur, nahi...) is still refused.
+- **Poems and the shloka from 22 Dec:** a `poems` part reads the poem's own lines first (an English poem as written;
+  a Hindi or Urdu poem in the same words, written in Devanagari for the voice: 70% to 150% as many Devanagari words
+  as the lines have), then the card's `en` word for word, its meaning in plain English. A `verse` part's `say` opens
+  with the shloka's meaning in one plain English sentence of 6 words or more, with no Devanagari, then how to use it
+  today; the voice reads the shloka itself from `vr.dv` just before. scripts/make_briefing.py gives the voice an
+  Indian-English style from that date.
+- **Until 21 Dec (checked from 19 Dec, QUALITY-RULES 12):** Hinglish led by Hindi: each part at least 25% Devanagari
+  letters, the whole script 45%–92%. Days already published keep that rule.
+- Never write Hindi in Roman letters (the voice cannot read it). An English poem is quoted in English, a Hindi one in
+  Devanagari.
 - **Chapters, in this order:** `open` (greeting, weekday and date in words, what's ahead, no figures), `news`
   (biggest first, 2-4 sentences each, every news card), `markets` (about a minute), `world` (one or two, optional), `lessons`
-  (one takeaway each), `poems` (shayari and poetry: the lines, then a line on what they mean), `verse` (the
+  (one takeaway each), `poems` (shayari and poetry: the lines, then from 22 Dec the card's `en`, its meaning in English), `verse` (the
   meaning of the day's shloka and how to use it in daily life; the app reads the shloka itself from `vr.dv`,
   slowly, before this part, so `say` never retypes it), `close`. A chapter may be skipped, never reordered.
 - Every part but `open` and `close` names its card in `to`; each card at most once; a `verse` part points to a

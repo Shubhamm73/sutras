@@ -1,5 +1,5 @@
 name: Old address
-# Turns https://shubhamm73.github.io/sutras/ into the "Sutras has moved" page (tools/old-address/, DATA-SPEC 3.23), so the
+# Turns https://shubhamm73.github.io/sutras/ into the "Sutras has moved" page (tools/old-address/, DATA-SPEC 3.24), so the
 # old address carries readers' saved reading to the new one and no longer serves the repository's files.
 # Run by hand with the new address, only after the owner sets Settings > Pages > Source to "GitHub Actions"; until then
 # GitHub Pages keeps serving the whole repository from main as before. Undo: set the source back to "Deploy from a branch",

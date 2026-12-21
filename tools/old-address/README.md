@@ -1,6 +1,6 @@
 # The page left at the old address
 
-Once Sutras is served from Cloudflare (DATA-SPEC 3.23), https://shubhamm73.github.io/sutras/ becomes this page, so the old
+Once Sutras is served from Cloudflare (DATA-SPEC 3.24), https://shubhamm73.github.io/sutras/ becomes this page, so the old
 address no longer serves the repository's files. The workflow "Old address" (.github/workflows/old-address.yml) puts these
 two files there, with NEW_ADDRESS replaced by the new address. It works only after the owner sets Settings > Pages >
 Source to "GitHub Actions". They hold no app code.

@@ -387,3 +387,12 @@ Built in src/js/00n-newcomer.js, src/js/24zn-newcomer.js and src/css/30x-newcome
 - [x] 12. Add Sutras to your home screen on the end card, once 3 posts are read and it isn't installed.
 - [x] 13. Today in 60 seconds from the welcome screen opens Morning stories at its first frame.
 - [ ] 14. Counts with no names: code is in; waits for Shubham to run supabase/counts.sql (docs/ACCOUNTS.md step 6).
+
+## Easy to follow (his ask, 21 Dec: "the explanation is very tough to follow ... I am getting lost"; briefing "more English words than Hindi"; "keep the screen awake")
+- [x] 1. Plain English on every card from 22 Dec (DATA-SPEC 3.23, QUALITY-RULES 15, check_plain, PLAIN_FROM): sentences of 24 words at most and 16 on average, reading grade 8 or lower, b opens with the point in 6 to 20 words, every trade word explained or glossed, every lesson's try says when.
+- [x] 2. Today's 21 Dec edition corrected in plain English: every news, markets, lesson (not the verse) and timeless card's everyday text, One thing and both Wait, what? facts, every fact and figure kept. The Expert level (rl.x, xp) is unchanged.
+- [x] 3. The spoken briefing mostly English from 22 Dec (DATA-SPEC 12, check_brief_en, BRIEF_EN_FROM): at most 30% Hindi words a part, never more than 3 in a row, 5% to 25% over the whole; Hindi in Devanagari; Indian-English voice style in make_briefing.py.
+- [x] 4. Poems read in their own lines, then their en; the shloka read from vr.dv, then its meaning in English first (checked from 22 Dec).
+- [x] 5. The screen stays awake while a story or the briefing is open, and sleeps as normal once closed (src/js/24zw-wake.js, Screen Wake Lock; nothing where a browser lacks it). feel_check checks it asks and lets go.
+- [ ] 6. Not tested on his devices: the screen staying awake on the S23 Ultra and on Safari and Chrome on the Mac.
+- [ ] 7. Today's 21 Dec spoken briefing is still the Hindi-led one: remaking it needs his yes (it costs a little of his Gemini key, and the old rule for 21 Dec would need to give way to the new one for that day).

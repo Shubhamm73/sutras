@@ -1,5 +1,5 @@
 {
- "about": "Copies of four cards and their spoken briefing parts from the published day 2026-12-18 (data/day-2026-12-18.json), kept as the quality bar: each is a 5 for its kind. See docs/GOLD.md for why. Never edit data/ to change these; a new gold card replaces one here in a commit that updates docs/GOLD.md too.",
+ "about": "Copies of four cards and their spoken briefing parts from the published day 2026-12-18 (data/day-2026-12-18.json), kept as the quality bar: each is a 5 for its kind. On 21 Dec, at the owner's ask, their text and listen parts were rewritten in plain English (DATA-SPEC 3.23) and the briefing's new mostly-English language (DATA-SPEC 12), with every fact kept. See docs/GOLD.md for why. Never edit data/ to change these; a new gold card replaces one here in a commit that updates docs/GOLD.md too.",
  "from": "2026-12-18",
  "cards": [
   {
@@ -47,7 +47,7 @@
      "sky": "overcast",
      "tag": "Kilifi County"
     },
-    "b": "People in Kilifi County died after eating meat from a *hippo with anthrax*, and health workers are now tracing hundreds of villagers who shared it. Anthrax passes from sick animals to people, not between people.",
+    "b": "People in Kilifi County died after eating meat from a *hippo with anthrax*. Health workers are now tracing hundreds of villagers who shared the meat. Anthrax passes from sick animals to people, not between people.",
     "dt": {
      "d": {
       "h": "What officials are doing",
@@ -115,12 +115,12 @@
      "v": 156
     },
     "when": "Dec 7–17",
-    "why": "Because the disease comes from the meat rather than from other patients, finding everyone who ate it and treating them early with antibiotics is what saves lives now."
+    "why": "The disease comes from the meat, not from other patients. So finding everyone who ate it and treating them early with antibiotics is what saves lives now."
    },
    "listen": [
     {
      "ch": "news",
-     "say": "अब Kenya से दुखद खबर। Kilifi County में Sabaki नदी के पास लोगों ने एक hippo का मांस बाँटकर खाया, जिसमें anthrax था। 5 लोगों की मौत हो गई, 23 अस्पताल में हैं, और बाक़ी लोगों तक जल्दी antibiotics पहुँचाना अब सबसे ज़रूरी है।",
+     "say": "Kenya से sad news. In Kilifi County, near the Sabaki River, people shared and ate meat from a hippo that had anthrax. 5 people have died, और 23 are in hospital. अब सबसे ज़रूरी is to get antibiotics quickly to everyone else who ate it.",
      "to": "kenya-anthrax-hippo"
     }
    ]
@@ -200,7 +200,7 @@
    "kind": "lessons",
    "card": {
     "amp": "It strengthens care with your own hours: noticing where time goes and choosing to spend it on what matters, not only on what is urgent.",
-    "b": "In his essay *On the Shortness of Life*, written around AD 49 to his friend Paulinus, the Roman Stoic Seneca argues that life is long enough if we use it well. Most people, he says, waste it on busyness, other people’s demands and putting things off.",
+    "b": "Seneca, a Roman Stoic, wrote the essay *On the Shortness of Life* around AD 49, for a friend named Paulinus. It argues that life is long enough if we use it well. Most people, Seneca says, waste it on busyness, other people’s demands and putting things off.",
     "dt": {
      "d": {
       "p": "Seneca notices a strange habit: people fight over a few coins or a strip of land, yet let anyone take their hours. Because time is invisible, we treat it as cheap. He urges Paulinus, who ran Rome’s grain supply, to step back from endless duties and give time to reflection and learning. For Seneca, the busy person is never fully present, always living for a later that may not come.",
@@ -212,7 +212,7 @@
       ]
      },
      "e": {
-      "p": "Seneca describes old men who planned to rest after one more office or one more fortune, only to find their lives over before they began living. He contrasts them with the person who treats each day as complete, and so is not afraid when the end comes."
+      "p": "Seneca describes old men who planned to rest after one more job or one more fortune. They found their lives over before they had begun living. Seneca contrasts them with the person who treats each day as complete, and so does not fear the end."
      },
      "m": {
       "p": "Seneca was very rich and served at Nero’s court, so his advice to step back came from comfort. Many people cannot simply drop their duties; the useful lesson is to guard the hours you do control."
@@ -291,7 +291,7 @@
    "listen": [
     {
      "ch": "lessons",
-     "say": "और आज की Wisdom, Seneca का essay, On the Shortness of Life। ज़िंदगी छोटी नहीं है, हम उसे बर्बाद करके छोटा कर देते हैं। अपना समय भी पैसे जितना सँभालकर खर्च कीजिए।",
+     "say": "और आज की Wisdom: Seneca's essay, On the Shortness of Life. Life is not short, यानी we make it short by wasting it. So spend your time as carefully as you spend your money.",
      "to": "seneca-shortness-of-life"
     }
    ]
@@ -408,7 +408,7 @@
    "listen": [
     {
      "ch": "verse",
-     "say": "और आज का श्लोक Brihadaranyaka Upanishad से है। इसमें तीन क़दमों की प्रार्थना है: असत्य से सत्य की ओर, अँधेरे से रोशनी की ओर, और मृत्यु से अमरता की ओर। आज सुबह phone खोलने से पहले इसे कहिए, और एक चीज़ चुनिए जिसे आप बेहतर समझना चाहते हैं।",
+     "say": "Lead me from the unreal to the real, from darkness to light, from death to immortality. This prayer from the Brihadaranyaka Upanishad has three steps. आज सुबह, before you open your phone, say it once, and choose one thing you want to understand better.",
      "to": "asato-ma-sadgamaya"
     }
    ]
