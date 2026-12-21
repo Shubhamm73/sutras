@@ -150,12 +150,12 @@ for (const c of cases) {
     const s = m.side, cl = m.col, r = m.rail;
     if (!s || !cl) bad('the menu or the feed is missing');
     else if (p) {
-      const [, sw, rw, cx] = p, want = Math.min(cx, c.W - sw - rw);
+      const [, sw, rw, cx] = p, want = Math.min(cx, m.cw - sw - rw);
       if (Math.abs(s.w - sw) > 1) bad(`the menu is ${Math.round(s.w)}px wide, not ${sw}`);
       if (Math.abs(cl.w - want) > 1) bad(`the feed is ${Math.round(cl.w)}px wide, not ${want}`);
       if (rw) { if (!r) bad('the right column is missing'); else if (Math.abs(r.w - rw) > 1) bad(`the right column is ${Math.round(r.w)}px wide, not ${rw}`); }
       else if (r) bad('a right column shows on a tablet');
-      const right = rw && r ? r.r : cl.r, ml = s.l, mr = c.W - right;
+      const right = rw && r ? r.r : cl.r, ml = s.l, mr = m.cw - right; /* the page's own width: a laptop's scrollbar keeps its place */
       if (ml < -1 || mr < -1) bad(`a column runs off the screen (margins ${Math.round(ml)} and ${Math.round(mr)})`);
       if (Math.abs(ml - mr) > 2) bad(`the outer margins differ: ${Math.round(ml)}px left, ${Math.round(mr)}px right`);
       if (Math.abs(s.r - cl.l) > 1 || (rw && r && Math.abs(cl.r - r.l) > 1)) bad('there is a gap between the columns');

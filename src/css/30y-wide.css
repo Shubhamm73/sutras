@@ -18,7 +18,7 @@
 :root .vtb .app,:root .vlp .app{justify-content:center;gap:0;padding:0;width:100%}
 :root .vtb .side,:root .vlp .side,:root .vtb .side.open,:root .vlp .side.open{flex:0 0 var(--sw);width:var(--sw);max-width:var(--sw);min-width:0;overflow-x:hidden;box-shadow:none}
 :root .vtb .col,:root .vlp .col{flex:1 1 var(--cx);max-width:var(--cx);min-width:0}
-:root .vlp .rail{flex:0 0 var(--rw);width:var(--rw);max-width:var(--rw);min-width:0;padding:12px 0 24px 22px;gap:14px}
+:root .vlp .rail{flex:0 0 var(--rw);width:var(--rw);max-width:var(--rw);min-width:0;padding:12px 16px 24px 20px;gap:14px}
 :root .vlp .rail .srch,:root .vlp .rail .box,:root .vlp .rail .sres{width:100%;min-width:0}
 /* the edge that once slid the menu open, and its hint: the menu no longer slides */
 :root .vtb .edge,:root .vlp .edge,:root .vtb .side .hint,:root .vlp .side .hint{display:none}
