@@ -757,6 +757,11 @@ for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'table
     /* Phone-only checks: R5 (60s hold still), N1 (Morning stories), R6 (first screen + no .stp) */
     if (name === 'phone') {
       /* N1: Morning stories open < 100 ms, <= 12w line, dims viewed, Back closes */
+      /* Morning stories row (his ask, 21 Dec): every circle has a photo or an icon, fresh ones (ring) sit left of seen ones */
+      const row0 = await E(() => [...document.querySelectorAll('.mstor .mstb[data-ms]')].map(b => ({ id: b.dataset.ms, seen: b.classList.contains('seen'), pic: !!b.querySelector('.msth img, .msth .mstic svg path'), ring: getComputedStyle(b.querySelector('.msth')).backgroundImage })));
+      if (!row0.length) problems.push('up phone stories: no Morning stories row on For you');
+      row0.forEach(r => { if (!r.pic) problems.push(`up phone stories: ${r.id} has no photo or icon`); if (!r.seen && !/gradient/.test(r.ring)) problems.push(`up phone stories: ${r.id} is new but has no ring`); });
+      { const fs = row0.findIndex(r => r.seen); if (fs >= 0 && row0.slice(fs).some(r => !r.seen)) problems.push('up phone stories: a new story sits right of a seen one'); }
       const n1 = await E(() => new Promise(res => {
         const b = document.querySelector('.mstb[data-msi]');
         if (!b) return res(null);
@@ -775,8 +780,20 @@ for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'table
         if (!n1.hasPic) problems.push('up phone N1: Morning story frame has no picture');
         if (!n1.readMore) problems.push('up phone N1: Morning story frame has no Read more button');
         await S('stories');
-        await E(() => history.back()); await wait(500);
+        const firstId = row0.length ? row0[0].id : '';
+        const gaps = await E(() => new Promise(res => { const g = []; let last = performance.now(), n = 0; history.back(); const f = t => { g.push(t - last); last = t; if (++n < 40) requestAnimationFrame(f); else res(g); }; requestAnimationFrame(f); }));
+        await wait(300);
         if (await E(() => !!document.querySelector('.mstov:not([hidden])'))) problems.push('up phone N1: Back did not close Morning stories');
+        const worst = Math.max(...gaps.slice(1));
+        if (worst > 50) problems.push(`up phone stories: a frame took ${worst.toFixed(0)} ms while seen stories moved right`);
+        const row1 = await E(() => [...document.querySelectorAll('.mstor .mstb[data-ms]')].map(b => ({ id: b.dataset.ms, seen: b.classList.contains('seen'), i: +b.dataset.msi, tf: b.style.transform })));
+        if (row1.length > 1 && firstId) {
+          const at = row1.findIndex(r => r.id === firstId);
+          if (at < 0 || !row1[at].seen) problems.push('up phone stories: the watched story did not turn grey');
+          else if (row1.slice(at).some(r => !r.seen)) problems.push('up phone stories: the watched story did not move right of the new ones');
+          if (row1.some((r, k) => r.i !== k)) problems.push('up phone stories: tap order no longer matches the row after the move');
+          if (row1.some(r => r.tf)) problems.push('up phone stories: a circle was left part-way through its move');
+        }
       }
 
       /* R5: 60-second feed stability check */

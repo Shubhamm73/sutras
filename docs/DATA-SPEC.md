@@ -1983,7 +1983,9 @@ reads about 135 words a minute plus a short pause between parts (16 Dec: 573 wor
   3 `news`/`world` keys, 1 `markets` key, 4 `lessons` keys (1 money: `micro|macro|money|fin`, 1 science:
   `phys|chem|envs|mnat|anim|how|math|stat|cs|ml|ai|bio`, 1 mind: `psych|pers|game|ethics|philo|grit|hist|big|story|nature|words|power`,
   1 `wis` or `veda`), 1 `poems` key (or the other of `wis`/`veda`), 1 `timeless` key, 1 `wow:0` or `wow:1`, and 1 `memes` key.
-  Everything else stays reachable via Explore shelves, filter chips and Search.
+  Everything else stays reachable via Explore shelves, filter chips and Search. **From 2026-12-22 (`WISTODAY_FROM`,
+  checked):** the Wisdom card (`wis`) is always one of the 12, because For you shows only Today's picks and the quote
+  card (3.10) is drawn from it; the other of those two picks is the verse (`veda`) or the poem.
 - **Review carry cap (R2, app only):** at most 3 older cards follow Today under `Back for review` (no count): due reviews first
   (`rev` on 1, 3, 7 and 21 days, or lessons/poems first seen 1, 3, 7 or 21 days ago), then oldest unread lessons/poems.
 - **Hook first (R3, required from 2026-12-21, `HOOK_FROM`, checked):** cards on `news`, `markets`, `world`, `lessons` and
@@ -2012,6 +2014,14 @@ reads about 135 words a minute plus a short pause between parts (16 Dec: 573 wor
 - **Morning stories (`stl`, N1, required from 2026-12-21, `STORIES_FROM`, checked):** optional card field `stl` (4 to 12
   plain words; at least 8 cards per day from 21 Dec). The top strip opens a full-screen swipe/tap overlay (8 to 10
   frames from Today, no autoplay, viewed frames dimmed in `dr_mseen`, Back closes via `ovPush('mstor')`).
+  The circles (his ask, 21 Dec, app side in src/js/24yv-stories.js, `msSort`, `msIcOf`, `msReorder`): a story not yet
+  watched has a bright ring in its topic's colour; a watched one (in `dr_mseen`, or read) turns grey and moves to the
+  right end, so the fresh ones always sit on the left. The move happens when the stories close, as a slide of transform
+  only (FLIP), with no slide under calm motion. Every circle shows a picture: the card's photo (`ph`), else the icon kept
+  for its topic (`MSIC`, by `tp`; markets and news by their words through `lKey`; poems a heart) on its topic's colour,
+  never an empty circle; a photo that fails to load turns into that icon. **From 2026-12-22 (`STORYPIC_FROM`, checked):**
+  every lesson and timeless card's `tp` must be a topic with a story icon (scripts/vocab.json `storyIcons`), and every news
+  story carries `ph`. A new lesson topic needs its icon added to `MSIC` in the same commit.
 - **One thing to understand today (`one`, N2, required from 2026-12-21, `ONE_FROM`, checked):** top-level
   `{t, b (10 to 60 words), see (20 to 120 chars), from (today card key), optional v (chart)}`. Draws as the first card
   on For you (under the briefing row and Morning stories) with a diagram and a button into the story it explains.

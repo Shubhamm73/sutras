@@ -523,6 +523,7 @@ the morning review (section 12) judges items 3 to 6 and 8 too, after the day is 
 
 - **Finite Today (`TODAY_FROM = 2026-12-21`) [checked]:** `today` names exactly 12 unique picks (3 news/world, 1 markets,
   4 lessons [money, science, mind, wis|veda], 1 poem or the other of wis|veda, 1 timeless, 1 `wow:0|1`, 1 meme key).
+  From 22 Dec (`WISTODAY_FROM`) [checked] the Wisdom card is always one of them, so the quote card shows on For you.
 - **Hook first (`HOOK_FROM = 2026-12-21`) [checked]:** every news, markets, world, lesson and timeless card carries a
   concrete `hook` of 8 to 18 words with no wire-style opener.
 - **Picture on every lesson & timeless card (`PIC_ALL_FROM = 2026-12-21`) [checked]:** every lesson and timeless card
@@ -543,6 +544,11 @@ the morning review (section 12) judges items 3 to 6 and 8 too, after the day is 
   names only, 3 ideas to keep and 3 quick recall questions, fixed for the week (on For you only the short card shows).
 - **Morning stories (`STORIES_FROM = 2026-12-21`) [checked]:** at least 8 cards carry a 4 to 12 word `stl` line; no
   autoplay, Back closes overlay, viewed frames dim.
+- **Morning stories circles (`STORYPIC_FROM = 2026-12-22`) [checked]:** every circle shows a picture, never an empty
+  one: every lesson and timeless card's `tp` has a story icon (`storyIcons` in scripts/vocab.json) and every news story
+  carries `ph`. In the app, a story not yet watched has a ring and sits on the left; a watched one turns grey and slides
+  to the right end. feel_check fails a circle with no photo or icon, a new story right of a seen one, a watched story
+  that did not move, or a frame over 50 ms while they move.
 - **One thing to understand today (`ONE_FROM = 2026-12-21`) [checked]:** top-level `one` (`t`, `b` 10–60 words, `see`,
   `from` card key today, optional `v`) draws as the first card on For you with its diagram.
 - **Daily recall & End-of-day check (N3, N7):** one recall surface per day after card 7 on For you (skippable, max 3, never a card already on For you that day);

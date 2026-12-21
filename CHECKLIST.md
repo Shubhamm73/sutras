@@ -362,6 +362,12 @@ Found by the cross-check of the 25 upgrades on the live app (phone size, Sunday 
 - [x] F11. The nine upgrades not checked in the cross-check, checked in the app: no unread counts (R4), one card design in Explore (R10), You opens on What you understand (R11), Markets now with five index rows and Today's outline on a laptop (R13), no World now tile (R15), underlined words open their gloss (N5), the 4-frame explainer on a how card (N9), Share as a picture (N10); light mode (R12) by Theme shots.
 - [x] F12. (his ask, 20 Dec night, before going live) On tablet and laptop the left side menu stays where it is while the feed scrolls, so any option is one tap away from deep in the feed. 19-x-look.css had set it back to position:relative; it is sticky again (src/css/30w-top.css), and a menu taller than the screen scrolls inside itself. feel_check scrolls the feed at tablet landscape and laptop and fails when the menu moves.
 
+## Morning stories circles (his ask, 21 Dec: "a highlight ring ... once someone view that ... it should move to the right side")
+- [x] S1. A story not yet watched has a bright ring in its topic's colour; a watched one (or one already read) turns grey and slides to the right end when the stories close, so the fresh ones always sit on the left of For you's top row.
+- [x] S2. Every circle shows a picture: the story's photo, else a fitting icon for its topic on the topic's colour (no more plain globes); a photo that fails to load turns into the icon.
+- [x] S3. check_day.py refuses, from 22 Dec (STORYPIC_FROM), a lesson or timeless topic with no story icon and a news story with no photo; feel_check checks the rings, the icons, the move to the right and its frame times.
+- [x] S4. Feel check found For you of 21 Dec without the Wisdom quote card: Today allowed the verse and the poem with no Wisdom card. From 22 Dec (WISTODAY_FROM) check_day.py requires the Wisdom card in Today.
+
 ## Newcomer round (his ask, 21 Dec: friends saw "one more app"; all 14 changes, all defaults; DATA-SPEC 3.22)
 Built in src/js/00n-newcomer.js, src/js/24zn-newcomer.js and src/css/30x-newcomer.css. Look at it as a new reader with
 ?fresh=1 (that tab only). Real phones, Safari and 120 Hz are Shubham's checks.

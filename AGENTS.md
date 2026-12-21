@@ -84,6 +84,9 @@ Where things live
   today (src/js/24yv-stories.js, src/css/30u-stories.css), Daily recall (src/js/24yy-recall.js), Make a call
   (src/js/24yw-call.js, src/css/30v-call.css), Words I learned & 4-frame explainer (src/js/24yx-words.js). Finite 12+3
   Today, 5-index Markets now + left Today outline, Guess first, full light mode, and <300 KB share-card images.
+- Morning stories circles (his ask, 21 Dec; DATA-SPEC 8): a ring on stories not yet watched, watched ones grey and moved to
+  the right end (msSort, msReorder), and a photo or topic icon in every circle (msIcOf, MSIC) in src/js/24yv-stories.js.
+  A new lesson topic needs its icon in MSIC; check_day.py check_stories (STORYPIC_FROM) refuses a tp with no icon.
 - The top of For you (20 Dec night, his ask: "a whole pile of things, then the post started"): src/js/24yz-top.js with
   src/css/30w-top.css runs after every other For you wrapper. Only the briefing row and Morning stories sit above the first
   card; the chips and the time chooser fold into the briefing row; One thing is the first card and the Sunday card, Daily
@@ -144,7 +147,7 @@ Where things live
 
 New rules and their start dates
 - A rule that makes days stricter starts on a date: a constant in scripts/check_day.py (DEEP, SOFT_FROM,
-  LISTEN_FROM, BRIEF_LESSONS_FROM, SNAP_FROM, XCHECK_FROM, INSIGHT_FROM, GATE_FROM, PICTURE_FROM, GO_FROM, TIMELESS_FROM, RL_FROM, WOW_FROM, LOOKS_FROM, BIG_FROM, LEVELS_FROM, MEMES_FROM, SCI_FROM, PHOTO_FROM, XP_ALL_FROM, SIGNAL_FROM, QUALITY_FROM, ONCE_FROM, TODAY_FROM, HOOK_FROM, PIC_ALL_FROM, GUESS_FROM, MKT_FROM, ONE_FROM, STORIES_FROM, FU_FROM, GLOSS_FROM, CALL_FROM, YOU_FROM, FRAMES_FROM, ONE_STORY_FROM, EN_FROM) that the check compares with the day's
+  LISTEN_FROM, BRIEF_LESSONS_FROM, SNAP_FROM, XCHECK_FROM, INSIGHT_FROM, GATE_FROM, PICTURE_FROM, GO_FROM, TIMELESS_FROM, RL_FROM, WOW_FROM, LOOKS_FROM, BIG_FROM, LEVELS_FROM, MEMES_FROM, SCI_FROM, PHOTO_FROM, XP_ALL_FROM, SIGNAL_FROM, QUALITY_FROM, ONCE_FROM, TODAY_FROM, WISTODAY_FROM, HOOK_FROM, PIC_ALL_FROM, GUESS_FROM, MKT_FROM, ONE_FROM, STORIES_FROM, STORYPIC_FROM, FU_FROM, GLOSS_FROM, CALL_FROM, YOU_FROM, FRAMES_FROM, ONE_STORY_FROM, EN_FROM) that the check compares with the day's
   date, and the same date in the rules files ("from 18 Dec"). Published days were made before the rule, so
   without a start date they would all fail check_day.py --all, and Checks on main would go red. Set the start to
   the first day not yet published (normally tomorrow in India, or today if today's edition is not out yet), never
