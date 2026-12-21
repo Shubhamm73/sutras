@@ -703,8 +703,8 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
 - **Checked (scripts/layout_check.mjs, on the published dist/):** phones 412 and 360 wide, a phone back from sign-in, back
   from sign-in with the viewport tag not in effect (put right with no reload), and with Chrome's Desktop site on (one reload
   at most, then the phone layout and the note); phone landscape 915; tablets 768 and 820 portrait, 1024, 1180 and 1280
-  landscape; laptops 1280, 1366, 1456, 1512, 1728 and 1920. It fails on the wrong layout, a page wider than the screen,
-  any column off the widths above or unequal margins, anything cut off in the menu or right column, or a story not over the
+  landscape; laptops 1280, 1366, 1440 (a short window, 700 tall), 1456, 1512, 1728 and 1920. It fails on the wrong layout, a page wider than the screen,
+  any column off the widths above or unequal margins, anything cut off in the menu or right column, a menu button squeezed under 40px tall (a menu taller than the window scrolls inside itself), or a story not over the
   feed. Run by "Checks", by "Feel check" on work branches ([part: layout]), and by "Deploy to Cloudflare" before it deploys.
 
 ## 4. Fields by kind

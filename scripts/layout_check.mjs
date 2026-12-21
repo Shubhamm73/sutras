@@ -83,10 +83,12 @@ const measure = () => {
       if (el.scrollWidth > el.clientWidth + 1 && (cs.textOverflow === 'ellipsis' || cs.whiteSpace.startsWith('nowrap'))) cut.push(`"${el.textContent.trim().slice(0, 30)}" is cut to one line`);
     }
   }
+  /* every menu button keeps a full tap size, however short the window (a squeezed menu was part of his 21 Dec report) */
+  const short = side ? [...side.querySelectorAll('.it')].filter(b => b.offsetWidth > 0 && b.getBoundingClientRect().height < 40).length : 0;
   const named = side ? [...side.querySelectorAll('.it span')].filter(s => s.offsetWidth > 0 && getComputedStyle(s).opacity !== '0').length : 0;
   const app = document.querySelector('.app'), ar = app ? app.getBoundingClientRect() : {left: 0, right: de.clientWidth};
   return {v: de.dataset.v, cw: de.clientWidth, al: ar.left, ar: ar.right, aw: ar.right - ar.left, over: Math.max(de.scrollWidth, document.body.scrollWidth) - de.clientWidth,
-    side: vis(side), col: vis(col), rail: vis(rail), cut, named, tout: !!vis(side && side.querySelector('.tout')),
+    side: vis(side), col: vis(col), rail: vis(rail), cut, short, named, tout: !!vis(side && side.querySelector('.tout')),
     note: !!vis(document.querySelector('.vwfix')), bnav: !!vis(document.querySelector('.bnav')), scale: visualViewport ? visualViewport.scale : 1};
 };
 
@@ -126,6 +128,7 @@ const cases = [
   {name: 'tablet-landscape-1280', W: 1280, H: 800, dpr: 2, touch: true, mobile: true, ua: UA_TAB, expect: 'lp'},
   {name: 'laptop-1280', W: 1280, H: 800, dpr: 2, expect: 'lp'},
   {name: 'laptop-1366', W: 1366, H: 768, dpr: 1, expect: 'lp'},
+  {name: 'laptop-1440-short', W: 1440, H: 700, dpr: 2, expect: 'lp'},
   {name: 'macbook-1456', W: 1456, H: 860, dpr: 2, expect: 'lp'},
   {name: 'macbook-1512', W: 1512, H: 945, dpr: 2, expect: 'lp'},
   {name: 'laptop-1728', W: 1728, H: 1000, dpr: 2, expect: 'lp'},
@@ -166,6 +169,7 @@ for (const c of cases) {
       if (!names && m.named) bad(`${m.named} names show in an icon menu`);
       if (names && !m.tout) bad('Today\'s outline is missing from the menu');
     }
+    if (m.short) bad(`${m.short} menu buttons are squeezed under 40px tall`);
     for (const x of m.cut) bad(x);
     /* a story sits exactly over the feed */
     const card = await page.$('article.post');
