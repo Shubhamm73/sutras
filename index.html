@@ -8284,6 +8284,13 @@ dev.addEventListener('click',e=>{const c=e.target.closest('[data-sint]');if(!c)r
 {let shown=false;const _r=render;render=function(){const x=_r.apply(this,arguments);
  if(!shown&&state.data&&state.data.date){shown=true;tly('app','open');if(NW.on)tly('app','new'+NW.day);if(welDue())setTimeout(welShow,RM.matches?0:120)}return x}}
 
+/* ---- the laptop's Today's outline in plain words: a story's headline, a lesson's idea, never a short code such as
+   "Katha 1.3.14" or "Chinakuri Day 8" that only means something once the post is read (the review's item 6) ---- */
+{const _o=pickTodayOutline;pickTodayOutline=function(){const R=_o.apply(this,arguments);if(!Array.isArray(R))return R;
+ return R.map(r=>{if(!r||r.kind!=='card')return r;const p=byId(r.id)||(typeof KN!='undefined'&&KN.get(r.id));if(!p)return r;
+  const isL=p._k=='lessons'||p._tl,t=unmk(String((isL&&p.idea?p.idea.charAt(0).toUpperCase()+p.idea.slice(1):'')||p.t||r.title||'')).trim();
+  return t?{...r,title:t.length>70?t.slice(0,69).replace(/\s+\S*$/,'')+'…':t}:r})}}
+
 /* ---------- start: wait briefly for today's file, then show it; earlier days load behind it ---------- */
 function newer(d){return d&&(d.updated||d.date)>(state.data.updated||state.data.date)}
 function adopt(d){if(state.data.date!==d.date)state.days[state.data.date]=state.data;state.data=d}
