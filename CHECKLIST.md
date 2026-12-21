@@ -368,3 +368,22 @@ Found by the cross-check of the 25 upgrades on the live app (phone size, Sunday 
 - [x] S3. check_day.py refuses, from 22 Dec (STORYPIC_FROM), a lesson or timeless topic with no story icon and a news story with no photo; feel_check checks the rings, the icons, the move to the right and its frame times.
 - [x] S4. Feel check found For you of 21 Dec without the Wisdom quote card: Today allowed the verse and the poem with no Wisdom card. From 22 Dec (WISTODAY_FROM) check_day.py requires the Wisdom card in Today.
 - [x] S5. (his pick, 21 Dec: "Always a quote") The Wisdom card is always a quote on For you: when the shuffle puts it beside the poem or a verse it moves down a place (quoteApart in src/js/24yhp-pace.js), and the look picker never trades its quote away. feel_check shuffles 500 times (DR_QUOTE) and checks the quote on screen.
+
+
+## Newcomer round (his ask, 21 Dec: friends saw "one more app"; all 14 changes, all defaults; DATA-SPEC 3.22)
+Built in src/js/00n-newcomer.js, src/js/24zn-newcomer.js and src/css/30x-newcomer.css. Look at it as a new reader with
+?fresh=1 (that tab only). Real phones, Safari and 120 Hz are Shubham's checks.
+- [x] 1. Welcome screen on the first open: the name, the promise, pick what you like, Start or the 60-second tour.
+- [x] 2. Link previews: og and twitter tags; data/og.png drawn each publish by scripts/og_image.py (no AI, no key).
+- [x] 3. One idea once: One thing explains a news, world or markets story from 22 Dec (ONE_STORY_FROM); its card sits 7th or later.
+- [x] 4. A new reader's first 3 days: no Back for review, Daily recall, series line or first-night note.
+- [x] 5. A new reader's For you opens on the Wait, what? fact and a news story with a photo; One thing after post 3.
+- [x] 6. A new reader's cards: Read, Save and Share only; no Wander chips, no The thread box.
+- [x] 7. Interests decide For you (dr_int, You, Settings); every poem shows its meaning (en from 22 Dec, EN_FROM).
+- [x] 8. The reading line on the briefing row; the end card says how many of today's posts were read.
+- [x] 9. Challenge a friend after a guess; how readers answered once the counts are set up.
+- [x] 10. Share today in 3 (1080x1920, under 300 KB) on the end card.
+- [x] 11. Photos show the story's own subject before a generic venue (QUALITY-RULES 4l, the morning review).
+- [x] 12. Add Sutras to your home screen on the end card, once 3 posts are read and it isn't installed.
+- [x] 13. Today in 60 seconds from the welcome screen opens Morning stories at its first frame.
+- [ ] 14. Counts with no names: code is in; waits for Shubham to run supabase/counts.sql (docs/ACCOUNTS.md step 6).

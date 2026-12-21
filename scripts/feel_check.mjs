@@ -968,6 +968,82 @@ for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'table
     await ctx.close();
   }
 }
+/* New readers (DATA-SPEC 3.22, QUALITY-RULES 14): ?fresh=1 shows the new reader's app in one tab. At each size: the welcome
+   screen, a pick, Start, the calmer first day, the reading line, nothing sideways, a guess with Challenge a friend, a
+   challenge link, Today in 3 under 300 KB and 9:16, and the end card. */
+for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 768, 3, 'tablet-landscape', true], [1280, 800, 2, 'laptop', false]]) {
+  const ctx = await browser.newContext({viewport: {width: W, height: H}, deviceScaleFactor: touch ? (W < 600 ? 3 : 2) : 2, hasTouch: touch, isMobile: touch && W < 600, serviceWorkers: 'block', timezoneId: 'Asia/Kolkata'});
+  await ctx.addInitScript(`(()=>{const R=Date,off=new R('${NEWEST}T08:00:00+05:30').getTime()-R.now();class D extends R{constructor(...a){super(...(a.length?a:[R.now()+off]))}static now(){return R.now()+off}}window.Date=D;try{sessionStorage.setItem('dr_shuf','checks')}catch(e){}})()`);
+  const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push('pageerror: ' + e.message));
+  const cdp = await ctx.newCDPSession(page); const E = (f, a) => page.evaluate(f, a); const nm = 'new ' + name;
+  const S = async k => { await page.waitForTimeout(400); await page.screenshot({path: path.join(OUT, `${name}-new-${k}.jpg`), type: 'jpeg', quality: 62, scale: 'css'}); };
+  const tapEl = async sel => { const r = await E(s => { const el = document.querySelector(s); if (!el) return null; const b = el.getBoundingClientRect(); if (b.top < 60 || b.bottom > innerHeight - 80) { el.scrollIntoView({block: 'center'}); } const c = el.getBoundingClientRect(); return {x: c.left + c.width / 2, y: c.top + c.height / 2}; }, sel); if (!r) { problems.push(`${nm}: no ${sel}`); return false; } await wait(250);
+    const r2 = await E(s => { const c = document.querySelector(s).getBoundingClientRect(); return {x: c.left + c.width / 2, y: c.top + c.height / 2}; }, sel);
+    if (touch) { await cdp.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [r2]}); await wait(40); await cdp.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []}); } else await page.mouse.click(r2.x, r2.y); return true; };
+  const timed = async (what, fn) => { await cdp.send('Emulation.setCPUThrottlingRate', {rate}); await E(startTiming); try { await fn(); } catch (e) { problems.push(`${nm} ${what}: ${e.message}`); } const r = await E(stopTiming); await cdp.send('Emulation.setCPUThrottlingRate', {rate: 1}); results.push({size: name, cpu: rate, what: 'new reader: ' + what, ...r}); };
+  await page.goto(BASE + '?fresh=1', {waitUntil: 'networkidle'}); await page.waitForSelector('article.post'); await page.waitForTimeout(1500);
+  const w0 = await E(() => { const w = document.querySelector('.welc'); return {on: !!w && !w.hidden, h1: (w && w.querySelector('h1') || {}).textContent || '', chips: w ? w.querySelectorAll('[data-wint]').length : 0, side: document.documentElement.scrollWidth > innerWidth + 1}; });
+  if (!w0.on) problems.push(`${nm}: the welcome screen did not show on a first open`);
+  if (!/10 minutes a day/.test(w0.h1)) problems.push(`${nm}: the welcome screen has no promise line`);
+  if (w0.chips !== 6) problems.push(`${nm}: the welcome screen shows ${w0.chips} interests, not 6`);
+  const wfit = await E(() => { const b = document.querySelector('.welc .welgo'); if (!b) return null; const r = b.getBoundingClientRect(); return {bottom: r.bottom, h: innerHeight, wide: document.querySelector('.welin').scrollWidth > document.querySelector('.welin').clientWidth + 1}; });
+  if (wfit && wfit.wide) problems.push(`${nm}: the welcome screen scrolls sideways`);
+  if (wfit && wfit.bottom > wfit.h) console.log(`NOTE ${nm}: Start sits ${Math.round(wfit.bottom - wfit.h)} px below the first screen (the welcome screen scrolls)`);
+  await S('01-welcome');
+  await timed('pick Markets & money', async () => { await tapEl('.welc [data-wint="money"]'); await wait(500); });
+  if (!(await E(() => document.querySelector('.welc [data-wint="money"]').getAttribute('aria-pressed') === 'true'))) problems.push(`${nm}: tapping Markets & money did not pick it`);
+  await timed('Start', async () => { await tapEl('.welc .welgo'); await wait(900); });
+  const f = await E(() => { const kids = [...document.querySelectorAll('.feedin > *')]; const iFirst = kids.findIndex(e => e.matches('article.post')), iWow = kids.findIndex(e => e.matches('.wowc')), iOne = kids.findIndex(e => e.matches('.onec'));
+    const first = kids[iFirst]; const vis = el => !!el && getComputedStyle(el).display !== 'none';
+    return {gone: document.querySelector('.welc').hidden, nw: document.documentElement.classList.contains('nw'), firstId: first && first.dataset.id || '', wowFirst: iWow >= 0 && iWow < iFirst, oneAfter: iOne < 0 || iOne > iFirst,
+      cy: !!document.querySelector('.cyhd'), drec: !!document.querySelector('.drec'), pg: !!document.querySelector('.lcard .nwpg'), mk: document.querySelectorAll('.feedin > article.post[data-id^="m:"]').length,
+      extra: [...document.querySelectorAll('.feedin article.post .acts.mka')].some(a => vis(a.querySelector('.act.rd')) || vis(a.querySelector('.act.lv')) || vis(a.querySelector('.pmo'))),
+      wan: [...document.querySelectorAll('.feedin article.post .wan')].some(vis), side: document.documentElement.scrollWidth > innerWidth + 1, kept: sessionStorage.getItem('dr_int_p'), saved: localStorage.getItem('dr_int')}; });
+  if (!f.gone) problems.push(`${nm}: Start did not close the welcome screen`);
+  if (!f.nw) problems.push(`${nm}: the new reader's look is not on`);
+  if (!/^n:/.test(f.firstId)) problems.push(`${nm}: the first post is ${f.firstId || 'missing'}, not a news story`);
+  if (!f.wowFirst) problems.push(`${nm}: the Wait, what? fact is not above the first post`);
+  if (!f.oneAfter) problems.push(`${nm}: One thing sits above the first post for a new reader`);
+  if (f.cy || f.drec) problems.push(`${nm}: Back for review or Daily recall shows on a new reader's first day`);
+  if (!f.pg) problems.push(`${nm}: no reading line on the briefing row`);
+  if (!f.mk) problems.push(`${nm}: Markets & money was picked but no markets post shows`);
+  if (f.extra) problems.push(`${nm}: a card shows Mark read, Like or ⋯ to a new reader`);
+  if (f.wan) problems.push(`${nm}: a card shows Wander chips to a new reader`);
+  if (f.side) problems.push(`${nm}: the page scrolls sideways`);
+  if (f.saved) problems.push(`${nm}: ?fresh=1 saved interests on the device`);
+  await S('02-feed');
+  /* a guess, then Challenge a friend */
+  const gid = await E(() => { const b = [...document.querySelectorAll('.feedin .gfw:not(.gfdone)')].find(x => x.querySelector('[data-gf]')); return b ? b.dataset.gfid : null; });
+  if (gid) { await timed('a guess', async () => { await tapEl(`.gfw[data-gfid="${gid}"] [data-gi="0"]`); await wait(700); });
+    const ch = await E(id => !!document.querySelector(`.gfw[data-gfid="${CSS.escape(id)}"] .chb [data-chs]`), gid);
+    if (!ch) problems.push(`${nm}: no Challenge a friend after a guess`); await S('03-guess'); }
+  else console.log(`NOTE ${nm}: no Guess first card on For you to try`);
+  /* Today in 3 */
+  const t3 = await E(() => globalThis.DR_TODAY3 ? DR_TODAY3() : null);
+  if (!t3) problems.push(`${nm}: Today in 3 drew no picture`);
+  else { if (t3.size >= 300 * 1024) problems.push(`${nm}: Today in 3 is ${Math.round(t3.size / 1024)} KB, over 300 KB`); if (t3.width !== 1080 || t3.height !== 1920) problems.push(`${nm}: Today in 3 is ${t3.width}x${t3.height}, not 1080x1920`); }
+  /* reading a post moves the reading line */
+  const before = await E(() => +document.querySelector('.lcard .nwpg').getAttribute('aria-valuenow'));
+  await E(() => { const a = document.querySelector('.feedin > article.post'); const p = a && a.dataset.id; if (p && globalThis.DR_MARKREAD) DR_MARKREAD(p); });
+  await wait(300);
+  const after = await E(() => +document.querySelector('.lcard .nwpg').getAttribute('aria-valuenow'));
+  if (!(after > before)) problems.push(`${nm}: reading a post did not move the reading line (${before} to ${after})`);
+  /* the end card: how many read and Share today in 3 */
+  await E(() => { const c = document.querySelector('.cup'); if (c) c.scrollIntoView({block: 'center'}); }); await wait(1200);
+  const end = await E(() => ({cup: !!document.querySelector('.feedin .cup'), n: !!document.querySelector('.feedin .cup .eodn'), t3: !!document.querySelector('.feedin .cup [data-t3]')}));
+  if (end.cup && (!end.n || !end.t3)) problems.push(`${nm}: the end card lacks how many were read or Share today in 3`);
+  await S('04-end');
+  /* a challenge link puts its card first, under the friend's line */
+  if (gid) { const p2 = await ctx.newPage(); p2.on('pageerror', e => errs.push('challenge pageerror: ' + e.message));
+    await p2.goto(BASE + '?fresh=1&c=' + encodeURIComponent(gid) + '&a=1', {waitUntil: 'networkidle'}); await p2.waitForSelector('article.post'); await p2.waitForTimeout(1200);
+    const c = await p2.evaluate(id => { const kids = [...document.querySelectorAll('.feedin > *')]; const i = kids.findIndex(e => e.matches('article.post')); return {hd: !!document.querySelector('.chhd'), first: kids[i] && kids[i].dataset.id, welc: !document.querySelector('.welc').hidden, url: location.search}; }, gid);
+    if (!c.hd || c.first !== gid) problems.push(`${nm}: a challenge link did not put its card first under the friend's line`);
+    if (c.welc) problems.push(`${nm}: a challenge link showed the welcome screen first`);
+    if (/c=/.test(c.url)) problems.push(`${nm}: the challenge stayed in the address`);
+    await p2.screenshot({path: path.join(OUT, `${name}-new-05-challenge.jpg`), type: 'jpeg', quality: 62, scale: 'css'}); await p2.close(); }
+  for (const e of errs) problems.push(`${nm}: ${e}`);
+  await ctx.close();
+}
 await browser.close(); server.close();
 let miss = 0;
 for (const r of results) { const bad = r.p95 > 34 || r.slow > 0.15; if (bad) miss++;

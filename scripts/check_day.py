@@ -531,6 +531,7 @@ def check_cards(D):
                         D.bad(w, 'poem lines must be in Roman script')
             if not c.get('by'):
                 D.bad(w, 'poem must be attributed (by)')
+            check_poem_en(D, w, c)
     for s, ws in scenes.items():
         if len(ws) > 2:
             D.bad('day', f'scene {s!r} used by {len(ws)} cards (at most 2): {", ".join(ws)}')
@@ -1996,6 +1997,7 @@ def check(path, raw=None):
     check_guess(D)
     check_mkt(D)
     check_one(D)
+    check_one_story(D)
     check_stories(D)
     check_story_so_far(D)
     check_gloss(D)
@@ -2939,7 +2941,7 @@ def report(D):
     return False
 
 
-DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM', 'QUALITY_FROM', 'ONCE_FROM', 'TODAY_FROM', 'WISTODAY_FROM', 'HOOK_FROM', 'PIC_ALL_FROM', 'GUESS_FROM', 'MKT_FROM', 'ONE_FROM', 'STORIES_FROM', 'STORYPIC_FROM', 'FU_FROM', 'GLOSS_FROM', 'CALL_FROM', 'YOU_FROM', 'FRAMES_FROM')
+DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM', 'QUALITY_FROM', 'ONCE_FROM', 'TODAY_FROM', 'WISTODAY_FROM', 'HOOK_FROM', 'PIC_ALL_FROM', 'GUESS_FROM', 'MKT_FROM', 'ONE_FROM', 'STORIES_FROM', 'STORYPIC_FROM', 'FU_FROM', 'GLOSS_FROM', 'CALL_FROM', 'YOU_FROM', 'FRAMES_FROM', 'ONE_STORY_FROM', 'EN_FROM')
 
 
 def apply_rules_as_of(day):
@@ -3545,6 +3547,49 @@ def check_one(D):
         D.bad('one.from', f'from {frm!r} must match a card key in today\'s edition')
     if o.get('v') is not None:
         check_chart(D, 'one.v', o['v'], 'one')
+
+
+# ---------- One idea, once, and a poem's meaning (the 21 Dec newcomer review, DATA-SPEC 3.22, from 2026-12-22) ----------
+ONE_STORY_FROM = '2026-12-22'
+EN_FROM = '2026-12-22'
+
+
+def check_one_story(D):
+    """One thing explains a story: from 22 Dec its `from` is a news, world or markets card, never a lesson that
+    already teaches the same idea in Today (21 Dec: the trilemma lesson came under One thing about the trilemma)."""
+    d = D.d
+    o = d.get('one')
+    if str(d.get('date', '')) < ONE_STORY_FROM or not isinstance(o, dict) or not isinstance(o.get('from'), str):
+        return
+    kind_of = {c.get('key'): k for k, _, c in all_cards(d) if isinstance(c, dict) and c.get('key')}
+    k = kind_of.get(o['from'])
+    if k is not None and k not in ('news', 'world', 'markets'):
+        D.bad('one.from', f'from {ONE_STORY_FROM}: One thing explains a news, world or markets story, so "from" names one of '
+              f'those; {o["from"]!r} is a {k} card, and a lesson would teach the same idea twice on the first screen')
+
+
+def check_poem_en(D, w, c):
+    """Every poem's meaning in one plain English line, shown under its Roman-script lines on For you."""
+    en = c.get('en')
+    if en is None:
+        if str(D.d.get('date', '')) >= EN_FROM:
+            D.bad(w, f'from {EN_FROM} a poem needs en: its meaning in one plain English sentence of 8 to 30 words')
+        return
+    if not isinstance(en, str):
+        D.bad(w, 'en must be a string')
+        return
+    n = len(en.split())
+    if not 8 <= n <= 30:
+        D.bad(w, f'en must be 8 to 30 words (got {n})')
+    if '*' in en or '\n' in en:
+        D.bad(w, 'en is one plain sentence: no *stars* and no line breaks')
+    if not en.rstrip().endswith(('.', '!', '?')):
+        D.bad(w, 'en ends like a sentence (. ! or ?)')
+    if re.search(r'[\u0900-\u0DFF\u0600-\u06FF]', en):
+        D.bad(w, 'en is English, in Roman letters')
+    lines = ' '.join(map(str, c.get('lines') or [])).lower()
+    if en.strip().lower() and en.strip().lower() in lines:
+        D.bad(w, 'en gives the meaning in English, not the poem again')
 
 
 # ---------- N1 Morning stories (from 2026-12-21) ----------

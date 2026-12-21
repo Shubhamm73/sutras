@@ -10,3 +10,7 @@ globalThis.DR_PACE=()=>(LIST||[]).map(p=>[p.id,paceHard(p),paceHeavy(p),CY.has(p
 globalThis.DR_LOOKS=()=>[...document.querySelectorAll('.feedin > article.post.mkc')].map(e=>e.dataset.look||'');
 /* Share-card image generator metadata (N10), so feel_check can assert <300 KB without triggering a download */
 globalThis.DR_SHAREPIC=async p=>{if(typeof buildShareBlob!='function')return null;const x=await buildShareBlob(p||state.posts[0]);return x?{size:x.size,type:x.type,width:x.width,height:x.height}:null};
+/* Today in 3 (24zn-newcomer.js, DATA-SPEC 3.22): its size and shape, so feel_check can assert under 300 KB and 9:16 without a download */
+globalThis.DR_TODAY3=async()=>{if(typeof today3Blob!='function')return null;const x=await today3Blob();if(!x)return null;const im=await createImageBitmap(x.blob);return {size:x.size,type:x.blob.type,width:im.width,height:im.height}};
+/* mark one post read by id, as the Mark read button does, so feel_check can watch the reading line move */
+globalThis.DR_MARKREAD=id=>{const p=byId(id);return p?markRead(p,true):false};

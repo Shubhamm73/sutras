@@ -253,6 +253,11 @@ from those hosts, has no credit or an NC/ND licence, is wider than 1280 pixels, 
 today, or sits on a card where it adds nothing (poems, verses, quotes, most lessons) (DATA-SPEC 3.13). What it cannot
 judge: whether the photo truly shows the story and helps; the writer picks one that does, and the morning review
 checks it.
+From 22 Dec (the newcomer review, item 11): the photo shows the story's own subject, in this order of choice: the
+event itself, the people or the exact place it names, the object it is about; a generic venue, skyline or stock scene
+only when none of those has a free photo, and then the most specific one there is (the 21 Dec cricket final used a
+2019 view of a different Dubai stadium). A news card with no fitting photo still needs `ph`, so choose the closest
+true one and let `alt` say plainly what it shows. **[not checked: the morning review]**
 
 ## 4m. Six new topics, never repeated (one of each every day from 20 Dec) **[checked]**
 
@@ -348,6 +353,9 @@ and kind; the writer checks every claim against its page.
   Never copyrighted lines. **[checked: attribution present; copyright is not]**
 - Never glorify despair, self-harm or giving up. A sad poem ends on reflection, dignity or a small way
   forward.
+- From 22 Dec every poem carries `en`: what it means, in one plain English sentence of 8 to 30 words, so a reader who
+  does not read Hindi or Urdu still gets it (DATA-SPEC 3.22). Say the meaning, not a word-for-word translation and not
+  the lines again. **[checked: present, length, one sentence, English]**
 
 ## 9. Uniqueness
 
@@ -559,5 +567,20 @@ the morning review (section 12) judges items 3 to 6 and 8 too, after the day is 
   distinct 14–100 char captions for the interactive 4-frame explainer.
 - **Share the takeaway (N10):** Share builds a `1080x1350` image under 300 KB with idea, picture, mark and link back.
 
+## 14. New readers and word of mouth (the 21 Dec newcomer review) **[checked]**
 
+Friends who opened Sutras on 20 Dec treated it as one more app. The first five seconds must say what Sutras is and
+why it is different, the first screen must not repeat itself, and every day must give a reader something worth
+passing on (DATA-SPEC 3.22).
+- **One thing explains a story (`ONE_STORY_FROM = 2026-12-22`) [checked]:** `one.from` names a news, world or markets
+  card, never a lesson. Pick the day's idea that makes a real story of today make sense, and keep the lesson that
+  would teach the same idea for another day. The app also keeps `from`'s card no higher than 7th on For you.
+- **A poem's meaning (`EN_FROM = 2026-12-22`) [checked]:** every poem's `en`, as in section 8.
+- **The day's idea travels:** data/og.png, the picture a shared link shows, is drawn from `one.t` (else the first
+  news `hook`), and Share today in 3 draws the first news hook, the Wait, what? fact and One thing's title. So write
+  `one.t` as a short line that makes someone want to tap (under 70 characters reads whole on a link preview), the
+  first news `hook` as a plain fact, and the Wait, what? fact as a true surprise. **[not checked: the morning review]**
+- **New readers' days (app only):** the welcome screen, interests, the calmer first three days, the reading line, Today
+  in 3, Challenge a friend and the counts with no names are app behaviour; feel_check opens the app with `?fresh=1`
+  and taps through them (welcome, interests, Start, the reading line, a guess, Challenge a friend, the end card).
 
