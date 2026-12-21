@@ -22,15 +22,15 @@ if(!lt)return;document.documentElement.classList.add('lt');var t=document.queryS
 <meta property="og:site_name" content="Sutras">
 <meta property="og:title" content="Sutras: 10 minutes a day, then it stops">
 <meta property="og:description" content="The news, what it means for you, and one idea worth keeping. Sharper about the world in 10 minutes a day.">
-<meta property="og:url" content="https://shubhamm73.github.io/sutras/">
-<meta property="og:image" content="https://shubhamm73.github.io/sutras/data/og.png">
+<meta property="og:url" content="https://sutras.singh-shubhamm73.workers.dev/">
+<meta property="og:image" content="https://sutras.singh-shubhamm73.workers.dev/data/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Sutras: 10 minutes a day that leave you sharper about the world, then it stops.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sutras: 10 minutes a day, then it stops">
 <meta name="twitter:description" content="The news, what it means for you, and one idea worth keeping.">
-<meta name="twitter:image" content="https://shubhamm73.github.io/sutras/data/og.png">
+<meta name="twitter:image" content="https://sutras.singh-shubhamm73.workers.dev/data/og.png">
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>/* fonts: all free (SIL Open Font License 1.1), stored in fonts/ and loaded only when a card uses them; see fonts/LICENSES.md */
 @font-face{font-family:'DR Inter';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -2697,8 +2697,9 @@ if(AUTHX){const vm=()=>{const m=document.querySelector('meta[name=viewport]');if
    Saved reading lives in each browser under one address. The page left at the old address (tools/old-address/index.html)
    packs this device's Sutras data into the link it opens here: #carry=v1.<base64url of a JSON object of key: saved text>.
    Runs before 00n-newcomer.js, so a carried reader is never shown the welcome screen again. Only keys that start dr_ are
-   taken, only those this address does not hold yet (nothing here is overwritten, so pressing the button twice is harmless),
-   and never the sign-in (dr_acct). The fragment never reaches any server; it is removed from the address straight away. */
+   taken, never the sign-in (dr_acct); nothing this address already holds is lost (lists are joined, records gain only
+   missing entries, so pressing the button twice is harmless). The fragment never reaches any server; it is removed from
+   the address straight away. */
 const CARRY=(()=>{const o={n:0};
  try{const m=/^#carry=v1\.([A-Za-z0-9_-]+)$/.exec(location.hash);if(!m)return o;
   history.replaceState(null,'',location.pathname+location.search);
@@ -2709,7 +2710,15 @@ const CARRY=(()=>{const o={n:0};
    const h=localStorage.getItem(k);
    /* the first-open date keeps the earlier of the two, so a reader who opened this address before carrying is not new again */
    if(k=='dr_first'&&h!==null&&/^"\d{4}-\d\d-\d\d"$/.test(d[k])&&d[k]<h){try{localStorage.setItem(k,d[k]);o.n++}catch(e){}continue}
-   if(h!==null)continue;
+   if(h!==null){
+    /* a reader who opened this address before carrying keeps what they did here and gains what they did there: lists are
+       joined (read, seen, saved), records take the carried entries this address lacks; anything else stays as it is here */
+    let a,c;try{a=JSON.parse(h);c=JSON.parse(d[k])}catch(e){continue}
+    let m=null;
+    if(Array.isArray(a)&&Array.isArray(c)){const seen=new Set(a.map(x=>JSON.stringify(x)));m=a.slice();for(const x of c){const j=JSON.stringify(x);if(!seen.has(j)){seen.add(j);m.push(x)}}if(m.length==a.length)m=null}
+    else if(a&&c&&typeof a=='object'&&typeof c=='object'&&!Array.isArray(a)&&!Array.isArray(c)){const add=Object.keys(c).filter(x=>!(x in a));if(add.length){m={...a};for(const x of add)m[x]=c[x]}}
+    if(m)try{localStorage.setItem(k,JSON.stringify(m));o.n++}catch(e){}
+    continue}
    try{localStorage.setItem(k,d[k]);o.n++}catch(e){}}
   /* the theme was chosen before this ran (src/head.html): follow the carried choice on this first open too */
   if(o.n){let lt=false;try{lt=!!(JSON.parse(localStorage.getItem('dr_set')||'{}')||{}).lt}catch(e){}
