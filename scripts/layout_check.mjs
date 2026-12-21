@@ -84,7 +84,8 @@ const measure = () => {
     }
   }
   const named = side ? [...side.querySelectorAll('.it span')].filter(s => s.offsetWidth > 0 && getComputedStyle(s).opacity !== '0').length : 0;
-  return {v: de.dataset.v, cw: de.clientWidth, over: Math.max(de.scrollWidth, document.body.scrollWidth) - de.clientWidth,
+  const app = document.querySelector('.app'), ar = app ? app.getBoundingClientRect() : {left: 0, right: de.clientWidth};
+  return {v: de.dataset.v, cw: de.clientWidth, al: ar.left, ar: ar.right, aw: ar.right - ar.left, over: Math.max(de.scrollWidth, document.body.scrollWidth) - de.clientWidth,
     side: vis(side), col: vis(col), rail: vis(rail), cut, named, tout: !!vis(side && side.querySelector('.tout')),
     note: !!vis(document.querySelector('.vwfix')), bnav: !!vis(document.querySelector('.bnav')), scale: visualViewport ? visualViewport.scale : 1};
 };
@@ -150,12 +151,13 @@ for (const c of cases) {
     const s = m.side, cl = m.col, r = m.rail;
     if (!s || !cl) bad('the menu or the feed is missing');
     else if (p) {
-      const [, sw, rw, cx] = p, want = Math.min(cx, m.cw - sw - rw);
+      const [, sw, rw, cx] = p, want = Math.min(cx, Math.round(m.aw) - sw - rw);
       if (Math.abs(s.w - sw) > 1) bad(`the menu is ${Math.round(s.w)}px wide, not ${sw}`);
       if (Math.abs(cl.w - want) > 1) bad(`the feed is ${Math.round(cl.w)}px wide, not ${want}`);
       if (rw) { if (!r) bad('the right column is missing'); else if (Math.abs(r.w - rw) > 1) bad(`the right column is ${Math.round(r.w)}px wide, not ${rw}`); }
       else if (r) bad('a right column shows on a tablet');
-      const right = rw && r ? r.r : cl.r, ml = s.l, mr = m.cw - right; /* the page's own width: a laptop's scrollbar keeps its place */
+      const right = rw && r ? r.r : cl.r, ml = s.l - m.al, mr = m.ar - right; /* inside the page's own box: a laptop's scrollbar keeps its place */
+      if (m.al < -1 || m.ar > m.cw + 1) bad(`the page runs off the screen (${Math.round(m.al)} to ${Math.round(m.ar)} in ${m.cw})`);
       if (ml < -1 || mr < -1) bad(`a column runs off the screen (margins ${Math.round(ml)} and ${Math.round(mr)})`);
       if (Math.abs(ml - mr) > 2) bad(`the outer margins differ: ${Math.round(ml)}px left, ${Math.round(mr)}px right`);
       if (Math.abs(s.r - cl.l) > 1 || (rw && r && Math.abs(cl.r - r.l) > 1)) bad('there is a gap between the columns');

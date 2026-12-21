@@ -177,10 +177,12 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
   await E(() => { if (![...document.querySelectorAll('[data-f="lessons"]')].some(b => b.offsetParent)) { const x = [...document.querySelectorAll('[data-f="explore"]')].find(b => b.offsetParent); x && x.click(); } }); await wait(700);
   await E(() => { const b = [...document.querySelectorAll('[data-f="lessons"]')].find(b => b.offsetParent); b && b.click(); }); await wait(900);
   await shot('13-lessons');
-  await run('lessons tab swipe', async () => { if (touch) { await drag(W * .8, H * .55, W * .2, H * .55, 300); await wait(700); } else { await page.click('.htabs [data-lt="1"]'); await wait(700); } });
+  /* the swipe runs across the feed column: from 1000 wide a tablet in landscape has the right column beside it (DATA-SPEC 3.25) */
+  const fc = await E(() => { const r = document.querySelector('.col').getBoundingClientRect(); return {l: r.left, w: r.width}; });
+  await run('lessons tab swipe', async () => { if (touch) { await drag(fc.l + fc.w * .8, H * .55, fc.l + fc.w * .2, H * .55, 300); await wait(700); } else { await page.click('.htabs [data-lt="1"]'); await wait(700); } });
   await shot('14-shastras-vedas');
   const lt = await E(() => document.querySelector('.htabs [data-lt="1"]').classList.contains('on')); if (!lt) problems.push(`${name}: Shastras and Vedas tab did not open`);
-  if (touch) { await drag(W * .2, H * .55, W * .8, H * .55, 300); await wait(700); } else { await page.click('.htabs [data-lt="0"]'); await wait(700); }
+  if (touch) { await drag(fc.l + fc.w * .2, H * .55, fc.l + fc.w * .8, H * .55, 300); await wait(700); } else { await page.click('.htabs [data-lt="0"]'); await wait(700); }
   /* You page with the two switches */
   await E(() => { const b = [...document.querySelectorAll('[data-f="you"]')].find(b => b.offsetParent); b && b.click(); }); await wait(900);
   await shot('15-you-switches');
