@@ -16,11 +16,11 @@ Setting it up from nothing (about 20 minutes)
 2. Google Cloud (console.cloud.google.com): a new project. Google Auth Platform (OAuth consent screen): Get started,
    app name Sutras, support and contact email, audience External, Create; then under Audience, Publish app (Sutras
    asks only for name and email, so no review is needed). Under Clients, Create client: Web application,
-   Authorized JavaScript origins https://shubhamm73.github.io, Authorized redirect URIs
+   Authorized JavaScript origins https://sutras.singh-shubhamm73.workers.dev, Authorized redirect URIs
    https://PROJECT.supabase.co/auth/v1/callback (PROJECT from the Project URL).
 3. Supabase, Authentication, Sign In / Providers, Google: turn it on, paste the Client ID and Client secret, Save.
-   Authentication, URL Configuration: Site URL https://shubhamm73.github.io/sutras/, and add the redirect URL
-   https://shubhamm73.github.io/sutras/** .
+   Authentication, URL Configuration: Site URL https://sutras.singh-shubhamm73.workers.dev/, and add the redirect URL
+   https://sutras.singh-shubhamm73.workers.dev/** (the address since 21 Dec; DATA-SPEC 3.24).
 4. Supabase, SQL Editor: run supabase/schema.sql (safe to run again).
 5. Open the app, You, Sign in with Google. You should come back signed in with "Last synced" under the box.
 

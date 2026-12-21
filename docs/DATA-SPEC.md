@@ -672,13 +672,15 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
   else (rules, docs, scripts/, src/, mockups, labs, workflows) is ever published there. `--plain` skips the minifying.
 - **Where:** the Cloudflare Worker `sutras` (wrangler.jsonc, static files only), deployed by .github/workflows/deploy.yml
   ("Deploy to Cloudflare") on every push to main, after "Import today's feed" and "Make the spoken briefing", and by hand.
-  Until the repository has the secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID it deploys nothing; GitHub Pages
-  serves https://shubhamm73.github.io/sutras/ as before until the owner switches.
+  Live at https://sutras.singh-shubhamm73.workers.dev/ since 21 Dec (link previews in src/head.html point there). Without
+  the secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID it deploys nothing. The old address
+  https://shubhamm73.github.io/sutras/ serves the repository from main until the owner sets Pages to GitHub Actions and
+  the workflow "Old address" makes it the move page.
 - **The offline copy and redirects:** a host may answer ./index.html with a redirect to ./ (Cloudflare does); sw.js stores
   such answers without the "redirected" mark (clean), because a browser refuses to open a redirected copy as a page.
 - **Carrying reading over (src/js/00c-carry.js, runs before 00n-newcomer.js):** a link ending `#carry=v1.<base64url JSON of
-  key: saved text>` adds each `dr_` key this address does not hold yet (never `dr_acct`, at most 400 keys); `dr_first`
-  keeps the earlier date, so a carried reader is not new again. The fragment is removed at once and never reaches a
+  key: saved text>` adds each `dr_` key this address does not hold yet (never `dr_acct`, at most 400 keys); where it holds
+  one already, lists are joined and records gain only the entries they lack, anything else stays; `dr_first` keeps the earlier date, so a carried reader is not new again. The fragment is removed at once and never reaches a
   server. One toast: "Your reading came with you". The page left at the old address is tools/old-address/ (its README).
 
 ## 4. Fields by kind
