@@ -38,8 +38,9 @@ html.welon,html.welon body{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.nwpg i{transition:none}}
 
 /* a poem's meaning in one English line */
-.post.mkc .mkpen{margin:10px 0 0;font:400 15px/1.45 var(--xf);color:#a3aab1}
-.post.mkc .mkpen span{display:block;margin-bottom:2px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#71767b}
+.post.mkc .mkpen{margin:10px 0 0}
+.post.mkc .mkpl{margin:0 0 2px;font:700 12px/1.3 var(--xf);letter-spacing:.05em;text-transform:uppercase;color:#71767b}
+.post.mkc .mkpe{margin:0;font:400 15px/1.45 var(--xf);color:#a3aab1}
 
 /* after a guess: how readers answered, Challenge a friend, and the friend's pick */
 .chb{display:grid;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid #2f3336}

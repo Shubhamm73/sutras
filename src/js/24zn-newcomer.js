@@ -34,12 +34,15 @@ const intKeep=(I,p)=>{const g=intOf(p);return !g||g=='news'||I.includes(g)};
 
 /* ---- 14 and 9: counts with no names (supabase/counts.sql). Until the owner runs that file the server answers "not found";
    the app then waits a day before it asks again, so it costs nothing. One of each event per device per day. ---- */
-const TLY={on:null,got:{}};
+const TLY={ok:null,p:null,got:{}};
 const tlyCfg=()=>typeof ACC_CFG!='undefined'&&ACC_CFG.url&&ACC_CFG.key?ACC_CFG:null;
 function tlyOff(){const o=ls.get('dr_tlyoff','');return o===today()}
-async function tlyRpc(fn,body){const c=tlyCfg();if(!c||tlyOff()||NW.peek)return null;
- try{const r=await fetch(c.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:c.key,Authorization:'Bearer '+c.key,'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true});
-  if(r.status==404||r.status==400){ls.set('dr_tlyoff',today());return null}if(!r.ok)return null;const t=await r.text();return t?JSON.parse(t):null}catch(e){return null}}
+/* the first call finds out whether the counts exist; calls made meanwhile wait for it, so a day with no table costs one call */
+async function tlyCall(c,fn,body){try{const r=await fetch(c.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:c.key,'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true});
+  if(r.status==404){TLY.ok=false;ls.set('dr_tlyoff',today());return null}TLY.ok=true;if(!r.ok)return null;const t=await r.text();return t?JSON.parse(t):null}catch(e){if(TLY.ok==null)TLY.p=null;return null}}
+async function tlyRpc(fn,body){const c=tlyCfg();if(!c||tlyOff()||NW.peek||navigator.webdriver||TLY.ok===false)return null;
+ if(TLY.ok==null){if(TLY.p){await TLY.p;if(TLY.ok!==true)return null}else{const q=tlyCall(c,fn,body);TLY.p=q;return q}}
+ return tlyCall(c,fn,body)}
 function tly(card,ev){if(!card||!ev||navigator.webdriver)return;const td=today(),st=ls.get('dr_tly',{});const S=st.d===td&&Array.isArray(st.s)?st.s:[],k=card+'|'+ev;
  if(S.includes(k))return;S.push(k);ls.set('dr_tly',{d:td,s:S.slice(-200)});tlyRpc('sutras_bump',{p_day:(state.data&&state.data.date)||td,p_card:String(card).slice(0,120),p_ev:ev})}
 /* how readers answered one guess: [count for A, B, C], or null while too few have answered */
@@ -117,7 +120,7 @@ function tlyReach(){const [n,t]=pgCount();if(!t)return;for(const s of [3,6,9])if
 /* ---- 6: the new reader's poems, and everyone's: the meaning in one English line (en, or the first sentence of b) ---- */
 const poemEn=p=>{const s=String(p.en||'').trim()||String((typeof sents=='function'?sents(String(p.b||'')):[String(p.b||'')])[0]||'').trim();return unmk(s)};
 {const _b=mkBody;mkBody=function(p){const h=_b(p);if(!p||p._k!='poems')return h;const e=poemEn(p);if(!e)return h;
- return h.replace(/(<div class="mkpoem">[\s\S]*?<\/div>)/,m=>m+`<p class="mkpen"><span>Meaning</span>${esc(e)}</p>`)}}
+ return h.replace(/(<div class="mkpoem">[\s\S]*?<\/div>)/,m=>m+`<div class="mkpen"><p class="mkpl">Meaning</p><p class="mkpe">${esc(e)}</p></div>`)}}
 
 /* ---- 9: after a guess, how readers answered and Challenge a friend ---- */
 const CHL=(()=>{try{const q=new URLSearchParams(location.search),c=q.get('c'),a=q.get('a');if(c&&/^[\w:.\-]{3,140}$/.test(c)){const o={id:c,a:/^[0-2]$/.test(a||'')?+a:null};
