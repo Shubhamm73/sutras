@@ -3,6 +3,8 @@ globalThis.DR_VOCAB=()=>({cardFields:Object.keys(san({})),scenes:Object.keys(SC)
 /* one card's timeline picture as SVG, for scripts/picture_sheet.cjs (no browser needed) */
 globalThis.DR_PICTURE=p=>{prep(p);return mainArt(p)};
 /* For you's order as paced (24yhp-pace.js), for the feel check and local tests: [id, hard news, sombre, carried] */
+/* DR_QUOTE(n): shuffle today's For you n times, pace it and keep quotes apart; counts the times the Wisdom card still sits next to a poem or verse, or three hard-news cards end up in a row */
+globalThis.DR_QUOTE=n=>{const T=(LIST||[]).filter(p=>!CY.has(p.id)),R=(LIST||[]).filter(p=>CY.has(p.id));let near=0,run=0,wis=T.some(qWis),id=(T.find(qWis)||{}).id||'';for(let t=0;t<(n||200);t++){const S=T.slice();for(let a=S.length-1;a>0;a--){const b=Math.floor(Math.random()*(a+1));[S[a],S[b]]=[S[b],S[a]]}const L=[...S,...R];paceList(L);quoteApart(L);const i=L.findIndex(qWis);if(i>=0&&(qLook(L[i-1])&&!qWis(L[i-1])||qLook(L[i+1])&&!qWis(L[i+1])))near++;for(let k=2;k<T.length;k++)if(paceHard(L[k])&&paceHard(L[k-1])&&paceHard(L[k-2])){run++;break}}return {wis,id,near,run,n:n||200}};
 globalThis.DR_PACE=()=>(LIST||[]).map(p=>[p.id,paceHard(p),paceHeavy(p),CY.has(p.id)]);
 /* Card look names on For you (24ym-mockup.js), for checking no two adjacent cards share a look */
 globalThis.DR_LOOKS=()=>[...document.querySelectorAll('.feedin > article.post.mkc')].map(e=>e.dataset.look||'');

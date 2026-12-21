@@ -7226,6 +7226,19 @@ function paceList(L){const end=L.findIndex(p=>CY.has(p.id));const n=end<0?L.leng
   const [q]=L.splice(j,1);L.splice(i,0,q)}
  return L}
 {const _c=compose;compose=function(){const r=_c.apply(this,arguments);if(state.f==='all'&&r&&Array.isArray(r.list))paceList(r.list);return r}}
+/* the Wisdom card always shows as a quote (his pick, 21 Dec: "Always a quote"). Two quote cards never sit side by side,
+   so when the Wisdom card lands next to the poem or a verse, it moves down (or, if no place below fits, up) to the first
+   place with no quote card beside it that keeps the pacing rule. Nothing is dropped and reviews never move. */
+const qLook=p=>!!p&&(p._k=='poems'||(p.tp=='veda'&&p.vr&&(p.vr.dv||[]).length>0)||(p.tp=='wis'&&!!p.qt&&!!String(p.qt.q||'').trim()));
+const qWis=p=>!!p&&p.tp=='wis'&&qLook(p);
+function quoteApart(L){const end=L.findIndex(p=>CY.has(p.id)),n=end<0?L.length:end;
+ const i=L.slice(0,n).findIndex(qWis);if(i<0)return L;
+ const near=k=>qLook(L[k-1])&&!qWis(L[k-1])||qLook(L[k+1])&&!qWis(L[k+1]);if(!near(i))return L;
+ const [w]=L.splice(i,1),m=n-1;
+ const run3=()=>{for(let k=2;k<=m;k++)if(paceHard(L[k])&&paceHard(L[k-1])&&paceHard(L[k-2]))return true;return false};
+ const tries=[];for(let k=i+1;k<=m;k++)tries.push(k);for(let k=i-1;k>=0;k--)tries.push(k);
+ for(const k of tries){L.splice(k,0,w);if(!near(k)&&!run3())return L;L.splice(k,1)}
+ L.splice(i,0,w);return L}
 /* ---- For you, as the mockup showed it (his ask, 18 Dec; DATA-SPEC 3.4 and 3.9) ----
    Filter chips at the top (All, News, Markets, Ideas, Verses & poems, Timeless, Wait, what?); the day's "Wait, what?"
    facts; The thread, which joins today's first linked story to the idea behind it; Back again, a card you liked days
@@ -7486,7 +7499,7 @@ function assignFeedLooks(list){
  for(let i=0;i<(list||[]).length;i++){
   const p=list[i],sup=mkLooksOf(p),next=list[i+1];
   let lk=mkPickLook(p);
-  if(lk===prev){
+  if(lk===prev&&!(lk==='quote'&&mkQt(p))){
    const alt=sup.find(x=>x!==prev&&x!==(next&&mkPickLook(next)))||sup.find(x=>x!==prev);
    if(alt)lk=alt;
   }
@@ -7535,6 +7548,7 @@ function mkToday(){const on=typeof LX!='undefined'&&LX.a&&!LX.a.paused,j=typeof 
  const cnt=`${TODAY_META.newTotal} new today${TODAY_META.rev?` · ${TODAY_META.rev} review`:''}`;
  return `<section class="lcard mkt${on?' on':''}" data-id="cover" role="button" tabindex="0" aria-label="Open today’s briefing"><button class="lplay" aria-label="${on?'Pause':'Play'} today’s briefing">${aic(on?'pause':'play')}</button><div class="lmeta"><b>${esc(longDay(state.data.date))}</b><span>${cnt}${j?` · ${Math.max(1,Math.round(j.dur/60))} min briefing`:''}</span></div></section>`}
 {const _c=compose;compose=function(){const r=_c.apply(this,arguments);if(!r)return r;
+ if(state.f==='all'&&Array.isArray(r.list))quoteApart(r.list);
  assignFeedLooks(r.list||[]);
  if(state.f!='all'||FF!='all'||typeof r.head!='string')return r;
  const newCards=(r.list||[]).filter(p=>!CY.has(p.id)).length,revN=(r.list||[]).filter(p=>CY.has(p.id)).length;
@@ -7548,7 +7562,7 @@ function mkToday(){const on=typeof LX!='undefined'&&LX.a&&!LX.a.paused,j=typeof 
 function mkTwins(){const cards=[...fin.querySelectorAll(':scope > article.post.mkc')];let prev='';
  for(let i=0;i<cards.length;i++){const el=cards[i],p=byId(el.dataset.id);if(!p)continue;
   let lk=el.dataset.look||mkPickLook(p);
-  if(lk===prev){const sup=mkLooksOf(p),nx=cards[i+1]&&cards[i+1].dataset.look,alt=sup.find(x=>x!==prev&&x!==nx)||sup.find(x=>x!==prev);
+  if(lk===prev&&!(lk==='quote'&&mkQt(p))){const sup=mkLooksOf(p),nx=cards[i+1]&&cards[i+1].dataset.look,alt=sup.find(x=>x!==prev&&x!==nx)||sup.find(x=>x!==prev);
    if(alt&&alt!==lk){lk=alt;MK.look[p.id]=lk;el.dataset.look=lk;el.classList.toggle('bigc',lk==='num');
     const pb=el.querySelector('.pb');if(pb){const t=document.createElement('div');t.innerHTML=mkCard(p);const npb=t.querySelector('.pb');if(npb){pb.replaceWith(npb);fillArt(el)}}}}
   prev=lk}}
@@ -8070,6 +8084,8 @@ globalThis.DR_VOCAB=()=>({cardFields:Object.keys(san({})),scenes:Object.keys(SC)
 /* one card's timeline picture as SVG, for scripts/picture_sheet.cjs (no browser needed) */
 globalThis.DR_PICTURE=p=>{prep(p);return mainArt(p)};
 /* For you's order as paced (24yhp-pace.js), for the feel check and local tests: [id, hard news, sombre, carried] */
+/* DR_QUOTE(n): shuffle today's For you n times, pace it and keep quotes apart; counts the times the Wisdom card still sits next to a poem or verse, or three hard-news cards end up in a row */
+globalThis.DR_QUOTE=n=>{const T=(LIST||[]).filter(p=>!CY.has(p.id)),R=(LIST||[]).filter(p=>CY.has(p.id));let near=0,run=0,wis=T.some(qWis),id=(T.find(qWis)||{}).id||'';for(let t=0;t<(n||200);t++){const S=T.slice();for(let a=S.length-1;a>0;a--){const b=Math.floor(Math.random()*(a+1));[S[a],S[b]]=[S[b],S[a]]}const L=[...S,...R];paceList(L);quoteApart(L);const i=L.findIndex(qWis);if(i>=0&&(qLook(L[i-1])&&!qWis(L[i-1])||qLook(L[i+1])&&!qWis(L[i+1])))near++;for(let k=2;k<T.length;k++)if(paceHard(L[k])&&paceHard(L[k-1])&&paceHard(L[k-2])){run++;break}}return {wis,id,near,run,n:n||200}};
 globalThis.DR_PACE=()=>(LIST||[]).map(p=>[p.id,paceHard(p),paceHeavy(p),CY.has(p.id)]);
 /* Card look names on For you (24ym-mockup.js), for checking no two adjacent cards share a look */
 globalThis.DR_LOOKS=()=>[...document.querySelectorAll('.feedin > article.post.mkc')].map(e=>e.dataset.look||'');
@@ -8181,8 +8197,9 @@ if(NW.on&&NW.day===1&&typeof calmOff!='undefined')calmOff=true;
   if(S&&S[-1]&&r.list.length>3){S[2]=[...S[-1],...(S[2]||[])];delete S[-1]}
   if(typeof HM!='undefined'&&HM.wowAt){const w=Object.values(HM.wowAt)[0];HM.wowAt={};if(w&&r.list[0])HM.wowAt[r.list[0].id]=w}
  }
- /* the looks were chosen for the order before these moves: choose them again so no two neighbours share one (R7) */
- if(typeof assignFeedLooks=='function')assignFeedLooks(r.list);
+ /* the moves above come after the pacing and the quote rule: apply both again (neither moves the first post), then choose
+    the looks again so no two neighbours share one (R7) */
+ nwRefit(r.list);
  /* the count on the briefing row follows what is really in the list */
  if(typeof TODAY_META!='undefined'){const nc=r.list.filter(p=>!CY.has(p.id)).length,rv=r.list.length-nc,nt=nc+(TODAY_META.wow||0)+(TODAY_META.meme||0);
   TODAY_META.newCards=nc;TODAY_META.rev=rv;TODAY_META.newTotal=nt;
@@ -8191,6 +8208,7 @@ if(NW.on&&NW.day===1&&typeof calmOff!='undefined')calmOff=true;
  r.head=r.head.replace(/(<section class="lcard[^>]*>)([\s\S]*?)(<\/section>)/,(m,a,b,c)=>a+b+pgBar(r.list)+c);
  return r}}
 
+function nwRefit(L){if(typeof paceList=='function')paceList(L);if(typeof quoteApart=='function')quoteApart(L);if(typeof assignFeedLooks=='function')assignFeedLooks(L)}
 /* ---- 8: today's reading line ---- */
 const pgCount=list=>{const L=(list||LIST).filter(p=>p&&!CY.has(p.id)&&!p._rev);return [L.filter(p=>rd[p.id]).length,L.length]};
 function pgBar(list){const [n,t]=pgCount(list);if(!t)return '';const w=Math.round(100*n/t);
@@ -8229,7 +8247,7 @@ dev.addEventListener('click',e=>{const gb=e.target.closest('[data-gf]');if(gb){c
 /* a challenge link: that card comes first on For you, under a line that says who asked */
 {const _c=compose;compose=function(){const r=_c.apply(this,arguments);if(!CHL||!r||state.f!=='all'||(typeof FF!='undefined'&&FF!=='all')||!Array.isArray(r.list))return r;
  const p=byId(CHL.id)||(typeof KN!='undefined'&&KN.get(CHL.id));if(!p||!qDataOf(p))return r;const pp=prep(p);
- r.list=[pp,...r.list.filter(x=>x.id!==pp.id)];CHLF=pp.id;if(typeof assignFeedLooks=='function')assignFeedLooks(r.list);return r}}
+ r.list=[pp,...r.list.filter(x=>x.id!==pp.id)];CHLF=pp.id;nwRefit(r.list);return r}}
 let CHLF=null;
 {const _p=post;post=function(p,i){const h=_p(p,i);if(!p||!CHL||p.id!==CHLF||state.f!=='all')return h;
  return `<div class="chhd" role="note">${aic('spark')}<span><b>A friend challenged you.</b> Make your guess, then see theirs.</span></div>`+h}}

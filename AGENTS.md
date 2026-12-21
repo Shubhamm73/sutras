@@ -61,8 +61,8 @@ Where things live
 - For you's filter chips, The thread, Back again, the big-number, question, quote and glossed-verse looks and the
   Wait, what? facts (`wow`, DATA-SPEC 3.9): src/js/24yi-home.js with src/css/30h-home.css; check_day.py check_wow
   (WOW_FROM).
-- Pacing on For you (no three hard-news cards in a row, lighter after Sombre): src/js/24yhp-pace.js, with the
-  DR_PACE hook in 24z-vocab.js. Calm motion, the reading line, Start a rabbit hole and Ideas map on Explore, saved
+- Pacing on For you (no three hard-news cards in a row, lighter after Sombre; the Wisdom card never beside the poem or a
+  verse, so it is always a quote, quoteApart): src/js/24yhp-pace.js, with the DR_PACE and DR_QUOTE hooks in 24z-vocab.js. Calm motion, the reading line, Start a rabbit hole and Ideas map on Explore, saved
   trails (dr_trails) and the laptop line length: src/js/24yj-finish.js with src/css/30j-finish.css (DATA-SPEC 3.4).
   Pick up where you left off (dr_half), Why this card? in the ⋯ sheet, and the
   app shortcuts (manifest.webmanifest, ?go=): src/js/24yk-upgrades.js.

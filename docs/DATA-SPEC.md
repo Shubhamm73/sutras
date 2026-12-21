@@ -210,7 +210,11 @@ Nothing new goes in a day file for these; they reuse fields already described, s
 - Pacing (src/js/24yhp-pace.js): For you never shows three hard-news cards in a row (a news or world story whose tone
   is not good news or hopeful), and after a Sombre story the next card is a lighter one; lighter cards are pulled
   forward, nothing is dropped, and the cards carried from earlier days keep their order. So set `tone` honestly: it
-  decides the order as well as the label.
+  decides the order as well as the label. The Wisdom card is always drawn as a quote (his pick, 21 Dec: "Always a
+  quote"): two quote cards never sit side by side, so when the Wisdom card lands next to the poem or a verse it moves
+  down (or, if no place below fits, up) to the first place with no quote card beside it that keeps the pacing rule
+  (`quoteApart`), and the look picker never trades its quote for another look. Nothing for the day to write: Today
+  holds the Wisdom card (`WISTODAY_FROM`).
 - Explore shows Start a rabbit hole (up to four unread ideas, each with at least two ideas leading on from it through
   the links of 9.2 and its topic) and Ideas map (opens You, Map). A story longer than about two and a half screens
   has a thin reading line under its top bar; on a wide screen story text keeps to about 65 letters a line. Save trail
@@ -611,7 +615,8 @@ App only (no new field):
   poems; Quizzes off drops Daily recall and Make a call. No list means everything. You, Settings, "Your interests".
 - **A new reader's For you (days 1 to 3):** no Back for review cards, no Daily recall, no "It's late" note on day 1;
   the first post is a news story with a photo (not a grim one when there is a choice), the Wait, what? fact above it,
-  and One thing after the third post. Cards carry only Read, Save and Share, with no Wander chips, no series line and
+  and One thing after the third post (after these moves, and the move of One thing's card for everyone, the pacing rule
+  and the quote rule apply again and the looks are chosen again). Cards carry only Read, Save and Share, with no Wander chips, no series line and
   no "The thread" box.
 - **The reading line (everyone):** a thin line along the bottom of the briefing row fills as today's posts are read.
   The end card says how many of today's posts were read ("You've read 3 of today's posts", in place of "N new today"), offers **Share today in 3** (a 1080x1920 picture of the first

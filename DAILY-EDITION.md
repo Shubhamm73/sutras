@@ -528,7 +528,8 @@ each Expert table against rl.x and xp and take out any figure the words already 
 - today (TODAY_FROM): list exactly 12 unique picks for For you: 3 news/world keys, 1 markets key, 4 lessons keys (1 money,
   1 science, 1 mind, 1 wis or veda), 1 poem key (or the other of wis/veda), 1 timeless key, 1 wow:0|1, 1 meme key.
   From 22 Dec (WISTODAY_FROM) one of them is always the Wisdom card (wis), so its quote card shows on For you; the other
-  pick is the verse (veda) or the poem.
+  pick is the verse (veda) or the poem. The app keeps the Wisdom card away from the poem and the verse on For you, so it
+  always shows as a quote; nothing to write for that beyond its qt.
 - hook (HOOK_FROM): 8 to 18 concrete words on every news, markets, world, lesson and timeless card; no wire openers
   ("An international", "The Union", "According to", "Officials said", "In a statement", "Authorities").
 - Picture on every lesson & timeless card (PIC_ALL_FROM): ph or a valid v chart, plus a teaching see line of 6+ words.

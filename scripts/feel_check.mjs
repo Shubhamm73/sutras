@@ -564,6 +564,12 @@ for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'table
     for (let i = 0; i < L.length; i++) { if (!L[i][1]) l++; if (i >= 2 && L[i][1] && L[i - 1][1] && L[i - 2][1]) r++; if (i >= 1 && L[i - 1][2] && L[i][1]) g++; } return {r, g, l}; });
   if (!pc) problems.push(`finish ${name}: the pacing hook DR_PACE is missing`);
   else if (pc.l >= 2) { if (pc.r) problems.push(`finish ${name}: For you shows three hard-news cards in a row ${pc.r} time(s)`); if (pc.g) problems.push(`finish ${name}: hard news follows a sombre story ${pc.g} time(s)`); }
+  /* the Wisdom card is always a quote (his pick, 21 Dec): over 500 shuffles it never sits beside the poem or a verse,
+     the pacing still holds, and on screen it is drawn as a quote */
+  { const qa = await E(() => window.DR_QUOTE ? window.DR_QUOTE(500) : null);
+    if (!qa) problems.push(`finish ${name}: the hook DR_QUOTE is missing`);
+    else if (qa.wis) { if (qa.near) problems.push(`finish ${name}: the Wisdom card sat beside the poem or a verse in ${qa.near} of ${qa.n} shuffles`); if (qa.run) problems.push(`finish ${name}: keeping quotes apart left three hard-news cards in a row in ${qa.run} of ${qa.n} shuffles`); }
+    if (qa && qa.wis && !(await E(id => !!document.querySelector(`.feedin article.post[data-id="${CSS.escape(id)}"] .mkqt`), qa.id))) problems.push(`finish ${name}: the Wisdom card is not drawn as a quote on For you`); }
   { const fc = await E(async () => { const t = document.querySelector('.feedin .lcard [data-ftog="chips"]'); const r0 = document.querySelector('.ffc'); if (t && r0 && r0.hidden) { t.click(); await new Promise(z => setTimeout(z, 250)); } const r = document.querySelector('.ffc'); if (!r) return null; const R = r.getBoundingClientRect(); return {over: r.scrollWidth - r.clientWidth, cut: [...r.children].filter(b => { const x = b.getBoundingClientRect(); return x.left < R.left - 1 || x.right > R.right + 1; }).map(b => b.textContent)}; });
     if (fc && (fc.over > 1 || fc.cut.length)) problems.push(`finish ${name}: the For you chips scroll sideways or cut ${fc.cut.join(', ') || 'a chip'} short`); }
   /* tablet and laptop: the side menu stays put while the feed scrolls (his ask, 20 Dec night), and fits the screen */
