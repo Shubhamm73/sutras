@@ -25,6 +25,8 @@
 
 /* the icon menu (tablet, and laptops under 1240): round buttons in one centred line */
 :root .vtb .side,:root .vlp .side{align-items:center;padding:6px 0 18px;gap:4px}
+/* nothing in the menu is squeezed to fit a short window: the menu scrolls inside itself instead (30w-top.css) */
+:root .vtb .side>*,:root .vlp .side>*{flex-shrink:0}
 :root .vtb .side .mark,:root .vlp .side .mark{margin:8px auto 12px}
 :root .vtb .side .it,:root .vlp .side .it{width:52px;height:52px;padding:0;justify-content:center;gap:0;border-radius:999px;font-size:17px}
 :root .vtb .side .it span,:root .vlp .side .it span{display:none}
