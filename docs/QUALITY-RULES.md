@@ -535,6 +535,11 @@ the morning review (section 12) judges items 3 to 6 and 8 too, after the day is 
   names only, 3 ideas to keep and 3 quick recall questions, fixed for the week (on For you only the short card shows).
 - **Morning stories (`STORIES_FROM = 2026-12-21`) [checked]:** at least 8 cards carry a 4 to 12 word `stl` line; no
   autoplay, Back closes overlay, viewed frames dim.
+- **Morning stories circles (`STORYPIC_FROM = 2026-12-22`) [checked]:** every circle shows a picture, never an empty
+  one: every lesson and timeless card's `tp` has a story icon (`storyIcons` in scripts/vocab.json) and every news story
+  carries `ph`. In the app, a story not yet watched has a ring and sits on the left; a watched one turns grey and slides
+  to the right end. feel_check fails a circle with no photo or icon, a new story right of a seen one, a watched story
+  that did not move, or a frame over 50 ms while they move.
 - **One thing to understand today (`ONE_FROM = 2026-12-21`) [checked]:** top-level `one` (`t`, `b` 10–60 words, `see`,
   `from` card key today, optional `v`) draws as the first card on For you with its diagram.
 - **Daily recall & End-of-day check (N3, N7):** one recall surface per day after card 7 on For you (skippable, max 3, never a card already on For you that day);

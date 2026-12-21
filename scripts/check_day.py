@@ -2939,7 +2939,7 @@ def report(D):
     return False
 
 
-DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM', 'QUALITY_FROM', 'ONCE_FROM', 'TODAY_FROM', 'HOOK_FROM', 'PIC_ALL_FROM', 'GUESS_FROM', 'MKT_FROM', 'ONE_FROM', 'STORIES_FROM', 'FU_FROM', 'GLOSS_FROM', 'CALL_FROM', 'YOU_FROM', 'FRAMES_FROM')
+DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM', 'QUALITY_FROM', 'ONCE_FROM', 'TODAY_FROM', 'HOOK_FROM', 'PIC_ALL_FROM', 'GUESS_FROM', 'MKT_FROM', 'ONE_FROM', 'STORIES_FROM', 'STORYPIC_FROM', 'FU_FROM', 'GLOSS_FROM', 'CALL_FROM', 'YOU_FROM', 'FRAMES_FROM')
 
 
 def apply_rules_as_of(day):
@@ -3544,6 +3544,7 @@ def check_one(D):
 
 # ---------- N1 Morning stories (from 2026-12-21) ----------
 STORIES_FROM = '2026-12-21'
+STORYPIC_FROM = '2026-12-22'
 
 
 def check_stories(D):
@@ -3565,6 +3566,15 @@ def check_stories(D):
             n_stl += 1
     if ds >= STORIES_FROM and n_stl < 8:
         D.bad('stl', f'required from {STORIES_FROM}: at least 8 cards must carry stl (4-12 word story frame line); got {n_stl}')
+    # every circle in Morning stories shows a picture (his ask, 21 Dec): a news story's photo, or the icon the app
+    # keeps for a lesson or timeless card's topic (vocab.json storyIcons). A topic with no icon would draw an empty circle.
+    if ds >= STORYPIC_FROM:
+        icons = set(VOCAB.get('storyIcons') or [])
+        for kind, i, c in all_cards(d):
+            if kind in ('lessons', 'timeless') and c.get('tp') not in icons:
+                D.bad(where(kind, i, c), f'from {STORYPIC_FROM}: topic tp {c.get("tp")!r} has no Morning stories icon; use a topic the app knows ({", ".join(sorted(icons))}) (DATA-SPEC 8, Morning stories)')
+            if kind == 'news' and not isinstance(c.get('ph'), dict):
+                D.bad(where(kind, i, c), f'from {STORYPIC_FROM}: a news story needs its photo in ph, which is also its Morning stories circle (DATA-SPEC 3.13)')
 
 
 # ---------- N4 Story so far (from 2026-12-21) ----------
