@@ -1,0 +1,42 @@
+name: Old address
+# Turns https://shubhamm73.github.io/sutras/ into the "Sutras has moved" page (tools/old-address/, DATA-SPEC 3.23), so the
+# old address carries readers' saved reading to the new one and no longer serves the repository's files.
+# Run by hand with the new address, only after the owner sets Settings > Pages > Source to "GitHub Actions"; until then
+# GitHub Pages keeps serving the whole repository from main as before. Undo: set the source back to "Deploy from a branch",
+# main, / (root).
+on:
+  workflow_dispatch:
+    inputs:
+      address:
+        description: 'The new address, https and ending in / (for example https://sutras.NAME.workers.dev/)'
+        required: true
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: old-address
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make the page
+        env:
+          NEW: ${{ github.event.inputs.address }}
+        run: |
+          echo "$NEW" | grep -qE '^https://[a-z0-9.-]+/$' || { echo "::error::The address must look like https://sutras.NAME.workers.dev/"; exit 1; }
+          mkdir -p _site
+          for f in index.html sw.js; do sed "s#NEW_ADDRESS#$NEW#g" tools/old-address/$f > _site/$f; done
+          ! grep -q NEW_ADDRESS _site/*
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: pages
+        uses: actions/deploy-pages@v4

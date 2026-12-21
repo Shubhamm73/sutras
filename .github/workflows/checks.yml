@@ -71,7 +71,8 @@ jobs:
         # DATA-SPEC 3.23: tools/publish.mjs minifies the page; this draws that copy, so nothing ships that only breaks once minified.
         # It replaces index.html and sw.js in this throwaway checkout only.
         run: |
-          npm i --no-save --no-audit --no-fund esbuild@0.24
+          # one install with the tools above: npm drops other --no-save packages when it installs one alone
+          npm i --no-save --no-audit --no-fund jsdom playwright-core pngjs esbuild@0.24
           node tools/publish.mjs
           cp dist/index.html index.html && cp dist/sw.js sw.js
           newest=$(ls data/day-*.json | sort | tail -1 | sed 's/.*day-\(.*\)\.json/\1/')
