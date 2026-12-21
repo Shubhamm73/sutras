@@ -1,0 +1,64 @@
+name: Deploy to Cloudflare
+# Publishes the app to the Cloudflare Worker "sutras" (wrangler.jsonc): node tools/publish.mjs makes dist/ with only the files
+# visitors need, minified, and wrangler deploys it. Runs on every push to main, after "Import today's feed" and "Make the spoken
+# briefing" (their own pushes start no workflow by themselves), and by hand. Until the repository has the two secrets
+# CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID it does nothing and says so; GitHub Pages keeps serving the site meanwhile.
+# Undo for a bad deploy: run this by hand with plain set to true (readable code), or roll back in Cloudflare's dashboard.
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Import today's feed", "Make the spoken briefing"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      plain:
+        description: 'Publish the readable code instead of the minified one (true or false)'
+        required: false
+        default: 'false'
+permissions:
+  contents: read
+concurrency:
+  group: deploy-cloudflare
+  cancel-in-progress: true
+jobs:
+  deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Secrets present?
+        id: ok
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::notice::No Cloudflare secrets yet, so nothing is deployed (GitHub Pages still serves the site)."; echo "go=no" >> "$GITHUB_OUTPUT"
+          else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.ok.outputs.go == 'yes'
+        with:
+          ref: main
+      - name: Build is current
+        if: steps.ok.outputs.go == 'yes'
+        run: node tools/build.mjs --check
+      - name: Make the published folder
+        if: steps.ok.outputs.go == 'yes'
+        run: |
+          npm i --no-save --no-audit --no-fund esbuild@0.24
+          if [ "${{ github.event.inputs.plain }}" = true ]; then node tools/publish.mjs --plain; else node tools/publish.mjs; fi
+      - name: Deploy
+        if: steps.ok.outputs.go == 'yes'
+        run: npx --yes wrangler@4 deploy 2>&1 | tee /tmp/deploy.log
+      - name: Confirm the live site shows the newest day
+        if: steps.ok.outputs.go == 'yes'
+        run: |
+          URL=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' /tmp/deploy.log | head -1)
+          [ -n "$URL" ] || { echo "::warning::Could not read the address from wrangler's output; check the Worker in Cloudflare."; exit 0; }
+          D=$(python3 -c "import json;print(json.load(open('data/latest.json'))['date'])")
+          for i in $(seq 1 10); do
+            if curl -fsSL "$URL/data/latest.json?t=$(date +%s)" | python3 -c "import json,sys;sys.exit(0 if json.load(sys.stdin).get('date')=='$D' else 1)"; then echo "Live at $URL: latest.json shows $D"; exit 0; fi
+            sleep 15
+          done
+          echo "::error::$URL/data/latest.json does not show $D."; exit 1

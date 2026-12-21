@@ -101,6 +101,11 @@ Where things live
 - The side menu on tablet and laptop stays where it is while the feed scrolls (his ask, 20 Dec night): position sticky
   in src/css/30w-top.css, the last word on .side; a menu taller than the screen scrolls inside itself. Never set .side back
   to relative or absolute; feel_check ("finish") scrolls the feed and fails when the menu moves.
+- What visitors are served (DATA-SPEC 3.23): tools/publish.mjs makes dist/ with only the app's files, minified; the Worker
+  in wrangler.jsonc serves it, deployed by .github/workflows/deploy.yml ("Deploy to Cloudflare"; idle until the Cloudflare
+  secrets exist). A new file the app fetches at run time must be added to FILES or FOLDERS in tools/publish.mjs, or the
+  live site answers 404 for it. Reading carried from an old address: src/js/00c-carry.js; the page left at the old
+  address: tools/old-address/.
 - A correction or redo gets a later `updated` from scripts/import_day.py, and the app (01-standalone, __drNet; 25-start)
   takes a newer copy of the same day when the network brings it, so a phone that opened the morning copy is not stuck on it.
 - scripts/check_day.py is one module: a new helper never reuses a name already defined in it (grep "^def name" first).

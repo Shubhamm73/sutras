@@ -633,6 +633,22 @@ App only (no new field):
 - **A shared link:** index.html carries og: and twitter: tags; the picture is data/og.png, drawn each publish by
   scripts/og_image.py (import-day.yml) from the day's `one.t`, else the first news `hook`.
 
+### 3.23 Publishing only the app, and reading carried to a new address (his ask of 21 Dec; app only, nothing in a day file)
+- **What visitors are served:** `node tools/publish.mjs` makes `dist/` with only index.html, sw.js, manifest.webmanifest,
+  privacy.html, the icons, fonts/, data/ and lib/, and `_headers` (no-cache on the page, sw.js and day files). The page's
+  scripts and styles and sw.js are minified (no comments, short names); the repository keeps the readable code. Nothing
+  else (rules, docs, scripts/, src/, mockups, labs, workflows) is ever published there. `--plain` skips the minifying.
+- **Where:** the Cloudflare Worker `sutras` (wrangler.jsonc, static files only), deployed by .github/workflows/deploy.yml
+  ("Deploy to Cloudflare") on every push to main, after "Import today's feed" and "Make the spoken briefing", and by hand.
+  Until the repository has the secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID it deploys nothing; GitHub Pages
+  serves https://shubhamm73.github.io/sutras/ as before until the owner switches.
+- **The offline copy and redirects:** a host may answer ./index.html with a redirect to ./ (Cloudflare does); sw.js stores
+  such answers without the "redirected" mark (clean), because a browser refuses to open a redirected copy as a page.
+- **Carrying reading over (src/js/00c-carry.js, runs before 00n-newcomer.js):** a link ending `#carry=v1.<base64url JSON of
+  key: saved text>` adds each `dr_` key this address does not hold yet (never `dr_acct`, at most 400 keys); `dr_first`
+  keeps the earlier date, so a carried reader is not new again. The fragment is removed at once and never reaches a
+  server. One toast: "Your reading came with you". The page left at the old address is tools/old-address/ (its README).
+
 ## 4. Fields by kind
 
 **News and markets**: `big` (news, from 20 Dec, required on every news card with `facts`: 40 to 120 characters, no digits, one plain sentence on what the first fact's figure counts, such as "The Senate's vote to override the veto, with only one senator on the president's side"; For you shows it under the figure when it draws the card's number big; never a 4-word run from `t` or `hook`), `when`, `hook` <110, `b` <380, `why` <260, `facts` (≤3 pairs, label ≤14, value ≤12),
