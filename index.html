@@ -8208,7 +8208,7 @@ if(NW.on&&NW.day===1&&typeof calmOff!='undefined')calmOff=true;
  return r}}
 
 /* ---- 8: today's reading line ---- */
-const pgCount=list=>{const L=(list||LIST).filter(p=>p&&!CY.has(p.id)&&!p._tl&&!p._rev);return [L.filter(p=>rd[p.id]).length,L.length]};
+const pgCount=list=>{const L=(list||LIST).filter(p=>p&&!CY.has(p.id)&&!p._rev);return [L.filter(p=>rd[p.id]).length,L.length]};
 function pgBar(list){const [n,t]=pgCount(list);if(!t)return '';const w=Math.round(100*n/t);
  return `<div class="nwpg" role="progressbar" aria-label="Today’s posts read" aria-valuemin="0" aria-valuemax="${t}" aria-valuenow="${n}" aria-valuetext="${n} of ${t} read"><i style="width:${w}%"></i></div>`}
 function pgRefresh(){const b=fin.querySelector('.lcard .nwpg');if(!b)return;const [n,t]=pgCount();if(!t)return;b.setAttribute('aria-valuenow',n);b.setAttribute('aria-valuetext',`${n} of ${t} read`);const i=b.firstElementChild;if(i)i.style.width=Math.round(100*n/t)+'%'}
@@ -8252,10 +8252,11 @@ let CHLF=null;
 
 /* ---- 10, 12 and the count, on the end of today's For you ---- */
 {const _cu=caughtUp;caughtUp=function(list,sub){const h=_cu.apply(this,arguments);if(state.f!=='all')return h;const [n,t]=pgCount();
- const read=t?`<p class="eodn">You read ${n} of today’s ${t} posts.</p>`:'';
+ const read=t?`<p class="eodn">${n>=t?'You’ve read all of today’s posts.':n?`You’ve read ${n} of today’s posts.`:'Nothing read yet today. The posts above are waiting.'}</p>`:'';
  const t3=`<button type="button" class="eodb" data-t3="1">${ic('image')}<span>Share today in 3</span></button>`;
  const inst=n>=Math.min(3,t)&&typeof instOn=='function'&&instOn()?`<div class="eodi"><p>Add Sutras to your home screen so tomorrow’s 10 minutes are one tap away.</p><button type="button" class="eodb" data-inst="1">${ic('dl')}<span>Add to home screen</span></button></div>`:'';
- return h.replace('<span class="cun">',()=>read+`<div class="eodr">${t3}</div>`+inst+'<span class="cun">')}}
+ /* one count, not two: the line of how many were read takes the place of "N new today" */
+ return h.replace(/(<b>A good place to stop<\/b>)<p>[^<]*<\/p>/,(m,x)=>x+(read||m.slice(x.length))).replace('<span class="cun">',()=>`<div class="eodr">${t3}</div>`+inst+'<span class="cun">')}}
 {const _t=tlTail;tlTail=function(){const x=_t.apply(this,arguments);const c=fin.querySelector('.cup');if(c&&!c.dataset.tly){c.dataset.tly='1';
  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();tly('day','end')}});io.observe(c)}return x}}
 dev.addEventListener('click',e=>{const t=e.target.closest('[data-t3]');if(t){e.stopPropagation();e.preventDefault();buzz(6);today3Share();return}

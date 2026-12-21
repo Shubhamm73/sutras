@@ -618,7 +618,7 @@ App only (no new field):
   and One thing after the third post. Cards carry only Read, Save and Share, with no Wander chips, no series line and
   no "The thread" box.
 - **The reading line (everyone):** a thin line along the bottom of the briefing row fills as today's posts are read.
-  The end card says "You read N of today's M posts", offers **Share today in 3** (a 1080x1920 picture of the first
+  The end card says how many of today's posts were read ("You've read 3 of today's posts", in place of "N new today"), offers **Share today in 3** (a 1080x1920 picture of the first
   news hook, the Wait, what? fact and One thing's title, under 300 KB) and, once 3 posts are read and the app is not
   installed, "Add Sutras to your home screen" (the browser's own install, no permission prompt).
 - **After a guess (everyone):** "Challenge a friend" shares `?c=CARD&a=PICK`; the friend sees that card first under
