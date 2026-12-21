@@ -42,8 +42,19 @@ jobs:
       - name: Make the published folder
         if: steps.ok.outputs.go == 'yes'
         run: |
-          npm i --no-save --no-audit --no-fund esbuild@0.24
+          npm i --no-save --no-audit --no-fund esbuild@0.24 playwright-core
           if [ "${{ github.event.inputs.plain }}" = true ]; then node tools/publish.mjs --plain; else node tools/publish.mjs; fi
+      - name: The layout is right at phone (also after sign-in), tablet and laptop sizes, or nothing is deployed
+        # DATA-SPEC 3.25 (his report, 21 Dec): the exact folder about to go live is opened in Chrome first
+        if: steps.ok.outputs.go == 'yes'
+        run: node scripts/layout_check.mjs --out layout-check
+      - name: Keep the layout screenshots
+        if: always() && steps.ok.outputs.go == 'yes'
+        uses: actions/upload-artifact@v4
+        with:
+          name: layout-check
+          path: layout-check/
+          retention-days: 14
       - name: Deploy
         if: steps.ok.outputs.go == 'yes'
         run: npx --yes wrangler@4 deploy 2>&1 | tee /tmp/deploy.log

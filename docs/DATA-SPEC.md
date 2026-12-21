@@ -355,7 +355,8 @@ the row rules). Setting it up again: docs/ACCOUNTS.md. src/js/00b-account-return
 Coming back from Google, the page keeps phone scale: the layout is chosen by the page's own width
 (documentElement.clientWidth, never a zoomed-out window) and checked again on return, show, focus and twice after
 start; the viewport is set again on the sign-in return; a long name or address wraps; and the page clips anything
-wider than the screen instead of letting the browser zoom out (src/js/19-the-app.js, 00b-account-return.js).
+wider than the screen instead of letting the browser zoom out (src/js/19-the-app.js, 00b-account-return.js). That width
+alone is not believed either (21 Dec): see 3.25.
 
 ### 3.9 Wait, what? facts: `wow` (from 20 Dec, checked)
 
@@ -683,6 +684,28 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
   key: saved text>` adds each `dr_` key this address does not hold yet (never `dr_acct`, at most 400 keys); where it holds
   one already, lists are joined and records gain only the entries they lack, anything else stays; `dr_first` keeps the earlier date, so a carried reader is not new again. The fragment is removed at once and never reaches a
   server. One toast: "Your reading came with you". The page left at the old address is tools/old-address/ (its README).
+
+### 3.25 The layout at every size (his report, 21 Dec; app only, nothing in a day file)
+- **A phone always gets the phone layout (src/js/00v-viewport.js, VWF):** back from Google sign-in, Chrome on his phone laid
+  the page out about 980px wide (Chrome's width for a page whose viewport tag is not in effect, as in its Desktop site mode),
+  and the app chose the tablet layout. The layout is now chosen by `VWF.width()`: the page's own width, unless it is more than
+  1.3 times what the screen shows (visualViewport.width x visualViewport.scale), when the screen's width is used. Then the
+  viewport tag is put in again as a new tag; if the page is still too wide, it is opened again once (never while a sign-in is
+  being saved, at most once a minute, sessionStorage `dr_vwre`); if it is still too wide, the phone layout shows with a note
+  (`.vwfix`): Chrome's Desktop site is on, untick it in the ⋮ menu, and a Try again button.
+- **Which layout:** phone under 700 wide; tablet 700 to 999 (the icon menu and the feed); laptop from 1000, tablets in
+  landscape too (menu, feed and right column, as X does). 19-the-app.js lay().
+- **Widths (src/css/30y-wide.css, the last word on them):** tablet: menu 72, feed the rest up to 720. Laptop: 1000 to 1239:
+  icon menu 76, right column 320, feed up to 640; 1240 to 1399: menu with names 248, right 340, feed up to 660; 1400 to 1599:
+  276, 360, feed up to 700; from 1600: 300, 380, feed up to 720. The leftover width is two equal outer margins, with no gap
+  between the columns. The menu shows names and Today's outline from 1240; the outline is a box like the right column's,
+  each title whole on up to two lines, never cut off by the feed. A story opened on a tablet or laptop sits exactly over the feed.
+- **Checked (scripts/layout_check.mjs, on the published dist/):** phones 412 and 360 wide, a phone back from sign-in, back
+  from sign-in with the viewport tag not in effect (put right with no reload), and with Chrome's Desktop site on (one reload
+  at most, then the phone layout and the note); phone landscape 915; tablets 768 and 820 portrait, 1024, 1180 and 1280
+  landscape; laptops 1280, 1366, 1456, 1512, 1728 and 1920. It fails on the wrong layout, a page wider than the screen,
+  any column off the widths above or unequal margins, anything cut off in the menu or right column, or a story not over the
+  feed. Run by "Checks", by "Feel check" on work branches ([part: layout]), and by "Deploy to Cloudflare" before it deploys.
 
 ## 4. Fields by kind
 

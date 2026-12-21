@@ -107,6 +107,13 @@ Where things live
 - The side menu on tablet and laptop stays where it is while the feed scrolls (his ask, 20 Dec night): position sticky
   in src/css/30w-top.css, the last word on .side; a menu taller than the screen scrolls inside itself. Never set .side back
   to relative or absolute; feel_check ("finish") scrolls the feed and fails when the menu moves.
+- The layout at every size (his report, 21 Dec; DATA-SPEC 3.25): a phone always gets the phone layout, whatever width
+  Chrome lays the page out at (src/js/00v-viewport.js, VWF; never choose a layout from innerWidth or clientWidth alone, use
+  VWF.width()); tablet 700 to 999, laptop from 1000; the column widths live only in src/css/30y-wide.css, the last word on
+  them. scripts/layout_check.mjs opens the published build (dist/) at phone (also back from sign-in and with Desktop site
+  on), tablet and laptop sizes and fails on the wrong layout, anything cut off or columns off their widths. It runs in
+  Checks, in Feel check on work branches and in Deploy to Cloudflare before anything goes live; a change to the shell,
+  the menu, the right column or the viewport passes it first.
 - What visitors are served (DATA-SPEC 3.24): tools/publish.mjs makes dist/ with only the app's files, minified; the Worker
   in wrangler.jsonc serves it, deployed by .github/workflows/deploy.yml ("Deploy to Cloudflare"; idle until the Cloudflare
   secrets exist). A new file the app fetches at run time must be added to FILES or FOLDERS in tools/publish.mjs, or the
@@ -182,7 +189,7 @@ Upgrading safely: rules every change follows
 - Today is 12 new posts plus up to 3 review cards (Shubham, 20 Dec 2026).
 - Test the part, then the whole (the owner's standing rule). While you fix one thing, run only the checks that
   cover it, not every check on every push. Put [part: NAMES] in the commit message, NAMES being any of feel,
-  scroll, render, tap and theme (comma-separated) or none, and the work-branch workflows run just those parts; or
+  scroll, render, layout, tap and theme (comma-separated) or none, and the work-branch workflows run just those parts; or
   start one by hand with its inputs: Feel check (part, size, day), Tap lag (size, e.g. phone), Checks (day, size).
   The local checks in 6 still run before every push. Once the fix works, run everything once: a push with no
   [part:] tag, so Feel check, Tap lag and Theme shots run in full, and Checks started by hand with no inputs. Only
@@ -197,7 +204,7 @@ Before you push
    python3 scripts/check_day.py --all (every published day must still pass) and python3 scripts/check_library.py.
 7. Smoothness is non-negotiable (CHECKLIST.md, standing rule): every tap, swipe, screen and transition the change
    touches is checked on screen at phone, tablet landscape and laptop sizes and timed (scripts/feel_check.mjs,
-   scripts/scroll_perf.mjs, scripts/render_check.mjs) before it goes live. If it isn't smooth, it doesn't ship.
+   scripts/scroll_perf.mjs, scripts/render_check.mjs, scripts/layout_check.mjs) before it goes live. If it isn't smooth, it doesn't ship.
    Those scripts need Google Chrome (or CHROME_PATH). With no Chrome on your machine, let GitHub run them first:
    push your change to a branch named claude/SOMETHING (never main yet); the workflows "Feel check", "Tap lag"
    and "Theme shots" run on it by themselves (only the named parts if the commit says [part: ...], see "Test the

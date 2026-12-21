@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       part:
-        description: 'Only these parts while fixing: feel, scroll, render (comma-separated); empty means all'
+        description: 'Only these parts while fixing: feel, scroll, render, layout (comma-separated); empty means all'
         required: false
         default: ''
       size:
@@ -30,7 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Which parts run
-        # while fixing, a commit message with [part: feel,render] (any of feel, scroll, render, tap, theme, or none) runs only those parts;
+        # while fixing, a commit message with [part: feel,render] (any of feel, scroll, render, layout, tap, theme, or none) runs only those parts;
         # by hand, the part input does the same; no tag and no input runs everything (the full run before main)
         env:
           MSG: ${{ github.event.head_commit.message }}
@@ -61,6 +61,18 @@ jobs:
           newest=$(ls data/day-*.json | sort | tail -1 | sed 's/.*day-\(.*\)\.json/\1/')
           for d in ${DAY:-$(printf '%s\n' "$newest" 2026-12-19 | sort -u)}; do a+=(--day "$d"); done
           node scripts/render_check.mjs "${a[@]}" --out render-check
+      - name: Layout check of the published build, phone (also after sign-in), tablet and laptop (DATA-SPEC 3.25)
+        if: always() && (env.PART == ',all,' || contains(env.PART, ',layout,'))
+        run: |
+          # one install with the tools above: npm drops other --no-save packages when it installs one alone
+          npm i --no-save --no-audit --no-fund playwright-core pngjs esbuild@0.24
+          node tools/publish.mjs && node scripts/layout_check.mjs --out layout-check
+      - name: Put the layout screenshots on this work branch (never on main)
+        if: always() && github.ref != 'refs/heads/main' && startsWith(github.ref, 'refs/heads/claude/') && (env.PART == ',all,' || contains(env.PART, ',layout,'))
+        run: |
+          git config user.name "feel-check" && git config user.email "actions@users.noreply.github.com"
+          mkdir -p _layout && rm -f _layout/* && cp layout-check/*.jpg _layout/ 2>/dev/null || true
+          git add _layout && git commit -q -m "Layout check screenshots (work branch only)" && for i in 1 2 3; do git pull -q --rebase origin ${GITHUB_REF#refs/heads/} && git push -q origin HEAD:${GITHUB_REF#refs/heads/} && break; sleep 4; done || true
       - name: Put the feel screenshots on this work branch (never on main) so they can be looked at
         if: always() && github.ref != 'refs/heads/main' && startsWith(github.ref, 'refs/heads/claude/') && (env.PART == ',all,' || contains(env.PART, ',feel,'))
         run: |
@@ -75,4 +87,5 @@ jobs:
           path: |
             feel-check/
             render-check/
+            layout-check/
           retention-days: 7

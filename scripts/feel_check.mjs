@@ -103,9 +103,9 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
     if (await E(() => !!document.querySelector('.dp.open'))) { await E(() => { const a = document.querySelector('.dp.open .dacts'); a && a.scrollIntoView({block: 'center'}); }); await wait(300); await side('a lesson story'); await shot('07c-lesson-buttons'); await E(() => history.back()); await wait(900); }
     else problems.push(`${name}: tapping a lesson card did not open its story`); }
   /* search */
-  await run('open search', async () => { if (W >= 1100) await page.click('.srch input'); else await tap('.hb.sxo'); await wait(700); });
+  await run('open search', async () => { if (W >= 1000) await page.click('.srch input'); else await tap('.hb.sxo'); await wait(700); });
   await shot('09-search-start');
-  await run('type in search', async () => { if (W >= 1100) await page.type('.srch input', 'crude oil', {delay: 110}); else await page.type('.sx .sxf input', 'crude oil', {delay: 110}); await wait(300); await page.keyboard.press('Enter'); await wait(900); });
+  await run('type in search', async () => { if (W >= 1000) await page.type('.srch input', 'crude oil', {delay: 110}); else await page.type('.sx .sxf input', 'crude oil', {delay: 110}); await wait(300); await page.keyboard.press('Enter'); await wait(900); });
   await shot('10-search-results');
   const nres = await E(() => document.querySelectorAll('.sxr-row').length); if (!nres) problems.push(`${name}: search for crude oil found nothing`);
   await run('search tabs', async () => { for (const k of ['News', 'Markets', 'Top']) { await E(k => { const b = [...document.querySelectorAll('.sxtabs button')].find(b => b.textContent.trim().startsWith(k)); b && b.click(); }, k); await wait(500); } });

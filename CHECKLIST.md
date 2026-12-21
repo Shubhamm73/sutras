@@ -396,3 +396,9 @@ Built in src/js/00n-newcomer.js, src/js/24zn-newcomer.js and src/css/30x-newcome
 - [x] 5. The screen stays awake while a story or the briefing is open, and sleeps as normal once closed (src/js/24zw-wake.js, Screen Wake Lock; nothing where a browser lacks it). feel_check checks it asks and lets go.
 - [ ] 6. Not tested on his devices: the screen staying awake on the S23 Ultra and on Safari and Chrome on the Mac.
 - [ ] 7. Today's 21 Dec spoken briefing is still the Hindi-led one: remaking it needs his yes (it costs a little of his Gemini key, and the old rule for 21 Dec would need to give way to the new one for that day).
+
+## Layout at every size (his report, 21 Dec: the phone showed the laptop layout after sign-in; on MacBook and tablet "everything is jam-packed in the middle")
+- [x] 1. Phone after Google sign-in: cause found. Chrome laid the page out about 980px wide (its width when a page's viewport tag is not in effect, as in Desktop site mode) and the app believed that width and chose the tablet layout. Now a width much wider than the screen shows is never believed: the viewport tag is put in again, then one fresh load, then the phone layout with a note on how to untick Desktop site (DATA-SPEC 3.25, src/js/00v-viewport.js).
+- [x] 2. Laptop and tablet: one plan for the three columns that fills the window (menu, feed up to 720, right column), equal outer margins, the right column from 1000 wide (tablets in landscape too), names in the menu from 1240, Today's outline as a box with whole titles (src/css/30y-wide.css).
+- [x] 3. Guard: scripts/layout_check.mjs opens the published build at 17 sizes and states, including the sign-in return and Desktop site; it runs in Checks, in Feel check on work branches and in Deploy to Cloudflare before anything goes live.
+- [ ] 4. Not tested on his devices: the sign-in return on the S23 Ultra, and the new layout on his MacBook and tablet.

@@ -77,6 +77,9 @@ jobs:
           cp dist/index.html index.html && cp dist/sw.js sw.js
           newest=$(ls data/day-*.json | sort | tail -1 | sed 's/.*day-\(.*\)\.json/\1/')
           node scripts/render_check.mjs --day "$newest" --out render-check/published
+      - name: The published build has the right layout at phone (also after sign-in), tablet and laptop sizes
+        # DATA-SPEC 3.25 (his report, 21 Dec): a phone always gets the phone layout, and the columns keep their widths.
+        run: node scripts/layout_check.mjs --out render-check/layout
       - name: Keep the screenshots
         if: always()
         uses: actions/upload-artifact@v4

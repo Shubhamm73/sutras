@@ -85,7 +85,7 @@ async function acDelete(){const c=acCfg();if(!(await acFresh()))return false;con
 
 /* back from Google (00b-account-return.js caught the address) */
 if(AUTHX){const x=AUTHX;AUTHX=null;
- if(x.access_token&&acCfg()){acTake(x);acUser().then(()=>{toast('Signed in. Your Sutras now syncs.');return acSync(true)}).then(()=>{acPaint()}).catch(()=>{AC.s=null;acSave();toast('Sign-in didn’t finish. Try again from You.')})}
+ if(x.access_token&&acCfg()){acTake(x);VWF.hold=true;acUser().then(()=>{VWF.hold=false;toast('Signed in. Your Sutras now syncs.');return acSync(true)}).then(()=>{acPaint()}).catch(()=>{VWF.hold=false;AC.s=null;acSave();toast('Sign-in didn’t finish. Try again from You.')})}
  else if(x.error)setTimeout(()=>toast(/cancel|denied|access_denied/i.test(x.error+' '+(x.error_description||''))?'Sign-in cancelled':'Sign-in didn’t finish. Try again from You.'),1200)}
 /* sync when the app opens, when it comes back to the screen, and a moment after it is put away */
 if(acIn())setTimeout(()=>idle(()=>acSync()),3000);

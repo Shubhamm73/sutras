@@ -19,9 +19,12 @@ const touch=matchMedia('(hover:none)').matches;
 /* phone, tablet or laptop, from the screen's width */
 /* the layout is chosen by the page's own width (the layout viewport, documentElement.clientWidth), never by a zoomed-out
    window: coming back from Google sign-in, the installed app's window could report a stale desktop-sized width for a
-   moment, the laptop layout was chosen, the page grew wider than the phone and Chrome zoomed out (his report, 19 Dec) */
-const vwOf=()=>Math.min(innerWidth||1e4,document.documentElement.clientWidth||1e4);
-function lay(){const w=vwOf(),k=w<700?'ph':w<1100?'tb':'lp';if(dev.dataset.v!==k){dev.classList.remove('vph','vtb','vlp');dev.classList.add('v'+k);dev.dataset.v=k;document.body.dataset.v=k;document.documentElement.dataset.v=k;if(k!='ph'){colEl&&colEl.classList.remove('hid')}if(k=='lp')rail()}
+   moment, the laptop layout was chosen, the page grew wider than the phone and Chrome zoomed out (his report, 19 Dec).
+   A layout width much wider than what the phone shows is not believed either (VWF, 00v-viewport.js, his report 21 Dec).
+   Phone under 700, tablet 700 to 999 (menu and feed), laptop and tablet landscape from 1000 (menu, feed and right column),
+   as X does; the widths of each are in 30y-wide.css (DATA-SPEC 3.25). */
+const vwOf=()=>VWF.width();
+function lay(){const w=vwOf(),k=w<700?'ph':w<1000?'tb':'lp';if(dev.dataset.v!==k){dev.classList.remove('vph','vtb','vlp');dev.classList.add('v'+k);dev.dataset.v=k;document.body.dataset.v=k;document.documentElement.dataset.v=k;if(k!='ph'){colEl&&colEl.classList.remove('hid')}if(k=='lp')rail()}
  const hh=hdr.offsetHeight;if(hh)dev.style.setProperty('--hh',hh+'px');colBox()}
 /* the full story and the pills sit over the middle column, which no longer fills the window */
 /* Android tablets can report the window's new width before the page has laid itself out again (on load,

@@ -3,3 +3,4 @@ node_modules/
 render-check/
 package-lock.json
 dist/
+layout-check/
