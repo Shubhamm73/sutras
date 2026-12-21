@@ -10,6 +10,11 @@ own stories. Never edit `data/` to change a gold card. To replace one, copy a be
 `docs/gold-cards.json` and update this page in the same commit (AGENTS.md: never weaken a rule, so a new gold card
 must be at least as good on every point below).
 
+**Plain English (21 Dec, the owner's ask).** Every gold card is written so a 14-year-old follows it on one read
+(DATA-SPEC 3.23, QUALITY-RULES 15): short sentences with one idea each, the point first, every hard word explained.
+The Kenya card's b and why and the Seneca card's b and example were split into shorter sentences on 21 Dec, every
+fact kept, and the listen parts moved to the briefing's mostly-English language.
+
 ## 1. News: "Anthrax from a dead hippo's meat kills five people in Kenya's Kilifi County" (`kenya-anthrax-hippo`)
 
 - **Story.** The headline says who, what and where, with no number. The face (hook and body) says what happened and
@@ -26,8 +31,8 @@ must be at least as good on every point below).
 - **Depth.** "What officials are doing" names the people in charge and the steps taken, and "What to watch" says
   what would change the picture.
 - **Sources.** Two different sites: an agency story (AP on PBS NewsHour) and a regional publisher (allAfrica).
-- **Listen part.** Natural spoken Hinglish: Hindi in Devanagari, English words in Roman, three short sentences
-  that tell the whole story and end on what matters now.
+- **Listen part.** Mostly English (DATA-SPEC 12, from 22 Dec), with a few short, common Hindi words in Devanagari
+  (से, और, अब): four short sentences that tell the whole story and end on what matters now.
 
 ## 2. Lesson: "Confirmation bias: we look for proof we are right, not for proof we are wrong" (`confirmation-bias`)
 
@@ -46,7 +51,7 @@ must be at least as good on every point below).
 - **In its own words.** It explains the argument plainly instead of quoting at length, with the telling detail
   (people guard money and give away time) that makes it stick.
 - **Honest about what it builds.** `amp` names the one habit it strengthens, in plain words, with no promise.
-- **Listen part.** Two lines that carry the whole idea.
+- **Listen part.** Two lines that carry the whole idea, mostly English with one common Hindi word (यानी).
 
 ## 4. Shastras and Vedas: "Asato ma sadgamaya" (`asato-ma-sadgamaya`)
 
@@ -56,7 +61,8 @@ must be at least as good on every point below).
 - **Respectful and exact.** It says what the text says (the Upanishad's own reading: "make me immortal"), places
   it (attached to the Shukla Yajurveda), and claims nothing the text does not.
 - **Two good sources** and a gentle `try` that fits a morning.
-- **Listen part.** Natural Hinglish that names the source and the three steps, and ends with the small act.
+- **Listen part.** It opens with the verse's meaning in plain English, right after the voice reads the Sanskrit,
+  names the source and the three steps, and ends with the small act.
 
 ## The self-score
 

@@ -5,8 +5,9 @@ Usage:
   python3 scripts/make_briefing.py 2026-12-15            # data/day-2026-12-15.json -> data/audio/brief-2026-12-15.{mp3,json}
   python3 scripts/make_briefing.py 2026-12-15 --script   # print the script and its estimated length, make no audio
 
-The script comes from the day's "listen" field (DATA-SPEC section 9), written by the morning routine in Hinglish:
-Hindi in Devanagari with English words left in Roman, read in one Gemini voice that switches language mid-sentence.
+The script comes from the day's "listen" field (DATA-SPEC section 12), written by the morning routine. Until 21 Dec it
+was Hinglish led by Hindi; from 22 Dec it is mostly English (about 80%) with a few short Hindi words in Devanagari, and
+a poem's original lines come before its English meaning. One Gemini voice reads it, switching language mid-sentence.
 A day without it gets a plainer script built from its cards. The shloka itself is always read from the verse card,
 slowly, so its words are never retyped.
 
@@ -125,6 +126,26 @@ STYLE = {'open': 'warm, calm Indian presenter opening a morning briefing; natura
          'close': 'warm and friendly sign-off'}
 
 
+# From 22 Dec (Shubham, 21 Dec): mostly English, about 80%, with a few short Hindi words anyone across India knows, so a
+# listener from the South or anyone who knows little Hindi follows every sentence. A poem is read in its original
+# lines, then its meaning in plain English; the shloka in Sanskrit, then its meaning in English (DATA-SPEC 12).
+EN_FROM = '2026-12-22'
+STYLE_EN = {'open': 'warm, calm Indian presenter opening a morning briefing; clear Indian English with the odd Hindi word; unhurried',
+            'news': 'calm, clear Indian news presenter speaking simple Indian English, a few Hindi words said naturally; steady pace',
+            'markets': 'clear, confident Indian business news presenter; simple Indian English; steady pace',
+            'world': 'calm, clear Indian news presenter; simple Indian English',
+            'lessons': 'friendly, thoughtful teacher; simple Indian English, a few Hindi words said naturally; relaxed pace',
+            'poems': 'gentle, expressive reading: the poem\'s own lines with feeling, in Hindi or Urdu as written, then its meaning in '
+                     'clear Indian English; unhurried',
+            'shloka': STYLE['shloka'],
+            'verse': 'warm, thoughtful explanation in clear Indian English; unhurried',
+            'close': 'warm and friendly sign-off; simple Indian English'}
+
+
+def styles(d):
+    return STYLE_EN if str(d.get('date', '')) >= EN_FROM else STYLE
+
+
 class NoKey(Exception):
     pass
 
@@ -201,6 +222,7 @@ def silence(sr, sec):
 
 def render(d, P, voice=VOICE):
     V = Voice(voice)
+    ST = styles(d)
     pcm, meta, t, prev = [], [], 0.0, None
     sec = lambda b: len(b) / 2 / V.sr
     for p in P:
@@ -211,10 +233,10 @@ def render(d, P, voice=VOICE):
         if p['ch'] == 'verse':
             lines = verse_lines(d, p.get('to'))
             if lines:  # the shloka itself, read slowly from the card, then a breath
-                a = V.say(' <long pause> '.join(lines), STYLE['shloka'])
+                a = V.say(' <long pause> '.join(lines), ST['shloka'])
                 pcm += [a, silence(V.sr, 0.8)]
                 t += sec(a) + 0.8
-        a = V.say(p['say'], STYLE.get(p['ch']))
+        a = V.say(p['say'], ST.get(p['ch']))
         pcm.append(a)
         t += sec(a)
         meta.append({**{k: p[k] for k in ('ch', 'to') if p.get(k)}, 't0': round(t0, 2), 't1': round(t, 2), 'say': p['say']})

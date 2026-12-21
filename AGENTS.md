@@ -98,6 +98,12 @@ Where things live
   the reading line, Today in 3, Challenge a friend and the counts with no names (supabase/counts.sql, set up by the owner;
   privacy.html says what is counted), with src/css/30x-newcomer.css. A shared link's picture is data/og.png, drawn by
   scripts/og_image.py in import-day.yml. check_day.py check_one_story (ONE_STORY_FROM) and check_poem_en (EN_FROM).
+- Easy to follow (his ask, 21 Dec): plain English on every card's everyday text (DATA-SPEC 3.23, QUALITY-RULES 15;
+  check_day.py check_plain, PLAIN_FROM: sentence length, reading grade, the opening line, trade words explained, try says
+  when), and the spoken briefing mostly English with a few common Hindi words in Devanagari, each poem's lines then its en,
+  the verse's meaning in English first (DATA-SPEC 12; check_brief_en, BRIEF_EN_FROM; the voice style in
+  scripts/make_briefing.py, STYLE_EN). A new trade word for the checker goes in PLAIN_JARGON. The screen stays awake while a
+  story or the briefing is open: src/js/24zw-wake.js (Screen Wake Lock, DR_WAKE for feel_check).
 - The side menu on tablet and laptop stays where it is while the feed scrolls (his ask, 20 Dec night): position sticky
   in src/css/30w-top.css, the last word on .side; a menu taller than the screen scrolls inside itself. Never set .side back
   to relative or absolute; feel_check ("finish") scrolls the feed and fails when the menu moves.
@@ -147,7 +153,7 @@ Where things live
 
 New rules and their start dates
 - A rule that makes days stricter starts on a date: a constant in scripts/check_day.py (DEEP, SOFT_FROM,
-  LISTEN_FROM, BRIEF_LESSONS_FROM, SNAP_FROM, XCHECK_FROM, INSIGHT_FROM, GATE_FROM, PICTURE_FROM, GO_FROM, TIMELESS_FROM, RL_FROM, WOW_FROM, LOOKS_FROM, BIG_FROM, LEVELS_FROM, MEMES_FROM, SCI_FROM, PHOTO_FROM, XP_ALL_FROM, SIGNAL_FROM, QUALITY_FROM, ONCE_FROM, TODAY_FROM, WISTODAY_FROM, HOOK_FROM, PIC_ALL_FROM, GUESS_FROM, MKT_FROM, ONE_FROM, STORIES_FROM, STORYPIC_FROM, FU_FROM, GLOSS_FROM, CALL_FROM, YOU_FROM, FRAMES_FROM, ONE_STORY_FROM, EN_FROM) that the check compares with the day's
+  LISTEN_FROM, BRIEF_LESSONS_FROM, SNAP_FROM, XCHECK_FROM, INSIGHT_FROM, GATE_FROM, PICTURE_FROM, GO_FROM, TIMELESS_FROM, RL_FROM, WOW_FROM, LOOKS_FROM, BIG_FROM, LEVELS_FROM, MEMES_FROM, SCI_FROM, PHOTO_FROM, XP_ALL_FROM, SIGNAL_FROM, QUALITY_FROM, ONCE_FROM, TODAY_FROM, WISTODAY_FROM, HOOK_FROM, PIC_ALL_FROM, GUESS_FROM, MKT_FROM, ONE_FROM, STORIES_FROM, STORYPIC_FROM, FU_FROM, GLOSS_FROM, CALL_FROM, YOU_FROM, FRAMES_FROM, ONE_STORY_FROM, EN_FROM, BRIEF_EN_FROM, PLAIN_FROM) that the check compares with the day's
   date, and the same date in the rules files ("from 18 Dec"). Published days were made before the rule, so
   without a start date they would all fail check_day.py --all, and Checks on main would go red. Set the start to
   the first day not yet published (normally tomorrow in India, or today if today's edition is not out yet), never

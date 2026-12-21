@@ -133,6 +133,23 @@ EVERY RULE IN ONE LIST (read before STEP 3, check again before STEP 6)
 This list gathers every rule the app has used since 13 Dec, so nothing is lost between runs. The detail and the
 exact limits live in docs/DATA-SPEC.md and docs/QUALITY-RULES.md; where this list and those files differ, the
 stricter one wins. Never weaken a rule to make a day pass.
+Plain English (from 22 Dec, Shubham, 21 Dec: "the explanation is very tough to follow ... I am getting lost"; DATA-SPEC
+3.23, QUALITY-RULES 15; the checker enforces it)
+- Write every card's everyday text (headline, hook, b, why, you, mine, rl.s, a lesson's take, try and sections, a
+  timeless card's ask answer, links' r, One thing, the Wait, what? facts) so a 14-year-old follows it on one read.
+  Poems and the verse card keep their own words; the Expert level (rl.x, xp) may go deeper, still in clear words.
+- Short sentences, one idea each: about 15 words, never more than 24; a card averages 16 or fewer. Its reading grade
+  (Flesch-Kincaid, names left out) is 8 or lower.
+- b opens with one line, 6 to 20 words, that says what happened or what the idea is. No lead-in clause ("Following
+  a 7-2 vote", "Despite", "Amid", "Developed by"). Then why it matters to the reader's own life (why, you), then the
+  detail.
+- Explain every hard word the first time, in the same or the next sentence ("... called a borehole", "... which
+  means ..."), make it the card's gloss, or use a plain word. The checker keeps a list of trade words (yield, peg,
+  carry trade, liquidity, equilibrium, bias ...) and refuses one left unexplained, in the headline too.
+- One concrete example or number the reader can picture, every fact and figure still exactly right: simpler words,
+  same truth.
+- Every lesson ends with try: one small thing to do or notice, 6 to 25 words, saying when (today, tonight, this week,
+  next time).
 Facts and sources
 - Every news, market and world fact is real, current, from a page read today, with https sources in s (and dt.s).
   No invented number, quote, date, source or link. Market figures checked against two sources. One side's claim is
@@ -436,8 +453,17 @@ Sections
   lic, pg), never a news site's photo, never one any earlier day used, never graphic or distressing. People may be
   shown.
 Spoken briefing (DATA-SPEC 12)
-- Required every day: 5 to 6 minutes when read (about 650 to 760 words), Hinglish, chapters in order, every figure
-  from the card it reads. The checker rejects shorter or longer.
+- Required every day: 5 to 6 minutes when read (about 650 to 760 words), chapters in order, every figure from the
+  card it reads. The checker rejects shorter or longer.
+- Language, from 22 Dec (Shubham, 21 Dec: listeners from the South, or anyone who knows little Hindi, could not
+  follow): mostly English, about 80%, in short, plain spoken sentences, with Hindi only as short, common words anyone
+  across India knows (अच्छा, मतलब, यानी, बस, चलिए), written in Devanagari so the voice says them right. Each part
+  at most 30% Hindi words and never more than 3 Hindi words in a row; the whole briefing (poem lines aside) 5% to
+  25% Hindi words. The same plain words as the cards (Plain English above).
+- Poems: say reads the poem's own lines first (an English poem as written; a Hindi or Urdu poem in the same words,
+  written in Devanagari for the voice), then the card's en word for word, the meaning in plain English. The verse:
+  the voice reads the shloka from vr.dv by itself; say then opens with its meaning in one plain English sentence of
+  6 words or more, then how to use it today. The checker enforces all of this from 22 Dec.
 - Not every lesson fits in 5 to 6 minutes, so the lessons chapter covers exactly 5 lessons, one takeaway each, in
   the day's order: the Economics (macro) lesson, the Finance (fin) lesson, the Wisdom (wis) lesson, and the two
   other lessons most clearly tied to today's news (if fewer than two are, the first lessons in the day's order that
@@ -453,8 +479,8 @@ Quality gate (from 19 Dec, QUALITY-RULES 12; the checker and the publishing work
 - Every source page opens: a page that is not found refuses the day (check_day.py --live).
 - An exact figure such as 2.75 lives on one card only, lessons included: a lesson says "rose sharply", never the news
   card's figure.
-- The briefing is real Hinglish: every part at least a quarter Devanagari, the whole 45% to 92%, never Hindi in
-  Roman letters.
+- The briefing's language: until 21 Dec, Hinglish led by Hindi (every part at least a quarter Devanagari, the whole
+  45% to 92%); from 22 Dec mostly English, as "Spoken briefing" above says. Never Hindi in Roman letters.
 - self: your own score of the day against the gold cards, every point 4 or more (STEP 5.6).
 - No AI scores the day on GitHub. After it is live, the morning review (QUALITY-RULES 12) scores every card against
   the gold cards and turns each miss into a clearer rule for the next run. Your own STEP 5.6 is the bar before then.
@@ -499,7 +525,7 @@ Search widely and read the pages themselves, not search snippets, cached or arch
 STEP 4. WRITE THE DAY
 Write the whole day to a working file outside the repository first (for example /tmp/day.json). Follow DATA-SPEC and QUALITY-RULES for every field. In particular:
 1. Counts: news 8 to 10 (3 to 5 of them hero cards with composed kit pictures), markets 5 to 7 (the first is the day's snapshot), world 0 to 5, lessons 20 to 24 with every lesson topic at least once (micro game psych pers ethics math cs ai ml philo veda macro fin wis phys chem envs mnat anim grit; exactly one wis; the six topics of 19 Dec come on top of the 14 to 18 others), poems 2 to 3, timeless 7 to 10 (from 19 Dec). Keep close to the recent days' mix.
-2. Every card: a key never used before, a headline with no numbers, sources from pages read today, 1 or 2 key words in b marked with stars, a picture planned from the story's own facts with its see sentence (every lesson with its diagram v; see "A picture that says something"), lettering and motion that fit its tone, links between related cards, and go: 2 or 3 onward ideas, at least one beyond today (see "Wander on"). One fact lives in one place on a card.
+2. Every card: written in plain English (the rule list, "Plain English"; from 22 Dec checked), a key never used before, a headline with no numbers, sources from pages read today, 1 or 2 key words in b marked with stars, a picture planned from the story's own facts with its see sentence (every lesson with its diagram v; see "A picture that says something"), lettering and motion that fit its tone, links between related cards, and go: 2 or 3 onward ideas, at least one beyond today (see "Wander on"). One fact lives in one place on a card.
 3. Tone is honest. Deaths and disasters are grim, quiet and respectful, and show the response, never the hurt. No cheerful scenes, skies, poses or motions on grim or tense cards.
 4. Lessons: one idea each, never taught before (check python3 scripts/check_day.py --ideas), tied to today's news when there is an honest link. Every lesson has all its parts, full but brisk: hook, b, dt.d (how it works, with 3 or 4 steps), dt.e (a real example), dt.m (watch out), dt.w (in your life), take, try, a quiz with one clearly right answer, idea and an https source. Economics (macro), Finance (fin, with fs, turning sides) and one Wisdom card (wis, with wk, amp and one short quote in qt) every day, as in the list above and DATA-SPEC 11.4, 11.7 and 11.8. A chart with four boxes (quad) has a short label, one big word and a short caption in each box.
 5. Poems in Roman script (Hindi and Urdu in English letters) with word notes; a sad poem ends on reflection, dignity or a small way forward. From 22 Dec each poem has en: what it means, in one plain English sentence of 8 to 30 words, not the lines again (DATA-SPEC 3.22).
@@ -564,7 +590,7 @@ each Expert table against rl.x and xp and take out any figure the words already 
 - A correction or redo of a day already live: scripts/import_day.py gives it a later updated by itself, so phones that
   opened the earlier copy pick up the new one; never set updated back to the old time.
 5d. Wait, what? (DATA-SPEC 3.9), from 20 Dec: wow [{t, why, s: ["Source", "https://..."], k}] with 1 or 2 facts: t 60 to 220 characters, why 40 to 240, each from its own page read today, k only when it belongs to a card of the day, and no figure a card already gives.
-6. The listen script (DATA-SPEC section 12), the spoken briefing: 5 to 6 minutes when read, which is about 650 to 760 words of say in all (the voice reads about 135 words a minute). Hinglish, Hindi in Devanagari with English words in Roman letters, chapters in order, every figure taken from the card it reads. Give each news story 2 to 4 sentences, markets about a minute, one takeaway for each of the 5 lessons the briefing covers (see "Spoken briefing" in the rule list), the poem's lines and what they mean, and the verse's meaning and how to use it today. The checker rejects a script that would run under about 5 minutes or over about 6; it estimates the time from the word count and the number of parts, so its verdict is the one that counts, and a plain word count of 650 to 760 keeps you safely inside it.
+6. The listen script (DATA-SPEC section 12), the spoken briefing: 5 to 6 minutes when read, which is about 650 to 760 words of say in all (the voice reads about 135 words a minute). From 22 Dec mostly English (about 80%), in short plain sentences, with a few short, common Hindi words in Devanagari (मतलब, यानी, अच्छा); each poem's lines, then its en; the verse's meaning in English first. Chapters in order, every figure taken from the card it reads. Give each news story 2 to 4 sentences, markets about a minute, one takeaway for each of the 5 lessons the briefing covers (see "Spoken briefing" in the rule list), the poem's lines and what they mean, and the verse's meaning and how to use it today. The checker rejects a script that would run under about 5 minutes or over about 6; it estimates the time from the word count and the number of parts, so its verdict is the one that counts, and a plain word count of 650 to 760 keeps you safely inside it.
 7. date is today, updated is now in IST with +05:30, note is one line under 200 characters.
 8. self (from 19 Dec): leave it for STEP 5.6, after the checks; the checker reminds you if it is missing.
 9. Save it as compact JSON: UTF-8, keys sorted, separators "," and ":", no trailing newline. For example: python3 -c "import json;d=json.load(open('/tmp/day.json'));open('/tmp/day.json','w').write(json.dumps(d,ensure_ascii=False,separators=(',',':'),sort_keys=True))"
@@ -588,7 +614,8 @@ STEP 5. CHECK IT UNTIL IT PASSES
    picture, lessons beside the confirmation bias lesson, the Wisdom card beside Seneca, the Shastras and Vedas card
    beside Asato ma sadgamaya, the listen script beside the gold listen parts). For any card that falls clearly short
    of its gold card on story, picture, depth or writing (docs/GOLD.md says what each one gets right), rewrite it now.
-   Then add self to the day: {"story": N, "picture": N, "depth": N, "hinglish": N, "verse": N, "weak": "..."},
+   Then add self to the day: {"story": N, "picture": N, "depth": N, "hinglish": N, "verse": N, "weak": "..."}
+   (hinglish scores the briefing's language: from 22 Dec, mostly English that anyone across India follows),
    each N a whole number from 1 to 5 for the day as a whole (5 = as good as gold), honestly, and weak one line naming
    the weakest card by its key and what you did to lift it. Every point must be 4 or more: if one is not, improve
    the day, not the score. Save as compact JSON again and run the checker until PASS. The morning review judges

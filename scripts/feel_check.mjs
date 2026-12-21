@@ -79,6 +79,10 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
   await E(() => scrollTo(0, 0)); await wait(300);
   await run('open story', async () => { await tap('article.post .ph1'); await wait(1100); });
   if (!(await E(() => !!document.querySelector('.dp.open')))) problems.push(`${name}: tapping a card did not open the story`);
+  /* the screen stays awake while a story is open (DATA-SPEC 3.23): the app asks for a wake lock (headless Chrome may refuse it) */
+  { const wk = await E(() => globalThis.DR_WAKE ? DR_WAKE() : null);
+    if (!wk) problems.push(`${name}: the hook DR_WAKE is missing`);
+    else { if (!wk.want) problems.push(`${name}: an open story did not ask to keep the screen awake`); console.log(`NOTE ${name} wake lock: supported ${wk.can}, held ${wk.held}`); } }
   await shot('07-story');
   /* nothing runs past the screen sideways: the page, the story, and the story's row of buttons */
   const side = async (what) => { const o = await E(() => { const d = document.querySelector('.dp.open .dbody'), a = d && d.querySelector('.dacts'), vw = innerWidth, sc = document.scrollingElement;
@@ -92,6 +96,7 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
   await page.keyboard.press('Escape'); await wait(500);
   await run('close story', async () => { if (touch) await drag(6, H / 2, W * .7, H / 2, 260); else { await page.keyboard.press('Escape'); } await wait(900); });
   if (await E(() => !!document.querySelector('.dp.open'))) { problems.push(`${name}: story did not close`); await page.keyboard.press('Escape'); await wait(600); }
+  { const wk = await E(() => globalThis.DR_WAKE ? DR_WAKE() : null); if (wk && (wk.want || wk.held)) problems.push(`${name}: the screen was still kept awake after the story closed`); }
   /* a lesson story has the most buttons (Show me, Mark read, Like, Save, Note, Share): all of them fit the width */
   if (await E(() => { const a = [...document.querySelectorAll('article.post')].find(x => x.querySelector('.act.qz') && x.querySelector('h3')); if (!a) return false; a.setAttribute('data-fc', '1'); return true; })) {
     await tap('article.post[data-fc="1"] h3'); await wait(1100);
