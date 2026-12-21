@@ -536,6 +536,10 @@ each Expert table against rl.x and xp and take out any figure the words already 
 - mkt (MKT_FROM): top-level list of 5 verified index rows {l, v, ch} covering Sensex, Nifty 50, Gold, Brent and USD/INR.
 - one (ONE_FROM): top-level {t, b (10 to 60 words), see (20 to 120 chars), from (today card key), optional v}.
 - stl (STORIES_FROM): 4 to 12 plain words on at least 8 cards a day for the Morning stories frames.
+- Morning stories circles (STORYPIC_FROM, from 22 Dec): every circle must show a picture. Give every news story its
+  photo in ph, and use only lesson and timeless topics (tp) that have a story icon (the list is storyIcons in
+  scripts/vocab.json; the checker names them). The ring on new stories and the move of watched ones to the right are
+  the app's work; nothing to write.
 - fu (FU_FROM): follow-ups point strictly earlier (fu.d < date) for the Story so far strip.
 - gloss (GLOSS_FROM): [term, meaning, example] triples (max 40/120/140 chars, up to 6 per card) for every non-numeric
   *marked term* in b or rl.

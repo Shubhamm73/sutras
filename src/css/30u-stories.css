@@ -1,13 +1,17 @@
 /* ---------- N1 Morning stories, N2 One thing to understand today, N3 Daily recall, N7 End-of-day check ---------- */
 .mstor{display:flex;gap:10px;padding:8px 16px 12px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #2f3336;-webkit-overflow-scrolling:touch}
 .mstor::-webkit-scrollbar{display:none}
-.mstb{flex:0 0 68px;display:grid;justify-items:center;gap:5px;padding:0;background:none;border:0;color:#e7e9ea;cursor:pointer;transition:opacity .2s}
-.mstb.seen{opacity:.48}
-.msth{display:grid;place-items:center;width:58px;height:58px;border-radius:16px;padding:2px;border:2px solid var(--ac,#1d9bf0);background:#16181c;overflow:hidden}
-.mstb.seen .msth{border-color:#3e4144}
-.msth img{width:100%;height:100%;object-fit:cover;border-radius:12px}
-.mstic{display:grid;place-items:center;width:100%;height:100%;border-radius:12px;background:color-mix(in srgb,var(--ac,#1d9bf0) 16%,#0b0d10);color:var(--ac,#1d9bf0)}
-.mstic svg{width:22px;height:22px}
+.mstb{flex:0 0 68px;display:grid;justify-items:center;gap:5px;padding:0;background:none;border:0;color:#e7e9ea;cursor:pointer;transition:opacity .2s;will-change:transform}
+/* the ring: bright for a story not yet watched, a thin grey one once watched (his ask, 21 Dec) */
+.msth{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;padding:2.5px;background:conic-gradient(from 210deg,var(--ac,#1d9bf0),color-mix(in srgb,var(--ac,#1d9bf0) 35%,#fff),var(--ac,#1d9bf0));overflow:hidden}
+.mstb.seen{opacity:.55}
+.mstb.seen .msth{background:#3e4144}
+.msth img,.mstic{width:100%;height:100%;border-radius:50%;border:2.5px solid #000;box-sizing:border-box}
+.msth img{display:block;object-fit:cover;background:#16181c}
+.mstb.seen .msth img{filter:saturate(.35)}
+.mstic{display:grid;place-items:center;background:linear-gradient(150deg,color-mix(in srgb,var(--ac,#1d9bf0) 62%,#0b0d10),color-mix(in srgb,var(--ac,#1d9bf0) 20%,#0b0d10));color:#fff}
+.mstic svg{width:27px;height:27px}
+.mstb.seen .mstic{background:linear-gradient(150deg,color-mix(in srgb,var(--ac,#1d9bf0) 26%,#16181c),#16181c);color:color-mix(in srgb,var(--ac,#1d9bf0) 55%,#c4c9ce)}
 .mstb small{font-size:11px;line-height:1.2;text-align:center;color:#c4c9ce;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* Full-screen Morning stories overlay */
 .mstov{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;background:#000;color:#e7e9ea;padding:max(14px,env(safe-area-inset-top)) 16px max(22px,env(safe-area-inset-bottom));touch-action:pan-y;overscroll-behavior:contain}
@@ -59,8 +63,10 @@ html.cm .mstb,html.cm .mstfr,html.cm .mstov{transition:none!important}
 @media (prefers-reduced-motion:reduce){.mstb,.mstfr,.mstov{transition:none!important}}
 /* Light mode adjustments for N1/N2/N3/N7 */
 html.lt body .mstb,html.lt body .mstb small,html.lt body .onec h3,html.lt body .onec p,html.lt body .drec .aq,html.lt body .eodc .aq{color:#0f1419}
-html.lt body .msth{background:#f7f9f9}
-html.lt body .mstic{background:#eff3f4}
+html.lt body .msth img,html.lt body .mstic{border-color:#fff}
+html.lt body .mstic{background:linear-gradient(150deg,color-mix(in srgb,var(--ac,#1d9bf0) 34%,#fff),color-mix(in srgb,var(--ac,#1d9bf0) 16%,#fff));color:color-mix(in srgb,var(--ac,#1d9bf0) 58%,#0f1419)}
+html.lt body .mstb.seen .msth{background:#cfd9de}
+html.lt body .mstb.seen .mstic{background:#eff3f4;color:#536471}
 html.lt body .mstbars i{background:#0f141926}
 html.lt body .mstbars i b{background:#0f1419}
 html.lt body .mstx{background:#0f141914;color:#0f1419}
