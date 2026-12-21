@@ -388,6 +388,8 @@ and kind; the writer checks every claim against its page.
   signed out, synced when signed in. **[checked by feel_check]**
 - Pacing: For you never shows three hard-news cards in a row, and hard news never follows a Sombre story; so a day
   needs lighter cards to place between them, and every card's `tone` must be honest. **[checked by feel_check]**
+- The Wisdom card is always a quote on For you (21 Dec): it never sits beside the poem or a verse, so it never loses
+  its quote look. **[checked by feel_check: DR_QUOTE over 500 shuffles, and the quote on screen]**
 - Explore offers rabbit holes to start and the Ideas map; long stories show a reading line; story text keeps to about
   65 letters a line on a wide screen; trails can be saved and walked again; Calm motion stops every loop and stays
   on after a reload. None of it may scroll sideways. **[checked by feel_check]**

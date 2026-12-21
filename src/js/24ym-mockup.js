@@ -58,7 +58,7 @@ function assignFeedLooks(list){
  for(let i=0;i<(list||[]).length;i++){
   const p=list[i],sup=mkLooksOf(p),next=list[i+1];
   let lk=mkPickLook(p);
-  if(lk===prev){
+  if(lk===prev&&!(lk==='quote'&&mkQt(p))){
    const alt=sup.find(x=>x!==prev&&x!==(next&&mkPickLook(next)))||sup.find(x=>x!==prev);
    if(alt)lk=alt;
   }
@@ -107,6 +107,7 @@ function mkToday(){const on=typeof LX!='undefined'&&LX.a&&!LX.a.paused,j=typeof 
  const cnt=`${TODAY_META.newTotal} new today${TODAY_META.rev?` · ${TODAY_META.rev} review`:''}`;
  return `<section class="lcard mkt${on?' on':''}" data-id="cover" role="button" tabindex="0" aria-label="Open today’s briefing"><button class="lplay" aria-label="${on?'Pause':'Play'} today’s briefing">${aic(on?'pause':'play')}</button><div class="lmeta"><b>${esc(longDay(state.data.date))}</b><span>${cnt}${j?` · ${Math.max(1,Math.round(j.dur/60))} min briefing`:''}</span></div></section>`}
 {const _c=compose;compose=function(){const r=_c.apply(this,arguments);if(!r)return r;
+ if(state.f==='all'&&Array.isArray(r.list))quoteApart(r.list);
  assignFeedLooks(r.list||[]);
  if(state.f!='all'||FF!='all'||typeof r.head!='string')return r;
  const newCards=(r.list||[]).filter(p=>!CY.has(p.id)).length,revN=(r.list||[]).filter(p=>CY.has(p.id)).length;
@@ -120,7 +121,7 @@ function mkToday(){const on=typeof LX!='undefined'&&LX.a&&!LX.a.paused,j=typeof 
 function mkTwins(){const cards=[...fin.querySelectorAll(':scope > article.post.mkc')];let prev='';
  for(let i=0;i<cards.length;i++){const el=cards[i],p=byId(el.dataset.id);if(!p)continue;
   let lk=el.dataset.look||mkPickLook(p);
-  if(lk===prev){const sup=mkLooksOf(p),nx=cards[i+1]&&cards[i+1].dataset.look,alt=sup.find(x=>x!==prev&&x!==nx)||sup.find(x=>x!==prev);
+  if(lk===prev&&!(lk==='quote'&&mkQt(p))){const sup=mkLooksOf(p),nx=cards[i+1]&&cards[i+1].dataset.look,alt=sup.find(x=>x!==prev&&x!==nx)||sup.find(x=>x!==prev);
    if(alt&&alt!==lk){lk=alt;MK.look[p.id]=lk;el.dataset.look=lk;el.classList.toggle('bigc',lk==='num');
     const pb=el.querySelector('.pb');if(pb){const t=document.createElement('div');t.innerHTML=mkCard(p);const npb=t.querySelector('.pb');if(npb){pb.replaceWith(npb);fillArt(el)}}}}
   prev=lk}}
