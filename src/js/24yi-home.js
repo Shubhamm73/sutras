@@ -87,9 +87,9 @@ dev.addEventListener('click',e=>{const T=e.target;
 dev.addEventListener('keydown',e=>{if(e.key!='Enter'&&e.key!=' ')return;const t=e.target;if(t.matches&&(t.matches('.glw,.bkc,.wowc'))){e.preventDefault();t.click()}},true);
 /* the boxes' Share and Hide */
 dev.addEventListener('click',e=>{const sb=e.target.closest('[data-bxs]'),hb=e.target.closest('[data-bxh]');if(!sb&&!hb)return;e.stopPropagation();e.preventDefault();
-  const box=(sb||hb).closest('.wowc,.memc,.brc');if(!box)return;
+  const box=(sb||hb).closest('.wowc,.memc,.brc,.ywc');if(!box)return;
   if(sb){const T=s=>{const x=box.querySelector(s);return x?x.textContent.trim():''},a=box.querySelector('.mft a,.wln a'),url=location.origin+location.pathname;
-   const text=[T('.wtx,.mtx,.brr')||[...box.querySelectorAll('.brn b')].map(b=>b.textContent).join(' → '),T('.wwy p,.mwy'),a&&/^https:/.test(a.href)?a.href:''].filter(Boolean).join('\n\n');
+   const text=[T('.wtx,.mtx,.brr,.ywl')||[...box.querySelectorAll('.brn b')].map(b=>b.textContent).join(' → '),T('.wwy p,.mwy'),a&&/^https:/.test(a.href)?a.href:''].filter(Boolean).join('\n\n');
    (async()=>{try{if(navigator.share){await navigator.share({title:'Sutras',text,url});return}}catch(x){if(x&&x.name=='AbortError')return}
     try{await navigator.clipboard.writeText(text+'\n\n'+url);toast('Copied to share')}catch(x){toast('Sharing isn’t allowed here')}})();return}
   const id=hb.dataset.bxh;HBX.add(id);ls.set('dr_hidbx',[...HBX].slice(-300));buzz(6);

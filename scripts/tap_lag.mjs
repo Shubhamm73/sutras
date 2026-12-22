@@ -74,7 +74,7 @@ for (const [W, H, rate, name, touch, q] of [[390, 844, PCPU, 'phone', true], [39
     const all = [...document.querySelectorAll('#feed article.post, article.post')].filter((e, k, a) => a.indexOf(e) == k);
     const pic = all.filter(e => e.querySelector(':scope figure.md') && e.offsetHeight < innerHeight - 160);
     const el = pic[i * 2] || pic[i] || all[i]; if (!el) return false; el.setAttribute('data-tap', '');
-    const P = document.scrollingElement; P.scrollTop = Math.max(0, P.scrollTop + el.getBoundingClientRect().top - (innerHeight - el.offsetHeight) / 2); return true; }; });
+    const P = document.scrollingElement; const tall = el.offsetHeight > innerHeight - 160; P.scrollTop = Math.max(0, P.scrollTop + el.getBoundingClientRect().top - (tall ? 100 : (innerHeight - el.offsetHeight) / 2)); return true; }; });
   const tapAt = async (x, y) => { if (touch) { await T('touchStart', [{x, y}]); await wait(50); await T('touchEnd', []); } else await page.mouse.click(x, y); };
   const drag = async (x0, y0, x1, y1, ms = 300) => { await T('touchStart', [{x: x0, y: y0}]); const n = Math.max(4, Math.round(ms / 16)); for (let i = 1; i <= n; i++) { await T('touchMove', [{x: Math.round(x0 + (x1 - x0) * i / n), y: Math.round(y0 + (y1 - y0) * i / n)}]); await wait(16); } await T('touchEnd', []); };
   /* time from the finger lifting (or the click) to the first frame where the story page has started to move in (or out) */
@@ -88,7 +88,7 @@ for (const [W, H, rate, name, touch, q] of [[390, 844, PCPU, 'phone', true], [39
   const taps = [], backs = [];
   for (let i = 0; i < 5; i++) {
     await E(i => postInView(i), i); await wait(500);
-    const b = await box('article.post[data-tap] .pt, article.post[data-tap] h3, article.post[data-tap] .ph1'); if (!b) { problems.push(`${name}: no post to tap`); break; }
+    const b = await box('article.post[data-tap] .pt, article.post[data-tap] h3, article.post[data-tap] .ph1'); if (!b) { const why = await E(() => [...document.querySelectorAll('article.post')].slice(0, 6).map(e => { const r = e.getBoundingClientRect(); return `${e.dataset.id || '?'}:${Math.round(r.top)}..${Math.round(r.bottom)}${e.querySelector('.pt,h3,.ph1') ? '' : ' (no title)'}${e.querySelector(':scope figure.md') ? ' pic' : ''}`; }).join(', ')); problems.push(`${name}: no post to tap (first posts: ${why})`); break; }
     await cpu(rate); await frames();
     let w; if (touch) { await T('touchStart', [{x: b.x, y: b.y}]); await wait(50); w = watchDp(true); await T('touchEnd', []); } else { w = watchDp(true); await page.mouse.click(b.x, b.y); } const dt = await w; await wait(900);
     const r = await stop(); await cpu(1); taps.push(dt);

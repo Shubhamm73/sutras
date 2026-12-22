@@ -114,6 +114,21 @@ Where things live
   on), tablet and laptop sizes and fails on the wrong layout, anything cut off or columns off their widths. It runs in
   Checks, in Feel check on work branches and in Deploy to Cloudflare before anything goes live; a change to the shell,
   the menu, the right column or the viewport passes it first.
+- The 22 Dec round (his 7 items and "make it something he wants to open", DATA-SPEC 3.26, QUALITY-RULES 16, CHECKLIST
+  "The 22 Dec round"): one dictionary of terms, data/terms.json, built by scripts/terms.py (import_day.py runs it after every
+  import; terms.py --check in the checks) and underlined in a story by src/js/24zx-terms.js; the expert layer as one find at
+  the story's end (xEndB in src/js/24yq-depth.js, src/css/30z-expert-find.css); a lesson's question above its text
+  (17-a-post...js); Standard first and Expert by topic (15v-levels.js, dr_lvt); read means the last part that teaches
+  (teachLast in 24r-read.js) and Pick up where you left off redrawn in place (halfPaint in 24yk-upgrades.js); the part tabs
+  that follow reading (partPick in 20-full-page.js); and src/css/99x-guards.css, the last word on inline numbers and marked
+  words (b.nm, mark.ky, span.iq), the quiz's small pills and Challenge a friend: never style b, span or button by a parent
+  alone in a way that turns words inside a sentence into blocks (22 Dec: ".tvr b{display:flex}" stopped the edition).
+- The day's plan and Was this worth it? (DATA-SPEC 3.27, G11 and G12): src/js/24yyz-plan.js orders Today once per app open
+  (light first post, effort up and down, the best lesson last; runs before 24yz-top); src/js/24zy-worth.js with
+  src/css/30zy-worth.css asks at the end of 1 story in 5; weight() in 12-overlays measures time against the time a post needs; the end of the day's
+  posts (tomorrow's question first, What you learned today, Go deeper) is src/js/24zz-day-end.js with src/css/30zz-day-end.css.
+  Your path (Money first, dr_path; 24yyy-path.js, 30zx-path.css), You wrote this (24yyw-wrote.js, a box in FT_SLOT after post 3)
+  and the growth line on You (24yyx-growth.js, with 30zw-wrote.css) run before the plan, which places the path's step.
 - What visitors are served (DATA-SPEC 3.24): tools/publish.mjs makes dist/ with only the app's files, minified; the Worker
   in wrangler.jsonc serves it, deployed by .github/workflows/deploy.yml ("Deploy to Cloudflare"; idle until the Cloudflare
   secrets exist). A new file the app fetches at run time must be added to FILES or FOLDERS in tools/publish.mjs, or the
@@ -165,7 +180,7 @@ Where things live
 
 New rules and their start dates
 - A rule that makes days stricter starts on a date: a constant in scripts/check_day.py (DEEP, SOFT_FROM,
-  LISTEN_FROM, BRIEF_LESSONS_FROM, SNAP_FROM, XCHECK_FROM, INSIGHT_FROM, GATE_FROM, PICTURE_FROM, GO_FROM, TIMELESS_FROM, RL_FROM, WOW_FROM, LOOKS_FROM, BIG_FROM, LEVELS_FROM, MEMES_FROM, SCI_FROM, PHOTO_FROM, XP_ALL_FROM, SIGNAL_FROM, QUALITY_FROM, ONCE_FROM, TODAY_FROM, WISTODAY_FROM, HOOK_FROM, PIC_ALL_FROM, GUESS_FROM, MKT_FROM, ONE_FROM, STORIES_FROM, STORYPIC_FROM, FU_FROM, GLOSS_FROM, CALL_FROM, YOU_FROM, FRAMES_FROM, ONE_STORY_FROM, EN_FROM, BRIEF_EN_FROM, PLAIN_FROM) that the check compares with the day's
+  LISTEN_FROM, BRIEF_LESSONS_FROM, SNAP_FROM, XCHECK_FROM, INSIGHT_FROM, GATE_FROM, PICTURE_FROM, GO_FROM, TIMELESS_FROM, RL_FROM, WOW_FROM, LOOKS_FROM, BIG_FROM, LEVELS_FROM, MEMES_FROM, SCI_FROM, PHOTO_FROM, XP_ALL_FROM, SIGNAL_FROM, QUALITY_FROM, ONCE_FROM, TODAY_FROM, WISTODAY_FROM, HOOK_FROM, PIC_ALL_FROM, GUESS_FROM, MKT_FROM, ONE_FROM, STORIES_FROM, STORYPIC_FROM, FU_FROM, GLOSS_FROM, CALL_FROM, YOU_FROM, FRAMES_FROM, ONE_STORY_FROM, EN_FROM, BRIEF_EN_FROM, PLAIN_FROM, XPONE_FROM, YOU_REAL_FROM, SIGNAL_REAL_FROM, SAYONCE_FROM) that the check compares with the day's
   date, and the same date in the rules files ("from 18 Dec"). Published days were made before the rule, so
   without a start date they would all fail check_day.py --all, and Checks on main would go red. Set the start to
   the first day not yet published (normally tomorrow in India, or today if today's edition is not out yet), never
@@ -201,7 +216,8 @@ Upgrading safely: rules every change follows
 
 Before you push
 6. Run the checks (first, once: npm i --no-save jsdom playwright-core pngjs): node tools/build.mjs --check, node scripts/vocab.cjs --check,
-   python3 scripts/check_day.py --all (every published day must still pass) and python3 scripts/check_library.py.
+   python3 scripts/check_day.py --all (every published day must still pass), python3 scripts/check_library.py and
+   python3 scripts/terms.py --check.
 7. Smoothness is non-negotiable (CHECKLIST.md, standing rule): every tap, swipe, screen and transition the change
    touches is checked on screen at phone, tablet landscape and laptop sizes and timed (scripts/feel_check.mjs,
    scripts/scroll_perf.mjs, scripts/render_check.mjs, scripts/layout_check.mjs) before it goes live. If it isn't smooth, it doesn't ship.

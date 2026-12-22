@@ -9,9 +9,24 @@ function open(p,how){if(!p)return;prep(p);const was=state.det;if(!was||how!='wan
  /* the bookkeeping waits until the page has started to move, so the tap is answered first */
  setTimeout(()=>{tstat(p.tp).dp++;prof.deep[p.id]=brief(p);markSeen(p);persist()},60);
  const body=dp.querySelector('.dbody'),chips=[...dp.querySelectorAll('.prog button')];secIO&&secIO.disconnect();
- secIO=new IntersectionObserver(es=>{for(const e of es){const s=e.target;if(e.isIntersecting&&(s.classList.contains('st')||dscr&&MUP.p))still(s);else if(e.isIntersecting&&dscr)s.classList.add('kz');s.classList.toggle('on',e.isIntersecting);if(e.isIntersecting&&!dscr)markPl(s,'on');smil(s,e.isIntersecting);if(e.isIntersecting){s.classList.add('in');if(!s.dataset.cd){s.dataset.cd=1;count(s,s.classList.contains('st'))}const i=+s.dataset.s;chips.forEach((c,k)=>c.classList.toggle('on',k==i));const c=chips[i];if(c){const n=c.parentNode;n.scrollTo({left:c.offsetLeft-40,behavior:beh()})}}}},{root:body,threshold:.25});
+ secIO=new IntersectionObserver(es=>{for(const e of es){const s=e.target;if(e.isIntersecting&&(s.classList.contains('st')||dscr&&MUP.p))still(s);else if(e.isIntersecting&&dscr)s.classList.add('kz');s.classList.toggle('on',e.isIntersecting);if(e.isIntersecting&&!dscr)markPl(s,'on');smil(s,e.isIntersecting);if(e.isIntersecting){s.classList.add('in');if(!s.dataset.cd){s.dataset.cd=1;count(s,s.classList.contains('st'))}}}},{root:body,threshold:.25});
  dp.querySelectorAll('.dsec').forEach(s=>secIO.observe(s));
+ PT.on=-2;PT.chips=chips;PT.body=body;requestAnimationFrame(()=>{if(state.det===p)partPick()});
  if(how=='quiz')setTimeout(()=>jumpTo(dp.querySelector('#qz')),380);if(how=='num')setTimeout(()=>{const n=[...dp.querySelectorAll('.dsec')].find(s=>/numbers|example|picture|words/i.test(s.querySelector('h4').textContent));jumpTo(n)},380)}
+/* the part being read (his item 1, 22 Dec): the last part whose top has passed a line a third of the way down the story,
+   or the last part once the story's end is reached. Its tab lights and comes into view (centred) only when the part changes,
+   so the tab row no longer scrolls on every section event; the edge that hides more tabs fades (99x-guards.css). */
+const PT={on:-2,chips:[],body:null,f:0};
+function partPick(){const b=PT.body,C=PT.chips;if(!b||!C.length||!b.isConnected)return;const S=b.querySelectorAll('.dsec');if(!S.length)return;
+ const pr=b.querySelector('.prog'),bt=b.getBoundingClientRect().top+(pr?pr.offsetHeight:0),line=(b.clientHeight-(pr?pr.offsetHeight:0))*.33;
+ let i=0;for(const s of S){if(s.getBoundingClientRect().top-bt<=line)i=+s.dataset.s;else break}
+ if(b.scrollTop+b.clientHeight>=b.scrollHeight-4)i=+S[S.length-1].dataset.s;
+ const n=C[0].parentNode;if(n){const w=n.scrollWidth>n.clientWidth+2;n.classList.toggle('fl',w&&n.scrollLeft>4);n.classList.toggle('fr',w&&n.scrollLeft+n.clientWidth<n.scrollWidth-4)}
+ if(i===PT.on)return;const first=PT.on===-2;PT.on=i;
+ C.forEach((c,k)=>{const on=k==i;c.classList.toggle('on',on);if(on)c.setAttribute('aria-current','true');else c.removeAttribute('aria-current')});
+ const c=C[i];if(c&&n&&n.scrollWidth>n.clientWidth+2){const x=Math.max(0,Math.min(n.scrollWidth-n.clientWidth,c.offsetLeft-(n.clientWidth-c.offsetWidth)/2));if(Math.abs(n.scrollLeft-x)>2)n.scrollTo({left:x,behavior:first?'auto':beh()})}}
+dp.addEventListener('scroll',e=>{const t=e.target;if(!t.classList)return;if(t.classList.contains('prog')){const n=t,w=n.scrollWidth>n.clientWidth+2;n.classList.toggle('fl',w&&n.scrollLeft>4);n.classList.toggle('fr',w&&n.scrollLeft+n.clientWidth<n.scrollWidth-4);return}
+ if(!t.classList.contains('dbody')||PT.f)return;PT.f=1;requestAnimationFrame(()=>{PT.f=0;partPick()})},{capture:true,passive:true});
 function jumpTo(el){if(!el)return;const b=dp.querySelector('.dbody'),pr=dp.querySelector('.prog'),at=()=>el.getBoundingClientRect().top-b.getBoundingClientRect().top+b.scrollTop-(pr?pr.offsetHeight:0)-8;b.scrollTo({top:at(),behavior:beh()});
  /* parts further down are laid out only as they come near, so their true place is known once the scroll arrives: settle there */
  clearTimeout(jumpTo.t);jumpTo.t=setTimeout(()=>{if(!el.isConnected)return;const y=at();if(Math.abs(y-b.scrollTop)>6)b.scrollTo({top:y,behavior:beh()})},beh()=='smooth'?520:60)}

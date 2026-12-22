@@ -157,6 +157,9 @@ Shubham, 18 Dec: Simple, Standard and Expert on every card, news included, with 
 - On screen: a three-way switch (Simple, Standard, Expert) under the headline on the card's page swaps `b` in place;
   the card in a list shows the first sentence of the chosen telling. The default level is under You, Settings, and a
   choice made on one card is kept for that card (src/js/15v-levels.js, 24v-levels.js).
+- **Standard first, Expert by topic (his item 6, 22 Dec):** once on each device every saved level went back to Standard
+  (`dr_lvreset`). Expert chosen on any card stays on for that card's topic (`dr_lvt`), with a toast that says so; Standard
+  or Simple on a card of that topic turns it off again. Simple stays a choice for one card (`dr_lvc`). Nothing in a day file.
 
 ### 3.4 Where else the app shows a card's fields (app only, from 19 Dec; no new field)
 Nothing new goes in a day file for these; they reuse fields already described, so write those fields to stand alone.
@@ -464,6 +467,18 @@ Every news, markets, world and lessons card from 20 Dec carries `xp`:
        "src": [["Name", "https://the primary source itself"]]}
 ```
 
+**One part is enough from 22 Dec (`XPONE_FROM`, his yes of 21 Dec, "Loosen all three"):** a day's card carries only the
+parts that add something the story doesn't already say: at least one of `how`, `past`, `unk` and `data`, and `src`.
+Every part it carries keeps the limits below. The starter library keeps the whole layer.
+
+**How the app shows it (22 Dec, his item 5: "very weirdly lengthy ... almost same for a post ... No surprise or hook element
+... out-of-context"; src/js/24yq-depth.js `xEndB`, src/css/30z-expert-find.css):** the layer no longer sits between the
+story's opening and its picture. It comes at the story's end, before the sources, as one find: one part, chosen for the kind
+of post (a news story leads with what nobody knows yet, markets with the number that matters, a lesson with how we got
+here, a poem with how it works), never the same kind as the last story opened (`dr_xlast`, kept per card in `dr_xk`), under a
+heading that says why it is worth a look. At Standard the other parts fold under "More from an expert"; at Expert they
+follow, open, and the story's text is `rl.x`. A grim story never leads with its table: the table comes last, under More from an expert. Simple shows no expert layer.
+
 | Part | Rule |
 |---|---|
 | `how`, `past`, `unk` | the lengths above; real causes, real history, real uncertainty, from pages read today |
@@ -521,7 +536,9 @@ be (the drawing stays on the story page); the story page shows it under the head
 `pg`. check_day.py check_photos (PHOTO_FROM), --live opens `u` and `pg`; src/js/24yr-photos.js with
 src/css/30r-photos.css; san() keeps it.
 
-### 3.14 Where the facts stand: `tv` (news and world; checked when present, on at least 2 stories a day from 21 Dec)
+### 3.14 Where the facts stand: `tv` (news and world; checked when present; on at least 2 stories a day on 21 Dec only)
+From 22 Dec (`SIGNAL_REAL_FROM`, his yes of 21 Dec, "Loosen all three") no day needs a count of `tv`: give it only where a
+fact is truly in dispute, so the box stays a signal and never becomes a template.
 Shubham, 19 Dec: separate signal from spin. `tv` {"v": what the record confirms (40 to 240), "c": what is contested and by
 whom (40 to 240), "q": the one open question that would settle it (30 to 170, ends with "?"), "s": ["Source", "https://the
 record behind v"]}. The story's page shows it at Standard and Expert as three rows: Verified, Contested, Open question.
@@ -706,6 +723,73 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
   landscape; laptops 1280, 1366, 1440 (a short window, 700 tall), 1456, 1512, 1728 and 1920. It fails on the wrong layout, a page wider than the screen,
   any column off the widths above or unequal margins, anything cut off in the menu or right column, a menu button squeezed under 40px tall (a menu taller than the window scrolls inside itself), or a story not over the
   feed. Run by "Checks", by "Feel check" on work branches ([part: layout]), and by "Deploy to Cloudflare" before it deploys.
+
+### 3.26 One dictionary, say it once, and read means read (the 22 Dec round; DATA-SPEC and app)
+- **One dictionary (his item 4, 22 Dec: "if I don't know about the word or term itself, the whole picture of the topics
+  feels shallow and vague"):** scripts/terms.py builds `data/terms.json` from every published day and lib/timeless.json:
+  each card's `gloss` [term, meaning, example] and its `xp.terms` [term, meaning], `[term, meaning, example, a]`, where `a`
+  is 1 when the term can't be an everyday word or one story's phrase: an acronym; a term with an accent; one capitalised word
+  of 5+ letters not in its stop list; or two to four words with no small or everyday word in them (its FUNC list), written
+  capitalised or taken from an expert layer (`xp.terms`). A gloss of a story's own phrase ("all said no", "too expensive")
+  stays on that card. So a writer gives a gloss term that names a concept a capital ("Liquidity trap"). import_day.py rebuilds it after every import, correction and redo; `python3 scripts/terms.py --check` fails
+  when it is out of date. On a story's page (src/js/24zx-terms.js) the first use of a term with `a` 1 is underlined in the
+  text, the parts, the quiz's question, tables and the Expert layer, never in a button, link, heading or number, at most 3
+  a paragraph, found by looking up runs of up to 6 words, in slices of about 6 ms while the browser is idle; the card's own `gloss` is underlined there too. A tap opens the word note (24yx-words.js). A word he has
+  opened once (`dr_wseen`) is never underlined again; a starred term he knows keeps its weight but loses the line (`ky-kn`).
+  So a writer glosses each new term once, on its first card, and it is explained in every later story.
+- **Say it once (`SAYONCE_FROM`, from 22 Dec, checked: check_say_once; QUALITY-RULES 16):** on a news, markets, world,
+  lesson or timeless card, no two of `hook`, `stl`, `see`, `take`, `why` and `b`'s first sentence share half or more of
+  their content words (with at least 4 in the shorter). Each line has its own job: the hook is the surprise or the question,
+  `stl` the story frame, `see` what the picture shows, `take` what it changes for you, `why` why it matters, `b` the point.
+- **`you` only where it is real (`YOU_REAL_FROM`, from 22 Dec, his yes of 21 Dec):** "Why this matters to you" is optional on
+  news and markets cards. A grim story carries none (a loss of life is not a price or a bill). No two `you` lines of a day
+  share a three-word run with two content words (such as "prices in India"). Every `you` still meets YOU_FROM's rules.
+- **Question first (app):** a lesson's Guess first sits above its text on the story's page, so the question comes before
+  the explanation; Use it keeps Try it today. The answer shows `q.w` (the why) and no longer repeats the right option, which
+  is marked in green.
+- **Read means read (app, his item 3):** a story is read when its last part that teaches (not Wander on, The series or the
+  sources) has been half on screen with the story open 2.5 s (src/js/24r-read.js `teachLast`). Pick up where you left off
+  measures the same way, and its row on For you is drawn again in place when a story closes or a post is read, folding
+  away when nothing is left (24yk-upgrades.js `halfPaint`).
+- **Guards (src/css/99x-guards.css, his item 1):** a number or marked word in a sentence (`b.nm`, `mark.ky`, `span.iq`)
+  always stays in the line; "I knew it", "Not yet" and Challenge a friend are pills, never answer rows; Challenge a friend
+  answers on itself (Opening…, then Sent or Link copied with a tick). A story's part tabs light the part being read (the
+  last part whose top passed a third of the way down, or the last at the end), come into view centred only when the part
+  changes, and fade on the edge that hides more (20-full-page.js `partPick`). A grim or tense story's big number never counts
+  up, and a grim story never gets the big-number look.
+
+### 3.27 The day's plan, reading speed and "Was this worth it?" (the 22 Dec round, G11 and G12; app only)
+- **The day's plan (src/js/24yyz-plan.js, after every For you wrapper but the top and the newcomer's):** Today's posts
+  still come from the edition's `today` list; the app decides their order once per app open and keeps it while the app
+  is open, so a post he reads leaves and the rest stay put. The first post is light and has a picture where one fits (a
+  hopeful or calm story, a lesson whose hook is a question; never markets or a grim story); after two hard posts or a
+  grim one comes a light one; the same kind or topic never sits twice in a row when another fits; what he reads most
+  comes earlier; and the lesson or timeless idea with the most to answer (a quiz or Guess first, a question hook) closes
+  the day's run, so the day ends on its best "aha". Reviews and older cards stay after the run. Pacing and the quote rule
+  (3.4) run again after it and normally find nothing to move. Lessons in Today come from at most 3 topics (his default 2,
+  22 Dec): the `today` rule already gives 4 lessons, one money, one science, one mind and the Wisdom or verse card, and
+  every topic stays in Lessons and Explore every day (his rule of 13 Dec).
+- **Reading speed, not seconds:** each topic's weight compares the time spent on a post with the time it needs (its
+  words at about 250 a minute), so a long post read in full counts the same as a short one (`ex`, `dx` in dr_prof).
+- **Was this worth it? (src/js/24zy-worth.js, his default 6):** at the end of about one story in five (a fixed pick by
+  the post's id; never a review, a timeless card from the library or a meme) one quiet line asks "Was this worth your
+  time?" with Yes and Not really. The answer stays on the device (`dr_worth`, the topic's `wy` and `wn`) and moves the
+  topic's weight a little; the line turns into a thank-you and never comes back for that post. No pop-up, no reminder.
+- **The end of the day (src/js/24zz-day-end.js with src/css/30zz-day-end.css, G13):** the day still ends ("A good place to
+  stop", 12 new posts and up to 3 reviews), and the end gives him something worth going on with: tomorrow's question first;
+  "What you learned today", the take-away of up to three posts read today, lessons and ideas first (in place of the single
+  "One line to carry"); the end-of-day check as before; and "Go deeper", one idea he hasn't opened that leads on from a post
+  he read today (its link's reason as the small line). Nothing there repeats a post from the day's list.
+- **Your path (src/js/24yyy-path.js with src/css/30zx-path.css, G14, his default 3):** one subject followed from the start,
+  one step a day: Money (the default; micro, macro, money, fin), AI (ai, ml, cs) or The mind (psych, pers, philo, grit),
+  or Off, under You, Settings (`dr_path`). The steps are that subject's lessons, oldest first; a step is done when read. If
+  today's posts hold an unread lesson of the path, it is the step and carries a thin bar ("Your path · Money, Step N of M");
+  if not, the oldest unread step comes in as one of the up to 3 older cards, never as a 13th new post.
+- **You wrote this (src/js/24yyw-wrote.js, G15):** once a day, after the third post, one of his own highlights or notes from
+  6 to 30 days ago comes back, oldest first and each once (`dr_ywt`), with the post it came from; Share and Hide as on the
+  other boxes. Not on a new reader's first days. His one-line take is the note on any story (A line for yourself).
+- **Growth on You (src/js/24yyx-growth.js, G16):** one line at the top of You: ideas learned, new words looked up and how
+  far along the path he is, this week only, and nothing on a week with nothing yet. No score to chase, no streak to lose.
 
 ## 4. Fields by kind
 

@@ -8,14 +8,20 @@
 /* 1. pick up where you left off */
 let half=ls.get('dr_half',{});if(!half||typeof half!='object'||Array.isArray(half))half={};
 const halfSave=()=>ls.set('dr_half',half);
-function halfNote(){const p=state.det,b=dp.querySelector('.dbody');if(!p||!b||!p.id)return;const max=b.scrollHeight-b.clientHeight;
+function halfNote(){const p=state.det,b=dp.querySelector('.dbody');if(!p||!b||!p.id)return;const max=(typeof teachEndY=='function'?teachEndY(b):b.scrollHeight)-b.clientHeight;
  if(rd[p.id]||max<b.clientHeight){if(half[p.id]){delete half[p.id];halfSave()}return}
  const f=Math.max(0,Math.min(1,b.scrollTop/max));
  if(f>=0.12&&f<=0.92){half[p.id]={f:+f.toFixed(2),dsa:typeof dsAt=='function'?dsAt():null,at:Date.now()};
   const ks=Object.keys(half).sort((a,c)=>half[c].at-half[a].at);ks.slice(10).forEach(k=>delete half[k]);halfSave()}
  else if(half[p.id]){delete half[p.id];halfSave()}}
-{const _c=closeP;closeP=function(){try{halfNote()}catch(e){}return _c.apply(this,arguments)}}
-{const _m=markRead;markRead=function(p,on=true){const r=_m(p,on);if(on&&p&&half[p.id]){delete half[p.id];halfSave()}return r}}
+{const _c=closeP;closeP=function(){try{halfNote()}catch(e){}const r=_c.apply(this,arguments);halfPaint();return r}}
+{const _m=markRead;markRead=function(p,on=true){const r=_m(p,on);if(on&&p&&half[p.id]){delete half[p.id];halfSave();halfPaint()}return r}}
+/* the row on For you follows at once (his item 3, 22 Dec: it "is not updating in progress and not completing and hide after
+   full read"): after a story closes, or a post is marked read, the row is drawn again in place, or folds away when empty */
+function halfPaint(){requestAnimationFrame(()=>{const el=fin.querySelector('.half');const h=halfB();
+ if(el){if(!h){if(RM.matches){el.remove();return}el.style.height=el.offsetHeight+'px';el.style.overflow='hidden';el.style.transition='opacity .2s,height .28s cubic-bezier(.2,.8,.2,1)';requestAnimationFrame(()=>{el.style.opacity='0';el.style.height='0px';setTimeout(()=>el.remove(),300)});return}
+  if(el.outerHTML!==h)el.outerHTML=h;return}
+ if(h&&state.f==='all'&&(typeof FF=='undefined'||FF=='all')){const first=fin.querySelector('.post[data-id]');if(first)first.insertAdjacentHTML('afterend',h)}})}
 function halfList(){const now=Date.now(),out=[];for(const [id,v] of Object.entries(half).sort((a,c)=>c[1].at-a[1].at)){if(!v||now-v.at>3*864e5||rd[id])continue;const p=byId(id)||KN.get(id);if(p&&!hid[id])out.push([prep(p),v]);if(out.length>=2)break}return out}
 function halfB(){const L=halfList();if(!L.length)return '';
  return `<div class="half"><div class="hft">${ic('book')}<span>Pick up where you left off</span></div>${L.map(([p,v])=>`<button type="button" class="hfr" data-half="${esc(p.id)}" style="${vars(p._tl?TOP.lessons:TOP[p._k]||TOP.news)}"><b>${esc(String(p.sh||p.t||'').replace(/\*/g,''))}</b><small>About ${Math.max(10,Math.round(v.f*10)*10)}% read · ${esc(whenOf(p))}</small><i class="hfb"><i style="transform:scaleX(${v.f})"></i></i></button>`).join('')}</div>`}

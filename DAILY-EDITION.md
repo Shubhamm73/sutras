@@ -385,7 +385,9 @@ Sections
 - Simple, Standard and Expert, from 20 Dec (DATA-SPEC 3.12, QUALITY-RULES 4k): every news, markets, world and lessons
   card carries xp, the expert layer: how (the mechanism and causes, 250 to 700), data (a table of 3 to 8 rows from a
   page read today, past the card's facts, with its source), past (history and precedent, 150 to 450), unk (what is
-  uncertain or argued, 120 to 400), terms (2 to 5) and src (1 to 3 primary sources). rl.s stays the short gist, at
+  uncertain or argued, 120 to 400), terms (2 to 5) and src (1 to 3 primary sources). From 22 Dec (XPONE_FROM, his yes
+  of 21 Dec) give only the parts that add something the story doesn't say, at least one of how, past, unk and data, with
+  src; the app shows one of them as a find at the story's end and folds the rest. rl.s stays the short gist, at
   most 80% of b. Every news, markets and world story carries full: ["Publisher", "https://the exact article"], one of
   its s pages, never a home page; the app shows it as "Read the full story".
 - Expert on every post, from 20 Dec (Shubham, 19 Dec: "it works for each and every post topic"; DATA-SPEC 3.12,
@@ -429,8 +431,8 @@ Sections
     text). Write the table last; any figure with 3 or more digits, a decimal or a % that rl.x, xp.how, xp.past or
     xp.unk already says stays out of the table (or out of the words). The edition's own year does not count.
 - Signal over spin (Shubham, 19 Dec, his second list; DATA-SPEC 3.14 to 3.18, QUALITY-RULES 4m). Each is checked
-  whenever a card carries it; tv is needed on at least 2 news or world stories from 21 Dec, the rest only where they
-  truly apply. Never invent a figure, a date or a quote to fill one in: leave the field out instead.
+  whenever a card carries it; tv was needed on at least 2 news or world stories on 21 Dec; from 22 Dec (SIGNAL_REAL_FROM)
+  tv, like the rest, goes only where a fact is truly in dispute. Never invent a figure, a date or a quote to fill one in: leave the field out instead.
   - tv, where the facts stand, on news and world stories: {v: what the record confirms 40 to 240, c: what is
     contested and by whom 40 to 240, q: the one open question that would settle it, 30 to 170, ending "?", s: the
     record behind v}. It says what xp.unk does not: xp.unk then goes past it, never repeats it.
@@ -539,8 +541,8 @@ Write the whole day to a working file outside the repository first (for example 
 5i. Expert on every post (DATA-SPEC 3.12), from 20 Dec: xp on every timeless card (the full layer, as for a lesson);
 on every poem rl {s, x} and xp {how, past, terms, unk and src where you have them}; on every meme xp {how, past, src};
 on every Wait, what? fact xp {how, src}. Research these while you pick the card (STEP 3), from pages you read today.
-5j. Signal over spin (DATA-SPEC 3.14 to 3.18): tv on at least 2 news or world stories (needed from 21 Dec; write it
-today too); pq only where a document exists, copied exactly; out on a follow-up whose result is known; zo and gs only
+5j. Signal over spin (DATA-SPEC 3.14 to 3.18): tv only where a fact is truly in dispute (from 22 Dec no count is
+needed); pq only where a document exists, copied exactly; out on a follow-up whose result is known; zo and gs only
 where a source gives the figures. Never invent one to fill a field.
 5k. No garbage (DATA-SPEC 3.20), from 20 Dec: before you check, read every table, every quad and every quiz again: a
 table compares in columns ("cols") instead of repeating rows, no row label twice, no three rows that open alike; b,
@@ -578,8 +580,15 @@ each Expert table against rl.x and xp and take out any figure the words already 
   *marked term* in b or rl.
 - call (CALL_FROM): top-level neutral prediction {q (15 to 140 chars ending with ?), by (YYYY-MM-DD, 1 to 90 days
   ahead), key (today news/markets card key), optional res: [{d, key, outcome: yes|no, note}]}.
-- you (YOU_FROM): on every news and markets card, 5 to 25 words naming a concrete India daily-life impact (prices, fuel,
-  rupee, EMI, jobs, taxes, bills, Nifty, etc.); no vague filler ("could impact markets", "may affect investors", etc.).
+- you (YOU_FROM, YOU_REAL_FROM): from 22 Dec only on a news or markets card with a real, honest link to daily life in
+  India, 5 to 25 words naming it (prices, fuel, rupee, EMI, jobs, taxes, bills, Nifty, etc.); no vague filler ("could
+  impact markets", "may affect investors", etc.); never on a grim story; never the same impact phrase twice in a day.
+- Say it once (SAYONCE_FROM, from 22 Dec, DATA-SPEC 3.26): hook, stl, see, take, why and b's first sentence each do their
+  own job (the hook a surprise or a question, stl the story frame, see what the picture shows, take what it changes for
+  you, why why it matters, b the point). No two share half their content words; the checker names the pair.
+- Words to explain (DATA-SPEC 3.26): gloss each new hard term once on its card. data/terms.json keeps every term ever
+  glossed, and the app explains it in every later story, so a term glossed before needs no gloss again. Write a term that
+  names a concept with a capital ("Liquidity trap", "Arbitrage"); a lowercase gloss of a story's own phrase stays on its card.
 - frames (FRAMES_FROM): on every how lesson or timeless card (tp == "how"), 4 distinct 14 to 100 char step captions.
 - How For you shows the day (app, nothing to write): only the briefing row and the Morning stories strip sit above the
   first card; one is the first card; the Sunday card, Daily recall and Make a call stand between later cards (DATA-SPEC

@@ -38,7 +38,8 @@ const mkLooksOf=p=>{
  if(mkBaOf(p))s.push('ba');
  if(mkStepsArr(p).length>=2)s.push('steps');
  if(p._k=='poems'||(p.tp=='veda'&&p.vr&&(p.vr.dv||[]).length)||mkQt(p)||(Array.isArray(p.said)&&p.said.length))s.push('quote');
- if(HM.big.has(p.id)||(p.tp!='veda'&&p._k!='poems'&&(p.facts||[]).length&&figLike(p.facts[0][1])))s.push('num');
+ /* a sad number (a grim story's toll) is never the card's big, counting figure (22 Dec, G20) */
+ if(toneOf(p)!='grim'&&(HM.big.has(p.id)||(p.tp!='veda'&&p._k!='poems'&&(p.facts||[]).length&&figLike(p.facts[0][1]))))s.push('num');
  if(qDataOf(p))s.push('q');
  s.push('pic');
  return [...new Set(s)]};
@@ -48,7 +49,7 @@ function mkPickLook(p){
  if(p._k=='poems'||(p.tp=='veda'&&p.vr&&(p.vr.dv||[]).length)||mkQt(p))return 'quote';
  if(p._k=='markets'&&p.art&&(p.art.tick||[]).length)return 'board';
  if(mkBaOf(p))return 'ba';
- if(HM.big.has(p.id))return 'num';
+ if(HM.big.has(p.id)&&toneOf(p)!='grim')return 'num';
  if((p._k=='lessons'||p._tl)&&qDataOf(p))return 'q';
  if(sup.includes('steps')&&p._k=='lessons')return 'steps';
  return 'pic'}

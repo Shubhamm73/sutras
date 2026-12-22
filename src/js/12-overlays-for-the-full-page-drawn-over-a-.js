@@ -85,13 +85,18 @@ const GOAL=5;
 const doneToday=()=>(ls.get('dr_done',{})[today()]||0);
 function streak(){const d=ls.get('dr_done',{}),a=act;let n=0,cur=today();const hit=x=>(d[x]||0)>0||(a[x]||0)>=5;if(!hit(cur))cur=addDays(cur,-1);while(hit(cur)&&n<999){n++;cur=addDays(cur,-1)}return n}
 const tstat=tp=>prof.t[tp]||(prof.t[tp]={v:0,dw:0,s:0,dp:0,r:0,w:0,sk:0});
+/* how much he cares for a topic (G12, 22 Dec): time spent is measured against the time the post needs (its words at about
+   250 a minute, ex, against the time spent since that was first kept, dx), so a long post read in full counts the same as a short one; topics with no such record yet fall back
+   to plain seconds. "Was this worth it?" answers (wy, wn; 24zy-worth.js) move it a little more. */
 function weight(tp){const s=prof.t[tp];if(!s||!s.v)return 1;const avg=s.dw/s.v/1000;
- return Math.max(.6,Math.min(2.4,.6+Math.min(avg,45)/30+(1.5*s.s+s.dp+.5*s.r+.5*s.w)/s.v-.8*s.sk/s.v))}
+ const time=s.ex>0&&s.dx>0?Math.min(s.dx/s.ex,1.6)*.9:Math.min(avg,45)/30;const wv=(s.wy||0)+(s.wn||0),worth=wv?(.5*(s.wy||0)-.7*(s.wn||0))/Math.max(3,wv):0;
+ return Math.max(.6,Math.min(2.4,.6+time+(1.5*s.s+s.dp+.5*s.r+.5*s.w)/s.v-.8*s.sk/s.v+worth))}
+const needMs=p=>{const n=String(p&&p.b||'').split(/\s+/).filter(Boolean).length+String(p&&p.rl&&p.rl.x||'').split(/\s+/).filter(Boolean).length*.3;return Math.max(4000,Math.min(90000,n*240))};
 const brief=p=>({k:p.key||'',t:String(p.t||'').slice(0,80),tp:p.tp,at:today()});
 let saveT;const persist=()=>{clearTimeout(saveT);saveT=setTimeout(()=>idle(()=>{ls.set('dr_prof',prof);ls.set('dr_seen',seen);ls.set('dr_read',rd);ls.set('dr_rev',rev);ls.set('dr_act',act)}),600);sync()};
 const idle=f=>'requestIdleCallback' in window?requestIdleCallback(f,{timeout:1500}):setTimeout(f,1);
 function trimC(){const ks=Object.keys(prof.c);if(ks.length>500)ks.slice(0,ks.length-500).forEach(k=>delete prof.c[k])}
-function logView(p,ms,fx){if(!p||!p.tp)return;const s=tstat(p.tp);s.v++;s.dw+=Math.min(ms,90000);if(ms<1500)s.sk++;
+function logView(p,ms,fx){if(!p||!p.tp)return;const s=tstat(p.tp);s.v++;s.dw+=Math.min(ms,90000);s.ex=(s.ex||0)+needMs(p);s.dx=(s.dx||0)+Math.min(ms,90000);if(ms<1500)s.sk++;
  const c=prof.c[p.id]||(prof.c[p.id]={...brief(p),d:0,v:0});c.d+=Math.min(ms,90000);c.v++;trimC();
  if(fx){const f=prof.fx[fx]||(prof.fx[fx]={n:0,dw:0});f.n++;f.dw+=Math.min(ms,90000)}persist()}
 function markSeen(p){if(!p||seen[p.id])return;seen[p.id]=today();act[today()]=(act[today()]||0)+1;persist()}

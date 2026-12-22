@@ -155,6 +155,9 @@ def main(argv):
     if redo or correct:
         for f in glob.glob(os.path.join(DATA, 'audio', f'brief-{ds}.*')):
             os.remove(f)
+    # the one dictionary of terms (scripts/terms.py, DATA-SPEC 3.26) follows every import, correction and redo
+    import subprocess
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'terms.py')], check=True)
     print(f'{"REDONE" if redo else "CORRECTED" if correct else "IMPORTED"} {ds}')
     return 0
 

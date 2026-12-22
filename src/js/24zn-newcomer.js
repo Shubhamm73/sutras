@@ -131,20 +131,25 @@ const CHL=(()=>{try{const q=new URLSearchParams(location.search),c=q.get('c'),a=
  sessionStorage.setItem('dr_ch',JSON.stringify(o));history.replaceState(history.state,'',location.pathname+location.hash);return o}
  return JSON.parse(sessionStorage.getItem('dr_ch')||'null')}catch(e){return null}})();
 const chLink=(id,a)=>location.origin+location.pathname+'?c='+encodeURIComponent(id)+(a!=null&&a>=0?'&a='+a:'');
-async function chShare(id){const p=byId(id)||(typeof KN!='undefined'&&KN.get(id));const Q=p&&qDataOf(p),g=guesses[id];if(!Q)return;
+/* the button answers on itself (his item 2, 22 Dec): a press, "Opening…" while the share sheet comes up, then "Sent" or
+   "Link copied" with a tick, and back to "Challenge a friend" a moment later; a share sheet closed without sending says nothing */
+const CHT={};
+function chSet(b,t,cls){if(!b||!b.isConnected)return;const s=b.querySelector('span');if(s)s.textContent=t;b.classList.remove('busy','done');if(cls)b.classList.add(cls);b.setAttribute('aria-live','polite')}
+function chDone(b,t){chSet(b,t,'done');clearTimeout(CHT[b.dataset.chs]);CHT[b.dataset.chs]=setTimeout(()=>chSet(b,'Challenge a friend'),2600)}
+async function chShare(id,b){const p=byId(id)||(typeof KN!='undefined'&&KN.get(id));const Q=p&&qDataOf(p),g=guesses[id];if(!Q)return;if(b&&b.classList.contains('busy'))return;
  const url=chLink(id,g&&g.p>=0?g.p:null),text=`I made my guess on Sutras. Can you beat me?\n\n${Q.q}`;tly(id,'challenge');
- try{if(navigator.share){await navigator.share({title:'Sutras',text,url});return}}catch(e){if(e&&e.name=='AbortError')return}
- try{await navigator.clipboard.writeText(text+'\n\n'+url);toast('Challenge link copied')}catch(e){toast('Sharing isn’t allowed here')}}
+ try{if(navigator.share){chSet(b,'Opening…','busy');await navigator.share({title:'Sutras',text,url});chDone(b,'Sent');return}}catch(e){if(e&&e.name=='AbortError'){chSet(b,'Challenge a friend');return}}
+ try{await navigator.clipboard.writeText(text+'\n\n'+url);chDone(b,'Link copied');toast('Challenge link copied. Paste it to a friend.')}catch(e){chSet(b,'Challenge a friend');toast('Sharing isn’t allowed here')}}
 function chBox(id){const Q=qDataOf(byId(id)||{}),g=guesses[id];if(!Q||!Q.o)return '';
  const fr=CHL&&CHL.id===id&&CHL.a!=null&&Q.o[CHL.a]!=null?`<p class="chfr"><b>Your friend picked ${'ABC'[CHL.a]}</b>${CHL.a===Q.a?' and got it right.':', which was not right.'}${g&&g.p===Q.a?' You got it.':''}</p>`:'';
- return `<div class="chb" data-chid="${esc(id)}">${fr}<p class="chst" aria-live="polite"></p><button type="button" class="chgo" data-chs="${esc(id)}">${ic('share')}<span>Challenge a friend</span></button></div>`}
+ return `<div class="chb" data-chid="${esc(id)}">${fr}<p class="chst" aria-live="polite"></p><button type="button" class="chgo" data-chs="${esc(id)}">${ic('share')}<svg class="chk" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Challenge a friend</span></button></div>`}
 async function chStats(box,id){const n=await tlyGuess(id),el=box.querySelector('.chst');if(!el||!n)return;const Q=qDataOf(byId(id)||{});if(!Q)return;const T=n[0]+n[1]+n[2];
  el.textContent=`${Math.round(100*n[Q.a]/T)}% of ${T} readers got this right.`}
 function chAdd(box){if(!box||box.querySelector('.chb'))return;const id=box.dataset.gfid,aa=box.querySelector('.aa');if(!id||!aa||aa.hidden||!guesses[id])return;
  aa.insertAdjacentHTML('beforeend',chBox(id));const b=aa.querySelector('.chb');if(b)chStats(b,id)}
 dev.addEventListener('click',e=>{const gb=e.target.closest('[data-gf]');if(gb){const box=gb.closest('.gfw');if(box&&box.classList.contains('gfdone')){
   const id=gb.dataset.gf,g=guesses[id];if(g&&g.p>=0)tly(id,'g'+g.p);chAdd(box);if(CHL&&CHL.id===id){try{sessionStorage.removeItem('dr_ch')}catch(x){}}}return}
- const s=e.target.closest('[data-chs]');if(s){e.stopPropagation();e.preventDefault();buzz(6);chShare(s.dataset.chs)}},true);
+ const s=e.target.closest('[data-chs]');if(s){e.stopPropagation();e.preventDefault();buzz(6);chShare(s.dataset.chs,s)}},true);
 /* a card answered earlier shows its line and the button again when it is drawn */
 {const _r=render;render=function(){const x=_r.apply(this,arguments);requestAnimationFrame(()=>fin.querySelectorAll('.gfw.gfdone').forEach(chAdd));return x}}
 /* a challenge link: that card comes first on For you, under a line that says who asked */
