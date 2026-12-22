@@ -824,8 +824,9 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
   softer saffron), search's clear button and tab line, and Install app in the side menu follow the same accent.
 - **Say it once on the big number:** when the big number's caption and the hook under it share half or more of the shorter
   one's content words (at least 4), the card shows the caption only (mkSame in src/js/24ym-mockup.js).
-- **One thing's drawing:** `one.v` when the edition gives one, else the chart of the story it explains, so the drawing shows
-  the idea and never only its title (src/js/24yv-stories.js).
+- **One thing's drawing:** `one.v` when the edition gives one, else the chart of the story it explains when the small
+  picture can draw it, else `one.see` beside the topic's sign, so the drawing shows the idea and never only its title
+  (src/js/24yv-stories.js). Give `one.v` (steps or quad) for the best picture.
 - **The boxes keep their places after the plan:** the plan (3.27) moves posts, so the meme (after post 2), Wait, what? (after
   post 4) and Back again (after post 7) are placed again in the new order (planAnchors in src/js/24yyz-plan.js); none lands
   above the first post.
