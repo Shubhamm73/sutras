@@ -1,0 +1,78 @@
+/* ---------- The calm new look (his yes on the Sutras new look mockup, 22 Dec 10:45 AM IST; G18 to G21; DATA-SPEC 3.28) ----------
+   One warm saffron accent, used only on what can be tapped or what is his own progress; two typefaces (the phone's own book serif, Georgia or
+   Noto Serif, for each hook and story headline; DR Inter for everything else. Tap lag, 22 Dec: the variable DR Newsreader
+   made a story open 40 to 50 ms slower on a slowed phone, past its budget, so the serif is one the phone already has); black stays black and warm white in light mode;
+   one box level; fewer lines and labels. This file is the last word on colour and type for the cards, the story page and
+   the end of the day; it never changes a layout's widths (30y-wide.css) or how inline words look (99x-guards.css). */
+/* the light tokens are written as html.lt:root so they win over the twin that tools/light.mjs makes from :root */
+:root{--sf:#F4A340;--sfk:#1A1208;--ink:#F3EFE8;--mut:#A39D93;--box:#121110;--ln2:#2B2824;--ln1:#1F1C19;--srf:Georgia,'Noto Serif','Times New Roman',serif}
+html.lt:root{--sf:#A5560A;--sfk:#ffffff;--ink:#1C1915;--mut:#615B52;--box:#F4F0EA;--ln2:#E2DCD2;--ln1:#ECE7DF}
+
+/* cards, everywhere they are drawn (one card design, R10): one accent, no topic avatar, the hook in the book serif */
+.post.mkc{--ac:var(--sf)!important;border-bottom-color:var(--ln1)}
+.post.mkc{position:relative}
+/* the topic avatar is gone from sight; its spot (top left, where a tap opens the story like any tap on the card) stays for
+   the checks that tap it, out of the layout and invisible */
+.post.mkc>.av{position:absolute;left:0;top:0;width:40px;height:40px;margin:0;opacity:0;overflow:hidden;z-index:0}
+.post.mkc .ph1.mkm{color:var(--mut);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.post.mkc .ph1.mkm b,.post.mkc .ph1.mkm .tg{color:var(--mut);font-weight:600}
+.post.mkc .ph1.mkm .xs{color:var(--sf)}
+.post.mkc .pl{font-family:var(--srf);font-size:21px;line-height:1.28;font-weight:500;letter-spacing:-.005em;color:var(--ink);text-wrap:pretty}
+.post.mkc .pl.mkh{font-family:inherit;font-size:16px;line-height:1.45;font-weight:400;color:var(--mut)}
+.post.mkc .bign+.pl{font-family:inherit;font-size:16px;line-height:1.45;font-weight:500}
+.post.mkc .mkq .aq,.post.mkc .mkqt p{font-family:var(--srf)}
+.post.mkc .qcard.mkq{background:var(--box);border-color:var(--ln2)}
+/* one main action: Read, filled (Mark read and the heart stay beside it, M2b); Save and Share live on the story page, ⋯ stays */
+.post.mkc .acts.mka .act.sv,.post.mkc .acts.mka .act.sh{display:none}
+.post.mkc .acts.mka .act.mko{background:var(--sf);color:var(--sfk);border-radius:999px;padding:0 16px;min-height:38px;font-weight:700}
+.post.mkc .acts.mka .act.mko svg{display:none}
+.post.mkc .acts.mka .act.mko span{color:inherit}
+.post.mkc .mine b{color:var(--sf)}
+.post.mkc .wan .wch{--ac:var(--mut)!important}
+
+/* the story page: no tone pill and no part count; the part tabs in one quiet style, the current one filled */
+.dp .dhd .tone{display:none}
+.dp .dhd .dht small{display:none}
+.dp .dbody{--ac:var(--sf)}
+.dp .dtop h1{font-family:var(--srf)!important;font-weight:500!important;letter-spacing:-.01em!important;font-size:26px!important;line-height:1.2!important}
+.dp .prog button{border-color:var(--ln2);color:var(--mut)}
+.dp .prog button.on,.dp .prog button[aria-current="true"]{background:var(--ink);border-color:var(--ink);color:var(--sfk)}
+html:not(.lt) .dp .prog button.on,html:not(.lt) .dp .prog button[aria-current="true"]{color:#000}
+.dp .qfirst .qcard{background:var(--box);border-color:var(--ln2)}
+.dp .qfirst .aq{font-family:var(--srf)}
+.dp mark.ky.ky-auto{text-decoration-color:var(--sf)!important}
+
+/* the end of the day and the boxes between posts: the same quiet labels */
+.cup .cupi{background:color-mix(in srgb,var(--sf) 14%,transparent);color:var(--sf)}
+.cup>b{font-family:var(--srf);font-weight:500;font-size:28px;letter-spacing:-.01em}
+.cup .tze,.cup .eodc,.ywc,.pth{--ac:var(--sf)}
+.cup .tze p{font-family:var(--srf);font-size:20px;line-height:1.3}
+.pth .pthb b{background:var(--sf)}
+.ywc .ywl{font-family:var(--srf);border-left-color:var(--sf)}
+.wrth{border-top-color:var(--ln1)}
+@media (prefers-reduced-motion:reduce){.post.mkc .acts.mka .act.mko{transition:none}}
+/* the story's buttons under the text (24zzz-look.js) */
+.dp .dfoot{margin:18px 18px 0;padding-top:14px;border-top:1px solid var(--ln1)}
+.dp .dfoot .acts.dacts{margin:0;flex-wrap:wrap;gap:6px}
+
+/* the rest of For you and the tabs in the same accent (G19): the stories row, One thing, the tab lines and the switches */
+.mstb:not(.seen) .msth{background:conic-gradient(from 210deg,var(--sf),color-mix(in srgb,var(--sf) 60%,#fff),var(--sf))}
+.mstic,html.lt body .mstic{background:var(--box);color:var(--ink)}
+.mstb.seen .mstic,html.lt body .mstb.seen .mstic{background:var(--box);color:var(--mut)}
+.onec{border-color:var(--ln2);background:var(--box)}
+.onehd{color:var(--sf)}
+.onego{border-color:var(--sf);color:var(--sf)}
+.drech b,.eodc>small{color:var(--sf)}
+.ytabs button.on::after,.htabs .hln{background:var(--sf)}
+.tg2.on,html.lt body .tg2.on{background:var(--sf)}
+.lmeta small{color:var(--sf)}
+.lstrip b,.lmb{background:var(--sf)}
+.side .it.inst{color:var(--sf)}
+html.lt body .onec{background:var(--box);border-color:var(--ln2)}
+html.lt body .msth img,html.lt body .mstic{border-color:#fff}
+
+/* You (G19b): the counts in the serif, quiet boxes, and no second empty headline under the overview, which already says it */
+.ycard{background:var(--box);border-color:var(--ln2)}
+.ycard b{font-family:var(--srf);font-weight:500;font-size:26px}
+.ysec h4{color:var(--mut)}
+.feedin>section.you:has(.yund)~.empty{display:none}

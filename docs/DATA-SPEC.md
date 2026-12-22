@@ -769,6 +769,10 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
   (3.4) run again after it and normally find nothing to move. Lessons in Today come from at most 3 topics (his default 2,
   22 Dec): the `today` rule already gives 4 lessons, one money, one science, one mind and the Wisdom or verse card, and
   every topic stays in Lessons and Explore every day (his rule of 13 Dec).
+- **Harder where he is ready (src/js/24zv-recall.js):** a question shows its choices only after "Think first, then show the
+  choices" when he knows the topic (4 or more right answers in it, 80% or more right) or when the card is a review; a review
+  (an idea missed, or seen 1, 3, 7 or 21 days ago) comes back as a fresh question to answer from memory, labelled "Back again ·
+  from memory", not as the card he already answered. Needs no new field in a day file.
 - **Reading speed, not seconds:** each topic's weight compares the time spent on a post with the time it needs (its
   words at about 250 a minute), so a long post read in full counts the same as a short one (`ex`, `dx` in dr_prof).
 - **Was this worth it? (src/js/24zy-worth.js, his default 6):** at the end of about one story in five (a fixed pick by
@@ -790,6 +794,19 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
   other boxes. Not on a new reader's first days. His one-line take is the note on any story (A line for yourself).
 - **Growth on You (src/js/24yyx-growth.js, G16):** one line at the top of You: ideas learned, new words looked up and how
   far along the path he is, this week only, and nothing on a week with nothing yet. No score to chase, no streak to lose.
+
+### 3.28 The calm new look (his yes on the Sutras new look mockup, 22 Dec 10:45 AM IST; G18 to G21; app only)
+- **One accent, two typefaces:** warm saffron (`--sf`, #F4A340 on black, #A5560A on light, both 4.5:1 or better) is the only
+  accent on cards, the story page and the end of the day, and it marks only what can be tapped or his own progress (Read, the
+  path's bar, the dictionary's dotted line). Each hook, story headline and quote is set in the phone's own book serif
+  (Georgia, Noto Serif; the variable DR Newsreader made a story open 40 to 50 ms slower on a slowed phone); everything else in
+  DR Inter. Black stays black; light mode is warm white (`--box`, `--ln1`, `--ln2`, `--ink`, `--mut`).
+- **Less on a card:** no topic avatar and no coloured topic label (the kind line is small grey capitals); Read is the one
+  filled button, with Mark read and the heart beside it; Save and Share live on the story page; ⋯ stays.
+- **The story page:** no tone pill and no part count; the part tabs share one quiet style, the current one filled; Mark read,
+  Like, Save, Note and Share sit under the text, after the story (`.dfoot`, src/js/24zzz-look.js), not above it.
+- src/css/99z-look.css is the last word on colour and type for these; it never changes column widths (30y-wide.css) or how
+  inline words look (99x-guards.css).
 
 ## 4. Fields by kind
 
