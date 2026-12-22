@@ -475,8 +475,26 @@ Three rules loosened at his yes (21 Dec, 10:15 PM IST, "Loosen all three"): YOU_
   accent, kept the meme and Wait, what? from landing above the first post, and made the big number say it once. Live 22 Dec.
 - [ ] G19c. His own look on his S23 and Mac (only he can do this one).
 - [x] G20a. Tone that fits: no count-up or leading table on a grim story (done with G7).
-- [x] G20b. Pictures that fit: real photos or none, drawings shaped like the idea. A photo waits on a soft box and fades in, a
+- [x] G20b. Pictures that fit: real photos or none (the drawings shaped like the idea are G25, not built yet). A photo waits on a soft box and fades in, a
   failed one is removed; One thing draws its own chart, the story's, or its see line, never only its title; from 23 Dec a
   lesson picture that is b's sentences cut short refuses the day (PICSAY_FROM). Published days keep their pictures. Live 22 Dec.
 - [x] G21. Less on screen: no tone pill or part count, no topic avatar or coloured label on cards, Save and Share on the story
   page, the story's buttons under its text. Live 22 Dec.
+
+### Seven parts of the plan still missing (found 22 Dec 6:10 PM IST against the plan files; his "Build all seven", 6:11 PM)
+The G list above was shorter than the plan in /mnt/project-files/sutras-review/. These seven come from it. One release for
+G22, G23 and G25 to G28; G24 waits for his yes on a mockup (his ask, 6:12 PM: "give me the saying first").
+- [ ] G22. Home start for everyone (deep review item 7 and idea 6; plan section 3 slot table): returning readers get the
+  newcomer start too, the day's Wait, what? first, a news story with a photo second, One thing after the third post.
+- [ ] G23. The feed that thinks (plan section 3 and build item 12): fit to his level per topic, calmer after 10 pm, due
+  reviews placed mid-feed, at least one post outside his usual topics, Why this card? giving the planner's own reason, and
+  a ?plan=1 page that shows each post's place and reason.
+- [ ] G24. The minimal look (plan section 4, build items 17 and 20): six text sizes, two type families, Save, Share and ⋯
+  under a story. Waits for his yes on a before-and-after mockup.
+- [ ] G25. Lesson drawings shaped like the idea (plan section 4 and build item 19): a triangle for a three-way trade-off, a
+  loop for a cycle, a balance for two sides; the edition uses them from 23 Dec.
+- [ ] G26. One next question at a story's end (deep review idea 10): one curious question that opens the next card, the
+  rest of the related list one tap away.
+- [ ] G27. Tomorrow's question at the top too (plan build item 13, first-impression item 8), under the date.
+- [ ] G28. Lessons: a thin progress bar per Lessons tab (plan section 4), and a rupee-level Indian example in every money
+  lesson (his "Add all to tomorrow", 21 Dec 10:04 PM IST, to the list that held it), checked from 23 Dec.

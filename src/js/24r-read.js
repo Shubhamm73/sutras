@@ -20,7 +20,7 @@ function toggleRead(p,b){const on=!rd[p.id];markRead(p,on);rdBtns(p);hdrStats();
  else toast(on?'Marked as read':'Marked as unread')}
 /* read means he got it (22 Dec, his item 3): the end of a story is its last part that teaches, not the links after it
    (Wander on, The series). A lesson's question now comes first (G8), so answering it alone doesn't make it read. */
-const NOTEACH=/^(wander on|related|the series|sources)$/i;
+const NOTEACH=/^(wander on|next|related|the series|sources)$/i;
 function teachLast(){const S=[...dp.querySelectorAll('.dsec')];for(let i=S.length-1;i>=0;i--){const h=S[i].querySelector('h4');const t=h?h.textContent.replace(/^\d+/,'').trim():'';if(!NOTEACH.test(t))return S[i]}return S[S.length-1]||null}
 function teachEndY(b){const l=teachLast();if(!l)return b.scrollHeight;return l.getBoundingClientRect().bottom-b.getBoundingClientRect().top+b.scrollTop}
 /* reading to the end of the full story */

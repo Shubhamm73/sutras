@@ -247,7 +247,7 @@ Every card's picture must give the reader one insight that belongs to its post:
   homes as the other two combined"), or for a lesson the idea's insight, or for a poem what its image means. No
   digits (the figure already lives in the chart, a fact or the text), no question, not the headline again, and no
   4-word phrase repeated from any other part of the card. A see that could sit under any story of its kind fails.
-- It must fit: about 6 lines of 22 characters beside a chart, 3 lines of 45 over a steps or quad chart, 3 lines
+- It must fit: about 6 lines of 22 characters beside a chart, 3 lines of 45 over a steps, quad, tri, cycle or balance drawing, 3 lines
   of 31 on a poem. The checker wraps it as the app does and says when it would be cut.
 - Every lesson has v, its diagram: steps (2 to 5 short stages, cycle true if they loop) or quad (four boxes) for an
   idea without numbers; real numbers only from its sources, never a figure from a news card. Steps count toward
@@ -589,6 +589,13 @@ each Expert table against rl.x and xp and take out any figure the words already 
 - A picture adds to the text (PICSAY_FROM, from 23 Dec, DATA-SPEC 3.26): a lesson's or timeless card's steps or quad
   items are short labels of their own that show the idea's shape (an order, a contrast, a cycle), never b's sentences cut
   short. Three quarters or more of them repeating b refuses the day; the checker names them.
+- A drawing shaped like the idea (SHAPE_FROM, from 23 Dec, DATA-SPEC 3.26 and the chart table in section 8): at least one
+  lesson a day has v.k "tri" (exactly 3 items, the corners of a trade-off, with c such as "Pick two"), "cycle" (3 to 5
+  items that loop back) or "balance" (exactly 2 items that weigh against each other, with tilt "a" or "b" and c the
+  pivot). Labels 34 characters at most. Example: {"k":"tri","items":["Fixed exchange rate","Free capital flows","Own
+  interest rates"],"c":"Pick two","cap":"The trilemma"}.
+- A rupee-level example (RUPEE_FROM, from 23 Dec): every micro, macro or fin lesson gives one everyday Indian example with
+  a rupee figure (the rupee sign and digits, such as "₹40 a litre" or "an EMI of ₹12,000") in b, rl.s, rl.x, take or try.
 - Words to explain (DATA-SPEC 3.26): gloss each new hard term once on its card. data/terms.json keeps every term ever
   glossed, and the app explains it in every later story, so a term glossed before needs no gloss again. Write a term that
   names a concept with a capital ("Liquidity trap", "Arbitrage"); a lowercase gloss of a story's own phrase stays on its card.

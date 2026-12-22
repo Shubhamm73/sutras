@@ -89,8 +89,8 @@ Where things live
   A new lesson topic needs its icon in MSIC; check_day.py check_stories (STORYPIC_FROM) refuses a tp with no icon.
 - The top of For you (20 Dec night, his ask: "a whole pile of things, then the post started"): src/js/24yz-top.js with
   src/css/30w-top.css runs after every other For you wrapper. Only the briefing row and Morning stories sit above the first
-  card; the chips and the time chooser fold into the briefing row; One thing is the first card and the Sunday card, Daily
-  recall and Make a call stand between later cards (DATA-SPEC 3.4). Anything new for the top of For you goes between the
+  card; the chips and the time chooser fold into the briefing row; the day's Wait, what? fact is the first card, One thing
+  comes after post 3 (G22) and the Sunday card, Daily recall and Make a call stand between later cards (DATA-SPEC 3.4). Anything new for the top of For you goes between the
   cards through FT_SLOT there, never above the first card. Every card has Read; a photo tap on For you opens the story.
 - New readers and word of mouth (DATA-SPEC 3.22, QUALITY-RULES 14, the 21 Dec newcomer review): src/js/00n-newcomer.js
   decides who is new before anything writes (dr_first; a test browser is never new; ?fresh=1 shows the new reader's app in
@@ -129,8 +129,13 @@ Where things live
   posts (tomorrow's question first, What you learned today, Go deeper) is src/js/24zz-day-end.js with src/css/30zz-day-end.css.
   Your path (Money first, dr_path; 24yyy-path.js, 30zx-path.css), You wrote this (24yyw-wrote.js, a box in FT_SLOT after post 3)
   and the growth line on You (24yyx-growth.js, with 30zw-wrote.css) run before the plan, which places the path's step.
-  Recall first on known topics and reviews (24zv-recall.js) wraps guessHTML. A lesson picture that adds to the text, never b's
-  sentences cut short: check_day.py check_pic_says (PICSAY_FROM); a photo waits on a soft box and fades in (24yr-photos.js).
+  The plan fits his level, eases after 10 pm, moves due reviews after post 7 and his path to post 9, keeps one post from
+  outside his usual, and gives Why this card? its reason (PLAN.why; ?plan=1 shows it all). Recall first on known topics
+  and reviews (24zv-recall.js) wraps guessHTML. A lesson picture that adds to the text, never b's
+  sentences cut short: check_day.py check_pic_says (PICSAY_FROM); drawings shaped like the idea, v.k tri, cycle and
+  balance (LCH in 15t-line-kit.js, also V for a story's chart; check_shape_day, SHAPE_FROM); a rupee example in money
+  lessons (check_rupee, RUPEE_FROM); progress on the Lessons tabs (24zt-ltprog.js); the next question at a story's end
+  (wanOn in 24w-wander.js); a photo waits on a soft box and fades in (24yr-photos.js).
 - The calm new look (his yes on the mockup, 22 Dec; DATA-SPEC 3.28): src/css/99z-look.css, the last word on colour and type for
   cards, the story page and the end of the day (one saffron accent, --sf; hooks in the phone's own serif, --srf); src/js/24zzz-look.js moves the
   story's buttons under the text. A new card part takes its colours from the --sf, --ink, --mut, --box and --ln tokens there.
@@ -185,7 +190,7 @@ Where things live
 
 New rules and their start dates
 - A rule that makes days stricter starts on a date: a constant in scripts/check_day.py (DEEP, SOFT_FROM,
-  LISTEN_FROM, BRIEF_LESSONS_FROM, SNAP_FROM, XCHECK_FROM, INSIGHT_FROM, GATE_FROM, PICTURE_FROM, GO_FROM, TIMELESS_FROM, RL_FROM, WOW_FROM, LOOKS_FROM, BIG_FROM, LEVELS_FROM, MEMES_FROM, SCI_FROM, PHOTO_FROM, XP_ALL_FROM, SIGNAL_FROM, QUALITY_FROM, ONCE_FROM, TODAY_FROM, WISTODAY_FROM, HOOK_FROM, PIC_ALL_FROM, GUESS_FROM, MKT_FROM, ONE_FROM, STORIES_FROM, STORYPIC_FROM, FU_FROM, GLOSS_FROM, CALL_FROM, YOU_FROM, FRAMES_FROM, ONE_STORY_FROM, EN_FROM, BRIEF_EN_FROM, PLAIN_FROM, XPONE_FROM, YOU_REAL_FROM, SIGNAL_REAL_FROM, SAYONCE_FROM, PICSAY_FROM) that the check compares with the day's
+  LISTEN_FROM, BRIEF_LESSONS_FROM, SNAP_FROM, XCHECK_FROM, INSIGHT_FROM, GATE_FROM, PICTURE_FROM, GO_FROM, TIMELESS_FROM, RL_FROM, WOW_FROM, LOOKS_FROM, BIG_FROM, LEVELS_FROM, MEMES_FROM, SCI_FROM, PHOTO_FROM, XP_ALL_FROM, SIGNAL_FROM, QUALITY_FROM, ONCE_FROM, TODAY_FROM, WISTODAY_FROM, HOOK_FROM, PIC_ALL_FROM, GUESS_FROM, MKT_FROM, ONE_FROM, STORIES_FROM, STORYPIC_FROM, FU_FROM, GLOSS_FROM, CALL_FROM, YOU_FROM, FRAMES_FROM, ONE_STORY_FROM, EN_FROM, BRIEF_EN_FROM, PLAIN_FROM, XPONE_FROM, YOU_REAL_FROM, SIGNAL_REAL_FROM, SAYONCE_FROM, PICSAY_FROM, RUPEE_FROM, SHAPE_FROM) that the check compares with the day's
   date, and the same date in the rules files ("from 18 Dec"). Published days were made before the rule, so
   without a start date they would all fail check_day.py --all, and Checks on main would go red. Set the start to
   the first day not yet published (normally tomorrow in India, or today if today's edition is not out yet), never

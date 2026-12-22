@@ -187,6 +187,34 @@ LCH.steps=(v,R)=>{const I=(v.items||[]).slice(0,5).map(x=>typeof x=='string'?x:(
  I.forEach((t,i)=>{const cx=R.x+cw*i+cw/2;s+=lP(lCirc(cx,y,11),{c:i==n-1?'var(--ac)':'var(--fg)',op:i==n-1?1:.6,w:1.4,d:.15+i*.22})+lF(lT(cx,y+4,String(i+1),{fs:11,fw:800,f:i==n-1?'var(--ac)':'var(--fg)'}),.3+i*.22);
   if(i<n-1){const x0=cx+15,x1=cx+cw-15;s+=lP(`M${l1(x0)} ${y}H${l1(x1)}M${l1(x1-4)} ${y-3.5}L${l1(x1)} ${y}L${l1(x1-4)} ${y+3.5}`,{op:.45,w:1.2,d:.3+i*.22})}
   s+=lF(lTL(cx,y+32,lWrap(t,9,cw-8,4),12,{fs:9,fw:i==n-1?700:500,op:i==n-1?.95:.7,mw:cw-6}),.35+i*.22)});return s};
+/* G25 (22 Dec; plan section 4: "lessons get one drawing shaped like the idea (a triangle for the trilemma...)"): three
+   shapes for ideas that are not a sequence. tri: three corners of a trade-off, any two possible (v.c names the rule in the
+   middle, such as "Pick two"); cycle: 3 to 5 steps that come back to the start; balance: two sides that weigh against each
+   other (v.tilt "a" or "b" says which side is heavier, v.c names the pivot). Items are text or {l, s}. */
+const LSHAPE=new Set(['tri','cycle','balance']);
+const lItm=x=>typeof x=='string'?{l:x,s:''}:{l:String((x&&x.l)||''),s:String((x&&x.s)||'')};
+LCH.tri=(v,R)=>{const I=(v.items||[]).slice(0,3).map(lItm);if(I.length<3)return '';const th=Math.max(40,R.h-44),tw=Math.min(R.w*.64,th*2.4),cx=R.x+R.w/2,y0=R.y+6,y1=y0+th,bw=Math.max(60,Math.min(150,tw-12));
+ const A=[cx,y0],B=[cx-tw/2,y1],C=[cx+tw/2,y1];let s=lP(`M${l1(A[0])} ${l1(A[1])}L${l1(B[0])} ${l1(B[1])}L${l1(C[0])} ${l1(C[1])}Z`,{op:.45,w:1.3,d:.1});
+ [A,B,C].forEach((P,i)=>{s+=lP(lCirc(P[0],P[1],4.5),{c:'var(--ac)',w:1.6,d:.2+i*.15})});
+ const lab=(it,x,y,a,mw,d)=>lF(lTL(x,y,lWrap(it.l,9.5,mw,2),11,{fs:9.5,fw:700,a,mw})+(it.s?lTL(x,y+(lWrap(it.l,9.5,mw,2).length)*11,lWrap(it.s,8,mw,1),10,{fs:8,fw:500,op:.6,a,mw}):''),d);
+ s+=lab(I[0],A[0]+12,A[1]+8,'start',R.x+R.w-A[0]-14,.45)+lab(I[1],B[0],B[1]+16,'middle',bw,.55)+lab(I[2],C[0],C[1]+16,'middle',bw,.65);
+ if(v.c)s+=lF(lT(cx,y0+th*.7,v.c,{fs:9,fw:800,f:'var(--ac)',mw:tw*.6}),.8);return s};
+LCH.cycle=(v,R)=>{const I=(v.items||[]).slice(0,5).map(lItm);const n=I.length;if(n<3)return '';const cx=R.x+R.w/2,cy=R.y+R.h/2-2,rx=Math.min(R.w/2-74,96),ry=Math.max(22,R.h/2-18);
+ const at=i=>-Math.PI/2+i*2*Math.PI/n,pt=a=>[cx+rx*Math.cos(a),cy+ry*Math.sin(a)];
+ let s=lP(`M${l1(cx-rx)} ${l1(cy)}a${l1(rx)} ${l1(ry)} 0 1 0 ${l1(2*rx)} 0a${l1(rx)} ${l1(ry)} 0 1 0 ${l1(-2*rx)} 0`,{op:.35,w:1.2,d:.1});
+ for(let i=0;i<n;i++){const a=at(i)+Math.PI/n,[x,y]=pt(a),dx=-rx*Math.sin(a),dy=ry*Math.cos(a),L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L;
+  s+=lP(`M${l1(x-5*ux-3.5*uy)} ${l1(y-5*uy+3.5*ux)}L${l1(x)} ${l1(y)}L${l1(x-5*ux+3.5*uy)} ${l1(y-5*uy-3.5*ux)}`,{c:'var(--ac)',w:1.4,d:.3+i*.1})}
+ I.forEach((it,i)=>{const a=at(i),[x,y]=pt(a);s+=lP(lCirc(x,y,4),{c:i==0?'var(--ac)':'var(--fg)',op:i==0?1:.7,w:1.5,d:.2+i*.12});
+  const c=Math.cos(a),side=Math.abs(c)<.3?'middle':c>0?'start':'end',lx=x+(side=='start'?9:side=='end'?-9:0),ly=y+(side=='middle'?(Math.sin(a)<0?-9:17):4),mw=side=='middle'?120:Math.max(60,(side=='start'?R.x+R.w-lx:lx-R.x)-2);
+  const W=lWrap(it.l,9,mw,3);s+=lF(lTL(lx,ly-(side=='middle'&&Math.sin(a)<0?(W.length-1)*10:side!='middle'?(W.length-1)*5:0),W,10,{fs:9,fw:700,a:side,mw}),.4+i*.12)});
+ if(v.c)s+=lF(lT(cx,cy+3,v.c,{fs:9,fw:800,f:'var(--ac)',mw:rx*1.4}),.8);return s};
+LCH.balance=(v,R)=>{const I=(v.items||[]).slice(0,2).map(lItm);if(I.length<2)return '';const cx=R.x+R.w/2,by=R.y+R.h*.42,hw=Math.min(R.w/2-24,130),t=v.tilt=='a'?8:v.tilt=='b'?-8:0;
+ const xa=cx-hw,xb=cx+hw,ya=by+t,yb=by-t;let s=lP(`M${l1(xa)} ${l1(ya)}L${l1(xb)} ${l1(yb)}`,{w:1.8,d:.1})+lP(`M${l1(cx)} ${l1(by)}L${l1(cx-11)} ${l1(by+20)}H${l1(cx+11)}Z`,{op:.6,w:1.3,d:.2});
+ s+=lP(`M${l1(xa-16)} ${l1(ya+2)}H${l1(xa+16)}`,{c:'var(--ac)',w:2,d:.3})+lP(`M${l1(xb-16)} ${l1(yb+2)}H${l1(xb+16)}`,{c:'var(--ac)',w:2,d:.35});
+ const lab=(it,x,y,d)=>{const W=lWrap(it.l,9.5,hw-10,2),S=it.s?lWrap(it.s,8,hw-10,2):[];return lF(lTL(x,y-8-(W.length-1)*11,W,11,{fs:9.5,fw:700,mw:hw-10})+(S.length?lTL(x,y+16,S,10,{fs:8,fw:500,op:.6,mw:hw-10}):''),d)};
+ s+=lab(I[0],xa,ya,.45)+lab(I[1],xb,yb,.55);if(v.c)s+=lF(lT(cx,by+34,v.c,{fs:9,fw:800,f:'var(--ac)',mw:R.w*.5}),.7);return s};
+/* the same three shapes as a full chart (a story's chart part, viz/chartFor), drawn larger in the 360 by 300 frame */
+for(const k of LSHAPE)V[k]=v=>S(LCH[k](v||{},{x:14,y:k=='balance'?70:40,w:332,h:k=='balance'?170:210}));
 LCH.link=(v,R)=>{const xa=R.x+14,xb=R.x+R.w-14,y=R.y+R.h*.6,vs=lFmt(lNumOf(v.v),v);let s=lP(lCirc(xa,y,9),{w:1.4,d:.1})+lP(lCirc(xb,y,9),{w:1.4,d:.2})+lP(`M${xa+10} ${l1(y-4)}Q${l1((xa+xb)/2)} ${l1(y-R.h*.55)} ${xb-10} ${l1(y-4)}`,{c:'var(--ac)',w:1.8,d:.35});
  s+=lF(lT((xa+xb)/2,y-R.h*.3,vs,{fs:20,fw:800,f:'var(--ac)',mw:R.w-20})+lT(xa,y+24,v.a||'',{fs:9.5,fw:700,mw:R.w/2})+lT(xb,y+24,v.b||'',{fs:9.5,fw:700,mw:R.w/2})+lT(R.x+R.w/2,y+44,v.l||'',{fs:8.5,fw:500,op:.55,mw:R.w}),.55);return s};
 LCH.line=(v,R)=>{const I=(v.items||v.pts||[]).map(i=>typeof i=='number'?{v:i}:i).filter(i=>lNumOf(i.v)!=null);if(I.length<2)return LCH.bars(v,R);const ns=I.map(i=>lNumOf(i.v)),mn=Math.min(...ns),mx=Math.max(...ns),k=mx-mn||1;
@@ -250,11 +278,11 @@ SC.line=o=>{const hero=o.vb==HERO_VB,top=hero?-40:0,H=hero?240:200,dy=hero?-20:0
  else if(o.k=='lesson'){const v=o.v||{},k=v.k,kick=lKick(ic,o.subj||'Lesson',22,32,200);
   /* a timeless card with no chart of its own: its see line is the picture, beside its topic's sign (DATA-SPEC 3.2) */
   if(o.see&&!k&&o.tl){const S=lSee(o.see,22,62,200,6,13.5);body=kick+S.s+lP(`M22 ${l1(62+S.h+4)}H70`,{c:'var(--ac)',w:2,d:.4,cap:'butt'})+lP('M236 40V172',{op:.12,w:.8,d:.1})+LCH.icon({},{x:248,y:58,w:96,h:96},ic)}
-  else if(o.see&&(k=='steps'||k=='quad')){const S=lSee(o.see,22,54,316,3,12),y=58+S.h;body=kick+S.s+lChart(v,{x:22,y,w:316,h:Math.min(124,186-y)},ic)}
+  else if(o.see&&(k=='steps'||k=='quad'||LSHAPE.has(k))){const S=lSee(o.see,22,54,316,3,12),y=58+S.h;body=kick+S.s+lChart(v,{x:22,y,w:316,h:Math.min(124,186-y)},ic)}
   else if(o.see&&LCH[k]){const S=lSee(o.see,22,58,150,6,12),cy=58+S.h+2,n=lNumOf(v.v);
    body=kick+S.s+lP(`M22 ${cy}H66`,{c:'var(--ac)',w:2,d:.4,cap:'butt'})+lP('M180 40V172',{op:.12,w:.8,d:.1})
     +lChart(k=='stat'&&n!=null?v:{...v},{x:194,y:40,w:144,h:134},ic)}
-  else if(k=='steps'||k=='quad')body=kick+lChart(v,{x:22,y:56,w:316,h:124},ic);
+  else if(k=='steps'||k=='quad'||LSHAPE.has(k))body=kick+lChart(v,{x:22,y:56,w:316,h:124},ic);
   else if(!LCH[k]&&(o.emb=lEmbed(v,{x:136,y:hero?-14:10,w:216,h:hero?208:182}))){/* if the embedded chart already prints the caption, the left side carries only the short name */const cp=String(v.cap||''),L=lWrap(cp&&!o.emb.includes(cp.slice(0,18))?cp:(o.sh||''),12,104,6);
    body=kick+L.map((t,i)=>lF(lT(22,72+i*16,t,{fs:11.5,fw:600,op:.85,a:'start',mw:108}),.15+i*.06)).join('')+(L.length?lP(`M22 ${l1(72+L.length*16)}H70`,{c:'var(--ac)',w:2,d:.4,cap:'butt'}):'')+lF(o.emb,.2)}
   else{let left='';const n=lNumOf(v.v);
@@ -263,7 +291,7 @@ SC.line=o=>{const hero=o.vb==HERO_VB,top=hero?-40:0,H=hero?240:200,dy=hero?-20:0
    else{const L=lWrap(v.cap||o.sh||'',12,150,5);left=L.map((t,i)=>lF(lT(22,72+i*17,t,{fs:12,fw:600,op:.85,a:'start',mw:150}),.15+i*.06)).join('')+lP(`M22 ${l1(72+L.length*17)}H90`,{c:'var(--ac)',w:2,d:.4,cap:'butt'})}
    body=kick+left+lP('M180 40V172',{op:.12,w:.8,d:.1})+(k=='stat'&&n!=null&&!v.of?LCH.icon({},{x:194,y:40,w:144,h:120},ic):lChart(k=='stat'?{...v,l:''}:v,{x:194,y:40,w:144,h:134},ic))}}
  else{/* news, markets, world */
-  const v=o.v||{},wide=!F&&(v.k=='steps'||v.k=='quad'||v.k=='levers'),fx=flip?200:22,R=flip?{x:20,y:28,w:150,h:146}:{x:192,y:28,w:148,h:146};
+  const v=o.v||{},wide=!F&&(v.k=='steps'||v.k=='quad'||v.k=='levers'||LSHAPE.has(v.k)),fx=flip?200:22,R=flip?{x:20,y:28,w:150,h:146}:{x:192,y:28,w:148,h:146};
   if(wide&&o.see){const S=lSee(o.see,46,30,292,3,11.5);body=lIcon(ic,22,17,.62,{w:1.5,d:.05})+S.s+lChart(v,{x:22,y:Math.max(52,40+S.h),w:316,h:Math.min(128,188-Math.max(52,40+S.h))},ic)}
   else if(wide)body=lKick(ic,o.kick||'',22,32,260)+lChart(v,{x:22,y:52,w:316,h:128},ic);
   else if(o.see){const S=lSee(o.see,fx,58,150,6,12),cy=58+S.h+2,C=lWrap(v.cap||'',9,140,2);

@@ -211,6 +211,7 @@
  "charts": [
   "anchor",
   "attn",
+  "balance",
   "bars",
   "bayes",
   "bits",
@@ -219,6 +220,7 @@
   "council",
   "crowd",
   "curves",
+  "cycle",
   "dbars",
   "descent",
   "donut",
@@ -245,6 +247,7 @@
   "split",
   "stat",
   "steps",
+  "tri",
   "trolley",
   "unit"
  ],
@@ -393,9 +396,11 @@
   "weight"
  ],
  "lineCharts": [
+  "balance",
   "bars",
   "bubbles",
   "council",
+  "cycle",
   "dbars",
   "donut",
   "gauge",
@@ -409,7 +414,8 @@
   "spans",
   "split",
   "stat",
-  "steps"
+  "steps",
+  "tri"
  ],
  "storyIcons": [
   "ai",

@@ -17,7 +17,7 @@ function page(p){const t=TOP[p._k]||TOP.news,dt=p.dt||{},isL=p._k=='lessons',isP
  if(p.ask)S.push({l:'Think first',h:askB(p,1)});
  /* question before answer (22 Dec, G8): a lesson's Guess first sits above its text (see top), so curiosity comes first */
  if(isL&&p.try)S.push({l:'Use it',h:`<div class="why"><b class="wh">Try it today</b>${hl(p.try)}</div>`});
- {const WO=wanSec(p);if(WO)S.push({l:'Wander on',h:WO})}
+ {const WO=wanSec(p);if(WO)S.push({l:'Next',h:WO})}
  const sn={},src=[...(p.s||[]),...((dt.s)||[])].filter(s=>s&&ok(s[1])&&!sn[s[1]]&&(sn[s[1]]=1)).slice(0,6);
  const fig=(()=>{try{return mainArt(hasFr&&p.v&&p.v.k==='steps'?{...p,v:{}}:p)}catch(e){return ''}})();
  const youH=p.you?`<div class="youb"><b class="wh">Why this matters to you</b><p>${hl(p.you)}</p></div>`:'';

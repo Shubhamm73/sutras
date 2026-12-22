@@ -637,6 +637,11 @@ dumping things in a redundant design and manner back to back". DATA-SPEC 3.12, 3
   or more of its items (and at least 3) are sentences of `b` cut short. Before (19 Dec), the snowflake card's four boxes
   were four of its sentences; a better picture shows the order in its own words (vapour, six-sided seed, arms grow, no two
   alike) and leaves the story to `b`. Published days keep their pictures.
+- **A drawing shaped like the idea (`SHAPE_FROM = 2026-12-23`) [checked].** At least one lesson a day draws its idea as a
+  shape: `tri` for a three-way trade-off (the trilemma's triangle, not a 1 → 2 → 3 line), `cycle` for a loop that comes
+  back to its start, `balance` for two sides that weigh against each other. Choose the shape the idea has; never force one.
+- **A rupee-level example in every money lesson (`RUPEE_FROM = 2026-12-23`) [checked].** A micro, macro or fin lesson
+  lands on a price he pays: "₹40 a litre", "an EMI of ₹12,000", "a ₹500 note". The rupee sign and digits, once.
 - **The expert layer only where it adds (`XPONE_FROM = 2026-12-22`) [checked].** At least one of how, past, unk and data;
   leave out a part that would only fill its box. The app leads with one of them as a find at the story's end.
 - **Where the facts stand only when they are disputed (`SIGNAL_REAL_FROM = 2026-12-22`) [checked].** No daily count.
