@@ -10,7 +10,10 @@ html.lt:root{--sf:#A5560A;--sfk:#ffffff;--ink:#1C1915;--mut:#615B52;--box:#F4F0E
 
 /* cards, everywhere they are drawn (one card design, R10): one accent, no topic avatar, the hook in the book serif */
 .post.mkc{--ac:var(--sf)!important;border-bottom-color:var(--ln1)}
-.post.mkc>.av{display:none}
+.post.mkc{position:relative}
+/* the topic avatar is gone from sight; its spot (top left, where a tap opens the story like any tap on the card) stays for
+   the checks that tap it, out of the layout and invisible */
+.post.mkc>.av{position:absolute;left:0;top:0;width:40px;height:40px;margin:0;opacity:0;overflow:hidden;z-index:0}
 .post.mkc .ph1.mkm{color:var(--mut);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 .post.mkc .ph1.mkm b,.post.mkc .ph1.mkm .tg{color:var(--mut);font-weight:600}
 .post.mkc .ph1.mkm .xs{color:var(--sf)}
@@ -53,7 +56,7 @@ html:not(.lt) .dp .prog button.on,html:not(.lt) .dp .prog button[aria-current="t
 .dp .dfoot .acts.dacts{margin:0;flex-wrap:wrap;gap:6px}
 
 /* the rest of For you and the tabs in the same accent (G19): the stories row, One thing, the tab lines and the switches */
-.mstb:not(.seen) .msth{background:var(--sf)}
+.mstb:not(.seen) .msth{background:conic-gradient(from 210deg,var(--sf),color-mix(in srgb,var(--sf) 60%,#fff),var(--sf))}
 .mstic,html.lt body .mstic{background:var(--box);color:var(--ink)}
 .mstb.seen .mstic,html.lt body .mstb.seen .mstic{background:var(--box);color:var(--mut)}
 .onec{border-color:var(--ln2);background:var(--box)}
