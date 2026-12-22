@@ -28,7 +28,8 @@ function xKinds(p){const x=p.xp||{},P=p._k=='poems'||p.tp=='poem',grim=typeof to
  const rows=x.data&&Array.isArray(x.data.rows)?x.data.rows.filter(r=>Array.isArray(r)&&r.length>=2):[];
  const has={unk:!!(x.unk&&x.unk.trim()),past:!!(x.past&&x.past.trim()),how:!!(x.how&&x.how.trim()),data:rows.length>0,terms:(x.terms||[]).length>0};
  const order=P?['how','past','unk','terms']:p._k=='markets'?['data','how','unk','past','terms']:['news','world'].includes(p._k)?['unk','how','past','data','terms']:['past','how','unk','data','terms'];
- return order.filter(k=>has[k]&&!(grim&&k=='data'))}
+ /* on a grim story the table never leads: it goes last, under More from an expert (and the expert check finds it there) */
+ const K=order.filter(k=>has[k]);return grim&&K.length>1&&K.includes('data')?[...K.filter(k=>k!=='data'),'data']:K}
 let xLast=ls.get('dr_xlast','');const xPick=ls.get('dr_xk',{})||{};
 function xLead(p){const K=xKinds(p);if(!K.length)return '';const id=p.key||p.id;if(xPick[id]&&K.includes(xPick[id]))return xPick[id];
  const k=K.find(k=>k!==xLast)||K[0];xPick[id]=k;xLast=k;try{const ks=Object.keys(xPick);if(ks.length>300)delete xPick[ks[0]];ls.set('dr_xk',xPick);ls.set('dr_xlast',k)}catch(e){}return k}

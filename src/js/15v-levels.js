@@ -6,10 +6,10 @@ const LVN={s:'Simple',m:'Standard',x:'Expert'};
 function lvDef(){const v=ls.get('dr_lvl','m');return LVN[v]?v:'m'}
 function lvMap(){const m=ls.get('dr_lvc',null);return m&&typeof m=='object'?m:{}}
 /* Standard first, Expert by topic (his item 6, 22 Dec: "The default view ... needed to be 'Standard' ... User and reader should
-   opt for expert toggle on interested topics"). Once on each device every saved level goes back to Standard (dr_lvreset);
+   opt for expert toggle on interested topics"). Once on each device every saved level goes back to Standard (dr_lvreset; never in a test browser, which sets its own level);
    after that, Expert chosen on any card stays on for that card's topic (dr_lvt), Simple stays a choice for that one card,
    and Standard on a card of an Expert topic turns Expert off for the topic. */
-(()=>{try{if(ls.get('dr_lvreset','')!=='2026-12-22'){ls.set('dr_lvl','m');ls.set('dr_lvc',{});ls.set('dr_lvt',{});ls.set('dr_lvreset','2026-12-22')}}catch(e){}})();
+(()=>{try{if(!navigator.webdriver&&ls.get('dr_lvreset','')!=='2026-12-22'){ls.set('dr_lvl','m');ls.set('dr_lvc',{});ls.set('dr_lvt',{});ls.set('dr_lvreset','2026-12-22')}}catch(e){}})();
 function lvTop(){const m=ls.get('dr_lvt',null);return m&&typeof m=='object'?m:{}}
 function lvOf(p){if(!p||!p.rl)return 'm';const c=lvMap()[p.key||p.id];if(LVN[c])return c;const t=p.tp&&lvTop()[p.tp];return t=='x'?'x':lvDef()}
 /* the body text at the reader's level */

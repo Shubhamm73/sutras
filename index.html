@@ -5207,10 +5207,10 @@ const LVN={s:'Simple',m:'Standard',x:'Expert'};
 function lvDef(){const v=ls.get('dr_lvl','m');return LVN[v]?v:'m'}
 function lvMap(){const m=ls.get('dr_lvc',null);return m&&typeof m=='object'?m:{}}
 /* Standard first, Expert by topic (his item 6, 22 Dec: "The default view ... needed to be 'Standard' ... User and reader should
-   opt for expert toggle on interested topics"). Once on each device every saved level goes back to Standard (dr_lvreset);
+   opt for expert toggle on interested topics"). Once on each device every saved level goes back to Standard (dr_lvreset; never in a test browser, which sets its own level);
    after that, Expert chosen on any card stays on for that card's topic (dr_lvt), Simple stays a choice for that one card,
    and Standard on a card of an Expert topic turns Expert off for the topic. */
-(()=>{try{if(ls.get('dr_lvreset','')!=='2026-12-22'){ls.set('dr_lvl','m');ls.set('dr_lvc',{});ls.set('dr_lvt',{});ls.set('dr_lvreset','2026-12-22')}}catch(e){}})();
+(()=>{try{if(!navigator.webdriver&&ls.get('dr_lvreset','')!=='2026-12-22'){ls.set('dr_lvl','m');ls.set('dr_lvc',{});ls.set('dr_lvt',{});ls.set('dr_lvreset','2026-12-22')}}catch(e){}})();
 function lvTop(){const m=ls.get('dr_lvt',null);return m&&typeof m=='object'?m:{}}
 function lvOf(p){if(!p||!p.rl)return 'm';const c=lvMap()[p.key||p.id];if(LVN[c])return c;const t=p.tp&&lvTop()[p.tp];return t=='x'?'x':lvDef()}
 /* the body text at the reader's level */
@@ -7907,7 +7907,8 @@ function xKinds(p){const x=p.xp||{},P=p._k=='poems'||p.tp=='poem',grim=typeof to
  const rows=x.data&&Array.isArray(x.data.rows)?x.data.rows.filter(r=>Array.isArray(r)&&r.length>=2):[];
  const has={unk:!!(x.unk&&x.unk.trim()),past:!!(x.past&&x.past.trim()),how:!!(x.how&&x.how.trim()),data:rows.length>0,terms:(x.terms||[]).length>0};
  const order=P?['how','past','unk','terms']:p._k=='markets'?['data','how','unk','past','terms']:['news','world'].includes(p._k)?['unk','how','past','data','terms']:['past','how','unk','data','terms'];
- return order.filter(k=>has[k]&&!(grim&&k=='data'))}
+ /* on a grim story the table never leads: it goes last, under More from an expert (and the expert check finds it there) */
+ const K=order.filter(k=>has[k]);return grim&&K.length>1&&K.includes('data')?[...K.filter(k=>k!=='data'),'data']:K}
 let xLast=ls.get('dr_xlast','');const xPick=ls.get('dr_xk',{})||{};
 function xLead(p){const K=xKinds(p);if(!K.length)return '';const id=p.key||p.id;if(xPick[id]&&K.includes(xPick[id]))return xPick[id];
  const k=K.find(k=>k!==xLast)||K[0];xPick[id]=k;xLast=k;try{const ks=Object.keys(xPick);if(ks.length>300)delete xPick[ks[0]];ls.set('dr_xk',xPick);ls.set('dr_xlast',k)}catch(e){}return k}

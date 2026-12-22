@@ -477,7 +477,7 @@ story's opening and its picture. It comes at the story's end, before the sources
 of post (a news story leads with what nobody knows yet, markets with the number that matters, a lesson with how we got
 here, a poem with how it works), never the same kind as the last story opened (`dr_xlast`, kept per card in `dr_xk`), under a
 heading that says why it is worth a look. At Standard the other parts fold under "More from an expert"; at Expert they
-follow, open, and the story's text is `rl.x`. A grim story never leads with its table. Simple shows no expert layer.
+follow, open, and the story's text is `rl.x`. A grim story never leads with its table: the table comes last, under More from an expert. Simple shows no expert layer.
 
 | Part | Rule |
 |---|---|

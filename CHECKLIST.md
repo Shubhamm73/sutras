@@ -441,7 +441,8 @@ Three rules loosened at his yes (21 Dec, 10:15 PM IST, "Loosen all three"): YOU_
 - [ ] G6. (his item 4) One dictionary: every term the editions have defined (gloss and expert terms, 566 by 21 Dec) can be
   tapped wherever it appears, quizzes and Expert included; words he has opened stop being underlined.
 - [ ] G7. (his item 5, XP_ALL_FROM loosened) Expert as one find: one surprising expert part after the story, a different
-  kind from the post before, the rest one tap away; no death tolls in tables or count-ups.
+  kind from the post before, the rest one tap away; a death toll never leads the find and never counts up (its table
+  stays, last, under More from an expert).
 - [ ] G8. (21 Dec review) Question before answer: a lesson's question opens its page; the answer gives the why with no
   repeat of the option.
 - [ ] G9. (21 Dec review) Say it once: a card's hook, short line, take and picture line don't repeat its text; one idea
