@@ -198,7 +198,6 @@ Approved mockup: search across every story in the app with related topics, and L
 - [x] 97. The unread posts on For you are shuffled each time the app is opened (his ask, 18 Dec), and again on coming back after 30 minutes away while near the top; the order holds while the app stays open. The market snapshot stays first among markets and followed stories first among news.
   - Not tested here: his real phone, tablet and MacBook, Safari, 120 Hz; the feel and tap checks run on GitHub (Feel check, Tap lag, Theme shots).
 
-
 ## The redesign (his picks, 18 Dec: "go ahead with everything you suggested and previewed"; mockup at mockup-flow/)
 Built in this order, each part live only after its checks pass: layout and rabbit holes, the timeless library, accounts and his mix, then the rest. His order (18 Dec): everything but 102 went live together on 18 Dec (a0db84c, after the full run of Checks, Feel check, Tap lag and Theme shots passed); 102 comes last, set up with him.
 - [x] 98. Rabbit holes (his ask, 18 Dec: open it and get lost, ending wiser). Every card offers onward ideas: two Wander chips under a card in a list, and "Wander on" at the end of its story with the reason to go. Opening one from a story keeps a trail at the top of the story; a tap on the trail or the back button steps back along it before the story closes. New field `go` (2 or 3 `{to, w}`, at least one beyond today), required and checked from 19 Dec (check_go, GO_FROM; DATA-SPEC 3.1, QUALITY-RULES 4b, DAILY-EDITION "Wander on"; the reviewer scores it under depth); `python3 scripts/check_day.py --keys` lists every key it may name. Older cards are joined by links, ref, follow-ups and shared words, using data/history-*.json, so earlier days and the built-in lessons can be reached before their day is on the device.
@@ -346,7 +345,6 @@ Audit of main 0141b0a (sutras-audit in the project folder). Each finding checked
 - [x] N4–N6, N8–N10. Story so far strip (`FU_FROM`), Words I learned (`gloss`, `GLOSS_FROM`), Make a call (`call`, `CALL_FROM`), Why this matters to you (`you`, `YOU_FROM`), 4-frame interactive explainer (`frames`, `FRAMES_FROM`), Share the takeaway (`1080x1350`, `< 300 KB`).
 - [ ] Real hardware checks by owner: Safari on MacBook, Chrome on Mac at 120 Hz, and Chrome on Samsung S23 Ultra (Android).
 
-
 ## Fix round (his ask, 20 Dec night: "now there is a whole pile of things, then the post started ... fix each and everything")
 Found by the cross-check of the 25 upgrades on the live app (phone size, Sunday 20 Dec). Each item checked in the app before it is ticked.
 - [x] F1. The top of For you: only the briefing row and Morning stories above the first card; the chips and "How long have you got?" fold into two buttons on the briefing row; One thing is the first card; Pick up where you left off after card 1, the Sunday card after card 5, Daily recall after card 7, Make a call after card 9 (src/js/24yz-top.js, src/css/30w-top.css). feel_check fails when anything else sits above the first card or the first card starts past the first screen.
@@ -368,7 +366,6 @@ Found by the cross-check of the 25 upgrades on the live app (phone size, Sunday 
 - [x] S3. check_day.py refuses, from 22 Dec (STORYPIC_FROM), a lesson or timeless topic with no story icon and a news story with no photo; feel_check checks the rings, the icons, the move to the right and its frame times.
 - [x] S4. Feel check found For you of 21 Dec without the Wisdom quote card: Today allowed the verse and the poem with no Wisdom card. From 22 Dec (WISTODAY_FROM) check_day.py requires the Wisdom card in Today.
 - [x] S5. (his pick, 21 Dec: "Always a quote") The Wisdom card is always a quote on For you: when the shuffle puts it beside the poem or a verse it moves down a place (quoteApart in src/js/24yhp-pace.js), and the look picker never trades its quote away. feel_check shuffles 500 times (DR_QUOTE) and checks the quote on screen.
-
 
 ## Newcomer round (his ask, 21 Dec: friends saw "one more app"; all 14 changes, all defaults; DATA-SPEC 3.22)
 Built in src/js/00n-newcomer.js, src/js/24zn-newcomer.js and src/css/30x-newcomer.css. Look at it as a new reader with
@@ -452,7 +449,7 @@ Three rules loosened at his yes (21 Dec, 10:15 PM IST, "Loosen all three"): YOU_
   same impact phrase twice a day.
 
 **C. The feed that thinks (his item 7 and "a real algorithm")**
-- [x] G11. One planner for For you in place of the six ordering layers: a light surprise first, easy and heavy in turn, no
+- [x] G11. One planner for For you, which decides the order once per open after the older layers (24yyz-plan.js): a light surprise first, easy and heavy in turn, no
   idea twice, lessons in Today from at most 3 topics, the best "aha" last; every section still appears every day.
 - [x] G12a. It learns him: reading time is measured against the time a post needs (long reading on a hard card is not
   taken as interest), and "Was this worth it?" on 1 story in 5 tunes his topics.
@@ -468,7 +465,13 @@ Three rules loosened at his yes (21 Dec, 10:15 PM IST, "Loosen all three"): YOU_
 
 **E. Minimal and likable (after his yes on the mockup)**
 - [x] G17. Private mockup of home, story and finish, before and after, for his look.
-- [ ] G18. The design system: two fonts, six sizes, one saffron accent, one box level, calm spacing, dark and light.
-- [ ] G19. Screen by screen: home, story, Lessons, stories row, You and the finish screen.
-- [ ] G20. Pictures and tone that fit: real photos or none, drawings shaped like the idea, no cheerful count-up on sad numbers.
-- [ ] G21. Less on screen: no tone pill or part count, no coloured labels, Save, Share and ⋯ under a story.
+- [ ] G18. The design system: one saffron accent (--sf), the phone's own book serif for hooks and headlines with DR Inter for
+  the rest, one box level, warm white in light mode (src/css/99z-look.css, DATA-SPEC 3.28). Built 22 Dec; in the full checks.
+- [ ] G19a. Screen by screen, first pass: For you's cards, the story page, the stories row, One thing, the tabs and switches,
+  the day's end. Built 22 Dec; in the full checks.
+- [ ] G19b. Screen by screen, still to do: Lessons, Explore and You looked at one by one against the mockup, beyond the shared
+  colours and type.
+- [x] G20a. Tone that fits: no count-up or leading table on a grim story (done with G7).
+- [ ] G20b. Pictures that fit: real photos or none, drawings shaped like the idea. Not started.
+- [ ] G21. Less on screen: no tone pill or part count, no topic avatar or coloured label on cards, Save and Share on the story
+  page, the story's buttons under its text. Built 22 Dec; in the full checks.
