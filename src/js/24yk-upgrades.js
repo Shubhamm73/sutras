@@ -35,6 +35,7 @@ dev.addEventListener('click',e=>{const h=e.target.closest('[data-half]');if(!h)r
 function whyLine(p){if(!p||state.f!=='all')return '';const tp=p.tp,n=tp?tpName(tp):'';
  if(CY.has(p.id))return `Still unread from ${cyDay(p.d)}. Lessons, verses and poems stay until you read them.`;
  if(XSET.has(p.id))return 'Outside your usual, so you keep meeting new things. Set how often in You, Your mix.';
+ {const w=typeof planWhy=='function'?planWhy(p.id):'';if(w)return w}
  if(p._tl)return 'Timeless: an idea that doesn’t age, from the library.';
  if(['news','world','markets'].includes(p._k))return 'Today’s edition. News shows only on its own day.';
  if(tp&&mix.t&&mix.t[tp]=='more')return `You asked for more ${n}.`;

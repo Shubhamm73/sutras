@@ -251,8 +251,10 @@ Nothing new goes in a day file for these; they reuse fields already described, s
   src/css/30w-top.css; feel_check "top of For you"): above the first card sit only the briefing row and the Morning stories
   strip (and, after 10 pm, the one-line calm note). The briefing row carries two small buttons: a clock that folds
   "How long have you got?" out under it (it shows the limit, such as "10 min", once one is set) and a filter that folds the
-  chips out. Everything else stands between the cards, in fixed places: One thing to understand today is the first card;
-  Pick up where you left off after card 1; the Sunday card after card 5; Daily recall after card 7; Make a call after
+  chips out. Everything else stands between the cards, in fixed places: the day's Wait, what? fact is the first card and a news
+  story with a real photo (not grim or tense) the first post (G22, 22 Dec: the newcomer start for everyone, so the day
+  opens on a surprise and not on its heaviest idea); Pick up where you left off after card 1; One thing to understand
+  today after card 3, then You wrote this; the Sunday card after card 5; Daily recall after card 7; Make a call after
   card 9 (what a short list leaves over goes after its last card). On For you the Sunday card is short: the biggest story,
   3 ideas to keep, the days read and "The whole week ›", which opens Past days, This week (the chart, the verse, the recall
   questions, your numbers and the map stay there). The first card starts within the first screen at every size.
@@ -747,6 +749,12 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
   items to refuse). The picture gives the idea's shape in its own labels; `b` explains it. The app shows a photo (`ph`) on
   a soft box in the card's colour and fades it in once it has loaded; a photo that fails to load is removed, so a card
   shows a real photo or none (24yr-photos.js, 99z-look.css).
+- **A drawing shaped like the idea (`SHAPE_FROM`, from 23 Dec, checked: check_shape_day; G25):** at least one of the day's
+  lessons draws its idea as a shape, `v.k` `tri` (a three-way trade-off), `cycle` (a loop) or `balance` (two sides),
+  instead of a numbered strip (section 8's chart table). The other lessons keep steps, quad or a chart.
+- **A rupee-level example in every money lesson (`RUPEE_FROM`, from 23 Dec, checked: check_rupee; G28):** a lesson on
+  `micro`, `macro` or `fin` gives one everyday Indian example with a rupee figure, the rupee sign and digits ("₹40 a litre",
+  "an EMI of ₹12,000"), in `b`, `rl.s`, `rl.x`, `take` or `try`.
 - **`you` only where it is real (`YOU_REAL_FROM`, from 22 Dec, his yes of 21 Dec):** "Why this matters to you" is optional on
   news and markets cards. A grim story carries none (a loss of life is not a price or a bill). No two `you` lines of a day
   share a three-word run with two content words (such as "prices in India"). Every `you` still meets YOU_FROM's rules.
@@ -804,6 +812,19 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
 - **Growth on You (src/js/24yyx-growth.js, G16):** one line at the top of You: ideas learned, new words looked up and how
   far along the path he is, this week only, and nothing on a week with nothing yet. No score to chase, no streak to lose.
 
+- **The plan learns him (G23, 22 Dec; plan section 3):** the first post is a news story with a real photo, not grim or
+  tense, under the day's Wait, what? fact. After it, each place goes to the post that scores best on his reading weight,
+  a change of kind and topic, the effort pacing, and its **level fit**: his mastery of the topic, m = (right + 1) / (right +
+  wrong + 2) from his quiz answers, sets the lesson level that fits (1 below 0.55, 2 up to 0.8, 3 above), so most answers
+  land right but not all. **After 10 pm and before 5 am** heavy posts weigh more against their place and two in a row
+  count sooner. **One post in the first eight comes from outside his three most-read topics.** Up to **two due reviews
+  move up to after post 7**, and **his path's step is post 9** (plan section 3's slots). Every place keeps a reason, and
+  **Why this card?** in the ⋯ sheet says it ("Kept for the end of today's posts: the one that teaches the most", "Outside
+  your usual topics, so the day keeps some range", "Due for review", "At your level"...). **?plan=1** opens a panel that
+  lists each post's place, kind, topic, effort, fit, his mastery and the reason, for checking by eye. All of it stays on
+  the phone (src/js/24yyz-plan.js; Why this card? in 24yk-upgrades.js).
+- **Tomorrow's question at the top (G27):** the same question the end of the day shows (a timeless card's `ask`, picked by
+  teasePick in 24y-more.js) also sits under the date on the briefing row, once the library has loaded (src/js/24yz-top.js).
 ### 3.28 The calm new look (his yes on the Sutras new look mockup, 22 Dec 10:45 AM IST; G18 to G21; app only)
 - **One accent, two typefaces:** warm saffron (`--sf`, #F4A340 on black, #A5560A on light, both 4.5:1 or better) is the only
   accent on cards, the story page and the end of the day, and it marks only what can be tapped or his own progress (Read, the
@@ -1225,6 +1246,9 @@ figures" table), `dec` (decimals), `pre` (before a value, such as `$`), `suf` or
 | `stat` | `v`, `l`, `dec`, `pre`, `suf`, `of` (the whole it is part of) | |
 | `steps` | `items` (2–5 strings; "Date: text" for dated steps), `cycle` (true only if the steps loop) | |
 | `spans` | `from`, `to` (YYYY-MM-DD or year), `marks[]`, `note` | `l`, `a`, `b`, `hi`, `f` (ended or planned, drawn grey), `s` (right label) |
+| `tri` | `items` (exactly 3: text, or `{l, s}`), `c` (the rule in the middle, ≤ 24, such as "Pick two") | `l` ≤ 34, `s` ≤ 40. A three-way trade-off: any two corners together, never all three (G25, from 23 Dec) |
+| `cycle` | `items` (3–5, in order: text, or `{l, s}`), `c` (the loop's name in the middle, ≤ 24) | `l` ≤ 34. Steps that come back to the start, drawn as a loop with arrows |
+| `balance` | `items` (exactly 2: text, or `{l, s}`), `c` (the pivot, ≤ 24), `tilt` ("a" or "b": the heavier side) | `l` ≤ 34, `s` ≤ 40. Two sides that weigh against each other |
 | `quad` | `items` (4) | `l` short label ≤ 12 (shown in capitals), `v` the big word or value ≤ 8, `s` caption ≤ 24, `go` (a card key, optional). All three text fields are required: each box is a small square, and longer text runs into the next box |
 | `snapshot` | `tiles` (8) | `l`, `v`, `c` (% change), `dec`, `pre`, `suf`, `x` (from 18 Dec, checked: the two pages the figure was read on, `[[publisher, https address, figure], [publisher, https address, figure]]`, two different sites, both agreeing with `v`; copy each figure as the page prints it, commas and a leading $ are fine; the app does not draw it, so its long addresses are exempt from the 80-character limit on chart text, DAILY-EDITION "Market figures" item 5) |
 
@@ -2240,7 +2264,7 @@ reads about 135 words a minute plus a short pause between parts (16 Dec: 573 wor
   every lesson and timeless card's `tp` must be a topic with a story icon (scripts/vocab.json `storyIcons`), and every news
   story carries `ph`. A new lesson topic needs its icon added to `MSIC` in the same commit.
 - **One thing to understand today (`one`, N2, required from 2026-12-21, `ONE_FROM`, checked):** top-level
-  `{t, b (10 to 60 words), see (20 to 120 chars), from (today card key), optional v (chart)}`. Draws as the first card
+  `{t, b (10 to 60 words), see (20 to 120 chars), from (today card key), optional v (chart)}`. Draws after the third post (G22, 22 Dec; before, the first card)
   on For you (under the briefing row and Morning stories) with a diagram and a button into the story it explains.
 - **Daily recall (N3, app only):** single recall surface once per day (`dr_drec`) after card 7 on For you, up to 3 Guess
   first questions from due `rev` cards, cards seen 1/3/7/21 days ago and saved `dr_words`, never a card already on For you

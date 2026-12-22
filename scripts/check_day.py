@@ -350,7 +350,28 @@ def check_chart(D, w, v, where_):
         D.bad(w, f'{where_} stat needs v')
     if k == 'snapshot' and (not isinstance(v.get('tiles'), list) or len(v['tiles']) != 8):
         D.bad(w, f'{where_} snapshot needs 8 tiles')
+    if k in SHAPE_ITEMS:
+        lo, hi = SHAPE_ITEMS[k]
+        if not isinstance(items, list) or not lo <= len(items) <= hi:
+            D.bad(w, f'{where_} {k} drawing needs {lo}-{hi} items' if lo != hi else f'{where_} {k} drawing needs exactly {lo} items')
+        else:
+            for it in items:
+                l, sub = (it, '') if isinstance(it, str) else ((it.get('l') or ''), (it.get('s') or '')) if isinstance(it, dict) else ('', '')
+                if not isinstance(l, str) or not l.strip():
+                    D.bad(w, f'{where_} {k} item without a label: {it!r}')
+                elif len(l) > 34:
+                    D.bad(w, f'{where_} {k} label {l!r} over 34 characters')
+                if isinstance(sub, str) and len(sub) > 40:
+                    D.bad(w, f'{where_} {k} line {sub!r} over 40 characters')
+        if v.get('c') is not None and (not isinstance(v['c'], str) or len(v['c']) > 24):
+            D.bad(w, f'{where_} {k} middle label c must be text of 24 characters at most')
+        if k == 'balance' and v.get('tilt') not in (None, 'a', 'b'):
+            D.bad(w, f'{where_} balance tilt must be "a" or "b"')
     return k
+
+
+# the drawings shaped like the idea (G25): a three-way trade-off, a loop, two sides that weigh against each other
+SHAPE_ITEMS = {'tri': (3, 3), 'cycle': (3, 5), 'balance': (2, 2)}
 
 
 def check_cards(D):
@@ -1673,7 +1694,7 @@ def see_room(kind, c):
     k = (c.get('v') or {}).get('k')
     if kind == 'poems':
         return 10.5, 186, 3
-    if k in ('steps', 'quad', 'levers'):
+    if k in ('steps', 'quad', 'levers', 'tri', 'cycle', 'balance'):
         return (12, 316, 3) if kind == 'lessons' else (11.5, 292, 3)
     return 12, 150, 6
 
@@ -1716,7 +1737,7 @@ def check_picture(D):
             continue
         v = c.get('v')
         if not isinstance(v, dict) or not v.get('k'):
-            D.bad(w, 'no picture chart v: ' + ('a lesson needs a diagram (steps or quad for an idea without numbers)'
+            D.bad(w, 'no picture chart v: ' + ('a lesson needs a diagram (steps or quad for an idea without numbers, or tri, cycle or balance when the idea has that shape)'
                                             if kind == 'lessons' else 'the picture needs the story\u2019s chart'))
             continue
         if v['k'] not in line_charts:
@@ -2283,6 +2304,8 @@ def check(path, raw=None):
     check_frames(D)
     check_say_once(D)
     check_pic_says(D)
+    check_rupee(D)
+    check_shape_day(D)
     return D
 
 
@@ -3233,7 +3256,7 @@ def report(D):
     return False
 
 
-DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM', 'QUALITY_FROM', 'ONCE_FROM', 'TODAY_FROM', 'WISTODAY_FROM', 'HOOK_FROM', 'PIC_ALL_FROM', 'GUESS_FROM', 'MKT_FROM', 'ONE_FROM', 'STORIES_FROM', 'STORYPIC_FROM', 'FU_FROM', 'GLOSS_FROM', 'CALL_FROM', 'YOU_FROM', 'FRAMES_FROM', 'ONE_STORY_FROM', 'EN_FROM', 'BRIEF_EN_FROM', 'PLAIN_FROM', 'XPONE_FROM', 'YOU_REAL_FROM', 'SIGNAL_REAL_FROM', 'SAYONCE_FROM', 'PICSAY_FROM')
+DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM', 'QUALITY_FROM', 'ONCE_FROM', 'TODAY_FROM', 'WISTODAY_FROM', 'HOOK_FROM', 'PIC_ALL_FROM', 'GUESS_FROM', 'MKT_FROM', 'ONE_FROM', 'STORIES_FROM', 'STORYPIC_FROM', 'FU_FROM', 'GLOSS_FROM', 'CALL_FROM', 'YOU_FROM', 'FRAMES_FROM', 'ONE_STORY_FROM', 'EN_FROM', 'BRIEF_EN_FROM', 'PLAIN_FROM', 'XPONE_FROM', 'YOU_REAL_FROM', 'SIGNAL_REAL_FROM', 'SAYONCE_FROM', 'PICSAY_FROM', 'RUPEE_FROM', 'SHAPE_FROM')
 
 
 def apply_rules_as_of(day):
@@ -4145,6 +4168,44 @@ def check_pic_says(D):
             D.bad(where(kind, i, c), f'the picture repeats the text: {len(rep)} of its {len(items)} items are sentences of b cut '
                                      f'short ({"; ".join(rep[:2])}); show the shape of the idea (an order, a contrast, a cycle) '
                                      f'in labels of its own (from {PICSAY_FROM}, G20b)')
+
+# ---------- a rupee-level example in every money lesson (22 Dec round, G28; his "Add all to tomorrow", 21 Dec) ----------
+# From RUPEE_FROM a lesson on micro, macro or fin carries one everyday Indian example with a rupee figure, written as the
+# rupee sign and digits (such as "₹40 a litre" or "₹1.2 lakh"), in b, rl.s, rl.x, take or try, so the idea lands on a
+# price he pays, a salary, an EMI or a bill.
+RUPEE_FROM = '2026-12-23'
+RUPEE_TOPICS = {'micro', 'macro', 'fin'}
+RUPEE_RX = re.compile(r'₹\s?\d')
+
+
+def check_rupee(D):
+    d = D.d
+    if str(d.get('date', '')) < RUPEE_FROM:
+        return
+    for i, c in enumerate(d.get('lessons') or []):
+        if not isinstance(c, dict) or c.get('tp') not in RUPEE_TOPICS:
+            continue
+        rl = c.get('rl') if isinstance(c.get('rl'), dict) else {}
+        parts = [c.get('b'), rl.get('s'), rl.get('x'), c.get('take'), c.get('try')]
+        if not any(isinstance(t, str) and RUPEE_RX.search(t) for t in parts):
+            D.bad(where('lessons', i, c), f'a {c.get("tp")} lesson gives no everyday Indian example with a rupee figure ("₹" and digits, such as '
+                                          f'"₹40 a litre" or "an EMI of ₹12,000") in b, rl.s, rl.x, take or try (from {RUPEE_FROM}, G28)')
+
+# ---------- a drawing shaped like the idea (22 Dec round, G25; plan section 4) ----------
+# From SHAPE_FROM at least one of the day's lessons draws its idea as a shape, not a numbered strip: tri (three corners
+# of a trade-off, any two possible), cycle (3 to 5 steps that come back to the start) or balance (two sides that weigh
+# against each other). Pick the lesson whose idea has that shape; the other lessons keep steps, quad or a chart.
+SHAPE_FROM = '2026-12-23'
+
+
+def check_shape_day(D):
+    d = D.d
+    if str(d.get('date', '')) < SHAPE_FROM:
+        return
+    L = [c for c in (d.get('lessons') or []) if isinstance(c, dict)]
+    if L and not any(isinstance(c.get('v'), dict) and c['v'].get('k') in SHAPE_ITEMS for c in L):
+        D.bad('lessons', f'no lesson draws its idea as a shape: give at least one lesson whose idea is a three-way trade-off, '
+                         f'a loop or two sides weighing against each other a v of k "tri", "cycle" or "balance" (from {SHAPE_FROM}, G25)')
 
 # ---------- N9 How it works in 4 frames (from 2026-12-21) ----------
 FRAMES_FROM = '2026-12-21'

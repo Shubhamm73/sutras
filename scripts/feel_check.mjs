@@ -473,9 +473,19 @@ for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'table
     if (mk.twin) problems.push(`home ${name}: two question cards sit next to each other`);
     /* The top of For you (his ask, 20 Dec night: "a whole pile of things, then the post started"): only the briefing row and
        Morning stories (and the night note) above the first card; the chips and the time chooser fold into the briefing row;
-       the first card starts in the first screen. Every card has Read, which opens the story, and a tap on a card's photo opens
+       the first card (the day's Wait, what? fact, or a post) starts in the first screen. Every card has Read, which opens the story, and a tap on a card's photo opens
        the story too; no card shows the same Wander chip twice. DATA-SPEC 3.4 and 8. */
-    const tp = await E(() => { const f = document.querySelector('.feedin'); const kids = [...f.children]; const i = kids.findIndex(k => k.matches('article.post, section.onec'));
+    /* G22 (22 Dec): the day's Wait, what? fact is the first card for everyone, then a post; One thing comes after post 3,
+       never above the first post; tomorrow's question sits under the date (G27) once the library has loaded */
+    const g22 = await E(() => { const kids = [...document.querySelectorAll('.feedin > *')].filter(k => !k.hidden && getComputedStyle(k).display !== 'none');
+      const iPost = kids.findIndex(k => k.matches('article.post')), iWow = kids.findIndex(k => k.matches('.wowc')), iOne = kids.findIndex(k => k.matches('.onec'));
+      const posts = kids.filter(k => k.matches('article.post')), iP3 = posts[2] ? kids.indexOf(posts[2]) : -1;
+      return {wow: iWow, post: iPost, one: iOne, p3: iP3}; });
+    if (g22.wow >= 0 && g22.wow > g22.post) problems.push(`home ${name}: the Wait, what? fact is not the first card (G22)`);
+    if (g22.one >= 0 && g22.p3 >= 0 && g22.one < g22.p3) problems.push(`home ${name}: One thing sits before the third post (G22)`);
+    { let tm = false; for (let k = 0; k < 12 && !tm; k++) { tm = await E(() => !!document.querySelector('.feedin .lcard .ltm')); if (!tm) await new Promise(r => setTimeout(r, 400)); }
+      if (!tm) console.log(`NOTE home ${name}: no tomorrow line under the date (no timeless question today)`); }
+    const tp = await E(() => { const f = document.querySelector('.feedin'); const kids = [...f.children]; const i = kids.findIndex(k => k.matches('article.post, section.onec, .wowc'));
       const above = kids.slice(0, i < 0 ? kids.length : i).filter(k => !k.hidden && getComputedStyle(k).display !== 'none').map(k => k.className.split(' ')[0]);
       const first = kids[i]; const top = first ? first.getBoundingClientRect().top : 1e9;
       const dup = [...document.querySelectorAll('.feedin .wan')].some(w => { const L = [...w.querySelectorAll('.wch')].map(b => b.textContent.trim().toLowerCase()); return new Set(L).size < L.length; });
@@ -700,7 +710,7 @@ for (const [W, H, name, touch] of [[390, 844, 'phone', true], [1024, 768, 'table
       }
     }
 
-    /* N2: One thing to understand today renders first on For you with SVG */
+    /* N2: One thing to understand today renders on For you (after the third post since G22) with SVG */
     const n2 = await E(() => {
       const o = document.querySelector('.feedin .onec');
       if (!o) return null;
