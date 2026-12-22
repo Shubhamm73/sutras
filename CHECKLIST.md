@@ -472,6 +472,8 @@ Three rules loosened at his yes (21 Dec, 10:15 PM IST, "Loosen all three"): YOU_
 - [ ] G19b. Screen by screen: Explore with one accent for every shelf and the serif title (built 22 Dec, in the checks); Lessons
   and You have the new tokens and You's overview is calmer (live 22 Dec); then his look on his own S23 and Mac.
 - [x] G20a. Tone that fits: no count-up or leading table on a grim story (done with G7).
-- [ ] G20b. Pictures that fit: real photos or none, drawings shaped like the idea. Not started.
+- [ ] G20b. Pictures that fit: real photos or none, drawings shaped like the idea. Built on the work branch: a photo waits on a
+  soft box and fades in, a failed one is removed; from 23 Dec a lesson picture that is b's sentences cut short refuses the day
+  (PICSAY_FROM). Published days keep their pictures.
 - [x] G21. Less on screen: no tone pill or part count, no topic avatar or coloured label on cards, Save and Share on the story
   page, the story's buttons under its text. Live 22 Dec.

@@ -82,3 +82,10 @@ html.lt body .msth img,html.lt body .mstic{border-color:#fff}
 .xt{--ac:var(--sf)!important;border-color:var(--ln2);background:var(--box)}
 .xp .xgh{color:var(--mut)}
 .xrh .lk.wlk{--ac:var(--sf)!important}
+
+/* G20b: a photo waits on a soft, quiet box in the card's own colour and fades in once it has loaded; one that fails is
+   removed (24yr-photos.js), so a card shows a real photo or none */
+.phf .phi{background:var(--box)}
+.phf img{opacity:0;transition:opacity .3s ease}
+.phf img.ok{opacity:1}
+@media (prefers-reduced-motion:reduce){.phf img{transition:none}}

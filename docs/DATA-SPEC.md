@@ -741,6 +741,12 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
   lesson or timeless card, no two of `hook`, `stl`, `see`, `take`, `why` and `b`'s first sentence share half or more of
   their content words (with at least 4 in the shorter). Each line has its own job: the hook is the surprise or the question,
   `stl` the story frame, `see` what the picture shows, `take` what it changes for you, `why` why it matters, `b` the point.
+- **A picture adds to the text (`PICSAY_FROM`, from 23 Dec, checked: check_pic_says; QUALITY-RULES 16):** on a lesson or
+  timeless card whose `v.k` is `steps` or `quad`, fewer than three quarters of `v.items` may repeat a sentence of `b` (an
+  item repeats one when 60% or more of its content words, at least 3, are in that sentence; the rule needs at least 3 such
+  items to refuse). The picture gives the idea's shape in its own labels; `b` explains it. The app shows a photo (`ph`) on
+  a soft box in the card's colour and fades it in once it has loaded; a photo that fails to load is removed, so a card
+  shows a real photo or none (24yr-photos.js, 99z-look.css).
 - **`you` only where it is real (`YOU_REAL_FROM`, from 22 Dec, his yes of 21 Dec):** "Why this matters to you" is optional on
   news and markets cards. A grim story carries none (a loss of life is not a price or a bill). No two `you` lines of a day
   share a three-word run with two content words (such as "prices in India"). Every `you` still meets YOU_FROM's rules.

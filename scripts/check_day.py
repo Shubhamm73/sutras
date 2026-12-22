@@ -2282,6 +2282,7 @@ def check(path, raw=None):
     check_you(D)
     check_frames(D)
     check_say_once(D)
+    check_pic_says(D)
     return D
 
 
@@ -3232,7 +3233,7 @@ def report(D):
     return False
 
 
-DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM', 'QUALITY_FROM', 'ONCE_FROM', 'TODAY_FROM', 'WISTODAY_FROM', 'HOOK_FROM', 'PIC_ALL_FROM', 'GUESS_FROM', 'MKT_FROM', 'ONE_FROM', 'STORIES_FROM', 'STORYPIC_FROM', 'FU_FROM', 'GLOSS_FROM', 'CALL_FROM', 'YOU_FROM', 'FRAMES_FROM', 'ONE_STORY_FROM', 'EN_FROM', 'BRIEF_EN_FROM', 'PLAIN_FROM', 'XPONE_FROM', 'YOU_REAL_FROM', 'SIGNAL_REAL_FROM', 'SAYONCE_FROM')
+DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM', 'QUALITY_FROM', 'ONCE_FROM', 'TODAY_FROM', 'WISTODAY_FROM', 'HOOK_FROM', 'PIC_ALL_FROM', 'GUESS_FROM', 'MKT_FROM', 'ONE_FROM', 'STORIES_FROM', 'STORYPIC_FROM', 'FU_FROM', 'GLOSS_FROM', 'CALL_FROM', 'YOU_FROM', 'FRAMES_FROM', 'ONE_STORY_FROM', 'EN_FROM', 'BRIEF_EN_FROM', 'PLAIN_FROM', 'XPONE_FROM', 'YOU_REAL_FROM', 'SIGNAL_REAL_FROM', 'SAYONCE_FROM', 'PICSAY_FROM')
 
 
 def apply_rules_as_of(day):
@@ -4105,6 +4106,45 @@ def check_say_once(D):
                 n = min(len(A), len(B))
                 if n >= 4 and len(A & B) / n >= 0.5:
                     D.bad(where(kind, i, c), f'{fa} and {fb} say the same thing ({", ".join(sorted(A & B)[:6])}): each line does its own job, so say it once (from {SAYONCE_FROM}, G9)')
+
+# ---------- pictures that add to the text (22 Dec round, G20b) ----------
+# From PICSAY_FROM a lesson or timeless card's steps or quad picture shows the shape of the idea (an order, a contrast,
+# a cycle) in its own short labels, and does not copy the text out again. It fails when three quarters or more of its
+# items (and at least 3) each repeat a sentence of b: 60% or more of the item's content words (at least 3 of them) are in
+# one sentence of b. Before (19 Dec), the snowflake card's four boxes were four of b's sentences cut short.
+PICSAY_FROM = '2026-12-23'
+
+
+def _pic_txt(x):
+    if isinstance(x, str):
+        return x
+    if isinstance(x, dict):
+        return ' '.join(str(x.get(k)) for k in ('l', 's', 't', 'n') if isinstance(x.get(k), str))
+    return ''
+
+
+def check_pic_says(D):
+    d = D.d
+    if str(d.get('date', '')) < PICSAY_FROM:
+        return
+    for kind, i, c in all_cards(d):
+        if kind not in ('lessons', 'timeless'):
+            continue
+        v = c.get('v')
+        if not isinstance(v, dict) or v.get('k') not in ('steps', 'quad') or not isinstance(v.get('items'), list):
+            continue
+        items = [_pic_txt(x) for x in v['items']]
+        b = c.get('b') if isinstance(c.get('b'), str) else ''
+        S = [_say_words(t) for t in re.split(r'(?<=[.!?])\s', b) if t.strip()]
+        rep = []
+        for it in items:
+            A = _say_words(it)
+            if len(A) >= 3 and any(len(A & B) / len(A) >= 0.6 for B in S):
+                rep.append(it)
+        if len(items) >= 2 and len(rep) >= 3 and len(rep) * 4 >= len(items) * 3:
+            D.bad(where(kind, i, c), f'the picture repeats the text: {len(rep)} of its {len(items)} items are sentences of b cut '
+                                     f'short ({"; ".join(rep[:2])}); show the shape of the idea (an order, a contrast, a cycle) '
+                                     f'in labels of its own (from {PICSAY_FROM}, G20b)')
 
 # ---------- N9 How it works in 4 frames (from 2026-12-21) ----------
 FRAMES_FROM = '2026-12-21'
