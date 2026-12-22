@@ -1,0 +1,51 @@
+/* ---------- The calm new look (his yes on the Sutras new look mockup, 22 Dec 10:45 AM IST; G18 to G21; DATA-SPEC 3.28) ----------
+   One warm saffron accent, used only on what can be tapped or what is his own progress; two typefaces (DR Newsreader, a book
+   serif, for each hook and story headline; DR Inter for everything else); black stays black and warm white in light mode;
+   one box level; fewer lines and labels. This file is the last word on colour and type for the cards, the story page and
+   the end of the day; it never changes a layout's widths (30y-wide.css) or how inline words look (99x-guards.css). */
+:root{--sf:#F4A340;--sfk:#1A1208;--ink:#F3EFE8;--mut:#A39D93;--box:#121110;--ln2:#2B2824;--ln1:#1F1C19;--srf:'DR Newsreader',Georgia,'Times New Roman',serif}
+html.lt{--sf:#A5560A;--sfk:#ffffff;--ink:#1C1915;--mut:#615B52;--box:#F4F0EA;--ln2:#E2DCD2;--ln1:#ECE7DF}
+
+/* cards, everywhere they are drawn (one card design, R10): one accent, no topic avatar, the hook in the book serif */
+.post.mkc{--ac:var(--sf)!important;border-bottom-color:var(--ln1)}
+.post.mkc>.av{display:none}
+.post.mkc .ph1.mkm{color:var(--mut);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.post.mkc .ph1.mkm b,.post.mkc .ph1.mkm .tg{color:var(--mut);font-weight:600}
+.post.mkc .ph1.mkm .xs{color:var(--sf)}
+.post.mkc .pl{font-family:var(--srf);font-size:21px;line-height:1.28;font-weight:500;letter-spacing:-.005em;color:var(--ink);text-wrap:pretty}
+.post.mkc .pl.mkh{font-family:inherit;font-size:16px;line-height:1.45;font-weight:400;color:var(--mut)}
+.post.mkc .bign+.pl{font-family:inherit;font-size:16px;line-height:1.45;font-weight:500}
+.post.mkc .mkq .aq,.post.mkc .mkqt p{font-family:var(--srf)}
+.post.mkc .qcard.mkq{background:var(--box);border-color:var(--ln2)}
+/* one main action: Read, filled (Mark read and the heart stay beside it, M2b); Save and Share live on the story page, ⋯ stays */
+.post.mkc .acts.mka .act.sv,.post.mkc .acts.mka .act.sh{display:none}
+.post.mkc .acts.mka .act.mko{background:var(--sf);color:var(--sfk);border-radius:999px;padding:0 16px;min-height:38px;font-weight:700}
+.post.mkc .acts.mka .act.mko svg{display:none}
+.post.mkc .acts.mka .act.mko span{color:inherit}
+.post.mkc .mine b{color:var(--sf)}
+.post.mkc .wan .wch{--ac:var(--mut)!important}
+
+/* the story page: no tone pill and no part count; the part tabs in one quiet style, the current one filled */
+.dp .dhd .tone{display:none}
+.dp .dhd .dht small{display:none}
+.dp .dbody{--ac:var(--sf)}
+.dp .dtop h1,.dp .dtop h2,.dp .dtop .dt{font-family:var(--srf);font-weight:500;letter-spacing:-.01em}
+.dp .prog button{border-color:var(--ln2);color:var(--mut)}
+.dp .prog button.on,.dp .prog button[aria-current="true"]{background:var(--ink);border-color:var(--ink);color:var(--sfk)}
+html:not(.lt) .dp .prog button.on,html:not(.lt) .dp .prog button[aria-current="true"]{color:#000}
+.dp .qfirst .qcard{background:var(--box);border-color:var(--ln2)}
+.dp .qfirst .aq{font-family:var(--srf)}
+.dp mark.ky.ky-auto{text-decoration-color:var(--sf)!important}
+
+/* the end of the day and the boxes between posts: the same quiet labels */
+.cup .cupi{background:color-mix(in srgb,var(--sf) 14%,transparent);color:var(--sf)}
+.cup>b{font-family:var(--srf);font-weight:500;font-size:28px;letter-spacing:-.01em}
+.cup .tze,.cup .eodc,.ywc,.pth{--ac:var(--sf)}
+.cup .tze p{font-family:var(--srf);font-size:20px;line-height:1.3}
+.pth .pthb b{background:var(--sf)}
+.ywc .ywl{font-family:var(--srf);border-left-color:var(--sf)}
+.wrth{border-top-color:var(--ln1)}
+@media (prefers-reduced-motion:reduce){.post.mkc .acts.mka .act.mko{transition:none}}
+/* the story's buttons under the text (24zzz-look.js) */
+.dp .dfoot{margin:18px 18px 0;padding-top:14px;border-top:1px solid var(--ln1)}
+.dp .dfoot .acts.dacts{margin:0;flex-wrap:wrap;gap:6px}
