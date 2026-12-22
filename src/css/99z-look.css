@@ -159,3 +159,9 @@ mark.hl,html.lt body mark.hl{background:linear-gradient(transparent 14%,color-mi
 .wft button,html.lt body .wft button{border-color:color-mix(in srgb,var(--sf) 40%,transparent);color:var(--sf)}
 .gd svg,html.lt body .gd svg{color:var(--sf)}
 .gdx,html.lt body .gdx{border-left-color:var(--sf);background:color-mix(in srgb,var(--sf) 5%,transparent)}
+/* The welcome screen, the new reader's progress line, a friend's challenge and the four-step trails in the one accent */
+.welc1.on,html.lt body .welc1.on{background:color-mix(in srgb,var(--sf) 14%,transparent);border-color:var(--sf);color:var(--sf)}
+.welc1.on small,html.lt body .welc1.on small{color:color-mix(in srgb,var(--sf) 70%,transparent)}
+.nwpg i,html.lt body .nwpg i{background:var(--sf)}
+.chhd svg,html.lt body .chhd svg{color:var(--sf)}
+.gts,.gtb{--ac:var(--sf)}
