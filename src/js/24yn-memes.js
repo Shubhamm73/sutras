@@ -31,7 +31,7 @@ if(typeof FFS!='undefined'&&!FFS.some(f=>f[0]=='memes'))FFS.splice(FFS.findIndex
 const mmIO=typeof IntersectionObserver!='undefined'?new IntersectionObserver(es=>{for(const e of es){const v=e.target;
   if(e.isIntersecting&&e.intersectionRatio>=.6&&!mmStill()){v.preload='auto';v.play().catch(()=>{})}else if(!v.paused)v.pause()}},{threshold:[0,.6]}):null;
 function mmWatch(root){if(!mmIO)return;for(const v of (root||document).querySelectorAll('.memc video:not([data-mw])')){v.dataset.mw='1';mmIO.observe(v)}}
-if(typeof MutationObserver!='undefined')new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType==1&&(n.matches('.memc')||n.querySelector('.memc')))mmWatch(n)}).observe(document.body,{childList:true,subtree:true});
+if(typeof MutationObserver!='undefined')new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType==1&&(n.matches('.memc')||n.querySelector('.memc')))mmWatch(n)}).observe(fin,{childList:true,subtree:true});
 dev.addEventListener('click',e=>{const T=e.target;
   const y=T.closest('.mmyt');if(y){e.stopPropagation();e.preventDefault();y.outerHTML=`<div class="mmv" style="${y.getAttribute('style')}"><iframe src="https://www.youtube-nocookie.com/embed/${esc(y.dataset.yt)}?autoplay=1&mute=1&playsinline=1" title="Clip" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;return}
   const b=T.closest('.memc .mmv');if(b&&!T.closest('a')){const v=b.querySelector('video');if(!v)return;e.stopPropagation();e.preventDefault();if(v.paused){v.preload='auto';v.play().catch(()=>{})}else v.pause();b.classList.toggle('on',!v.paused);return}},true);
