@@ -8838,6 +8838,11 @@ dev.addEventListener('click',e=>{const b=e.target.closest('.gfrc');if(!b)return;
  if(typeof buzz=='function')buzz(4)},true);
 dp.addEventListener('click',e=>{const b=e.target.closest('.gfrc');if(!b)return;e.stopPropagation();e.preventDefault();const o=b.nextElementSibling;if(o)o.hidden=false;b.remove()},true);
 globalThis.DR_RECALL={known:rcKnown,on:p=>rcOn(p)};
+/* and shorter where he is ready: a post in a topic he knows opens at Simple, the gist, when his default is Standard and he
+   hasn't chosen a level for that post or Expert for that topic (the plan of 22 Dec: "right twice in a row: the topic's next
+   cards start at Simple, the quiz gets harder"). The level switch is still on the page. */
+{const _l=lvOf;lvOf=function(p){const v=_l(p);if(v!=='m'||!p||!p.rl||!p.rl.s||!rcKnown(p.tp))return v;
+ if(LVN[lvMap()[p.key||p.id]])return v;return lvDef()==='m'?'s':v}}
 /* ---------- the screen stays awake while a story or the briefing is open (Shubham, 21 Dec: "it is very frustrating to
    keep moving the screen to keep it awake"; DATA-SPEC 3.23) ----------
    A Screen Wake Lock is held while a story's page (.dp.open) or the briefing (.lsh, not hidden) is open, let go when both
