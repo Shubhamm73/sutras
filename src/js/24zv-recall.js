@@ -25,3 +25,9 @@ globalThis.DR_RECALL={known:rcKnown,on:p=>rcOn(p)};
    cards start at Simple, the quiz gets harder"). The level switch is still on the page. */
 {const _l=lvOf;lvOf=function(p){const v=_l(p);if(v!=='m'||!p||!p.rl||!p.rl.s||!rcKnown(p.tp))return v;
  if(LVN[lvMap()[p.key||p.id]])return v;return lvDef()==='m'?'s':v}}
+/* each time an idea comes back it asks in another way (the plan of 22 Dec: "each time in a different format ... never the
+   same card twice"): the first return is the question again, from memory; later returns (or an idea he only saw, never
+   answered) ask him to put the idea in one line himself, then Show me gives the card's own one line (take). */
+{const _q=qDataOf;qDataOf=function(p){const Q=_q(p);if(!p||!p._rev||!p.take)return Q;const r=rev&&rev[p.id],n=r?r.n|0:0;
+ if(Q&&n<2)return Q;const nm=String(p.idea||p.sh||p.t||'').replace(/\*/g,'').slice(0,70);
+ return {q:`In one line, what is the idea of “${nm}”?`,o:null,a:0,ans:p.take}}}

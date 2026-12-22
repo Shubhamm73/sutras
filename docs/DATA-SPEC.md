@@ -773,7 +773,9 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
   choices" when he knows the topic (4 or more right answers in it, 80% or more right) or when the card is a review; a review
   (an idea missed, or seen 1, 3, 7 or 21 days ago) comes back as a fresh question to answer from memory, labelled "Back again ·
   from memory", not as the card he already answered. A post in a topic he knows also opens at Simple, the gist, when his
-  default is Standard and he hasn't picked a level for it (Expert for the topic still wins). Needs no new field in a day file.
+  default is Standard and he hasn't picked a level for it (Expert for the topic still wins). Each return asks in another way:
+  the first as the question again, later ones (and ideas only seen) as "In one line, what is the idea of ...?" with Show me giving
+  the card's `take`. Needs no new field in a day file.
 - **Reading speed, not seconds:** each topic's weight compares the time spent on a post with the time it needs (its
   words at about 250 a minute), so a long post read in full counts the same as a short one (`ex`, `dx` in dr_prof).
 - **Was this worth it? (src/js/24zy-worth.js, his default 6):** at the end of about one story in five (a fixed pick by
