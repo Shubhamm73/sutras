@@ -835,6 +835,15 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
   filled button, with Mark read and the heart beside it; Save and Share live on the story page; ⋯ stays.
 - **The story page:** no tone pill and no part count; the part tabs share one quiet style, the current one in the text's own colour over a saffron bar; Mark read,
   Like, Save, Note and Share sit under the text, after the story (`.dfoot`, src/js/24zzz-look.js), not above it.
+- **The minimal look (G24; his option B on the before-and-after, 22 Dec 6:17 PM IST):** six text sizes, 13, 15, 17, 20, 26
+  and 34 px, in every stylesheet (sizes from 40 up stay for the big number's figure; a line height in px follows its size);
+  two type families, DR Inter and the phone's own serif (Georgia, Noto Serif), plus the Devanagari face for Sanskrit and
+  Hindi, so Anybody, Bricolage, Caveat, Cormorant, Fraunces, Newsreader and Space Grotesk are no longer served (they stay
+  in fonts/ for scripts/og_image.py; tools/publish.mjs leaves them out, sw.js dr-v16); under a story **Mark read, Save, Share
+  and ⋯** (with Guess first on a lesson), where ⋯ opens Like and Note in the same row (24zzz-look.js); each post's grey line
+  is "kind · day · N min" (mkMeta and mkMin in 24ym-mockup.js); the day's name in the serif at the top; space, not lines,
+  between posts; One thing's drawing on the card itself, with no inner panel. Lessons stay question-first cards and the
+  story keeps its part tabs (both left out on purpose: each would cost him use).
 - **The whole app in the one accent (the final sweep, 22 Dec):** the boxes between posts (the meme, Wait, what?, Back again,
   the bridge) sit on the page's own black or white with a saffron label; Both sides is drawn like the posts around it, with
   its two sides weighted the same (no green for one and red for the other); Make a call and One thing sit on the quiet box;

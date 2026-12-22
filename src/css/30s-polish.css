@@ -5,7 +5,7 @@
 .bxb svg{width:16px;height:16px}
 @media (hover:hover){.bxb:hover{color:var(--xt);background:#ffffff0d}}
 .feedin .memc{padding:22px 18px 18px}
-.feedin .memc .mtg{font-family:'DR Space Grotesk',var(--xf);font-size:12px;letter-spacing:.14em;text-transform:uppercase;gap:8px}
+.feedin .memc .mtg{font-family:'DR Inter',var(--xf);font-size:13px;letter-spacing:.14em;text-transform:uppercase;gap:8px}
 .feedin .memc .mtg i{letter-spacing:normal;text-transform:none}
 .mft a{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border:1px solid var(--xl);border-radius:999px;color:var(--xt);text-decoration:none;overflow-wrap:anywhere}
 .feedin .wowc .wln a{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border:1px solid var(--xl);border-radius:999px;color:var(--xg);text-decoration:none}
@@ -21,9 +21,9 @@
 .lbx .phf{margin:0;width:min(100%,1200px)}
 .lbx .phf .phi{max-height:calc(100dvh - 210px);border-radius:14px;background:#000;cursor:default}
 .lbx .phf img{object-fit:contain}
-.lbx .phf figcaption{margin-top:8px;font-size:12.5px;text-align:center;color:#aab4be}
+.lbx .phf figcaption{margin-top:8px;font-size:13px;text-align:center;color:#aab4be}
 /* Show me's answer leads on into the story */
-.mkgo{display:inline-flex;align-items:center;min-height:32px;margin-top:10px;padding:0 12px;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);border-radius:999px;background:none;color:var(--ac);font:700 13.5px var(--xf);cursor:pointer}
+.mkgo{display:inline-flex;align-items:center;min-height:32px;margin-top:10px;padding:0 12px;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);border-radius:999px;background:none;color:var(--ac);font:700 13px var(--xf);cursor:pointer}
 /* the markets board's tiles come in one after another, once, when the card settles in focus */
 .post.mkc.cur:not(.pl):not(.kz) .mktick>div{animation:mk-tile .32s cubic-bezier(.2,.8,.2,1) both}
 .post.mkc.cur:not(.pl):not(.kz) .mktick>div:nth-child(2){animation-delay:.04s}
@@ -33,7 +33,7 @@
 html.cm .mktick>div,html.scr .mktick>div{animation:none!important}
 @media (prefers-reduced-motion:reduce){.mktick>div{animation:none!important}}
 /* Explore in three groups */
-.xp .xgh{margin:18px 0 0;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--xg)}
+.xp .xgh{margin:18px 0 0;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--xg)}
 .xp .xgh+.xg{margin-top:8px}
 .xp .xrh{margin-top:18px}
 /* Expert's tables: a faint band on every other row; key terms in two columns on wider screens */

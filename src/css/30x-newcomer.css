@@ -9,14 +9,14 @@ html.welon,html.welon body{overflow:hidden}
 .welc.on .welin{transform:none}
 .welmk{display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:#16181c;border:1px solid #2f3336;color:#1d9bf0;font:600 34px/1 'DR Devanagari','Noto Serif Devanagari',serif}
 .welnm{margin:14px 0 0;font:800 15px/1 var(--xf);letter-spacing:.08em;text-transform:uppercase;color:#8b98a5}
-.welin h1{margin:10px 0 0;font:700 clamp(27px,7.4vw,34px)/1.18 'DR Fraunces',Georgia,serif;color:#e7e9ea;letter-spacing:-.01em}
-.welsub{margin:12px 0 0;font:400 16px/1.45 var(--xf);color:#a3aab1}
+.welin h1{margin:10px 0 0;font:700 clamp(27px,7.4vw,34px)/1.18 Georgia,'Noto Serif',serif;color:#e7e9ea;letter-spacing:-.01em}
+.welsub{margin:12px 0 0;font:400 17px/1.45 var(--xf);color:#a3aab1}
 .wellb{margin:26px 0 10px;font:700 13px/1 var(--xf);color:#8b98a5;text-transform:uppercase;letter-spacing:.06em}
 .welch{display:flex;flex-wrap:wrap;gap:8px}
 .welch.inset{padding:0 16px 14px}
 .welc1{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 15px;border-radius:999px;border:1px solid #2f3336;background:none;color:#e7e9ea;font:600 15px/1 var(--xf);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .18s,border-color .18s,color .18s,scale .3s var(--spring,cubic-bezier(.3,1.4,.5,1))}
 .welc1 svg{width:16px;height:16px;flex:none}
-.welc1 small{font-size:12px;font-weight:500;color:#8b98a5}
+.welc1 small{font-size:13px;font-weight:500;color:#8b98a5}
 .welc1.on{background:#1d9bf01f;border-color:#1d9bf0;color:#1d9bf0}
 .welc1.on small{color:#1d9bf0b3}
 .welc1[aria-disabled="true"]{cursor:default}
@@ -39,15 +39,15 @@ html.welon,html.welon body{overflow:hidden}
 
 /* a poem's meaning in one English line */
 .post.mkc .mkpen{margin:10px 0 0}
-.post.mkc .mkpl{margin:0 0 2px;font:700 12px/1.3 var(--xf);letter-spacing:.05em;text-transform:uppercase;color:#71767b}
+.post.mkc .mkpl{margin:0 0 2px;font:700 13px/1.3 var(--xf);letter-spacing:.05em;text-transform:uppercase;color:#71767b}
 .post.mkc .mkpe{margin:0;font:400 15px/1.45 var(--xf);color:#a3aab1}
 
 /* after a guess: how readers answered, Challenge a friend, and the friend's pick */
 .chb{display:grid;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid #2f3336}
 .chst:empty{display:none}
-.chst,.chfr{margin:0;font:400 14px/1.4 var(--xf);color:#a3aab1}
+.chst,.chfr{margin:0;font:400 15px/1.4 var(--xf);color:#a3aab1}
 .chfr b{color:#e7e9ea}
-.chgo{justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #2f3336;background:none;color:#e7e9ea;font:700 14px/1 var(--xf);cursor:pointer}
+.chgo{justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #2f3336;background:none;color:#e7e9ea;font:700 15px/1 var(--xf);cursor:pointer}
 .chgo svg{width:16px;height:16px}
 .chhd{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #2f3336;font:400 15px/1.4 var(--xf);color:#e7e9ea}
 .chhd svg{width:18px;height:18px;flex:none;color:#1d9bf0}
@@ -55,7 +55,7 @@ html.welon,html.welon body{overflow:hidden}
 /* the end of today's For you: how much was read, Today in 3, and the home-screen line */
 .eodn{margin:2px 0 0;font:600 15px/1.4 var(--xf);color:#e7e9ea}
 .eodr{display:flex;justify-content:center;margin:4px 0 2px}
-.eodb{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #2f3336;background:none;color:#e7e9ea;font:700 14px/1 var(--xf);cursor:pointer}
+.eodb{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #2f3336;background:none;color:#e7e9ea;font:700 15px/1 var(--xf);cursor:pointer}
 .eodb svg{width:17px;height:17px}
 .eodi{display:grid;justify-items:center;gap:8px;max-width:340px;margin:8px auto 2px;padding:14px 16px;border:1px solid #2f3336;border-radius:16px}
-.eodi p{margin:0;font:400 14px/1.45 var(--xf);color:#a3aab1}
+.eodi p{margin:0;font:400 15px/1.45 var(--xf);color:#a3aab1}

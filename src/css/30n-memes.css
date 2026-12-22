@@ -1,6 +1,6 @@
 /* Memes (DATA-SPEC 3.11): a box between posts with the picture, GIF or clip shown from its original post */
 .memc{margin:0;padding:14px 16px;border-bottom:1px solid var(--xl);background:linear-gradient(180deg,#0b1220,#000 70%)}
-.mtg{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:#7ab8ff}
+.mtg{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;letter-spacing:.02em;color:#7ab8ff}
 .mtg svg{width:16px;height:16px;flex:none}
 .mtg i{font-style:normal;font-weight:500;color:var(--xg);margin-left:auto}
 .mtx{margin:8px 0 10px;font-size:17px;line-height:1.35;font-weight:700;color:var(--xt);overflow-wrap:anywhere}
@@ -9,7 +9,7 @@
 .mmp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;border:0;background:#000a;color:#fff;display:grid;place-items:center;pointer-events:none;transition:opacity .2s}
 .mmp svg{width:24px;height:24px}
 .mmv.on .mmp{opacity:0}
-.mwy{margin:10px 0 0;font-size:14.5px;line-height:1.45;color:#c4c9ce;overflow-wrap:anywhere}
-.mft{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:8px;font-size:13.5px;color:var(--xg)}
+.mwy{margin:10px 0 0;font-size:15px;line-height:1.45;color:#c4c9ce;overflow-wrap:anywhere}
+.mft{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:8px;font-size:13px;color:var(--xg)}
 .mft span{overflow-wrap:anywhere}
 .mft a{color:var(--xb);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}

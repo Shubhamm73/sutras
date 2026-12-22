@@ -91,7 +91,7 @@ body{background:#000;color:var(--xt)}
 .divd{padding:16px;text-align:left}
 .divd b{font-size:20px;font-weight:800}
 .divd span{font-size:15px;color:var(--xg)}
-.empty b{font-size:31px;font-weight:800;letter-spacing:normal}
+.empty b{font-size:34px;font-weight:800;letter-spacing:normal}
 .empty span{font-size:15px;color:var(--xg)}
 
 /* ---- phone: a flush bottom bar, icons only (names stay for screen readers) ---- */
@@ -129,7 +129,7 @@ body{background:#000;color:var(--xt)}
 .dhd b{font-size:20px;font-weight:700;line-height:24px}
 .dhd small{font-size:13px;font-weight:400;color:var(--xg)}
 .dtop{padding:12px 16px}
-.dtop h1{font-size:23px!important;font-weight:700!important;line-height:28px!important;margin:6px 0 8px}
+.dtop h1{font-size:26px!important;font-weight:700!important;line-height:32px!important;margin:6px 0 8px}
 .dtop p{font-size:17px;line-height:24px}
 .prog{gap:0;padding:0;background:#000000e6;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--xl)}
 .prog button{position:relative;padding:16px;border:0;border-radius:0;font-size:15px;font-weight:500;color:var(--xg);transition:background .2s,color .2s}

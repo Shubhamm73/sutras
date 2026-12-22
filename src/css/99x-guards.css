@@ -7,7 +7,7 @@
 b.nm,mark.ky,span.iq{display:inline!important;float:none!important}
 .tvr>b{display:flex}
 .quiz .gfk button,.gfk button,.quiz .chgo,.chgo{display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:38px;padding:0 16px;
- border-radius:999px;line-height:1;font-size:14px;font-weight:700;text-align:center;gap:6px;flex:none}
+ border-radius:999px;line-height:1;font-size:15px;font-weight:700;text-align:center;gap:6px;flex:none}
 .gfk{align-items:center;row-gap:10px}
 .gfk .gfl,.gfk .gfd{line-height:1.3}
 .chb .chgo{justify-self:start}
@@ -28,6 +28,6 @@ mark.ky.ky-auto{color:inherit!important;font-weight:inherit!important;background
  text-decoration:underline dotted!important;text-decoration-color:color-mix(in srgb,var(--ac,#1d9bf0) 70%,transparent)!important;text-decoration-thickness:1.5px!important;text-underline-offset:3px!important;cursor:pointer}
 mark.ky.ky-kn{text-decoration:none!important;border-bottom:0!important}
 /* Recall first (24zv-recall.js): the one button that shows a question's choices, a pill like the quiz's own */
-.gfw .gfrc{display:inline-flex;align-items:center;justify-content:center;min-height:40px;margin:10px 0 2px;padding:0 16px;border-radius:999px;border:1px solid var(--ln2,#2f3336);background:transparent;color:inherit;font:inherit;font-size:14px;font-weight:700;line-height:1;cursor:pointer}
+.gfw .gfrc{display:inline-flex;align-items:center;justify-content:center;min-height:40px;margin:10px 0 2px;padding:0 16px;border-radius:999px;border:1px solid var(--ln2,#2f3336);background:transparent;color:inherit;font:inherit;font-size:15px;font-weight:700;line-height:1;cursor:pointer}
 .gfw .gfrc:active{scale:.96}
 @media (prefers-reduced-motion:reduce){.gfw .gfrc:active{scale:none}}

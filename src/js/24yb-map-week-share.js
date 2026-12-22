@@ -65,8 +65,8 @@ async function svgToImg(p,ac){
 }
 async function buildShareBlob(p){if(!p)return null;prep(p);const C=document.createElement('canvas');C.width=1080;C.height=1350;const g=C.getContext('2d');if(!g)return null;
  const t=TOP[p._k]||TOP.news,ac=p._tl?'#b69cff':t.ac;
- const ff=getComputedStyle(document.body).fontFamily||'system-ui,sans-serif',FR="'DR Fraunces',Georgia,serif",DV="'DR Devanagari','Noto Serif Devanagari',serif";
- try{await Promise.all([document.fonts.load(`700 58px ${FR}`),document.fonts.load(`500 44px ${DV}`,'सू'),document.fonts.load(`700 24px 'DR Space Grotesk'`)])}catch(e){}try{await document.fonts.ready}catch(e){}
+ const ff=getComputedStyle(document.body).fontFamily||'system-ui,sans-serif',FR="Georgia,'Noto Serif',serif",DV="'DR Devanagari','Noto Serif Devanagari',serif";
+ try{await Promise.all([document.fonts.load(`700 58px ${FR}`),document.fonts.load(`500 44px ${DV}`,'सू'),document.fonts.load(`700 24px 'DR Inter'`)])}catch(e){}try{await document.fonts.ready}catch(e){}
  g.fillStyle='#0a0c10';g.fillRect(0,0,1080,1350);const gr=g.createRadialGradient(940,120,0,940,120,780);gr.addColorStop(0,ac+'40');gr.addColorStop(1,ac+'00');g.fillStyle=gr;g.fillRect(0,0,1080,1350);
  g.fillStyle=ac;g.fillRect(88,88,64,8);
  const lab=(p._k=='lessons'?subjOf(p):p._tl?'Timeless':t.n)||'Sutras';g.font=`800 28px ${ff}`;g.fillText(String(lab).toUpperCase(),88,148);

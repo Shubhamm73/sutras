@@ -1,5 +1,5 @@
 /* Was this worth it? (24zy-worth.js): one quiet line at the end of a story, two pill buttons, no colour shout */
-.wrth{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;margin:8px 18px 0;padding:14px 16px;border-top:1px solid var(--ln,#2f3336);color:#8b98a5;font-size:14px;line-height:1.35;text-align:center}
+.wrth{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;margin:8px 18px 0;padding:14px 16px;border-top:1px solid var(--ln,#2f3336);color:#8b98a5;font-size:15px;line-height:1.35;text-align:center}
 .wrth .wrb{display:inline-flex;gap:8px}
 .wrth button{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--ln,#2f3336);background:transparent;color:inherit;font:inherit;font-weight:700;line-height:1;cursor:pointer;transition:scale .12s ease,background-color .15s ease}
 .wrth button:active{scale:.96}

@@ -7,8 +7,8 @@
 .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--ac,#7c9cff),#ffffff30);display:grid;place-items:center;flex:none;transition:background .6s}
 .mark svg{width:18px;height:18px}
 .hdr h2{font-size:17px;font-weight:800;letter-spacing:-.02em}
-.hdr .sub{font-size:12px;color:#71767b;font-weight:600;margin-left:auto;display:flex;gap:8px;align-items:center}
-.chip{padding:4px 10px;border-radius:999px;background:#ffffff10;font-size:11.5px;font-weight:700;color:#e7e9ea}
+.hdr .sub{font-size:13px;color:#71767b;font-weight:600;margin-left:auto;display:flex;gap:8px;align-items:center}
+.chip{padding:4px 10px;border-radius:999px;background:#ffffff10;font-size:13px;font-weight:700;color:#e7e9ea}
 .feed{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;position:relative}
 .feed::-webkit-scrollbar{display:none}
 .vph .feed{padding-bottom:92px}
@@ -16,11 +16,11 @@
 .feedin.sw{opacity:0;transform:translateY(8px)}
 /* the brief at the top */
 .brief{padding:16px 18px 14px;border-bottom:1px solid #2f3336}
-.brief small{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ac,#7c9cff)}
-.brief h3{font-size:22px;font-weight:800;letter-spacing:-.03em;margin:4px 0 10px;line-height:1.15}
+.brief small{display:block;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ac,#7c9cff)}
+.brief h3{font-size:20px;font-weight:800;letter-spacing:-.03em;margin:4px 0 10px;line-height:1.15}
 .brief ol{list-style:none;display:grid;gap:8px}
-.brief li{display:flex;gap:10px;align-items:baseline;font-size:14px;font-weight:600;line-height:1.35;cursor:pointer}
-.brief li b{font-size:12px;color:#71767b;font-variant-numeric:tabular-nums}
+.brief li{display:flex;gap:10px;align-items:baseline;font-size:15px;font-weight:600;line-height:1.35;cursor:pointer}
+.brief li b{font-size:13px;color:#71767b;font-variant-numeric:tabular-nums}
 .brief li:hover span{text-decoration:underline;text-underline-offset:3px}
 .brief p.bold{margin:-4px 0 12px;padding:8px 10px;border-radius:10px;font-size:13px;line-height:1.4;font-weight:500;color:#e7e9ea;background:color-mix(in srgb,#ffb020 12%,transparent);border:1px solid color-mix(in srgb,#ffb020 35%,transparent)}
 .chip.dte.old{color:#ffcf6b;border-color:color-mix(in srgb,#ffb020 40%,transparent)}
