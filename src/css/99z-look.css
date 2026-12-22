@@ -30,7 +30,7 @@ html.lt:root{--sf:#A5560A;--sfk:#ffffff;--ink:#1C1915;--mut:#615B52;--box:#F4F0E
 .dp .dhd .tone{display:none}
 .dp .dhd .dht small{display:none}
 .dp .dbody{--ac:var(--sf)}
-.dp .dtop h1,.dp .dtop h2,.dp .dtop .dt{font-family:var(--srf);font-weight:500;letter-spacing:-.01em}
+.dp .dtop h1{font-family:var(--srf)!important;font-weight:500!important;letter-spacing:-.01em!important;font-size:26px!important;line-height:1.2!important}
 .dp .prog button{border-color:var(--ln2);color:var(--mut)}
 .dp .prog button.on,.dp .prog button[aria-current="true"]{background:var(--ink);border-color:var(--ink);color:var(--sfk)}
 html:not(.lt) .dp .prog button.on,html:not(.lt) .dp .prog button[aria-current="true"]{color:#000}
