@@ -15,22 +15,39 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'data', 'terms.json')
 KINDS = ('news', 'markets', 'world', 'lessons', 'timeless', 'poems', 'wow', 'memes')
 BAD = re.compile(r'[<>"`\\]')
-# A term is underlined across the app ("a": 1) only when it can't be an everyday word: two or more words, an acronym, a word
-# with an accent, or a single word of 7+ letters that is not an ordinary English word. Others (real, lock, salt, cloud) are
-# underlined only on the card that defines them, where the writer chose them, so a common word never gets a wrong meaning.
+# A term is underlined across the app ("a": 1) only when it can't be an everyday word or a phrase of one story. A card's gloss
+# often explains a phrase in its own words ("all said no", "too expensive", "available"); those stay on the card that defines
+# them. So "a" is 1 for: an acronym; a word or phrase with an accent (Sanskrit, Hindi); a single word written as a concept
+# (capitalised, 5+ letters) that is not an ordinary English word (AUTO_STOP); and a phrase of two to four words with no small
+# or everyday word in it (FUNC), written as a concept (capitalised) or chosen by an expert layer (xp.terms). Others (real,
+# lock, salt, cloud, already spent) are underlined only on the card that defines them, so a common word never gets a wrong
+# meaning.
 AUTO_STOP = set('''contrast feedback frequency interface screening endurance alignment refrain booster decider seeding layering
 erasure diction jamming rackets barcode anarchy arousal metaphor couplet republic dissent extinction displacement consolidation
 signalling streamline interception meditations respiration legitimacy normalization sterilisation siddhartha starship sorbonne
 reciprocity ultimatum redaction symbology hallucination falsification personification
-superposition protectorate fraternisation antithesis'''.split())
+superposition protectorate fraternisation antithesis density rhythm brine partition haircut molasses cynicism outlier
+latency dystopia rhythm enzyme chromosome deflation liquidity'''.split())
+FUNC = set('''a an the all by how it its did not none no were was is are one two three four five six seven eight nine ten many from
+they them with your you to look more less fewer clearly different broadly closer nothing making made what who why when this that
+these those be been do does can could will would should if or and but so as at on in into out up down over under than then there
+their our we us i me my he she his her very just only also already too slightly straight quiet patient week weeks day days month
+months year years kept likely secret offensive series lead'''.split())
 
 
-def auto_ok(t):
-    if re.search(r'[\s-]', t) or re.search(r'[^\x00-\x7f]', t):
+def auto_ok(t, expert=False):
+    if re.search(r'[^\x00-\x7f]', t):
         return 1
-    if re.fullmatch(r'[A-Z0-9/&.]{2,8}', t) and sum(ch.isupper() for ch in t) >= 2:
+    if re.fullmatch(r'[A-Z0-9/&.\-]{2,8}', t) and sum(ch.isupper() for ch in t) >= 2:
         return 1
-    return 1 if len(t) >= 7 and t.lower() not in AUTO_STOP else 0
+    ws = t.split()
+    if len(ws) == 1:
+        if '-' in t:
+            return 1 if (t[:1].isupper() or expert) and not any(w.lower() in FUNC for w in t.split('-')) else 0
+        return 1 if t[:1].isupper() and len(t) >= 5 and t.lower() not in AUTO_STOP else 0
+    if len(ws) > 4 or any(w.lower().strip("’'") in FUNC for w in re.split(r'[\s-]+', t)):
+        return 0
+    return 1 if (t[:1].isupper() or expert) else 0
 
 
 def cards(d):
@@ -45,7 +62,7 @@ def cards(d):
 def build():
     found = {}
 
-    def add(term, meaning, example, day):
+    def add(term, meaning, example, day, expert=False):
         if not (isinstance(term, str) and isinstance(meaning, str)):
             return
         t, m = term.strip(), meaning.strip()
@@ -58,8 +75,9 @@ def build():
         old = found.get(k)
         # a gloss with an example beats an expert term without one; otherwise the newest meaning wins
         if old and old[2] and not e:
+            old[4] = old[4] or expert
             return
-        found[k] = [t, m, e[:140], day]
+        found[k] = [t, m, e[:140], day, expert or bool(old and old[4])]
 
     days = sorted(glob.glob(os.path.join(ROOT, 'data', 'day-*.json')))
     lib = os.path.join(ROOT, 'lib', 'timeless.json')
@@ -83,8 +101,8 @@ def build():
             if isinstance(xp, dict):
                 for t in xp.get('terms') or []:
                     if isinstance(t, list) and len(t) >= 2:
-                        add(t[0], t[1], '', day)
-    terms = [found[k][:3] + [auto_ok(found[k][0])] for k in sorted(found)]
+                        add(t[0], t[1], '', day, True)
+    terms = [found[k][:3] + [auto_ok(found[k][0], found[k][4])] for k in sorted(found)]
     return json.dumps({'v': 1, 'terms': terms}, ensure_ascii=False, separators=(',', ':'))
 
 

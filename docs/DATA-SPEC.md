@@ -728,11 +728,13 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
 - **One dictionary (his item 4, 22 Dec: "if I don't know about the word or term itself, the whole picture of the topics
   feels shallow and vague"):** scripts/terms.py builds `data/terms.json` from every published day and lib/timeless.json:
   each card's `gloss` [term, meaning, example] and its `xp.terms` [term, meaning], `[term, meaning, example, a]`, where `a`
-  is 1 when the term can't be an everyday word (two or more words, an acronym, an accent, or one word of 7+ letters not in
-  its stop list). import_day.py rebuilds it after every import, correction and redo; `python3 scripts/terms.py --check` fails
+  is 1 when the term can't be an everyday word or one story's phrase: an acronym; a term with an accent; one capitalised word
+  of 5+ letters not in its stop list; or two to four words with no small or everyday word in them (its FUNC list), written
+  capitalised or taken from an expert layer (`xp.terms`). A gloss of a story's own phrase ("all said no", "too expensive")
+  stays on that card. So a writer gives a gloss term that names a concept a capital ("Liquidity trap"). import_day.py rebuilds it after every import, correction and redo; `python3 scripts/terms.py --check` fails
   when it is out of date. On a story's page (src/js/24zx-terms.js) the first use of a term with `a` 1 is underlined in the
   text, the parts, the quiz's question, tables and the Expert layer, never in a button, link, heading or number, at most 3
-  a paragraph; the card's own `gloss` is underlined there too. A tap opens the word note (24yx-words.js). A word he has
+  a paragraph, found by looking up runs of up to 6 words, in slices of about 6 ms while the browser is idle; the card's own `gloss` is underlined there too. A tap opens the word note (24yx-words.js). A word he has
   opened once (`dr_wseen`) is never underlined again; a starred term he knows keeps its weight but loses the line (`ky-kn`).
   So a writer glosses each new term once, on its first card, and it is explained in every later story.
 - **Say it once (`SAYONCE_FROM`, from 22 Dec, checked: check_say_once; QUALITY-RULES 16):** on a news, markets, world,

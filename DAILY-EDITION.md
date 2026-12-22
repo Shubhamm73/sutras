@@ -587,7 +587,8 @@ each Expert table against rl.x and xp and take out any figure the words already 
   own job (the hook a surprise or a question, stl the story frame, see what the picture shows, take what it changes for
   you, why why it matters, b the point). No two share half their content words; the checker names the pair.
 - Words to explain (DATA-SPEC 3.26): gloss each new hard term once on its card. data/terms.json keeps every term ever
-  glossed, and the app explains it in every later story, so a term glossed before needs no gloss again.
+  glossed, and the app explains it in every later story, so a term glossed before needs no gloss again. Write a term that
+  names a concept with a capital ("Liquidity trap", "Arbitrage"); a lowercase gloss of a story's own phrase stays on its card.
 - frames (FRAMES_FROM): on every how lesson or timeless card (tp == "how"), 4 distinct 14 to 100 char step captions.
 - How For you shows the day (app, nothing to write): only the briefing row and the Morning stories strip sit above the
   first card; one is the first card; the Sunday card, Daily recall and Make a call stand between later cards (DATA-SPEC
