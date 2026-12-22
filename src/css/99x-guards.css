@@ -1,0 +1,32 @@
+/* ---------- guards: the last word on a few things that older, wider rules kept breaking (his item 1, 22 Dec) ----------
+   1. A number or a marked word inside a sentence (hl(): b.nm, mark.ky, span.iq) always stays in the line. A rule such as
+      ".tvr b{display:flex}", meant for a row's label, once pulled "2026" out of a sentence and stopped the 22 Dec edition.
+   2. The small pills inside a quiz ("I knew it", "Not yet") and Challenge a friend are pills, never answer rows: ".quiz button"
+      (full width, text at the top, for the A/B/C rows) no longer reaches them.
+   3. A story's part tabs keep a margin, the chosen tab sits in view (20-full-page.js), and the edge that hides more tabs fades. */
+b.nm,mark.ky,span.iq{display:inline!important;float:none!important}
+.tvr>b{display:flex}
+.quiz .gfk button,.gfk button,.quiz .chgo,.chgo{display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:38px;padding:0 16px;
+ border-radius:999px;line-height:1;font-size:14px;font-weight:700;text-align:center;gap:6px;flex:none}
+.gfk{align-items:center;row-gap:10px}
+.gfk .gfl,.gfk .gfd{line-height:1.3}
+.chb .chgo{justify-self:start}
+.chgo{transition:background-color .18s,border-color .18s,color .18s,scale .14s cubic-bezier(.2,.8,.2,1),opacity .18s}
+.chgo:active{scale:.96;background:#ffffff14}
+.gfk button{transition:background-color .18s,border-color .18s,scale .14s cubic-bezier(.2,.8,.2,1)}
+.gfk button:active{scale:.96}
+.chgo.busy{opacity:.7}
+.chgo.done{border-color:#00ba7c;color:#6ef0c2}
+.chgo .chk{display:none}
+.chgo.done .chk{display:inline-flex}
+.chgo.done svg:not(.chk){display:none}
+@media (prefers-reduced-motion:reduce){.chgo:active,.gfk button:active{scale:none}}
+.prog{padding-inline:4px;scroll-padding-inline:24px}
+.prog.fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px);mask-image:linear-gradient(90deg,transparent,#000 28px)}
+.prog.fr{-webkit-mask-image:linear-gradient(270deg,transparent,#000 28px);mask-image:linear-gradient(270deg,transparent,#000 28px)}
+.prog.fl.fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+/* words from the one dictionary (24zx-terms.js): a light dotted line in the text's own colour and weight; a word already
+   opened keeps its look but loses the line */
+mark.ky.ky-auto{color:inherit!important;font-weight:inherit!important;background:none!important;border:0!important;padding:0!important;border-radius:0!important;
+ text-decoration:underline dotted!important;text-decoration-color:color-mix(in srgb,var(--ac,#1d9bf0) 70%,transparent)!important;text-decoration-thickness:1.5px!important;text-underline-offset:3px!important;cursor:pointer}
+mark.ky.ky-kn{text-decoration:none!important;border-bottom:0!important}

@@ -402,3 +402,69 @@ Built in src/js/00n-newcomer.js, src/js/24zn-newcomer.js and src/css/30x-newcome
 - [x] 2. Laptop and tablet: one plan for the three columns that fills the window (menu, feed up to 720, right column), equal outer margins, the right column from 1000 wide (tablets in landscape too), names in the menu from 1240, Today's outline as a box with whole titles (src/css/30y-wide.css).
 - [x] 3. Guard: scripts/layout_check.mjs opens the published build at 17 sizes and states, including the sign-in return and Desktop site; it runs in Checks, in Feel check on work branches and in Deploy to Cloudflare before anything goes live.
 - [ ] 4. Not tested on his devices: the sign-in return on the S23 Ultra, and the new layout on his MacBook and tablet.
+
+## The 22 Dec round: make Sutras something its builder wants to open (his go, 22 Dec 9:56 AM IST, all 7 defaults)
+**The goal every item is checked against (his own words):** "hook me all day in order to gain things from these reels rather
+than wasting my time in other platforms" (13 Dec); the reader gets hooked, gets the idea, understands it, "implement it and
+move further" (13 Dec); every post interesting and surprising, teaching something new, "rather than dumping things in a
+redundant design and manner back to back" (21 Dec); never the same card or topic again except to go deeper (13 Dec); every
+topic still there, the algorithm only weights them (13 Dec); simple to follow (21 Dec); premium and smooth everywhere (15 Dec);
+and an app that he, its builder, is eager to use (21 Dec). "Nothing needed to be lost" (22 Dec): nothing he asked for is dropped.
+Plan and research: /mnt/project-files/sutras-review/research-and-build-plan-2026-12-22.md (and deep-review-2026-12-21.md).
+An item is ticked only after it is seen working on screen at phone, tablet landscape and laptop sizes (cloud Chrome in
+GitHub Actions; his S23, Safari and 120 Hz are his checks), and only if it moves the goal, not just "it works".
+His 7 defaults: Standard reset once on every device; lessons in Today from at most 3 topics a day (every topic stays in
+Lessons and Explore, his 13 Dec rule); first path Money (AI and The mind offered); one accent, warm saffron; a private mockup
+of home, story and finish before the look changes; "Was this worth it?" on 1 card in 5; everything learned stays on the phone.
+Three rules loosened at his yes (21 Dec, 10:15 PM IST, "Loosen all three"): YOU_FROM, XP_ALL_FROM, SIGNAL_FROM.
+
+**0. Today's edition (his ask, 22 Dec: publish 22 Dec with these changes, not change it after)**
+- [ ] G0a. Why 22 Dec didn't go live: Gemini's file reached inbox/ at 6:19 AM IST and passed check_day, but the render check
+  failed on the Spain story: the number "2026" inside "Where the facts stand" was drawn as its own block (a `.tvr b` style
+  meant for the row label hit the number). Original kept at /mnt/project-files/sutras-edition/original-inbox-2026-12-22.json.
+- [ ] G0b. The new content rules start with 22 Dec (unpublished), and 22 Dec is published once it passes them and the app
+  parts it needs.
+
+**A. Fix what feels broken**
+- [ ] G1. (his item 1) Alignment: "I knew it", "Not yet" and Challenge a friend no longer take the answer rows' style; the
+  part tabs keep a margin and fade at the edges and light the part being read; numbers and marked words inside sentences
+  can never be pulled out as blocks; a check fails any button whose text isn't centred and any clipped tab row.
+- [ ] G2. (his item 2) Challenge a friend: a clear press, then "Sent" or "Link copied" on the button itself.
+- [ ] G3. (his item 3) Continue reading moves as he reads and disappears once the story is read; a lesson counts as read
+  when its quiz is answered or its last part of teaching is reached (not the links after it).
+- [ ] G4. (his item 6) Standard by default: saved levels reset to Standard once on every device; Expert, once chosen for a
+  topic, stays on for that topic only.
+- [ ] G5. (his "the current tab is lagging") Lag on the story page and Lessons: no full restyle on every flick, the tab row
+  scrolls only when the part changes, the meme watcher no longer watches the whole app; timed before and after.
+
+**B. Every post teaches in fewer words**
+- [ ] G6. (his item 4) One dictionary: every term the editions have defined (gloss and expert terms, 566 by 21 Dec) can be
+  tapped wherever it appears, quizzes and Expert included; words he has opened stop being underlined.
+- [ ] G7. (his item 5, XP_ALL_FROM loosened) Expert as one find: one surprising expert part after the story, a different
+  kind from the post before, the rest one tap away; no death tolls in tables or count-ups.
+- [ ] G8. (21 Dec review) Question before answer: a lesson's question opens its page; the answer gives the why with no
+  repeat of the option.
+- [ ] G9. (21 Dec review) Say it once: a card's hook, short line, take and picture line don't repeat its text; one idea
+  shows once on the first screen of For you (the checker refuses repeats).
+- [ ] G10. (YOU_FROM and SIGNAL_FROM loosened) "Why this matters to you" and "Where the facts stand" only when real, never the
+  same impact phrase twice a day.
+
+**C. The feed that thinks (his item 7 and "a real algorithm")**
+- [ ] G11. One planner for For you in place of the six ordering layers: a light surprise first, easy and heavy in turn, no
+  idea twice, lessons in Today from at most 3 topics, the best "aha" last; every section still appears every day.
+- [ ] G12. It learns him: topics he knows get shorter and harder questions; missed ideas come back in a new form at 1, 3, 7
+  and 21 days; "Was this worth it?" on 1 card in 5 tunes it; long reading on a hard card is not taken as interest.
+- [ ] G13. A peak and a good ending: the finish shows the 3 things learned and tomorrow's question, and something worth
+  going on with after it (his "hook me all day", with no endless feed).
+
+**D. Make it his**
+- [ ] G14. A path he picks (Money first; AI and The mind offered): a bar, and one step a day in For you.
+- [ ] G15. His words come back: highlights and notes return about a week later as "You wrote this"; a one-line "my take".
+- [ ] G16. Growth he can see: You opens with the ideas he now understands and what's new this week.
+
+**E. Minimal and likable (after his yes on the mockup)**
+- [ ] G17. Private mockup of home, story and finish, before and after, for his look.
+- [ ] G18. The design system: two fonts, six sizes, one saffron accent, one box level, calm spacing, dark and light.
+- [ ] G19. Screen by screen: home, story, Lessons, stories row, You and the finish screen.
+- [ ] G20. Pictures and tone that fit: real photos or none, drawings shaped like the idea, no cheerful count-up on sad numbers.
+- [ ] G21. Less on screen: no tone pill or part count, no coloured labels, Save, Share and ⋯ under a story.

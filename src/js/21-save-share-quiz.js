@@ -22,7 +22,7 @@ function revUpdate(id,ok){if(!id)return;if(ok){const n=((rev[id]&&rev[id].n)||0)
 function saveGuess(id,pick,ok){if(!id)return;guesses[id]={p:pick,ok:ok?1:0,at:Date.now()};ls.set('dr_guess',guesses)}
 function qDataOf(p){if(!p)return null;
  if(p.ask&&p.ask.q){return {q:p.ask.q,o:Array.isArray(p.ask.o)&&p.ask.o.length>=2?p.ask.o:null,a:+(p.ask.i|0),ans:p.ask.a||''}}
- if(p.q&&p.q.q&&Array.isArray(p.q.o)&&p.q.o.length>=2){return {q:p.q.q,o:p.q.o,a:+(p.q.a|0),ans:[(p.q.o||[])[p.q.a],p.q.w].filter(Boolean).join('. ')}}
+ if(p.q&&p.q.q&&Array.isArray(p.q.o)&&p.q.o.length>=2){return {q:p.q.q,o:p.q.o,a:+(p.q.a|0),ans:p.q.w||(p.q.o||[])[p.q.a]||''}}
  return null}
 function guessHTML(p,opts){opts=opts||{};const Q=qDataOf(p);if(!Q)return '';const id=p.id||'',g=guesses[id],nm=opts.nm||'';
  const cls=opts.cls||'qcard mkq',go=opts.go?`<button type="button" class="mkgo" data-hopen="${esc(id)}">Go deeper ›</button>`:'';

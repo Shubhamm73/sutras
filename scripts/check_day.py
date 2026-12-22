@@ -2281,6 +2281,7 @@ def check(path, raw=None):
     check_call(D)
     check_you(D)
     check_frames(D)
+    check_say_once(D)
     return D
 
 
@@ -2373,14 +2374,14 @@ def library_cards():
         return []
 
 
-def timeless_card_problems(c):
+def timeless_card_problems(c, ds=''):
     """the rules every timeless card meets, in a day file or in the library; a list of problems"""
     out = []
     lost = sorted(set(c) - TL_FIELDS)
     if lost:
         out.append(f'fields a timeless card does not have: {", ".join(lost)} (DATA-SPEC 3.2)')
     if 'xp' in c:
-        out += xp_problems(c)
+        out += xp_problems(c, ds)
     k = c.get('key')
     if not isinstance(k, str) or not KEY_RX.match(k) or not 3 <= len(k) <= 60:
         out.append(f'key {k!r}: lower-case words joined by hyphens, 3 to 60 characters')
@@ -2486,7 +2487,7 @@ def check_timeless(D):
         if not isinstance(c, dict):
             D.bad(w, 'not a card')
             continue
-        for p in timeless_card_problems(c):
+        for p in timeless_card_problems(c, ds):
             D.bad(w, p)
         k = c.get('key')
         if k in old_k:
@@ -2921,6 +2922,7 @@ def check_big(D):
 # than Standard (b). And every news, markets and world story carries full: the exact article (one of its s pages, never
 # a home or section page) that "Read the full story" opens.
 LEVELS_FROM = '2026-12-20'
+XPONE_FROM = '2026-12-22'   # one part of the expert layer is enough (his yes, 21 Dec: "Loosen all three"); G7
 XP_KINDS = ('news', 'markets', 'world', 'lessons')
 XP_FIELDS = {'how', 'data', 'past', 'unk', 'terms', 'src'}
 XP_LEN = {'how': (250, 700), 'past': (150, 450), 'unk': (120, 400)}
@@ -2930,11 +2932,17 @@ SIMPLE_SHARE = 0.8   # rl.s at most this share of b's length
 FULL_KINDS = ('news', 'markets', 'world')
 
 
-def xp_problems(c):
+def xp_problems(c, ds=''):
+    """the expert layer of a story (DATA-SPEC 3.12). From XPONE_FROM a day's card may carry only the parts that add
+    something (at least one of how, past, unk and data, and its sources); every part it does carry keeps its limits.
+    The starter library (ds '') keeps the whole layer."""
     x = c.get('xp')
     if not isinstance(x, dict):
         return ['xp is the expert layer: {"how", "data", "past", "unk", "terms", "src"} (DATA-SPEC 3.12)']
+    one = bool(ds) and ds >= XPONE_FROM
     out = []
+    if one and not any(x.get(f) for f in ('how', 'past', 'unk', 'data')):
+        out.append(f'xp needs at least one part that adds something: how, past, unk or data (from {XPONE_FROM}, one part is enough)')
     extra = sorted(set(x) - XP_FIELDS)
     if extra:
         out.append(f'xp has fields it does not take: {", ".join(extra)}')
@@ -2942,10 +2950,14 @@ def xp_problems(c):
         out.append(f'xp.data has fields it does not take: {", ".join(sorted(set(x["data"]) - {"cap", "rows", "s", "cols"}))}')
     for f, (lo, hi) in XP_LEN.items():
         v = x.get(f)
+        if one and v is None:
+            continue
         if not isinstance(v, str) or not lo <= len(v.strip()) <= hi:
             out.append(f'xp.{f} is {lo} to {hi} characters ({ {"how": "the mechanism and causes underneath", "past": "what came before: history and precedent", "unk": "what is uncertain, disputed or argued the other way"}[f] })')
     dta = x.get('data')
-    if not isinstance(dta, dict):
+    if one and dta is None:
+        pass
+    elif not isinstance(dta, dict):
         out.append('xp.data is the numbers as a table: {"cap": caption, "rows": [[label, value], ...], "s": ["Source", "https://..."]}')
     else:
         cap, rows, src = dta.get('cap'), dta.get('rows'), dta.get('s')
@@ -2977,7 +2989,9 @@ def xp_problems(c):
         elif CACHE_HOST.match(src[1]):
             out.append('xp.data.s is a cache or archive copy; use the page itself')
     t = x.get('terms')
-    if not isinstance(t, list) or not XP_TERMS[0] <= len(t) <= XP_TERMS[1] or not all(
+    if one and t is None:
+        pass
+    elif not isinstance(t, list) or not XP_TERMS[0] <= len(t) <= XP_TERMS[1] or not all(
             isinstance(e, list) and len(e) == 2 and isinstance(e[0], str) and 2 <= len(e[0]) <= 40
             and isinstance(e[1], str) and 30 <= len(e[1]) <= 180 for e in t):
         out.append(f'xp.terms is {XP_TERMS[0]} to {XP_TERMS[1]} [term up to 40 characters, plain meaning 30 to 180]')
@@ -3016,7 +3030,7 @@ def check_levels_deep(D):
     for kind, i, c in cards(d):
         w = where(kind, i, c)
         if kind in XP_KINDS and (c.get('xp') is not None or ds >= LEVELS_FROM):
-            for p in xp_problems(c):
+            for p in xp_problems(c, ds):
                 D.bad(w, p)
         if kind in FULL_KINDS and (c.get('full') is not None or ds >= LEVELS_FROM):
             for p in full_problems(c):
@@ -3218,7 +3232,7 @@ def report(D):
     return False
 
 
-DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM', 'QUALITY_FROM', 'ONCE_FROM', 'TODAY_FROM', 'WISTODAY_FROM', 'HOOK_FROM', 'PIC_ALL_FROM', 'GUESS_FROM', 'MKT_FROM', 'ONE_FROM', 'STORIES_FROM', 'STORYPIC_FROM', 'FU_FROM', 'GLOSS_FROM', 'CALL_FROM', 'YOU_FROM', 'FRAMES_FROM', 'ONE_STORY_FROM', 'EN_FROM', 'BRIEF_EN_FROM', 'PLAIN_FROM')
+DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM', 'QUALITY_FROM', 'ONCE_FROM', 'TODAY_FROM', 'WISTODAY_FROM', 'HOOK_FROM', 'PIC_ALL_FROM', 'GUESS_FROM', 'MKT_FROM', 'ONE_FROM', 'STORIES_FROM', 'STORYPIC_FROM', 'FU_FROM', 'GLOSS_FROM', 'CALL_FROM', 'YOU_FROM', 'FRAMES_FROM', 'ONE_STORY_FROM', 'EN_FROM', 'BRIEF_EN_FROM', 'PLAIN_FROM', 'XPONE_FROM', 'YOU_REAL_FROM', 'SIGNAL_REAL_FROM', 'SAYONCE_FROM')
 
 
 def apply_rules_as_of(day):
@@ -4002,6 +4016,19 @@ def check_call(D):
 
 # ---------- N8 Why this matters to you (from 2026-12-21) ----------
 YOU_FROM = '2026-12-21'
+YOU_REAL_FROM = '2026-12-22'   # you only where it is real (his yes, 21 Dec: "Loosen all three"); G10
+YOU_STOP = set('a an the and or of in on to for by with as at from that this it its is are be can could may might will would than then so if into over about more less your you'.split())
+
+
+def you_runs(y):
+    """the three-word runs of a "Why this matters to you" line that carry at least two content words"""
+    ws = re.findall(r"[a-z0-9']+", str(y).lower())
+    out = set()
+    for i in range(len(ws) - 2):
+        g = ws[i:i + 3]
+        if sum(1 for x in g if x not in YOU_STOP) >= 2:
+            out.add(' '.join(g))
+    return out
 YOU_VAGUE = re.compile(r'\b(could impact markets|may affect investors|could affect the economy|remains to be seen|time will tell|global uncertainty|markets could react)\b', re.I)
 YOU_ANCHOR = re.compile(r'\b(india|indian|rupee|petrol|diesel|fuel|lpg|gas|emi|loan|rent|gold|silver|tax|taxes|salary|salaries|job|jobs|price|prices|grocer|food|fare|fares|ticket|tickets|bill|bills|power|electricity|bank|banks|nifty|sensex|saving|savings|import|imports|export|exports|phone|phones|medicine|medicines|farmer|farmers|student|students|flight|flights|train|trains|pension|deposit|deposits|mortgage|inflation|wage|wages|factory|factories|retail|buyer|buyers|driver|drivers|commuter|commuters|household|households|investor|investors|fund|funds|duty|tariff|rate|rates|interest|cost|costs|upi|rbi|sebi|gst)\b', re.I)
 
@@ -4015,9 +4042,11 @@ def check_you(D):
         w = where(kind, i, c)
         y = c.get('you')
         if y is None:
-            if ds >= YOU_FROM:
+            if YOU_FROM <= ds < YOU_REAL_FROM:
                 D.bad(w, f'missing you ("Why this matters to you", <=25 concrete India words) required from {YOU_FROM}')
             continue
+        if ds >= YOU_REAL_FROM and isinstance(c.get('tone'), str) and c['tone'] == 'grim':
+            D.bad(w, f'a grim story carries no you: a loss of life is not a price or a bill (from {YOU_REAL_FROM}, G10)')
         if not isinstance(y, str):
             D.bad(w, 'you must be a plain string (<=25 words)')
             continue
@@ -4028,7 +4057,54 @@ def check_you(D):
             D.bad(w, f'you uses a vague banned phrase ({YOU_VAGUE.search(y).group()!r}); name a concrete India impact')
         if not YOU_ANCHOR.search(y):
             D.bad(w, 'you must name a concrete India daily-life anchor (prices, fuel, rupee, EMI, jobs, taxes, bills, Nifty, etc.)')
+    if ds >= YOU_REAL_FROM:
+        lines = [(where(k, i, c), c['you']) for k, i, c in all_cards(d) if k in ('news', 'markets') and isinstance(c.get('you'), str)]
+        seen = {}
+        for w, y in lines:
+            for g in you_runs(y):
+                if g in seen and seen[g] != w:
+                    D.bad(w, f'you repeats "{g}" from {seen[g]}: each "Why this matters to you" names its own impact, or is left out (G10)')
+                    break
+                seen.setdefault(g, w)
 
+
+
+# ---------- say it once (22 Dec, G9; his item 5 and the 21 Dec review: the trilemma card said "two of three" seven times) ----------
+# From SAYONCE_FROM a card's short lines each do their own job: the hook is the surprise or the question, stl the story
+# frame's line, see what the picture shows, take what it changes for you, why why it matters, and b's first sentence the
+# point. No two of them may share half or more of their content words (with at least 4 in the shorter one).
+SAYONCE_FROM = '2026-12-22'
+SAY_STOP = set('''a an the and or of in on to for by with as at from that this it its is are be can could may might will would than
+then so if into over about more less your you their they them his her he she we our not no but was were has have had do does did
+one two three all any each every most some such only also just very much many what when where which who why how there here up
+out after before while'''.split())
+SAY_FIELDS = ('hook', 'stl', 'see', 'take', 'why')
+
+
+def _say_words(t):
+    ws = re.findall(r"[a-z0-9']+", str(t).lower().replace('*', ''))
+    return {w[:-1] if w.endswith('s') and len(w) > 4 else w for w in ws if w not in SAY_STOP and len(w) > 2}
+
+
+def check_say_once(D):
+    d = D.d
+    ds = str(d.get('date', ''))
+    if ds < SAYONCE_FROM:
+        return
+    for kind, i, c in cards(d):
+        if kind not in ('news', 'markets', 'world', 'lessons', 'timeless'):
+            continue
+        b = c.get('b') if isinstance(c.get('b'), str) else ''
+        parts = [(f, c.get(f)) for f in SAY_FIELDS if isinstance(c.get(f), str) and c.get(f).strip()]
+        if b:
+            parts.append(("b's first sentence", re.split(r'(?<=[.!?])\s', b.strip())[0]))
+        W = [(f, _say_words(t)) for f, t in parts]
+        for x in range(len(W)):
+            for y in range(x + 1, len(W)):
+                (fa, A), (fb, B) = W[x], W[y]
+                n = min(len(A), len(B))
+                if n >= 4 and len(A & B) / n >= 0.5:
+                    D.bad(where(kind, i, c), f'{fa} and {fb} say the same thing ({", ".join(sorted(A & B)[:6])}): each line does its own job, so say it once (from {SAYONCE_FROM}, G9)')
 
 # ---------- N9 How it works in 4 frames (from 2026-12-21) ----------
 FRAMES_FROM = '2026-12-21'
@@ -4127,7 +4203,7 @@ def check_xp_all(D):
         return
     for i, c in enumerate(d.get('timeless') or []):
         if isinstance(c, dict):
-            for p in xp_problems(c):
+            for p in xp_problems(c, str(d.get('date', ''))):
                 D.bad(f'timeless[{i}] {c.get("key", "?")}', f'{p} (a timeless card carries the expert layer, as a lesson does)')
     for i, c in enumerate(d.get('poems') or []):
         if not isinstance(c, dict):
@@ -4153,6 +4229,7 @@ def check_xp_all(D):
 # "Signal over spin". Each is checked whenever a card carries it; from SIGNAL_FROM a day has at least SIGNAL_TV news or
 # world stories with tv (the others stay optional: they belong only where a document, a history or a follow-up exists).
 SIGNAL_FROM = '2026-12-21'
+SIGNAL_REAL_FROM = '2026-12-22'   # tv only where a fact is in dispute, no daily count (his yes, 21 Dec: "Loosen all three"); G10
 SIGNAL_TV = 2
 TV_LEN = {'v': (40, 240), 'c': (40, 240), 'q': (30, 170)}
 PQ_LEN = {'q': (30, 320), 'm': (30, 220)}
@@ -4277,7 +4354,7 @@ def check_signal(D):
         if isinstance(w, dict) and w.get('gs') is not None:
             for p in signal_problems('wow', w, d):
                 D.bad(f'wow[{i}]', p)
-    if ds >= SIGNAL_FROM:
+    if SIGNAL_FROM <= ds < SIGNAL_REAL_FROM:
         n = sum(1 for kind, _, c in cards(d) if kind in ('news', 'world') and isinstance(c.get('tv'), dict))
         if n < SIGNAL_TV:
             D.bad('day', f'{n} news or world stories carry tv; at least {SIGNAL_TV} show where the facts stand (DATA-SPEC 3.14)')
