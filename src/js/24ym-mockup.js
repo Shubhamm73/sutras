@@ -9,6 +9,11 @@
 Object.assign(X,{arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'});
 const MK={hk:new Set(),look:{}};
 const mkLead=p=>hl(p.hook||sents(bOf(p))[0]||'');
+/* two short lines that say the same thing (half or more of the shorter one's content words, at least 4): the big number's
+   caption and the hook under it say it once (the sweep, 22 Dec: "331 · Yes votes in the US House…" then "Not a single US
+   House member voted no…") */
+const mkW=t=>new Set(String(t||'').toLowerCase().match(/[a-z0-9']+/g)?.filter(w=>w.length>2&&!/^(the|and|for|with|that|this|from|into|than|are|was|were|has|have|had|not|but|its|new|all|one|two|who|what|when|which|their|they|them|you|your|our)$/.test(w)).map(w=>w.replace(/(ing|ed|es|s)$/,''))||[]);
+const mkSame=(a,b)=>{const A=mkW(a),B=mkW(b),n=Math.min(A.size,B.size);if(n<4)return false;let k=0;for(const w of A)if(B.has(w))k++;return k/n>=.5};
 const mkTone=v=>/^\s*\+/.test(v)?'up':/^\s*[−-]/.test(v)?'dn':'';
 function mkName(p){const t=TOP[p._k]||TOP.news;return p._k=='lessons'||p._tl?subjOf(p):t.n}
 function mkMeta(p){const isL=p._k=='lessons'||p._tl,story=!isL||(!p.ask&&!(p.q&&p.q.q)&&p.tp!='wis'&&p.tp!='veda'),k=story&&p._k!='poems'?(p.sh||''):'';
@@ -79,7 +84,7 @@ function mkBody(p,lk){const fig=`<div class="mdh${p.hero?' hero':''}" data-a="1"
  if(lk=='ba'){const ba=mkBaOf(p);if(ba)return `<p class="pl mkh">${mkLead(p)}</p><div class="mkba"><div class="b"><b>${esc(ba.b[0])}</b><span>${esc(ba.b[1])}</span></div><div class="a"><b>${esc(ba.a[0])}</b><span>${esc(ba.a[1])}</span></div></div>`}
  if(lk=='steps'){const st=mkStepsArr(p);if(st.length>=2)return `<p class="pl mkh">${mkLead(p)}</p><ol class="mkst">${st.map((x,i)=>`<li><i>${i+1}</i><span>${esc(x.replace(/\*/g,''))}</span></li>`).join('')}</ol>`}
  if(lk=='board'&&p._k=='markets'&&p.art&&(p.art.tick||[]).length)return `<p class="pl">${mkLead(p)}</p><div class="mktick">${p.art.tick.slice(0,4).map(([n,v])=>`<div><small>${esc(n)}</small><b class="${mkTone(v)}">${esc(v)}</b></div>`).join('')}</div>`;
- if(lk=='num'&&(p.facts||[])[0]&&figLike(p.facts[0][1]))return `<div class="bign"><b>${esc(p.facts[0][1])}</b><span>${esc(p.big||p.facts[0][0])}</span></div><p class="pl mkh">${mkLead(p)}</p>`;
+ if(lk=='num'&&(p.facts||[])[0]&&figLike(p.facts[0][1])){const cap=p.big||p.facts[0][0];return `<div class="bign"><b>${esc(p.facts[0][1])}</b><span>${esc(cap)}</span></div>${mkSame(cap,p.hook)?'':`<p class="pl mkh">${mkLead(p)}</p>`}`}
  return `<p class="pl">${mkLead(p)}</p>${fig}`}
 function mkWander(p){const I=wItems(p).slice(0,3);if(!I.length)return '';
  return `<div class="wan" role="group" aria-label="Wander from here"><span class="wlb">${ic('wander')}<span>Wander</span></span>${I.map(n=>`<button class="wch" data-wk="${esc(n.k)}" style="${vars(wTop(n))}"><span>${esc(wLabel(n))}</span></button>`).join('')}</div>`}

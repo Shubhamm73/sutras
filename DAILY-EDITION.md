@@ -586,6 +586,9 @@ each Expert table against rl.x and xp and take out any figure the words already 
 - Say it once (SAYONCE_FROM, from 22 Dec, DATA-SPEC 3.26): hook, stl, see, take, why and b's first sentence each do their
   own job (the hook a surprise or a question, stl the story frame, see what the picture shows, take what it changes for
   you, why why it matters, b the point). No two share half their content words; the checker names the pair.
+- A picture adds to the text (PICSAY_FROM, from 23 Dec, DATA-SPEC 3.26): a lesson's or timeless card's steps or quad
+  items are short labels of their own that show the idea's shape (an order, a contrast, a cycle), never b's sentences cut
+  short. Three quarters or more of them repeating b refuses the day; the checker names them.
 - Words to explain (DATA-SPEC 3.26): gloss each new hard term once on its card. data/terms.json keeps every term ever
   glossed, and the app explains it in every later story, so a term glossed before needs no gloss again. Write a term that
   names a concept with a capital ("Liquidity trap", "Arbitrage"); a lowercase gloss of a story's own phrase stays on its card.

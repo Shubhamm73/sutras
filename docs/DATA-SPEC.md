@@ -741,6 +741,12 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
   lesson or timeless card, no two of `hook`, `stl`, `see`, `take`, `why` and `b`'s first sentence share half or more of
   their content words (with at least 4 in the shorter). Each line has its own job: the hook is the surprise or the question,
   `stl` the story frame, `see` what the picture shows, `take` what it changes for you, `why` why it matters, `b` the point.
+- **A picture adds to the text (`PICSAY_FROM`, from 23 Dec, checked: check_pic_says; QUALITY-RULES 16):** on a lesson or
+  timeless card whose `v.k` is `steps` or `quad`, fewer than three quarters of `v.items` may repeat a sentence of `b` (an
+  item repeats one when 60% or more of its content words, at least 3, are in that sentence; the rule needs at least 3 such
+  items to refuse). The picture gives the idea's shape in its own labels; `b` explains it. The app shows a photo (`ph`) on
+  a soft box in the card's colour and fades it in once it has loaded; a photo that fails to load is removed, so a card
+  shows a real photo or none (24yr-photos.js, 99z-look.css).
 - **`you` only where it is real (`YOU_REAL_FROM`, from 22 Dec, his yes of 21 Dec):** "Why this matters to you" is optional on
   news and markets cards. A grim story carries none (a loss of life is not a price or a bill). No two `you` lines of a day
   share a three-word run with two content words (such as "prices in India"). Every `you` still meets YOU_FROM's rules.
@@ -772,7 +778,10 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
 - **Harder where he is ready (src/js/24zv-recall.js):** a question shows its choices only after "Think first, then show the
   choices" when he knows the topic (4 or more right answers in it, 80% or more right) or when the card is a review; a review
   (an idea missed, or seen 1, 3, 7 or 21 days ago) comes back as a fresh question to answer from memory, labelled "Back again ·
-  from memory", not as the card he already answered. Needs no new field in a day file.
+  from memory", not as the card he already answered. A post in a topic he knows also opens at Simple, the gist, when his
+  default is Standard and he hasn't picked a level for it (Expert for the topic still wins). Each return asks in another way:
+  the first as the question again, later ones (and ideas only seen) as "In one line, what is the idea of ...?" with Show me giving
+  the card's `take`. Needs no new field in a day file.
 - **Reading speed, not seconds:** each topic's weight compares the time spent on a post with the time it needs (its
   words at about 250 a minute), so a long post read in full counts the same as a short one (`ex`, `dx` in dr_prof).
 - **Was this worth it? (src/js/24zy-worth.js, his default 6):** at the end of about one story in five (a fixed pick by
@@ -803,8 +812,24 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
   DR Inter. Black stays black; light mode is warm white (`--box`, `--ln1`, `--ln2`, `--ink`, `--mut`).
 - **Less on a card:** no topic avatar and no coloured topic label (the kind line is small grey capitals); Read is the one
   filled button, with Mark read and the heart beside it; Save and Share live on the story page; ⋯ stays.
-- **The story page:** no tone pill and no part count; the part tabs share one quiet style, the current one filled; Mark read,
+- **The story page:** no tone pill and no part count; the part tabs share one quiet style, the current one in the text's own colour over a saffron bar; Mark read,
   Like, Save, Note and Share sit under the text, after the story (`.dfoot`, src/js/24zzz-look.js), not above it.
+- **The whole app in the one accent (the final sweep, 22 Dec):** the boxes between posts (the meme, Wait, what?, Back again,
+  the bridge) sit on the page's own black or white with a saffron label; Both sides is drawn like the posts around it, with
+  its two sides weighted the same (no green for one and red for the other); Make a call and One thing sit on the quiet box;
+  a key word in the text has a soft saffron underlay (none on a grim story), a figure is bold in the text's own colour, and a
+  word to tap for its meaning has a dotted saffron line (markets keep green and red for up and down). The old link blue
+  (`--xb`) points at `--sf`, and a saffron fill carries `--sfk` text, never white. The yellow of good-news stories, his
+  highlights, his mix and Wait, what?'s buttons, search's yellow and mint marks (a searched word saffron, a related word a
+  softer saffron), search's clear button and tab line, and Install app in the side menu follow the same accent.
+- **Say it once on the big number:** when the big number's caption and the hook under it share half or more of the shorter
+  one's content words (at least 4), the card shows the caption only (mkSame in src/js/24ym-mockup.js).
+- **One thing's drawing:** `one.v` when the edition gives one, else the chart of the story it explains when the small
+  picture can draw it, else `one.see` beside the topic's sign, so the drawing shows the idea and never only its title
+  (src/js/24yv-stories.js). Give `one.v` (steps or quad) for the best picture.
+- **The boxes keep their places after the plan:** the plan (3.27) moves posts, so the meme (after post 2), Wait, what? (after
+  post 4) and Back again (after post 7) are placed again in the new order (planAnchors in src/js/24yyz-plan.js); none lands
+  above the first post.
 - src/css/99z-look.css is the last word on colour and type for these; it never changes column widths (30y-wide.css) or how
   inline words look (99x-guards.css).
 

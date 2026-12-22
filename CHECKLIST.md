@@ -453,7 +453,7 @@ Three rules loosened at his yes (21 Dec, 10:15 PM IST, "Loosen all three"): YOU_
   idea twice, lessons in Today from at most 3 topics, the best "aha" last; every section still appears every day.
 - [x] G12a. It learns him: reading time is measured against the time a post needs (long reading on a hard card is not
   taken as interest), and "Was this worth it?" on 1 story in 5 tunes his topics.
-- [x] G12b. Harder where he is ready: on topics he knows, questions show their choices only after he has thought; missed
+- [x] G12b. Harder where he is ready: on topics he knows, questions show their choices only after he has thought and posts open at Simple (shorter); missed
   and seen ideas come back at 1, 3, 7 and 21 days as a fresh question from memory (24zv-recall.js). Live 22 Dec.
 - [x] G13. A peak and a good ending: the finish shows the 3 things learned and tomorrow's question, and something worth
   going on with after it (his "hook me all day", with no endless feed).
@@ -469,9 +469,14 @@ Three rules loosened at his yes (21 Dec, 10:15 PM IST, "Loosen all three"): YOU_
   the rest, one box level, warm white in light mode (src/css/99z-look.css, DATA-SPEC 3.28). Live 22 Dec.
 - [x] G19a. Screen by screen, first pass: For you's cards, the story page, the stories row, One thing, the tabs and switches,
   the day's end. Live 22 Dec.
-- [ ] G19b. Screen by screen, still to do: Explore looked at on its own against the mockup (Lessons and You have the new
-  tokens, and You's overview is calmer, live 22 Dec), and his look on his own S23 and Mac.
+- [x] G19b. Screen by screen: Explore with one accent for every shelf and the serif title; Lessons and You in the new tokens and
+  You's overview calmer; then a final sweep of every screen in dark and light at phone, tablet and laptop, which put the boxes
+  between posts, Both sides, Make a call, search, the story's marked words, the part tabs and the welcome screen in the one
+  accent, kept the meme and Wait, what? from landing above the first post, and made the big number say it once. Live 22 Dec.
+- [ ] G19c. His own look on his S23 and Mac (only he can do this one).
 - [x] G20a. Tone that fits: no count-up or leading table on a grim story (done with G7).
-- [ ] G20b. Pictures that fit: real photos or none, drawings shaped like the idea. Not started.
+- [x] G20b. Pictures that fit: real photos or none, drawings shaped like the idea. A photo waits on a soft box and fades in, a
+  failed one is removed; One thing draws its own chart, the story's, or its see line, never only its title; from 23 Dec a
+  lesson picture that is b's sentences cut short refuses the day (PICSAY_FROM). Published days keep their pictures. Live 22 Dec.
 - [x] G21. Less on screen: no tone pill or part count, no topic avatar or coloured label on cards, Save and Share on the story
   page, the story's buttons under its text. Live 22 Dec.

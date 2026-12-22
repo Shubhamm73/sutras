@@ -57,5 +57,10 @@ function planList(list){const end=list.findIndex(p=>CY.has(p.id)),n=end<0?list.l
 {const _c=compose;compose=function(){const r=_c.apply(this,arguments);
  if(!r||state.f!=='all'||(typeof FF!='undefined'&&FF!=='all')||!Array.isArray(r.list))return r;
  planList(r.list);if(typeof paceList=='function')paceList(r.list);if(typeof quoteApart=='function')quoteApart(r.list);
- if(typeof assignFeedLooks=='function')assignFeedLooks(r.list);return r}}
+ if(typeof assignFeedLooks=='function')assignFeedLooks(r.list);planAnchors(r.list);return r}}
+/* the boxes between posts were placed by position before the plan moved the posts: put each back at its place in the new
+   order (the meme after post 2, Wait, what? after post 4, Back again after post 7), so none lands above the first post */
+function planAnchors(L){const re=(M,at)=>{if(!M)return;const v=Object.values(M)[0];for(const k of Object.keys(M))delete M[k];const p=L[at]||L[L.length-1];if(v&&p)M[p.id]=v};
+ if(typeof MMH!='undefined')re(MMH.at,2);
+ if(typeof HM!='undefined'){re(HM.wowAt,4);if(HM.backAt){if(L[7])HM.backAt=L[7].id;else{HM.back=null;HM.backAt=null}}}}
 globalThis.DR_PLAN={run:planRun,effort:plEffort,first:plFirstScore,aha:plAhaScore};

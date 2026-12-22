@@ -129,7 +129,8 @@ Where things live
   posts (tomorrow's question first, What you learned today, Go deeper) is src/js/24zz-day-end.js with src/css/30zz-day-end.css.
   Your path (Money first, dr_path; 24yyy-path.js, 30zx-path.css), You wrote this (24yyw-wrote.js, a box in FT_SLOT after post 3)
   and the growth line on You (24yyx-growth.js, with 30zw-wrote.css) run before the plan, which places the path's step.
-  Recall first on known topics and reviews (24zv-recall.js) wraps guessHTML.
+  Recall first on known topics and reviews (24zv-recall.js) wraps guessHTML. A lesson picture that adds to the text, never b's
+  sentences cut short: check_day.py check_pic_says (PICSAY_FROM); a photo waits on a soft box and fades in (24yr-photos.js).
 - The calm new look (his yes on the mockup, 22 Dec; DATA-SPEC 3.28): src/css/99z-look.css, the last word on colour and type for
   cards, the story page and the end of the day (one saffron accent, --sf; hooks in the phone's own serif, --srf); src/js/24zzz-look.js moves the
   story's buttons under the text. A new card part takes its colours from the --sf, --ink, --mut, --box and --ln tokens there.
@@ -184,7 +185,7 @@ Where things live
 
 New rules and their start dates
 - A rule that makes days stricter starts on a date: a constant in scripts/check_day.py (DEEP, SOFT_FROM,
-  LISTEN_FROM, BRIEF_LESSONS_FROM, SNAP_FROM, XCHECK_FROM, INSIGHT_FROM, GATE_FROM, PICTURE_FROM, GO_FROM, TIMELESS_FROM, RL_FROM, WOW_FROM, LOOKS_FROM, BIG_FROM, LEVELS_FROM, MEMES_FROM, SCI_FROM, PHOTO_FROM, XP_ALL_FROM, SIGNAL_FROM, QUALITY_FROM, ONCE_FROM, TODAY_FROM, WISTODAY_FROM, HOOK_FROM, PIC_ALL_FROM, GUESS_FROM, MKT_FROM, ONE_FROM, STORIES_FROM, STORYPIC_FROM, FU_FROM, GLOSS_FROM, CALL_FROM, YOU_FROM, FRAMES_FROM, ONE_STORY_FROM, EN_FROM, BRIEF_EN_FROM, PLAIN_FROM, XPONE_FROM, YOU_REAL_FROM, SIGNAL_REAL_FROM, SAYONCE_FROM) that the check compares with the day's
+  LISTEN_FROM, BRIEF_LESSONS_FROM, SNAP_FROM, XCHECK_FROM, INSIGHT_FROM, GATE_FROM, PICTURE_FROM, GO_FROM, TIMELESS_FROM, RL_FROM, WOW_FROM, LOOKS_FROM, BIG_FROM, LEVELS_FROM, MEMES_FROM, SCI_FROM, PHOTO_FROM, XP_ALL_FROM, SIGNAL_FROM, QUALITY_FROM, ONCE_FROM, TODAY_FROM, WISTODAY_FROM, HOOK_FROM, PIC_ALL_FROM, GUESS_FROM, MKT_FROM, ONE_FROM, STORIES_FROM, STORYPIC_FROM, FU_FROM, GLOSS_FROM, CALL_FROM, YOU_FROM, FRAMES_FROM, ONE_STORY_FROM, EN_FROM, BRIEF_EN_FROM, PLAIN_FROM, XPONE_FROM, YOU_REAL_FROM, SIGNAL_REAL_FROM, SAYONCE_FROM, PICSAY_FROM) that the check compares with the day's
   date, and the same date in the rules files ("from 18 Dec"). Published days were made before the rule, so
   without a start date they would all fail check_day.py --all, and Checks on main would go red. Set the start to
   the first day not yet published (normally tomorrow in India, or today if today's edition is not out yet), never
