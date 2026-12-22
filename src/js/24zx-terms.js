@@ -18,9 +18,13 @@ function termsLoad(){if(TERMP)return TERMP;
    words and each run of up to TW words is looked up in the dictionary, longest first. */
 let TW=1;const WRD=/[\p{L}\p{N}][\p{L}\p{N}'’.\-]*[\p{L}\p{N}]|[\p{L}\p{N}]/gu;
 function termsIx(M){let w=1;for(const k of M.keys()){if(k.length<3&&!/\d/.test(k))continue;const n=k.split(' ').length;if(n>w)w=n}TW=Math.min(w,6);return M}
+const ABBR=/^(?=.*\p{Lu}.*\p{Lu})[^\p{Ll}]+$/u;
 function findTerm(s,M,used){WRD.lastIndex=0;const tk=[];let m;while((m=WRD.exec(s)))tk.push([m.index,m.index+m[0].length]);
  for(let i=0;i<tk.length;i++)for(let L=Math.min(TW,tk.length-i);L>=1;L--){const a=tk[i][0],e=tk[i+L-1][1];const w=s.slice(a,e);
   const k=wsKey(w).replace(/\s+/g,' ');if(k.length<3&&!/\d/.test(k))continue;if(!M.has(k)||used.has(k)||wseen[k])continue;
+  /* a term written in capitals (TIPS, FDI, DNA) is an abbreviation: it matches only when the text writes it in capitals too, so
+     the everyday word "tips" is never underlined as the bond (22 Dec, seen live on the worm story's Expert part) */
+  if(ABBR.test(M.get(k)[0])&&w!==w.toUpperCase())continue;
   if(L>1&&/[^\s\p{L}\p{N}'’.\-]/u.test(w))continue;return{i:a,w,k}}
  return null}
 const TSKIP='mark,a,button,h1,h2,h3,h4,h5,b.nm,code,summary,.lvb,.prog,.srcs,.tone,.xpsrc,.sigs,small';

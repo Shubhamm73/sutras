@@ -736,7 +736,7 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
   stays on that card. So a writer gives a gloss term that names a concept a capital ("Liquidity trap"). import_day.py rebuilds it after every import, correction and redo; `python3 scripts/terms.py --check` fails
   when it is out of date. On a story's page (src/js/24zx-terms.js) the first use of a term with `a` 1 is underlined in the
   text, the parts, the quiz's question, tables and the Expert layer, never in a button, link, heading or number, at most 3
-  a paragraph, found by looking up runs of up to 6 words, in slices of about 6 ms while the browser is idle; the card's own `gloss` is underlined there too. A tap opens the word note (24yx-words.js). A word he has
+  a paragraph, found by looking up runs of up to 6 words, in slices of about 6 ms while the browser is idle; the card's own `gloss` is underlined there too. A term written in capitals (TIPS, FDI, DNA) is an abbreviation and is underlined only where the text writes it in capitals too, so the everyday word "tips" never opens the bond's note. A tap opens the word note (24yx-words.js). A word he has
   opened once (`dr_wseen`) is never underlined again; a starred term he knows keeps its weight but loses the line (`ky-kn`).
   So a writer glosses each new term once, on its first card, and it is explained in every later story.
 - **Say it once (`SAYONCE_FROM`, from 22 Dec, checked: check_say_once; QUALITY-RULES 16):** on a news, markets, world,
