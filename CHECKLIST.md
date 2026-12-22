@@ -454,9 +454,10 @@ Three rules loosened at his yes (21 Dec, 10:15 PM IST, "Loosen all three"): YOU_
 **C. The feed that thinks (his item 7 and "a real algorithm")**
 - [x] G11. One planner for For you in place of the six ordering layers: a light surprise first, easy and heavy in turn, no
   idea twice, lessons in Today from at most 3 topics, the best "aha" last; every section still appears every day.
-- [x] G12. It learns him: topics he knows get shorter and harder questions; missed ideas come back in a new form at 1, 3, 7
-  and 21 days; "Was this worth it?" on 1 card in 5 tunes it; long reading on a hard card is not taken as interest
-  (time is measured against the time a post needs).
+- [x] G12a. It learns him: reading time is measured against the time a post needs (long reading on a hard card is not
+  taken as interest), and "Was this worth it?" on 1 story in 5 tunes his topics.
+- [ ] G12b. Harder where he is ready: on topics he knows, questions show their choices only after he has thought; missed
+  and seen ideas come back at 1, 3, 7 and 21 days as a fresh question from memory (24zv-recall.js). Built 22 Dec, in the checks.
 - [x] G13. A peak and a good ending: the finish shows the 3 things learned and tomorrow's question, and something worth
   going on with after it (his "hook me all day", with no endless feed).
 

@@ -769,6 +769,10 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
   (3.4) run again after it and normally find nothing to move. Lessons in Today come from at most 3 topics (his default 2,
   22 Dec): the `today` rule already gives 4 lessons, one money, one science, one mind and the Wisdom or verse card, and
   every topic stays in Lessons and Explore every day (his rule of 13 Dec).
+- **Harder where he is ready (src/js/24zv-recall.js):** a question shows its choices only after "Think first, then show the
+  choices" when he knows the topic (4 or more right answers in it, 80% or more right) or when the card is a review; a review
+  (an idea missed, or seen 1, 3, 7 or 21 days ago) comes back as a fresh question to answer from memory, labelled "Back again ·
+  from memory", not as the card he already answered. Needs no new field in a day file.
 - **Reading speed, not seconds:** each topic's weight compares the time spent on a post with the time it needs (its
   words at about 250 a minute), so a long post read in full counts the same as a short one (`ex`, `dx` in dr_prof).
 - **Was this worth it? (src/js/24zy-worth.js, his default 6):** at the end of about one story in five (a fixed pick by
