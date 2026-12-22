@@ -67,3 +67,9 @@ html:not(.lt) .dp .prog button.on,html:not(.lt) .dp .prog button[aria-current="t
 .side .it.inst{color:var(--sf)}
 html.lt body .onec{background:var(--box);border-color:var(--ln2)}
 html.lt body .msth img,html.lt body .mstic{border-color:#fff}
+
+/* You (G19b): the counts in the serif, quiet boxes, and no second empty headline under the overview, which already says it */
+.ycard{background:var(--box);border-color:var(--ln2)}
+.ycard b{font-family:var(--srf);font-weight:500;font-size:26px}
+.ysec h4{color:var(--mut)}
+.feedin>section.you:has(.yund)~.empty{display:none}
