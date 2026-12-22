@@ -34,7 +34,9 @@ function msReorder(){const row=fin.querySelector('.mstor');if(!row||!MS.list.len
  requestAnimationFrame(()=>moves.forEach(b=>{b.style.transition='transform .34s cubic-bezier(.2,.8,.2,1)';b.style.transform='';b.addEventListener('transitionend',function t(){b.style.transition='';b.removeEventListener('transitionend',t)})}))}
 function oneCardHTML(){const o=state.data&&state.data.one;if(!o||!o.t||!o.b)return '';
  const q=byKey[o.from]||null;
- const fig=(()=>{try{return typeof artT=='function'?artT({s:'line',k:'lesson',see:o.see||o.t,v:o.v||{},sh:o.t,subj:'Today’s idea',id:'one:'+(state.data.date||''),cap:o.t},o.t):''}catch(e){return ''}})();
+ /* the drawing: the edition's own, else the chart of the story it explains, so it shows the idea, never only its title */
+ const ov=o.v&&o.v.k?o.v:(q&&q.v&&q.v.k?q.v:{});
+ const fig=(()=>{try{return typeof artT=='function'?artT({s:'line',k:'lesson',see:o.see||o.t,v:ov,sh:o.t,subj:'Today’s idea',id:'one:'+(state.data.date||''),cap:o.t},o.t):''}catch(e){return ''}})();
  return `<section class="onec" aria-label="One thing to understand today"><div class="onehd">${aic('spark')}<span>One thing to understand today</span></div><h3>${esc(o.t)}</h3>${fig?`<div class="onefig">${fig}</div>`:''}<p>${hl(o.b)}</p>${q?`<button type="button" class="onego" data-hopen="${esc(q.id)}">Read the story ›</button>`:''}</section>`}
 
 const mstov=document.createElement('div');mstov.className='mstov';mstov.hidden=true;mstov.setAttribute('role','dialog');mstov.setAttribute('aria-modal','true');mstov.setAttribute('aria-label','Morning stories');document.body.appendChild(mstov);

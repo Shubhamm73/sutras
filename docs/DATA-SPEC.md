@@ -814,6 +814,19 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
   filled button, with Mark read and the heart beside it; Save and Share live on the story page; ⋯ stays.
 - **The story page:** no tone pill and no part count; the part tabs share one quiet style, the current one filled; Mark read,
   Like, Save, Note and Share sit under the text, after the story (`.dfoot`, src/js/24zzz-look.js), not above it.
+- **The whole app in the one accent (the final sweep, 22 Dec):** the boxes between posts (the meme, Wait, what?, Back again,
+  the bridge) sit on the page's own black or white with a saffron label; Both sides is drawn like the posts around it, with
+  its two sides weighted the same (no green for one and red for the other); Make a call and One thing sit on the quiet box;
+  a key word in the text has a soft saffron underlay (none on a grim story), a figure is bold in the text's own colour, and a
+  word to tap for its meaning has a dotted saffron line (markets keep green and red for up and down). The old link blue
+  (`--xb`) points at `--sf`, and a saffron fill carries `--sfk` text, never white.
+- **Say it once on the big number:** when the big number's caption and the hook under it share half or more of the shorter
+  one's content words (at least 4), the card shows the caption only (mkSame in src/js/24ym-mockup.js).
+- **One thing's drawing:** `one.v` when the edition gives one, else the chart of the story it explains, so the drawing shows
+  the idea and never only its title (src/js/24yv-stories.js).
+- **The boxes keep their places after the plan:** the plan (3.27) moves posts, so the meme (after post 2), Wait, what? (after
+  post 4) and Back again (after post 7) are placed again in the new order (planAnchors in src/js/24yyz-plan.js); none lands
+  above the first post.
 - src/css/99z-look.css is the last word on colour and type for these; it never changes column widths (30y-wide.css) or how
   inline words look (99x-guards.css).
 

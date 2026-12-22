@@ -89,3 +89,50 @@ html.lt body .msth img,html.lt body .mstic{border-color:#fff}
 .phf img{opacity:0;transition:opacity .3s ease}
 .phf img.ok{opacity:1}
 @media (prefers-reduced-motion:reduce){.phf img{transition:none}}
+
+/* The sweep (22 Dec): the boxes between posts take the one accent too. The meme box was blue, Wait, what? yellow, each on a
+   tinted gradient, and One thing's drawing and the Expert pill kept the old blue; now each box sits on the page's own
+   black (or white) with a saffron label, like the posts around it. */
+.feedin :is(.wowc,.memc,.bkc,.brc),html.lt body .feedin :is(.wowc,.memc,.bkc,.brc){background:transparent}
+.feedin :is(.wowc .wtg,.memc .mtg,.btg,.brt),html.lt body .feedin :is(.wowc .wtg,.memc .mtg,.btg,.brt){color:var(--sf)}
+.onec,html.lt body .onec{--ac:var(--sf)}
+.bxp summary svg,html.lt body .bxp summary svg{color:var(--sf)}
+/* Both sides: drawn like the posts around it (no avatar, the small grey label, the question in the serif), and its two
+   sides weigh the same (no green for one and red for the other, which reads as right and wrong); Make a call on the quiet
+   box with the one accent */
+.mkbs{--ac:var(--sf)!important;border-bottom-color:var(--ln1)}
+.mkbs>.av{display:none}
+.mkbs .ph1.mkm{color:var(--mut);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.mkbs .ph1.mkm b{color:var(--mut);font-weight:600}
+.mkbq{font-family:var(--srf);font-weight:500;font-size:20px;line-height:1.3;color:var(--ink)}
+.mksd .y h5,.mksd .n h5{color:var(--ink)}
+.mksd>div{border-color:var(--ln2)}
+@media (max-width:559px){.mksd>div{background:var(--box)}.mksd .y{border-left-color:var(--sf)}.mksd .n{border-left-color:var(--mut)}}
+.mkbs .mkbft .bsr.mkbr{border-color:color-mix(in srgb,var(--sf) 40%,transparent)}
+.mkbs .mkbft .bsr.mkbr b{color:var(--sf)}
+.mkvote button.on{background:var(--sf);border-color:var(--sf);color:var(--sfk)}
+.callc{border-color:var(--ln2);background:var(--box)}
+.callhd{color:var(--sf)}
+.callgo{color:var(--sf)}
+.callbs button.on{background:var(--sf);border-color:var(--sf);color:var(--sfk)}
+html.lt body .mkbs .mkm b,html.lt body .mkbs .ph1.mkm b{color:var(--mut)}
+html.lt body .mkbq,html.lt body .mksd .y h5,html.lt body .mksd .n h5{color:var(--ink)}
+html.lt body .callc{border-color:var(--ln2);background:var(--box)}
+html.lt body :is(.callhd,.callgo){color:var(--sf)}
+html.lt body :is(.callbs button.on,.mkvote button.on){background:var(--sf);border-color:var(--sf);color:var(--sfk)}
+/* One accent inside the text too (the sweep, 22 Dec): each story mood had its own colour for key words and figures (yellow
+   boxes on good news, blue on briefs, purple on lessons, orange on verses, red figures on a grim story). Now a key word (none on a grim story, as before)
+   has a soft saffron underlay, a figure is bold in the text's own colour, and a word with a meaning to tap has a dotted
+   saffron line. Markets keep green and red for up and down. */
+:is(.ar-good,.ar-learn,.ar-brief,.ar-veda,.ar-poem) mark.ky:not(.ky-auto),
+html.lt body :is(.ar-good,.ar-learn,.ar-brief,.ar-veda,.ar-poem) mark.ky:not(.ky-auto){background:linear-gradient(transparent 62%,color-mix(in srgb,var(--sf) 30%,transparent) 62%)!important;color:var(--ink)!important;border:0!important;border-radius:2px;padding:0 1px!important;letter-spacing:normal}
+:is(.ar-good,.ar-learn,.ar-brief,.ar-veda,.ar-grim) .nm,
+html.lt body :is(.ar-good,.ar-learn,.ar-brief,.ar-veda,.ar-grim) .nm{color:var(--ink)!important;background:none!important;border:0!important;padding:0!important;font-weight:800}
+mark.ky.ky-gl,html.lt body mark.ky.ky-gl{text-decoration-color:var(--sf)}
+.fullb svg,html.lt body .fullb svg{color:var(--sf)}
+.fullb,html.lt body .fullb{border-color:var(--ln2)}
+/* the old link and accent blue (--xb, from the X look of 14 Dec) is the one accent now, so every part that took it follows */
+:root{--xb:var(--sf)}
+html.lt:root{--xb:var(--sf)}
+/* on a saffron fill the text is the dark ink saffron takes (--sfk), never white */
+.ffc button.on,.wts.on,html.lt body .ffc button.on,html.lt body .wts.on{color:var(--sfk)}
