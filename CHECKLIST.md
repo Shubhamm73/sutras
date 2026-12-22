@@ -427,11 +427,11 @@ Three rules loosened at his yes (21 Dec, 10:15 PM IST, "Loosen all three"): YOU_
 
 **A. Fix what feels broken**
 - [ ] G1. (his item 1) Alignment: "I knew it", "Not yet" and Challenge a friend no longer take the answer rows' style; the
-  part tabs keep a margin and fade at the edges and light the part being read; numbers and marked words inside sentences
+  part tabs keep a margin and centre and light the part being read (no edge fade: it let text show through the bar); numbers and marked words inside sentences
   can never be pulled out as blocks; a check fails any button whose text isn't centred and any clipped tab row.
 - [ ] G2. (his item 2) Challenge a friend: a clear press, then "Sent" or "Link copied" on the button itself.
-- [ ] G3. (his item 3) Continue reading moves as he reads and disappears once the story is read; a lesson counts as read
-  when its quiz is answered or its last part of teaching is reached (not the links after it).
+- [ ] G3. (his item 3) Continue reading moves as he reads and disappears once the story is read; a story counts as read
+  when its last part of teaching is reached (not the links after it); a lesson's question now comes first, before its text.
 - [ ] G4. (his item 6) Standard by default: saved levels reset to Standard once on every device; Expert, once chosen for a
   topic, stays on for that topic only.
 - [ ] G5. (his "the current tab is lagging") Lag on the story page and Lessons: no full restyle on every flick, the tab row
@@ -453,7 +453,8 @@ Three rules loosened at his yes (21 Dec, 10:15 PM IST, "Loosen all three"): YOU_
 - [ ] G11. One planner for For you in place of the six ordering layers: a light surprise first, easy and heavy in turn, no
   idea twice, lessons in Today from at most 3 topics, the best "aha" last; every section still appears every day.
 - [ ] G12. It learns him: topics he knows get shorter and harder questions; missed ideas come back in a new form at 1, 3, 7
-  and 21 days; "Was this worth it?" on 1 card in 5 tunes it; long reading on a hard card is not taken as interest.
+  and 21 days; "Was this worth it?" on 1 card in 5 tunes it; long reading on a hard card is not taken as interest
+  (time is measured against the time a post needs).
 - [ ] G13. A peak and a good ending: the finish shows the 3 things learned and tomorrow's question, and something worth
   going on with after it (his "hook me all day", with no endless feed).
 

@@ -123,6 +123,9 @@ Where things live
   that follow reading (partPick in 20-full-page.js); and src/css/99x-guards.css, the last word on inline numbers and marked
   words (b.nm, mark.ky, span.iq), the quiz's small pills and Challenge a friend: never style b, span or button by a parent
   alone in a way that turns words inside a sentence into blocks (22 Dec: ".tvr b{display:flex}" stopped the edition).
+- The day's plan and Was this worth it? (DATA-SPEC 3.27, G11 and G12): src/js/24yyz-plan.js orders Today once per app open
+  (light first post, effort up and down, the best lesson last; runs before 24yz-top); src/js/24zy-worth.js with
+  src/css/30zy-worth.css asks at the end of 1 story in 5; weight() in 12-overlays measures time against the time a post needs.
 - What visitors are served (DATA-SPEC 3.24): tools/publish.mjs makes dist/ with only the app's files, minified; the Worker
   in wrangler.jsonc serves it, deployed by .github/workflows/deploy.yml ("Deploy to Cloudflare"; idle until the Cloudflare
   secrets exist). A new file the app fetches at run time must be added to FILES or FOLDERS in tools/publish.mjs, or the

@@ -758,6 +758,24 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
   changes, and fade on the edge that hides more (20-full-page.js `partPick`). A grim or tense story's big number never counts
   up, and a grim story never gets the big-number look.
 
+### 3.27 The day's plan, reading speed and "Was this worth it?" (the 22 Dec round, G11 and G12; app only)
+- **The day's plan (src/js/24yyz-plan.js, after every For you wrapper but the top and the newcomer's):** Today's posts
+  still come from the edition's `today` list; the app decides their order once per app open and keeps it while the app
+  is open, so a post he reads leaves and the rest stay put. The first post is light and has a picture where one fits (a
+  hopeful or calm story, a lesson whose hook is a question; never markets or a grim story); after two hard posts or a
+  grim one comes a light one; the same kind or topic never sits twice in a row when another fits; what he reads most
+  comes earlier; and the lesson or timeless idea with the most to answer (a quiz or Guess first, a question hook) closes
+  the day's run, so the day ends on its best "aha". Reviews and older cards stay after the run. Pacing and the quote rule
+  (3.4) run again after it and normally find nothing to move. Lessons in Today come from at most 3 topics (his default 2,
+  22 Dec): the `today` rule already gives 4 lessons, one money, one science, one mind and the Wisdom or verse card, and
+  every topic stays in Lessons and Explore every day (his rule of 13 Dec).
+- **Reading speed, not seconds:** each topic's weight compares the time spent on a post with the time it needs (its
+  words at about 250 a minute), so a long post read in full counts the same as a short one (`ex`, `dx` in dr_prof).
+- **Was this worth it? (src/js/24zy-worth.js, his default 6):** at the end of about one story in five (a fixed pick by
+  the post's id; never a review, a timeless card from the library or a meme) one quiet line asks "Was this worth your
+  time?" with Yes and Not really. The answer stays on the device (`dr_worth`, the topic's `wy` and `wn`) and moves the
+  topic's weight a little; the line turns into a thank-you and never comes back for that post. No pop-up, no reminder.
+
 ## 4. Fields by kind
 
 **News and markets**: `big` (news, from 20 Dec, required on every news card with `facts`: 40 to 120 characters, no digits, one plain sentence on what the first fact's figure counts, such as "The Senate's vote to override the veto, with only one senator on the president's side"; For you shows it under the figure when it draws the card's number big; never a 4-word run from `t` or `hook`), `when`, `hook` <110, `b` <380, `why` <260, `facts` (≤3 pairs, label ≤14, value ≤12),
