@@ -76,3 +76,9 @@ html.lt body .msth img,html.lt body .mstic{border-color:#fff}
 .ycard b{font-family:var(--srf);font-weight:500;font-size:26px}
 .ysec h4{color:var(--mut)}
 .feedin>section.you:has(.yund)~.empty{display:none}
+
+/* Explore (G19b): one accent for every shelf's mark instead of a colour each, quiet tiles, the title in the serif */
+.xp h3{font-family:var(--srf);font-weight:500;font-size:26px;letter-spacing:-.01em}
+.xt{--ac:var(--sf)!important;border-color:var(--ln2);background:var(--box)}
+.xp .xgh{color:var(--mut)}
+.xrh .lk.wlk{--ac:var(--sf)!important}
