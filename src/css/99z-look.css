@@ -49,3 +49,19 @@ html:not(.lt) .dp .prog button.on,html:not(.lt) .dp .prog button[aria-current="t
 /* the story's buttons under the text (24zzz-look.js) */
 .dp .dfoot{margin:18px 18px 0;padding-top:14px;border-top:1px solid var(--ln1)}
 .dp .dfoot .acts.dacts{margin:0;flex-wrap:wrap;gap:6px}
+
+/* the rest of For you and the tabs in the same accent (G19): the stories row, One thing, the tab lines and the switches */
+.mstb:not(.seen) .msth{background:var(--sf)}
+.mstic,html.lt body .mstic{background:var(--box);color:var(--ink)}
+.mstb.seen .mstic,html.lt body .mstb.seen .mstic{background:var(--box);color:var(--mut)}
+.onec{border-color:var(--ln2);background:var(--box)}
+.onehd{color:var(--sf)}
+.onego{border-color:var(--sf);color:var(--sf)}
+.drech b,.eodc>small{color:var(--sf)}
+.ytabs button.on::after,.htabs .hln{background:var(--sf)}
+.tg2.on,html.lt body .tg2.on{background:var(--sf)}
+.lmeta small{color:var(--sf)}
+.lstrip b,.lmb{background:var(--sf)}
+.side .it.inst{color:var(--sf)}
+html.lt body .onec{background:var(--box);border-color:var(--ln2)}
+html.lt body .msth img,html.lt body .mstic{border-color:#fff}
