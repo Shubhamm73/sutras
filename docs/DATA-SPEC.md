@@ -798,8 +798,9 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
 ### 3.28 The calm new look (his yes on the Sutras new look mockup, 22 Dec 10:45 AM IST; G18 to G21; app only)
 - **One accent, two typefaces:** warm saffron (`--sf`, #F4A340 on black, #A5560A on light, both 4.5:1 or better) is the only
   accent on cards, the story page and the end of the day, and it marks only what can be tapped or his own progress (Read, the
-  path's bar, the dictionary's dotted line). Each hook, story headline and quote is set in DR Newsreader (a book serif);
-  everything else in DR Inter. Black stays black; light mode is warm white (`--box`, `--ln1`, `--ln2`, `--ink`, `--mut`).
+  path's bar, the dictionary's dotted line). Each hook, story headline and quote is set in the phone's own book serif
+  (Georgia, Noto Serif; the variable DR Newsreader made a story open 40 to 50 ms slower on a slowed phone); everything else in
+  DR Inter. Black stays black; light mode is warm white (`--box`, `--ln1`, `--ln2`, `--ink`, `--mut`).
 - **Less on a card:** no topic avatar and no coloured topic label (the kind line is small grey capitals); Read is the one
   filled button, with Mark read and the heart beside it; Save and Share live on the story page; ⋯ stays.
 - **The story page:** no tone pill and no part count; the part tabs share one quiet style, the current one filled; Mark read,

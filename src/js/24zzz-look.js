@@ -8,5 +8,3 @@
  const blk=h.slice(a,c),rest=h.slice(0,a)+h.slice(c),d=rest.lastIndexOf('<div class="dend">');if(d<0)return h;
  return rest.slice(0,d)+`<div class="dfoot">${blk}</div>`+rest.slice(d)}}
 globalThis.DR_LOOK={foot:()=>!!dp.querySelector('.dfoot .dacts')};
-/* the book serif is fetched and readied while the app is idle, so the first story's headline doesn't wait for it */
-idle(()=>{try{document.fonts&&document.fonts.load('500 26px "DR Newsreader"')}catch(e){}});

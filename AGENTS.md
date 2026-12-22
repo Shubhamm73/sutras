@@ -131,7 +131,7 @@ Where things live
   and the growth line on You (24yyx-growth.js, with 30zw-wrote.css) run before the plan, which places the path's step.
   Recall first on known topics and reviews (24zv-recall.js) wraps guessHTML.
 - The calm new look (his yes on the mockup, 22 Dec; DATA-SPEC 3.28): src/css/99z-look.css, the last word on colour and type for
-  cards, the story page and the end of the day (one saffron accent, --sf; DR Newsreader hooks); src/js/24zzz-look.js moves the
+  cards, the story page and the end of the day (one saffron accent, --sf; hooks in the phone's own serif, --srf); src/js/24zzz-look.js moves the
   story's buttons under the text. A new card part takes its colours from the --sf, --ink, --mut, --box and --ln tokens there.
 - What visitors are served (DATA-SPEC 3.24): tools/publish.mjs makes dist/ with only the app's files, minified; the Worker
   in wrangler.jsonc serves it, deployed by .github/workflows/deploy.yml ("Deploy to Cloudflare"; idle until the Cloudflare
