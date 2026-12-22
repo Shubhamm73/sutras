@@ -22,9 +22,6 @@ b.nm,mark.ky,span.iq{display:inline!important;float:none!important}
 .chgo.done svg:not(.chk){display:none}
 @media (prefers-reduced-motion:reduce){.chgo:active,.gfk button:active{scale:none}}
 .prog{padding-inline:4px;scroll-padding-inline:24px}
-.prog.fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px);mask-image:linear-gradient(90deg,transparent,#000 28px)}
-.prog.fr{-webkit-mask-image:linear-gradient(270deg,transparent,#000 28px);mask-image:linear-gradient(270deg,transparent,#000 28px)}
-.prog.fl.fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
 /* words from the one dictionary (24zx-terms.js): a light dotted line in the text's own colour and weight; a word already
    opened keeps its look but loses the line */
 mark.ky.ky-auto{color:inherit!important;font-weight:inherit!important;background:none!important;border:0!important;padding:0!important;border-radius:0!important;
