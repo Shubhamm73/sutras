@@ -23,6 +23,11 @@ for (const f of [...FILES, ...FOLDERS]) if (!existsSync(join(root, f))) fail('mi
 rmSync(out, {recursive: true, force: true}); mkdirSync(out, {recursive: true});
 for (const f of FILES) cpSync(join(root, f), join(out, f));
 for (const d of FOLDERS) cpSync(join(root, d), join(out, d), {recursive: true});
+/* the app uses two type families since the minimal look (G24, 22 Dec): Inter and the Devanagari face. The other fonts stay in
+   fonts/ for scripts/og_image.py (the shared link's picture) but are not served */
+const UNSERVED_FONTS = ['anybody-latin', 'bricolage-latin', 'caveat-latin', 'cormorant-italic-latin', 'cormorant-italic-latin-ext',
+  'fraunces-latin', 'fraunces-italic-latin', 'newsreader-latin', 'space-grotesk-latin'];
+for (const f of UNSERVED_FONTS) rmSync(join(out, 'fonts', f + '.woff2'), {force: true});
 
 /* fresh copies of the page, the worker and the day files on every visit, as GitHub Pages gave them (max 10 minutes there);
    the app's own offline copy (sw.js) is what makes it open without the network */

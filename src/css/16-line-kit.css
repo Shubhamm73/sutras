@@ -8,4 +8,4 @@
 @keyframes ln-fade{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.art .lnd,.art .lnf{animation:none!important}}
 /* a lesson's own chart, scaled into the card: text a little larger so it stays readable */
-.lemb .t{font-size:17px}.lemb .ts{font-size:15.5px}.lemb .tb{font-size:52px}
+.lemb .t{font-size:17px}.lemb .ts{font-size:15px}.lemb .tb{font-size:52px}

@@ -21,16 +21,16 @@ const vars=t=>`--ac:${tc(t.ac)};--bg2:${tc(t.bg2,'bg')};--bg3:${tc(t.bg3,'bg')};
    [face, weight, tracking, size, italic, width, variable-font settings, line height, motion length, stagger, easing] */
 const TY={
  report:["'DR Inter',Inter,system-ui,sans-serif",760,'-.024em',1.06,'normal','100%','"opsz" 32',1.24,'.5s','.03s','cubic-bezier(.2,.7,.2,1)'],
- elegy:["'DR Newsreader',Georgia,'Times New Roman',serif",500,'-.004em',1.14,'normal','100%','normal',1.24,'1.1s','.08s','cubic-bezier(.25,.1,.25,1)'],
- alarm:["'DR Anybody','Arial Narrow',sans-serif",820,'.006em',1.16,'normal','66%','normal',1.12,'.36s','.03s','cubic-bezier(.2,1.5,.4,1)'],
- warm:["'DR Fraunces',Georgia,serif",620,'-.012em',1.1,'normal','100%','"SOFT" 100,"WONK" 0,"opsz" 72',1.2,'.8s','.06s','cubic-bezier(.2,.8,.2,1)'],
- bright:["'DR Bricolage','DR Inter',system-ui,sans-serif",780,'-.022em',1.1,'normal','100%','normal',1.16,'.55s','.045s','cubic-bezier(.3,1.6,.5,1)'],
- ledger:["'DR Space Grotesk','DR Inter',system-ui,sans-serif",640,'-.022em',1.06,'normal','100%','normal',1.22,'.5s','.03s','cubic-bezier(.2,.7,.2,1)'],
- essay:["'DR Fraunces',Georgia,serif",540,'-.006em',1.12,'italic','100%','"opsz" 72',1.2,'.9s','.07s','cubic-bezier(.2,.6,.3,1)'],
- lab:["'DR Space Grotesk','DR Inter',system-ui,sans-serif",620,'-.026em',1.06,'normal','100%','normal',1.22,'.5s','.03s','cubic-bezier(.2,.7,.2,1)'],
- play:["'DR Bricolage','DR Inter',system-ui,sans-serif",740,'-.016em',1.08,'normal','86%','normal',1.16,'.55s','.045s','cubic-bezier(.3,1.6,.5,1)'],
- ink:["'DR Cormorant',Georgia,serif",620,'0em',1.3,'italic','100%','normal',1.18,'1.2s','.09s','ease'],
- atlas:["'DR Anybody','DR Inter',system-ui,sans-serif",720,'-.012em',1.04,'normal','118%','normal',1.18,'.7s','.05s','cubic-bezier(.16,1,.3,1)']};
+ elegy:["Georgia,'Noto Serif','Times New Roman',serif",500,'-.004em',1.14,'normal','100%','normal',1.24,'1.1s','.08s','cubic-bezier(.25,.1,.25,1)'],
+ alarm:["'DR Inter','Arial Narrow',sans-serif",820,'.006em',1.16,'normal','66%','normal',1.12,'.36s','.03s','cubic-bezier(.2,1.5,.4,1)'],
+ warm:["Georgia,'Noto Serif',serif",620,'-.012em',1.1,'normal','100%','"SOFT" 100,"WONK" 0,"opsz" 72',1.2,'.8s','.06s','cubic-bezier(.2,.8,.2,1)'],
+ bright:["'DR Inter',system-ui,sans-serif",780,'-.022em',1.1,'normal','100%','normal',1.16,'.55s','.045s','cubic-bezier(.3,1.6,.5,1)'],
+ ledger:["'DR Inter',system-ui,sans-serif",640,'-.022em',1.06,'normal','100%','normal',1.22,'.5s','.03s','cubic-bezier(.2,.7,.2,1)'],
+ essay:["Georgia,'Noto Serif',serif",540,'-.006em',1.12,'italic','100%','"opsz" 72',1.2,'.9s','.07s','cubic-bezier(.2,.6,.3,1)'],
+ lab:["'DR Inter',system-ui,sans-serif",620,'-.026em',1.06,'normal','100%','normal',1.22,'.5s','.03s','cubic-bezier(.2,.7,.2,1)'],
+ play:["'DR Inter',system-ui,sans-serif",740,'-.016em',1.08,'normal','86%','normal',1.16,'.55s','.045s','cubic-bezier(.3,1.6,.5,1)'],
+ ink:["Georgia,'Noto Serif',serif",620,'0em',1.3,'italic','100%','normal',1.18,'1.2s','.09s','ease'],
+ atlas:["'DR Inter',system-ui,sans-serif",720,'-.012em',1.04,'normal','118%','normal',1.18,'.7s','.05s','cubic-bezier(.16,1,.3,1)']};
 /* Lessons tabs (24l): which topics each tab holds, and what it says when it is empty */
 const LTABS=[['Lessons'],['Economics',['micro','macro','money']],['Finance',['fin']],['Wisdom',['wis']],['Shastras and Vedas',['veda']],['Science and nature',['phys','chem','envs','mnat','anim']],['Mindset',['grit']],['Timeless',['hist','how','big','story','nature','words']]];
 const ltOf=tp=>{for(let i=1;i<LTABS.length;i++)if(LTABS[i][1].includes(tp))return i;return 0};

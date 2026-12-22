@@ -40,7 +40,7 @@ Object.assign(SC,{
   Array.from({length:12},(_,i)=>`<rect x="${-28+(i%3)*20}" y="${-18+Math.floor(i/3)*17}" width="16" height="13" rx="3" fill="${i==11?'var(--ac)':'#4b5872'}"/>`).join('')+
   `</g><g transform="translate(232 160) rotate(-32)"><rect x="-4" y="-46" width="8" height="46" rx="2" fill="#f2c230"/><path d="M-4 0L0 10L4 0z" fill="#e8c9a0"/><path d="M-1.4 6L0 10L1.4 6z" fill="#333"/><rect x="-4" y="-50" width="8" height="6" rx="2" fill="#e88b9b"/></g>`},
  /* Words to know: an open book with the words and their meanings */
- fbook:o=>{const f=o.f||[],W=(x,cx)=>x?aT(cx,98,cut(x[0],15),{fs:15,fw:800,f:'#3b2a1a',ff:"'DR Newsreader',Georgia,serif"})+aT(cx,118,cut(x[1],18),{fs:10,fw:600,f:'#7a6a50',ff:"'DR Newsreader',Georgia,serif"})+`<path d="M${cx-30} 128H${cx+30}" stroke="#d9c9a8" stroke-width="1.4"/>`:'';
+ fbook:o=>{const f=o.f||[],W=(x,cx)=>x?aT(cx,98,cut(x[0],15),{fs:15,fw:800,f:'#3b2a1a',ff:"Georgia,'Noto Serif',serif"})+aT(cx,118,cut(x[1],18),{fs:10,fw:600,f:'#7a6a50',ff:"Georgia,'Noto Serif',serif"})+`<path d="M${cx-30} 128H${cx+30}" stroke="#d9c9a8" stroke-width="1.4"/>`:'';
   return aSky({stars:1,gx:180,gy:70})+aFloor(168,'#4a3426')+
   `<path d="M180 160Q126 140 58 150V62Q126 52 180 72Q234 52 302 62V150Q234 140 180 160z" fill="#5b3a26"/>`+
   `<path d="M180 152Q130 134 68 142V64Q130 56 180 74z" fill="#fbf8f0"/><path d="M180 152Q230 134 292 142V64Q230 56 180 74z" fill="#f4efe2"/><path d="M180 74V152" stroke="#c9bfa8" stroke-width="2"/>`+
@@ -79,7 +79,7 @@ Object.assign(SC,{
   `<rect x="226" y="18" width="108" height="86" rx="6" fill="#0f1626" stroke="#6b4a2e" stroke-width="5"/><path d="M280 18V104M226 61H334" stroke="#6b4a2e" stroke-width="3"/>`+aMoon(302,44,13)+
   aFloor(146,'#5b4030')+
   `<g transform="translate(160 130) rotate(-5)"><rect x="-74" y="-30" width="148" height="66" rx="3" fill="#fbf8f0"/>`+
-  aT(0,-6,cut(o.n,22),{fs:13.5,fw:700,f:'#3b2a1a',ff:"'DR Caveat','Segoe Print',cursive"})+(o.y?aT(0,12,cut(o.y,16),{fs:9.5,fw:600,f:'#7a6a50',ff:"'DR Newsreader',Georgia,serif"}):'')+
+  aT(0,-6,cut(o.n,22),{fs:13.5,fw:700,f:'#3b2a1a',ff:"'DR Inter','Segoe Print',cursive"})+(o.y?aT(0,12,cut(o.y,16),{fs:9.5,fw:600,f:'#7a6a50',ff:"Georgia,'Noto Serif',serif"}):'')+
   `<path class="adr" pathLength="1" d="M-50 24q10-5 20 0t20 0 20 0 20 0 20 0" fill="none" stroke="#b9ab8e" stroke-width="1.6"/></g>`+
   `<g transform="translate(62 146)"><circle cy="-52" r="34" fill="url(#aGl)" class="ag"/><rect x="-8" y="-40" width="16" height="40" rx="3" fill="#f4efe2"/><path class="asway" d="M0 -58Q8 -48 0 -42Q-8 -48 0 -58z" fill="#ffd166"/></g>`+
   `<g transform="translate(272 144)"><path d="M-14 0Q-16 -20 0 -22Q16 -20 14 0z" fill="#1f2633"/><rect x="-8" y="-28" width="16" height="7" rx="2" fill="#2f3b52"/><g class="asway"><path d="M2 -24Q22 -66 44 -84Q36 -56 6 -22z" fill="#f4efe2"/><path d="M4 -24L40 -80" stroke="#c9bfa8" stroke-width="1.2"/></g></g>`

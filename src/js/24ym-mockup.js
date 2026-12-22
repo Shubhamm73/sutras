@@ -16,8 +16,14 @@ const mkW=t=>new Set(String(t||'').toLowerCase().match(/[a-z0-9']+/g)?.filter(w=
 const mkSame=(a,b)=>{const A=mkW(a),B=mkW(b),n=Math.min(A.size,B.size);if(n<4)return false;let k=0;for(const w of A)if(B.has(w))k++;return k/n>=.5};
 const mkTone=v=>/^\s*\+/.test(v)?'up':/^\s*[−-]/.test(v)?'dn':'';
 function mkName(p){const t=TOP[p._k]||TOP.news;return p._k=='lessons'||p._tl?subjOf(p):t.n}
-function mkMeta(p){const isL=p._k=='lessons'||p._tl,story=!isL||(!p.ask&&!(p.q&&p.q.q)&&p.tp!='wis'&&p.tp!='veda'),k=story&&p._k!='poems'?(p.sh||''):'';
- return `<div class="ph1 mkm"><b>${esc(mkName(p))}</b><span>·</span><span class="wh">${esc(whenOf(p))}</span>${k?`<span>·</span><span class="tg">${esc(k)}</span>`:''}${stTag(p)}${state.f==='all'&&XSET.has(p.id)?'<span>·</span><span class="xs">Outside your usual</span>':''}</div>`}
+/* G24 (the minimal look, his option B, 22 Dec): the small grey line says what a post is and what it costs, "World news ·
+   Mon 21 Dec · 2 min", and no longer repeats the story's short name or its place (the hook and the story page carry them).
+   Minutes: the post's words at its reading level, why and take, at about 180 words a minute, plus half a minute for a
+   question to answer; at least 1. */
+const mkWc=t=>String(t||'').split(/\s+/).filter(Boolean).length;
+const mkMin=p=>{if(p._k=='poems')return 1;const w=mkWc(typeof bOf=='function'?bOf(p):p.b)+mkWc(p.why)+mkWc(p.take)+mkWc(p.try);return Math.max(1,Math.round(w/180+((p.q&&p.q.q)||p.ask?.5:0)))};
+function mkMeta(p){const wh=String(whenOf(p)).split(' \u00b7 ')[0];
+ return `<div class="ph1 mkm"><b>${esc(mkName(p))}</b><span>·</span><span class="wh">${esc(wh)}</span><span>·</span><span class="mmin">${mkMin(p)} min</span>${stTag(p)}${state.f==='all'&&XSET.has(p.id)?'<span>·</span><span class="xs">Outside your usual</span>':''}</div>`}
 function mkVerse(p){const v=p.vr,sk=p.sk||[],G=vGloss((v.dv||[]).map(esc),sk);
  const hint=G.n?' · tap an underlined word':G.left.length?' · tap a word below':'';
  return `<div class="mkvr" lang="sa"><div class="dv">${G.lines.join('<br>')}</div>${v.en?`<p class="mken" lang="en">${esc(v.en)}</p>`:''}${vChips(G.left)}<p class="mksrc" lang="en">${esc(v.src||'')}${hint}</p></div>`}
@@ -111,7 +117,7 @@ dev.addEventListener('click',e=>{const w=e.target.closest('.wowc');if(!w||e.targ
 /* the top of For you: one row with the briefing, the date and how many new cards today */
 function mkToday(){const on=typeof LX!='undefined'&&LX.a&&!LX.a.paused,j=typeof LX!='undefined'&&LX.j;
  const cnt=`${TODAY_META.newTotal} new today${TODAY_META.rev?` · ${TODAY_META.rev} review`:''}`;
- return `<section class="lcard mkt${on?' on':''}" data-id="cover" role="button" tabindex="0" aria-label="Open today’s briefing"><button class="lplay" aria-label="${on?'Pause':'Play'} today’s briefing">${aic(on?'pause':'play')}</button><div class="lmeta"><b>${esc(longDay(state.data.date))}</b><span>${cnt}${j?` · ${Math.max(1,Math.round(j.dur/60))} min briefing`:''}</span></div></section>`}
+ return `<section class="lcard mkt${on?' on':''}" data-id="cover" role="button" tabindex="0" aria-label="Open today’s briefing"><button class="lplay" aria-label="${on?'Pause':'Play'} today’s briefing">${aic(on?'pause':'play')}</button><div class="lmeta"><b>${(()=>{const L=String(longDay(state.data.date)),i=L.indexOf(" ");return i>0?`<span class="lwk">${esc(L.slice(0,i))}</span> <span class="ldt">${esc(L.slice(i+1))}</span>`:esc(L)})()}</b><span>${cnt}${j?` · ${Math.max(1,Math.round(j.dur/60))} min briefing`:''}</span></div></section>`}
 {const _c=compose;compose=function(){const r=_c.apply(this,arguments);if(!r)return r;
  if(state.f==='all'&&Array.isArray(r.list))quoteApart(r.list);
  assignFeedLooks(r.list||[]);

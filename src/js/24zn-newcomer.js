@@ -178,7 +178,7 @@ function today3Pick(){const d=state.data||{},m=known(),T=(d.today||[]).map(k=>by
  const w=(d.wow||[])[0],o=d.one;
  return [news&&['Today',unmk(news.hook||news.t)],w&&['Wait, what?',unmk(w.t)],o&&['One idea',unmk(o.t)]].filter(Boolean).slice(0,3)}
 async function today3Blob(){const R=today3Pick();if(!R.length)return null;const C=document.createElement('canvas');C.width=1080;C.height=1920;const g=C.getContext('2d');if(!g)return null;
- const ff=getComputedStyle(document.body).fontFamily||'system-ui,sans-serif',FR="'DR Fraunces',Georgia,serif",DV="'DR Devanagari','Noto Serif Devanagari',serif";
+ const ff=getComputedStyle(document.body).fontFamily||'system-ui,sans-serif',FR="Georgia,'Noto Serif',serif",DV="'DR Devanagari','Noto Serif Devanagari',serif";
  try{await Promise.all([document.fonts.load(`700 60px ${FR}`),document.fonts.load(`600 60px ${DV}`,'सू')])}catch(e){}
  g.fillStyle='#0a0c10';g.fillRect(0,0,1080,1920);const gr=g.createRadialGradient(900,180,0,900,180,900);gr.addColorStop(0,'#1d9bf040');gr.addColorStop(1,'#1d9bf000');g.fillStyle=gr;g.fillRect(0,0,1080,1920);
  g.fillStyle='#1d9bf0';g.font=`600 76px ${DV}`;g.fillText('सू',88,196);g.fillStyle='#eef2f8';g.font=`800 52px ${ff}`;g.fillText('Sutras',190,184);

@@ -1,5 +1,5 @@
 /* ---------- lessons from 17 Dec: the Wisdom credit line and the Watch out part ---------- */
-.wkc{display:flex;align-items:center;gap:6px;margin:4px 0 2px;color:var(--xg);font-size:14px;line-height:18px}
+.wkc{display:flex;align-items:center;gap:6px;margin:4px 0 2px;color:var(--xg);font-size:15px;line-height:19px}
 .wkc svg{width:15px;height:15px;flex:none;color:var(--ac)}
 .wkc i{font-style:italic;color:var(--xt)}
 .post .wkc{margin:2px 0 6px}

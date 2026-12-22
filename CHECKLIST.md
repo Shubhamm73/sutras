@@ -484,15 +484,16 @@ Three rules loosened at his yes (21 Dec, 10:15 PM IST, "Loosen all three"): YOU_
 ### Seven parts of the plan still missing (found 22 Dec 6:10 PM IST against the plan files; his "Build all seven", 6:11 PM)
 The G list above was shorter than the plan in /mnt/project-files/sutras-review/. These seven come from it. One release for
 all seven; G24 was built after his yes on a mockup (his ask, 6:12 PM: "give me the saying first"; option B, 6:17 PM).
-All seven live together 22 Dec evening (G24 in its own commit after the other six), seen working as a returning reader in the full checks, dark and light, at phone,
+All seven live together 22 Dec evening, seen working as a returning reader in the full checks, dark and light, at phone,
 tablet landscape and laptop. Untested on his own S23 and Mac.
 - [x] G22. Home start for everyone (deep review item 7 and idea 6; plan section 3 slot table): returning readers get the
   newcomer start too, the day's Wait, what? first, a news story with a photo second, One thing after the third post.
 - [x] G23. The feed that thinks (plan section 3 and build item 12): fit to his level per topic, calmer after 10 pm, due
   reviews placed mid-feed, at least one post outside his usual topics, Why this card? giving the planner's own reason, and
   a ?plan=1 page that shows each post's place and reason. Reasons that need history (outside, fit) show only once he has some.
-- [ ] G24. The minimal look (plan section 4, build items 17 and 20): six text sizes, two type families, Save, Share and ⋯
-  under a story. Waits for his yes on a before-and-after mockup.
+- [x] G24. The minimal look (plan section 4, build items 17 and 20): six text sizes, two type families, Save, Share and ⋯
+  under a story. His option B: Mark read, Save, Share and ⋯ under the story; Like and Note open from ⋯. Big numbers keep
+  their display size; the old display fonts are no longer served. Its own commit, so it can be undone alone.
 - [x] G25. Lesson drawings shaped like the idea (plan section 4 and build item 19): a triangle for a three-way trade-off, a
   loop for a cycle, a balance for two sides; the edition uses them from 23 Dec.
 - [x] G26. One next question at a story's end (deep review idea 10): one curious question that opens the next card, the

@@ -15,7 +15,7 @@
 .wkd-card.wkd-s .wkft .wkr{margin:0}
 .wkd-card.wkd-s .wkfull{flex:none;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid #2f3336;background:none;color:#1d9bf0;font:700 13px var(--xf);cursor:pointer}
 /* a "Show me" answer anywhere a question sits outside a card (recall, the end of the day): the same pill as on a card */
-.gfw .showme{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:34px;padding:0 14px;border:1px solid var(--ac,#1d9bf0);border-radius:99px;background:none;color:var(--ac,#1d9bf0);font:700 14px var(--xf);cursor:pointer}
+.gfw .showme{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:34px;padding:0 14px;border:1px solid var(--ac,#1d9bf0);border-radius:99px;background:none;color:var(--ac,#1d9bf0);font:700 15px var(--xf);cursor:pointer}
 .gfw .showme svg{width:16px;height:16px}
 /* the story's top line already has its dot; the phone's extra dot after the section name is for the feed only */
 .dp .ph1.ph1-lv b::after{content:none}

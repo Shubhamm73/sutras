@@ -9,7 +9,7 @@
 .lbt{width:min(96vw,720px);text-align:center;color:#e7e9ea;display:flex;flex-direction:column;align-items:center;gap:6px}
 .lbt p{margin:0;font-size:15px;line-height:1.35;font-weight:600}
 .lbt small{color:#8b98a5;font-size:13px}
-.lbgo{margin-top:6px;padding:9px 18px;border-radius:999px;background:#eff3f4;color:#0f1419;font-weight:700;font-size:14px;border:0;cursor:pointer}
+.lbgo{margin-top:6px;padding:9px 18px;border-radius:999px;background:#eff3f4;color:#0f1419;font-weight:700;font-size:15px;border:0;cursor:pointer}
 .lbc{position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;width:40px;height:40px;border-radius:50%;border:0;background:#ffffff1f;color:#fff;display:grid;place-items:center;cursor:pointer}
 .lbc svg{width:20px;height:20px}
 .lbc:hover{background:#ffffff33}
