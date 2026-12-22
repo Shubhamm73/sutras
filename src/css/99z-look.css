@@ -36,8 +36,9 @@ html.lt:root{--sf:#A5560A;--sfk:#ffffff;--ink:#1C1915;--mut:#615B52;--box:#F4F0E
 .dp .dbody{--ac:var(--sf)}
 .dp .dtop h1{font-family:var(--srf)!important;font-weight:500!important;letter-spacing:-.01em!important;font-size:26px!important;line-height:1.2!important}
 .dp .prog button{border-color:var(--ln2);color:var(--mut)}
-.dp .prog button.on,.dp .prog button[aria-current="true"]{background:var(--ink);border-color:var(--ink);color:var(--sfk)}
-html:not(.lt) .dp .prog button.on,html:not(.lt) .dp .prog button[aria-current="true"]{color:#000}
+.dp .prog button.on,.dp .prog button[aria-current="true"],html.lt body .dp .prog button.on{background:transparent;border-color:transparent;color:var(--ink)}
+.dp .prog button.on::after{background:var(--sf)}
+.dp{--ac:var(--sf)!important}
 .dp .qfirst .qcard{background:var(--box);border-color:var(--ln2)}
 .dp .qfirst .aq{font-family:var(--srf)}
 .dp mark.ky.ky-auto{text-decoration-color:var(--sf)!important}
@@ -136,3 +137,25 @@ mark.ky.ky-gl,html.lt body mark.ky.ky-gl{text-decoration-color:var(--sf)}
 html.lt:root{--xb:var(--sf)}
 /* on a saffron fill the text is the dark ink saffron takes (--sfk), never white */
 .ffc button.on,.wts.on,html.lt body .ffc button.on,html.lt body .wts.on{color:var(--sfk)}
+html.lt body .onehd,html.lt body .onego,html.lt body .drech b,html.lt body .eodc>small{color:var(--sf)}
+html.lt body .onego{border-color:var(--sf)}
+/* Search and the side menu in the one accent: a word you searched for in saffron, a related word in a softer saffron (no
+   yellow and mint), the clear button, the tab line and Install app */
+.sx,html.lt body .sx{--hlx:var(--sf);--rlx:color-mix(in srgb,var(--sf) 55%,var(--ink))}
+.sxx,html.lt body .sxx{background:var(--sf);color:var(--sfk)}
+.sxln,html.lt body .sxln{background:var(--sf)}
+.sxclr,html.lt body .sxclr{color:var(--sf)}
+.side .it.inst,:root .vtb .side .it.inst,:root .vlp .side .it.inst,html.lt body .side .it.inst,html.lt:root .vtb .side .it.inst,html.lt:root .vlp .side .it.inst{color:var(--sf)}
+/* The last of the yellow (good-news stories, his highlights, his mix and the Wait, what? buttons) is saffron too */
+.ar-good .why,html.lt body .ar-good .why{border-left-color:var(--sf)!important;background:color-mix(in srgb,var(--sf) 8%,transparent)!important}
+.ar-good .why .wh,html.lt body .ar-good .why .wh,.ar-good .tln li em{color:var(--sf)!important}
+.ar-good .said li,html.lt body .ar-good .said li{background:var(--box)}
+.ar-good .said .av2,html.lt body .ar-good .said .av2{border-color:var(--sf);color:var(--sf)}
+mark.hl,html.lt body mark.hl{background:linear-gradient(transparent 14%,color-mix(in srgb,var(--sf) 26%,transparent) 14%,color-mix(in srgb,var(--sf) 26%,transparent) 90%,transparent 90%)}
+.uhl mark,html.lt body .uhl mark{background:var(--box);border-left-color:var(--sf)}
+.lifec button.on,html.lt body .lifec button.on{border-color:var(--sf);color:var(--sf)}
+.mine,html.lt body .mine{border-left-color:var(--sf);background:color-mix(in srgb,var(--sf) 7%,transparent)}
+.mine b,html.lt body .mine b{color:var(--sf)}
+.wft button,html.lt body .wft button{border-color:color-mix(in srgb,var(--sf) 40%,transparent);color:var(--sf)}
+.gd svg,html.lt body .gd svg{color:var(--sf)}
+.gdx,html.lt body .gdx{border-left-color:var(--sf);background:color-mix(in srgb,var(--sf) 5%,transparent)}

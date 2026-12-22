@@ -812,14 +812,16 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
   DR Inter. Black stays black; light mode is warm white (`--box`, `--ln1`, `--ln2`, `--ink`, `--mut`).
 - **Less on a card:** no topic avatar and no coloured topic label (the kind line is small grey capitals); Read is the one
   filled button, with Mark read and the heart beside it; Save and Share live on the story page; ⋯ stays.
-- **The story page:** no tone pill and no part count; the part tabs share one quiet style, the current one filled; Mark read,
+- **The story page:** no tone pill and no part count; the part tabs share one quiet style, the current one in the text's own colour over a saffron bar; Mark read,
   Like, Save, Note and Share sit under the text, after the story (`.dfoot`, src/js/24zzz-look.js), not above it.
 - **The whole app in the one accent (the final sweep, 22 Dec):** the boxes between posts (the meme, Wait, what?, Back again,
   the bridge) sit on the page's own black or white with a saffron label; Both sides is drawn like the posts around it, with
   its two sides weighted the same (no green for one and red for the other); Make a call and One thing sit on the quiet box;
   a key word in the text has a soft saffron underlay (none on a grim story), a figure is bold in the text's own colour, and a
   word to tap for its meaning has a dotted saffron line (markets keep green and red for up and down). The old link blue
-  (`--xb`) points at `--sf`, and a saffron fill carries `--sfk` text, never white.
+  (`--xb`) points at `--sf`, and a saffron fill carries `--sfk` text, never white. The yellow of good-news stories, his
+  highlights, his mix and Wait, what?'s buttons, search's yellow and mint marks (a searched word saffron, a related word a
+  softer saffron), search's clear button and tab line, and Install app in the side menu follow the same accent.
 - **Say it once on the big number:** when the big number's caption and the hook under it share half or more of the shorter
   one's content words (at least 4), the card shows the caption only (mkSame in src/js/24ym-mockup.js).
 - **One thing's drawing:** `one.v` when the edition gives one, else the chart of the story it explains, so the drawing shows
