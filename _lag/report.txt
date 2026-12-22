@@ -1,400 +1,370 @@
-phone             cpu 6  open story #1 (tap->move 269ms) frames   67  p50  16.7  p95   16.8  worst  200  slow   3%
-      long frame 213ms (render 11, style+layout 2)
-         110ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
-         7ms (forced layout 5) FrameRequestCallback ->  open @line 3122 «()=>{if(state.det===p)partPick()}); if(how=='quiz')setTimeo»
-      long frame 72ms (render 2, style+layout 2)
-      input gotpointercapture 264ms to next paint (handlers 0ms)
-      input pointerup 264ms to next paint (handlers 3ms)
-      input lostpointercapture 264ms to next paint (handlers 0ms)
-phone             cpu 6  close story #1 (tap->move 73ms) frames   63  p50  16.7  p95   16.7  worst   17  slow   0%
-      input pointerover 48ms to next paint (handlers 1ms)
-      input pointerenter 48ms to next paint (handlers 0ms)
-      input pointerenter 48ms to next paint (handlers 0ms)
-phone             cpu 6  open story #2 (tap->move 188ms) frames   62  p50  16.7  p95   16.7  worst  133  slow   2%
-      long frame 118ms (render 12, style+layout 3)
-         31ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
-         5ms (forced layout 5) FrameRequestCallback ->  open @line 3122 «()=>{if(state.det===p)partPick()}); if(how=='quiz')setTimeo»
-      input gotpointercapture 160ms to next paint (handlers 0ms)
-      input pointerup 160ms to next paint (handlers 0ms)
-      input lostpointercapture 160ms to next paint (handlers 0ms)
-phone             cpu 6  close story #2 (tap->move 61ms) frames   62  p50  16.7  p95   16.7  worst   17  slow   0%
-      input gotpointercapture 48ms to next paint (handlers 0ms)
-      input pointerup 48ms to next paint (handlers 0ms)
-      input lostpointercapture 48ms to next paint (handlers 0ms)
-phone             cpu 6  open story #3 (tap->move 174ms) frames   63  p50  16.7  p95   16.8  worst  100  slow   3%
-      long frame 86ms (render 10, style+layout 2)
-         23ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
-      input gotpointercapture 160ms to next paint (handlers 0ms)
-      input pointerup 160ms to next paint (handlers 0ms)
-      input lostpointercapture 160ms to next paint (handlers 0ms)
-phone             cpu 6  close story #3 (tap->move 70ms) frames   61  p50  16.7  p95   16.7  worst   17  slow   0%
-      input gotpointercapture 48ms to next paint (handlers 0ms)
-      input pointerup 48ms to next paint (handlers 0ms)
-      input lostpointercapture 48ms to next paint (handlers 0ms)
-phone             cpu 6  open story #4 (tap->move 122ms) frames   61  p50  16.7  p95   16.8  worst   67  slow   5%
-      long frame 77ms (render 9, style+layout 1)
-         25ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
-      input gotpointercapture 112ms to next paint (handlers 0ms)
-      input pointerup 112ms to next paint (handlers 0ms)
-      input lostpointercapture 112ms to next paint (handlers 0ms)
-phone             cpu 6  close story #4 (tap->move 66ms) frames  125  p50  16.7  p95   16.7  worst   17  slow   0%
-      input gotpointercapture 48ms to next paint (handlers 0ms)
-      input pointerup 48ms to next paint (handlers 0ms)
-      input lostpointercapture 48ms to next paint (handlers 0ms)
-phone             cpu 6  open story #5 (tap->move 148ms) frames   61  p50  16.7  p95   16.7  worst  100  slow   3%
-      long frame 85ms (render 11, style+layout 4)
-         23ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
-      input gotpointercapture 128ms to next paint (handlers 0ms)
-      input pointerup 128ms to next paint (handlers 0ms)
-      input lostpointercapture 128ms to next paint (handlers 0ms)
-phone             cpu 6  close story #5 (tap->move 66ms) frames   62  p50  16.7  p95   16.8  worst   17  slow   0%
-      input gotpointercapture 48ms to next paint (handlers 0ms)
-      input pointerup 48ms to next paint (handlers 0ms)
-      input lostpointercapture 48ms to next paint (handlers 0ms)
-phone             cpu 6  feed scroll                  frames  255  p50  16.7  p95   16.8  worst   33  slow   4%
-      input gotpointercapture 56ms to next paint (handlers 0ms)
-      input gotpointercapture 56ms to next paint (handlers 0ms)
-      input gotpointercapture 56ms to next paint (handlers 0ms)
-      picture grew on 0 of the opens and closes
-phone             cpu 6  lessons tap to Shastras and Vedas frames   55  p50  16.7  p95   33.3  worst   67  slow   5%
-      long frame 71ms (render 59, style+layout 29)
-         28ms (forced layout 3) Animation.onfinish -> both fin1 @line 3453 «()=>{if(++k!==2)return;a.onfinish=a.oncancel=b.onfinish=b.on»
-      input gotpointercapture 56ms to next paint (handlers 0ms)
-      input pointerup 56ms to next paint (handlers 1ms)
-      input lostpointercapture 56ms to next paint (handlers 0ms)
-phone             cpu 6  lessons tap to Lessons       frames   55  p50  16.7  p95   33.3  worst   67  slow   7%
-      long frame 72ms (render 60, style+layout 27)
-         33ms (forced layout 8) Animation.onfinish -> both fin1 @line 3453 «()=>{if(++k!==2)return;a.onfinish=a.oncancel=b.onfinish=b.on»
-      input gotpointercapture 72ms to next paint (handlers 0ms)
-      input pointerup 72ms to next paint (handlers 1ms)
-      input lostpointercapture 72ms to next paint (handlers 0ms)
-phone             cpu 6  lessons swipe to Shastras and Vedas frames   96  p50  16.7  p95   16.8  worst   50  slow   2%
-      long frame 55ms (render 43, style+layout 22)
-         21ms (forced layout 3) Animation.onfinish -> both fin1 @line 3453 «()=>{if(++k!==2)return;a.onfinish=a.oncancel=b.onfinish=b.on»
-      long frame 54ms (render 35, style+layout 35)
-         9ms (forced layout 3) DIV.ontouchmove ->  on touchmove @line 3461 «e=>{if(!s)return;const t=e.touches[0],dx=t.clientX-s.x,dy=t.»
-      input touchend 56ms to next paint (handlers 6ms)
-      input gotpointercapture 48ms to next paint (handlers 0ms)
-      input pointerover 40ms to next paint (handlers 0ms)
-phone             cpu 6  lessons swipe to Lessons     frames   96  p50  16.7  p95   33.4  worst   83  slow   5%
-      long frame 78ms (render 66, style+layout 33)
-         31ms (forced layout 7) Animation.onfinish -> both fin1 @line 3453 «()=>{if(++k!==2)return;a.onfinish=a.oncancel=b.onfinish=b.on»
-      long frame 59ms (render 36, style+layout 36)
-         19ms (forced layout 2) DIV.ontouchmove ->  on touchmove @line 3461 «e=>{if(!s)return;const t=e.touches[0],dx=t.clientX-s.x,dy=t.»
-      long frame 54ms (render 28, style+layout 28)
-         21ms (forced layout 7) DIV.ontouchmove ->  on touchmove @line 3461 «e=>{if(!s)return;const t=e.touches[0],dx=t.clientX-s.x,dy=t.»
-      long frame 51ms (render 20, style+layout 18)
-         20ms (forced layout 7) DIV.ontouchmove ->  on touchmove @line 3461 «e=>{if(!s)return;const t=e.touches[0],dx=t.clientX-s.x,dy=t.»
-      input pointercancel 128ms to next paint (handlers 0ms)
-      input lostpointercapture 128ms to next paint (handlers 0ms)
-      input pointerout 128ms to next paint (handlers 0ms)
-      lessons switches added 260 nodes to the list, first post kept: true
-phone: tap->story 269 188 174 122 148 ms; back->close 73 61 70 66 66 ms
-phone-grow-test   cpu 6  open story #1 (tap->move 170ms) frames   58  p50  16.7  p95   16.8  worst  183  slow   3%
-      long frame 183ms (render 22, style+layout 11)
-         91ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
+phone             cpu 6  open story #1 (tap->move 210ms) frames   67  p50  16.7  p95   16.8  worst  150  slow   3%
+      long frame 165ms (render 8, style+layout 1)
+         86ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
+      long frame 66ms (render 1, style+layout 1)
       input gotpointercapture 208ms to next paint (handlers 0ms)
-      input pointerup 208ms to next paint (handlers 0ms)
+      input pointerup 208ms to next paint (handlers 4ms)
       input lostpointercapture 208ms to next paint (handlers 0ms)
-phone-grow-test   cpu 6  close story #1 (tap->move 40ms) frames   61  p50  16.7  p95   16.7  worst   17  slow   0%
-      input gotpointercapture 64ms to next paint (handlers 0ms)
-      input pointerup 64ms to next paint (handlers 0ms)
-      input lostpointercapture 64ms to next paint (handlers 0ms)
-phone-grow-test   cpu 6  open story #2 (tap->move 128ms) frames   62  p50  16.7  p95   16.7  worst   67  slow   3%
-      long frame 85ms (render 9, style+layout 4)
-         27ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
-      input gotpointercapture 112ms to next paint (handlers 0ms)
-      input pointerup 112ms to next paint (handlers 0ms)
-      input lostpointercapture 112ms to next paint (handlers 0ms)
-phone-grow-test   cpu 6  close story #2 (tap->move 63ms) frames  125  p50  16.7  p95   16.7  worst   17  slow   0%
-      input gotpointercapture 48ms to next paint (handlers 0ms)
-      input pointerup 48ms to next paint (handlers 1ms)
-      input lostpointercapture 48ms to next paint (handlers 0ms)
-phone-grow-test   cpu 6  open story #3 (tap->move 84ms) frames   55  p50  16.7  p95   16.8  worst  150  slow   2%
-      long frame 130ms (render 59, style+layout 47)
-         22ms (forced layout 1) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
-      input gotpointercapture 184ms to next paint (handlers 0ms)
-      input pointerup 184ms to next paint (handlers 0ms)
-      input lostpointercapture 184ms to next paint (handlers 0ms)
-phone-grow-test   cpu 6  close story #3 (tap->move 44ms) frames  121  p50  16.7  p95   16.7  worst   17  slow   0%
-      input gotpointercapture 72ms to next paint (handlers 0ms)
-      input pointerup 72ms to next paint (handlers 0ms)
-      input lostpointercapture 72ms to next paint (handlers 0ms)
-phone-grow-test   cpu 6  open story #4 (tap->move 113ms) frames   62  p50  16.7  p95   16.7  worst   50  slow   3%
-      long frame 67ms (render 7, style+layout 0)
-         23ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
-      input gotpointercapture 96ms to next paint (handlers 0ms)
-      input pointerup 96ms to next paint (handlers 0ms)
-      input lostpointercapture 96ms to next paint (handlers 0ms)
-phone-grow-test   cpu 6  close story #4 (tap->move 61ms) frames  125  p50  16.7  p95   16.7  worst   17  slow   0%
+phone             cpu 6  close story #1 (tap->move 63ms) frames   62  p50  16.7  p95   16.7  worst   17  slow   0%
       input pointerover 40ms to next paint (handlers 0ms)
       input pointerenter 40ms to next paint (handlers 0ms)
       input pointerenter 40ms to next paint (handlers 0ms)
-phone-grow-test   cpu 6  open story #5 (tap->move 120ms) frames   60  p50  16.7  p95   16.8  worst   67  slow   3%
-      long frame 77ms (render 10, style+layout 3)
-         17ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
+phone             cpu 6  open story #2 (tap->move 160ms) frames   62  p50  16.7  p95   16.7  worst  117  slow   2%
+      long frame 103ms (render 9, style+layout 3)
+         29ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
+      input gotpointercapture 144ms to next paint (handlers 0ms)
+      input pointerup 144ms to next paint (handlers 0ms)
+      input lostpointercapture 144ms to next paint (handlers 0ms)
+phone             cpu 6  close story #2 (tap->move 43ms) frames   60  p50  16.7  p95   16.8  worst   17  slow   0%
+      input gotpointercapture 48ms to next paint (handlers 0ms)
+      input pointerup 48ms to next paint (handlers 0ms)
+      input lostpointercapture 48ms to next paint (handlers 0ms)
+phone             cpu 6  open story #3 (tap->move 119ms) frames   62  p50  16.7  p95   16.7  worst   67  slow   2%
+      long frame 76ms (render 8, style+layout 3)
+         16ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
       input gotpointercapture 104ms to next paint (handlers 0ms)
       input pointerup 104ms to next paint (handlers 0ms)
       input lostpointercapture 104ms to next paint (handlers 0ms)
-phone-grow-test   cpu 6  close story #5 (tap->move 44ms) frames   60  p50  16.7  p95   16.8  worst   17  slow   0%
+phone             cpu 6  close story #3 (tap->move 65ms) frames   61  p50  16.7  p95   16.8  worst   17  slow   0%
+      input pointerover 48ms to next paint (handlers 0ms)
+      input pointerenter 48ms to next paint (handlers 0ms)
+      input pointerenter 48ms to next paint (handlers 0ms)
+phone             cpu 6  open story #4 (tap->move 116ms) frames   63  p50  16.7  p95   16.8  worst   50  slow   2%
+      long frame 68ms (render 6, style+layout 1)
+         24ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
+      input gotpointercapture 112ms to next paint (handlers 0ms)
+      input pointerup 112ms to next paint (handlers 1ms)
+      input lostpointercapture 112ms to next paint (handlers 0ms)
+phone             cpu 6  close story #4 (tap->move 41ms) frames   60  p50  16.7  p95   16.7  worst   17  slow   0%
       input gotpointercapture 40ms to next paint (handlers 0ms)
       input pointerup 40ms to next paint (handlers 0ms)
       input lostpointercapture 40ms to next paint (handlers 0ms)
-phone-grow-test   cpu 6  feed scroll                  frames  256  p50  16.7  p95   16.8  worst   33  slow   4%
-      input gotpointercapture 88ms to next paint (handlers 0ms)
-      input pointerover 64ms to next paint (handlers 0ms)
-      input pointerenter 64ms to next paint (handlers 0ms)
-      picture grew on 6 of the opens and closes
-phone-grow-test   cpu 6  lessons tap to Shastras and Vedas frames   55  p50  16.7  p95   33.3  worst   50  slow   7%
-      long frame 64ms (render 54, style+layout 27)
-         26ms (forced layout 5) Animation.onfinish -> both fin1 @line 3453 «()=>{if(++k!==2)return;a.onfinish=a.oncancel=b.onfinish=b.on»
-      input gotpointercapture 56ms to next paint (handlers 0ms)
-      input pointerup 56ms to next paint (handlers 0ms)
-      input lostpointercapture 56ms to next paint (handlers 0ms)
-phone-grow-test   cpu 6  lessons tap to Lessons       frames   55  p50  16.7  p95   33.4  worst   67  slow   5%
-      long frame 75ms (render 63, style+layout 29)
-         34ms (forced layout 9) Animation.onfinish -> both fin1 @line 3453 «()=>{if(++k!==2)return;a.onfinish=a.oncancel=b.onfinish=b.on»
-      long frame 52ms (render 41, style+layout 41)
-      input gotpointercapture 80ms to next paint (handlers 0ms)
-      input pointerup 80ms to next paint (handlers 0ms)
-      input lostpointercapture 80ms to next paint (handlers 0ms)
-phone-grow-test   cpu 6  lessons swipe to Shastras and Vedas frames   95  p50  16.7  p95   16.7  worst   67  slow   2%
-      long frame 62ms (render 49, style+layout 23)
-         26ms (forced layout 5) Animation.onfinish -> both fin1 @line 3453 «()=>{if(++k!==2)return;a.onfinish=a.oncancel=b.onfinish=b.on»
-      long frame 54ms (render 30, style+layout 29)
-         7ms (forced layout 3) DIV.ontouchmove ->  on touchmove @line 3461 «e=>{if(!s)return;const t=e.touches[0],dx=t.clientX-s.x,dy=t.»
-      input touchend 48ms to next paint (handlers 7ms)
-      input pointerover 40ms to next paint (handlers 0ms)
-      input pointerenter 40ms to next paint (handlers 0ms)
-phone-grow-test   cpu 6  lessons swipe to Lessons     frames   96  p50  16.7  p95   16.8  worst   67  slow   4%
-      long frame 73ms (render 61, style+layout 28)
-         33ms (forced layout 8) Animation.onfinish -> both fin1 @line 3453 «()=>{if(++k!==2)return;a.onfinish=a.oncancel=b.onfinish=b.on»
-      long frame 64ms (render 32, style+layout 31)
-         21ms (forced layout 8) DIV.ontouchmove ->  on touchmove @line 3461 «e=>{if(!s)return;const t=e.touches[0],dx=t.clientX-s.x,dy=t.»
-      long frame 56ms (render 32, style+layout 31)
-         24ms (forced layout 9) DIV.ontouchmove ->  on touchmove @line 3461 «e=>{if(!s)return;const t=e.touches[0],dx=t.clientX-s.x,dy=t.»
-      long frame 51ms (render 29, style+layout 29)
-         16ms (forced layout 3) DIV.ontouchmove ->  on touchmove @line 3461 «e=>{if(!s)return;const t=e.touches[0],dx=t.clientX-s.x,dy=t.»
-      input pointercancel 120ms to next paint (handlers 0ms)
-      input lostpointercapture 120ms to next paint (handlers 0ms)
-      input pointerout 120ms to next paint (handlers 0ms)
-      lessons switches added 260 nodes to the list, first post kept: true
-phone-grow-test: tap->story 170 128 84 113 120 ms; back->close 40 63 44 61 44 ms
-phone-light       cpu 6  open story #1 (tap->move 221ms) frames   61  p50  16.7  p95   16.8  worst  183  slow   3%
-      long frame 175ms (render 9, style+layout 2)
-         89ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
-      input gotpointercapture 208ms to next paint (handlers 0ms)
-      input pointerup 208ms to next paint (handlers 1ms)
-      input lostpointercapture 208ms to next paint (handlers 0ms)
-phone-light       cpu 6  close story #1 (tap->move 60ms) frames   62  p50  16.7  p95   16.8  worst   17  slow   0%
-      input gotpointercapture 64ms to next paint (handlers 0ms)
-      input pointerup 64ms to next paint (handlers 1ms)
-      input lostpointercapture 64ms to next paint (handlers 0ms)
-phone-light       cpu 6  open story #2 (tap->move 148ms) frames   62  p50  16.7  p95   16.7  worst  100  slow   2%
-      long frame 97ms (render 13, style+layout 5)
-         30ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
-      input gotpointercapture 128ms to next paint (handlers 0ms)
-      input pointerup 128ms to next paint (handlers 0ms)
-      input lostpointercapture 128ms to next paint (handlers 0ms)
-phone-light       cpu 6  close story #2 (tap->move 58ms) frames   60  p50  16.7  p95   16.7  worst   33  slow   2%
-      input gotpointercapture 56ms to next paint (handlers 0ms)
-      input pointerup 56ms to next paint (handlers 1ms)
-      input lostpointercapture 56ms to next paint (handlers 0ms)
-phone-light       cpu 6  open story #3 (tap->move 149ms) frames   62  p50  16.7  p95   16.7  worst  100  slow   2%
-      long frame 85ms (render 12, style+layout 3)
-         17ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
-         5ms (forced layout 3) FrameRequestCallback ->  open @line 3122 «()=>{if(state.det===p)partPick()}); if(how=='quiz')setTimeo»
-      input gotpointercapture 136ms to next paint (handlers 0ms)
-      input pointerup 136ms to next paint (handlers 0ms)
-      input lostpointercapture 136ms to next paint (handlers 0ms)
-phone-light       cpu 6  close story #3 (tap->move 77ms) frames   62  p50  16.7  p95   16.8  worst   17  slow   0%
-      input gotpointercapture 64ms to next paint (handlers 0ms)
-      input pointerup 64ms to next paint (handlers 0ms)
-      input lostpointercapture 64ms to next paint (handlers 0ms)
-phone-light       cpu 6  open story #4 (tap->move 115ms) frames   62  p50  16.7  p95   16.8  worst   67  slow   2%
-      long frame 69ms (render 6, style+layout 2)
-         23ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
+phone             cpu 6  open story #5 (tap->move 117ms) frames   62  p50  16.7  p95   16.7  worst   67  slow   2%
+      long frame 70ms (render 9, style+layout 3)
+         21ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
       input gotpointercapture 96ms to next paint (handlers 0ms)
       input pointerup 96ms to next paint (handlers 0ms)
       input lostpointercapture 96ms to next paint (handlers 0ms)
-phone-light       cpu 6  close story #4 (tap->move 62ms) frames   61  p50  16.7  p95   16.8  worst   17  slow   0%
-      input gotpointercapture 56ms to next paint (handlers 0ms)
-      input pointerup 56ms to next paint (handlers 0ms)
-      input lostpointercapture 56ms to next paint (handlers 0ms)
-phone-light       cpu 6  open story #5 (tap->move 144ms) frames   62  p50  16.7  p95   16.8  worst  100  slow   2%
-      long frame 83ms (render 10, style+layout 3)
-         22ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
-      input gotpointercapture 128ms to next paint (handlers 0ms)
-      input pointerup 128ms to next paint (handlers 0ms)
-      input lostpointercapture 128ms to next paint (handlers 0ms)
-phone-light       cpu 6  close story #5 (tap->move 59ms) frames   60  p50  16.7  p95   16.8  worst   33  slow   2%
-      input gotpointercapture 56ms to next paint (handlers 0ms)
-      input pointerup 56ms to next paint (handlers 1ms)
-      input lostpointercapture 56ms to next paint (handlers 0ms)
-phone-light       cpu 6  feed scroll                  frames  258  p50  16.7  p95   16.8  worst   33  slow   3%
+phone             cpu 6  close story #5 (tap->move 60ms) frames   61  p50  16.7  p95   16.7  worst   17  slow   0%
+      input gotpointercapture 48ms to next paint (handlers 0ms)
+      input pointerup 48ms to next paint (handlers 0ms)
+      input lostpointercapture 48ms to next paint (handlers 0ms)
+phone             cpu 6  feed scroll                  frames  257  p50  16.7  p95   16.8  worst   33  slow   2%
       input gotpointercapture 56ms to next paint (handlers 0ms)
       input gotpointercapture 56ms to next paint (handlers 0ms)
       input gotpointercapture 56ms to next paint (handlers 0ms)
       picture grew on 0 of the opens and closes
-phone-light       cpu 6  lessons tap to Shastras and Vedas frames   56  p50  16.7  p95   33.3  worst   50  slow   5%
-      long frame 68ms (render 55, style+layout 29)
-         24ms (forced layout 4) Animation.onfinish -> both fin1 @line 3453 «()=>{if(++k!==2)return;a.onfinish=a.oncancel=b.onfinish=b.on»
+phone             cpu 6  lessons tap to Shastras and Vedas frames   57  p50  16.7  p95   33.3  worst   50  slow   5%
+      long frame 55ms (render 43, style+layout 19)
+         23ms (forced layout 3) Animation.onfinish -> both fin1 @line 3453 «()=>{if(++k!==2)return;a.onfinish=a.oncancel=b.onfinish=b.on»
       input gotpointercapture 56ms to next paint (handlers 0ms)
       input pointerup 56ms to next paint (handlers 1ms)
       input lostpointercapture 56ms to next paint (handlers 0ms)
-phone-light       cpu 6  lessons tap to Lessons       frames   56  p50  16.7  p95   33.3  worst   67  slow   5%
-      long frame 83ms (render 69, style+layout 30)
-         39ms (forced layout 8) Animation.onfinish -> both fin1 @line 3453 «()=>{if(++k!==2)return;a.onfinish=a.oncancel=b.onfinish=b.on»
-      long frame 50ms (render 39, style+layout 39)
-      input gotpointercapture 72ms to next paint (handlers 0ms)
-      input pointerup 72ms to next paint (handlers 0ms)
-      input lostpointercapture 72ms to next paint (handlers 0ms)
-phone-light       cpu 6  lessons swipe to Shastras and Vedas frames   95  p50  16.7  p95   16.8  worst   50  slow   2%
-      long frame 59ms (render 46, style+layout 22)
-         23ms (forced layout 3) Animation.onfinish -> both fin1 @line 3453 «()=>{if(++k!==2)return;a.onfinish=a.oncancel=b.onfinish=b.on»
-      long frame 52ms (render 30, style+layout 30)
-         6ms (forced layout 3) DIV.ontouchmove ->  on touchmove @line 3461 «e=>{if(!s)return;const t=e.touches[0],dx=t.clientX-s.x,dy=t.»
+phone             cpu 6  lessons tap to Lessons       frames   57  p50  16.7  p95   16.8  worst   50  slow   4%
+      long frame 68ms (render 54, style+layout 25)
+         29ms (forced layout 8) Animation.onfinish -> both fin1 @line 3453 «()=>{if(++k!==2)return;a.onfinish=a.oncancel=b.onfinish=b.on»
+      input gotpointercapture 64ms to next paint (handlers 0ms)
+      input pointerup 64ms to next paint (handlers 1ms)
+      input lostpointercapture 64ms to next paint (handlers 0ms)
+phone             cpu 6  lessons swipe to Shastras and Vedas frames  193  p50  16.7  p95   16.8  worst   50  slow   2%
+      long frame 51ms (render 38, style+layout 19)
+         19ms (forced layout 2) Animation.onfinish -> both fin1 @line 3453 «()=>{if(++k!==2)return;a.onfinish=a.oncancel=b.onfinish=b.on»
+      input gotpointercapture 40ms to next paint (handlers 0ms)
       input touchend 40ms to next paint (handlers 5ms)
       input pointerover 32ms to next paint (handlers 0ms)
-      input pointerenter 32ms to next paint (handlers 0ms)
-phone-light       cpu 6  lessons swipe to Lessons     frames   96  p50  16.7  p95   16.8  worst   67  slow   4%
-      long frame 72ms (render 36, style+layout 36)
-         22ms (forced layout 10) DIV.ontouchmove ->  on touchmove @line 3461 «e=>{if(!s)return;const t=e.touches[0],dx=t.clientX-s.x,dy=t.»
-      long frame 68ms (render 56, style+layout 25)
-         29ms (forced layout 7) Animation.onfinish -> both fin1 @line 3453 «()=>{if(++k!==2)return;a.onfinish=a.oncancel=b.onfinish=b.on»
-      long frame 56ms (render 37, style+layout 30)
-         16ms (forced layout 4) DIV.ontouchmove ->  on touchmove @line 3461 «e=>{if(!s)return;const t=e.touches[0],dx=t.clientX-s.x,dy=t.»
-      long frame 55ms (render 32, style+layout 32)
-         22ms (forced layout 7) DIV.ontouchmove ->  on touchmove @line 3461 «e=>{if(!s)return;const t=e.touches[0],dx=t.clientX-s.x,dy=t.»
-      input pointercancel 120ms to next paint (handlers 0ms)
-      input lostpointercapture 120ms to next paint (handlers 0ms)
-      input pointerout 120ms to next paint (handlers 0ms)
+phone             cpu 6  lessons swipe to Lessons     frames   96  p50  16.7  p95   16.8  worst   50  slow   4%
+      long frame 61ms (render 47, style+layout 21)
+         25ms (forced layout 6) Animation.onfinish -> both fin1 @line 3453 «()=>{if(++k!==2)return;a.onfinish=a.oncancel=b.onfinish=b.on»
+      long frame 54ms (render 25, style+layout 23)
+         17ms (forced layout 6) DIV.ontouchmove ->  on touchmove @line 3461 «e=>{if(!s)return;const t=e.touches[0],dx=t.clientX-s.x,dy=t.»
+      input gotpointercapture 88ms to next paint (handlers 0ms)
+      input pointercancel 88ms to next paint (handlers 0ms)
+      input lostpointercapture 88ms to next paint (handlers 0ms)
       lessons switches added 260 nodes to the list, first post kept: true
-phone-light: tap->story 221 148 149 115 144 ms; back->close 60 58 77 62 59 ms
-tablet-landscape  cpu 4  open story #1 (tap->move 119ms) frames   59  p50  16.7  p95   16.8  worst  117  slow   2%
-      long frame 118ms (render 11, style+layout 4)
-         59ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
-      input gotpointercapture 152ms to next paint (handlers 0ms)
-      input pointerup 152ms to next paint (handlers 1ms)
-      input lostpointercapture 152ms to next paint (handlers 0ms)
-tablet-landscape  cpu 4  close story #1 (tap->move 29ms) frames   59  p50  16.7  p95   16.8  worst   17  slow   0%
+phone: tap->story 210 160 119 116 117 ms; back->close 63 43 65 41 60 ms
+phone-grow-test   cpu 6  open story #1 (tap->move 146ms) frames   58  p50  16.7  p95   16.8  worst  167  slow   2%
+      long frame 159ms (render 21, style+layout 11)
+         76ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
+         5ms (forced layout 0) DIV#app.onclick ->  on click @line 5210 «e=>{const b=e.target.closest('[data-gts]');if(!b)return;e.st»
+      input gotpointercapture 192ms to next paint (handlers 0ms)
+      input pointerup 192ms to next paint (handlers 1ms)
+      input lostpointercapture 192ms to next paint (handlers 0ms)
+phone-grow-test   cpu 6  close story #1 (tap->move 37ms) frames   60  p50  16.7  p95   16.8  worst   17  slow   0%
       input gotpointercapture 56ms to next paint (handlers 0ms)
       input pointerup 56ms to next paint (handlers 0ms)
       input lostpointercapture 56ms to next paint (handlers 0ms)
-tablet-landscape  cpu 4  open story #2 (tap->move 113ms) frames   63  p50  16.7  p95   16.8  worst   50  slow   2%
-      long frame 63ms (render 10, style+layout 6)
-         20ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
-      input gotpointercapture 104ms to next paint (handlers 0ms)
-      input pointerup 104ms to next paint (handlers 0ms)
-      input lostpointercapture 104ms to next paint (handlers 0ms)
-tablet-landscape  cpu 4  close story #2 (tap->move 62ms) frames  125  p50  16.7  p95   16.8  worst   17  slow   0%
-      input gotpointercapture 56ms to next paint (handlers 0ms)
-      input pointerup 56ms to next paint (handlers 0ms)
-      input lostpointercapture 56ms to next paint (handlers 0ms)
-tablet-landscape  cpu 4  open story #3 (tap->move 82ms) frames   60  p50  16.7  p95   16.8  worst   83  slow   2%
-      long frame 86ms (render 35, style+layout 28)
-         15ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
+phone-grow-test   cpu 6  open story #2 (tap->move 127ms) frames   62  p50  16.7  p95   16.8  worst   67  slow   3%
+      long frame 85ms (render 10, style+layout 4)
+         32ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
+      input gotpointercapture 112ms to next paint (handlers 0ms)
+      input pointerup 112ms to next paint (handlers 0ms)
+      input lostpointercapture 112ms to next paint (handlers 0ms)
+phone-grow-test   cpu 6  close story #2 (tap->move 42ms) frames  123  p50  16.7  p95   16.7  worst   17  slow   0%
+      input pointerover 40ms to next paint (handlers 0ms)
+      input pointerenter 40ms to next paint (handlers 0ms)
+      input pointerenter 40ms to next paint (handlers 0ms)
+phone-grow-test   cpu 6  open story #3 (tap->move 74ms) frames   56  p50  16.7  p95   16.8  worst  117  slow   2%
+      long frame 104ms (render 42, style+layout 33)
+         22ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
       input gotpointercapture 160ms to next paint (handlers 0ms)
       input pointerup 160ms to next paint (handlers 0ms)
       input lostpointercapture 160ms to next paint (handlers 0ms)
-tablet-landscape  cpu 4  close story #3 (tap->move 46ms) frames   59  p50  16.7  p95   16.8  worst   33  slow   2%
-      input gotpointercapture 104ms to next paint (handlers 0ms)
-      input pointerup 104ms to next paint (handlers 0ms)
-      input lostpointercapture 104ms to next paint (handlers 0ms)
-tablet-landscape  cpu 4  open story #4 (tap->move 112ms) frames   63  p50  16.7  p95   16.7  worst   33  slow   3%
-      long frame 56ms (render 11, style+layout 7)
-         16ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
+phone-grow-test   cpu 6  close story #3 (tap->move 41ms) frames  123  p50  16.7  p95   16.7  worst   17  slow   0%
+      input gotpointercapture 64ms to next paint (handlers 0ms)
+      input pointerup 64ms to next paint (handlers 1ms)
+      input lostpointercapture 64ms to next paint (handlers 0ms)
+phone-grow-test   cpu 6  open story #4 (tap->move 110ms) frames   62  p50  16.7  p95   16.8  worst   67  slow   2%
+      long frame 71ms (render 8, style+layout 1)
+         25ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
+      input gotpointercapture 96ms to next paint (handlers 0ms)
+      input pointerup 96ms to next paint (handlers 0ms)
+      input lostpointercapture 96ms to next paint (handlers 1ms)
+phone-grow-test   cpu 6  close story #4 (tap->move 41ms) frames   60  p50  16.7  p95   16.8  worst   17  slow   0%
+      input gotpointercapture 40ms to next paint (handlers 0ms)
+      input pointerup 40ms to next paint (handlers 0ms)
+      input lostpointercapture 40ms to next paint (handlers 0ms)
+phone-grow-test   cpu 6  open story #5 (tap->move 104ms) frames   62  p50  16.7  p95   16.8  worst   50  slow   2%
+      long frame 67ms (render 7, style+layout 3)
+         21ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
       input gotpointercapture 88ms to next paint (handlers 0ms)
-      input pointerup 88ms to next paint (handlers 0ms)
+      input pointerup 88ms to next paint (handlers 1ms)
       input lostpointercapture 88ms to next paint (handlers 0ms)
-tablet-landscape  cpu 4  close story #4 (tap->move 64ms) frames  123  p50  16.7  p95   16.7  worst   17  slow   0%
-      input gotpointercapture 56ms to next paint (handlers 0ms)
-      input pointerup 56ms to next paint (handlers 1ms)
-      input lostpointercapture 56ms to next paint (handlers 0ms)
-tablet-landscape  cpu 4  open story #5 (tap->move 98ms) frames   62  p50  16.7  p95   16.8  worst   50  slow   2%
-      long frame 58ms (render 11, style+layout 6)
-         16ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
-      input gotpointercapture 88ms to next paint (handlers 0ms)
-      input pointerup 88ms to next paint (handlers 0ms)
-      input lostpointercapture 88ms to next paint (handlers 0ms)
-tablet-landscape  cpu 4  close story #5 (tap->move 60ms) frames  125  p50  16.7  p95   16.7  worst   17  slow   0%
-      input gotpointercapture 56ms to next paint (handlers 0ms)
-      input pointerup 56ms to next paint (handlers 0ms)
-      input lostpointercapture 56ms to next paint (handlers 0ms)
-tablet-landscape  cpu 4  feed scroll                  frames  261  p50  16.7  p95   16.8  worst   33  slow   1%
-      input gotpointercapture 72ms to next paint (handlers 0ms)
-      input gotpointercapture 56ms to next paint (handlers 0ms)
-      input gotpointercapture 56ms to next paint (handlers 0ms)
-      picture grew on 4 of the opens and closes
-tablet-landscape  cpu 4  lessons tap to Shastras and Vedas frames   59  p50  16.7  p95   16.8  worst   33  slow   2%
-      input gotpointercapture 56ms to next paint (handlers 0ms)
-      input pointerup 56ms to next paint (handlers 0ms)
-      input lostpointercapture 56ms to next paint (handlers 0ms)
-tablet-landscape  cpu 4  lessons tap to Lessons       frames   57  p50  16.7  p95   16.8  worst   50  slow   2%
-      long frame 57ms (render 44, style+layout 19)
-         24ms (forced layout 4) Animation.onfinish -> both fin1 @line 3453 «()=>{if(++k!==2)return;a.onfinish=a.oncancel=b.onfinish=b.on»
+phone-grow-test   cpu 6  close story #5 (tap->move 65ms) frames   61  p50  16.7  p95   16.8  worst   17  slow   0%
       input gotpointercapture 48ms to next paint (handlers 0ms)
       input pointerup 48ms to next paint (handlers 0ms)
       input lostpointercapture 48ms to next paint (handlers 0ms)
-tablet-landscape  cpu 4  lessons swipe to Shastras and Vedas frames   96  p50  16.7  p95   16.8  worst   33  slow   2%
+phone-grow-test   cpu 6  feed scroll                  frames  260  p50  16.7  p95   16.8  worst   33  slow   1%
+      input gotpointercapture 56ms to next paint (handlers 0ms)
+      input gotpointercapture 56ms to next paint (handlers 0ms)
+      input gotpointercapture 56ms to next paint (handlers 0ms)
+      picture grew on 6 of the opens and closes
+phone-grow-test   cpu 6  lessons tap to Shastras and Vedas frames   57  p50  16.7  p95   33.3  worst   33  slow   5%
+      long frame 56ms (render 42, style+layout 20)
+         22ms (forced layout 3) Animation.onfinish -> both fin1 @line 3453 «()=>{if(++k!==2)return;a.onfinish=a.oncancel=b.onfinish=b.on»
+      input gotpointercapture 56ms to next paint (handlers 0ms)
+      input pointerup 56ms to next paint (handlers 0ms)
+      input lostpointercapture 56ms to next paint (handlers 0ms)
+phone-grow-test   cpu 6  lessons tap to Lessons       frames   57  p50  16.7  p95   16.8  worst   50  slow   4%
+      long frame 59ms (render 44, style+layout 19)
+         25ms (forced layout 5) Animation.onfinish -> both fin1 @line 3453 «()=>{if(++k!==2)return;a.onfinish=a.oncancel=b.onfinish=b.on»
+      input gotpointercapture 48ms to next paint (handlers 0ms)
+      input pointerup 48ms to next paint (handlers 0ms)
+      input lostpointercapture 48ms to next paint (handlers 0ms)
+phone-grow-test   cpu 6  lessons swipe to Shastras and Vedas frames   95  p50  16.7  p95   16.7  worst   50  slow   2%
+      input touchend 48ms to next paint (handlers 5ms)
       input gotpointercapture 40ms to next paint (handlers 0ms)
-      input pointercancel 40ms to next paint (handlers 0ms)
-      input lostpointercapture 40ms to next paint (handlers 0ms)
-tablet-landscape  cpu 4  lessons swipe to Lessons     frames   97  p50  16.7  p95   16.8  worst   50  slow   4%
-      long frame 64ms (render 49, style+layout 19)
-         30ms (forced layout 12) Animation.onfinish -> both fin1 @line 3453 «()=>{if(++k!==2)return;a.onfinish=a.oncancel=b.onfinish=b.on»
+      input pointerover 32ms to next paint (handlers 0ms)
+phone-grow-test   cpu 6  lessons swipe to Lessons     frames   96  p50  16.7  p95   16.8  worst   50  slow   4%
+      long frame 63ms (render 49, style+layout 22)
+         27ms (forced layout 6) Animation.onfinish -> both fin1 @line 3453 «()=>{if(++k!==2)return;a.onfinish=a.oncancel=b.onfinish=b.on»
+      long frame 56ms (render 25, style+layout 24)
+         19ms (forced layout 8) DIV.ontouchmove ->  on touchmove @line 3461 «e=>{if(!s)return;const t=e.touches[0],dx=t.clientX-s.x,dy=t.»
       input gotpointercapture 88ms to next paint (handlers 0ms)
-      input pointercancel 80ms to next paint (handlers 0ms)
-      input lostpointercapture 80ms to next paint (handlers 0ms)
+      input pointercancel 88ms to next paint (handlers 0ms)
+      input lostpointercapture 88ms to next paint (handlers 0ms)
       lessons switches added 260 nodes to the list, first post kept: true
-tablet-landscape: tap->story 119 113 82 112 98 ms; back->close 29 62 46 64 60 ms
-laptop            cpu 3  open story #1 (tap->move 74ms) frames   55  p50  16.7  p95   16.8  worst   67  slow   4%
-      long frame 82ms (render 9, style+layout 4)
-         38ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
-      input pointerover 104ms to next paint (handlers 0ms)
-      input pointerenter 104ms to next paint (handlers 0ms)
-      input pointerenter 104ms to next paint (handlers 0ms)
-laptop            cpu 3  close story #1 (tap->move 14ms) frames   54  p50  16.7  p95   16.8  worst   17  slow   0%
-      input pointerout 32ms to next paint (handlers 0ms)
-      input pointerleave 32ms to next paint (handlers 0ms)
-      input pointerleave 32ms to next paint (handlers 0ms)
-laptop            cpu 3  open story #2 (tap->move 71ms) frames   57  p50  16.7  p95   16.7  worst   33  slow   2%
+phone-grow-test: tap->story 146 127 74 110 104 ms; back->close 37 42 41 41 65 ms
+phone-light       cpu 6  open story #1 (tap->move 195ms) frames   62  p50  16.7  p95   16.8  worst  150  slow   2%
+      long frame 148ms (render 8, style+layout 1)
+         73ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
+      input gotpointercapture 176ms to next paint (handlers 0ms)
+      input pointerup 176ms to next paint (handlers 1ms)
+      input lostpointercapture 176ms to next paint (handlers 0ms)
+phone-light       cpu 6  close story #1 (tap->move 58ms) frames   62  p50  16.7  p95   16.7  worst   17  slow   0%
+      input gotpointercapture 48ms to next paint (handlers 0ms)
+      input pointerup 48ms to next paint (handlers 0ms)
+      input lostpointercapture 48ms to next paint (handlers 0ms)
+phone-light       cpu 6  open story #2 (tap->move 113ms) frames   62  p50  16.7  p95   16.8  worst   67  slow   2%
+      long frame 80ms (render 9, style+layout 3)
+         28ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
+      input gotpointercapture 104ms to next paint (handlers 0ms)
+      input pointerup 104ms to next paint (handlers 0ms)
+      input lostpointercapture 104ms to next paint (handlers 0ms)
+phone-light       cpu 6  close story #2 (tap->move 68ms) frames  125  p50  16.7  p95   16.7  worst   17  slow   0%
+      input gotpointercapture 48ms to next paint (handlers 0ms)
+      input pointerup 48ms to next paint (handlers 1ms)
+      input lostpointercapture 48ms to next paint (handlers 0ms)
+phone-light       cpu 6  open story #3 (tap->move 153ms) frames   61  p50  16.7  p95   16.8  worst  100  slow   3%
+      long frame 93ms (render 8, style+layout 1)
+         21ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
+      input gotpointercapture 144ms to next paint (handlers 0ms)
+      input pointerup 144ms to next paint (handlers 0ms)
+      input lostpointercapture 144ms to next paint (handlers 0ms)
+phone-light       cpu 6  close story #3 (tap->move 66ms) frames  125  p50  16.7  p95   16.7  worst   17  slow   0%
+      input gotpointercapture 56ms to next paint (handlers 0ms)
+      input pointerup 56ms to next paint (handlers 0ms)
+      input lostpointercapture 56ms to next paint (handlers 0ms)
+phone-light       cpu 6  open story #4 (tap->move 95ms) frames   62  p50  16.7  p95   16.8  worst   50  slow   2%
+      long frame 64ms (render 6, style+layout 2)
+         21ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
+      input gotpointercapture 88ms to next paint (handlers 0ms)
+      input pointerup 88ms to next paint (handlers 0ms)
+      input lostpointercapture 88ms to next paint (handlers 0ms)
+phone-light       cpu 6  close story #4 (tap->move 64ms) frames  125  p50  16.7  p95   16.8  worst   17  slow   0%
+      input gotpointercapture 48ms to next paint (handlers 0ms)
+      input pointerup 48ms to next paint (handlers 0ms)
+      input lostpointercapture 48ms to next paint (handlers 0ms)
+phone-light       cpu 6  open story #5 (tap->move 98ms) frames   62  p50  16.7  p95   16.8  worst   50  slow   2%
+      long frame 68ms (render 8, style+layout 3)
+         20ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
+      input gotpointercapture 96ms to next paint (handlers 0ms)
+      input pointerup 96ms to next paint (handlers 0ms)
+      input lostpointercapture 96ms to next paint (handlers 0ms)
+phone-light       cpu 6  close story #5 (tap->move 58ms) frames   61  p50  16.7  p95   16.8  worst   17  slow   0%
+      input gotpointercapture 64ms to next paint (handlers 0ms)
+      input pointerup 64ms to next paint (handlers 0ms)
+      input lostpointercapture 64ms to next paint (handlers 0ms)
+phone-light       cpu 6  feed scroll                  frames  259  p50  16.7  p95   16.8  worst   33  slow   2%
+      input gotpointercapture 56ms to next paint (handlers 0ms)
+      input gotpointercapture 56ms to next paint (handlers 0ms)
+      input gotpointercapture 56ms to next paint (handlers 0ms)
+      picture grew on 0 of the opens and closes
+phone-light       cpu 6  lessons tap to Shastras and Vedas frames   58  p50  16.7  p95   16.8  worst   50  slow   3%
+      long frame 54ms (render 42, style+layout 21)
+         20ms (forced layout 4) Animation.onfinish -> both fin1 @line 3453 «()=>{if(++k!==2)return;a.onfinish=a.oncancel=b.onfinish=b.on»
+      input gotpointercapture 56ms to next paint (handlers 0ms)
+      input pointerup 56ms to next paint (handlers 1ms)
+      input lostpointercapture 56ms to next paint (handlers 0ms)
+phone-light       cpu 6  lessons tap to Lessons       frames   58  p50  16.7  p95   16.7  worst   50  slow   3%
+      long frame 66ms (render 53, style+layout 24)
+         28ms (forced layout 8) Animation.onfinish -> both fin1 @line 3453 «()=>{if(++k!==2)return;a.onfinish=a.oncancel=b.onfinish=b.on»
+      input gotpointercapture 64ms to next paint (handlers 0ms)
+      input pointerup 64ms to next paint (handlers 0ms)
+      input lostpointercapture 64ms to next paint (handlers 0ms)
+phone-light       cpu 6  lessons swipe to Shastras and Vedas frames  191  p50  16.7  p95   16.7  worst   50  slow   2%
+      long frame 52ms (render 29, style+layout 29)
+         7ms (forced layout 2) DIV.ontouchmove ->  on touchmove @line 3461 «e=>{if(!s)return;const t=e.touches[0],dx=t.clientX-s.x,dy=t.»
+      long frame 52ms (render 39, style+layout 21)
+         18ms (forced layout 2) Animation.onfinish -> both fin1 @line 3453 «()=>{if(++k!==2)return;a.onfinish=a.oncancel=b.onfinish=b.on»
+      input touchend 56ms to next paint (handlers 5ms)
+      input pointerover 40ms to next paint (handlers 0ms)
+      input pointerenter 40ms to next paint (handlers 0ms)
+phone-light       cpu 6  lessons swipe to Lessons     frames   95  p50  16.7  p95   16.8  worst   50  slow   4%
+      long frame 64ms (render 50, style+layout 23)
+         27ms (forced layout 9) Animation.onfinish -> both fin1 @line 3453 «()=>{if(++k!==2)return;a.onfinish=a.oncancel=b.onfinish=b.on»
+      long frame 55ms (render 24, style+layout 24)
+         19ms (forced layout 8) DIV.ontouchmove ->  on touchmove @line 3461 «e=>{if(!s)return;const t=e.touches[0],dx=t.clientX-s.x,dy=t.»
+      input gotpointercapture 88ms to next paint (handlers 0ms)
+      input pointercancel 88ms to next paint (handlers 1ms)
+      input lostpointercapture 88ms to next paint (handlers 0ms)
+      lessons switches added 260 nodes to the list, first post kept: true
+phone-light: tap->story 195 113 153 95 98 ms; back->close 58 68 66 64 58 ms
+tablet-landscape  cpu 4  open story #1 (tap->move 104ms) frames   59  p50  16.7  p95   16.7  worst  100  slow   2%
+      long frame 102ms (render 12, style+layout 5)
+         50ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
+      input gotpointercapture 136ms to next paint (handlers 0ms)
+      input pointerup 136ms to next paint (handlers 0ms)
+      input lostpointercapture 136ms to next paint (handlers 0ms)
+tablet-landscape  cpu 4  close story #1 (tap->move 28ms) frames   59  p50  16.7  p95   16.8  worst   17  slow   0%
+      input gotpointercapture 56ms to next paint (handlers 0ms)
+      input pointerup 56ms to next paint (handlers 0ms)
+      input lostpointercapture 56ms to next paint (handlers 0ms)
+tablet-landscape  cpu 4  open story #2 (tap->move 97ms) frames   62  p50  16.7  p95   16.7  worst   33  slow   3%
+      long frame 58ms (render 11, style+layout 6)
+         21ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
+      input gotpointercapture 96ms to next paint (handlers 0ms)
+      input pointerup 96ms to next paint (handlers 0ms)
+      input lostpointercapture 96ms to next paint (handlers 0ms)
+tablet-landscape  cpu 4  close story #2 (tap->move 61ms) frames  125  p50  16.7  p95   16.7  worst   17  slow   0%
+      input gotpointercapture 56ms to next paint (handlers 0ms)
+      input pointerup 56ms to next paint (handlers 0ms)
+      input lostpointercapture 56ms to next paint (handlers 0ms)
+tablet-landscape  cpu 4  open story #3 (tap->move 79ms) frames   60  p50  16.7  p95   16.8  worst   67  slow   2%
+      long frame 72ms (render 26, style+layout 21)
+         16ms (forced layout 1) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
+      input mouseover 128ms to next paint (handlers 0ms)
+      input mousedown 128ms to next paint (handlers 0ms)
+      input mouseup 128ms to next paint (handlers 0ms)
+tablet-landscape  cpu 4  close story #3 (tap->move 32ms) frames   59  p50  16.7  p95   16.7  worst   17  slow   0%
+      input gotpointercapture 64ms to next paint (handlers 0ms)
+      input pointerup 64ms to next paint (handlers 1ms)
+      input lostpointercapture 64ms to next paint (handlers 0ms)
+tablet-landscape  cpu 4  open story #4 (tap->move 86ms) frames   62  p50  16.7  p95   16.8  worst   33  slow   2%
+      input gotpointercapture 80ms to next paint (handlers 0ms)
+      input pointerup 80ms to next paint (handlers 0ms)
+      input lostpointercapture 80ms to next paint (handlers 0ms)
+tablet-landscape  cpu 4  close story #4 (tap->move 61ms) frames  125  p50  16.7  p95   16.7  worst   17  slow   0%
+      input gotpointercapture 48ms to next paint (handlers 0ms)
+      input pointerup 48ms to next paint (handlers 0ms)
+      input lostpointercapture 48ms to next paint (handlers 0ms)
+tablet-landscape  cpu 4  open story #5 (tap->move 80ms) frames   62  p50  16.7  p95   16.7  worst   33  slow   2%
+      input gotpointercapture 72ms to next paint (handlers 0ms)
+      input pointerup 72ms to next paint (handlers 1ms)
+      input lostpointercapture 72ms to next paint (handlers 0ms)
+tablet-landscape  cpu 4  close story #5 (tap->move 61ms) frames  123  p50  16.7  p95   16.7  worst   17  slow   0%
+      input gotpointercapture 48ms to next paint (handlers 0ms)
+      input pointerup 48ms to next paint (handlers 0ms)
+      input lostpointercapture 48ms to next paint (handlers 0ms)
+tablet-landscape  cpu 4  feed scroll                  frames  262  p50  16.7  p95   16.7  worst   17  slow   0%
+      input gotpointercapture 56ms to next paint (handlers 0ms)
+      input gotpointercapture 56ms to next paint (handlers 0ms)
+      input gotpointercapture 56ms to next paint (handlers 0ms)
+      picture grew on 6 of the opens and closes
+tablet-landscape  cpu 4  lessons tap to Shastras and Vedas frames   59  p50  16.7  p95   16.8  worst   33  slow   2%
+      input pointerover 40ms to next paint (handlers 0ms)
+      input pointerenter 40ms to next paint (handlers 0ms)
+      input pointerenter 40ms to next paint (handlers 0ms)
+tablet-landscape  cpu 4  lessons tap to Lessons       frames   58  p50  16.7  p95   16.8  worst   33  slow   2%
+      input gotpointercapture 48ms to next paint (handlers 1ms)
+      input pointerup 48ms to next paint (handlers 0ms)
+      input lostpointercapture 48ms to next paint (handlers 0ms)
+tablet-landscape  cpu 4  lessons swipe to Shastras and Vedas frames  197  p50  16.7  p95   16.7  worst   17  slow   0%
+      input pointerover 40ms to next paint (handlers 0ms)
+      input pointerenter 40ms to next paint (handlers 0ms)
+      input pointerenter 40ms to next paint (handlers 0ms)
+tablet-landscape  cpu 4  lessons swipe to Lessons     frames   96  p50  16.7  p95   16.8  worst   33  slow   2%
+      input gotpointercapture 72ms to next paint (handlers 0ms)
+      input pointercancel 56ms to next paint (handlers 0ms)
+      input lostpointercapture 56ms to next paint (handlers 0ms)
+      lessons switches added 260 nodes to the list, first post kept: true
+tablet-landscape: tap->story 104 97 79 86 80 ms; back->close 28 61 32 61 61 ms
+laptop            cpu 3  open story #1 (tap->move 70ms) frames   55  p50  16.7  p95   16.8  worst   67  slow   2%
+      long frame 78ms (render 9, style+layout 4)
+         36ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
+      input pointerover 96ms to next paint (handlers 0ms)
+      input pointerenter 96ms to next paint (handlers 0ms)
+      input pointerenter 96ms to next paint (handlers 0ms)
+laptop            cpu 3  close story #1 (tap->move 14ms) frames   54  p50  16.7  p95   16.7  worst   17  slow   0%
+laptop            cpu 3  open story #2 (tap->move 20ms) frames   57  p50  16.7  p95   16.7  worst   33  slow   2%
       input pointerout 72ms to next paint (handlers 0ms)
       input pointerleave 72ms to next paint (handlers 0ms)
       input pointerleave 72ms to next paint (handlers 0ms)
-laptop            cpu 3  close story #2 (tap->move 38ms) frames  113  p50  16.7  p95   16.7  worst   17  slow   0%
-laptop            cpu 3  open story #3 (tap->move 34ms) frames   54  p50  16.7  p95   16.8  worst   33  slow   2%
-      long frame 64ms (render 18, style+layout 12)
-         9ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
-      input pointerout 96ms to next paint (handlers 0ms)
-      input pointerover 96ms to next paint (handlers 0ms)
-      input pointerenter 96ms to next paint (handlers 0ms)
-laptop            cpu 3  close story #3 (tap->move 17ms) frames  109  p50  16.7  p95   16.7  worst   17  slow   0%
-      input pointerout 16ms to next paint (handlers 0ms)
+laptop            cpu 3  close story #2 (tap->move 50ms) frames  115  p50  16.7  p95   16.8  worst   17  slow   0%
       input pointerleave 16ms to next paint (handlers 0ms)
-      input pointerleave 16ms to next paint (handlers 0ms)
-laptop            cpu 3  open story #4 (tap->move 63ms) frames   58  p50  16.7  p95   16.7  worst   17  slow   0%
-      input pointerout 56ms to next paint (handlers 0ms)
-      input pointerleave 56ms to next paint (handlers 0ms)
-      input pointerleave 56ms to next paint (handlers 0ms)
-laptop            cpu 3  close story #4 (tap->move 38ms) frames  113  p50  16.7  p95   16.8  worst   17  slow   0%
+      input pointerover 16ms to next paint (handlers 0ms)
+      input pointerenter 16ms to next paint (handlers 0ms)
+laptop            cpu 3  open story #3 (tap->move 7ms) frames   57  p50  16.7  p95   16.8  worst   33  slow   2%
+      long frame 50ms (render 17, style+layout 12)
+         12ms (forced layout 0) DIV#app.onclick ->  on click @line 3295 «e=>{const T=e.target; if(r6tap(T,e))return; if(wTap(T))ret»
+      input pointerout 88ms to next paint (handlers 0ms)
+      input pointerover 88ms to next paint (handlers 0ms)
+      input pointerenter 88ms to next paint (handlers 0ms)
+laptop            cpu 3  close story #3 (tap->move 16ms) frames  109  p50  16.7  p95   16.7  worst   17  slow   0%
+      input pointerout 32ms to next paint (handlers 0ms)
+      input pointerleave 32ms to next paint (handlers 0ms)
+      input pointerleave 32ms to next paint (handlers 0ms)
+laptop            cpu 3  open story #4 (tap->move 62ms) frames   57  p50  16.7  p95   16.8  worst   33  slow   2%
+      input pointerout 64ms to next paint (handlers 0ms)
+      input pointerleave 64ms to next paint (handlers 0ms)
+      input pointerleave 64ms to next paint (handlers 0ms)
+laptop            cpu 3  close story #4 (tap->move 36ms) frames  113  p50  16.7  p95   16.8  worst   17  slow   0%
       input pointerout 24ms to next paint (handlers 0ms)
       input pointerleave 24ms to next paint (handlers 0ms)
       input pointerleave 24ms to next paint (handlers 0ms)
-laptop            cpu 3  open story #5 (tap->move 21ms) frames   57  p50  16.7  p95   16.7  worst   33  slow   2%
+laptop            cpu 3  open story #5 (tap->move 20ms) frames   57  p50  16.7  p95   16.8  worst   33  slow   2%
       input pointerout 56ms to next paint (handlers 0ms)
-      input pointerover 56ms to next paint (handlers 1ms)
+      input pointerover 56ms to next paint (handlers 0ms)
       input pointerenter 56ms to next paint (handlers 0ms)
-laptop            cpu 3  close story #5 (tap->move 34ms) frames  113  p50  16.7  p95   16.8  worst   17  slow   0%
+laptop            cpu 3  close story #5 (tap->move 46ms) frames   56  p50  16.7  p95   16.8  worst   17  slow   0%
       input pointerout 24ms to next paint (handlers 0ms)
       input pointerleave 24ms to next paint (handlers 0ms)
       input pointerleave 24ms to next paint (handlers 0ms)
-laptop            cpu 3  feed scroll                  frames  259  p50  16.7  p95   16.7  worst   17  slow   0%
+laptop            cpu 3  feed scroll                  frames  260  p50  16.7  p95   16.8  worst   17  slow   0%
       input pointerout 24ms to next paint (handlers 0ms)
       input pointerleave 24ms to next paint (handlers 0ms)
       input pointerleave 24ms to next paint (handlers 0ms)
       picture grew on 6 of the opens and closes
-laptop            cpu 3  lessons tap to Shastras and Vedas frames   55  p50  16.7  p95   16.8  worst   17  slow   0%
+laptop            cpu 3  lessons tap to Shastras and Vedas frames   55  p50  16.7  p95   16.7  worst   17  slow   0%
       input pointerout 32ms to next paint (handlers 0ms)
       input pointerleave 32ms to next paint (handlers 0ms)
       input pointerleave 32ms to next paint (handlers 0ms)
@@ -402,15 +372,14 @@ laptop            cpu 3  lessons tap to Lessons       frames   54  p50  16.7  p9
       input pointerout 48ms to next paint (handlers 0ms)
       input pointerleave 48ms to next paint (handlers 0ms)
       input pointerleave 48ms to next paint (handlers 0ms)
-laptop            cpu 3  lessons tap to Shastras and Vedas frames   54  p50  16.7  p95   16.8  worst   17  slow   0%
-      input pointerout 24ms to next paint (handlers 0ms)
-      input pointerleave 24ms to next paint (handlers 0ms)
-      input pointerleave 24ms to next paint (handlers 0ms)
+laptop            cpu 3  lessons tap to Shastras and Vedas frames  111  p50  16.7  p95   16.7  worst   17  slow   0%
+      input pointerout 32ms to next paint (handlers 0ms)
+      input pointerleave 32ms to next paint (handlers 0ms)
+      input pointerleave 32ms to next paint (handlers 0ms)
 laptop            cpu 3  lessons tap to Lessons       frames   54  p50  16.7  p95   16.8  worst   17  slow   0%
       input pointerout 48ms to next paint (handlers 0ms)
       input pointerleave 48ms to next paint (handlers 0ms)
       input pointerleave 48ms to next paint (handlers 0ms)
       lessons switches added 260 nodes to the list, first post kept: true
-laptop: tap->story 74 71 34 63 21 ms; back->close 14 38 17 38 34 ms
-PROBLEMS:
-  PROBLEM phone: tap to story, middle of five 174ms (budget 160ms at cpu 6)
+laptop: tap->story 70 20 7 62 20 ms; back->close 14 50 16 36 46 ms
+OK: every tap, slide and switch within budget
