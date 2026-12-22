@@ -570,6 +570,8 @@ the morning review (section 12) judges items 3 to 6 and 8 too, after the day is 
   ahead, `key` today); resolved items show outcome banners to readers who picked.
 - **Why this matters to you (`YOU_FROM = 2026-12-21`) [checked]:** every `news` and `markets` card carries 5 to 25 words
   with a concrete India daily-life anchor and no banned vague phrases.
+  From 22 Dec (`YOU_REAL_FROM`, his yes of 21 Dec, "Loosen all three") only where the link is real: never on a grim story,
+  and never the same impact phrase twice in a day [checked].
 - **How it works in 4 frames (`FRAMES_FROM = 2026-12-21`) [checked]:** every `how` lesson/timeless card carries 4
   distinct 14–100 char captions for the interactive 4-frame explainer.
 - **Share the takeaway (N10):** Share builds a `1080x1350` image under 300 KB with idea, picture, mark and link back.
@@ -620,3 +622,20 @@ weak as investors focused on wide interest-rate gaps with the United States."
 After (the 21 Dec correction): "The Bank of Japan, which sets the country's interest rates, has raised its main rate
 again. This rate hike takes effect today. The rate is now the highest since 1995. Still, the yen stayed weak.
 Investors earn much more interest in the United States, so money keeps flowing there."
+
+## 16. Every post a find, not a pile (the 22 Dec round) **[checked]**
+
+Shubham, 21 Dec: "give them interesting and surprising thing in every post and help them learn something new, rather than
+dumping things in a redundant design and manner back to back". DATA-SPEC 3.12, 3.14 and 3.26.
+
+- **Say it once (`SAYONCE_FROM = 2026-12-22`) [checked].** A card's hook, stl, see, take, why and b's first sentence each do
+  their own job; no two share half their content words. Before (21 Dec), the trilemma card said "two of three" in seven
+  places: hook, title, stl, b, rl.s, take and see. After: the hook asks or surprises, b explains, take says what it
+  changes for you, see says what the picture shows.
+- **The expert layer only where it adds (`XPONE_FROM = 2026-12-22`) [checked].** At least one of how, past, unk and data;
+  leave out a part that would only fill its box. The app leads with one of them as a find at the story's end.
+- **Where the facts stand only when they are disputed (`SIGNAL_REAL_FROM = 2026-12-22`) [checked].** No daily count.
+- **A word explained once is explained everywhere [checked: scripts/terms.py --check].** Gloss a hard term on the first
+  card that uses it; data/terms.json carries it into every later story.
+- **A sad number is not a show [app].** A grim story's toll never gets the big-number look, never counts up, and is never
+  the expert layer's lead table.

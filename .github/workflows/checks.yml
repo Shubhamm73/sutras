@@ -38,6 +38,8 @@ jobs:
         run: python3 scripts/check_day.py --all
       - name: The timeless library passes its checker
         run: python3 scripts/check_library.py
+      - name: The one dictionary of terms is up to date (scripts/terms.py, DATA-SPEC 3.26)
+        run: python3 scripts/terms.py --check
       - name: Pick the days to draw
         # Shubham, 20 Dec: old editions do not change, so the browser checks draw only the newest edition, any day this
         # push changed (a correction), and one fixed older day as a sample of every post type for app-wide changes.
