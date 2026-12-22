@@ -125,7 +125,10 @@ Where things live
   alone in a way that turns words inside a sentence into blocks (22 Dec: ".tvr b{display:flex}" stopped the edition).
 - The day's plan and Was this worth it? (DATA-SPEC 3.27, G11 and G12): src/js/24yyz-plan.js orders Today once per app open
   (light first post, effort up and down, the best lesson last; runs before 24yz-top); src/js/24zy-worth.js with
-  src/css/30zy-worth.css asks at the end of 1 story in 5; weight() in 12-overlays measures time against the time a post needs.
+  src/css/30zy-worth.css asks at the end of 1 story in 5; weight() in 12-overlays measures time against the time a post needs; the end of the day's
+  posts (tomorrow's question first, What you learned today, Go deeper) is src/js/24zz-day-end.js with src/css/30zz-day-end.css.
+  Your path (Money first, dr_path; 24yyy-path.js, 30zx-path.css), You wrote this (24yyw-wrote.js, a box in FT_SLOT after post 3)
+  and the growth line on You (24yyx-growth.js, with 30zw-wrote.css) run before the plan, which places the path's step.
 - What visitors are served (DATA-SPEC 3.24): tools/publish.mjs makes dist/ with only the app's files, minified; the Worker
   in wrangler.jsonc serves it, deployed by .github/workflows/deploy.yml ("Deploy to Cloudflare"; idle until the Cloudflare
   secrets exist). A new file the app fetches at run time must be added to FILES or FOLDERS in tools/publish.mjs, or the

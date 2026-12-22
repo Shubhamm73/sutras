@@ -775,6 +775,21 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
   the post's id; never a review, a timeless card from the library or a meme) one quiet line asks "Was this worth your
   time?" with Yes and Not really. The answer stays on the device (`dr_worth`, the topic's `wy` and `wn`) and moves the
   topic's weight a little; the line turns into a thank-you and never comes back for that post. No pop-up, no reminder.
+- **The end of the day (src/js/24zz-day-end.js with src/css/30zz-day-end.css, G13):** the day still ends ("A good place to
+  stop", 12 new posts and up to 3 reviews), and the end gives him something worth going on with: tomorrow's question first;
+  "What you learned today", the take-away of up to three posts read today, lessons and ideas first (in place of the single
+  "One line to carry"); the end-of-day check as before; and "Go deeper", one idea he hasn't opened that leads on from a post
+  he read today (its link's reason as the small line). Nothing there repeats a post from the day's list.
+- **Your path (src/js/24yyy-path.js with src/css/30zx-path.css, G14, his default 3):** one subject followed from the start,
+  one step a day: Money (the default; micro, macro, money, fin), AI (ai, ml, cs) or The mind (psych, pers, philo, grit),
+  or Off, under You, Settings (`dr_path`). The steps are that subject's lessons, oldest first; a step is done when read. If
+  today's posts hold an unread lesson of the path, it is the step and carries a thin bar ("Your path · Money, Step N of M");
+  if not, the oldest unread step comes in as one of the up to 3 older cards, never as a 13th new post.
+- **You wrote this (src/js/24yyw-wrote.js, G15):** once a day, after the third post, one of his own highlights or notes from
+  6 to 30 days ago comes back, oldest first and each once (`dr_ywt`), with the post it came from; Share and Hide as on the
+  other boxes. Not on a new reader's first days. His one-line take is the note on any story (A line for yourself).
+- **Growth on You (src/js/24yyx-growth.js, G16):** one line at the top of You: ideas learned, new words looked up and how
+  far along the path he is, this week only, and nothing on a week with nothing yet. No score to chase, no streak to lose.
 
 ## 4. Fields by kind
 
