@@ -59,6 +59,8 @@ for (const [W, H, rate, name, touch] of [[390, 844, 4, 'phone', true], [1024, 76
   /* scroll the feed */
   await run('feed scroll', async () => { if (touch) { const t = Date.now(); while (Date.now() - t < 3500) await drag(W / 2, H * .8, W / 2, H * .3, 220); } else { const t = Date.now(); while (Date.now() - t < 3500) { await page.mouse.wheel(0, 120); await wait(16); } } });
   await shot('02-feed-scrolled-header');
+  /* back to the top once the last swipe has run out: its glide goes on after a scrollTo and carried the heart from under the tap (23 Dec) */
+  for (let k = 0, y = -1; k < 25; k++) { const n = await pg(); if (n === y) break; y = n; await wait(150); }
   await E(() => scrollTo(0, 0)); await wait(400);
   /* like with the heart button (a tap on the card itself opens the story at once, so there is no double-tap) */
   const card = await page.$('article.post .ph1');
