@@ -1,8 +1,8 @@
 /* The top of For you (20 Dec night): the briefing row carries two small buttons, the time chooser and the filter; the chips
    and "How long have you got?" fold out under it only when asked for. src/js/24yz-top.js */
 .lcard.mkt{display:flex;align-items:center}
-.lcard.mkt .ltools{display:flex;align-items:center;gap:6px;margin-left:auto;flex:none}
-.lcard.mkt .ltb{display:inline-flex;align-items:center;gap:5px;height:34px;min-width:34px;padding:0 10px;border-radius:999px;border:1px solid #2f3336;background:none;color:#8b98a5;font:600 13px/1 var(--xf);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lcard.mkt .ltools{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
+.lcard.mkt .ltb{display:inline-flex;align-items:center;gap:4px;height:34px;min-width:34px;padding:0 12px;border-radius:999px;border:1px solid #2f3336;background:none;color:#8b98a5;font:600 13px/1 var(--xf);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .lcard.mkt .ltb[data-ftog="chips"]{padding:0;justify-content:center;width:34px}
 .lcard.mkt .ltb svg{width:17px;height:17px;flex:none}
 .lcard.mkt .ltb.on{border-color:#1d9bf0;color:#1d9bf0;background:#1d9bf014}
@@ -11,11 +11,11 @@
 .ffc.ftc[hidden],.tsel.ftc[hidden]{display:none}
 .ffc.ftc,.tsel.ftc{border-bottom:1px solid #2f3336}
 /* the short Sunday card between posts */
-.wkd-card.wkd-s .wkft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.wkd-card.wkd-s .wkft{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
 .wkd-card.wkd-s .wkft .wkr{margin:0}
 .wkd-card.wkd-s .wkfull{flex:none;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid #2f3336;background:none;color:#1d9bf0;font:700 13px var(--xf);cursor:pointer}
 /* a "Show me" answer anywhere a question sits outside a card (recall, the end of the day): the same pill as on a card */
-.gfw .showme{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:34px;padding:0 14px;border:1px solid var(--ac,#1d9bf0);border-radius:99px;background:none;color:var(--ac,#1d9bf0);font:700 15px var(--xf);cursor:pointer}
+.gfw .showme{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:34px;padding:0 16px;border:1px solid var(--ac,#1d9bf0);border-radius:99px;background:none;color:var(--ac,#1d9bf0);font:700 15px var(--xf);cursor:pointer}
 .gfw .showme svg{width:16px;height:16px}
 /* the story's top line already has its dot; the phone's extra dot after the section name is for the feed only */
 .dp .ph1.ph1-lv b::after{content:none}

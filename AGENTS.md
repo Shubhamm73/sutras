@@ -143,8 +143,8 @@ Where things live
 - The 23 Dec round (his "complete all the pending", CHECKLIST "Everything pending, 23 Dec"): the plan kept between opens
   (dr_plan), freshness, surprise, the minutes chosen and a share of other topics (24yyz-plan.js, 24ye-mix.js, 24zn-newcomer.js);
   reviews in four forms and two right in a row making a topic harder (24zv-recall.js, dr_rstk); Your take after a story
-  (24zzzt-take.js); one press and haptic (24zzzu-press.js); serif part subheads and Related chips (99z-look.css,
-  DATA-SPEC 3.28). A new style keeps to the press there.
+  (24zzzt-take.js); one press and haptic (24zzzu-press.js); serif part subheads, Related chips, the 4-point spacing and two
+  corner sizes (99z-look.css, DATA-SPEC 3.28). A new style keeps to the spacing, corners and press there.
 - What visitors are served (DATA-SPEC 3.24): tools/publish.mjs makes dist/ with only the app's files, minified; the Worker
   in wrangler.jsonc serves it, deployed by .github/workflows/deploy.yml ("Deploy to Cloudflare"; idle until the Cloudflare
   secrets exist). A new file the app fetches at run time must be added to FILES or FOLDERS in tools/publish.mjs, or the

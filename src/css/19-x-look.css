@@ -24,7 +24,7 @@ body{background:#000;color:var(--xt)}
 .side .mark,.hdr .mark{background:none;width:52px;height:52px;border-radius:50%;margin:0;color:var(--xt)}
 .side .mark:hover{background:#e7e9ea1a}
 .side .mark svg{width:30px;height:30px}
-.side .it{gap:20px;padding:12px;font-size:20px;font-weight:400;color:var(--xt);border-radius:999px;transition:background .2s}
+.side .it{gap:24px;padding:12px;font-size:20px;font-weight:400;color:var(--xt);border-radius:999px;transition:background .2s}
 .side .it:hover{background:#e7e9ea1a;color:var(--xt)}
 .side .it.on{font-weight:700;color:var(--xt)}
 .side .it.on svg{color:var(--xt)}
@@ -48,8 +48,8 @@ body{background:#000;color:var(--xt)}
 /* ---- the brief at the top: one plain post-like block ---- */
 .brief{padding:12px 16px;border-bottom:1px solid var(--xl)}
 .brief small{font-size:13px;font-weight:400;letter-spacing:normal;text-transform:none;color:var(--xg)}
-.brief h3{font-size:20px;font-weight:800;letter-spacing:normal;line-height:24px;margin:2px 0 10px}
-.brief ol{gap:10px}
+.brief h3{font-size:20px;font-weight:800;letter-spacing:normal;line-height:24px;margin:2px 0 12px}
+.brief ol{gap:12px}
 .brief li{font-size:15px;font-weight:400;line-height:20px;gap:12px}
 .brief li b{font-size:13px;font-weight:700;color:var(--xg)}
 .brief p.bold{font-size:15px;line-height:20px;border-radius:12px;background:none;border:1px solid var(--xl)}
@@ -71,9 +71,9 @@ body{background:#000;color:var(--xt)}
 .pl .nm,.dsec .nm{color:var(--xt);font-weight:700}
 .post .pq,.dtop .pq,.pq{margin:2px 0 0;padding:0;border:0;background:none;border-radius:0;font-family:var(--xf)!important;font-style:normal!important;font-weight:400!important;font-size:15px!important;line-height:20px!important;color:var(--xt)}
 .pq cite{margin-top:4px;font-size:15px;font-weight:400;color:var(--xg)}
-.md{margin-top:12px;border-radius:16px;border:1px solid var(--xl)}
-.fts{gap:0;margin-top:12px;border:1px solid var(--xl);border-radius:16px;overflow:hidden}
-.ft{border:0;border-radius:0;background:none;padding:10px 12px}
+.md{margin-top:12px;border-radius:20px;border:1px solid var(--xl)}
+.fts{gap:0;margin-top:12px;border:1px solid var(--xl);border-radius:20px;overflow:hidden}
+.ft{border:0;border-radius:0;background:none;padding:12px 12px}
 .ft+.ft{border-left:1px solid var(--xl)}
 .ft span{font-size:13px;font-weight:400;text-transform:none;letter-spacing:normal;color:var(--xg)}
 .ft b{font-size:15px;font-weight:700}
@@ -107,9 +107,9 @@ body{background:#000;color:var(--xt)}
 /* ---- right column ---- */
 .rail{flex:0 0 350px;padding:4px 0 16px 24px;gap:16px}
 .srch{background:#202327;padding:0 16px;height:42px;font-size:15px}
-.box{border:1px solid var(--xl);border-radius:16px;background:none;padding:12px 16px}
+.box{border:1px solid var(--xl);border-radius:20px;background:none;padding:12px 16px}
 .box h5{font-size:20px;font-weight:800;letter-spacing:normal;line-height:24px;margin-bottom:8px}
-.mk{font-size:15px;padding:10px 0;border-top:0}
+.mk{font-size:15px;padding:12px 0;border-top:0}
 .mk span{color:var(--xg)}
 .mk b{font-weight:700}
 .mk b.up{color:#00ba7c}.mk b.dn{color:#f4212e}
@@ -129,7 +129,7 @@ body{background:#000;color:var(--xt)}
 .dhd b{font-size:20px;font-weight:700;line-height:24px}
 .dhd small{font-size:13px;font-weight:400;color:var(--xg)}
 .dtop{padding:12px 16px}
-.dtop h1{font-size:26px!important;font-weight:700!important;line-height:32px!important;margin:6px 0 8px}
+.dtop h1{font-size:26px!important;font-weight:700!important;line-height:32px!important;margin:8px 0 8px}
 .dtop p{font-size:17px;line-height:24px}
 .prog{gap:0;padding:0;background:#000000e6;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--xl)}
 .prog button{position:relative;padding:16px;border:0;border-radius:0;font-size:15px;font-weight:500;color:var(--xg);transition:background .2s,color .2s}
@@ -138,21 +138,21 @@ body{background:#000;color:var(--xt)}
 .prog button.on::after{content:'';position:absolute;left:16px;right:16px;bottom:0;height:4px;border-radius:2px;background:var(--xb)}
 .dsec,.dsec.in,.dsec.kz{opacity:1!important;transform:none!important}
 .dsec{padding:16px}
-.dsec h4{font-size:20px;font-weight:800;letter-spacing:normal;text-transform:none;color:var(--xt);gap:10px}
+.dsec h4{font-size:20px;font-weight:800;letter-spacing:normal;text-transform:none;color:var(--xt);gap:12px}
 .dsec h4 i{width:24px;height:24px;font-size:13px;font-weight:700;background:none;border:1px solid var(--xl);color:var(--xg)}
 .dsec>p{font-size:17px;line-height:24px}
 .tln li{font-size:15px;line-height:20px}
 .tln li em{background:none;color:var(--xg)}
 .bars div{font-size:13px;font-weight:400;color:var(--xg)}
 .bars s{background:var(--ac);border-radius:4px}
-.why{border-radius:16px;background:none;border:1px solid var(--xl);font-size:15px;line-height:20px}
+.why{border-radius:20px;background:none;border:1px solid var(--xl);font-size:15px;line-height:20px}
 .why .wh{font-size:13px;letter-spacing:normal;text-transform:none;font-weight:700;color:var(--xg)}
-.lk{border-radius:16px;background:none}
+.lk{border-radius:20px;background:none}
 .lk:hover{background:#ffffff08;transform:none}
 .lk small{font-size:13px;font-weight:400}
 .lk b{font-size:15px}
 .quiz p{font-size:17px;font-weight:700}
-.quiz button{border-radius:999px;font-size:15px;font-weight:400;padding:11px 16px}
+.quiz button{border-radius:999px;font-size:15px;font-weight:400;padding:12px 16px}
 .quiz button:hover{border-color:var(--xb)}
 .quiz button.ok{background:#00ba7c22;border-color:#00ba7c}
 .quiz button.no{background:#f4212e1f;border-color:#f4212e}

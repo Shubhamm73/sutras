@@ -1,7 +1,7 @@
 /* the end of the day's posts (24zz-day-end.js): what he learned, and one idea to go deeper; quiet, left-aligned lists */
-.cup .delr,.cup .dedp{width:100%;max-width:520px;margin:14px auto 0;text-align:left}
-.cup .delr small,.cup .dedp small{display:block;margin:0 0 6px;color:#8b98a5;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-.cup .delr ol{margin:0;padding:0 0 0 20px;display:grid;gap:6px}
+.cup .delr,.cup .dedp{width:100%;max-width:520px;margin:16px auto 0;text-align:left}
+.cup .delr small,.cup .dedp small{display:block;margin:0 0 8px;color:#8b98a5;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.cup .delr ol{margin:0;padding:0 0 0 24px;display:grid;gap:8px}
 .cup .delr li{color:inherit;font-size:15px;line-height:1.45}
 .cup .dell{all:unset;display:inline;cursor:pointer;color:inherit;font:inherit;line-height:inherit}
 .cup .dell:focus-visible{outline:2px solid var(--ac,#1d9bf0);outline-offset:2px;border-radius:4px}

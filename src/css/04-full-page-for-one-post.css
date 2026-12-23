@@ -3,21 +3,21 @@
 .dp.open{transform:none}
 .col.dim .feed{transform:scale(.97);opacity:.5;transition:transform .42s cubic-bezier(.2,.8,.2,1),opacity .42s}
 .feed{transition:transform .42s cubic-bezier(.2,.8,.2,1),opacity .42s}
-.dhd{display:flex;align-items:center;gap:14px;padding:12px 16px;background:#000000a6;border-bottom:1px solid #2f3336;position:relative;z-index:2}
+.dhd{display:flex;align-items:center;gap:16px;padding:12px 16px;background:#000000a6;border-bottom:1px solid #2f3336;position:relative;z-index:2}
 .vph .dhd{padding-top:calc(10px + env(safe-area-inset-top,0px))}
 .back{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;transition:background .2s}
 .back:hover{background:#ffffff12}
 .dhd b{font-size:17px;font-weight:800}
 .dhd small{display:block;font-size:13px;color:#71767b;font-weight:600}
-.dbody{flex:1;overflow-y:auto;scrollbar-width:none;padding-bottom:40px}
+.dbody{flex:1;overflow-y:auto;scrollbar-width:none;padding-bottom:48px}
 .dbody::-webkit-scrollbar{display:none}
-.dtop{padding:16px 18px;border-bottom:1px solid #2f3336}
+.dtop{padding:16px 16px;border-bottom:1px solid #2f3336}
 .dtop h1{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.18;margin:8px 0}
 .dtop p{font-size:15px;line-height:1.55;color:#e7e9ea}
-.prog{display:flex;gap:6px;padding:12px 18px;position:sticky;top:0;z-index:6;isolation:isolate;background:#000;border-bottom:1px solid #2f3336;overflow-x:auto;scrollbar-width:none}
-.prog button{white-space:nowrap;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;color:#71767b;border:1px solid #2f3336;transition:all .25s}
+.prog{display:flex;gap:8px;padding:12px 16px;position:sticky;top:0;z-index:6;isolation:isolate;background:#000;border-bottom:1px solid #2f3336;overflow-x:auto;scrollbar-width:none}
+.prog button{white-space:nowrap;padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700;color:#71767b;border:1px solid #2f3336;transition:all .25s}
 .prog button.on{color:#000;background:var(--ac);border-color:var(--ac)}
-.dsec{padding:18px;border-bottom:1px solid #2f3336;opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.dsec{padding:16px;border-bottom:1px solid #2f3336;opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
 .dsec.in{opacity:1;transform:none}
 .dsec h4{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ac)}
 .dsec h4 i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 18%,transparent);font-size:13px;letter-spacing:0}
@@ -28,25 +28,25 @@
 .tln li em{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:#ffffff0c;border:1px solid #2f3336;color:var(--ac)}
 .tln li em svg{width:15px;height:15px}
 .bars{margin-top:12px;display:grid;gap:8px}
-.bars div{display:grid;grid-template-columns:minmax(0,38%) 1fr;gap:10px;align-items:center;font-size:13px;color:#8b9096;font-weight:600}
-.bars s{display:block;height:10px;border-radius:6px;background:linear-gradient(90deg,var(--ac),color-mix(in srgb,var(--ac) 50%,#fff));width:0;transition:width 1s cubic-bezier(.2,.8,.2,1);text-decoration:none}
+.bars div{display:grid;grid-template-columns:minmax(0,38%) 1fr;gap:12px;align-items:center;font-size:13px;color:#8b9096;font-weight:600}
+.bars s{display:block;height:10px;border-radius:12px;background:linear-gradient(90deg,var(--ac),color-mix(in srgb,var(--ac) 50%,#fff));width:0;transition:width 1s cubic-bezier(.2,.8,.2,1);text-decoration:none}
 .dsec.in .bars s{width:var(--w)}
-.bars b{font-size:13px;color:#e7e9ea;margin-left:6px}
-.why{margin-top:12px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--ac) 10%,transparent);border:1px solid color-mix(in srgb,var(--ac) 28%,transparent);font-size:15px;line-height:1.5}
+.bars b{font-size:13px;color:#e7e9ea;margin-left:8px}
+.why{margin-top:12px;padding:12px 16px;border-radius:12px;background:color-mix(in srgb,var(--ac) 10%,transparent);border:1px solid color-mix(in srgb,var(--ac) 28%,transparent);font-size:15px;line-height:1.5}
 .why .wh{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);margin-bottom:3px}
-.lk{display:flex;align-items:center;gap:12px;margin-top:10px;padding:12px;border-radius:14px;border:1px solid #2f3336;background:#ffffff05;width:100%;text-align:left;transition:background .2s,transform .2s}
+.lk{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px;border-radius:12px;border:1px solid #2f3336;background:#ffffff05;width:100%;text-align:left;transition:background .2s,transform .2s}
 .lk:hover{background:#ffffff0c;transform:translateX(3px)}
 .lk .av{width:34px;height:34px}.lk .av svg{width:17px;height:17px}
 .lk small{display:block;font-size:13px;color:#71767b;font-weight:600}
 .lk b{font-size:15px;font-weight:700;line-height:1.35}
 .quiz{margin-top:12px;display:grid;gap:8px}
 .quiz p{font-weight:800;font-size:15px}
-.quiz button{text-align:left;padding:11px 14px;border-radius:12px;border:1px solid #2f3336;font-size:15px;font-weight:600;transition:all .25s}
+.quiz button{text-align:left;padding:12px 16px;border-radius:12px;border:1px solid #2f3336;font-size:15px;font-weight:600;transition:all .25s}
 .quiz button:hover{border-color:var(--ac)}
 .quiz button.ok{background:#3ddc9722;border-color:#3ddc97}
 .quiz button.no{background:#ff6b6b1f;border-color:#ff6b6b}
 .quiz .ex{font-size:13px;color:#8b9096;display:none}
 .quiz.done .ex{display:block}
-.srcs{padding:16px 18px;display:flex;flex-wrap:wrap;gap:8px}
-.srcs a{font-size:13px;font-weight:700;color:#8b9096;padding:6px 10px;border-radius:999px;border:1px solid #2f3336;text-decoration:none}
+.srcs{padding:16px 16px;display:flex;flex-wrap:wrap;gap:8px}
+.srcs a{font-size:13px;font-weight:700;color:#8b9096;padding:8px 12px;border-radius:999px;border:1px solid #2f3336;text-decoration:none}
 .srcs a:hover{color:var(--ac);border-color:var(--ac)}
