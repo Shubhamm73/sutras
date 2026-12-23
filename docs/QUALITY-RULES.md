@@ -178,7 +178,8 @@ looks are drawn from (DATA-SPEC 3.10). From 20 Dec the checker (check_looks) ref
 (`arc`), with `mine` on fewer than 2 news, world or markets cards, with no `qt` on the Wisdom card, with a news card
 with facts but no `big` (the plain sentence under a big figure on what it counts; "9%" over "Peak share" tells a
 reader nothing; from 24 Dec also a first fact that is a year, a span of years or a date such as "Dec 10", BIGFIG_FROM [checked]: "2015–2025" drawn big
-over a pollution study told the reader nothing, 23 Dec), with a timeless card that has no chart `v`, or with fewer than 2 timeless cards that have `ask`. Both sides (4e) and Wait, what? (4h)
+over a pollution study told the reader nothing, 23 Dec; not checked but read for: a first figure that surprises, a count of
+people, money or a share, and never a short span like "2 days" or a bare unit like "24 units", as in the 22 and 23 Dec editions), with a timeless card that has no chart `v`, or with fewer than 2 timeless cards that have `ask`. Both sides (4e) and Wait, what? (4h)
 are checked on their own. What it cannot judge: whether a series truly builds, whether each For you line is an
 honest link and whether a timeless chart shows the idea rather than decorating it; the writer reads each one as a
 reader would, and the morning review scores it under picture and depth.
