@@ -222,11 +222,18 @@ def spoken(d, p):
 
 # ---------- finding each part again in one long reading ----------
 def likely_sec(t):
-    """about how long the voice takes over a text, fitted on 188 parts of the 15 to 23 Dec briefings (typical error 16%)"""
+    """about how long the voice speaks for a text, its silences left out: fitted on 140 parts of the 17 to 22 Dec briefings (error 10%)"""
     t = re.sub(r'<[^>]+>', '', t)
     deva = len(re.findall('[\u0904-\u0914\u0915-\u0939\u0958-\u0961]', t)) - t.count('\u094d')
     lat = sum(max(1, len(re.findall('[aeiouy]+', w.lower().rstrip('e')))) for w in re.findall("[A-Za-z']+", t))
-    return .133 * deva + .212 * lat + .126 * len(re.findall(r'\d', t)) + .77 * len(re.findall(r'[.!?।॥,;:]', t)) + .17
+    return .06 * deva + .144 * lat + .266 * len(re.findall(r'\d', t)) + .175 * len(re.findall(r'\S+', t))
+
+
+def sentences(t):
+    """a part cut where the voice stops for breath: sentence ends and the pauses asked for"""
+    t = re.sub(r'\s*<short pause>\s*', '\n', t)
+    out = [x.strip() for x in re.sub(r'(?<=[?!।॥])\s+|(?<=[^\W\d_]\.)\s+|(?<=\d\.)\s+(?=\D)', '\n', t).split('\n')]
+    return [x for x in out if re.search(r'\w', x)]
 
 
 def pauses(pcm, sr, least=.22):
@@ -250,63 +257,104 @@ def pauses(pcm, sr, least=.22):
                 out.append((i / 100, j / 100))
             i = j
         i += 1
+    # a breath between two pauses is part of the pause: short and far quieter than speech
+    talk, k = float(np.sqrt((rms[loud] ** 2).mean())), 0
+    while k < len(out) - 1:
+        x, y = out[k][1], out[k + 1][0]
+        if y - x <= .55 and np.sqrt((rms[round(x * 100):round(y * 100)] ** 2).mean()) < .3 * talk:
+            out[k:k + 2] = [(out[k][0], out[k + 1][1])]
+        else:
+            k += 1
     return out, on[0] / 100, (on[-1] + 1) / 100
 
 
-SLOW = {'poems': 1.25, 'verse': 1.75}   # verse is read more slowly than talk (measured, 15 to 23 Dec)
+LOOSE = {'poems': .22, 'verse': .3}   # how freely a reading's pace may vary: poems and the shloka more than talk
 
 
-def split_parts(pcm, sr, texts, slow=None):
-    """[(start, end)] of each text inside one reading of all of them, or None when it can't be told. The long pauses between
-    parts are the longest silences, and each part takes about the time its words need: the split that fits both best wins."""
+def split_parts(pcm, sr, texts, chs=None):
+    """[(start, end)] of each text inside one reading of all of them, or None when it can't be told. Every sentence is laid
+    against the stretches of sound between silences: the split whose sentences each take about the time their words need, with
+    the parts ending at the longer pauses, wins. The pace of the talk, the poems and the verse is learned from the reading itself
+    and the split made again with it. Two sentences read without a breath between them may share a stretch."""
     sil, a, z = pauses(pcm, sr)
-    k = len(texts)
-    want = [likely_sec(t) * f for t, f in zip(texts, slow or [1] * len(texts))]
-    if z - a < .6 * sum(want):
-        return None  # cut short
-    if k == 1:
-        return [(a, z)]
-    if len(sil) < k - 1:
-        return None
-    rate = (z - a) / (sum(want) + 1.0 * (k - 1))
-    want = [w * rate for w in want]
-    # best[i][j]: cheapest way to end part i at silence j
-    INF = 1e9
-    cost = lambda i, s0, s1: ((s1 - s0 - want[i]) / (.18 * want[i] + .8)) ** 2 if s1 > s0 else INF
-    gap = lambda j: -6.0 * min(sil[j][1] - sil[j][0], 1.8)
-    best = [[INF] * len(sil) for _ in range(k - 1)]
-    back = [[-1] * len(sil) for _ in range(k - 1)]
-    for j in range(len(sil)):
-        best[0][j] = cost(0, a, sil[j][0]) + gap(j)
-    for i in range(1, k - 1):
-        for j in range(i, len(sil)):
-            for h in range(i - 1, j):
-                if best[i - 1][h] < INF:
-                    c = best[i - 1][h] + cost(i, sil[h][1], sil[j][0]) + gap(j)
-                    if c < best[i][j]:
-                        best[i][j], back[i][j] = c, h
-    end, last = min((best[k - 2][j] + cost(k - 1, sil[j][1], z), j) for j in range(len(sil)))
-    if end >= INF / 2:
-        return None
-    cut = [last]
-    for i in range(k - 2, 0, -1):
-        cut.append(back[i][cut[-1]])
-    cut.reverse()
+    kind = [c if c in LOOSE else 'talk' for c in (chs or ['talk'] * len(texts))]
+    U = []  # [seconds of sound expected, last sentence of its part?, its part]
+    for q, t in enumerate(texts):
+        S = sentences(t)
+        U += [(likely_sec(x), i == len(S) - 1, q) for i, x in enumerate(S)]
+    sound, tot, t = [], 0.0, a  # sound[j]: seconds of sound before silence j (a silence inside a sentence costs nothing)
+    for x, y in sil:
+        tot += x - t
+        sound.append(tot)
+        t = y
+    sound.append(tot + z - t)
+    full = sum(u[0] for u in U)
+    if not U or not .7 * full <= sound[-1] <= 1.6 * full or len(texts) - 1 > len(sil):
+        return None  # cut short, or something was added
+    n, m, INF = len(U), len(sil), 1e9
+    long = lambda j: min(sil[j][1] - sil[j][0], 1.4)
+    at = lambda j: 0.0 if j == m + 1 else sound[j]
+
+    def lay(pace):
+        # best[i][j]: sentences 0..i-1 are done at silence j (j = m is the end, m + 1 the very start)
+        best = [[INF] * (m + 2) for _ in range(n + 1)]
+        back = [[None] * (m + 2) for _ in range(n + 1)]
+        best[0][m + 1] = 0.0
+        for i in range(1, n + 1):
+            k_ = kind[U[i - 1][2]]
+            tol = LOOSE.get(k_, .13)
+            for j in ([m] if i == n else range(m)):
+                bonus = 0 if i == n else (5.0 * long(j) if U[i - 1][1] else 1.5 * min(long(j), .7))
+                for k in (1, 2, 3):
+                    if i - k < 0 or any(U[q][1] for q in range(i - k, i - 1)):
+                        break
+                    want = sum(U[q][0] for q in range(i - k, i)) * pace[k_]
+                    for h in ([m + 1] if i == k else range(m)):
+                        got = at(j) - at(h)
+                        if best[i - k][h] >= INF or not 0 < got <= 2.2 * want + 1:
+                            continue
+                        c = best[i - k][h] + ((got - want) / (tol * want + .22)) ** 2 + 1.2 * (k - 1) - bonus
+                        if c < best[i][j]:
+                            best[i][j], back[i][j] = c, (i - k, h)
+        if best[n][m] >= INF / 2:
+            return None
+        cut, i, j = [], n, m
+        while back[i][j]:
+            if i < n and U[i - 1][1]:
+                cut.append(j)
+            i, j = back[i][j]
+        return cut[::-1]
+
+    need = [sum(u[0] for u in U if u[2] == q) for q in range(len(texts))]
+    pace = {'talk': 1.0, 'poems': 1.15, 'verse': 1.6}   # the first guess, from the 17 to 22 Dec briefings: Sanskrit is read slowest
+    cut = None
+    for _ in range(5):
+        new = lay(pace)
+        if new is None:
+            return None
+        edge = [0.0] + [sound[j] for j in new] + [sound[-1]]
+        got = [y - x for x, y in zip(edge, edge[1:])]
+        if new == cut:
+            break
+        cut = new
+        for k in pace:
+            w = sum(x for x, c in zip(need, kind) if c == k)
+            if w:
+                pace[k] = min(2.4 if k == 'verse' else 1.6, max(.75, sum(g for g, c in zip(got, kind) if c == k) / w))
     out, t = [], a
     for j in cut:
         out.append((t, sil[j][0]))
         t = sil[j][1]
     out.append((t, z))
-    off = [abs(e - s0 - w) / w for (s0, e), w in zip(out, want)]
-    if max(off) > .75 or sum(o > .45 for o in off) > max(1, k // 8):
-        return None
-    return out
+    # every part about as long as its words need, or the split is not to be trusted
+    off = [abs(g - w * pace[c]) / (w * pace[c] + .5) for g, w, c in zip(got, need, kind)]
+    return None if len(out) != len(texts) or max(off) > .5 or sum(o > .3 for o in off) > max(1, len(off) // 9) else out
 
 
-def read_block(V, texts, slow=None):
+def read_block(V, texts, chs):
     """one reading of several parts, cut into them: [(pcm)] per part, or None"""
     pcm = V.say(PAUSE.join(texts), STYLE)
-    cut = split_parts(pcm, V.sr, texts, slow)
+    cut = split_parts(pcm, V.sr, texts, chs)
     if cut is None:
         return None
     pad = .06  # keep the soft edges of the first and last sound
@@ -349,16 +397,15 @@ def check_voice(parts, sr):
 def render(d, P, voice=VOICE):
     V = Voice(voice)
     texts = [spoken(d, p) for p in P]
-    slow = [SLOW.get(p['ch'], 1) for p in P]
-    parts, calls = read_block(V, texts, slow), 1
+    parts, calls = read_block(V, texts, [p['ch'] for p in P]), 1
     if parts is None:
         print('The one long reading could not be cut into its parts; reading it in three long calls with the same voice.', file=sys.stderr)
         parts = []
-        for chs in BLOCKS:
-            T = [t for t, p in zip(texts, P) if p['ch'] in chs]
+        for block in BLOCKS:
+            T = [t for t, p in zip(texts, P) if p['ch'] in block]
             if not T:
                 continue
-            got = read_block(V, T, [f for f, p in zip(slow, P) if p['ch'] in chs])
+            got = read_block(V, T, [p['ch'] for p in P if p['ch'] in block])
             calls += 1
             if got is None:  # still no clear cut: this block part by part, the same voice and style
                 got = [V.say(t, STYLE) for t in T]

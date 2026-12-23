@@ -4896,6 +4896,9 @@ def main(argv):
         if paths and os.path.exists(lat) and open(lat, 'rb').read() != open(paths[-1], 'rb').read():
             print('FAIL data/latest.json is not byte-identical to the newest day')
             ok = False
+        for x in writers_file_problems():
+            print('FAIL lib/writers.json: ' + x)
+            ok = False
         return 0 if ok else 1
     if argv[0] == '--writers':
         return list_writers(argv[1] if len(argv) > 1 else None)
