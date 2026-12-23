@@ -5660,9 +5660,12 @@ async function listenLoad(again){const dt=state.data&&state.data.date;if(!dt||(L
  if(LX.a&&LX.j&&LX.j.date!==dt)stopListen();
  LX.j=j;if(state.f=='all'&&!fin.querySelector('.lcard')&&!(typeof __drFirstDone!='undefined'&&__drFirstDone)){const b=fin.querySelector('.brief');if(b)b.insertAdjacentHTML('beforebegin',listenCard())}
  if(!(navigator.connection&&navigator.connection.saveData))setTimeout(()=>idle(()=>audioURL(dt,true)),6000)}
-async function audioURL(dt,warm){const u='data/audio/brief-'+dt+'.mp3';let res=null;
+/* the saved recording is kept under its size, so a briefing remade the same day is fetched again, never this morning's copy
+   played under the new words (23 Dec) */
+async function audioURL(dt,warm){const u='data/audio/brief-'+dt+'.mp3?v='+(LX.j&&LX.j.date===dt&&+LX.j.size||0);let res=null;
  try{const c=await caches.open('sutras-audio');res=await c.match(u);if(!res){const r=await fetch(u);if(!r.ok)return null;await c.put(u,r.clone());res=r;
-   const ks=await c.keys();const old=ks.map(k=>k.url).filter(x=>/brief-\d{4}-\d\d-\d\d\./.test(x)&&x.match(/brief-(\d{4}-\d\d-\d\d)/)[1]<addDays(dt,-3));old.forEach(x=>c.delete(x))}}
+   const ks=await c.keys();const old=ks.map(k=>k.url).filter(x=>/brief-\d{4}-\d\d-\d\d\./.test(x)&&x.match(/brief-(\d{4}-\d\d-\d\d)/)[1]<addDays(dt,-3));old.forEach(x=>c.delete(x));
+   ks.forEach(k=>{if(k.url.includes('brief-'+dt+'.mp3')&&!k.url.endsWith(u))c.delete(k)})}}
  catch(e){if(warm)return null;try{const r=await fetch(u);if(r.ok)res=r}catch(_){}}
  if(!res||warm)return null;return URL.createObjectURL(await res.blob())}
 function stripHTML(){const C=chapters(),d=LX.j.dur;return `<div class="lstrip" aria-hidden="true">${C.map(c=>`<i style="flex:${Math.max(.6,(c.t1-c.t0)/d*100).toFixed(2)}"><b></b></i>`).join('')}</div>`}
