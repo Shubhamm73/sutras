@@ -826,6 +826,10 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
   the phone (src/js/24yyz-plan.js; Why this card? in 24yk-upgrades.js).
 - **Tomorrow's question at the top (G27):** the same question the end of the day shows (a timeless card's `ask`, picked by
   teasePick in 24y-more.js) also sits under the date on the briefing row, once the library has loaded (src/js/24yz-top.js).
+- **One next step at a story's end (G26, 22 Dec):** the Next part shows one card: "Next question" with the related card's
+  own question (its hook when it ends in "?", else its guess or quiz question) and "Find out", or "Read next" with its reason
+  or title and "Open" when it has no question (23 Dec: a markets card showed a title under "Next question"); the rest sit
+  under More related (src/js/24w-wander.js, wanOn).
 - **The plan, finished (his "complete all the pending", 23 Dec; G29 to G34, all app only, src/js/24yyz-plan.js unless named):**
   the day's order is saved (`dr_plan`) and kept between opens until the next edition; each post's score adds freshness
   (today's news counts most in the morning and fades over the day, lessons steady) and surprise (a question, something to
