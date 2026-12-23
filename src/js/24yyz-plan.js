@@ -22,7 +22,10 @@ const plW=p=>typeof mixW=='function'&&p&&p.tp?mixW(p.tp):1;
 const plPic=p=>typeof phOk=='function'&&phOk(p);
 const plQ=p=>/\?\s*$/.test(String(p&&p.hook||''));
 /* a good first post */
-function plFirstScore(p){if(!p||p._k=='markets'||plGrim(p)||p._rev)return -9;let s=0;
+/* the card One thing explains is never first: One thing sits after post 3 and that card is kept below post 6 (24zn-newcomer
+   item 3), so as the first post it was moved down and a weaker post took its place (23 Dec: Starship's photo story went 7th) */
+const plOneSrc=p=>{const o=state.data&&state.data.one;return !!(o&&o.from&&p&&(p.key===o.from||(typeof byKey!='undefined'&&byKey[o.from]===p)))};
+function plFirstScore(p){if(!p||p._k=='markets'||plGrim(p)||p._rev||plOneSrc(p))return -9;let s=0;
  /* G22: the day's Wait, what? fact is the first card, so the first post is a news story with a real photo when one is not
     grim (the newcomer start, now for everyone); else a light post with a picture or a question */
  if((p._k=='news'||p._k=='world')&&plPic(p)&&!/^(tense|sombre)$/.test(toneOf(p)))s+=4;
