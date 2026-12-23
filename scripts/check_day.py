@@ -2914,6 +2914,10 @@ LOOKS_ASK = 2
 # every news card with facts carries it. It has no digits (the figure is right above it) and shares no 4-word run
 # with the headline or hook it sits beside.
 BIG_FROM = '2026-12-20'
+# From BIGFIG_FROM a news card's first fact is a real figure, not a year, a decade or a span of years: For you may draw that
+# figure big with `big` under it, and a date drawn big tells the reader nothing (23 Dec: "2015–2025" over a pollution study)
+BIGFIG_FROM = '2026-12-24'
+FIGYR = re.compile(r'^(?:1[5-9]\d\d|20\d\d)(?:s|\s?[–-]\s?(?:\d\d|1[5-9]\d\d|20\d\d))?$')
 BIG_LEN = (40, 120)
 
 
@@ -2924,6 +2928,10 @@ def check_big(D):
         if not isinstance(c, dict):
             continue
         w, b = where('news', i, c), c.get('big')
+        fx0 = (c.get('facts') or [None])[0]
+        if ds >= BIGFIG_FROM and isinstance(fx0, (list, tuple)) and len(fx0) >= 2 and FIGYR.match(str(fx0[1]).strip()):
+            D.bad(w, f'the first fact\'s figure "{fx0[1]}" is a year or a span of years; For you may draw the first figure big, so lead '
+                     'with a count, an amount or a share and put the dates later (DATA-SPEC 4)')
         if b is None:
             if ds >= BIG_FROM and c.get('facts'):
                 D.bad(w, 'no big: one plain sentence saying what the first fact\'s figure counts, shown under the figure when For you '
@@ -3263,7 +3271,7 @@ def report(D):
     return False
 
 
-DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM', 'QUALITY_FROM', 'ONCE_FROM', 'TODAY_FROM', 'WISTODAY_FROM', 'HOOK_FROM', 'PIC_ALL_FROM', 'GUESS_FROM', 'MKT_FROM', 'ONE_FROM', 'STORIES_FROM', 'STORYPIC_FROM', 'FU_FROM', 'GLOSS_FROM', 'CALL_FROM', 'YOU_FROM', 'FRAMES_FROM', 'ONE_STORY_FROM', 'EN_FROM', 'BRIEF_EN_FROM', 'PLAIN_FROM', 'XPONE_FROM', 'YOU_REAL_FROM', 'SIGNAL_REAL_FROM', 'SAYONCE_FROM', 'PICSAY_FROM', 'RUPEE_FROM', 'SHAPE_FROM')
+DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'BIGFIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM', 'QUALITY_FROM', 'ONCE_FROM', 'TODAY_FROM', 'WISTODAY_FROM', 'HOOK_FROM', 'PIC_ALL_FROM', 'GUESS_FROM', 'MKT_FROM', 'ONE_FROM', 'STORIES_FROM', 'STORYPIC_FROM', 'FU_FROM', 'GLOSS_FROM', 'CALL_FROM', 'YOU_FROM', 'FRAMES_FROM', 'ONE_STORY_FROM', 'EN_FROM', 'BRIEF_EN_FROM', 'PLAIN_FROM', 'XPONE_FROM', 'YOU_REAL_FROM', 'SIGNAL_REAL_FROM', 'SAYONCE_FROM', 'PICSAY_FROM', 'RUPEE_FROM', 'SHAPE_FROM')
 
 
 def apply_rules_as_of(day):

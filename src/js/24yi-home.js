@@ -50,7 +50,10 @@ function backB(id){const v=liked[id];if(!v)return '';const n=notes[id],nt=n&&n._
 /* The thread: today's first story whose links name a lesson of today, and that lesson */
 function bridgeB(p){if(HBX.has('thr:'+p.id))return '';const L=(p.links||[]).map(l=>({l,q:byKey[l.to]})).find(x=>x.q&&x.q._k=='lessons');if(!L)return '';
   return `<div class="brc" style="${vars(TOP.lessons)}"><div class="av">${ic('link')}</div><div class="pb"><div class="brt"><b>The thread</b><span>·</span><span>how today connects</span></div>${L.l.r?`<p class="brr">${esc(L.l.r)}</p>`:''}<div class="brg"><button type="button" class="brn" data-hopen="${esc(p.id)}"><small>Today’s story</small><b>${esc(p.sh||p.t)}</b></button><span class="brar" aria-hidden="true">${ic('arrow')}</span><button type="button" class="brn to" data-hopen="${esc(L.q.id)}"><small>The idea behind it</small><b>${esc(cap1(L.q.idea||L.q.sh||L.q.t))}</b></button></div>${bxActs('thr:'+p.id)}</div></div>`}
-const figLike=v=>{if(typeof v!='string'||v.length>14)return false;v=v.trim();return /^[+\-−~]?[$₹€£¥]?\d[\d.,]*\s?(%|bn|tn|m|k|x|million|billion|trillion|crore|lakh)?$/i.test(v)||/^\d+\s?[–-]\s?\d+$/.test(v)};
+/* a figure worth drawing big: a count, an amount or a share. A year, a decade or a span of years is a date, not a figure
+   (23 Dec, seen live: "2015–2025" drawn big meant nothing), and neither is a fact labelled as a date or a span */
+const FIGYR=/^(?:1[5-9]\d\d|20\d\d)(?:s|\s?[–-]\s?(?:\d\d|1[5-9]\d\d|20\d\d))?$/,FIGLAB=/\b(span|since|dates?|period|founded|built|era|decade|century|in year)\b/i;
+const figLike=(v,lab)=>{if(typeof v!='string'||v.length>14)return false;v=v.trim();if(FIGYR.test(v)||(lab&&FIGLAB.test(String(lab))&&!/[%$₹€£¥]/.test(v)))return false;return /^[+\-−~]?[$₹€£¥]?\d[\d.,]*\s?(%|bn|tn|m|k|x|million|billion|trillion|crore|lakh)?$/i.test(v)||/^\d+\s?[–-]\s?\d+$/.test(v)};
 {const _c=compose;compose=function(){const r=_c.apply(this,arguments);if(state.f!='all'||!r)return r;
   HM.wowAt={};HM.back=null;HM.backAt=null;HM.bridge=null;HM.big.clear();HM.qc.clear();
   if(FF!='all'){r.head=chipsB();
@@ -63,7 +66,7 @@ const figLike=v=>{if(typeof v!='string'||v.length>14)return false;v=v.trim();ret
   if(W[0]){const at=L[4]||L[L.length-1];if(at)HM.wowAt[at.id]=W[0]}
   const b=backPick();if(b&&L[7]&&!L.some(p=>p.id===b)){HM.back=b;HM.backAt=L[7].id}
   const br=L.find(p=>(p._k=='news'||p._k=='world')&&p.d===state.data.date&&(p.links||[]).some(l=>byKey[l.to]&&byKey[l.to]._k=='lessons'));if(br)HM.bridge=br.id;
-  let n=0,m=0;for(const p of L){if(p._k=='news'&&!(p.sb&&p.sb.length)&&(p.facts||[]).length&&figLike(p.facts[0][1])){if(n++%3==0)HM.big.add(p.id)}
+  let n=0,m=0;for(const p of L){if(p._k=='news'&&!(p.sb&&p.sb.length)&&(p.facts||[]).length&&figLike(p.facts[0][1],p.facts[0][0])){if(n++%3==0)HM.big.add(p.id)}
     else if(p._k=='lessons'&&p.q&&p.q.q&&!p.ask&&p.tp!='veda'&&p.tp!='wis'&&!p._tl){if(m++%3==1)HM.qc.add(p.id)}}
   return r}}
 {const _p=post;post=function(p,i){if(!p||state.f!='all')return _p(p,i);let q=p,big='',qc='',qt='';

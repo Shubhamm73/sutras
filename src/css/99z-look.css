@@ -204,3 +204,7 @@ html.lt body .feedin>.ltsum{color:var(--mut)}
 .feedin>article.post.mkc+article.post.mkc{padding-top:16px}
 .onec .onefig figure.md,html.lt body .onec .onefig figure.md{border:0;background:transparent}
 .onec .onefig svg.art>rect:nth-of-type(-n+3){fill:transparent;fill-opacity:0}
+/* one left edge on every card (23 Dec, seen live: the saffron Read pill sat 6px left of the text, because the button row was
+   pulled left to line up the old bare icons); the pill now starts where the grey line and the hook start, at every size.
+   scripts/layout_check.mjs measures it on every For you card */
+.post.mkc .acts.mka{margin-left:0}

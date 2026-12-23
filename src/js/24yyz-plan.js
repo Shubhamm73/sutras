@@ -90,7 +90,10 @@ const planWhy=id=>{const k=PLAN.why[id];return k?PLWHY[k]:''};
 {const _c=compose;compose=function(){const r=_c.apply(this,arguments);
  if(!r||state.f!=='all'||(typeof FF!='undefined'&&FF!=='all')||!Array.isArray(r.list))return r;
  planList(r.list);if(typeof paceList=='function')paceList(r.list);if(typeof quoteApart=='function')quoteApart(r.list);
- if(typeof assignFeedLooks=='function')assignFeedLooks(r.list);planAnchors(r.list);return r}}
+ /* the first post is the news story with a photo (G22), so it is drawn with its photo, never as a big number (23 Dec, seen
+    live: the Europe air study came second as "2015–2025" with no picture) */
+ const f1=r.list.find(p=>PLAN.why[p.id]==='first');if(f1&&typeof HM!='undefined'&&HM.big)HM.big.delete(f1.id);
+ if(typeof assignFeedLooks=='function')assignFeedLooks(r.list);if(f1&&typeof MK!='undefined'&&MK.look)MK.look[f1.id]='pic';planAnchors(r.list);return r}}
 /* the boxes between posts were placed by position before the plan moved the posts: put each back at its place in the new
    order. The day's Wait, what? fact is the first card, above the first post (G22, the newcomer start for everyone: a
    surprise, then a news story with a photo, then One thing after post 3); the meme sits before post 6 and Back again

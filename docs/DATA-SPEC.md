@@ -253,7 +253,7 @@ Nothing new goes in a day file for these; they reuse fields already described, s
   "How long have you got?" out under it (it shows the limit, such as "10 min", once one is set) and a filter that folds the
   chips out. Everything else stands between the cards, in fixed places: the day's Wait, what? fact is the first card and a news
   story with a real photo (not grim or tense) the first post (G22, 22 Dec: the newcomer start for everyone, so the day
-  opens on a surprise and not on its heaviest idea); Pick up where you left off after card 1; One thing to understand
+  opens on a surprise and not on its heaviest idea; that post is drawn with its photo, never as a big number, 23 Dec); Pick up where you left off after card 1; One thing to understand
   today after card 3, then You wrote this; the Sunday card after card 5; Daily recall after card 7; Make a call after
   card 9 (what a short list leaves over goes after its last card). On For you the Sunday card is short: the biggest story,
   3 ideas to keep, the days read and "The whole week ›", which opens Past days, This week (the chart, the verse, the recall
@@ -401,7 +401,7 @@ refuses a day that does not:
 | Question cards with Show me (timeless, and "Tomorrow") | `ask` on at least 2 timeless cards | 3.2, 3.4 |
 | Both sides box | `sides` on 1 or 2 news or world cards (checked since 19 Dec, check_sides) | 3.5 |
 | Wait, what? boxes | `wow`, 1 or 2 facts (checked from 20 Dec, check_wow) | 3.9 |
-| Big number on a news card | the first of `facts` is the story's main figure, short (at most 12 characters), and `big` says in one plain sentence what it counts (checked, check_big, BIG_FROM) | 4, 3.4 |
+| Big number on a news card | the first of `facts` is the story's main figure, short (at most 12 characters), and `big` says in one plain sentence what it counts (checked, check_big, BIG_FROM); from 24 Dec that figure is a count, an amount or a share, never a year, a decade or a span of years (checked, check_big, BIGFIG_FROM), and the app never draws a date big | 4, 3.4 |
 
 The looks the app makes on its own from fields every card already has (The thread from `links`, Back again from
 likes, Remember this? from `go`, a lesson's question from `q`, a verse's tappable words from `sk`) need nothing more.
@@ -723,7 +723,8 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
   from sign-in with the viewport tag not in effect (put right with no reload), and with Chrome's Desktop site on (one reload
   at most, then the phone layout and the note); phone landscape 915; tablets 768 and 820 portrait, 1024, 1180 and 1280
   landscape; laptops 1280, 1366, 1440 (a short window, 700 tall), 1456, 1512, 1728 and 1920. It fails on the wrong layout, a page wider than the screen,
-  any column off the widths above or unequal margins, anything cut off in the menu or right column, a menu button squeezed under 40px tall (a menu taller than the window scrolls inside itself), or a story not over the
+  any column off the widths above or unequal margins, anything cut off in the menu or right column, a menu button squeezed under 40px tall (a menu taller than the window scrolls inside itself), a For you card whose hook
+  or first button (the Read pill) starts more than 1px off the card's grey line (one left edge, his first item of 21 Dec), or a story not over the
   feed. Run by "Checks", by "Feel check" on work branches ([part: layout]), and by "Deploy to Cloudflare" before it deploys.
 
 ### 3.26 One dictionary, say it once, and read means read (the 22 Dec round; DATA-SPEC and app)
