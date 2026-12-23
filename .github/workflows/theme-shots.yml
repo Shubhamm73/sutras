@@ -4,7 +4,7 @@ name: Theme shots
 on:
   push:
     branches: ['claude/**']
-    paths: ['index.html', 'scripts/theme_shots.mjs', '.github/workflows/theme-shots.yml']
+    paths: ['index.html', 'scripts/theme_shots.mjs', 'scripts/style_same.mjs', '.github/workflows/theme-shots.yml']
   workflow_dispatch:
 permissions:
   contents: write
