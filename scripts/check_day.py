@@ -2918,6 +2918,8 @@ BIG_FROM = '2026-12-20'
 # figure big with `big` under it, and a date drawn big tells the reader nothing (23 Dec: "2015–2025" over a pollution study)
 BIGFIG_FROM = '2026-12-24'
 FIGYR = re.compile(r'^(?:1[5-9]\d\d|20\d\d)(?:s|\s?[–-]\s?(?:\d\d|1[5-9]\d\d|20\d\d))?$')
+# a calendar date is not a figure either (23 Dec: "Mon Dec 21" and "Dec 10" led two news cards)
+FIGDATE = re.compile(r'^(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,?\s+)?(?:\d{1,2}\s+)?(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?(?:\s+\d{1,2})?(?:,?\s+\d{4})?$', re.I)
 BIG_LEN = (40, 120)
 
 
@@ -2929,8 +2931,8 @@ def check_big(D):
             continue
         w, b = where('news', i, c), c.get('big')
         fx0 = (c.get('facts') or [None])[0]
-        if ds >= BIGFIG_FROM and isinstance(fx0, (list, tuple)) and len(fx0) >= 2 and FIGYR.match(str(fx0[1]).strip()):
-            D.bad(w, f'the first fact\'s figure "{fx0[1]}" is a year or a span of years; For you may draw the first figure big, so lead '
+        if ds >= BIGFIG_FROM and isinstance(fx0, (list, tuple)) and len(fx0) >= 2 and (FIGYR.match(str(fx0[1]).strip()) or FIGDATE.match(str(fx0[1]).strip())):
+            D.bad(w, f'the first fact\'s figure "{fx0[1]}" is a year, a span of years or a date; For you may draw the first figure big, so lead '
                      'with a count, an amount or a share and put the dates later (DATA-SPEC 4)')
         if b is None:
             if ds >= BIG_FROM and c.get('facts'):
