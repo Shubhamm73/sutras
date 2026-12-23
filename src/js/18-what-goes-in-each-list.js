@@ -137,7 +137,7 @@ YOU_TABS.push(['notes','Notes','pen',null]);
 /* highlights: lines picked out of stories (24h-highlights.js paints and saves them) */
 let hls=ls.get('dr_hl',{});const hlOf=id=>{const h=hls[id];return h&&Array.isArray(h._hl)?h._hl:[]};
 YOU_TABS.push(['hl','Highlights','pen',['No highlights yet','Select a few words in any story, then tap Highlight.']]);
-YOU_TABS[1][3]=['Nothing saved yet','Tap the bookmark on any post to keep it here.'];YOU_TABS[2][3]=['Nothing liked yet','Tap the heart on any post you enjoyed.'];YOU_TABS[3][3]=['No notes yet','Open any story and tap Note to keep a line for yourself.'];
+YOU_TABS[1][3]=['Nothing saved yet','Open a story and tap Save under it to keep it here.'];YOU_TABS[2][3]=['Nothing liked yet','Tap the heart on any post you enjoyed.'];YOU_TABS[3][3]=['No notes yet','At the end of any story, write your take in one line, or tap \u22ef then Note.'];
 function youUnderstandHTML(all){
  const m=known(),td=today(),seenIds=Object.keys(seen).filter(id=>seen[id]);
  const met=seenIds.length,knew=Object.keys(prof.mast||{}).length;

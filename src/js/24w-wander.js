@@ -45,7 +45,7 @@ const WDN=new Map(),wDay=d=>{if(!WDN.has(d))WDN.set(d,dayName(d));return WDN.get
 const wWhen=n=>n.d=='starter'?'From the library':n.d=='library'?'Timeless':n.d&&state.data&&n.d!==state.data.date?wDay(n.d):'Today';
 /* under a card in a list */
 function wanRow(p){const I=wItems(p).slice(0,2);if(!I.length)return '';
- return `<div class="wan" role="group" aria-label="Wander from here"><span class="wlb">${ic('wander')}<span>Wander</span></span>${I.map(n=>`<button class="wch" data-wk="${esc(n.k)}" style="${vars(wTop(n))}"><span>${esc(wLabel(n))}</span></button>`).join('')}</div>`}
+ return `<div class="wan" role="group" aria-label="Related"><span class="wlb">${ic('wander')}<span>Related</span></span>${I.map(n=>`<button class="wch" data-wk="${esc(n.k)}" style="${vars(wTop(n))}"><span>${esc(wLabel(n))}</span></button>`).join('')}</div>`}
 /* the end of a full story */
 /* G26 (22 Dec; deep review idea 10): a story ends on one curious question that opens the next card, not a list. The
    question is the next card's own: its hook when the hook asks, else its Guess first or quiz question, else its ask;
@@ -55,7 +55,7 @@ function wanQ(n){const q=byKey[n.k]||(typeof KN!='undefined'&&KN&&n.id&&KN.get(n
 function wanOn(p){const I=wItems(p);if(!I.length)return '';
  const one=n=>{const t=wTop(n);return `<button class="lk wlk" data-wk="${esc(n.k)}" style="${vars(t)}"><div class="av">${ic(t.ic)}</div><span><small>${esc(n.w||t.n)} · ${esc(wWhen(n))}</small><b>${esc(String(n.t).replace(/\*/g,''))}</b></span></button>`};
  const n0=I[0],q=wanQ(n0),why=String(n0.w||'').replace(/\*/g,'').trim(),tt=String(n0.t).replace(/\*/g,'');
- const nq=`<button class="lk wlk wnq" data-wk="${esc(n0.k)}"><small>Next question</small><b>${esc(q||why||tt)}</b>${q||why?`<span>${esc(q?tt:'')}</span>`:''}<i>Find out \u203a</i></button>`;
+ const nq=`<button class="lk wlk wnq" data-wk="${esc(n0.k)}"><small>${q?'Next question':'Read next'}</small><b>${esc(q||why||tt)}</b>${q||why?`<span>${esc(q?tt:'')}</span>`:''}<i>${q?'Find out':'Open'} \u203a</i></button>`;
  const rest=I.slice(1);return nq+(rest.length?`<details class="wmore"><summary>More related (${rest.length})</summary>${rest.map(one).join('')}</details>`:'')}
 /* in a story: ready ideas go straight in; ideas still to be worked out fill in just after the page has opened,
    so the tap only draws the page (the section is at the end of the story, out of sight while it opens) */

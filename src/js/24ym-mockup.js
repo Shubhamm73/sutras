@@ -21,7 +21,9 @@ function mkName(p){const t=TOP[p._k]||TOP.news;return p._k=='lessons'||p._tl?sub
    Minutes: the post's words at its reading level, why and take, at about 180 words a minute, plus half a minute for a
    question to answer; at least 1. */
 const mkWc=t=>String(t||'').split(/\s+/).filter(Boolean).length;
-const mkMin=p=>{if(p._k=='poems')return 1;const w=mkWc(typeof bOf=='function'?bOf(p):p.b)+mkWc(p.why)+mkWc(p.take)+mkWc(p.try);return Math.max(1,Math.round(w/180+((p.q&&p.q.q)||p.ask?.5:0)))};
+/* the parts (dt) and the question are read too (23 Dec: every card said 1 min, so the line told him nothing) */
+const mkWt=x=>typeof x=='string'?mkWc(x):Array.isArray(x)?x.reduce((a,v)=>a+mkWt(v),0):x&&typeof x=='object'?Object.entries(x).reduce((a,[k,v])=>/^(u|pg|url|s|c|k|i|a)$/.test(k)?a:a+mkWt(v),0):0;
+const mkMin=p=>{if(p._k=='poems')return 1;const w=mkWc(typeof bOf=='function'?bOf(p):p.b)+mkWc(p.why)+mkWc(p.take)+mkWc(p.try)+mkWt(p.dt)+mkWt(p.q||p.ask);return Math.max(1,Math.round(w/180+((p.q&&p.q.q)||p.ask?.5:0)))};
 function mkMeta(p){const wh=String(whenOf(p)).split(' \u00b7 ')[0];
  return `<div class="ph1 mkm"><b>${esc(mkName(p))}</b><span>·</span><span class="wh">${esc(wh)}</span><span>·</span><span class="mmin">${mkMin(p)} min</span>${stTag(p)}${state.f==='all'&&XSET.has(p.id)?'<span>·</span><span class="xs">Outside your usual</span>':''}</div>`}
 function mkVerse(p){const v=p.vr,sk=p.sk||[],G=vGloss((v.dv||[]).map(esc),sk);
@@ -50,7 +52,7 @@ const mkLooksOf=p=>{
  if(mkStepsArr(p).length>=2)s.push('steps');
  if(p._k=='poems'||(p.tp=='veda'&&p.vr&&(p.vr.dv||[]).length)||mkQt(p)||(Array.isArray(p.said)&&p.said.length))s.push('quote');
  /* a sad number (a grim story's toll) is never the card's big, counting figure (22 Dec, G20) */
- if(toneOf(p)!='grim'&&(HM.big.has(p.id)||(p.tp!='veda'&&p._k!='poems'&&(p.facts||[]).length&&figLike(p.facts[0][1]))))s.push('num');
+ if(toneOf(p)!='grim'&&(HM.big.has(p.id)||(p.tp!='veda'&&p._k!='poems'&&(p.facts||[]).length&&figLike(p.facts[0][1],p.facts[0][0]))))s.push('num');
  if(qDataOf(p))s.push('q');
  s.push('pic');
  return [...new Set(s)]};
@@ -90,10 +92,10 @@ function mkBody(p,lk){const fig=`<div class="mdh${p.hero?' hero':''}" data-a="1"
  if(lk=='ba'){const ba=mkBaOf(p);if(ba)return `<p class="pl mkh">${mkLead(p)}</p><div class="mkba"><div class="b"><b>${esc(ba.b[0])}</b><span>${esc(ba.b[1])}</span></div><div class="a"><b>${esc(ba.a[0])}</b><span>${esc(ba.a[1])}</span></div></div>`}
  if(lk=='steps'){const st=mkStepsArr(p);if(st.length>=2)return `<p class="pl mkh">${mkLead(p)}</p><ol class="mkst">${st.map((x,i)=>`<li><i>${i+1}</i><span>${esc(x.replace(/\*/g,''))}</span></li>`).join('')}</ol>`}
  if(lk=='board'&&p._k=='markets'&&p.art&&(p.art.tick||[]).length)return `<p class="pl">${mkLead(p)}</p><div class="mktick">${p.art.tick.slice(0,4).map(([n,v])=>`<div><small>${esc(n)}</small><b class="${mkTone(v)}">${esc(v)}</b></div>`).join('')}</div>`;
- if(lk=='num'&&(p.facts||[])[0]&&figLike(p.facts[0][1])){const cap=p.big||p.facts[0][0];return `<div class="bign"><b>${esc(p.facts[0][1])}</b><span>${esc(cap)}</span></div>${mkSame(cap,p.hook)?'':`<p class="pl mkh">${mkLead(p)}</p>`}`}
+ if(lk=='num'&&(p.facts||[])[0]&&figLike(p.facts[0][1],p.facts[0][0])){const cap=p.big||p.facts[0][0];return `<div class="bign"><b>${esc(p.facts[0][1])}</b><span>${esc(cap)}</span></div>${mkSame(cap,p.hook)?'':`<p class="pl mkh">${mkLead(p)}</p>`}`}
  return `<p class="pl">${mkLead(p)}</p>${fig}`}
 function mkWander(p){const I=wItems(p).slice(0,3);if(!I.length)return '';
- return `<div class="wan" role="group" aria-label="Wander from here"><span class="wlb">${ic('wander')}<span>Wander</span></span>${I.map(n=>`<button class="wch" data-wk="${esc(n.k)}" style="${vars(wTop(n))}"><span>${esc(wLabel(n))}</span></button>`).join('')}</div>`}
+ return `<div class="wan" role="group" aria-label="Related"><span class="wlb">${ic('wander')}<span>Related</span></span>${I.map(n=>`<button class="wch" data-wk="${esc(n.k)}" style="${vars(wTop(n))}"><span>${esc(wLabel(n))}</span></button>`).join('')}</div>`}
 /* Read opens the story (his 20 Dec night list: "there is no clear way to open a story"); Mark read stays beside it (M2b) */
 const mkActs=p=>`<div class="acts mka"><button class="act dd mko" aria-label="Open the full story">${ic('book')}<span>Read</span></button><button class="act rd mkr${rd[p.id]?' on':''}" aria-label="${rd[p.id]?'Mark as unread':'Mark as read'}" aria-pressed="${!!rd[p.id]}">${ic('chk')}<span>${rd[p.id]?'Done':'Mark read'}</span></button><button class="act lv${liked[p.id]?' on':''}" aria-label="${liked[p.id]?'Unlike':'Like'}" aria-pressed="${!!liked[p.id]}">${ic('heartf')}</button><button class="act sv${saved[p.id]?' on':''}" aria-label="${saved[p.id]?'Remove from Saved':'Save'}" aria-pressed="${!!saved[p.id]}">${ic('mark')}</button><button class="act sh" aria-label="Share">${ic('share')}</button><button class="pmo" aria-label="More options" aria-haspopup="dialog">${ic('dots')}</button></div>`;
 function mkCard(p,extraCls,preHtml){const t=TOP[p._k]||TOP.news,m=mineOf(p),lk=MK.look[p.id]||mkPickLook(p);

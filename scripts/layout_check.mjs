@@ -83,12 +83,23 @@ const measure = () => {
       if (el.scrollWidth > el.clientWidth + 1 && (cs.textOverflow === 'ellipsis' || cs.whiteSpace.startsWith('nowrap'))) cut.push(`"${el.textContent.trim().slice(0, 30)}" is cut to one line`);
     }
   }
+  /* one left edge on every card of For you (his first item of 21 Dec, alignment; 23 Dec: the saffron Read pill sat 6px left of
+     the text above it): the grey line, the hook and the first button of the button row start at the same x */
+  const align = [];
+  for (const card of document.querySelectorAll('.feedin > article.post.mkc')) {
+    const mEl = card.querySelector('.ph1.mkm'), meta = vis(mEl); if (!meta) continue;
+    /* only the hook that sits beside the grey line; a question inside its own box is meant to be inset */
+    const pl = vis([...mEl.parentElement.children].find(e => e.matches('.pl'))), row = card.querySelector('.acts.mka');
+    const first = row ? [...row.children].map(vis).find(Boolean) : null;
+    for (const [what, r] of [['hook', pl], ['first button', first]]) if (r && Math.abs(r.l - meta.l) > 1)
+      align.push(`the ${what} of "${(card.querySelector('.pl') || card).textContent.trim().slice(0, 30)}" starts at ${Math.round(r.l)}, the card's text at ${Math.round(meta.l)}`);
+  }
   /* every menu button keeps a full tap size, however short the window (a squeezed menu was part of his 21 Dec report) */
   const short = side ? [...side.querySelectorAll('.it')].filter(b => b.offsetWidth > 0 && b.getBoundingClientRect().height < 40).length : 0;
   const named = side ? [...side.querySelectorAll('.it span')].filter(s => s.offsetWidth > 0 && getComputedStyle(s).opacity !== '0').length : 0;
   const app = document.querySelector('.app'), ar = app ? app.getBoundingClientRect() : {left: 0, right: de.clientWidth};
   return {v: de.dataset.v, cw: de.clientWidth, al: ar.left, ar: ar.right, aw: ar.right - ar.left, over: Math.max(de.scrollWidth, document.body.scrollWidth) - de.clientWidth,
-    side: vis(side), col: vis(col), rail: vis(rail), cut, short, named, tout: !!vis(side && side.querySelector('.tout')),
+    side: vis(side), col: vis(col), rail: vis(rail), cut, align, short, named, tout: !!vis(side && side.querySelector('.tout')),
     note: !!vis(document.querySelector('.vwfix')), bnav: !!vis(document.querySelector('.bnav')), scale: visualViewport ? visualViewport.scale : 1};
 };
 
@@ -148,6 +159,7 @@ for (const c of cases) {
   if (c.expect === 'ph' && !m.bnav) bad('the bottom menu is missing');
   if (c.note && !m.note) bad('the note about Chrome\'s Desktop site did not show');
   if (!c.note && m.note) bad('the Desktop site note showed on a page that fits');
+  for (const x of m.align.slice(0, 4)) bad(x);
   if (c.maxLoads && o.loads() > c.maxLoads) bad(`the page loaded ${o.loads()} times (at most ${c.maxLoads})`);
   if (c.expect !== 'ph') {
     const p = planFor(c.expect, c.W);
@@ -179,6 +191,17 @@ for (const c of cases) {
       await page.waitForSelector('.dp.open', {timeout: 4000}).catch(() => {});
       await wait(900);
       const d = await page.evaluate(() => { const a = document.querySelector('.dp.open'), c = document.querySelector('.col'); if (!a) return null; const x = a.getBoundingClientRect(), y = c.getBoundingClientRect(); return {dl: x.left, dw: x.width, cl: y.left, cw: y.width}; });
+      /* one left edge on the story page too: the headline, the first paragraph, each part's subhead and the words in the take
+         box line up with the headline; the take box, like the expert box, may reach past the text on wider screens, so either
+         its edge or its words start there (G39, 23 Dec) */
+      const al = await page.evaluate(() => { const a = document.querySelector('.dp.open'); if (!a) return []; const h = a.querySelector('.dtop h1, h1'); if (!h) return [];
+        const L = h.getBoundingClientRect().left, out = [];
+        { const bx = a.querySelector('.mytk'), w = a.querySelector('.mytk label, .mytk small');
+          if (bx && w) { const l1 = bx.getBoundingClientRect().left, l2 = w.getBoundingClientRect().left; if (Math.abs(l1 - L) > 1 && Math.abs(l2 - L) > 1) out.push(`on the story page the take box starts at ${Math.round(l1)} and its words at ${Math.round(l2)}, the headline at ${Math.round(L)}`); } }
+        for (const [what, el] of [['first paragraph', a.querySelector('.dtop > p, .dbody .dtop p')], ['a part subhead', a.querySelector('.dsec h4')]]) {
+          if (!el) continue; const r = el.getBoundingClientRect(); if (r.width < 1) continue; if (Math.abs(r.left - L) > 1) out.push(`on the story page ${what} starts at ${Math.round(r.left)}, the headline at ${Math.round(L)}`); }
+        return out; });
+      for (const x of al) bad(x);
       if (!d) bad('a story did not open');
       else if (Math.abs(d.dl - d.cl) > 2 || Math.abs(d.dw - d.cw) > 2) bad(`the story sits at ${Math.round(d.dl)}, ${Math.round(d.dw)}px wide, not over the feed at ${Math.round(d.cl)}, ${Math.round(d.cw)}px`);
       await page.screenshot({path: path.join(OUT, `${c.name}-story.jpg`), type: 'jpeg', quality: 70});

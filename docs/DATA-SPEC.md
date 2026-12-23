@@ -253,7 +253,7 @@ Nothing new goes in a day file for these; they reuse fields already described, s
   "How long have you got?" out under it (it shows the limit, such as "10 min", once one is set) and a filter that folds the
   chips out. Everything else stands between the cards, in fixed places: the day's Wait, what? fact is the first card and a news
   story with a real photo (not grim or tense) the first post (G22, 22 Dec: the newcomer start for everyone, so the day
-  opens on a surprise and not on its heaviest idea); Pick up where you left off after card 1; One thing to understand
+  opens on a surprise and not on its heaviest idea; that post is drawn with its photo, never as a big number, 23 Dec); Pick up where you left off after card 1; One thing to understand
   today after card 3, then You wrote this; the Sunday card after card 5; Daily recall after card 7; Make a call after
   card 9 (what a short list leaves over goes after its last card). On For you the Sunday card is short: the biggest story,
   3 ideas to keep, the days read and "The whole week ›", which opens Past days, This week (the chart, the verse, the recall
@@ -401,7 +401,7 @@ refuses a day that does not:
 | Question cards with Show me (timeless, and "Tomorrow") | `ask` on at least 2 timeless cards | 3.2, 3.4 |
 | Both sides box | `sides` on 1 or 2 news or world cards (checked since 19 Dec, check_sides) | 3.5 |
 | Wait, what? boxes | `wow`, 1 or 2 facts (checked from 20 Dec, check_wow) | 3.9 |
-| Big number on a news card | the first of `facts` is the story's main figure, short (at most 12 characters), and `big` says in one plain sentence what it counts (checked, check_big, BIG_FROM) | 4, 3.4 |
+| Big number on a news card | the first of `facts` is the story's main figure, short (at most 12 characters), and `big` says in one plain sentence what it counts (checked, check_big, BIG_FROM); from 24 Dec that figure is a count, an amount or a share, never a year, a decade, a span of years or a calendar date like "Dec 10" (checked, check_big, BIGFIG_FROM), and the app never draws a date big | 4, 3.4 |
 
 The looks the app makes on its own from fields every card already has (The thread from `links`, Back again from
 likes, Remember this? from `go`, a lesson's question from `q`, a verse's tappable words from `sk`) need nothing more.
@@ -723,7 +723,8 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
   from sign-in with the viewport tag not in effect (put right with no reload), and with Chrome's Desktop site on (one reload
   at most, then the phone layout and the note); phone landscape 915; tablets 768 and 820 portrait, 1024, 1180 and 1280
   landscape; laptops 1280, 1366, 1440 (a short window, 700 tall), 1456, 1512, 1728 and 1920. It fails on the wrong layout, a page wider than the screen,
-  any column off the widths above or unequal margins, anything cut off in the menu or right column, a menu button squeezed under 40px tall (a menu taller than the window scrolls inside itself), or a story not over the
+  any column off the widths above or unequal margins, anything cut off in the menu or right column, a menu button squeezed under 40px tall (a menu taller than the window scrolls inside itself), a For you card whose hook
+  or first button (the Read pill) starts more than 1px off the card's grey line (one left edge, his first item of 21 Dec), or a story not over the
   feed. Run by "Checks", by "Feel check" on work branches ([part: layout]), and by "Deploy to Cloudflare" before it deploys.
 
 ### 3.26 One dictionary, say it once, and read means read (the 22 Dec round; DATA-SPEC and app)
@@ -736,7 +737,7 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
   stays on that card. So a writer gives a gloss term that names a concept a capital ("Liquidity trap"). import_day.py rebuilds it after every import, correction and redo; `python3 scripts/terms.py --check` fails
   when it is out of date. On a story's page (src/js/24zx-terms.js) the first use of a term with `a` 1 is underlined in the
   text, the parts, the quiz's question, tables and the Expert layer, never in a button, link, heading or number, at most 3
-  a paragraph, found by looking up runs of up to 6 words, in slices of about 6 ms while the browser is idle; the card's own `gloss` is underlined there too. A tap opens the word note (24yx-words.js). A word he has
+  a paragraph, found by looking up runs of up to 6 words, in slices of about 6 ms while the browser is idle; the card's own `gloss` is underlined there too. A term written in capitals (TIPS, FDI, DNA) is an abbreviation and is underlined only where the text writes it in capitals too, so the everyday word "tips" never opens the bond's note. A tap opens the word note (24yx-words.js). A word he has
   opened once (`dr_wseen`) is never underlined again; a starred term he knows keeps its weight but loses the line (`ky-kn`).
   So a writer glosses each new term once, on its first card, and it is explained in every later story.
 - **Say it once (`SAYONCE_FROM`, from 22 Dec, checked: check_say_once; QUALITY-RULES 16):** on a news, markets, world,
@@ -825,6 +826,20 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
   the phone (src/js/24yyz-plan.js; Why this card? in 24yk-upgrades.js).
 - **Tomorrow's question at the top (G27):** the same question the end of the day shows (a timeless card's `ask`, picked by
   teasePick in 24y-more.js) also sits under the date on the briefing row, once the library has loaded (src/js/24yz-top.js).
+- **One next step at a story's end (G26, 22 Dec):** the Next part shows one card: "Next question" with the related card's
+  own question (its hook when it ends in "?", else its guess or quiz question) and "Find out", or "Read next" with its reason
+  or title and "Open" when it has no question (23 Dec: a markets card showed a title under "Next question"); the rest sit
+  under More related (src/js/24w-wander.js, wanOn).
+- **The plan, finished (his "complete all the pending", 23 Dec; G29 to G34, all app only, src/js/24yyz-plan.js unless named):**
+  the day's order is saved (`dr_plan`) and kept between opens until the next edition; each post's score adds freshness
+  (today's news counts most in the morning and fades over the day, lessons steady) and surprise (a question, something to
+  guess, a twist or a figure); with "How long have you got?" set, the plan orders the whole day and then keeps what fits,
+  its first post first and its best "aha" last (TLIM, with `r._full` from 24ye-mix.js); at least a tenth of the run comes
+  from outside his top topics, a quarter in a new reader's first 3 days, and a reader who picked interests also gets that
+  share of posts from other topics, marked Outside your usual (24zn-newcomer.js); the card One thing explains is never the
+  first post. Reviews come back in turn as the question, the card's big number ("what was the figure for ...?"), the idea
+  in one line, then "explain it to a friend" (24zv-recall.js); two right answers in a row on a topic (`dr_rstk`) make it
+  harder: recall first, Simple first, and lessons one level up.
 ### 3.28 The calm new look (his yes on the Sutras new look mockup, 22 Dec 10:45 AM IST; G18 to G21; app only)
 - **One accent, two typefaces:** warm saffron (`--sf`, #F4A340 on black, #A5560A on light, both 4.5:1 or better) is the only
   accent on cards, the story page and the end of the day, and it marks only what can be tapped or his own progress (Read, the
@@ -841,7 +856,8 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
   Hindi, so Anybody, Bricolage, Caveat, Cormorant, Fraunces, Newsreader and Space Grotesk are no longer served (they stay
   in fonts/ for scripts/og_image.py; tools/publish.mjs leaves them out, sw.js dr-v16); under a story **Mark read, Save, Share
   and ⋯** (with Guess first on a lesson), where ⋯ opens Like and Note in the same row (24zzz-look.js); each post's grey line
-  is "kind · day · N min" (mkMeta and mkMin in 24ym-mockup.js); the day's name in the serif at the top; space, not lines,
+  is "kind · day · N min" (mkMeta and mkMin in 24ym-mockup.js: the text at his level, why, take, try, the parts and the
+  question, at about 180 words a minute, plus half a minute to answer); the day's name in the serif at the top; space, not lines,
   between posts; One thing's drawing on the card itself, with no inner panel. Lessons stay question-first cards and the
   story keeps its part tabs (both left out on purpose: each would cost him use).
 - **The whole app in the one accent (the final sweep, 22 Dec):** the boxes between posts (the meme, Wait, what?, Back again,
@@ -862,6 +878,15 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
   above the first post.
 - src/css/99z-look.css is the last word on colour and type for these; it never changes column widths (30y-wide.css) or how
   inline words look (99x-guards.css).
+- **The look, finished (23 Dec; G35 to G40):** space on a 4-point grid (margins, padding and gaps of 4, 8, 12, 16, 24, 32
+  or 48; 1 to 3 for hairlines; larger values and calc() stay); two corner sizes, 12 (pictures, buttons, boxes) and 20
+  (sheets and big panels), plus round pills, circles and 2 to 4 for thin bars; one press for every button (scale 0.97 and a touch darker, never with reduced
+  motion), one easing curve (`--ease`) with 160 ms for a press and 280 ms for things appearing, and a short haptic on Android
+  phones (24zzzu-press.js); a story's parts have small serif subheads with no number; the chips under
+  a card are "Related"; after a story's text one line asks "Your take, in one line" and keeps it as his note on the card,
+  under You, Notes (24zzzt-take.js); scripts/layout_check.mjs checks one left edge on For you cards and the story page.
+  A new style uses these spaces, corners and the press, and repeats no rule that is already there.
+
 
 ## 4. Fields by kind
 
@@ -2312,7 +2337,10 @@ reads about 135 words a minute plus a short pause between parts (16 Dec: 573 wor
 - **End-of-day check (N7, app only):** on `A good place to stop`, up to 3 Guess first questions from cards read today
   before `One line to carry` and `Tomorrow`; answering updates quiet `dr_learn_days` shown only inside You.
 - **Story so far (`fu`, N4, `FU_FROM = 2026-12-21`, checked):** follow-ups point to an earlier day (`fu.d < date`); the
-  app walks up to 7 earlier parts (`fu` plus earlier `go` links fallback) as a tappable strip on card and story top.
+  app walks up to 7 earlier parts by their `fu` links only (a related-story `go` link is never a part of the story; 23 Dec,
+  it put Superconductor and Dark matter map ahead of the Starship launch) as a tappable strip on card and story top. From
+  24 Dec (`FUSAME_FROM`, checked) `fu` points at a card that exists on that day and is the same story: it shares a name or
+  at least two content words with this card. So a writer gives every later part of a running story its `fu`.
 - **Words I learned (`gloss`, N5, required from 2026-12-21, `GLOSS_FROM`, checked):** list of up to 6
   `[term, meaning, example]` triples (max 40/120/140 chars), required for every non-numeric `*marked term*` in `b`/`rl`.
   Tapping an underlined term opens its gloss peek with `Keep word` (`dr_words`, synced in `ACK` as `ids`), listed in

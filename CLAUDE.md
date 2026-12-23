@@ -146,6 +146,11 @@ Where things live
   cards, the story page and the end of the day (one saffron accent, --sf; hooks in the phone's own serif, --srf); src/js/24zzz-look.js moves the
   story's buttons under the text and keeps Mark read, Save, Share and ⋯ (Like and Note open from ⋯; G24, his option B).
   Six text sizes only (13, 15, 17, 20, 26, 34) and two families (DR Inter, the phone's serif): a new style uses those. A new card part takes its colours from the --sf, --ink, --mut, --box and --ln tokens there.
+- The 23 Dec round (his "complete all the pending", CHECKLIST "Everything pending, 23 Dec"): the plan kept between opens
+  (dr_plan), freshness, surprise, the minutes chosen and a share of other topics (24yyz-plan.js, 24ye-mix.js, 24zn-newcomer.js);
+  reviews in four forms and two right in a row making a topic harder (24zv-recall.js, dr_rstk); Your take after a story
+  (24zzzt-take.js); one press and haptic (24zzzu-press.js); serif part subheads, Related chips, the 4-point spacing and two
+  corner sizes (99z-look.css, DATA-SPEC 3.28). A new style keeps to the spacing, corners and press there.
 - What visitors are served (DATA-SPEC 3.24): tools/publish.mjs makes dist/ with only the app's files, minified; the Worker
   in wrangler.jsonc serves it, deployed by .github/workflows/deploy.yml ("Deploy to Cloudflare"; idle until the Cloudflare
   secrets exist). A new file the app fetches at run time must be added to FILES or FOLDERS in tools/publish.mjs, or the
@@ -197,7 +202,7 @@ Where things live
 
 New rules and their start dates
 - A rule that makes days stricter starts on a date: a constant in scripts/check_day.py (DEEP, SOFT_FROM,
-  LISTEN_FROM, BRIEF_LESSONS_FROM, SNAP_FROM, XCHECK_FROM, INSIGHT_FROM, GATE_FROM, PICTURE_FROM, GO_FROM, TIMELESS_FROM, RL_FROM, WOW_FROM, LOOKS_FROM, BIG_FROM, LEVELS_FROM, MEMES_FROM, SCI_FROM, PHOTO_FROM, XP_ALL_FROM, SIGNAL_FROM, QUALITY_FROM, ONCE_FROM, TODAY_FROM, WISTODAY_FROM, HOOK_FROM, PIC_ALL_FROM, GUESS_FROM, MKT_FROM, ONE_FROM, STORIES_FROM, STORYPIC_FROM, FU_FROM, GLOSS_FROM, CALL_FROM, YOU_FROM, FRAMES_FROM, ONE_STORY_FROM, EN_FROM, BRIEF_EN_FROM, BRIEF_MIX_FROM, WRITERS_FROM, PLAIN_FROM, XPONE_FROM, YOU_REAL_FROM, SIGNAL_REAL_FROM, SAYONCE_FROM, PICSAY_FROM, RUPEE_FROM, SHAPE_FROM) that the check compares with the day's
+  LISTEN_FROM, BRIEF_LESSONS_FROM, SNAP_FROM, XCHECK_FROM, INSIGHT_FROM, GATE_FROM, PICTURE_FROM, GO_FROM, TIMELESS_FROM, RL_FROM, WOW_FROM, LOOKS_FROM, BIG_FROM, BIGFIG_FROM, LEVELS_FROM, MEMES_FROM, SCI_FROM, PHOTO_FROM, XP_ALL_FROM, SIGNAL_FROM, QUALITY_FROM, ONCE_FROM, TODAY_FROM, WISTODAY_FROM, HOOK_FROM, PIC_ALL_FROM, GUESS_FROM, MKT_FROM, ONE_FROM, STORIES_FROM, STORYPIC_FROM, FU_FROM, FUSAME_FROM, GLOSS_FROM, CALL_FROM, YOU_FROM, FRAMES_FROM, ONE_STORY_FROM, EN_FROM, BRIEF_EN_FROM, BRIEF_MIX_FROM, WRITERS_FROM, PLAIN_FROM, XPONE_FROM, YOU_REAL_FROM, SIGNAL_REAL_FROM, SAYONCE_FROM, PICSAY_FROM, RUPEE_FROM, SHAPE_FROM) that the check compares with the day's
   date, and the same date in the rules files ("from 18 Dec"). Published days were made before the rule, so
   without a start date they would all fail check_day.py --all, and Checks on main would go red. Set the start to
   the first day not yet published (normally tomorrow in India, or today if today's edition is not out yet), never

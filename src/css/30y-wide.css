@@ -18,13 +18,13 @@
 :root .vtb .app,:root .vlp .app{justify-content:center;gap:0;padding:0;width:100%}
 :root .vtb .side,:root .vlp .side,:root .vtb .side.open,:root .vlp .side.open{flex:0 0 var(--sw);width:var(--sw);max-width:var(--sw);min-width:0;overflow-x:hidden;box-shadow:none}
 :root .vtb .col,:root .vlp .col{flex:1 1 var(--cx);max-width:var(--cx);min-width:0}
-:root .vlp .rail{flex:0 0 var(--rw);width:var(--rw);max-width:var(--rw);min-width:0;padding:12px 16px 24px 20px;gap:14px}
+:root .vlp .rail{flex:0 0 var(--rw);width:var(--rw);max-width:var(--rw);min-width:0;padding:12px 16px 24px 24px;gap:16px}
 :root .vlp .rail .srch,:root .vlp .rail .box,:root .vlp .rail .sres{width:100%;min-width:0}
 /* the edge that once slid the menu open, and its hint: the menu no longer slides */
 :root .vtb .edge,:root .vlp .edge,:root .vtb .side .hint,:root .vlp .side .hint{display:none}
 
 /* the icon menu (tablet, and laptops under 1240): round buttons in one centred line */
-:root .vtb .side,:root .vlp .side{align-items:center;padding:6px 0 18px;gap:4px}
+:root .vtb .side,:root .vlp .side{align-items:center;padding:8px 0 16px;gap:4px}
 /* nothing in the menu is squeezed to fit a short window: the menu scrolls inside itself instead (30w-top.css) */
 :root .vtb .side>*,:root .vlp .side>*{flex-shrink:0}
 :root .vtb .side .mark,:root .vlp .side .mark{margin:8px auto 12px}
@@ -35,18 +35,18 @@
 
 /* the menu with names and Today's outline (laptops from 1240) */
 @media (min-width:1240px){
- :root .vlp .side{align-items:stretch;padding:6px 14px 20px 18px}
- :root .vlp .side .mark{margin:8px 0 12px 10px}
- :root .vlp .side .it{width:auto;max-width:100%;height:50px;justify-content:flex-start;gap:16px;padding:0 18px 0 12px;font-size:17px;font-weight:600;color:#c9ccd0}
+ :root .vlp .side{align-items:stretch;padding:8px 16px 24px 16px}
+ :root .vlp .side .mark{margin:8px 0 12px 12px}
+ :root .vlp .side .it{width:auto;max-width:100%;height:50px;justify-content:flex-start;gap:16px;padding:0 16px 0 12px;font-size:17px;font-weight:600;color:#c9ccd0}
  :root .vlp .side .it.on{font-weight:800;color:#e7e9ea}
  :root .vlp .side .it svg{width:24px;height:24px}
  :root .vlp .side .it span{display:block;opacity:1;transform:none;min-width:0;overflow:hidden;text-overflow:ellipsis}
  :root .vlp .side .it.inst{height:42px;margin-top:2px;font-size:15px;font-weight:700;color:#1d9bf0}
  :root .vlp .side .it.inst svg{width:20px;height:20px;margin:0 2px}
  /* Today's outline: a box like the right column's, every title whole on up to two lines (never cut off by the feed) */
- :root .vlp .side .tout{display:block;margin:16px 0 0;padding:12px 6px 8px;border:1px solid #2f3336;border-radius:18px;background:#ffffff06}
- :root .vlp .side .tout h5{margin:0 10px 6px;font-size:15px;font-weight:800;letter-spacing:-.01em;text-transform:none;color:#e7e9ea}
- :root .vlp .side .tot{display:flex;align-items:flex-start;gap:10px;width:100%;padding:7px 10px;border-radius:12px;font-size:13px;line-height:1.35;color:#c9ccd0;text-align:left}
+ :root .vlp .side .tout{display:block;margin:16px 0 0;padding:12px 8px 8px;border:1px solid #2f3336;border-radius:20px;background:#ffffff06}
+ :root .vlp .side .tout h5{margin:0 12px 8px;font-size:15px;font-weight:800;letter-spacing:-.01em;text-transform:none;color:#e7e9ea}
+ :root .vlp .side .tot{display:flex;align-items:flex-start;gap:12px;width:100%;padding:8px 12px;border-radius:12px;font-size:13px;line-height:1.35;color:#c9ccd0;text-align:left}
  :root .vlp .side .tot i{margin-top:2px}
  :root .vlp .side .tot span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;white-space:normal;overflow:hidden;text-overflow:clip;min-width:0;overflow-wrap:anywhere}
  :root .vlp .side .tot.done{color:#71767b}

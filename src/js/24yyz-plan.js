@@ -10,9 +10,13 @@
      4. the post that teaches the most (a lesson or timeless idea with a question to answer) is kept for the end of the
         day's run, so the day ends on its best "aha" (peak-end);
      5. reviews and older cards stay after the run, in their own order.
-   The order is worked out once and kept while the app is open, so a post he reads leaves and the rest stay where they
+   The order is worked out once a day and kept (dr_plan, also between opens), so a post he reads leaves and the rest stay where they
    were. Pacing and the quote rule (24yhp) then run again and find nothing to move. */
 const PLAN={ids:null,date:'',why:{}};
+/* G29 (23 Dec), the plan is kept between opens: the order of a day is worked out once and saved (dr_plan), so coming back
+   later the same day finds the posts where they were, less the ones he has read; a new edition starts a new plan */
+{const v=ls.get('dr_plan',null);if(v&&typeof v=='object'&&typeof v.date=='string'&&Array.isArray(v.ids)){PLAN.date=v.date;PLAN.ids=v.ids.filter(x=>typeof x=='string').slice(0,200);PLAN.why=v.why&&typeof v.why=='object'?v.why:{}}}
+const planKeep=()=>{try{ls.set('dr_plan',{date:PLAN.date,ids:PLAN.ids,why:PLAN.why})}catch(e){}};
 const plHard=p=>typeof paceHard=='function'?paceHard(p):(p&&(p._k=='news'||p._k=='world'));
 const plGrim=p=>!!p&&toneOf(p)=='grim';
 const plWords=p=>String(p&&(p.b||'')).split(/\s+/).length;
@@ -35,13 +39,24 @@ function plFirstScore(p){if(!p||p._k=='markets'||plGrim(p)||p._rev||plOneSrc(p))
    w wrong, with one of each assumed, so a new topic starts at the middle); the lesson level that fits is 1 below 0.55,
    2 up to 0.8 and 3 above, so most answers land right but not all (about 80 to 85%). 0 to 1, 1 the best fit. */
 const plM=tp=>{const t=tp&&typeof prof!='undefined'&&prof.t&&prof.t[tp];const r=t?+t.r||0:0,w=t?+t.w||0:0;return (r+1)/(r+w+2)};
-const plFit=p=>{if(!p||!p.lv||!/^(lessons|timeless)$/.test(p._k||'')&&!p._tl)return .5;const m=plM(p.tp),want=m<.55?1:m<.8?2:3;return 1-Math.min(2,Math.abs((+p.lv||2)-want))/2};
+/* right twice in a row on the topic: one level harder (G33, 23 Dec) */
+const plStk=tp=>{try{return globalThis.DR_RECALL&&DR_RECALL.streak?DR_RECALL.streak(tp):0}catch(e){return 0}};
+const plFit=p=>{if(!p||!p.lv||!/^(lessons|timeless)$/.test(p._k||'')&&!p._tl)return .5;const m=plM(p.tp),want=Math.min(3,(m<.55?1:m<.8?2:3)+(plStk(p.tp)>=2?1:0));return 1-Math.min(2,Math.abs((+p.lv||2)-want))/2};
 /* calmer after 10 pm and before 5 am: heavy posts weigh more against their place (24y-more's calm note says the same) */
 /* the reasons that speak of his habits are given only once there are habits to speak of */
 const plAns=tp=>{const t=tp&&typeof prof!='undefined'&&prof.t&&prof.t[tp];return t?(+t.r||0)+(+t.w||0):0};
 const plKnows=()=>typeof prof!='undefined'&&prof.t&&Object.keys(prof.t).length>=3;
 const plNight=()=>{const h=new Date().getHours();return h>=22||h<5};
 /* his usual topics: the three he reads most; one post in the first eight comes from outside them, for range */
+/* G30 (23 Dec), the plan's freshness and surprise (section 3): today's news counts most in the morning and fades over the
+   day, lessons and timeless cards stay steady; a post that asks a question, has a number to guess or a twist counts as a
+   surprise */
+const plHour=()=>{const d=new Date(Date.now()+(330+new Date().getTimezoneOffset())*6e4);return d.getHours()+d.getMinutes()/60};
+const plFresh=p=>{if(!p)return 0;const nw=p._k=='news'||p._k=='world'||p._k=='markets';if(!nw)return .5;
+ const td=state.data&&state.data.date;return p.d&&td&&p.d!==td?.2:Math.max(.3,1-plHour()/36)};
+const plSurp=p=>{if(!p)return 0;let s=0;if(plQ(p))s+=.5;if(p.q||p.ask||p.gs)s+=.4;if(p.wow||p.twist)s+=.4;
+ const f=Array.isArray(p.facts)&&Array.isArray(p.facts[0])?p.facts[0]:null;if(f&&typeof figLike=='function'&&figLike(String(f[1]),f[0]))s+=.3;return Math.min(1,s)};
+const plShare=()=>typeof NW!='undefined'&&NW.on&&NW.day<=3?.25:.1;
 const plTop=run=>new Set([...new Set(run.map(p=>p.tp).filter(Boolean))].sort((a,b)=>plW(b)-plW(a)).slice(0,3));
 /* the day's best "aha", kept for the end of the run */
 function plAhaScore(p){if(!p||p._rev||!/^(lessons|timeless)$/.test(p._k||'')&&!p._tl)return -9;let s=0;
@@ -53,13 +68,14 @@ function planRun(run){const why=PLAN.why;if(run.length<4){run.forEach(p=>why[p.i
  let last=null;{const a=L.map((p,i)=>[plAhaScore(p)+.01*plTie(p),i]).sort((x,y)=>y[0]-x[0])[0];if(a&&a[0]>=2&&L.length>2){last=L.splice(a[1],1)[0];why[last.id]='aha'}}
  const out=[first],night=plNight(),top=plTop(run);let outside=top.has(first.tp)?0:1;
  while(L.length){const pv=out[out.length-1],pv2=out[out.length-2];let best=-1,bs=-1e9;
-  for(let i=0;i<L.length;i++){const c=L[i];let s=1.2*plW(c)+.3*plTie(c)+1.0*plFit(c);
+  for(let i=0;i<L.length;i++){const c=L[i];let s=1.2*plW(c)+.3*plTie(c)+1.0*plFit(c)+.6*plFresh(c)+.5*plSurp(c);
    if(c._k!==pv._k)s+=1.5;if(c.tp!==pv.tp)s+=.8;if(pv2&&c._k===pv2._k)s-=.4;
    if(plHard(c)&&plHard(pv)&&pv2&&plHard(pv2))s-=8;
    if(plHard(c)&&plGrim(pv))s-=8;
    const run2=plEffort(pv)+(pv2?plEffort(pv2):0);if(run2>=(night?3:4))s-=1.2*(plEffort(c)-1);
    if(night)s-=.8*(plEffort(c)-1);
-   if(!outside&&out.length>=4&&out.length<8&&c.tp&&!top.has(c.tp))s+=2.5;
+   /* some range every day (G34): at least a tenth of the run from outside his top topics, a quarter in a new reader's first 3 days */
+   if(out.length>=3&&c.tp&&!top.has(c.tp)&&outside<plShare()*(out.length+1))s+=2.5;
    if(typeof qLook=='function'&&qLook(c)&&qLook(pv))s-=4;
    if(s>bs){bs=s;best=i}}
   const c=L.splice(best,1)[0];out.push(c);
@@ -79,9 +95,9 @@ function planList(list){const end=list.findIndex(p=>CY.has(p.id)),n=end<0?list.l
  if(PLAN.date!==date){PLAN.ids=null;PLAN.date=date}
  let ordered;
  if(PLAN.ids){const all=[...run,...tail],at=new Map(PLAN.ids.map((id,i)=>[id,i]));const known=all.filter(p=>at.has(p.id)).sort((a,b)=>at.get(a.id)-at.get(b.id));
-  const fresh=run.filter(p=>!at.has(p.id)),rest=tail.filter(p=>!at.has(p.id));ordered=[...known,...fresh];if(fresh.length)PLAN.ids=[...PLAN.ids,...fresh.map(p=>p.id)];
+  const fresh=run.filter(p=>!at.has(p.id)),rest=tail.filter(p=>!at.has(p.id));ordered=[...known,...fresh];if(fresh.length){PLAN.ids=[...PLAN.ids,...fresh.map(p=>p.id)];planKeep()}
   list.length=0;list.push(...ordered,...rest);return list}
- PLAN.why={};ordered=planRun(run);planSlots(ordered,tail);PLAN.ids=ordered.map(p=>p.id);
+ PLAN.why={};ordered=planRun(run);planSlots(ordered,tail);PLAN.ids=ordered.map(p=>p.id);planKeep();
  list.length=0;list.push(...ordered,...tail);return list}
 /* Why this card? (the ⋯ sheet, 24yk-upgrades.js) gives the plan's own reason for a post's place */
 const PLWHY={first:'First today: a news story with a real photo, after the day\u2019s Wait, what? fact.',light:'A light start, so the day opens easy.',
@@ -92,8 +108,20 @@ const PLWHY={first:'First today: a news story with a real photo, after the day\u
 const planWhy=id=>{const k=PLAN.why[id];return k?PLWHY[k]:''};
 {const _c=compose;compose=function(){const r=_c.apply(this,arguments);
  if(!r||state.f!=='all'||(typeof FF!='undefined'&&FF!=='all')||!Array.isArray(r.list))return r;
- planList(r.list);if(typeof paceList=='function')paceList(r.list);if(typeof quoteApart=='function')quoteApart(r.list);
- if(typeof assignFeedLooks=='function')assignFeedLooks(r.list);planAnchors(r.list);return r}}
+ /* G31 (23 Dec), a plan sized to his time: with "How long have you got?" set, the plan orders the whole day first and
+    then keeps what fits, the first post first and the day's best "aha" last, so 2 minutes are the best 2 minutes */
+ if(typeof TLIM!='undefined'&&TLIM.cut&&Array.isArray(r._full)){const full=r._full;planList(full);
+  const lim=TLIM.cut*60,cs=p=>typeof cardSecs=='function'?cardSecs(p):20,aha=full.find(p=>PLAN.why[p.id]==='aha');
+  let s=aha?cs(aha):0;const out=[];for(const p of full){if(p===aha)continue;const c=cs(p);if(out.length&&s+c>lim)break;out.push(p);s+=c}
+  if(aha)out.push(aha);r.list=out;TLIM.n=out.length}
+ else planList(r.list);if(typeof paceList=='function')paceList(r.list);if(typeof quoteApart=='function')quoteApart(r.list);
+ /* the first post is the news story with a photo (G22), so it is drawn with its photo, never as a big number (23 Dec, seen
+    live: the Europe air study came second as "2015–2025" with no picture) */
+ const f1=r.list.find(p=>PLAN.why[p.id]==='first');if(f1&&typeof HM!='undefined'&&HM.big)HM.big.delete(f1.id);
+ /* asked for as the card's own look, so the looks around it still alternate (no two "pic" cards side by side) */
+ const lk0=f1?f1.look:undefined;if(f1)f1.look='pic';
+ try{if(typeof assignFeedLooks=='function')assignFeedLooks(r.list)}finally{if(f1){if(lk0===undefined)delete f1.look;else f1.look=lk0}}
+ planAnchors(r.list);return r}}
 /* the boxes between posts were placed by position before the plan moved the posts: put each back at its place in the new
    order. The day's Wait, what? fact is the first card, above the first post (G22, the newcomer start for everyone: a
    surprise, then a news story with a photo, then One thing after post 3); the meme sits before post 6 and Back again

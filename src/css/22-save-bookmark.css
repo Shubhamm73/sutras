@@ -8,7 +8,7 @@
 .act.lv svg,.act.sv svg{transform-origin:50% 50%}
 .act.lv.bump svg,.act.sv.bump svg{animation:svpop .32s cubic-bezier(.2,.7,.3,1)}
 @keyframes svpop{0%{transform:scale(1)}35%{transform:scale(.8)}70%{transform:scale(1.22)}100%{transform:scale(1)}}
-.act.lv.burst::after,.act.sv.burst::after{content:"";position:absolute;left:8px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;pointer-events:none;
+.act.lv.burst::after,.act.sv.burst::after{content:"";position:absolute;left:8px;top:50%;width:18px;height:18px;margin-top:-8px;border-radius:50%;pointer-events:none;
  border:2px solid var(--mc);background:none;animation:svring .4s ease-out forwards}
 @keyframes svring{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.9);opacity:0}}
 .act.lv.burst::before,.act.sv.burst::before{content:"";position:absolute;left:17px;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;pointer-events:none;color:var(--mc);
@@ -25,7 +25,7 @@
 .you h3{margin:0;font-size:20px;font-weight:800;color:#e7e9ea}
 .you p{margin:2px 0 0;font-size:13px;color:#71767b}
 .ytabs{display:flex;overflow-x:auto;scrollbar-width:none}
-.ytabs button{flex:1;min-width:96px;background:none;border:0;color:#71767b;font:inherit;font-size:15px;font-weight:500;padding:14px 8px;position:relative;cursor:pointer}
+.ytabs button{flex:1;min-width:96px;background:none;border:0;color:#71767b;font:inherit;font-size:15px;font-weight:500;padding:16px 8px;position:relative;cursor:pointer}
 .ytabs button:hover{background:#ffffff0d}
 .ytabs button.on{color:#e7e9ea;font-weight:700}
 .ytabs button.on::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:56px;height:4px;border-radius:2px;background:#1d9bf0}

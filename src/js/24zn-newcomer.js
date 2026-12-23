@@ -86,7 +86,15 @@ if(NW.on&&NW.day===1&&typeof calmOff!='undefined')calmOff=true;
  if(!r||state.f!=='all'||(typeof FF!='undefined'&&FF!=='all')||!Array.isArray(r.list))return r;
  const S=typeof FTOP!='undefined'&&FTOP.slots,dropSlot=re=>{if(!S)return;for(const k of Object.keys(S)){S[k]=S[k].filter(h=>!re.test(h));if(!S[k].length)delete S[k]}};
  const I=intGet();
- if(I){r.list=r.list.filter(p=>intKeep(I,p));r.seenL=(r.seenL||[]).filter(p=>intKeep(I,p));if(!I.includes('quiz'))dropSlot(/class="(drec|callc|callres)\b/)}
+ /* G34 (23 Dec), some range for a new reader: about a quarter of the posts in the first 3 days come from topics they didn't
+    pick, then about a tenth (plan section 3, "A brand-new reader"), never a grim or markets post; they are marked
+    Outside your usual, and the day's plan places them */
+ if(I){const all=r.list,keep=all.filter(p=>intKeep(I,p)),share=NW.on&&NW.day<=3?.25:.1;
+  const k=Math.round(share*keep.length/(1-share)),kept=new Set(keep.map(p=>p.id));
+  const out=all.filter(p=>!kept.has(p.id)&&!p._rev&&!CY.has(p.id)&&p._k!='markets'&&!(typeof toneOf=='function'&&toneOf(p)=='grim'))
+   .sort((a,b)=>((b._k=='lessons'||b._tl)?1:0)-((a._k=='lessons'||a._tl)?1:0)).slice(0,k);
+  const pick=new Set(out.map(p=>p.id));if(typeof XSET!='undefined')out.forEach(p=>XSET.add(p.id));
+  r.list=all.filter(p=>kept.has(p.id)||pick.has(p.id));r.seenL=(r.seenL||[]).filter(p=>intKeep(I,p));if(!I.includes('quiz'))dropSlot(/class="(drec|callc|callres)\b/)}
  /* 3: the card One thing explains sits no higher than 7th, so the same idea does not come twice in the first screens */
  const o=state.data&&state.data.one,q=o&&byKey[o.from];
  if(q){const i=r.list.findIndex(p=>p.id===q.id);if(i>=0&&i<6&&r.list.length>7){const [x]=r.list.splice(i,1);r.list.splice(6,0,x)}}

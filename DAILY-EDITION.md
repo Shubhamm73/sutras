@@ -392,7 +392,9 @@ Sections
   the day's fields, so a day that leaves one out shows flat cards. Every day holds them all: an arc part, mine on 2
   or more stories, qt on the Wisdom card, v on every timeless card, ask on 2 or more timeless cards, sides on 1 or
   2 stories, 1 or 2 wow facts, and each news card's first fact its main figure, short, with big: one plain
-  sentence (40 to 120 characters, no digits) on what that figure counts, for when For you draws it big.
+  sentence (40 to 120 characters, no digits) on what that figure counts, for when For you draws it big. From 24 Dec
+  that first figure is a count, an amount or a share, never a year, a span of years like 2015–2025 or a date like "Dec 10" (BIGFIG_FROM);
+  put dates in a later fact. Pick the figure that surprises (people, money, a share), not "2 days" or "24 units".
 - Memes, from 20 Dec (DATA-SPEC 3.11, QUALITY-RULES 4j): 3 to 6 of the day's best trending and viral memes in
   `memes`, as pictures, GIFs or short clips, from at least 2 sites and of at least 2 kinds, each shown from its
   original post (m on the original host, by the maker, s the post), never one any earlier day used, and always safe
@@ -601,7 +603,9 @@ each Expert table against rl.x and xp and take out any figure the words already 
   photo in ph, and use only lesson and timeless topics (tp) that have a story icon (the list is storyIcons in
   scripts/vocab.json; the checker names them). The ring on new stories and the move of watched ones to the right are
   the app's work; nothing to write.
-- fu (FU_FROM): follow-ups point strictly earlier (fu.d < date) for the Story so far strip.
+- fu (FU_FROM): follow-ups point strictly earlier (fu.d < date) for the Story so far strip. From 24 Dec (FUSAME_FROM) fu
+  names a card that exists on that day and is the same story, sharing a name or two content words; give every later part
+  of a running story (a launch after a scrub, day 10 of a rescue) its fu, because only fu links make the chain.
 - gloss (GLOSS_FROM): [term, meaning, example] triples (max 40/120/140 chars, up to 6 per card) for every non-numeric
   *marked term* in b or rl.
 - call (CALL_FROM): top-level neutral prediction {q (15 to 140 chars ending with ?), by (YYYY-MM-DD, 1 to 90 days
@@ -622,6 +626,9 @@ each Expert table against rl.x and xp and take out any figure the words already 
   interest rates"],"c":"Pick two","cap":"The trilemma"}.
 - A rupee-level example (RUPEE_FROM, from 23 Dec): every micro, macro or fin lesson gives one everyday Indian example with
   a rupee figure (the rupee sign and digits, such as "₹40 a litre" or "an EMI of ₹12,000") in b, rl.s, rl.x, take or try.
+- An everyday Indian example wherever it is honest (QUALITY-RULES 16, from 24 Dec): every other lesson too lands, where it
+  truly fits, on something he meets in India (a train platform, a chai stall's queue, a cricket score, a UPI payment).
+  Never force one: a lesson with no honest Indian case keeps its best example from anywhere.
 - Words to explain (DATA-SPEC 3.26): gloss each new hard term once on its card. data/terms.json keeps every term ever
   glossed, and the app explains it in every later story, so a term glossed before needs no gloss again. Write a term that
   names a concept with a capital ("Liquidity trap", "Arbitrage"); a lowercase gloss of a story's own phrase stays on its card.

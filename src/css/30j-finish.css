@@ -8,19 +8,19 @@ html.cm *{scroll-behavior:auto!important}
 /* about 65 letters a line for story text on a wide screen (a phone is narrower than this anyway) */
 .dbody .lvt,.dbody .dsec p:not([class]),.dbody .dsec li,.dbody .hk{max-width:66ch}
 /* Explore: Start a rabbit hole and Ideas map */
-.xrh{margin:6px 0 12px}
+.xrh{margin:8px 0 12px}
 .xrh h4,.trls h4{font-size:17px;font-weight:800}
 .xrh>p,.trls>p{font-size:15px;color:var(--xg);margin:2px 0 2px}
 .xrh .lk{margin-top:8px}
-.xt.xmap{width:100%;margin:2px 0 14px}
+.xt.xmap{width:100%;margin:2px 0 16px}
 /* saved trails */
-.wts{display:inline-flex;align-items:center;gap:5px;margin-left:auto;padding:4px 10px;border-radius:999px;border:1px solid var(--xl);color:var(--xb);font-weight:700;font-size:13px;flex:none}
+.wts{display:inline-flex;align-items:center;gap:4px;margin-left:auto;padding:4px 12px;border-radius:999px;border:1px solid var(--xl);color:var(--xb);font-weight:700;font-size:13px;flex:none}
 .wts svg{width:14px;height:14px}
 .wts.on{background:var(--xb);border-color:var(--xb);color:#fff}
-.trls{padding:4px 16px 14px;border-bottom:1px solid var(--xl)}
-.trls h4{display:flex;align-items:center;gap:6px}.trls h4 svg{width:17px;height:17px}
+.trls{padding:4px 16px 16px;border-bottom:1px solid var(--xl)}
+.trls h4{display:flex;align-items:center;gap:8px}.trls h4 svg{width:17px;height:17px}
 .trl{display:flex;align-items:stretch;gap:8px;margin-top:8px}
-.trlw{flex:1;min-width:0;text-align:left;padding:10px 12px;border-radius:14px;border:1px solid var(--xl);background:#ffffff05}
+.trlw{flex:1;min-width:0;text-align:left;padding:12px 12px;border-radius:12px;border:1px solid var(--xl);background:#ffffff05}
 .trlw small{display:block;font-size:13px;color:var(--xg);font-weight:600}
 .trlw b{display:block;font-size:15px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
 .trlw b i{font-style:normal;opacity:.55;font-weight:400}
@@ -29,15 +29,15 @@ html.cm *{scroll-behavior:auto!important}
 @media (hover:hover){.trlw:hover{background:#ffffff0c}.trlx:hover{color:var(--xb)}}
 @media (prefers-reduced-motion:reduce){.rdl{transition:none}}
 /* Pick up where you left off (top of For you) */
-.half{margin:10px 16px 4px;padding:12px;border:1px solid var(--xl);border-radius:16px}
-.hft{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--xg)}
+.half{margin:12px 16px 4px;padding:12px;border:1px solid var(--xl);border-radius:20px}
+.hft{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--xg)}
 .hft svg{width:15px;height:15px}
-.hfr{display:block;width:100%;text-align:left;margin-top:10px;min-width:0}
+.hfr{display:block;width:100%;text-align:left;margin-top:12px;min-width:0}
 .hfr b{display:block;font-size:15px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
 .hfr small{display:block;font-size:13px;color:var(--xg);margin-top:2px}
-.hfb{display:block;height:3px;border-radius:2px;background:var(--xl);margin-top:6px;overflow:hidden}
+.hfb{display:block;height:3px;border-radius:2px;background:var(--xl);margin-top:8px;overflow:hidden}
 .hfb i{display:block;height:100%;background:var(--ac);transform-origin:0 50%}
 @media (hover:hover){.hfr:hover b{text-decoration:underline}}
 /* Why this card? in the ⋯ sheet */
-.mwhy{margin:2px 18px 8px;font-size:13px;line-height:1.4;color:var(--xg)}
+.mwhy{margin:2px 16px 8px;font-size:13px;line-height:1.4;color:var(--xg)}
 .mwhy b{color:inherit;font-weight:700}

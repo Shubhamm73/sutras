@@ -177,7 +177,9 @@ Shubham, 19 Dec: days kept falling back to flat, plain cards because the edition
 looks are drawn from (DATA-SPEC 3.10). From 20 Dec the checker (check_looks) refuses a day with no series part
 (`arc`), with `mine` on fewer than 2 news, world or markets cards, with no `qt` on the Wisdom card, with a news card
 with facts but no `big` (the plain sentence under a big figure on what it counts; "9%" over "Peak share" tells a
-reader nothing), with a timeless card that has no chart `v`, or with fewer than 2 timeless cards that have `ask`. Both sides (4e) and Wait, what? (4h)
+reader nothing; from 24 Dec also a first fact that is a year, a span of years or a date such as "Dec 10", BIGFIG_FROM [checked]: "2015–2025" drawn big
+over a pollution study told the reader nothing, 23 Dec; not checked but read for: a first figure that surprises, a count of
+people, money or a share, and never a short span like "2 days" or a bare unit like "24 units", as in the 22 and 23 Dec editions), with a timeless card that has no chart `v`, or with fewer than 2 timeless cards that have `ask`. Both sides (4e) and Wait, what? (4h)
 are checked on their own. What it cannot judge: whether a series truly builds, whether each For you line is an
 honest link and whether a timeless chart shows the idea rather than decorating it; the writer reads each one as a
 reader would, and the morning review scores it under picture and depth.
@@ -567,7 +569,8 @@ the morning review (section 12) judges items 3 to 6 and 8 too, after the day is 
 - **Daily recall & End-of-day check (N3, N7):** one recall surface per day after card 7 on For you (skippable, max 3, never a card already on For you that day);
   up to 3 end-of-day questions from today's read cards on `A good place to stop`; days learned stay only in You.
 - **Story so far (`FU_FROM = 2026-12-21`) [checked]:** follow-ups point strictly earlier; up to 7 parts tappable on card
-  and story top.
+  and story top. From 24 Dec (`FUSAME_FROM`) [checked] `fu` names a card that exists and is the same story (a shared name
+  or two shared content words); the app walks `fu` only, never related links (23 Dec: unrelated stories in the Starship chain).
 - **Words I learned (`GLOSS_FROM = 2026-12-21`) [checked]:** every non-numeric `*marked term*` in `b`/`rl` carries a
   `gloss` triple `[term, meaning, example]` (40/120/140 chars max); kept words sync and join recall.
 - **Make a call (`CALL_FROM = 2026-12-21`) [checked]:** one neutral daily prediction (`?`, 15–140 chars, `by` 1–90 days
@@ -646,6 +649,10 @@ dumping things in a redundant design and manner back to back". DATA-SPEC 3.12, 3
   back to its start, `balance` for two sides that weigh against each other. Choose the shape the idea has; never force one.
 - **A rupee-level example in every money lesson (`RUPEE_FROM = 2026-12-23`) [checked].** A micro, macro or fin lesson
   lands on a price he pays: "₹40 a litre", "an EMI of ₹12,000", "a ₹500 note". The rupee sign and digits, once.
+- **An everyday Indian example wherever it is honest (his "Add all", 21 Dec, extended 23 Dec).** Every lesson, not only
+  money, lands where it can on something he meets in India: a train platform, a chai stall's queue, a cricket score, a
+  monsoon power cut, a UPI payment. Use one only when it truly shows the idea; a physics law or a verse with no honest
+  Indian case gets none, and a forced one is worse than none. Not checked: it needs judgment.
 - **The expert layer only where it adds (`XPONE_FROM = 2026-12-22`) [checked].** At least one of how, past, unk and data;
   leave out a part that would only fill its box. The app leads with one of them as a find at the story's end.
 - **Where the facts stand only when they are disputed (`SIGNAL_REAL_FROM = 2026-12-22`) [checked].** No daily count.

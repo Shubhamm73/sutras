@@ -2,25 +2,25 @@
 .app{position:absolute;inset:0;z-index:1;display:flex;justify-content:center}
 .col{position:relative;flex:1;min-width:0;height:100%;display:flex;flex-direction:column}
 .vlp .col,.vtb .col{flex:0 1 640px;border-left:1px solid #2f3336;border-right:1px solid #2f3336}
-.hdr{position:relative;z-index:5;display:flex;align-items:center;gap:10px;padding:14px 18px 12px;background:#000000a6;border-bottom:1px solid #2f3336}
+.hdr{position:relative;z-index:5;display:flex;align-items:center;gap:12px;padding:16px 16px 12px;background:#000000a6;border-bottom:1px solid #2f3336}
 .vph .hdr{padding-top:calc(12px + env(safe-area-inset-top,0px))}
-.mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--ac,#7c9cff),#ffffff30);display:grid;place-items:center;flex:none;transition:background .6s}
+.mark{width:30px;height:30px;border-radius:12px;background:linear-gradient(135deg,var(--ac,#7c9cff),#ffffff30);display:grid;place-items:center;flex:none;transition:background .6s}
 .mark svg{width:18px;height:18px}
 .hdr h2{font-size:17px;font-weight:800;letter-spacing:-.02em}
 .hdr .sub{font-size:13px;color:#71767b;font-weight:600;margin-left:auto;display:flex;gap:8px;align-items:center}
-.chip{padding:4px 10px;border-radius:999px;background:#ffffff10;font-size:13px;font-weight:700;color:#e7e9ea}
+.chip{padding:4px 12px;border-radius:999px;background:#ffffff10;font-size:13px;font-weight:700;color:#e7e9ea}
 .feed{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;position:relative}
 .feed::-webkit-scrollbar{display:none}
 .vph .feed{padding-bottom:92px}
 .feedin{transition:opacity .28s ease,transform .28s ease}
 .feedin.sw{opacity:0;transform:translateY(8px)}
 /* the brief at the top */
-.brief{padding:16px 18px 14px;border-bottom:1px solid #2f3336}
+.brief{padding:16px 16px 16px;border-bottom:1px solid #2f3336}
 .brief small{display:block;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ac,#7c9cff)}
-.brief h3{font-size:20px;font-weight:800;letter-spacing:-.03em;margin:4px 0 10px;line-height:1.15}
+.brief h3{font-size:20px;font-weight:800;letter-spacing:-.03em;margin:4px 0 12px;line-height:1.15}
 .brief ol{list-style:none;display:grid;gap:8px}
-.brief li{display:flex;gap:10px;align-items:baseline;font-size:15px;font-weight:600;line-height:1.35;cursor:pointer}
+.brief li{display:flex;gap:12px;align-items:baseline;font-size:15px;font-weight:600;line-height:1.35;cursor:pointer}
 .brief li b{font-size:13px;color:#71767b;font-variant-numeric:tabular-nums}
 .brief li:hover span{text-decoration:underline;text-underline-offset:3px}
-.brief p.bold{margin:-4px 0 12px;padding:8px 10px;border-radius:10px;font-size:13px;line-height:1.4;font-weight:500;color:#e7e9ea;background:color-mix(in srgb,#ffb020 12%,transparent);border:1px solid color-mix(in srgb,#ffb020 35%,transparent)}
+.brief p.bold{margin:-4px 0 12px;padding:8px 12px;border-radius:12px;font-size:13px;line-height:1.4;font-weight:500;color:#e7e9ea;background:color-mix(in srgb,#ffb020 12%,transparent);border:1px solid color-mix(in srgb,#ffb020 35%,transparent)}
 .chip.dte.old{color:#ffcf6b;border-color:color-mix(in srgb,#ffb020 40%,transparent)}
