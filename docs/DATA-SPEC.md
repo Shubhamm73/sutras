@@ -2282,7 +2282,10 @@ reads about 135 words a minute plus a short pause between parts (16 Dec: 573 wor
 - **End-of-day check (N7, app only):** on `A good place to stop`, up to 3 Guess first questions from cards read today
   before `One line to carry` and `Tomorrow`; answering updates quiet `dr_learn_days` shown only inside You.
 - **Story so far (`fu`, N4, `FU_FROM = 2026-12-21`, checked):** follow-ups point to an earlier day (`fu.d < date`); the
-  app walks up to 7 earlier parts (`fu` plus earlier `go` links fallback) as a tappable strip on card and story top.
+  app walks up to 7 earlier parts by their `fu` links only (a related-story `go` link is never a part of the story; 23 Dec,
+  it put Superconductor and Dark matter map ahead of the Starship launch) as a tappable strip on card and story top. From
+  24 Dec (`FUSAME_FROM`, checked) `fu` points at a card that exists on that day and is the same story: it shares a name or
+  at least two content words with this card. So a writer gives every later part of a running story its `fu`.
 - **Words I learned (`gloss`, N5, required from 2026-12-21, `GLOSS_FROM`, checked):** list of up to 6
   `[term, meaning, example]` triples (max 40/120/140 chars), required for every non-numeric `*marked term*` in `b`/`rl`.
   Tapping an underlined term opens its gloss peek with `Keep word` (`dr_words`, synced in `ACK` as `ids`), listed in
