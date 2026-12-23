@@ -55,7 +55,7 @@ function wanQ(n){const q=byKey[n.k]||(typeof KN!='undefined'&&KN&&n.id&&KN.get(n
 function wanOn(p){const I=wItems(p);if(!I.length)return '';
  const one=n=>{const t=wTop(n);return `<button class="lk wlk" data-wk="${esc(n.k)}" style="${vars(t)}"><div class="av">${ic(t.ic)}</div><span><small>${esc(n.w||t.n)} · ${esc(wWhen(n))}</small><b>${esc(String(n.t).replace(/\*/g,''))}</b></span></button>`};
  const n0=I[0],q=wanQ(n0),why=String(n0.w||'').replace(/\*/g,'').trim(),tt=String(n0.t).replace(/\*/g,'');
- const nq=`<button class="lk wlk wnq" data-wk="${esc(n0.k)}"><small>Next question</small><b>${esc(q||why||tt)}</b>${q||why?`<span>${esc(q?tt:'')}</span>`:''}<i>Find out \u203a</i></button>`;
+ const nq=`<button class="lk wlk wnq" data-wk="${esc(n0.k)}"><small>${q?'Next question':'Read next'}</small><b>${esc(q||why||tt)}</b>${q||why?`<span>${esc(q?tt:'')}</span>`:''}<i>${q?'Find out':'Open'} \u203a</i></button>`;
  const rest=I.slice(1);return nq+(rest.length?`<details class="wmore"><summary>More related (${rest.length})</summary>${rest.map(one).join('')}</details>`:'')}
 /* in a story: ready ideas go straight in; ideas still to be worked out fill in just after the page has opened,
    so the tap only draws the page (the section is at the end of the story, out of sight while it opens) */
