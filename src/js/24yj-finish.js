@@ -1,7 +1,7 @@
 /* ---------- the last mockup promises (his ask, 18 Dec night: "create a checklist so you don't miss anything") ----------
    Calm motion (You, Settings), a thin reading line on long stories, Start a rabbit hole and Ideas map on Explore,
    and saved trails (Save trail on the trail bar; Trails at the top of You, Saved). Pacing is in 24yhp-pace.js and the
-   laptop line length in 30j-finish.css. */
+   laptop line length in 30h-home.css. */
 
 /* Calm motion: pictures still draw in once, but nothing loops or shimmers (the moving parts inside a picture stay
    still, headline words don't move, loading bars stay flat). On the device only, like Light mode. */

@@ -8,7 +8,7 @@
      1400 to 1599   276              360                feed up to 700
      1600 and wider 300              380                feed up to 720
    Earlier files (06, 08, 14, 19, 30w) set other widths over the months; this file is the last word on these widths and on how
-   the menu and Today's outline are drawn: every rule starts with :root so it wins. 30w-top.css still keeps the menu sticky.
+   the menu and Today's outline are drawn: every rule starts with :root so it wins. 30u-top.css still keeps the menu sticky.
    scripts/layout_check.mjs measures these widths at phone, tablet and laptop sizes on the published page and fails outside them. */
 :root .vtb{--sw:72px;--rw:0px;--cx:720px}
 :root .vlp{--sw:76px;--rw:320px;--cx:640px}
@@ -25,7 +25,7 @@
 
 /* the icon menu (tablet, and laptops under 1240): round buttons in one centred line */
 :root .vtb .side,:root .vlp .side{align-items:center;padding:8px 0 16px;gap:4px}
-/* nothing in the menu is squeezed to fit a short window: the menu scrolls inside itself instead (30w-top.css) */
+/* nothing in the menu is squeezed to fit a short window: the menu scrolls inside itself instead (30u-top.css) */
 :root .vtb .side>*,:root .vlp .side>*{flex-shrink:0}
 :root .vtb .side .mark,:root .vlp .side .mark{margin:8px auto 12px}
 :root .vtb .side .it,:root .vlp .side .it{width:52px;height:52px;padding:0;justify-content:center;gap:0;border-radius:999px;font-size:17px}

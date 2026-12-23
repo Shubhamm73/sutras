@@ -1,7 +1,0 @@
-
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
-body{background:#000;color:#e7e9ea;font-family:'DR Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-svg.i{width:20px;height:20px;display:block;flex:none}
-.device{position:fixed;inset:0;overflow:hidden;background:#000}
