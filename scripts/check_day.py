@@ -350,6 +350,13 @@ def check_chart(D, w, v, where_):
         D.bad(w, f'{where_} stat needs v')
     if k == 'snapshot' and (not isinstance(v.get('tiles'), list) or len(v['tiles']) != 8):
         D.bad(w, f'{where_} snapshot needs 8 tiles')
+    if k == 'spans':
+        if not isinstance(items, list) or not items:
+            D.bad(w, f'{where_} spans chart needs items with a and b (YYYY-MM-DD or year)')
+        else:
+            for it in items:
+                if not isinstance(it, dict) or it.get('a') in (None, '') or it.get('b') in (None, ''):
+                    D.bad(w, f'{where_} spans item needs start a and end b (YYYY-MM-DD or year): {it!r}')
     if k in SHAPE_ITEMS:
         lo, hi = SHAPE_ITEMS[k]
         if not isinstance(items, list) or not lo <= len(items) <= hi:
