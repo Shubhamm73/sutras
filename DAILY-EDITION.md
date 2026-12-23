@@ -377,7 +377,7 @@ Sections
   or more stories, qt on the Wisdom card, v on every timeless card, ask on 2 or more timeless cards, sides on 1 or
   2 stories, 1 or 2 wow facts, and each news card's first fact its main figure, short, with big: one plain
   sentence (40 to 120 characters, no digits) on what that figure counts, for when For you draws it big. From 24 Dec
-  that first figure is a count, an amount or a share, never a year or a span of years like 2015–2025 (BIGFIG_FROM);
+  that first figure is a count, an amount or a share, never a year, a span of years like 2015–2025 or a date like "Dec 10" (BIGFIG_FROM);
   put dates in a later fact.
 - Memes, from 20 Dec (DATA-SPEC 3.11, QUALITY-RULES 4j): 3 to 6 of the day's best trending and viral memes in
   `memes`, as pictures, GIFs or short clips, from at least 2 sites and of at least 2 kinds, each shown from its

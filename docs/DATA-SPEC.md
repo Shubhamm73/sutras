@@ -401,7 +401,7 @@ refuses a day that does not:
 | Question cards with Show me (timeless, and "Tomorrow") | `ask` on at least 2 timeless cards | 3.2, 3.4 |
 | Both sides box | `sides` on 1 or 2 news or world cards (checked since 19 Dec, check_sides) | 3.5 |
 | Wait, what? boxes | `wow`, 1 or 2 facts (checked from 20 Dec, check_wow) | 3.9 |
-| Big number on a news card | the first of `facts` is the story's main figure, short (at most 12 characters), and `big` says in one plain sentence what it counts (checked, check_big, BIG_FROM); from 24 Dec that figure is a count, an amount or a share, never a year, a decade or a span of years (checked, check_big, BIGFIG_FROM), and the app never draws a date big | 4, 3.4 |
+| Big number on a news card | the first of `facts` is the story's main figure, short (at most 12 characters), and `big` says in one plain sentence what it counts (checked, check_big, BIG_FROM); from 24 Dec that figure is a count, an amount or a share, never a year, a decade, a span of years or a calendar date like "Dec 10" (checked, check_big, BIGFIG_FROM), and the app never draws a date big | 4, 3.4 |
 
 The looks the app makes on its own from fields every card already has (The thread from `links`, Back again from
 likes, Remember this? from `go`, a lesson's question from `q`, a verse's tappable words from `sk`) need nothing more.
