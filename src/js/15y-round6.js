@@ -71,12 +71,12 @@ function fuIds(q){const f=q&&q.fu;if(!f)return [];const pre=FUP[q.tp];if(pre)ret
 /* did you like or save any earlier card this one follows? */
 function fuMine(p){let q=p,i=0;while(q&&q.fu&&i++<6){for(const id of fuIds(q)){if(saved[id])return 'saved';if(liked[id])return 'liked'}q=fuFind(q.fu.d,q.fu.k)}return null}
 function fwdOf(p){if(!p||!p.key||!p.d)return null;fuIdx();const q=FWD_MAP.get(p.d+'|'+p.key);return q&&q.id!==p.id?q:null}
-/* N4: the whole story so far: walk back up to 7 earlier parts (fu + earlier go links fallback), oldest first */
+/* N4: the whole story so far: walk back up to 7 earlier parts by their fu links only, oldest first. A related-story link (go) is
+   never a part of the story (23 Dec, seen live: the Starship chain ran Superconductor, Dark matter map, Starship scrub,
+   Starship launch, because the scrub had no fu and its go links led to other science stories); the checker refuses an fu
+   that is not the same story (check_story_so_far, FUSAME_FROM) */
 function fuChain(b){const c=[];let x=b,seenIds=new Set();
- while(x&&c.length<7&&!seenIds.has(x.id)){seenIds.add(x.id);c.unshift(x);
-  let nxt=x.fu?fuFind(x.fu.d,x.fu.k):null;
-  if(!nxt&&Array.isArray(x.go)&&x.d){for(const g of x.go){const q=g&&byKey[g.to];if(q&&q.d&&q.d<x.d&&['news','markets','world'].includes(q.tp)&&!seenIds.has(q.id)){nxt=q;break}}}
-  x=nxt}
+ while(x&&c.length<7&&!seenIds.has(x.id)){seenIds.add(x.id);c.unshift(x);x=x.fu?fuFind(x.fu.d,x.fu.k):null}
  return {c,more:!!x}}
 function storySoFarStrip(p,compact){if(!p||!p.fu)return '';const b=fuFind(p.fu.d,p.fu.k);if(!b)return compact?`<button class="fu" data-fu="${esc(p.fu.d+'|'+p.fu.k)}">${aic('up')}<span>Follows ${esc(dayName(p.fu.d))}’s story</span></button>`:`<button class="fuban" data-fu="${esc(p.fu.d+'|'+p.fu.k)}">${aic('up')}<span><small>The story so far</small><b>Open ${esc(dayName(p.fu.d))}’s card</b></span></button>`;
  const ch=fuChain(b),steps=ch.c;

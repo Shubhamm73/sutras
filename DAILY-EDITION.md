@@ -577,7 +577,9 @@ each Expert table against rl.x and xp and take out any figure the words already 
   photo in ph, and use only lesson and timeless topics (tp) that have a story icon (the list is storyIcons in
   scripts/vocab.json; the checker names them). The ring on new stories and the move of watched ones to the right are
   the app's work; nothing to write.
-- fu (FU_FROM): follow-ups point strictly earlier (fu.d < date) for the Story so far strip.
+- fu (FU_FROM): follow-ups point strictly earlier (fu.d < date) for the Story so far strip. From 24 Dec (FUSAME_FROM) fu
+  names a card that exists on that day and is the same story, sharing a name or two content words; give every later part
+  of a running story (a launch after a scrub, day 10 of a rescue) its fu, because only fu links make the chain.
 - gloss (GLOSS_FROM): [term, meaning, example] triples (max 40/120/140 chars, up to 6 per card) for every non-numeric
   *marked term* in b or rl.
 - call (CALL_FROM): top-level neutral prediction {q (15 to 140 chars ending with ?), by (YYYY-MM-DD, 1 to 90 days

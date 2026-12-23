@@ -3271,7 +3271,7 @@ def report(D):
     return False
 
 
-DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'BIGFIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM', 'QUALITY_FROM', 'ONCE_FROM', 'TODAY_FROM', 'WISTODAY_FROM', 'HOOK_FROM', 'PIC_ALL_FROM', 'GUESS_FROM', 'MKT_FROM', 'ONE_FROM', 'STORIES_FROM', 'STORYPIC_FROM', 'FU_FROM', 'GLOSS_FROM', 'CALL_FROM', 'YOU_FROM', 'FRAMES_FROM', 'ONE_STORY_FROM', 'EN_FROM', 'BRIEF_EN_FROM', 'PLAIN_FROM', 'XPONE_FROM', 'YOU_REAL_FROM', 'SIGNAL_REAL_FROM', 'SAYONCE_FROM', 'PICSAY_FROM', 'RUPEE_FROM', 'SHAPE_FROM')
+DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'BIGFIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM', 'QUALITY_FROM', 'ONCE_FROM', 'TODAY_FROM', 'WISTODAY_FROM', 'HOOK_FROM', 'PIC_ALL_FROM', 'GUESS_FROM', 'MKT_FROM', 'ONE_FROM', 'STORIES_FROM', 'STORYPIC_FROM', 'FU_FROM', 'FUSAME_FROM', 'GLOSS_FROM', 'CALL_FROM', 'YOU_FROM', 'FRAMES_FROM', 'ONE_STORY_FROM', 'EN_FROM', 'BRIEF_EN_FROM', 'PLAIN_FROM', 'XPONE_FROM', 'YOU_REAL_FROM', 'SIGNAL_REAL_FROM', 'SAYONCE_FROM', 'PICSAY_FROM', 'RUPEE_FROM', 'SHAPE_FROM')
 
 
 def apply_rules_as_of(day):
@@ -3959,6 +3959,8 @@ def check_stories(D):
 
 # ---------- N4 Story so far (from 2026-12-21) ----------
 FU_FROM = '2026-12-21'
+# From FUSAME_FROM fu must point at a card that exists and is the same story (shares a name or two content words)
+FUSAME_FROM = '2026-12-24'
 
 
 def check_story_so_far(D):
@@ -3975,6 +3977,43 @@ def check_story_so_far(D):
             D.bad(w, 'fu must be {"d": "YYYY-MM-DD", "k": "earlier card key"}')
         elif fu['d'] >= ds:
             D.bad(w, f'fu.d {fu["d"]} must be earlier than {ds}')
+        elif ds >= FUSAME_FROM:
+            # the earlier card must be the same story: Story so far shows the chain, and an unrelated card there reads as a
+            # wrong history (23 Dec: Superconductor and Dark matter map ahead of the Starship launch)
+            fp = os.path.join(DATA, f'day-{fu["d"]}.json')
+            try:
+                prev = json.load(open(fp, encoding='utf-8')) if os.path.exists(fp) else None
+            except Exception:
+                prev = None
+            q = None
+            for _k, _i, pc in (all_cards(prev) if prev else []):
+                if pc.get('key') == fu['k']:
+                    q = pc
+                    break
+            if prev is not None and q is None:
+                D.bad(w, f'fu points to {fu["k"]!r} on {fu["d"]}, but that day has no card with that key')
+            elif q is not None and not fu_same_story(c, q):
+                D.bad(w, f'fu points to {fu["k"]!r} on {fu["d"]}, which shares no name and almost no words with this story; fu is only '
+                         'for a later part of the same story (DATA-SPEC 3.4, Story so far)')
+
+
+FU_STOP = set('this that with from have been will into over after their they them than when what were also more most such only '
+              'some about which while where there these those would could should under above week days year news says said today '
+              'first last more less made make makes just like very much many'.split())
+FU_CAPS_STOP = {'the', 'this', 'that', 'after', 'with', 'from', 'when', 'what', 'india', 'indian', 'india’s', 'its', 'a', 'an',
+                'in', 'on', 'at', 'for', 'but', 'and', 'it', 'he', 'she', 'they', 'we', 'you', 'monday', 'tuesday', 'wednesday',
+                'thursday', 'friday', 'saturday', 'sunday', 'one', 'two', 'three', 'new'}
+
+
+def fu_same_story(c, q):
+    """True when two cards share a proper name or at least two content words (4+ letters) in key, title, short name, hook and text."""
+    def txt(x):
+        return ' '.join(str(x.get(f, '')) for f in ('t', 'sh', 'hook', 'b'))
+    def words(x):
+        return {m for m in re.findall(r'[a-z]{4,}', (str(x.get('key', '')).replace('-', ' ') + ' ' + txt(x)).lower()) if m not in FU_STOP}
+    def names(x):
+        return {m.lower() for m in re.findall(r"\b[A-Z][A-Za-z’']{2,}", txt(x))} - FU_CAPS_STOP
+    return bool(names(c) & names(q)) or len(words(c) & words(q)) >= 2
 
 
 # ---------- N5 Words I learned / gloss (from 2026-12-21) ----------

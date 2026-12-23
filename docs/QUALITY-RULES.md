@@ -564,7 +564,8 @@ the morning review (section 12) judges items 3 to 6 and 8 too, after the day is 
 - **Daily recall & End-of-day check (N3, N7):** one recall surface per day after card 7 on For you (skippable, max 3, never a card already on For you that day);
   up to 3 end-of-day questions from today's read cards on `A good place to stop`; days learned stay only in You.
 - **Story so far (`FU_FROM = 2026-12-21`) [checked]:** follow-ups point strictly earlier; up to 7 parts tappable on card
-  and story top.
+  and story top. From 24 Dec (`FUSAME_FROM`) [checked] `fu` names a card that exists and is the same story (a shared name
+  or two shared content words); the app walks `fu` only, never related links (23 Dec: unrelated stories in the Starship chain).
 - **Words I learned (`GLOSS_FROM = 2026-12-21`) [checked]:** every non-numeric `*marked term*` in `b`/`rl` carries a
   `gloss` triple `[term, meaning, example]` (40/120/140 chars max); kept words sync and join recall.
 - **Make a call (`CALL_FROM = 2026-12-21`) [checked]:** one neutral daily prediction (`?`, 15–140 chars, `by` 1–90 days
