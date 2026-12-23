@@ -826,6 +826,16 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
   the phone (src/js/24yyz-plan.js; Why this card? in 24yk-upgrades.js).
 - **Tomorrow's question at the top (G27):** the same question the end of the day shows (a timeless card's `ask`, picked by
   teasePick in 24y-more.js) also sits under the date on the briefing row, once the library has loaded (src/js/24yz-top.js).
+- **The plan, finished (his "complete all the pending", 23 Dec; G29 to G34, all app only, src/js/24yyz-plan.js unless named):**
+  the day's order is saved (`dr_plan`) and kept between opens until the next edition; each post's score adds freshness
+  (today's news counts most in the morning and fades over the day, lessons steady) and surprise (a question, something to
+  guess, a twist or a figure); with "How long have you got?" set, the plan orders the whole day and then keeps what fits,
+  its first post first and its best "aha" last (TLIM, with `r._full` from 24ye-mix.js); at least a tenth of the run comes
+  from outside his top topics, a quarter in a new reader's first 3 days, and a reader who picked interests also gets that
+  share of posts from other topics, marked Outside your usual (24zn-newcomer.js); the card One thing explains is never the
+  first post. Reviews come back in turn as the question, the card's big number ("what was the figure for ...?"), the idea
+  in one line, then "explain it to a friend" (24zv-recall.js); two right answers in a row on a topic (`dr_rstk`) make it
+  harder: recall first, Simple first, and lessons one level up.
 ### 3.28 The calm new look (his yes on the Sutras new look mockup, 22 Dec 10:45 AM IST; G18 to G21; app only)
 - **One accent, two typefaces:** warm saffron (`--sf`, #F4A340 on black, #A5560A on light, both 4.5:1 or better) is the only
   accent on cards, the story page and the end of the day, and it marks only what can be tapped or his own progress (Read, the
@@ -863,6 +873,13 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
   above the first post.
 - src/css/99z-look.css is the last word on colour and type for these; it never changes column widths (30y-wide.css) or how
   inline words look (99x-guards.css).
+- **The look, finished (23 Dec; G36 to G40):** one press for every button (scale 0.97 and a touch darker, never with reduced
+  motion), one easing curve (`--ease`) with 160 ms for a press and 280 ms for things appearing, and a short haptic on Android
+  phones (24zzzu-press.js); a story's parts have small serif subheads, the number kept for screen readers; the chips under
+  a card are "Related"; after a story's text one line asks "Your take, in one line" and keeps it as his note on the card,
+  under You, Notes (24zzzt-take.js); scripts/layout_check.mjs checks one left edge on For you cards and the story page.
+  A new style uses the press, and repeats no rule that is already there.
+
 
 ## 4. Fields by kind
 

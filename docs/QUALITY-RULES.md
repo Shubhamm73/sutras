@@ -644,6 +644,10 @@ dumping things in a redundant design and manner back to back". DATA-SPEC 3.12, 3
   back to its start, `balance` for two sides that weigh against each other. Choose the shape the idea has; never force one.
 - **A rupee-level example in every money lesson (`RUPEE_FROM = 2026-12-23`) [checked].** A micro, macro or fin lesson
   lands on a price he pays: "₹40 a litre", "an EMI of ₹12,000", "a ₹500 note". The rupee sign and digits, once.
+- **An everyday Indian example wherever it is honest (his "Add all", 21 Dec, extended 23 Dec).** Every lesson, not only
+  money, lands where it can on something he meets in India: a train platform, a chai stall's queue, a cricket score, a
+  monsoon power cut, a UPI payment. Use one only when it truly shows the idea; a physics law or a verse with no honest
+  Indian case gets none, and a forced one is worse than none. Not checked: it needs judgment.
 - **The expert layer only where it adds (`XPONE_FROM = 2026-12-22`) [checked].** At least one of how, past, unk and data;
   leave out a part that would only fill its box. The app leads with one of them as a find at the story's end.
 - **Where the facts stand only when they are disputed (`SIGNAL_REAL_FROM = 2026-12-22`) [checked].** No daily count.

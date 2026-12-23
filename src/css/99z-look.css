@@ -208,3 +208,26 @@ html.lt body .feedin>.ltsum{color:var(--mut)}
    pulled left to line up the old bare icons); the pill now starts where the grey line and the hook start, at every size.
    scripts/layout_check.mjs measures it on every For you card */
 .post.mkc .acts.mka{margin-left:0}
+/* G37 (23 Dec), the plan's story page (section 4): parts are set apart by space with small serif subheads, not numbered
+   circles; the number stays for screen readers. The part tabs above still say where you are */
+.dp .dsec h4{font-family:var(--srf);font-size:20px;font-weight:500;letter-spacing:-.005em;color:var(--ink);gap:0;margin-top:8px}
+.dp .dsec h4 i{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);border:0;padding:0;margin:-1px}
+.dp .dsec h4{position:relative}
+html.lt body .dp .dsec h4{color:var(--ink)}
+/* G40: your take, one line after a story; one box level, the saffron only on Keep */
+.dp .mytk{margin:24px 0 8px;padding:16px;border-radius:12px;background:var(--box)}
+.dp .mytk label,.dp .mytk small{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:8px}
+.dp .mytk .mytkr{display:flex;gap:8px;align-items:center}
+.dp .mytk input{flex:1;min-width:0;height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--ln2);background:transparent;color:var(--ink);font:inherit;font-size:15px}
+.dp .mytk input:focus{outline:2px solid var(--sf);outline-offset:1px;border-color:transparent}
+.dp .mytk button[type=submit]{height:44px;padding:0 16px;border-radius:999px;background:var(--sf);color:var(--sfk);font-weight:700;font-size:15px;border:0}
+.dp .mytk.on p{margin:0;font-family:var(--srf);font-size:17px;line-height:1.4;color:var(--ink)}
+.dp .mytk .mytke{margin-top:8px;padding:0;border:0;background:none;color:var(--mut);font-size:13px;font-weight:600;min-height:32px}
+html.lt body .dp .mytk{background:var(--box)}html.lt body .dp .mytk input{color:var(--ink);border-color:var(--ln2)}
+/* G36 (23 Dec), one press and one motion (the plan's section 4): one easing curve, 160 ms for a press and 280 ms for things
+   appearing; every press scales to 0.97 and darkens a touch, the same on every button. Reduced motion keeps no scale */
+:root{--ease:cubic-bezier(.2,.8,.2,1);--t-press:160ms;--t-show:280ms}
+@media (prefers-reduced-motion:no-preference){
+ :is(button,[role=button],a.lk,.wch,.gfo,.ssfi,.act,.pmo,.chip):not([disabled]):active{scale:.97;filter:brightness(.94)}
+ .post.mkc:active,.feedin>article.post:active,section.lcard:active{scale:none;filter:none}
+}

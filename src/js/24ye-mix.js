@@ -55,6 +55,7 @@ const tselB=()=>{const l=tlimGet();return `<div class="tsel" role="group" aria-l
     if(added.length)r.list.splice(ins,0,...added);
    }
   }
+  r._full=r.list.slice();/* the day's plan (24yyz-plan.js) cuts again from its own order, so a short sitting keeps its slots */
   let s=0;const out=[];for(const p of r.list){const c=cardSecs(p);if(out.length&&s+c>lim*60)break;out.push(p);s+=c}
   if(out.length<r.list.length){TLIM.cut=lim;TLIM.n=out.length;r.list=out;r.seenL=[]}}
  r.head=(r.head||'')+tselB();return r}}
