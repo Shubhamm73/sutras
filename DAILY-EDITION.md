@@ -600,6 +600,9 @@ each Expert table against rl.x and xp and take out any figure the words already 
   interest rates"],"c":"Pick two","cap":"The trilemma"}.
 - A rupee-level example (RUPEE_FROM, from 23 Dec): every micro, macro or fin lesson gives one everyday Indian example with
   a rupee figure (the rupee sign and digits, such as "₹40 a litre" or "an EMI of ₹12,000") in b, rl.s, rl.x, take or try.
+- An everyday Indian example wherever it is honest (QUALITY-RULES 16, from 24 Dec): every other lesson too lands, where it
+  truly fits, on something he meets in India (a train platform, a chai stall's queue, a cricket score, a UPI payment).
+  Never force one: a lesson with no honest Indian case keeps its best example from anywhere.
 - Words to explain (DATA-SPEC 3.26): gloss each new hard term once on its card. data/terms.json keeps every term ever
   glossed, and the app explains it in every later story, so a term glossed before needs no gloss again. Write a term that
   names a concept with a capital ("Liquidity trap", "Arbitrage"); a lowercase gloss of a story's own phrase stays on its card.

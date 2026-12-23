@@ -191,6 +191,14 @@ for (const c of cases) {
       await page.waitForSelector('.dp.open', {timeout: 4000}).catch(() => {});
       await wait(900);
       const d = await page.evaluate(() => { const a = document.querySelector('.dp.open'), c = document.querySelector('.col'); if (!a) return null; const x = a.getBoundingClientRect(), y = c.getBoundingClientRect(); return {dl: x.left, dw: x.width, cl: y.left, cw: y.width}; });
+      /* one left edge on the story page too: the headline, the first paragraph, each part's subhead and the take box start
+         where the headline starts (G39, 23 Dec) */
+      const al = await page.evaluate(() => { const a = document.querySelector('.dp.open'); if (!a) return []; const h = a.querySelector('.dtop h1, h1'); if (!h) return [];
+        const L = h.getBoundingClientRect().left, out = [];
+        for (const [what, el] of [['first paragraph', a.querySelector('.dtop > p, .dbody .dtop p')], ['a part subhead', a.querySelector('.dsec h4')], ['the take box', a.querySelector('.mytk')]]) {
+          if (!el) continue; const r = el.getBoundingClientRect(); if (r.width < 1) continue; if (Math.abs(r.left - L) > 1) out.push(`on the story page ${what} starts at ${Math.round(r.left)}, the headline at ${Math.round(L)}`); }
+        return out; });
+      for (const x of al) bad(x);
       if (!d) bad('a story did not open');
       else if (Math.abs(d.dl - d.cl) > 2 || Math.abs(d.dw - d.cw) > 2) bad(`the story sits at ${Math.round(d.dl)}, ${Math.round(d.dw)}px wide, not over the feed at ${Math.round(d.cl)}, ${Math.round(d.cw)}px`);
       await page.screenshot({path: path.join(OUT, `${c.name}-story.jpg`), type: 'jpeg', quality: 70});

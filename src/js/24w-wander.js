@@ -45,7 +45,7 @@ const WDN=new Map(),wDay=d=>{if(!WDN.has(d))WDN.set(d,dayName(d));return WDN.get
 const wWhen=n=>n.d=='starter'?'From the library':n.d=='library'?'Timeless':n.d&&state.data&&n.d!==state.data.date?wDay(n.d):'Today';
 /* under a card in a list */
 function wanRow(p){const I=wItems(p).slice(0,2);if(!I.length)return '';
- return `<div class="wan" role="group" aria-label="Wander from here"><span class="wlb">${ic('wander')}<span>Wander</span></span>${I.map(n=>`<button class="wch" data-wk="${esc(n.k)}" style="${vars(wTop(n))}"><span>${esc(wLabel(n))}</span></button>`).join('')}</div>`}
+ return `<div class="wan" role="group" aria-label="Related"><span class="wlb">${ic('wander')}<span>Related</span></span>${I.map(n=>`<button class="wch" data-wk="${esc(n.k)}" style="${vars(wTop(n))}"><span>${esc(wLabel(n))}</span></button>`).join('')}</div>`}
 /* the end of a full story */
 /* G26 (22 Dec; deep review idea 10): a story ends on one curious question that opens the next card, not a list. The
    question is the next card's own: its hook when the hook asks, else its Guess first or quiz question, else its ask;
