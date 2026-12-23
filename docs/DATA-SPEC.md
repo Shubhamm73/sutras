@@ -431,7 +431,7 @@ and a link to the post), and the Memes chip lists every one on the device, newes
 | `m` | the media's own address on the original host: `i.redd.it`, `i.imgur.com`, `media.giphy.com` / `i.giphy.com` (and `upload.wikimedia.org` for pictures); a clip may also be `v.redd.it/…mp4` or `https://www.youtube.com/embed/ID`. Never a copy in this repository, a repost site, a shortened link or a cache |
 | `w`, `h` | the media's width and height in pixels (whole numbers, 120 to 4000; height over width 0.4 to 2.2), so the card keeps its place while it loads and fits a phone |
 | `by` | 2 to 60 characters: who made or first posted it, as the post shows (an account or a channel) |
-| `s` | ["Site or account", "https://the original post"]: a Reddit post (`reddit.com/r/…/comments/…`), a Giphy, Imgur, YouTube, Know Your Meme or Tenor page, where the maker and date show |
+| `s` | ["Site or account", "https://the original post"]: a Reddit post (`reddit.com/r/…/comments/…`), a Giphy, Imgur, YouTube (use `https://youtu.be/ID`, because `check_day.py` strips `?` parameters when checking earlier URLs), Know Your Meme or Tenor page, where the maker and date show |
 | `why` | 40 to 200 characters: why it is everywhere today, or the reference it plays on, so a reader who missed it gets the joke |
 | `alt` | 20 to 160 characters: what is in the picture or clip, for a reader who cannot see it |
 
@@ -1254,7 +1254,7 @@ figures" table), `dec` (decimals), `pre` (before a value, such as `$`), `suf` or
 | `gauge` | `v`, `max`, `t`, `dec`, `suf`, `l`, `sub` | |
 | `stat` | `v`, `l`, `dec`, `pre`, `suf`, `of` (the whole it is part of) | |
 | `steps` | `items` (2–5 strings; "Date: text" for dated steps), `cycle` (true only if the steps loop) | |
-| `spans` | `from`, `to` (YYYY-MM-DD or year), `marks[]`, `note` | `l`, `a`, `b`, `hi`, `f` (ended or planned, drawn grey), `s` (right label) |
+| `spans` | `from`, `to` (YYYY-MM-DD or year, optional), `marks[]`, `note` | `l`, `a` (required, YYYY-MM-DD or year), `b` (required, YYYY-MM-DD or year), `hi`, `f` (ended or planned, drawn grey), `s` (right label). Checked by `check_day.py` |
 | `tri` | `items` (exactly 3: text, or `{l, s}`), `c` (the rule in the middle, ≤ 24, such as "Pick two") | `l` ≤ 34, `s` ≤ 40. A three-way trade-off: any two corners together, never all three (G25, from 23 Dec) |
 | `cycle` | `items` (3–5, in order: text, or `{l, s}`), `c` (the loop's name in the middle, ≤ 24) | `l` ≤ 34. Steps that come back to the start, drawn as a loop with arrows |
 | `balance` | `items` (exactly 2: text, or `{l, s}`), `c` (the pivot, ≤ 24), `tilt` ("a" or "b": the heavier side) | `l` ≤ 34, `s` ≤ 40. Two sides that weigh against each other |
