@@ -5969,7 +5969,7 @@ YOU_TABS.push(['notes','Notes','pen',null]);
 /* highlights: lines picked out of stories (24h-highlights.js paints and saves them) */
 let hls=ls.get('dr_hl',{});const hlOf=id=>{const h=hls[id];return h&&Array.isArray(h._hl)?h._hl:[]};
 YOU_TABS.push(['hl','Highlights','pen',['No highlights yet','Select a few words in any story, then tap Highlight.']]);
-YOU_TABS[1][3]=['Nothing saved yet','Tap the bookmark on any post to keep it here.'];YOU_TABS[2][3]=['Nothing liked yet','Tap the heart on any post you enjoyed.'];YOU_TABS[3][3]=['No notes yet','Open any story and tap Note to keep a line for yourself.'];
+YOU_TABS[1][3]=['Nothing saved yet','Open a story and tap Save under it to keep it here.'];YOU_TABS[2][3]=['Nothing liked yet','Tap the heart on any post you enjoyed.'];YOU_TABS[3][3]=['No notes yet','At the end of any story, write your take in one line, or tap \u22ef then Note.'];
 function youUnderstandHTML(all){
  const m=known(),td=today(),seenIds=Object.keys(seen).filter(id=>seen[id]);
  const met=seenIds.length,knew=Object.keys(prof.mast||{}).length;
@@ -6170,7 +6170,7 @@ function render(keep){visIO.disconnect();nearIO.disconnect();farIO.disconnect();
  let h=head;
  if(list.length)h+=list.map(post).join('');
  if(state.f=='all'){const sub=seenL.length?(stale()?'Posts you’ve already seen':'Today’s posts you’ve already seen'):Object.keys(rd).length?'Posts you’ve read are in History, by day':'New posts arrive every morning';h+=(list.length?caughtUp(list,sub):divider('Nothing new right now',sub))+seenL.map(post).join('')}
- else if(!list.length)h+=state.f=='lessons'?empty(...LTEMPTY(state.lt|0)):state.f=='you'?((t=>t[3]?empty(...t[3]):'')(YOU_TABS.find(t=>t[0]==state.yt)||YOU_TABS[0])):state.f=='saved'||state.lib=='saved'?empty('Nothing saved yet','Tap the bookmark on any post to keep it here. Saves stay on this device only.'):state.lib=='watched'?empty('Nothing watched yet','Posts you read stay here with their day.'):state.lib=='read'?empty('Nothing read yet','Read a story to its end, or tap its check mark, and it moves here from For you.'):state.f=='archive'&&state.lib&&state.lib!=='starter'&&!state.days[state.lib]&&state.lib!==state.data.date?skelPosts(3):empty('All caught up here','New posts arrive every morning.');
+ else if(!list.length)h+=state.f=='lessons'?empty(...LTEMPTY(state.lt|0)):state.f=='you'?((t=>t[3]?empty(...t[3]):'')(YOU_TABS.find(t=>t[0]==state.yt)||YOU_TABS[0])):state.f=='saved'||state.lib=='saved'?empty('Nothing saved yet','Open a story and tap Save under it to keep it here. Saves stay on this device only.'):state.lib=='watched'?empty('Nothing watched yet','Posts you read stay here with their day.'):state.lib=='read'?empty('Nothing read yet','Read a story to its end, or tap its check mark, and it moves here from For you.'):state.f=='archive'&&state.lib&&state.lib!=='starter'&&!state.days[state.lib]&&state.lib!==state.data.date?skelPosts(3):empty('All caught up here','New posts arrive every morning.');
  fin.innerHTML=h;
  fin.querySelectorAll('.post,.brief').forEach(el=>{visIO.observe(el);if(el.classList.contains('post')){nearIO.observe(el);farIO.observe(el)}});
  smil(fin,0);curEl=null;PG.scrollTop=keep?y:0;hdrStats();if(!keep)curP=null;r6after()}
@@ -7911,7 +7911,7 @@ function trlWalk(ids){const P=ids.map(id=>byId(id)||KN.get(id)).filter(Boolean);
 function trailsB(){const T=trlGet();if(!T.length)return '';
  return `<div class="trls"><h4>${ic('wander')}<span>Trails</span></h4><p>Rabbit holes you saved. Tap one to walk it again from its last idea.</p>${T.map((t,i)=>{const P=t.ids.map(id=>byId(id)||KN.get(id)).filter(Boolean);if(!P.length)return '';
   return `<div class="trl"><button class="trlw" data-trl="${i}"><small>${P.length} ideas · saved ${esc(dayName(ymd(new Date(t.at||Date.now()))))}</small><b>${P.map(q=>esc(wLabel(q))).join(' <i aria-hidden="true">›</i> ')}</b></button><button class="trlx" data-trlx="${i}" aria-label="Remove this trail">${ic('x')}</button></div>`}).join('')}</div>`}
-{const _c=compose;compose=function(){const r=_c.apply(this,arguments);if(state.f=='you'&&state.yt=='saved'&&r){const t=trailsB();if(t){r.head=(r.head||'')+t;YOU_TABS[0][3]=['No saved posts yet','Tap the bookmark on any post to keep it here.']}else YOU_TABS[0][3]=['Nothing saved yet','Tap the bookmark on any post to keep it here.']}return r}}
+{const _c=compose;compose=function(){const r=_c.apply(this,arguments);if(state.f=='you'&&state.yt=='saved'&&r){const t=trailsB();const sv=YOU_TABS.find(x=>x[0]=='saved');if(sv){if(t){r.head=(r.head||'')+t;sv[3]=['No saved posts yet','Open a story and tap Save under it to keep it here.']}else sv[3]=['Nothing saved yet','Open a story and tap Save under it to keep it here.']}else if(t)r.head=(r.head||'')+t}return r}}
 dev.addEventListener('click',e=>{const T=e.target;
  const s=T.closest('[data-wts]');if(s){e.stopPropagation();e.preventDefault();trlSave(s);return}
  const w=T.closest('[data-trl]');if(w){e.stopPropagation();e.preventDefault();const t=trlGet()[+w.dataset.trl];if(t)trlWalk(t.ids);return}
