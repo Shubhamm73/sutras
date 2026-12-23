@@ -3,6 +3,8 @@
 # and its chapter file. The key comes only from the repository secret GEMINI_API_KEY; it is never printed.
 # No key, or any failure: the day stays published and the app just shows no briefing card that day.
 # Voice samples: made once (data/audio/samples/) whenever the key is there and they are missing.
+# Started by hand on a work branch (claude/...), it reads that branch's day and commits only there, with the raw reading kept in
+# data/audio/_raw/ so the cutting can be tried again without paying twice (delete that folder before the branch goes to main).
 # A push that changes this file or the script makes only the samples, unless its commit message has [make briefing].
 name: Make the spoken briefing
 
@@ -36,10 +38,12 @@ jobs:
     timeout-minutes: 30
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      BR: ${{ github.event_name == 'workflow_dispatch' && github.ref_name || 'main' }}
+      SUTRAS_RAW: ${{ github.event_name == 'workflow_dispatch' && github.ref_name != 'main' && 'data/audio/_raw' || '' }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.ref_name || 'main' }}
 
       - name: Pick the day
         id: day
@@ -62,6 +66,7 @@ jobs:
         run: |
           command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
           ffmpeg -hide_banner -version | head -1
+          python3 -c "import numpy" 2>/dev/null || python3 -m pip install -q --break-system-packages numpy   # finds the parts in one long reading
 
       - name: Make voice samples
         if: steps.day.outputs.samples == 'yes'
@@ -87,6 +92,7 @@ jobs:
           if git diff --cached --name-only | grep -qv '^data/audio/'; then echo "::error::Refusing to commit anything outside data/audio/."; exit 1; fi
           git diff --cached --quiet && { echo "Nothing new."; exit 0; }
           git commit -m "Spoken briefing for $D"
-          git push origin HEAD:main || { git pull --rebase origin main && git push origin HEAD:main; }
+          git push origin "HEAD:$BR" || { git pull --rebase origin "$BR" && git push origin "HEAD:$BR"; }
+          [ "$BR" = main ] || exit 0
           # a push made by this workflow starts no other workflow by itself: put the briefing on the live site (DATA-SPEC 3.24)
           gh workflow run deploy.yml --ref main
