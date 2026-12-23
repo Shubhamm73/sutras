@@ -72,7 +72,9 @@ for (const [W, H, rate, name, touch, q] of [[390, 844, PCPU, 'phone', true], [39
      every other one so the five taps are on five different stories; it is scrolled to the middle of the screen and marked */
   await E(() => { window.postInView = i => { document.querySelectorAll('article.post[data-tap]').forEach(e => e.removeAttribute('data-tap'));
     const all = [...document.querySelectorAll('#feed article.post, article.post')].filter((e, k, a) => a.indexOf(e) == k);
-    const pic = all.filter(e => e.querySelector(':scope figure.md') && e.offsetHeight < innerHeight - 160);
+    /* a post whose picture can grow: a drawn picture or a photo, the same test the app uses (vtFig in 24p-feel.js; 23 Dec: the first
+       post shows its photo, so the early posts with a drawing were fewer) */
+    const pic = all.filter(e => e.querySelector(':scope figure.phf, :scope figure.md:not([data-r])') && e.offsetHeight < innerHeight - 160);
     const el = pic[i * 2] || pic[i] || all[i]; if (!el) return false; el.setAttribute('data-tap', '');
     const P = document.scrollingElement; const tall = el.offsetHeight > innerHeight - 160; P.scrollTop = Math.max(0, P.scrollTop + el.getBoundingClientRect().top - (tall ? 100 : (innerHeight - el.offsetHeight) / 2)); return true; }; });
   const tapAt = async (x, y) => { if (touch) { await T('touchStart', [{x, y}]); await wait(50); await T('touchEnd', []); } else await page.mouse.click(x, y); };
