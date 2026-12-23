@@ -180,7 +180,8 @@ function affNote(p,w){const ks=affOf(p);if(!ks.length)return;const now=Date.now(
 const affScore=p=>{const now=Date.now();return affOf(p).reduce((m,k)=>{const a=AFF[k];return a?m+a.s*Math.pow(.95,(now-a.t)/864e5):m},0)};
 function affSort(a){if(a.length<4)return a;const keep=a.slice(0,2),rest=a.slice(2).map((p,i)=>[p,i-Math.max(-2,Math.min(3,affScore(p)/4))]);return [...keep,...rest.sort((x,y)=>x[1]-y[1]).map(x=>x[0])]}
 {const _lv=logView;logView=function(p,ms,fx){_lv(p,ms,fx);if(p&&ms>4000)affNote(p,Math.min(2,ms/20000))}}
-{const _o=open;open=function(p,how){_o(p,how);if(p)affNote(p,1)}}
+/* noted after the slide, not on the tap: finding a story's topics the first time took a quarter of the slowest opens (23 Dec) */
+{const _o=open;open=function(p,how){_o(p,how);if(p)setTimeout(()=>affNote(p,1),600)}}
 
 /* ---- the ambient tint: the black takes a very faint colour through the day ---- */
 const AMB=[[0,[2,3,8]],[5,[3,3,6]],[7,[8,5,3]],[10,[5,4,3]],[13,[4,4,4]],[17,[6,4,3]],[20,[3,3,7]],[24,[2,3,8]]];
