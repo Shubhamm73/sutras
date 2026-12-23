@@ -1,7 +1,7 @@
 /* ---------- line-art motion graphics (since 15 Dec, round 3) ----------
    Every picture is thin lines on a dark panel: one key fact, one small chart drawn from the story's own numbers,
    and a line icon for the topic. No people, figures or characters. Lines draw in once when the card reaches the
-   screen and the scroll has stopped, then everything stays still (see 16-line-kit.css). */
+   screen and the scroll has stopped, then everything stays still (see 15-pictures.css). */
 const LFF="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 const l1=n=>(+n).toFixed(1).replace(/\.0$/,'');
 /* labels: never smaller than 9.5 in the 360-wide picture (a phone shows it near 1:1) and never fainter than .72, so small

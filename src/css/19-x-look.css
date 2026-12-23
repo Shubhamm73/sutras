@@ -3,7 +3,7 @@
    The feel only (no X or Twitter logo or name): system type at X's sizes, pure black, hairline borders,
    a dense timeline, a flush bottom bar on phones, a labelled left menu beside the column on laptops.
    Motion: nothing bounces or loops. Pictures draw once when their card settles on screen, then stay still. */
-:root{--xf:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--xg:#71767b;--xl:#2f3336;--xt:#e7e9ea;--xb:#1d9bf0}
+:root{--xf:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--xg:#71767b;--xl:#2f3336;--xt:#e7e9ea;}
 body,.tile b,.pq cite,.box .mm text{font-family:var(--xf)!important}
 body{background:#000;color:var(--xt)}
 .bgl{display:none!important}
@@ -11,7 +11,7 @@ body{background:#000;color:var(--xt)}
 /* ---- layout: menu, column and right column sit side by side and centre together, as on X ---- */
 .col{background:#000}
 .vlp .col,.vtb .col{flex:0 1 600px}
-.vtb .side,.vlp .side{position:relative;flex:none;height:100%;background:#000;border-right:0;padding:4px 12px 12px;box-shadow:none!important;transition:none}
+.vtb .side,.vlp .side{flex:none;background:#000;border-right:0;padding:4px 12px 12px;box-shadow:none!important;transition:none}
 .vtb .side,.vtb .side.open{width:72px}
 .vlp .side,.vlp .side.open{width:88px}
 .vtb .side .it span,.vlp .side .it span{opacity:0;transform:none;transition:none}
@@ -24,7 +24,7 @@ body{background:#000;color:var(--xt)}
 .side .mark,.hdr .mark{background:none;width:52px;height:52px;border-radius:50%;margin:0;color:var(--xt)}
 .side .mark:hover{background:#e7e9ea1a}
 .side .mark svg{width:30px;height:30px}
-.side .it{gap:24px;padding:12px;font-size:20px;font-weight:400;color:var(--xt);border-radius:999px;transition:background .2s}
+.side .it{gap:24px;padding:12px;font-size:20px;font-weight:400;color:var(--xt);border-radius:999px;}
 .side .it:hover{background:#e7e9ea1a;color:var(--xt)}
 .side .it.on{font-weight:700;color:var(--xt)}
 .side .it.on svg{color:var(--xt)}
@@ -58,7 +58,7 @@ body{background:#000;color:var(--xt)}
 
 /* ---- a post: X's sizes and spacing ---- */
 .post,.post.in,.post.kq{opacity:1!important;transform:none!important}
-.post{gap:12px;padding:12px 16px 4px;transition:background .2s}
+.post{gap:12px;padding:12px 16px 4px;}
 .post:hover{background:#ffffff08}
 .av{width:40px;height:40px;background:color-mix(in srgb,var(--ac) 22%,#000);border:0;color:var(--ac)}
 .av svg{width:20px;height:20px}
@@ -70,7 +70,7 @@ body{background:#000;color:var(--xt)}
 .pl,.hook{font-size:15px;line-height:20px;font-weight:400;color:var(--xt)}
 .pl .nm,.dsec .nm{color:var(--xt);font-weight:700}
 .post .pq,.dtop .pq,.pq{margin:2px 0 0;padding:0;border:0;background:none;border-radius:0;font-family:var(--xf)!important;font-style:normal!important;font-weight:400!important;font-size:15px!important;line-height:20px!important;color:var(--xt)}
-.pq cite{margin-top:4px;font-size:15px;font-weight:400;color:var(--xg)}
+
 .md{margin-top:12px;border-radius:20px;border:1px solid var(--xl)}
 .fts{gap:0;margin-top:12px;border:1px solid var(--xl);border-radius:20px;overflow:hidden}
 .ft{border:0;border-radius:0;background:none;padding:12px 12px}
@@ -85,9 +85,9 @@ body{background:#000;color:var(--xt)}
 .act svg{width:18.75px;height:18.75px}
 .act.dd:hover,.act.sh:hover{color:var(--xb);background:#1d9bf01a}
 .act.qz:hover,.act.nb:hover{color:#00ba7c;background:#00ba7c1a}
-.act.sv:hover{color:#f91880;background:#f918801a}
-.act.sv.on{color:#f91880}.act.sv.on svg path{fill:#f91880}
-.act.sv.bump svg{animation:none}
+.act.sv:hover{background:#f918801a}
+
+
 .divd{padding:16px;text-align:left}
 .divd b{font-size:20px;font-weight:800}
 .divd span{font-size:15px;color:var(--xg)}
@@ -96,7 +96,7 @@ body{background:#000;color:var(--xt)}
 
 /* ---- phone: a flush bottom bar, icons only (names stay for screen readers) ---- */
 .bnav{left:0;right:0;bottom:0;padding:0 0 env(safe-area-inset-bottom,0px);border-radius:0;border:0;border-top:1px solid var(--xl);background:#000000e6;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:none}
-.bnav button{padding:0;height:53px;justify-content:center;border-radius:0;color:var(--xg);transition:none}
+.bnav button{padding:0;height:53px;justify-content:center;border-radius:0;color:var(--xg);}
 .bnav button span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .bnav button svg{width:26px;height:26px;transition:none}
 .bnav button.on{color:var(--xt)}
@@ -129,7 +129,7 @@ body{background:#000;color:var(--xt)}
 .dhd b{font-size:20px;font-weight:700;line-height:24px}
 .dhd small{font-size:13px;font-weight:400;color:var(--xg)}
 .dtop{padding:12px 16px}
-.dtop h1{font-size:26px!important;font-weight:700!important;line-height:32px!important;margin:8px 0 8px}
+.dtop h1{font-size:26px!important;font-weight:700!important;line-height:32px!important;}
 .dtop p{font-size:17px;line-height:24px}
 .prog{gap:0;padding:0;background:#000000e6;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--xl)}
 .prog button{position:relative;padding:16px;border:0;border-radius:0;font-size:15px;font-weight:500;color:var(--xg);transition:background .2s,color .2s}
@@ -145,8 +145,8 @@ body{background:#000;color:var(--xt)}
 .tln li em{background:none;color:var(--xg)}
 .bars div{font-size:13px;font-weight:400;color:var(--xg)}
 .bars s{background:var(--ac);border-radius:4px}
-.why{border-radius:20px;background:none;border:1px solid var(--xl);font-size:15px;line-height:20px}
-.why .wh{font-size:13px;letter-spacing:normal;text-transform:none;font-weight:700;color:var(--xg)}
+.why{background:none;font-size:15px;line-height:20px}
+
 .lk{border-radius:20px;background:none}
 .lk:hover{background:#ffffff08;transform:none}
 .lk small{font-size:13px;font-weight:400}
@@ -171,3 +171,147 @@ body{background:#000;color:var(--xt)}
 :is(.md,.dsec,.box,.lbx,.vwr) svg *{animation-iteration-count:1!important}
 @keyframes x-in{from{opacity:0}}
 
+/* ---------- one look for what matters: key words, key-point lines and quotes, the same on every card ---------- */
+/* a key word or phrase the story marks with *stars*: bold, bright, with a soft marker underline in the card's colour */
+mark.ky{color:#fff;font-weight:700;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--ac,var(--xb)) 38%,transparent) 62%);padding:0 1px;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark.ky b.nm{color:inherit}
+/* a short quotation inside the text, between curly quotes: set apart in italics, quote marks in the card's colour */
+.iq{font-style:italic;color:var(--xt)}
+.iq::first-letter{color:var(--ac,var(--xb));font-style:normal}
+/* the key-point line (Why it matters, Remember, Try it today, Take with you): a coloured bar on the left and its label in the card's colour */
+.why{border:0!important;border-left:3px solid var(--ac,var(--xb))!important;border-radius:0 12px 12px 0!important;background:color-mix(in srgb,var(--ac,var(--xb)) 9%,transparent)!important;padding:12px 16px!important;color:var(--xt)}
+.why .wh{color:var(--ac,var(--xb))!important;font-weight:800!important;font-size:13px!important;letter-spacing:.06em!important;text-transform:uppercase!important;margin-bottom:4px}
+/* a pull quote, and a poem's lines: set apart with a bar, a large quote mark and the speaker underneath */
+.pq{position:relative;margin:12px 0 4px!important;padding:8px 0 8px 16px!important;border-left:3px solid var(--ac,var(--xb))!important;font-size:17px!important;line-height:24px!important;font-weight:600!important;color:var(--xt)}
+.pq::before{content:'\201C';position:absolute;left:12px;top:-14px;font-size:44px;line-height:1;font-weight:800;color:var(--ac,var(--xb));opacity:.55}
+.pq cite{display:block;margin-top:8px!important;font-size:13px!important;font-weight:700!important;color:var(--xg)!important;font-style:normal!important}
+.pq cite::before{content:'\2014\00a0'}
+.post .pq{font-size:17px!important;line-height:23px!important}
+blockquote.pq{margin-inline:0}
+/* ---------- round 5: each area marks key words, points, numbers and quotes its own way (as approved in the mockup) ---------- */
+/* shared pieces */
+.stg{display:inline-block;vertical-align:middle;margin-left:8px;padding:1px 8px;border:1px solid var(--xl);border-radius:999px;font-size:13px;line-height:20px;font-weight:700;color:var(--xg);letter-spacing:.02em;white-space:nowrap}
+.ph1 .stg{margin-left:8px}
+.dtop h1 .stg{font-size:13px;font-weight:700}
+.said{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px}
+.said li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:20px}
+.said .av2{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--xg);color:var(--xg);font-size:13px;font-weight:800;font-style:normal;display:grid;place-items:center}
+.said b{font-size:15px;color:var(--xt)}.said small{color:var(--xg);font-size:13px}
+.said li>span{display:grid;gap:1px}.said li>span>span{display:flex;gap:8px;align-items:baseline}
+.said em{font-style:normal;color:var(--xt)}
+.sbd{display:grid;gap:8px;margin-top:12px}
+.sbr{display:grid;grid-template-columns:1fr auto auto;gap:2px 12px;align-items:baseline;border:1px solid var(--xl);border-radius:12px;padding:8px 12px;font-variant-numeric:tabular-nums}
+.sbr span{color:var(--xg);font-size:13px;font-weight:600}.sbr b{font-size:17px;color:var(--xt)}
+.sbr i{font-style:normal;font-size:13px;font-weight:800;border-radius:12px;padding:0 8px}
+.sbr.beat i{background:#00ba7c26;color:#00ba7c}.sbr.miss i{background:#f4212e26;color:#ff5c66}.sbr.met i{background:#ffffff14;color:var(--xg)}
+.sbr small{grid-column:1/-1;color:var(--xg);font-size:13px}.sbr em{grid-column:1/-1;font-style:normal;color:var(--xg);font-size:13px}
+.term{margin-top:12px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;font-size:15px;line-height:20px}
+.term b{color:var(--ac,var(--xb))}.term span{color:var(--xt)}
+.gl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.gl span{border:1px solid var(--xl);border-radius:999px;padding:2px 12px;font-size:13px;color:var(--xg)}.gl b{color:var(--xt);margin-right:8px}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-top:12px}
+.vs div{border:1px solid var(--xl);border-radius:12px;padding:8px 12px}.vs small{display:block;color:var(--xg);font-size:13px}.vs b{font-size:17px;font-variant-numeric:tabular-nums}
+.vs i{font-style:normal;color:var(--xg);font-size:13px;font-weight:700}
+.dtop .md{margin-top:12px}
+/* Shastras and Vedas: the verse block and key terms */
+.vr{margin:12px 0 0;padding:12px 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);background:color-mix(in srgb,var(--ac) 7%,transparent);text-align:center}
+.vr .dv{font-family:'DR Devanagari','Noto Serif Devanagari','Noto Sans Devanagari','Kohinoor Devanagari','Nirmala UI','Mangal',serif;font-size:20px;line-height:1.75;color:#fff4e6;font-weight:500}
+.post .vr .dv{font-size:17px}
+.vr .tr{margin-top:8px;font-style:italic;color:#e0c7a6;font-size:15px;line-height:21px}
+.vr .en{margin:12px 0 0;text-align:left;color:var(--xt);font-size:15px;line-height:21px;border-top:1px solid color-mix(in srgb,var(--ac) 35%,transparent);padding-top:12px}
+.vr figcaption{margin-top:8px;display:grid;gap:2px;justify-items:center}
+.vr figcaption b{font-size:13px;font-weight:700;color:var(--ac)}
+.vr figcaption small{font-weight:500;color:var(--xg);font-size:13px}
+.sk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
+.sk>small{grid-column:1/-1;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ac)}
+.sk span{border:1px solid var(--xl);border-radius:12px;padding:8px 12px;display:grid;gap:1px}
+.sk b{font-family:'DR Devanagari','Noto Serif Devanagari','Noto Sans Devanagari','Kohinoor Devanagari','Nirmala UI','Mangal',serif;font-size:20px;line-height:1.5;color:#fff4e6;font-weight:600}
+.sk i{color:#e0c7a6;font-size:13px}.sk em{font-style:normal;color:var(--xt);font-size:15px;line-height:19px}
+
+/* disaster (grim news): quiet, no colour fills */
+.ar-grim mark.ky{background:none!important;color:#fff;font-weight:700;padding:0}
+.ar-grim .nm{color:#c4534a!important;font-variant-numeric:tabular-nums}
+.ar-grim .tln li em{width:6px!important;height:6px!important;margin:8px 12px 0 4px;border-radius:0!important;background:#8b98a5!important;font-size:0!important}
+.ar-grim .tln li em svg{display:none}
+.ar-grim .pq,.ar-grim .iq{font-style:italic!important;color:#c5c9cd}
+.ar-grim .pq{border-left:2px solid #3a3f44!important}.ar-grim .pq::before{display:none}
+.ar-grim .why{border-left-color:#3a3f44!important;background:#ffffff06!important}.ar-grim .why .wh{color:var(--xg)!important}
+.ar-grim .said .av2{border-color:#3a3f44}
+/* markets: green or red boxes, arrows, figures in chips */
+.ar-mkt mark.ky{background:none!important;color:#e7e9ea;font-weight:700;padding:0;border-radius:0;text-decoration:underline;text-decoration-color:#00ba7c99;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.ar-mkt.dn mark.ky{background:none!important;text-decoration-color:#f4212e99}
+.ar-mkt .nm{font-variant-numeric:tabular-nums;border:1px solid var(--xl);border-radius:12px;padding:0 4px;background:#16181c}
+.ar-mkt .tln li em{background:none!important;color:#00ba7c!important;font-size:0!important}
+.ar-mkt .tln li em svg{display:none}.ar-mkt .tln li em::before{content:'\25B2';font-size:13px}
+.ar-mkt.dn .tln li em{color:#ff5c66!important}.ar-mkt.dn .tln li em::before{content:'\25BC'}
+.ar-mkt .why{border-left-color:#00ba7c!important;background:#00ba7c12!important}.ar-mkt .why .wh{color:#00ba7c!important}
+.ar-mkt.dn .why{border-left-color:#f4212e!important;background:#f4212e10!important}.ar-mkt.dn .why .wh{color:#ff5c66!important}
+/* world affairs and everyday news: briefing style, underline and numbered points */
+.ar-brief mark.ky{background:none!important;color:#fff;font-weight:700;padding:0;text-decoration:underline;text-decoration-color:#1d9bf0;text-decoration-thickness:2px;text-underline-offset:4px}
+.ar-brief .nm{color:#1d9bf0!important;font-weight:800;font-variant-numeric:tabular-nums}
+.ar-brief .tln{counter-reset:w}.ar-brief .tln li{counter-increment:w}
+.ar-brief .tln li em{width:20px!important;height:20px!important;margin-top:1px;background:#1d9bf0!important;color:#000!important;font-size:0!important}
+.ar-brief .tln li em svg{display:none}.ar-brief .tln li em::before{content:counter(w);font-size:13px;font-weight:800}
+.ar-brief .said .av2{border-color:#1d9bf0;color:#1d9bf0}
+.ar-brief .why{border-left-color:#1d9bf0!important;background:#1d9bf00f!important}.ar-brief .why .wh{color:#1d9bf0!important}
+/* good news: warm marker, ticks, pills */
+.ar-good mark.ky{background:#ffd40040!important;color:#fff;font-weight:700;border-radius:12px 2px 12px 2px;padding:0 4px}
+.ar-good .nm{background:color-mix(in srgb,#ffd400 12%,transparent);border:1px solid color-mix(in srgb,#ffd400 35%,transparent);color:#ffd400!important;border-radius:12px;padding:0 8px;font-weight:800;font-variant-numeric:tabular-nums}
+.ar-good .tln li em{background:none!important;font-size:0!important}
+.ar-good .tln li em svg{display:none}.ar-good .tln li em::before{content:'\2713';font-size:15px;font-weight:900}
+.ar-good .said li{border-radius:12px;padding:8px 12px}
+.ar-good .why{background:#ffd40012!important}
+/* lessons: notebook, dotted terms, step chips, flashcard */
+.ar-learn mark.ky{background:none!important;color:#b9a6ff;font-weight:700;padding:0;border-bottom:2px dotted #7856ff;border-radius:0}
+.ar-learn .nm{color:#b9a6ff!important;font-weight:800;font-variant-numeric:tabular-nums}
+.ar-learn .tln li em{border:1px solid #7856ff88!important;background:none!important;border-radius:12px!important;color:#b9a6ff!important}
+.ar-learn .why{border:1.5px dashed #7856ff!important;border-radius:12px!important;background:none!important}.ar-learn .why .wh{color:#b9a6ff!important}
+/* Shastras and Vedas: saffron, calm, the verse leads */
+.ar-veda mark.ky{background:none!important;color:#ffb366;font-weight:700;padding:0;border-bottom:1px solid #ff9f43;border-radius:0}
+.ar-veda .nm{color:#ffb366!important;font-weight:800}
+.ar-veda .tln li em{background:none!important;color:#ff9f43!important;font-size:0!important}
+.ar-veda .tln li em svg{display:none}.ar-veda .tln li em::before{content:'\25C6';font-size:13px}
+.ar-veda .why{border-left-color:#ff9f43!important;background:#ff9f4310!important}.ar-veda .why .wh{color:#ffb366!important}
+/* poems: colour only, nothing boxed */
+.ar-poem mark.ky{background:none!important;color:#e8a0b4;font-weight:700;padding:0;letter-spacing:.02em}
+.ar-poem .tln li em{background:none!important;color:#e8a0b4!important}
+.ar-poem .why{border:0!important;border-top:1px solid #e8a0b466!important;border-radius:0!important;background:none!important;font-style:italic;color:#c5c9cd}
+.ar-poem .why .wh{color:#e8a0b4!important;font-style:normal}
+
+/* the story page's section tabs: solid, so nothing in a section shows through them while it scrolls underneath */
+.dp .prog{background:#000!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* Right column: say what each market number is, so a lone figure never reads as the headline move */
+.mk span small{display:block;color:#71767b;font-size:13px;margin-top:1px}
+/* ===== Like (heart, pink) and Save (bookmark, blue) on every post, kept on this device only.
+   Tap: the outline fills with one quick pop and a ring of small dots that fade (plays once, never loops).
+   Tap again to undo. ===== */
+.act.lv{--mc:#f91880;--mc2:#ff8fc4;position:relative}.act.sv{--mc:#1d9bf0;--mc2:#7cc8f8}
+.act.lv svg path,.act.sv svg path{transition:fill .15s ease}
+.act.lv:hover,.act.sv:hover{color:var(--mc);background:color-mix(in srgb,var(--mc) 10%,transparent)}
+.act.lv.on,.act.sv.on{color:var(--mc)}.act.lv.on svg path,.act.sv.on svg path{fill:var(--mc)}
+.act.lv svg,.act.sv svg{transform-origin:50% 50%}
+.act.lv.bump svg,.act.sv.bump svg{animation:svpop .32s cubic-bezier(.2,.7,.3,1)}
+@keyframes svpop{0%{transform:scale(1)}35%{transform:scale(.8)}70%{transform:scale(1.22)}100%{transform:scale(1)}}
+.act.lv.burst::after,.act.sv.burst::after{content:"";position:absolute;left:8px;top:50%;width:18px;height:18px;margin-top:-8px;border-radius:50%;pointer-events:none;
+ border:2px solid var(--mc);background:none;animation:svring .4s ease-out forwards}
+@keyframes svring{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+.act.lv.burst::before,.act.sv.burst::before{content:"";position:absolute;left:17px;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;pointer-events:none;color:var(--mc);
+ box-shadow:0 -13px 0 0 currentColor,11px -7px 0 0 var(--mc2),11px 7px 0 0 currentColor,0 13px 0 0 var(--mc2),-11px 7px 0 0 currentColor,-11px -7px 0 0 var(--mc2);
+ animation:svdots .45s ease-out .08s both}
+@keyframes svdots{0%{transform:scale(.4);opacity:0}30%{opacity:1}100%{transform:scale(1.45);opacity:0}}
+@media (prefers-reduced-motion:reduce){.act.lv.bump svg,.act.sv.bump svg{animation:none}.act.lv.burst::before,.act.lv.burst::after,.act.sv.burst::before,.act.sv.burst::after{display:none}}
+/* the You page: the person icon in the top bar, then one tab per list */
+.hb.you.on{color:#e7e9ea}
+.you{border-bottom:1px solid #2f3336}
+.you .yh{display:flex;gap:12px;align-items:center;padding:16px 16px 12px}
+.you .yav{width:48px;height:48px;border-radius:50%;background:#16181c;border:1px solid #2f3336;display:grid;place-items:center;color:#71767b;flex:none}
+.you .yav svg{width:26px;height:26px}
+.you h3{margin:0;font-size:20px;font-weight:800;color:#e7e9ea}
+.you p{margin:2px 0 0;font-size:13px;color:#71767b}
+.ytabs{overflow-x:auto;scrollbar-width:none}
+.ytabs button{flex:1;background:none;border:0;color:#71767b;font:inherit;font-weight:500;position:relative;cursor:pointer}
+.ytabs button:hover{background:#ffffff0d}
+.ytabs button.on{color:#e7e9ea;font-weight:700}
+.ytabs button.on::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:4px;border-radius:2px;}
+.ytabs em{font-style:normal;color:#71767b;font-weight:400}

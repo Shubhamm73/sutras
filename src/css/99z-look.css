@@ -68,7 +68,7 @@ html.lt:root{--sf:#A5560A;--sfk:#ffffff;--ink:#1C1915;--mut:#615B52;--box:#F4F0E
 .tg2.on,html.lt body .tg2.on{background:var(--sf)}
 .lmeta small{color:var(--sf)}
 .lstrip b,.lmb{background:var(--sf)}
-.side .it.inst{color:var(--sf)}
+
 html.lt body .onec{background:var(--box);border-color:var(--ln2)}
 html.lt body .msth img,html.lt body .mstic{border-color:#fff}
 

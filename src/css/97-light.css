@@ -17,7 +17,7 @@ html.lt ::selection{background:#1d9bf033}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.32s;animation-timing-function:cubic-bezier(.32,.72,0,1)}
 /* switches as in X's light theme: white knob, grey track, blue when on (body raises these above the made-up twins) */
 html.lt body .tg2{background:#cfd9de}
-html.lt body .tg2.on{background:#1d9bf0}
+
 html.lt body .tg2>i{background:#fff;box-shadow:0 1px 3px #0f14193d}
 /* the special cards in light mode, tuned by hand: >=4.5:1 ink on every panel */
 html.lt body .post.mkc .mkvr{background:linear-gradient(180deg,#fff8ee,#fdf1df 75%);border-color:#e8d0ad}

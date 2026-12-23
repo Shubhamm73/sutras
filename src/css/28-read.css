@@ -1,8 +1,0 @@
-/* read posts (24r-read.js): the check turns green; on For you the card fades, then its space closes */
-.act.rd.on{color:#00ba7c}
-.act.rd.on svg path{stroke-width:2.4}
-.act.rd.bump svg{animation:rdpop .32s ease-out}
-@keyframes rdpop{50%{transform:scale(1.16)}}
-.post.rdgo{overflow:hidden;content-visibility:visible;transition:opacity .2s ease-out,transform .2s ease-out,height .26s cubic-bezier(.3,0,.2,1) .18s,padding .26s cubic-bezier(.3,0,.2,1) .18s,border-color .2s}
-.post.rdgo2{opacity:0;transform:translateX(18px);height:0!important;padding-top:0!important;padding-bottom:0!important;border-color:transparent}
-@media (prefers-reduced-motion:reduce){.post.rdgo{transition:none}}
