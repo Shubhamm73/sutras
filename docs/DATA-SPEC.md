@@ -856,7 +856,8 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
   Hindi, so Anybody, Bricolage, Caveat, Cormorant, Fraunces, Newsreader and Space Grotesk are no longer served (they stay
   in fonts/ for scripts/og_image.py; tools/publish.mjs leaves them out, sw.js dr-v16); under a story **Mark read, Save, Share
   and ⋯** (with Guess first on a lesson), where ⋯ opens Like and Note in the same row (24zzz-look.js); each post's grey line
-  is "kind · day · N min" (mkMeta and mkMin in 24ym-mockup.js); the day's name in the serif at the top; space, not lines,
+  is "kind · day · N min" (mkMeta and mkMin in 24ym-mockup.js: the text at his level, why, take, try, the parts and the
+  question, at about 180 words a minute, plus half a minute to answer); the day's name in the serif at the top; space, not lines,
   between posts; One thing's drawing on the card itself, with no inner panel. Lessons stay question-first cards and the
   story keeps its part tabs (both left out on purpose: each would cost him use).
 - **The whole app in the one accent (the final sweep, 22 Dec):** the boxes between posts (the meme, Wait, what?, Back again,

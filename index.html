@@ -7990,7 +7990,9 @@ function mkName(p){const t=TOP[p._k]||TOP.news;return p._k=='lessons'||p._tl?sub
    Minutes: the post's words at its reading level, why and take, at about 180 words a minute, plus half a minute for a
    question to answer; at least 1. */
 const mkWc=t=>String(t||'').split(/\s+/).filter(Boolean).length;
-const mkMin=p=>{if(p._k=='poems')return 1;const w=mkWc(typeof bOf=='function'?bOf(p):p.b)+mkWc(p.why)+mkWc(p.take)+mkWc(p.try);return Math.max(1,Math.round(w/180+((p.q&&p.q.q)||p.ask?.5:0)))};
+/* the parts (dt) and the question are read too (23 Dec: every card said 1 min, so the line told him nothing) */
+const mkWt=x=>typeof x=='string'?mkWc(x):Array.isArray(x)?x.reduce((a,v)=>a+mkWt(v),0):x&&typeof x=='object'?Object.entries(x).reduce((a,[k,v])=>/^(u|pg|url|s|c|k|i|a)$/.test(k)?a:a+mkWt(v),0):0;
+const mkMin=p=>{if(p._k=='poems')return 1;const w=mkWc(typeof bOf=='function'?bOf(p):p.b)+mkWc(p.why)+mkWc(p.take)+mkWc(p.try)+mkWt(p.dt)+mkWt(p.q||p.ask);return Math.max(1,Math.round(w/180+((p.q&&p.q.q)||p.ask?.5:0)))};
 function mkMeta(p){const wh=String(whenOf(p)).split(' \u00b7 ')[0];
  return `<div class="ph1 mkm"><b>${esc(mkName(p))}</b><span>·</span><span class="wh">${esc(wh)}</span><span>·</span><span class="mmin">${mkMin(p)} min</span>${stTag(p)}${state.f==='all'&&XSET.has(p.id)?'<span>·</span><span class="xs">Outside your usual</span>':''}</div>`}
 function mkVerse(p){const v=p.vr,sk=p.sk||[],G=vGloss((v.dv||[]).map(esc),sk);
