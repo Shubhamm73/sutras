@@ -3024,10 +3024,9 @@ html.lt body .feedin>.ltsum{color:var(--mut)}
    scripts/layout_check.mjs measures it on every For you card */
 .post.mkc .acts.mka{margin-left:0}
 /* G37 (23 Dec), the plan's story page (section 4): parts are set apart by space with small serif subheads, not numbered
-   circles; the number stays for screen readers. The part tabs above still say where you are */
+   circles; the part tabs above still say where you are (a 1px screen-reader number read as cut text in render_check) */
 .dp .dsec h4{font-family:var(--srf);font-size:20px;font-weight:500;letter-spacing:-.005em;color:var(--ink);gap:0;margin-top:8px}
-.dp .dsec h4 i{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);border:0;padding:0;margin:-1px}
-.dp .dsec h4{position:relative}
+.dp .dsec h4 i{display:none}
 html.lt body .dp .dsec h4{color:var(--ink)}
 /* G40: your take, one line after a story; one box level, the saffron only on Keep */
 .dp .mytk{margin:24px 0 8px;padding:16px;border-radius:12px;background:var(--box)}
