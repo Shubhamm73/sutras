@@ -76,7 +76,10 @@ for (const [W, H, rate, name, touch, q] of [[390, 844, PCPU, 'phone', true], [39
        post shows its photo, so the early posts with a drawing were fewer) */
     const pic = all.filter(e => e.querySelector(':scope figure.phf, :scope figure.md:not([data-r])') && e.offsetHeight < innerHeight - 160);
     const el = pic[i * 2] || pic[i] || all[i]; if (!el) return false; el.setAttribute('data-tap', '');
-    const P = document.scrollingElement; const tall = el.offsetHeight > innerHeight - 160; P.scrollTop = Math.max(0, P.scrollTop + el.getBoundingClientRect().top - (tall ? 100 : (innerHeight - el.offsetHeight) / 2)); return true; }; });
+    /* a post off screen has only its estimated height; once drawn it can be taller, so it is aimed again a moment later (23 Dec:
+       a news card with Story so far had its title pushed under the top bar), and a title is never aimed above the bar */
+    const aim = () => { const P = document.scrollingElement, room = (innerHeight - el.offsetHeight) / 2; P.scrollTop = Math.max(0, P.scrollTop + el.getBoundingClientRect().top - Math.max(100, room)); };
+    aim(); setTimeout(aim, 250); return true; }; });
   const tapAt = async (x, y) => { if (touch) { await T('touchStart', [{x, y}]); await wait(50); await T('touchEnd', []); } else await page.mouse.click(x, y); };
   const drag = async (x0, y0, x1, y1, ms = 300) => { await T('touchStart', [{x: x0, y: y0}]); const n = Math.max(4, Math.round(ms / 16)); for (let i = 1; i <= n; i++) { await T('touchMove', [{x: Math.round(x0 + (x1 - x0) * i / n), y: Math.round(y0 + (y1 - y0) * i / n)}]); await wait(16); } await T('touchEnd', []); };
   /* time from the finger lifting (or the click) to the first frame where the story page has started to move in (or out) */
