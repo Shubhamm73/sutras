@@ -38,10 +38,9 @@ const init = lt => `(()=>{const R=Date,t0=new R('${NEWEST}T08:00:00+05:30').getT
 let s=12345;Math.random=()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 try{sessionStorage.setItem('dr_shuf','checks')}catch(e){}try{localStorage.setItem('dr_kn',JSON.stringify(['x']));localStorage.setItem('dr_set',JSON.stringify({lt:${lt}}))}catch(e){}})()`;
 /* every element's computed style, as one short hash each (the full list is read only where hashes differ) */
-/* sizes and positions worked out from the layout are left out: one real change shows as the style it changed, not as the
-   height of everything around it */
+/* custom properties are left out: what they change shows in the real properties */
 const dump = () => { document.getAnimations().forEach(a => { try { a.finish() } catch (e) { a.cancel() } });
-  const SKIP = /^(--.*|width|height|block-size|inline-size|perspective-origin|transform-origin|top|left|right|bottom|inset.*|x|y|cx|cy|r|rx|ry|d)$/;
+  const SKIP = /^--/;
   const h = s => { let x = 2166136261; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619) } return (x >>> 0).toString(36) };
   return [...document.querySelectorAll('body *')].map(e => { const cs = getComputedStyle(e); let s = ''; for (let i = 0; i < cs.length; i++) if (!SKIP.test(cs[i])) s += cs[i] + ':' + cs.getPropertyValue(cs[i]) + ';';
     return (e.tagName + '.' + (typeof e.className === 'string' ? e.className.trim().split(/\s+/).slice(0, 2).join('.') : '')) + '|' + h(s) }) };
