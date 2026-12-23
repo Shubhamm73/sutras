@@ -25,7 +25,7 @@ A past day's file is never deleted or overwritten by the daily run. Plain text o
 
 ```
 { "fmt": 2, "date": "2026-12-15", "updated": "2026-12-15T06:55:00+05:30", "note": "...",
-  "news": [8–10], "markets": [5–7], "world": [0–5], "lessons": [14–18 from 17 Dec; 13–17 before], "poems": [2–3],
+  "news": [8–10], "markets": [5–7], "world": [0–5], "lessons": [14–18 from 17 Dec; 13–17 before], "poems": [3 from 23 Dec; 2–3 before],
   "timeless": [7–10 from 19 Dec], "wow": [1–2 from 20 Dec] }
 ```
 
@@ -35,7 +35,7 @@ A past day's file is never deleted or overwritten by the daily run. Plain text o
 - `note` — one line on the day, < 200 characters.
 - `wow` — from 20 Dec, required: 1 or 2 "Wait, what?" facts (section 3.9).
 - `self` (from 19 Dec, required) — the writer's own score of the day against the gold cards in `docs/GOLD.md`:
-  `{"story": 4, "picture": 5, "depth": 4, "hinglish": 5, "verse": 5, "weak": "..."}`. (`hinglish` scores the briefing's language: from 22 Dec, mostly English that anyone across India follows, section 12.) Each point is a whole number
+  `{"story": 4, "picture": 5, "depth": 4, "hinglish": 5, "verse": 5, "weak": "..."}`. (`hinglish` scores the briefing's language: from 23 Dec, natural Hinglish at 60% English and 40% Hindi, section 12.) Each point is a whole number
   1–5 for the day as a whole (5 = as good as the gold card of its kind); every point must be at least 4, or the
   checker refuses the day. `weak` is one line, 30–240 characters, naming the weakest card by its key and what was
   done to lift it. The app never shows it; the reviewer reads it (QUALITY-RULES 12).
@@ -968,8 +968,8 @@ or a short note by a great author. Example 11.7.
 - The same work (author and title) never runs twice; the same author waits 30 days; the kind of work changes from
   yesterday's (section 9.2).
 
-**Poems**: `lines` 2–6, `by` (poet, or `Original for Sutras`), `b` <300. Roman script. Original or truly
-public domain, always attributed. Never glorifies despair, self-harm or giving up; ends on reflection,
+**Poems**: `lines` 2–6 (90 characters each at most), `by`, `b` <300. Roman script. From 23 Dec 3 a day, each by a writer on the
+roster (section 5.5), which says what `by`, `wk` and `s` hold; before that, original or truly public domain. Always attributed. Never glorifies despair, self-harm or giving up; ends on reflection,
 dignity or a small way forward.
 
 ### 4.1 The six topics of 19 Dec: `phys chem envs mnat anim grit` (one of each every day from 20 Dec, checked)
@@ -1117,6 +1117,29 @@ shown properly every time.
 - `b` gives the context (who says it, to whom, where); `vr.en` gives the meaning. Do not retell the verse in `b`.
 - A verse (`vr.src`) never repeats within 60 days, and no story or teaching repeats any other topic's card
   (section 9).
+
+### 5.5 The writers (from 23 Dec, `WRITERS_FROM`, checked by `check_writers`)
+
+Shubham, 23 Dec, gave the poets, shayars and philosophers he admires and wants each of them in the daily edition, with more
+under-recognised writers beside them. The roster is `lib/writers.json`: his 25 (`his: true`, never dropped) and the lesser-known
+ones, each with the years, the tradition, the idea in our words, what may be quoted (`may`) and places to start.
+`python3 scripts/check_day.py --writers [DATE]` prints whose turn it is; who ran when is read from the day files.
+
+- **Three poems a day.** Two by writers from his list: the one who has waited longest, always, and another of the first 6 waiting
+  (21 poets, so about 11 days a round). One by an under-recognised writer among the first 8 waiting. Not all three of one tradition.
+- **The Wisdom card** goes to Nietzsche, Dostoevsky, Kafka or Gibran whenever one of them has not run for 30 days. Its other rules
+  (section 4) hold. Other days it is any great work, as before.
+- **Real lines (`lines: "pd"`):** `by` is "NAME (years), WORK", at most 60 characters (the card shows what stands before the first
+  comma). `wk` `{a, w, k, y}` names the work and the year it was first published, before 1929 (the year may be left out for a
+  writer who died by 1800). English lines by someone who did not write in English name the translation in `by`: "tr. NAME, YEAR"
+  before 1929, or "tr. Sutras" for our own. `s` holds 2 pages from different sites that print the lines under this name, read today.
+- **Idea only (`lines: "own"`: Jaun Elia, Nirala, Dinkar, Bachchan):** their work came out too late to print. `lines` are ours, `by` is
+  exactly "On NAME (years): lines by Sutras", no `wk`, `xp.how` or `dt.d` says the lines are ours, and `s` has a page about the person.
+- **Wisdom quotes from the roster** come from work and translations of before 1929; a source's name in `s` says which translation
+  ("Zarathustra, tr. Thomas Common, 1909").
+- **Never printed:** the lines under `no` in the roster (wrongly credited or under copyright), any line that already ran, and the
+  app's own built-in poems (`used`).
+- `lib/writers.json` is for the edition and the checker; the app does not read it.
 
 ## 6. Pictures: `art`
 
@@ -1886,7 +1909,8 @@ shape and the depth, never the words. More: `scripts/fixtures/deep-lessons.json`
 
 ### 11.5 Poems
 
-A poem: an original in Roman script, attributed "Original for Sutras", ending on a small way forward.
+A poem in Roman script, ending on a small way forward. (This example is from before 23 Dec: from then on `by`, `wk` and `s` follow
+section 5.5, and data/day-2026-12-23.json has three complete ones.)
 
 ```json
 {
@@ -2227,25 +2251,32 @@ reads about 135 words a minute plus a short pause between parts (16 Dec: 573 wor
 ]}
 ```
 
-- **Language from 22 Dec: mostly English (Shubham, 21 Dec).** About 80% English in short, plain spoken sentences (the
-  same plain words as the cards, section 3.23), with Hindi only as short, common words anyone across India knows
-  (अच्छा, मतलब, यानी, बस, चलिए), written in Devanagari so the voice says them right: "India and the US have almost
-  finished talks on their first trade deal, यानी the deal could be signed soon." Checked from 22 Dec (`BRIEF_EN_FROM`,
-  `check_brief_en`): each part at most 30% Hindi words and never more than 3 Hindi words in a row; the whole script,
-  poem lines aside, 5% to 25% Hindi words; Hindi written in Roman letters (hai, aur, nahi...) is still refused.
-- **Poems and the shloka from 22 Dec:** a `poems` part reads the poem's own lines first (an English poem as written;
-  a Hindi or Urdu poem in the same words, written in Devanagari for the voice: 70% to 150% as many Devanagari words
-  as the lines have), then the card's `en` word for word, its meaning in plain English. A `verse` part's `say` opens
-  with the shloka's meaning in one plain English sentence of 6 words or more, with no Devanagari, then how to use it
-  today; the voice reads the shloka itself from `vr.dv` just before. scripts/make_briefing.py gives the voice an
-  Indian-English style from that date.
+- **Language from 23 Dec: 60% English, 40% Hindi in the talk; 90% Hindi in the poems and the shloka (Shubham, 23 Dec;
+  `BRIEF_MIX_FROM`, `check_brief_mix`).** Words are counted, Devanagari as Hindi and Roman as English; figures are neither. The two
+  groups are counted apart, so one never hides the other.
+  - Talk (`open news markets world lessons close`): 37% to 43% Hindi together, 27% to 53% in each part of 10 words or more, at most 8
+    Hindi and 9 English words in a row, so the mix runs through every sentence: "Oman के पास American warplane ने cargo ship Ken G का
+    propeller disable किया."
+  - `poems` and `verse`: 86% to 95% Hindi together, at least 80% in each. The shloka (`vr.dv`) counts as Hindi. An English poem's own
+    lines are read as written and left out of the count; its explanation is in Hindi.
+- **A `poems` part from 23 Dec:** the card's lines stand between “ and ”, all of them: in Devanagari for a Hindi or Urdu poem (70% to
+  150% as many words as the lines have), word for word for an English one. After them, the meaning in simple Hindi, 10 words or more.
+  The written card still carries `en`, its meaning in English.
+- **A `verse` part from 23 Dec:** the shloka's meaning in simple Hindi, then how to use it today, 12 words or more; the voice reads
+  the shloka itself from `vr.dv` just before.
+- **One voice (from 23 Dec):** scripts/make_briefing.py reads the whole script in one call, with the voice Kore and one short style
+  that is the same for every chapter and every day and names no accent. Until 22 Dec each part was a call of its own with a style
+  per chapter, and the voice drifted. It finds the parts again by the long pauses between them, falls back to three long calls if
+  it can't, and writes `check` in the chapter file: `calls`, `hz` (the middle pitch), `sd` and `worst` (how far the parts stray from
+  it, in semitones).
+- **On 22 Dec only:** about 80% English, a poem's lines then its `en`, the verse's meaning in English first (`BRIEF_EN_FROM`).
 - **Until 21 Dec (checked from 19 Dec, QUALITY-RULES 12):** Hinglish led by Hindi: each part at least 25% Devanagari
   letters, the whole script 45%–92%. Days already published keep that rule.
 - Never write Hindi in Roman letters (the voice cannot read it). An English poem is quoted in English, a Hindi one in
   Devanagari.
 - **Chapters, in this order:** `open` (greeting, weekday and date in words, what's ahead, no figures), `news`
   (biggest first, 2-4 sentences each, every news card), `markets` (about a minute), `world` (one or two, optional), `lessons`
-  (one takeaway each), `poems` (shayari and poetry: the lines, then from 22 Dec the card's `en`, its meaning in English), `verse` (the
+  (one takeaway each), `poems` (shayari and poetry: the lines, then their meaning in Hindi), `verse` (the
   meaning of the day's shloka and how to use it in daily life; the app reads the shloka itself from `vr.dv`,
   slowly, before this part, so `say` never retypes it), `close`. A chapter may be skipped, never reordered.
 - Every part but `open` and `close` names its card in `to`; each card at most once; a `verse` part points to a
