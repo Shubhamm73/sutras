@@ -1,7 +1,0 @@
-/* ---------- svg text ---------- */
-.t{fill:currentColor;font:600 15px 'DR Inter',Inter,sans-serif;font-variant-numeric:tabular-nums}
-.ts{fill:currentColor;font:500 13px 'DR Inter',Inter,sans-serif;opacity:.72}
-.tb{fill:currentColor;font:800 46px 'DR Inter',Inter,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.tm{fill:currentColor;font:800 26px 'DR Inter',Inter,sans-serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-.fg{fill:var(--fg)}.ac{fill:var(--ac)}.mu{fill:var(--mu)}.up{fill:var(--up)}
-.sf{stroke:var(--fg)}.sa{stroke:var(--ac)}.sm{stroke:var(--mu)}

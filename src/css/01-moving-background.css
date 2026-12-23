@@ -1,9 +1,0 @@
-/* ---------- moving background ---------- */
-.bgl{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.bgl i{position:absolute;width:62%;aspect-ratio:1;border-radius:50%;opacity:.34;background:radial-gradient(closest-side,var(--b1,#7c9cff),transparent);transition:opacity 1.2s ease;will-change:transform}
-.bgl i:nth-child(1){left:-18%;top:-10%;animation:bg1 22s ease-in-out 2 alternate forwards}
-.bgl i:nth-child(2){right:-22%;top:30%;background:radial-gradient(closest-side,var(--b2,#4fd1e8),transparent);opacity:.22;animation:bg2 26s ease-in-out 2 alternate forwards}
-.bgl i:nth-child(3){left:10%;bottom:-24%;background:radial-gradient(closest-side,var(--b3,#ff7aa8),transparent);opacity:.16;animation:bg3 30s ease-in-out 2 alternate forwards}
-@keyframes bg1{to{transform:translate(30%,22%) scale(1.15)}}
-@keyframes bg2{to{transform:translate(-26%,-18%) scale(.9)}}
-@keyframes bg3{to{transform:translate(22%,-30%) scale(1.2)}}

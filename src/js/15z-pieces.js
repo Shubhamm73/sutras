@@ -1,5 +1,5 @@
 /* ---------- round 5: the pieces each fact can live in, and the area a card belongs to ---------- */
-/* area: decides how key words, points, numbers and quotes are marked (one style per area, see 21-areas.css) */
+/* area: decides how key words, points, numbers and quotes are marked (one style per area, see 19-x-look.css) */
 const areaOf=p=>{const k=p._k||'';if(k=='markets')return 'ar-mkt'+(p.mood=='down'?' dn':'');if(k=='poems')return 'ar-poem';
  if(k=='lessons')return p.tp=='veda'?'ar-veda':'ar-learn';if(k=='world')return 'ar-brief';
  if(p.tone=='grim'||p.mood=='bad')return 'ar-grim';if(p.mood=='good'||p.tone=='hopeful'||p.tone=='upbeat')return 'ar-good';return 'ar-brief'};

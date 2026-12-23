@@ -1,3 +1,0 @@
-/* item 108: text size (zoom keeps every line, gap and picture in proportion, and lines still wrap to the column) */
-html.tsl .post>.pb,html.tsl .dbody>.dtop,html.tsl .dbody>.dsec,html.tsl .dbody>.srcs{zoom:1.1}
-html.tsx .post>.pb,html.tsx .dbody>.dtop,html.tsx .dbody>.dsec,html.tsx .dbody>.srcs{zoom:1.2}
