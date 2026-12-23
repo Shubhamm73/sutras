@@ -503,40 +503,45 @@ tablet landscape and laptop. Untested on his own S23 and Mac.
   lesson (his "Add all to tomorrow", 21 Dec 10:04 PM IST, to the list that held it), checked from 23 Dec.
 
 ## Everything pending (his ask, 23 Dec 9:44 AM IST: "complete all the pending tasks as well, complete each and everything that is needed to make the app one of the best of all time")
+Live 23 Dec (main 666cc98), seen on the live site as a returning reader; every check passed. Untested on his S23 and Mac.
 First the three slips seen live on 23 Dec, then the 15 plan items left after the seven (list:
 /mnt/project-files/sutras-review/remaining-gaps-2026-12-22.md), two old leftovers, and a sweep as a daily reader.
-- [ ] S1. "tips" underlined as TIPS, the bonds: a term in capitals matches only in capitals (24zx-terms.js).
-- [ ] S2. The Read pill sat 6px left of the card's text on every card: one left edge; layout_check measures it.
-- [ ] S3. The second post had no photo and "2015–2025" drawn big: the plan's first post is drawn with its photo, the card One
+- [x] S1. "tips" underlined as TIPS, the bonds: a term in capitals matches only in capitals (24zx-terms.js).
+- [x] S2. The Read pill sat 6px left of the card's text on every card: one left edge; layout_check measures it.
+- [x] S3. The second post had no photo and "2015–2025" drawn big: the plan's first post is drawn with its photo, the card One
   thing explains is never first (it was moved down, so Starship went 7th), no year or span is drawn big, and from 24 Dec
   the checker refuses a first fact that is one (BIGFIG_FROM).
-- [ ] S4. Story so far showed unrelated stories (Superconductor, Dark matter map before the Starship launch): it walks fu
+- [x] S4. Story so far showed unrelated stories (Superconductor, Dark matter map before the Starship launch): it walks fu
   links only, and from 24 Dec an fu must be the same story (FUSAME_FROM).
-- [ ] G29. The day's plan is kept between opens (dr_plan).
-- [ ] G30. Freshness and surprise scores in the plan.
-- [ ] G31. "How long have you got?" keeps the plan's first post and best "aha" within the time.
-- [ ] G32. Reviews come back as the question, then the big number, then one line, then "explain it to a friend".
-- [ ] G33. Right twice in a row on a topic: recall first, Simple first, lessons one level up (dr_rstk).
-- [ ] G34. Range: a tenth of the run from outside his top topics, a quarter in a new reader's first 3 days, also for a
+- [x] G29. The day's plan is kept between opens (dr_plan).
+- [x] G30. Freshness and surprise scores in the plan.
+- [x] G31. "How long have you got?" keeps the plan's first post and best "aha" within the time.
+- [x] G32. Reviews come back as the question, then the big number, then one line, then "explain it to a friend".
+- [x] G33. Right twice in a row on a topic: recall first, Simple first, lessons one level up (dr_rstk).
+- [x] G34. Range: a tenth of the run from outside his top topics, a quarter in a new reader's first 3 days, also for a
   reader who picked interests.
-- [ ] G35. Space on a 4-point grid and two corner sizes, 12 and 20.
-- [ ] G36. One press (0.97, a touch darker), one easing, 160 and 280 ms, a short haptic on Android.
-- [ ] G37. Story parts: small serif subheads instead of numbered circles.
-- [ ] G38. "Wander" chips renamed "Related".
-- [ ] G39. Alignment checked on every push: layout_check measures For you cards and the story page (Checks, Feel check,
+- [x] G35. Space on a 4-point grid and two corner sizes, 12 and 20.
+- [x] G36. One press (0.97, a touch darker), one easing, 160 and 280 ms, a short haptic on Android.
+- [x] G37. Story parts: small serif subheads instead of numbered circles.
+- [x] G38. "Wander" chips renamed "Related".
+- [x] G39. Alignment checked on every push: layout_check measures For you cards and the story page (Checks, Feel check,
   Deploy).
-- [ ] G40. Your take, one line after a story, kept on You.
-- [ ] G41. "x% of readers got this right": built in the app since 21 Dec; it starts once he runs supabase/counts.sql
-  (docs/ACCOUNTS.md step 6). His step, not done here: his live Supabase is not changed from here.
+- [x] G40. Your take, one line after a story, kept on You.
+- [x] G41. "x% of readers got this right": built in the app since 21 Dec; he ran supabase/counts.sql on 23 Dec (his word; not
+  confirmed from here). It shows under a guess once 10 readers have answered it.
 - [ ] G42. The style files: first safe step done (12 exact duplicate rules removed, nothing on screen changes); merging
   the 60 files and the !important rules is still to do, in more such steps.
-- [ ] G43. An everyday Indian example in every lesson where it is honest (writing rule from 24 Dec; not checked).
+- [x] G43. An everyday Indian example in every lesson where it is honest (writing rule from 24 Dec; not checked).
 - [x] B1. The 17 Dec gold tile: Goodman Macro's report confirms COMEX February gold settled at $3,638.80, down $99.30, a
   2.66% fall (spot gold was down about 1.8%), so the tile is right and nothing is corrected.
 - [x] B2. Light mode: the story page, Story mode, pictures and every screen in Theme shots are light; nothing dark is left.
 - [ ] C1. The whole app as a daily reader over several days, every screen, tap, transition, empty and offline state, dark
   and light, phone, tablet landscape and laptop; findings listed here and fixed.
-- [ ] C2. The 22 and 23 Dec editions read for weak hooks, repeated ideas, dull big numbers and wrong quizzes.
+  Done here in the cloud checks and on the live site (23 Dec): the story's end said "Next question" over a title (now
+  Read next), every card said 1 min (now real minutes), the empty Saved and Notes tabs pointed to buttons that moved
+  (fixed), and Your take's hint was cut off on a phone (fixed). Still open: reading on his own phone and laptop over
+  several days, which only he can do.
+- [x] C2. The 22 and 23 Dec editions read for weak hooks, repeated ideas, dull big numbers and wrong quizzes.
 
 ## The 23 Dec morning asks: his poets, and the briefing's language and voice (11:19 AM IST)
 - [x] P1. Every writer on his list has a turn in the daily edition, plus under-recognised ones: lib/writers.json (25 of his, 28 more),
