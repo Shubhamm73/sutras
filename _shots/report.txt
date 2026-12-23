@@ -1,0 +1,51 @@
+{"size":"phone","cpu":4,"what":"feed scroll","frames":230,"p50":16.699999999999818,"p95":16.800000000000182,"max":33.400000000000546,"slow":0.021739130434782608,"longest":0}
+{"size":"phone","cpu":4,"what":"like","frames":80,"p50":16.700000000000728,"p95":16.700000000000728,"max":16.80000000000109,"slow":0,"longest":0}
+{"size":"phone","cpu":4,"what":"pull to refresh","frames":111,"p50":16.69999999999891,"p95":16.799999999999272,"max":16.80000000000109,"slow":0,"longest":0}
+{"size":"phone","cpu":4,"what":"open story","frames":93,"p50":16.69999999999891,"p95":16.799999999999272,"max":49.899999999999636,"slow":0.010752688172043012,"longest":65}
+{"size":"phone","cpu":4,"what":"story mode","frames":177,"p50":16.700000000000728,"p95":16.700000000000728,"max":83.29999999999927,"slow":0.005649717514124294,"longest":83}
+{"size":"phone","cpu":4,"what":"close story","frames":84,"p50":16.700000000000728,"p95":16.799999999999272,"max":16.80000000000291,"slow":0,"longest":0}
+{"size":"phone","cpu":4,"what":"open search","frames":138,"p50":16.69999999999709,"p95":16.799999999999272,"max":350.09999999999854,"slow":0.014492753623188406,"longest":364}
+{"size":"phone","cpu":4,"what":"type in search","frames":133,"p50":16.700000000000728,"p95":16.700000000000728,"max":49.89999999999782,"slow":0.015037593984962405,"longest":59}
+{"size":"phone","cpu":4,"what":"search tabs","frames":89,"p50":16.69999999999709,"p95":16.799999999999272,"max":33.29999999999927,"slow":0.033707865168539325,"longest":0}
+{"size":"phone","cpu":4,"what":"wander","frames":382,"p50":16.69999999999709,"p95":16.700000000004366,"max":33.30000000000291,"slow":0.002617801047120419,"longest":0}
+{"size":"phone","cpu":4,"what":"open ⋯ sheet","frames":58,"p50":16.69999999999709,"p95":16.700000000004366,"max":16.80000000000291,"slow":0,"longest":0}
+{"size":"phone","cpu":4,"what":"close ⋯ sheet","frames":51,"p50":16.69999999999709,"p95":16.799999999995634,"max":16.80000000000291,"slow":0,"longest":0}
+{"size":"phone","cpu":4,"what":"not for me","frames":73,"p50":16.69999999999709,"p95":16.700000000004366,"max":16.80000000000291,"slow":0,"longest":0}
+{"size":"phone","cpu":4,"what":"lessons tab swipe","frames":91,"p50":16.69999999999709,"p95":16.70000000001164,"max":16.80000000000291,"slow":0,"longest":0}
+{"size":"tablet-landscape","cpu":3,"what":"feed scroll","frames":226,"p50":16.699999999999818,"p95":16.700000000000728,"max":16.800000000000182,"slow":0,"longest":0}
+{"size":"tablet-landscape","cpu":3,"what":"like","frames":80,"p50":16.69999999999891,"p95":16.799999999999272,"max":16.80000000000109,"slow":0,"longest":0}
+{"size":"tablet-landscape","cpu":3,"what":"pull to refresh","frames":109,"p50":16.69999999999891,"p95":16.700000000000728,"max":16.80000000000109,"slow":0,"longest":0}
+{"size":"tablet-landscape","cpu":3,"what":"open story","frames":92,"p50":16.69999999999891,"p95":16.80000000000109,"max":33.400000000001455,"slow":0.010869565217391304,"longest":0}
+{"size":"tablet-landscape","cpu":3,"what":"story mode","frames":181,"p50":16.69999999999891,"p95":16.700000000000728,"max":16.80000000000291,"slow":0,"longest":0}
+{"size":"tablet-landscape","cpu":3,"what":"close story","frames":86,"p50":16.69999999999709,"p95":16.700000000000728,"max":16.799999999999272,"slow":0,"longest":0}
+{"size":"tablet-landscape","cpu":3,"what":"open search","frames":92,"p50":16.700000000000728,"p95":16.80000000000291,"max":266.59999999999854,"slow":0.021739130434782608,"longest":272}
+{"size":"tablet-landscape","cpu":3,"what":"type in search","frames":131,"p50":16.69999999999709,"p95":16.799999999999272,"max":33.400000000001455,"slow":0.022900763358778626,"longest":0}
+{"size":"tablet-landscape","cpu":3,"what":"search tabs","frames":91,"p50":16.700000000000728,"p95":16.700000000000728,"max":16.799999999999272,"slow":0,"longest":0}
+{"size":"tablet-landscape","cpu":3,"what":"wander","frames":383,"p50":16.69999999999709,"p95":16.799999999995634,"max":16.80000000000291,"slow":0,"longest":0}
+{"size":"tablet-landscape","cpu":3,"what":"open ⋯ sheet","frames":58,"p50":16.69999999999709,"p95":16.700000000004366,"max":16.799999999995634,"slow":0,"longest":0}
+{"size":"tablet-landscape","cpu":3,"what":"close ⋯ sheet","frames":52,"p50":16.69999999999709,"p95":16.799999999995634,"max":16.80000000000291,"slow":0,"longest":0}
+{"size":"tablet-landscape","cpu":3,"what":"not for me","frames":72,"p50":16.69999999999709,"p95":16.80000000000291,"max":16.80000000000291,"slow":0,"longest":0}
+{"size":"tablet-landscape","cpu":3,"what":"lessons tab swipe","frames":97,"p50":16.69999999999709,"p95":16.79999999998836,"max":16.80000000000291,"slow":0,"longest":0}
+{"size":"laptop","cpu":2,"what":"feed scroll","frames":210,"p50":16.699999999999818,"p95":16.700000000000728,"max":16.800000000000182,"slow":0,"longest":0}
+{"size":"laptop","cpu":2,"what":"open story","frames":89,"p50":16.69999999999891,"p95":16.700000000000728,"max":16.800000000000182,"slow":0,"longest":0}
+{"size":"laptop","cpu":2,"what":"story mode","frames":175,"p50":16.69999999999891,"p95":16.799999999999272,"max":50,"slow":0.017142857142857144,"longest":0}
+{"size":"laptop","cpu":2,"what":"close story","frames":53,"p50":16.69999999999891,"p95":16.700000000000728,"max":16.80000000000109,"slow":0,"longest":0}
+{"size":"laptop","cpu":2,"what":"open search","frames":45,"p50":16.69999999999891,"p95":16.799999999999272,"max":166.70000000000073,"slow":0.022222222222222223,"longest":188}
+{"size":"laptop","cpu":2,"what":"type in search","frames":134,"p50":16.69999999999709,"p95":16.700000000000728,"max":16.799999999999272,"slow":0,"longest":0}
+{"size":"laptop","cpu":2,"what":"search tabs","frames":90,"p50":16.700000000000728,"p95":16.700000000000728,"max":16.80000000000291,"slow":0,"longest":0}
+{"size":"laptop","cpu":2,"what":"wander","frames":382,"p50":16.700000000000728,"p95":16.799999999999272,"max":16.80000000000291,"slow":0,"longest":0}
+{"size":"laptop","cpu":2,"what":"open ⋯ sheet","frames":54,"p50":16.700000000000728,"p95":16.700000000000728,"max":16.799999999999272,"slow":0,"longest":0}
+{"size":"laptop","cpu":2,"what":"close ⋯ sheet","frames":26,"p50":16.69999999999709,"p95":16.80000000000291,"max":16.80000000000291,"slow":0,"longest":0}
+{"size":"laptop","cpu":2,"what":"not for me","frames":69,"p50":16.69999999999709,"p95":16.80000000000291,"max":16.80000000000291,"slow":0,"longest":0}
+{"size":"laptop","cpu":2,"what":"lessons tab swipe","frames":42,"p50":16.69999999999709,"p95":16.799999999995634,"max":16.80000000000291,"slow":0,"longest":0}
+{"size":"phone","cpu":4,"what":"new reader: pick Markets & money","frames":48,"p50":16.699999999999818,"p95":16.700000000000273,"max":16.700000000000273,"slow":0,"longest":0}
+{"size":"phone","cpu":4,"what":"new reader: Start","frames":72,"p50":16.699999999999818,"p95":16.700000000000728,"max":83.39999999999964,"slow":0.013888888888888888,"longest":83}
+{"size":"phone","cpu":4,"what":"new reader: a guess","frames":61,"p50":16.699999999999818,"p95":16.700000000000728,"max":16.800000000000182,"slow":0,"longest":0}
+{"size":"tablet-landscape","cpu":3,"what":"new reader: pick Markets & money","frames":48,"p50":16.699999999999818,"p95":16.799999999999727,"max":16.800000000000182,"slow":0,"longest":0}
+{"size":"tablet-landscape","cpu":3,"what":"new reader: Start","frames":148,"p50":16.699999999999818,"p95":16.800000000000182,"max":50,"slow":0.013513513513513514,"longest":53}
+{"size":"tablet-landscape","cpu":3,"what":"new reader: a guess","frames":60,"p50":16.699999999999818,"p95":16.800000000000182,"max":16.800000000000182,"slow":0,"longest":0}
+{"size":"laptop","cpu":2,"what":"new reader: pick Markets & money","frames":44,"p50":16.699999999999818,"p95":16.700000000000273,"max":16.700000000000273,"slow":0,"longest":0}
+{"size":"laptop","cpu":2,"what":"new reader: Start","frames":140,"p50":16.699999999999818,"p95":16.700000000000273,"max":33.399999999999636,"slow":0.014285714285714285,"longest":0}
+{"size":"laptop","cpu":2,"what":"new reader: a guess","frames":55,"p50":16.699999999999818,"p95":16.700000000000728,"max":16.800000000000182,"slow":0,"longest":0}
+tablet-landscape: like did not register
+tablet-landscape: no .toast .tu
