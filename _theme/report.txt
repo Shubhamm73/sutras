@@ -1,1 +1,0 @@
-OK: both themes render with no errors and no hard-to-read text
