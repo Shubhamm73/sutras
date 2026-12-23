@@ -8,6 +8,7 @@ Usage:
   python3 scripts/check_day.py --ideas                       # every lesson idea and work already taught
   python3 scripts/check_day.py --keys                        # every card key a go (Wander on) may point at
   python3 scripts/check_day.py --memes                       # every meme already shown (none may repeat)
+  python3 scripts/check_day.py --writers [DATE]              # whose turn it is for the poems and the Wisdom card
   python3 scripts/check_day.py --as-of 2026-12-19 --incoming /tmp/new-day.json
         # also apply every rule that starts on or before that date (a rule "from 19 Dec" checked on a 17 Dec day)
   python3 scripts/check_day.py --all-rules --incoming /tmp/new-day.json   # apply every dated rule, whatever the date

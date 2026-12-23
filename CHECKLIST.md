@@ -501,3 +501,12 @@ tablet landscape and laptop. Untested on his own S23 and Mac.
 - [x] G27. Tomorrow's question at the top too (plan build item 13, first-impression item 8), under the date, up to two lines.
 - [x] G28. Lessons: a thin progress bar per Lessons tab (plan section 4), and a rupee-level Indian example in every money
   lesson (his "Add all to tomorrow", 21 Dec 10:04 PM IST, to the list that held it), checked from 23 Dec.
+
+## The 23 Dec morning asks: his poets, and the briefing's language and voice (11:19 AM IST)
+- [x] P1. Every writer on his list has a turn in the daily edition, plus under-recognised ones: lib/writers.json (25 of his, 28 more),
+  2 of his and 1 lesser-known poet a day, his prose thinkers on the Wisdom card when due (WRITERS_FROM, DATA-SPEC 5.5).
+- [x] P2. Today's edition (23 Dec) changed to match: Ghalib, Rahim, Paul Laurence Dunbar, and Nietzsche on the Wisdom card.
+- [x] P3. The briefing talks 60% English and 40% Hindi, every day (BRIEF_MIX_FROM).
+- [x] P4. Poems, shayari and shlokas in the briefing are 90% Hindi, their meaning too (his answer, 11:24 AM IST).
+- [x] P5. One person's voice and accent from start to end, the same every day: one reading instead of one call per card.
+- [ ] P6. He listens to the 23 Dec briefing on his own phone and says whether it is one person to his ear (only he can do this one).

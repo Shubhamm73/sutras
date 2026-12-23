@@ -347,10 +347,16 @@ and kind; the writer checks every claim against its page.
 
 ## 8. Poems
 
-- Two or three a day, in Roman script (Hindi and Urdu written in English letters), with word notes for any
-  word a casual reader may not know.
-- Original or truly public domain, and always attributed: the poet with years, or "Original for Sutras".
-  Never copyrighted lines. **[checked: attribution present; copyright is not]**
+- Three a day from 23 Dec (two or three before), in Roman script (Hindi and Urdu written in English letters), with word notes
+  for any word a casual reader may not know.
+- Real writers, in turn (Shubham, 23 Dec; DATA-SPEC 5.5): two from his own list and one under-recognised writer who deserves the
+  room, from lib/writers.json; his prose thinkers on the Wisdom card when due. **[checked: `WRITERS_FROM`, whose turn it is]**
+- Tell the person, not only the lines: who they were in one concrete scene, what they saw differently, and what it can do for a
+  reader today. Never a list of dates, never the roster's own sentences copied.
+- Never copyrighted lines: only work and translations from before 1929, or our own translation from the original. For Jaun Elia,
+  Nirala, Dinkar and Bachchan our own lines on their idea, and the card says so. **[checked: credit line, work, year, translation, two
+  pages from different sites, lines that already ran, known false credits]** Not checked: that the two pages really print these
+  words under this name, and that lines of ours do not follow a real one too closely. Do both by hand, every time.
 - Never glorify despair, self-harm or giving up. A sad poem ends on reflection, dignity or a small way
   forward.
 - From 22 Dec every poem carries `en`: what it means, in one plain English sentence of 8 to 30 words, so a reader who
@@ -371,9 +377,9 @@ and kind; the writer checks every claim against its page.
 
 - A story that moves on gets a follow-up card with `fu` pointing to its last card, telling only what is new.
   Checked: the earlier card exists within 14 days and no figure is repeated.
-- The `listen` script, from 22 Dec, is mostly English (about 80%) in short plain sentences, with Hindi only as short,
-  common words in Devanagari (मतलब, यानी, अच्छा); until 21 Dec it was Hinglish led by Hindi. Each poem is read in its
-  own lines, then its `en`; the verse's `say` opens with its meaning in English (DATA-SPEC 12). **[checked]** In
+- The `listen` script, from 23 Dec, is natural Hinglish: 60% English and 40% Hindi inside the sentences of the talk, and 90% Hindi in
+  the poems and the verse, explanations included (Shubham, 23 Dec; DATA-SPEC 12). A poem's lines stand between “ and ”. One voice and
+  one style read all of it in one go, the same every day. **[checked: the two shares, the runs, the lines]** In
   chapter order, 5 to 6 minutes when read (about 650 to 760 words; Shubham, 16 Dec), every figure taken from the card it reads. Checked. Not checked: that it sounds natural and kind;
   read it aloud in your head once.
 
@@ -482,12 +488,10 @@ From the day of 19 December 2026, a day goes live only after three gates, whoeve
      already cited in the last 60 days.
    - One fact, one place, for exact figures: a figure with 3 or more significant digits and a decimal point
      (2.75, 1.25) appears on one card only (the markets snapshot chart aside).
-   - The briefing's language. Until 21 Dec, Hinglish led by Hindi: each part at least a quarter Devanagari letters,
-     the whole script 45% to 92%. From 22 Dec (`BRIEF_EN_FROM`, Shubham, 21 Dec: listeners who know little Hindi
-     could not follow), mostly English: each part at most 30% Hindi words, never more than 3 Hindi words in a row,
-     the whole script (poem lines aside) 5% to 25% Hindi words; a poem's part carries its lines, then its `en` word
-     for word; the verse's `say` opens with a plain English sentence of its meaning. Always: Hindi words are written
-     in Devanagari, never in Roman letters ("hai", "aur", "nahi").
+   - The briefing's language. From 23 Dec (`BRIEF_MIX_FROM`): the talk 37% to 43% Hindi words (each part 27% to 53%, at most 8 Hindi or 9
+     English words in a row), and the poems and the verse, counted apart, 86% to 95% Hindi (each at least 80%; an English poem's own
+     lines left out). On 22 Dec (`BRIEF_EN_FROM`) it was mostly English, until 21 Dec led by Hindi. Always: Hindi words are written in
+     Devanagari, never in Roman letters ("hai", "aur", "nahi").
    - The writer's self-score `self` (DATA-SPEC section 2, docs/GOLD.md): every point 4 or more, and `weak` names
      the weakest card by key.
 2. **The live source check** (`scripts/check_day.py --live`, run by the publishing workflows): every source page

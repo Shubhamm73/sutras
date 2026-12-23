@@ -13,7 +13,7 @@ must be at least as good on every point below).
 **Plain English (21 Dec, the owner's ask).** Every gold card is written so a 14-year-old follows it on one read
 (DATA-SPEC 3.23, QUALITY-RULES 15): short sentences with one idea each, the point first, every hard word explained.
 The Kenya card's b and why and the Seneca card's b and example were split into shorter sentences on 21 Dec, every
-fact kept, and the listen parts moved to the briefing's mostly-English language.
+fact kept. On 23 Dec the listen parts moved to the briefing's 60-40 Hinglish, and the verse's to Hindi (DATA-SPEC 12).
 
 ## 1. News: "Anthrax from a dead hippo's meat kills five people in Kenya's Kilifi County" (`kenya-anthrax-hippo`)
 
@@ -31,8 +31,8 @@ fact kept, and the listen parts moved to the briefing's mostly-English language.
 - **Depth.** "What officials are doing" names the people in charge and the steps taken, and "What to watch" says
   what would change the picture.
 - **Sources.** Two different sites: an agency story (AP on PBS NewsHour) and a regional publisher (allAfrica).
-- **Listen part.** Mostly English (DATA-SPEC 12, from 22 Dec), with a few short, common Hindi words in Devanagari
-  (से, और, अब): four short sentences that tell the whole story and end on what matters now.
+- **Listen part.** Natural Hinglish (DATA-SPEC 12, from 23 Dec): Hindi grammar carrying English phrases, about 60% English and 40%
+  Hindi: four short sentences that tell the whole story and end on what matters now.
 
 ## 2. Lesson: "Confirmation bias: we look for proof we are right, not for proof we are wrong" (`confirmation-bias`)
 
@@ -51,7 +51,7 @@ fact kept, and the listen parts moved to the briefing's mostly-English language.
 - **In its own words.** It explains the argument plainly instead of quoting at length, with the telling detail
   (people guard money and give away time) that makes it stick.
 - **Honest about what it builds.** `amp` names the one habit it strengthens, in plain words, with no promise.
-- **Listen part.** Two lines that carry the whole idea, mostly English with one common Hindi word (यानी).
+- **Listen part.** Two lines that carry the whole idea, 60% English and 40% Hindi.
 
 ## 4. Shastras and Vedas: "Asato ma sadgamaya" (`asato-ma-sadgamaya`)
 
@@ -61,8 +61,8 @@ fact kept, and the listen parts moved to the briefing's mostly-English language.
 - **Respectful and exact.** It says what the text says (the Upanishad's own reading: "make me immortal"), places
   it (attached to the Shukla Yajurveda), and claims nothing the text does not.
 - **Two good sources** and a gentle `try` that fits a morning.
-- **Listen part.** It opens with the verse's meaning in plain English, right after the voice reads the Sanskrit,
-  names the source and the three steps, and ends with the small act.
+- **Listen part.** It opens with the verse's meaning in simple Hindi, right after the voice reads the Sanskrit,
+  names the source and the three steps, and ends with the small act; about 90% Hindi.
 
 ## The self-score
 

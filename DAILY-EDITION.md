@@ -198,7 +198,7 @@ No repeats, ever (DATA-SPEC 9, QUALITY-RULES 6b and 9)
 - Within a day: no two cards share a picture, composed scene, chart or whole motion; a preset scene on at most 2
   cards; no figure or story told on two cards. Across the last 7 days: no identical picture, scene, chart or
   headline; no topic reuses yesterday's motion. Never copy yesterday's art, v or detail for a new story.
-- Poems: no poet two days running unless the poem goes deeper on purpose (lv and ref). Verses: no citation from the
+- Poems: the writers take turns ("Writers" below), and no line that ever ran is printed again. Verses: no citation from the
   last 60 days.
 - Lessons, from 17 Dec: every lesson names its one idea in idea (1 to 6 words). No idea is ever taught twice, in any
   topic, on any day, and none repeats a built-in starter lesson; the checker compares idea with every earlier idea,
@@ -300,9 +300,25 @@ Writing (DATA-SPEC 3 to 5, QUALITY-RULES 1, 6a, 6b)
 Sections
 - News 8 to 10, markets 5 to 7 (first is the eight-tile snapshot), world 0 to 5 (only when something new happened,
   never copied forward), lessons 14 to 18 from 17 Dec (13 to 17 before) with every topic at least once (micro game
-  psych pers ethics math cs ai ml philo veda macro fin wis), poems 2 to 3.
+  psych pers ethics math cs ai ml philo veda macro fin wis), poems 3 from 23 Dec (2 to 3 before).
 - Wait, what?, from 20 Dec (DATA-SPEC 3.9, QUALITY-RULES 4h): 1 or 2 surprising true facts in wow, each with why,
   its own source page read today and, when it belongs to a card of the day, that card's key k.
+- Writers (from 23 Dec, Shubham: his poets, shayars and philosophers "needed to be there in our daily edition", with more
+  under-recognised ones; DATA-SPEC 5.5, QUALITY-RULES 8; the checker enforces it). Every day has 3 poem cards by real writers
+  from the roster lib/writers.json, and a Wisdom card that goes to his prose thinkers when they are due. Before you choose, run
+  python3 scripts/check_day.py --writers (with no Python, read lib/writers.json and the poems and wis cards of the day files):
+  - 2 poems by writers from his list: the one it marks * (waiting longest) and any other of the first 6. So all of them come
+    round in about 11 days, and nobody on his list is ever left out. 1 poem by an under-recognised writer from the 8 it shows.
+    Not all three of one tradition.
+  - The Wisdom card: when it names prose thinkers who are due (Nietzsche, Dostoevsky, Kafka, Gibran), one of them.
+  - Real lines only as the roster's "Lines allowed" says: work first published before 1929, and a translation from before 1929
+    (by names it: "tr. Edward FitzGerald, 1859") or our own made from the original ("tr. Sutras"). Open two pages from different
+    sites that print these very lines under this name, today, and list both in s. If they disagree on a word, follow the more
+    scholarly page; if they disagree on the poet, choose another piece. Many couplets online carry the wrong name.
+  - IDEA ONLY writers (Jaun Elia, Nirala, Dinkar, Bachchan): print and speak nothing they wrote, not even half a line, and don't
+    paraphrase one line by line. Write 2 to 6 lines of our own on their idea, by "On NAME (years): lines by Sutras", say in xp.how
+    that the lines are ours, and tell the life and the idea in b, rl and xp.
+  - Never drop a writer from the roster. Adding one is an upgrade to the app (AGENTS.md), not a daily job.
 - Lessons and poems stay on For you until each reader reads them, days later if need be ("From 17 Dec"; DATA-SPEC
   3.4), so write them to read well on any later day: no "today" or "this morning" in a lesson or poem.
 - Lessons, from 17 Dec (DATA-SPEC 4 "Lessons" and 11.4): each teaches one idea fully but briskly, never vague or
@@ -339,7 +355,7 @@ Sections
 - Shastras and Vedas (tp veda, shown in their own tab beside Lessons): one real verse in Devanagari copied from one
   source and checked against a second (exactly how: STEP 3), with transliteration, meaning and citation; key terms explained; never
   invented or misquoted; respectful, not preachy, no claims that a text proves modern science.
-- Poems in Roman script (Hindi and Urdu in English letters) with word notes, original ("Original for Sutras") or
+- Poems in Roman script (Hindi and Urdu in English letters) with word notes, by a writer from the roster (Writers above):
   truly public domain with the poet and years. Never copyrighted lines. Never glorify despair, self-harm or giving
   up; a sad poem ends on reflection, dignity or a small way forward. From 22 Dec every poem has en: its meaning in one
   plain English sentence of 8 to 30 words (DATA-SPEC 3.22), shown under the lines for readers who don't read Hindi.
@@ -457,15 +473,23 @@ Sections
 Spoken briefing (DATA-SPEC 12)
 - Required every day: 5 to 6 minutes when read (about 650 to 760 words), chapters in order, every figure from the
   card it reads. The checker rejects shorter or longer.
-- Language, from 22 Dec (Shubham, 21 Dec: listeners from the South, or anyone who knows little Hindi, could not
-  follow): mostly English, about 80%, in short, plain spoken sentences, with Hindi only as short, common words anyone
-  across India knows (अच्छा, मतलब, यानी, बस, चलिए), written in Devanagari so the voice says them right. Each part
-  at most 30% Hindi words and never more than 3 Hindi words in a row; the whole briefing (poem lines aside) 5% to
-  25% Hindi words. The same plain words as the cards (Plain English above).
-- Poems: say reads the poem's own lines first (an English poem as written; a Hindi or Urdu poem in the same words,
-  written in Devanagari for the voice), then the card's en word for word, the meaning in plain English. The verse:
-  the voice reads the shloka from vr.dv by itself; say then opens with its meaning in one plain English sentence of
-  6 words or more, then how to use it today. The checker enforces all of this from 22 Dec.
+- Language, from 23 Dec (Shubham, 23 Dec: "95% is English only ... that is not acceptable", "60% English, 40% Hindi. And when it
+  comes to poems, shairis, and slokas, it needed to be mostly Hindi ... 90% Hindi, 10% English"). It replaces the mostly-English
+  rule of 22 Dec. The checker counts words (Devanagari is Hindi, Roman is English, figures are neither) in two separate groups:
+  - The talk (open, news, markets, world, lessons, close): together 37% to 43% Hindi, each part 27% to 53%, never more than 8
+    Hindi or 9 English words in a row. The pattern that sounds natural: Hindi grammar carrying English nouns and phrases, the
+    way people talk in Indian offices: "Rating agency S&P ने Nvidia की credit rating cut की. Reason है weak financial controls और chip
+    export probes." Not an English sentence with one अच्छा dropped in, and not pure Hindi. Short sentences, everyday Hindi only
+    (है, में, ने, पर, क्योंकि, यानी, लेकिन), no bookish words (use rescue, not बचाव कार्य).
+  - The poems, shayari and the verse: together 86% to 95% Hindi, each at least 80%, the explanation in simple Hindi too, with one
+    or two English words where people would say them. Write names in Devanagari here (ग़ालिब, डनबर). Sanskrit counts as Hindi.
+  Hindi is always written in Devanagari, never in Roman letters.
+- Poems: say who it is in a few words, then the card's own lines between “ and ”, all of them, in Devanagari for a Hindi or Urdu
+  poem; an English poem's lines stay in English, word for word, and are left out of the count. Then explain it in Hindi in 10 words
+  or more and bring it home to the listener's day. Use “ ” for nothing else before the lines.
+- The verse: the voice reads the shloka from vr.dv by itself; say then gives its meaning in simple Hindi and how to use it today.
+- One person reads all of it, in one go, with one voice (Kore) and one style, the same every day: scripts/make_briefing.py does
+  this; there is nothing to write for it, and nobody adds a style, an accent or a second voice for a chapter.
 - Not every lesson fits in 5 to 6 minutes, so the lessons chapter covers exactly 5 lessons, one takeaway each, in
   the day's order: the Economics (macro) lesson, the Finance (fin) lesson, the Wisdom (wis) lesson, and the two
   other lessons most clearly tied to today's news (if fewer than two are, the first lessons in the day's order that
@@ -481,8 +505,8 @@ Quality gate (from 19 Dec, QUALITY-RULES 12; the checker and the publishing work
 - Every source page opens: a page that is not found refuses the day (check_day.py --live).
 - An exact figure such as 2.75 lives on one card only, lessons included: a lesson says "rose sharply", never the news
   card's figure.
-- The briefing's language: until 21 Dec, Hinglish led by Hindi (every part at least a quarter Devanagari, the whole
-  45% to 92%); from 22 Dec mostly English, as "Spoken briefing" above says. Never Hindi in Roman letters.
+- The briefing's language: from 23 Dec 60% English and 40% Hindi, with poems and the shloka 90% Hindi, as "Spoken briefing"
+  above says. Never Hindi in Roman letters.
 - self: your own score of the day against the gold cards, every point 4 or more (STEP 5.6).
 - No AI scores the day on GitHub. After it is live, the morning review (QUALITY-RULES 12) scores every card against
   the gold cards and turns each miss into a clearer rule for the next run. Your own STEP 5.6 is the bar before then.
@@ -519,14 +543,16 @@ Search widely and read the pages themselves, not search snippets, cached or arch
 - Lessons: for each lesson, read a page that explains the idea (and for the real example, the page the example comes from). For Wisdom, read a page about the work itself (its publisher, a library, an encyclopedia or the author's own site) and check the author, title, year and any quoted line against it; quote nothing you have not read on that page today.
 - Shastras and Vedas: one real verse or passage. Copy the Devanagari from one source page and check it character by character against a second; if they differ or can't be read, choose another verse. The citation must not have run in the last 60 days.
   "Copy exactly" works like this. The first page in s is the canonical text: prefer a scholarly or trust edition (for example gitasupersite.iitk.ac.in, sanskritdocuments.org, wikisource.org, a temple or math's own site) over a blog. Copy its letters exactly, in NFC Unicode, and use its punctuation. Differences with the second page that do not count: the danda and double danda (। ॥) and where they sit, verse numbers such as ॥१॥, spaces and line breaks, hyphens and zero-width joiners. Every other difference counts and means choose another verse: any letter, vowel sign, virama (्), anusvara (ं), chandrabindu (ँ), visarga (ः), nukta or avagraha (ऽ). The transliteration in tr follows the canonical page's letters.
-- Poems: original ("Original for Sutras") or truly public domain with the poet named. Never copyrighted lines.
+- Poems: today's writers and what may be quoted from each come from python3 scripts/check_day.py --writers ("Writers" in the
+  rule list). Read two pages from different sites that print the lines under the poet's name; for an idea-only writer read a
+  page about the life. Read enough about the person to tell a reader who they were in one concrete scene.
 - Timeless cards: for each, read one or two good reference pages on the subject today (an encyclopedia, a museum, a
   university or the original paper; Wiktionary or a good dictionary for a word's origin) and write only what they say.
   Where they say a story is a legend or an origin is uncertain, the card says so too.
 
 STEP 4. WRITE THE DAY
 Write the whole day to a working file outside the repository first (for example /tmp/day.json). Follow DATA-SPEC and QUALITY-RULES for every field. In particular:
-1. Counts: news 8 to 10 (3 to 5 of them hero cards with composed kit pictures), markets 5 to 7 (the first is the day's snapshot), world 0 to 5, lessons 20 to 24 with every lesson topic at least once (micro game psych pers ethics math cs ai ml philo veda macro fin wis phys chem envs mnat anim grit; exactly one wis; the six topics of 19 Dec come on top of the 14 to 18 others), poems 2 to 3, timeless 7 to 10 (from 19 Dec). Keep close to the recent days' mix.
+1. Counts: news 8 to 10 (3 to 5 of them hero cards with composed kit pictures), markets 5 to 7 (the first is the day's snapshot), world 0 to 5, lessons 20 to 24 with every lesson topic at least once (micro game psych pers ethics math cs ai ml philo veda macro fin wis phys chem envs mnat anim grit; exactly one wis; the six topics of 19 Dec come on top of the 14 to 18 others), poems 3 (2 from his list, 1 under-recognised: "Writers"), timeless 7 to 10 (from 19 Dec). Keep close to the recent days' mix.
 2. Every card: written in plain English (the rule list, "Plain English"; from 22 Dec checked), a key never used before, a headline with no numbers, sources from pages read today, 1 or 2 key words in b marked with stars, a picture planned from the story's own facts with its see sentence (every lesson with its diagram v; see "A picture that says something"), lettering and motion that fit its tone, links between related cards, and go: 2 or 3 onward ideas, at least one beyond today (see "Wander on"). One fact lives in one place on a card.
 3. Tone is honest. Deaths and disasters are grim, quiet and respectful, and show the response, never the hurt. No cheerful scenes, skies, poses or motions on grim or tense cards.
 4. Lessons: one idea each, never taught before (check python3 scripts/check_day.py --ideas), tied to today's news when there is an honest link. Every lesson has all its parts, full but brisk: hook, b, dt.d (how it works, with 3 or 4 steps), dt.e (a real example), dt.m (watch out), dt.w (in your life), take, try, a quiz with one clearly right answer, idea and an https source. Economics (macro), Finance (fin, with fs, turning sides) and one Wisdom card (wis, with wk, amp and one short quote in qt) every day, as in the list above and DATA-SPEC 11.4, 11.7 and 11.8. A chart with four boxes (quad) has a short label, one big word and a short caption in each box.
@@ -609,7 +635,7 @@ each Expert table against rl.x and xp and take out any figure the words already 
 - A correction or redo of a day already live: scripts/import_day.py gives it a later updated by itself, so phones that
   opened the earlier copy pick up the new one; never set updated back to the old time.
 5d. Wait, what? (DATA-SPEC 3.9), from 20 Dec: wow [{t, why, s: ["Source", "https://..."], k}] with 1 or 2 facts: t 60 to 220 characters, why 40 to 240, each from its own page read today, k only when it belongs to a card of the day, and no figure a card already gives.
-6. The listen script (DATA-SPEC section 12), the spoken briefing: 5 to 6 minutes when read, which is about 650 to 760 words of say in all (the voice reads about 135 words a minute). From 22 Dec mostly English (about 80%), in short plain sentences, with a few short, common Hindi words in Devanagari (मतलब, यानी, अच्छा); each poem's lines, then its en; the verse's meaning in English first. Chapters in order, every figure taken from the card it reads. Give each news story 2 to 4 sentences, markets about a minute, one takeaway for each of the 5 lessons the briefing covers (see "Spoken briefing" in the rule list), the poem's lines and what they mean, and the verse's meaning and how to use it today. The checker rejects a script that would run under about 5 minutes or over about 6; it estimates the time from the word count and the number of parts, so its verdict is the one that counts, and a plain word count of 650 to 760 keeps you safely inside it.
+6. The listen script (DATA-SPEC section 12), the spoken briefing: 5 to 6 minutes when read, which is about 650 to 760 words of say in all (the voice reads about 135 words a minute). From 23 Dec natural Hinglish, 60% English and 40% Hindi inside every sentence, and the poems and the verse 90% Hindi ("Spoken briefing" in the rule list has the pattern and examples). Chapters in order, every figure taken from the card it reads. Give each news story 2 to 4 sentences, markets about a minute, one takeaway for each of the 5 lessons the briefing covers (see "Spoken briefing" in the rule list), the poem's lines and what they mean, and the verse's meaning and how to use it today. The checker rejects a script that would run under about 5 minutes or over about 6; it estimates the time from the word count and the number of parts, so its verdict is the one that counts, and a plain word count of 650 to 760 keeps you safely inside it.
 7. date is today, updated is now in IST with +05:30, note is one line under 200 characters.
 8. self (from 19 Dec): leave it for STEP 5.6, after the checks; the checker reminds you if it is missing.
 9. Save it as compact JSON: UTF-8, keys sorted, separators "," and ":", no trailing newline. For example: python3 -c "import json;d=json.load(open('/tmp/day.json'));open('/tmp/day.json','w').write(json.dumps(d,ensure_ascii=False,separators=(',',':'),sort_keys=True))"
@@ -634,7 +660,7 @@ STEP 5. CHECK IT UNTIL IT PASSES
    beside Asato ma sadgamaya, the listen script beside the gold listen parts). For any card that falls clearly short
    of its gold card on story, picture, depth or writing (docs/GOLD.md says what each one gets right), rewrite it now.
    Then add self to the day: {"story": N, "picture": N, "depth": N, "hinglish": N, "verse": N, "weak": "..."}
-   (hinglish scores the briefing's language: from 22 Dec, mostly English that anyone across India follows),
+   (hinglish scores the briefing's language: from 23 Dec, natural Hinglish, 60% English and 40% Hindi, poems and the shloka in Hindi),
    each N a whole number from 1 to 5 for the day as a whole (5 = as good as gold), honestly, and weak one line naming
    the weakest card by its key and what you did to lift it. Every point must be 4 or more: if one is not, improve
    the day, not the score. Save as compact JSON again and run the checker until PASS. The morning review judges
