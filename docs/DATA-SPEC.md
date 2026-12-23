@@ -873,12 +873,14 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
   above the first post.
 - src/css/99z-look.css is the last word on colour and type for these; it never changes column widths (30y-wide.css) or how
   inline words look (99x-guards.css).
-- **The look, finished (23 Dec; G36 to G40):** one press for every button (scale 0.97 and a touch darker, never with reduced
+- **The look, finished (23 Dec; G35 to G40):** space on a 4-point grid (margins, padding and gaps of 4, 8, 12, 16, 24, 32
+  or 48; 1 to 3 for hairlines; larger values and calc() stay); two corner sizes, 12 (pictures, buttons, boxes) and 20
+  (sheets and big panels), plus round pills, circles and 2 to 4 for thin bars; one press for every button (scale 0.97 and a touch darker, never with reduced
   motion), one easing curve (`--ease`) with 160 ms for a press and 280 ms for things appearing, and a short haptic on Android
   phones (24zzzu-press.js); a story's parts have small serif subheads, the number kept for screen readers; the chips under
   a card are "Related"; after a story's text one line asks "Your take, in one line" and keeps it as his note on the card,
   under You, Notes (24zzzt-take.js); scripts/layout_check.mjs checks one left edge on For you cards and the story page.
-  A new style uses the press, and repeats no rule that is already there.
+  A new style uses these spaces, corners and the press, and repeats no rule that is already there.
 
 
 ## 4. Fields by kind

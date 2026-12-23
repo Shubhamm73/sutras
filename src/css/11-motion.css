@@ -50,7 +50,7 @@
 @keyframes nudge{50%{transform:translateY(-5px)}}
 /* market tiles: an arrow badge and a bar that shows the size of the move */
 .snap .tile{position:relative}
-.snap .tile .tc{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;font-weight:800}
+.snap .tile .tc{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;font-weight:800}
 .snap .tile .tc.u{background:color-mix(in srgb,var(--up) 18%,transparent)}
 .snap .tile .tc.d{background:color-mix(in srgb,var(--dn) 18%,transparent)}
 .snap .tile .mv{position:absolute;left:0;right:0;bottom:0;height:3px;background:color-mix(in srgb,var(--fg) 8%,transparent)}
