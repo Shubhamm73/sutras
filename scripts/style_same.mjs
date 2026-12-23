@@ -38,11 +38,16 @@ const init = lt => `(()=>{const R=Date,t0=new R('${NEWEST}T08:00:00+05:30').getT
 let s=12345;Math.random=()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 try{sessionStorage.setItem('dr_shuf','checks')}catch(e){}try{localStorage.setItem('dr_kn',JSON.stringify(['x']));localStorage.setItem('dr_set',JSON.stringify({lt:${lt}}))}catch(e){}})()`;
 /* every element's computed style, as one short hash each (the full list is read only where hashes differ) */
+/* sizes and positions worked out from the layout are left out: one real change shows as the style it changed, not as the
+   height of everything around it */
 const dump = () => { document.getAnimations().forEach(a => { try { a.finish() } catch (e) { a.cancel() } });
+  const SKIP = /^(width|height|block-size|inline-size|perspective-origin|transform-origin|top|left|right|bottom|inset.*|x|y|cx|cy|r|rx|ry|d)$/;
   const h = s => { let x = 2166136261; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619) } return (x >>> 0).toString(36) };
-  return [...document.querySelectorAll('body *')].map(e => { const cs = getComputedStyle(e); let s = ''; for (let i = 0; i < cs.length; i++) s += cs[i] + ':' + cs.getPropertyValue(cs[i]) + ';';
+  return [...document.querySelectorAll('body *')].map(e => { const cs = getComputedStyle(e); let s = ''; for (let i = 0; i < cs.length; i++) if (!SKIP.test(cs[i])) s += cs[i] + ':' + cs.getPropertyValue(cs[i]) + ';';
     return (e.tagName + '.' + (typeof e.className === 'string' ? e.className.trim().split(/\s+/).slice(0, 2).join('.') : '')) + '|' + h(s) }) };
-const detail = idx => { const e = [...document.querySelectorAll('body *')][idx]; if (!e) return {}; const cs = getComputedStyle(e), o = {}; for (let i = 0; i < cs.length; i++) o[cs[i]] = cs.getPropertyValue(cs[i]); return o };
+const detail = idx => { const e = [...document.querySelectorAll('body *')][idx]; if (!e) return {}; const cs = getComputedStyle(e), o = {}; for (let i = 0; i < cs.length; i++) o[cs[i]] = cs.getPropertyValue(cs[i]);
+  const path = []; for (let x = e; x && x !== document.body && path.length < 5; x = x.parentElement) path.unshift(x.tagName.toLowerCase() + (typeof x.className === 'string' && x.className.trim() ? '.' + x.className.trim().split(/\s+/).slice(0, 3).join('.') : ''));
+  o[' path'] = path.join(' > '); return o };
 const steps = [
   ['feed', async E => {}],
   ['feed-down', async E => { await E(() => scrollTo(0, innerHeight * 2)) }],
@@ -69,10 +74,10 @@ for (const mode of ['dark', 'light']) for (const [W, H, name, touch] of [[390, 8
       if (a.length !== c.length) { problems.push(`${mode} ${name} ${k}: ${a.length} elements before, ${c.length} now`); continue }
       compared += a.length;
       const diff = a.map((x, i) => x !== c[i] && !noise.has(i) ? i : -1).filter(i => i >= 0);
-      for (const i of diff.slice(0, 6)) { const [da, dc] = await Promise.all([P[0].E(detail, i), P[2].E(detail, i)]);
-        const props = Object.keys({...da, ...dc}).filter(p => da[p] !== dc[p]).slice(0, 6).map(p => `${p}: ${da[p]} → ${dc[p]}`);
-        problems.push(`${mode} ${name} ${k}: ${a[i].split('|')[0]}: ${props.join('; ')}`) }
-      if (diff.length > 6) problems.push(`${mode} ${name} ${k}: and ${diff.length - 6} more elements differ`);
+      for (const i of diff.slice(0, 12)) { const [da, dc] = await Promise.all([P[0].E(detail, i), P[2].E(detail, i)]);
+        const props = Object.keys({...da, ...dc}).filter(p => p !== ' path' && da[p] !== dc[p]).slice(0, 6).map(p => `${p}: ${da[p]} → ${dc[p]}`);
+        problems.push(`${mode} ${name} ${k}: ${dc[' path'] || a[i].split('|')[0]}: ${props.join('; ') || '(differed while the screen settled)'}`) }
+      if (diff.length > 12) problems.push(`${mode} ${name} ${k}: and ${diff.length - 12} more elements differ`);
     } catch (e) { problems.push(`${mode} ${name} ${k}: ${e.message.split('\n')[0]}`) }
   }
   for (const p of P) await p.ctx.close();
