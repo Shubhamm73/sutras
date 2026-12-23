@@ -7,7 +7,7 @@
 const TKX=p=>!p||p._k=='markets'||p._k=='poems'||p.tp=='veda'||p.tp=='poem';
 const takeBox=p=>{const t=noteOf(p.id);
  return t?`<div class="mytk on" data-tk="${esc(p.id)}"><small>Your take</small><p>${esc(t)}</p><button type="button" class="mytke">Change</button></div>`
-  :`<form class="mytk" data-tk="${esc(p.id)}"><label for="mytk-i">Your take, in one line</label><div class="mytkr"><input id="mytk-i" name="t" maxlength="140" autocomplete="off" enterkeyhint="done" placeholder="What you think, or what you'd tell a friend"><button type="submit">Keep</button></div></form>`};
+  :`<form class="mytk" data-tk="${esc(p.id)}"><label for="mytk-i">Your take, in one line</label><div class="mytkr"><input id="mytk-i" name="t" maxlength="140" autocomplete="off" enterkeyhint="done" placeholder="What you'd tell a friend"><button type="submit">Keep</button></div></form>`};
 {const _pg=page;page=function(p){const h=_pg(p);if(TKX(p)||typeof h!='string')return h;
  let i=h.lastIndexOf('<div class="dfoot">');if(i<0)i=h.lastIndexOf('<div class="dend">');if(i<0)return h;
  return h.slice(0,i)+takeBox(p)+h.slice(i)}}
