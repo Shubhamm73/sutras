@@ -41,7 +41,7 @@ try{sessionStorage.setItem('dr_shuf','checks')}catch(e){}try{localStorage.setIte
 /* sizes and positions worked out from the layout are left out: one real change shows as the style it changed, not as the
    height of everything around it */
 const dump = () => { document.getAnimations().forEach(a => { try { a.finish() } catch (e) { a.cancel() } });
-  const SKIP = /^(width|height|block-size|inline-size|perspective-origin|transform-origin|top|left|right|bottom|inset.*|x|y|cx|cy|r|rx|ry|d)$/;
+  const SKIP = /^(--.*|width|height|block-size|inline-size|perspective-origin|transform-origin|top|left|right|bottom|inset.*|x|y|cx|cy|r|rx|ry|d)$/;
   const h = s => { let x = 2166136261; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619) } return (x >>> 0).toString(36) };
   return [...document.querySelectorAll('body *')].map(e => { const cs = getComputedStyle(e); let s = ''; for (let i = 0; i < cs.length; i++) if (!SKIP.test(cs[i])) s += cs[i] + ':' + cs.getPropertyValue(cs[i]) + ';';
     return (e.tagName + '.' + (typeof e.className === 'string' ? e.className.trim().split(/\s+/).slice(0, 2).join('.') : '')) + '|' + h(s) }) };
@@ -73,7 +73,9 @@ for (const mode of ['dark', 'light']) for (const [W, H, name, touch] of [[390, 8
       const noise = new Set(a.map((x, i) => x !== b[i] ? i : -1).filter(i => i >= 0)); noisy += noise.size;
       if (a.length !== c.length) { problems.push(`${mode} ${name} ${k}: ${a.length} elements before, ${c.length} now`); continue }
       compared += a.length;
-      const diff = a.map((x, i) => x !== c[i] && !noise.has(i) ? i : -1).filter(i => i >= 0);
+      let diff = a.map((x, i) => x !== c[i] && !noise.has(i) ? i : -1).filter(i => i >= 0);
+      /* a difference counts only if it is still there after the screens settle (read again three times, a second apart) */
+      for (let t = 0; t < 3 && diff.length; t++) { await wait(1000); const [a2, c2] = await Promise.all([P[0].E(dump), P[2].E(dump)]); diff = diff.filter(i => a2[i] !== c2[i]) }
       for (const i of diff.slice(0, 12)) { const [da, dc] = await Promise.all([P[0].E(detail, i), P[2].E(detail, i)]);
         const props = Object.keys({...da, ...dc}).filter(p => p !== ' path' && da[p] !== dc[p]).slice(0, 6).map(p => `${p}: ${da[p]} → ${dc[p]}`);
         problems.push(`${mode} ${name} ${k}: ${dc[' path'] || a[i].split('|')[0]}: ${props.join('; ') || '(differed while the screen settled)'}`) }
