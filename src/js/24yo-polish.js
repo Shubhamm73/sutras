@@ -1,7 +1,7 @@
 /* ---- Polish from the 19 Dec audit ----
    A big number counts up once, the first time its card settles in focus scrolling down (never under reduced motion or
    Calm motion, and it lands at once if the page starts moving). The markets board's tiles come in one after another
-   (30s-polish.css). Both change only text or transform and opacity. */
+   (30q-story.css). Both change only text or transform and opacity. */
 function countBig(el){const b=el.querySelector('.bign b');el._cu=1;if(!b||RM.matches||document.documentElement.classList.contains('cm'))return;
  {const p=byId(el.dataset.id);if(p&&/^(grim|tense)$/.test(toneOf(p)))return}
  const T=b.textContent,m=/^(\D*?)(\d[\d,]*(?:\.\d+)?)(.*)$/.exec(T);if(!m)return;const raw=m[2],v=+raw.replace(/,/g,''),dec=(raw.split('.')[1]||'').length;

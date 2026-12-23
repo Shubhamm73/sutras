@@ -1,7 +1,7 @@
 /* ---------- motion ---------- */
 .draw{stroke-dasharray:1 1;stroke-dashoffset:1}
 .on .draw{animation:draw 1.6s cubic-bezier(.65,0,.25,1) var(--d,0s) forwards}
-.pop{transform-box:fill-box;transform-origin:center;transform:scale(0)}
+.pop{transform-box:fill-box;transform-origin:center;}
 .on .pop{animation:pop .6s cubic-bezier(.3,1.55,.5,1) var(--d,0s) forwards}
 .gy{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0)}
 .on .gy{animation:grow 1s cubic-bezier(.5,0,.15,1) var(--d,0s) forwards}
@@ -85,3 +85,62 @@
 :is(.cur,.dsec.on) .art .adriveR{animation:a-drR 3s ease-in-out 4 alternate forwards}
 :is(.cur,.dsec.on) .art .adriveL{animation:a-drL 3s ease-in-out 4 alternate forwards}
 @keyframes a-glow{from{opacity:.65}to{opacity:1}}@keyframes a-tw{from{opacity:.35}to{opacity:1}}@keyframes a-fl{from{translate:0 0}to{translate:0 -5px}}@keyframes a-bob{from{translate:0 0;rotate:0deg}to{translate:0 2.5px;rotate:.8deg}}@keyframes a-wv{from{translate:0 0}to{translate:-80px 0}}@keyframes a-dr{to{stroke-dashoffset:0}}@keyframes a-sm{from{translate:0 0;opacity:.85}to{translate:0 -8px;opacity:1}}@keyframes a-pump{from{rotate:-7deg}to{rotate:7deg}}@keyframes a-rot{from{rotate:0deg}to{rotate:360deg}}@keyframes a-sig{from{stroke-dashoffset:0}to{stroke-dashoffset:-24}}@keyframes a-dash{to{stroke-dashoffset:-28}}@keyframes a-tk{from{translate:0 0}to{translate:-50% 0}}@keyframes a-beat{0%,100%{scale:1}20%{scale:1.08}40%{scale:.98}}@keyframes a-sway{from{rotate:-4deg}to{rotate:4deg}}@keyframes a-drip{0%{translate:0 -6px;opacity:0}30%{opacity:1}100%{translate:0 40px;opacity:0}}@keyframes a-grow{from{scale:1 .2}to{scale:1 1}}@keyframes a-growy{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}@keyframes a-pop{from{scale:0}to{scale:1}}@keyframes a-wave{from{rotate:-8deg}to{rotate:10deg}}@keyframes a-blink{0%,94%,100%{scale:1 1}96%{scale:1 .1}}@keyframes a-br{from{translate:0 0}to{translate:0 -1.2px}}@keyframes a-wg{from{rotate:-12deg}to{rotate:14deg}}@keyframes a-roll{from{translate:-8px -14px}to{translate:14px 10px}}@keyframes a-drR{from{translate:0 0}to{translate:26px 0}}@keyframes a-drL{from{translate:0 0}to{translate:-26px 0}}
+/* ---------- kinetic headlines: each word moves in once when the card first comes on screen ---------- */
+.kin{display:inline}
+.kw{display:inline-block;white-space:nowrap}
+.post.in .pt .kw,.dp.open .dtop h1 .kw{animation:var(--kn,kw-rise) var(--kd,.5s) var(--ke,ease) calc(var(--i,0) * var(--ks,.04s)) both}
+.k-rise{--kn:kw-rise}.k-blur{--kn:kw-blur}.k-slide{--kn:kw-slide}.k-scale{--kn:kw-scale}.k-drop{--kn:kw-drop}.k-skew{--kn:kw-skew}.k-flip{--kn:kw-flip}
+.k-flip .kw{transform-origin:50% 100%}
+@keyframes kw-rise{from{opacity:0;transform:translateY(.55em)}}
+@keyframes kw-blur{from{opacity:0;transform:scale(1.12)}}
+@keyframes kw-slide{from{opacity:0;transform:translateX(-.7em)}}
+@keyframes kw-scale{from{opacity:0;transform:scale(.55)}}
+@keyframes kw-drop{from{opacity:0;transform:translateY(-.7em)}}
+@keyframes kw-skew{from{opacity:0;transform:translateX(.35em) skewX(-16deg)}}
+@keyframes kw-flip{from{opacity:0;transform:perspective(420px) rotateX(-85deg)}}
+/* a card that slides in while you are scrolling shows its headline straight away: words only move on cards that appear while the page is still, so scrolling stays light */
+.post.kq .pt .kw{animation:none}
+
+/* ---------- item 5: calm motion ---------- */
+/* while a full story is open, the feed behind it holds still. Its pictures play only on the current post (.cur), and
+   opening a story clears .cur, so the one motion left behind it is the shimmer of a picture still being drawn. Pausing
+   only that keeps the restyle on opening small: a rule that reached every element of every picture made the browser
+   restyle the whole feed in the frames that slide the story in (Tap lag) */
+body.pg .feed .mdh[data-a]{animation-play-state:paused}
+/* a light press on every tappable control, so a tap always answers */
+:is(.act,.hb,.prog button,.vzb,.achips button,.bnav button,.side .it,.quiz button,.mact button,.isb button,.box .qgo,.lk){transition:background-color .2s,color .2s,border-color .2s,scale .14s var(--ease)}
+:is(.act,.hb,.prog button,.vzb,.achips button,.bnav button,.side .it,.quiz button:not([disabled]),.mact button,.isb button,.box .qgo):active{scale:.94}
+.lk:active{scale:.985}
+/* reduce motion: everything lands in its final place at once, nothing drifts or loops */
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:1ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+ .bgl i{animation:none!important}
+ .md .fx::before{animation:none!important;opacity:0!important}
+ :is(.act,.hb,.prog button,.vzb,.achips button,.bnav button,.side .it,.quiz button,.mact button,.isb button,.box .qgo,.lk):active{scale:none}
+}
+/* ================= round 2: the page itself scrolls, as on X =================
+   One scroll for the whole page: the browser scrolls it on its own fast path, a phone's address bar tucks away,
+   and the menu (tablet, laptop) and the right column (laptop) stay where they are. */
+html{scrollbar-gutter:stable;overflow-y:auto}
+html,body{height:auto;overscroll-behavior-y:auto}
+body{overflow:visible}
+/* (no scroll box anywhere above the header, menu or right column, or they could not stay put) */
+html.lock{overflow-y:hidden}
+body{min-height:100dvh}
+.device{position:relative;inset:auto;overflow:visible;height:auto;min-height:100dvh;width:auto}
+.bgl{position:fixed}
+.app{position:relative;inset:auto;min-height:100dvh;align-items:flex-start}
+.col{height:auto;min-height:100dvh;overflow:visible;overflow-x:clip}
+.feed{flex:none;overflow:visible;overscroll-behavior:auto}
+.hdr{position:sticky;top:0}
+.feedin{padding-top:0}
+
+.vlp .rail{position:sticky;top:0;height:100dvh;overflow-y:auto;align-self:flex-start}
+.bnav{position:fixed}
+/* the full story covers the middle column and scrolls on its own; the timeline keeps its place underneath */
+.dp{position:fixed;top:0;bottom:0;left:var(--cl,0px);right:auto;width:var(--cw,100vw)}
+.newp{position:fixed;left:calc(var(--cl,0px) + var(--cw,100vw) / 2)}
+.toast{position:fixed;left:calc(var(--cl,0px) + var(--cw,100vw) / 2)}
+/* while a finger or wheel is scrolling, cards ignore the pointer, so no hover colour repaints a picture mid-scroll */
+/* no pointer-events switch while scrolling: changing an inherited property on every card restyled every drawing at the start and end of each scroll */
+.col.dim .feed{transition:none}

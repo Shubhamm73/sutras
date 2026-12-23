@@ -192,14 +192,14 @@ Nothing new goes in a day file for these; they reuse fields already described, s
   an icon over a short word that may take two lines but is never cut. You's tabs sit in a grid of four, two rows, every label whole. For you's filter chips, the briefing's chapters
   and search's "Also searching" chips wrap onto a second line. Only the X-style tab rows of Lessons and Search, which
   follow the swipe between their lists, and a story's part tabs scroll sideways. src/js/24yg-fit.js,
-  src/css/30f-fit.css, src/css/30h-home.css.
+  src/css/30-more.css, src/css/30h-home.css.
 
 - Unread lessons and poems from earlier days stay on For you until read (18 Dec, app only): after today's posts,
   under "Still unread from earlier days", newest day first, each card's time reading "From 17 Dec". News, markets
   and world stories show on For you only on their own day. So write every lesson, verse and poem to read well days
   later: no "today" or "this morning" in it. The app loads the last week of day files at every open, and an older
   day only while one of its lessons or poems is unread on that device (dr_cdone remembers days fully read).
-  src/js/18-what-goes-in-each-list.js (compose, CY), 24yh-carry.js, src/css/30g-carry.css.
+  src/js/18-what-goes-in-each-list.js (compose, CY), 24yh-carry.js, src/css/30-more.css.
 - For you, as the mockup showed it (18 Dec, app only; src/js/24yi-home.js, src/css/30h-home.css):
   filter chips at the top (All, News, Markets, Ideas, Verses & poems, Timeless, Wait, what?; the last only when a
   day has `wow`); The thread, a box after the first of today's news or world cards whose `links` name a lesson of
@@ -233,7 +233,7 @@ Nothing new goes in a day file for these; they reuse fields already described, s
   phone's bottom bar and the tablet and laptop side menu hold the same four, For you, Explore, Listen and You. News,
   Markets, World now, the Lessons shelves, Poems and Past days are reached from Explore on every size, and For you's
   chips filter by kind; the side menu adds only Install app, and the top bar's You button shows on the phone alone.
-- For you draws each card as mockup-flow/ does (his ask, 19 Dec; src/js/24ym-mockup.js, src/css/30m-mockup.css). A
+- For you draws each card as mockup-flow/ does (his ask, 19 Dec; src/js/24ym-mockup.js, src/css/30h-home.css). A
   card never leads with its headline `t` (that is in the story). Under the name, when and `sh` line: a news or world card
   shows the first sentence of `b` and its picture; one news card in three whose first `facts` value is a plain figure
   shows that figure big with its label and `hook`; a markets card with `art.tick` shows its first sentence and the day's
@@ -248,7 +248,7 @@ Nothing new goes in a day file for these; they reuse fields already described, s
   again are cards of their own. The top of For you is one row: play the briefing, the edition's date, how many new
   cards today; no cover list, no verse box and no reading ring on For you. Never two question cards in a row.
 - The top of For you (20 Dec night, his ask: "a whole pile of things, then the post started"; src/js/24yz-top.js,
-  src/css/30w-top.css; feel_check "top of For you"): above the first card sit only the briefing row and the Morning stories
+  src/css/30u-top.css; feel_check "top of For you"): above the first card sit only the briefing row and the Morning stories
   strip (and, after 10 pm, the one-line calm note). The briefing row carries two small buttons: a clock that folds
   "How long have you got?" out under it (it shows the limit, such as "10 min", once one is set) and a filter that folds the
   chips out. Everything else stands between the cards, in fixed places: the day's Wait, what? fact is the first card and a news
@@ -260,12 +260,12 @@ Nothing new goes in a day file for these; they reuse fields already described, s
   questions, your numbers and the map stay there). The first card starts within the first screen at every size.
 - On tablet and laptop the side menu (For you, Explore, Listen, You, and the laptop's Today's outline) stays where it is
   while the feed scrolls, so any place is one tap away from deep in the feed; a menu taller than the screen scrolls inside
-  itself (src/css/30w-top.css).
+  itself (src/css/30u-top.css).
 - A story's page reads in this order: the section line, the headline, the photo, the words (at the chosen reading level,
   then the Expert part and Read the full story), and only then the diagram, the For you line, the figures and the parts.
 - Daily recall never asks about a card already on For you that day (today's posts and the ones back for review), and a
   card's Wander chips never repeat a name.
-- Polish from the 19 Dec audit (app only, no new field; src/js/24yo-polish.js, src/css/30s-polish.css and the files
+- Polish from the 19 Dec audit (app only, no new field; src/js/24yo-polish.js, src/css/30q-story.css and the files
   named): a verse's word takes an `sk` term when it holds the term once the marks sandhi changes are set aside
   (virama, visarga, anusvara, dandas; a voiced last letter, t to d; or the term's stem), and any `sk` term no word
   takes is shown as a word to tap under the meaning, so write each `sk` term in its dictionary form (उद्धरेत्, आत्मन्).
@@ -337,7 +337,7 @@ spoken briefing (section 12). No day field ever depended on it.
 - Reset, which forgets what the app learnt (dr_prof) and the topic settings; Undo puts them back.
 The ⋯ sheet on a post has More like this, Less like this and Turn off this topic. "How long have you got?" above For
 you (No limit, 2, 10 or 20 minutes, for this sitting only) trims the list to what fits by card length and ends with
-"That's your N minutes" and Keep going. src/js/24ye-mix.js, src/css/30e-mix-accounts.css.
+"That's your N minutes" and Keep going. src/js/24ye-mix.js, src/css/30-more.css.
 
 **For you lines: `mine`.** Optional on any card: {area: line}, areas from the chips above, at most 4, each line 20 to
 160 characters on one line, saying what the story means for someone whose life touches that area. The app shows the
@@ -474,7 +474,7 @@ parts that add something the story doesn't already say: at least one of `how`, `
 Every part it carries keeps the limits below. The starter library keeps the whole layer.
 
 **How the app shows it (22 Dec, his item 5: "very weirdly lengthy ... almost same for a post ... No surprise or hook element
-... out-of-context"; src/js/24yq-depth.js `xEndB`, src/css/30z-expert-find.css):** the layer no longer sits between the
+... out-of-context"; src/js/24yq-depth.js `xEndB`, src/css/30z-story-end.css):** the layer no longer sits between the
 story's opening and its picture. It comes at the story's end, before the sources, as one find: one part, chosen for the kind
 of post (a news story leads with what nobody knows yet, markets with the number that matters, a lesson with how we got
 here, a poem with how it works), never the same kind as the last story opened (`dr_xlast`, kept per card in `dr_xk`), under a
@@ -503,7 +503,7 @@ topic"; check_day.py check_xp_all, XP_ALL_FROM):
 
 Every news, markets and world story from 20 Dec also carries `full`: ["Publisher", "https://the exact article"], one
 of the pages in its `s`, never a home or section page; the story's page shows it as "Read the full story".
-check_day.py check_levels_deep (LEVELS_FROM). src/js/24yq-depth.js with src/css/30q-depth.css; san() keeps both.
+check_day.py check_levels_deep (LEVELS_FROM). src/js/24yq-depth.js with src/css/30q-story.css; san() keeps both.
 
 ### 3.13 Photos: `ph` (news from 20 Dec, checked; optional elsewhere)
 
@@ -536,7 +536,7 @@ generator=search, prop=imageinfo, iiprop=url|extmetadata, iiurlwidth=960): its `
 `Artist` and `LicenseShortName` fill `u`, `pg`, `by` and `lic`. The card shows the photo where the drawn picture would
 be (the drawing stays on the story page); the story page shows it under the headline with "Photo: by · lic" linked to
 `pg`. check_day.py check_photos (PHOTO_FROM), --live opens `u` and `pg`; src/js/24yr-photos.js with
-src/css/30r-photos.css; san() keeps it.
+src/css/30q-story.css; san() keeps it.
 
 ### 3.14 Where the facts stand: `tv` (news and world; checked when present; on at least 2 stories a day on 21 Dec only)
 From 22 Dec (`SIGNAL_REAL_FROM`, his yes of 21 Dec, "Loosen all three") no day needs a count of `tv`: give it only where a
@@ -611,7 +611,7 @@ Markdown saves notes, highlights, the kept verse and saved trails as one file. s
 Friends who opened Sutras on 20 Dec saw "For you" with no name or promise, a macroeconomics lesson three times on the
 first screen, fifteen kinds of card and labels only the owner knew, and closed it as "one more app". The owner chose
 all 14 changes with their defaults. Two touch the day file; the rest are app only (src/js/00n-newcomer.js,
-src/js/24zn-newcomer.js, src/css/30x-newcomer.css).
+src/js/24zn-newcomer.js, src/css/30u-top.css).
 Day file:
 - **`en` on every poem (from 22 Dec, `EN_FROM`, checked):** the poem's meaning in one plain English sentence, 8 to 30
   words, no stars or line breaks, ending in `.`, `!` or `?`, never the Roman-script lines again. For you shows it under
@@ -797,12 +797,12 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
   the post's id; never a review, a timeless card from the library or a meme) one quiet line asks "Was this worth your
   time?" with Yes and Not really. The answer stays on the device (`dr_worth`, the topic's `wy` and `wn`) and moves the
   topic's weight a little; the line turns into a thank-you and never comes back for that post. No pop-up, no reminder.
-- **The end of the day (src/js/24zz-day-end.js with src/css/30zz-day-end.css, G13):** the day still ends ("A good place to
+- **The end of the day (src/js/24zz-day-end.js with src/css/30z-story-end.css, G13):** the day still ends ("A good place to
   stop", 12 new posts and up to 3 reviews), and the end gives him something worth going on with: tomorrow's question first;
   "What you learned today", the take-away of up to three posts read today, lessons and ideas first (in place of the single
   "One line to carry"); the end-of-day check as before; and "Go deeper", one idea he hasn't opened that leads on from a post
   he read today (its link's reason as the small line). Nothing there repeats a post from the day's list.
-- **Your path (src/js/24yyy-path.js with src/css/30zx-path.css, G14, his default 3):** one subject followed from the start,
+- **Your path (src/js/24yyy-path.js with src/css/30z-story-end.css, G14, his default 3):** one subject followed from the start,
   one step a day: Money (the default; micro, macro, money, fin), AI (ai, ml, cs) or The mind (psych, pers, philo, grit),
   or Off, under You, Settings (`dr_path`). The steps are that subject's lessons, oldest first; a step is done when read. If
   today's posts hold an unread lesson of the path, it is the step and carries a thin bar ("Your path · Money, Step N of M");
@@ -886,6 +886,12 @@ open. Where a browser has no Wake Lock, nothing happens (no prompt, no hidden vi
   a card are "Related"; after a story's text one line asks "Your take, in one line" and keeps it as his note on the card,
   under You, Notes (24zzzt-take.js); scripts/layout_check.mjs checks one left edge on For you cards and the story page.
   A new style uses these spaces, corners and the press, and repeats no rule that is already there.
+
+The style files, 23 Dec: the 60 files became 18 in the same order (the built page was the same, apart from file names in
+comments), and 691 lines that could never show anywhere were taken out: each had a later rule with the very same selector,
+the same property, at least the same !important and the same or no @media around it, and no value a browser might not
+know. The light twins (tools/light.mjs) came out byte for byte the same, and scripts/style_same.mjs found every element's
+style unchanged on every screen in both modes at phone, tablet and laptop size. A cleanup like it uses the same check.
 
 
 ## 4. Fields by kind

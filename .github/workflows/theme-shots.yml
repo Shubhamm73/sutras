@@ -4,7 +4,7 @@ name: Theme shots
 on:
   push:
     branches: ['claude/**']
-    paths: ['index.html', 'scripts/theme_shots.mjs', '.github/workflows/theme-shots.yml']
+    paths: ['index.html', 'scripts/theme_shots.mjs', 'scripts/style_same.mjs', '.github/workflows/theme-shots.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -35,6 +35,12 @@ jobs:
       - name: Theme shots
         if: (env.PART == ',all,' || contains(env.PART, ',theme,'))
         run: node scripts/theme_shots.mjs --out theme-shots
+      - name: Nothing on screen changed (a push whose message says [same])
+        # a cleanup that must change nothing (the style files, 23 Dec) is compared, element by element, with main's page
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[same]')
+        run: |
+          git fetch -q --depth=1 origin main && git show FETCH_HEAD:index.html > /tmp/base.html
+          node scripts/style_same.mjs /tmp/base.html
       - name: Put the shots on this work branch (never on main)
         if: always() && startsWith(github.ref, 'refs/heads/claude/') && (env.PART == ',all,' || contains(env.PART, ',theme,'))
         run: |
