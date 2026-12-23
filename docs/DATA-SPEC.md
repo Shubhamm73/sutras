@@ -1402,7 +1402,7 @@ When a story from the last 14 days has real news, the new card says so with `fu`
    A failure shows as a failed run, which GitHub emails to the repo owner.
 5. Right after, the "Make the spoken briefing" Action runs `scripts/make_briefing.py DATE`: it reads the day's
    `listen` script (section 12) aloud with Gemini text-to-speech (key only in the repo secret GEMINI_API_KEY,
-   never printed or shipped to the site) and commits `data/audio/brief-DATE.mp3` (mono MP3, about 1.5 MB) and `brief-DATE.json` (its chapters with start and end times). Only the last 7 MP3s are kept.
+   never printed or shipped to the site) and commits `data/audio/brief-DATE.mp3` (mono MP3, about 1.5 MB) and `brief-DATE.json` (its chapters with start and end times). Only the last 7 MP3s are kept. The app saves the day's MP3 on the device under its `size` (`?v=SIZE`), so a briefing remade the same day is fetched again and never played from the morning's copy.
    If the briefing fails, the day is still published and the app simply shows no briefing card that day.
 
 6. **The quality gate (from 19 Dec, QUALITY-RULES 12).** In the push, rehearsal and pull request workflows, after the
