@@ -191,11 +191,14 @@ for (const c of cases) {
       await page.waitForSelector('.dp.open', {timeout: 4000}).catch(() => {});
       await wait(900);
       const d = await page.evaluate(() => { const a = document.querySelector('.dp.open'), c = document.querySelector('.col'); if (!a) return null; const x = a.getBoundingClientRect(), y = c.getBoundingClientRect(); return {dl: x.left, dw: x.width, cl: y.left, cw: y.width}; });
-      /* one left edge on the story page too: the headline, the first paragraph, each part's subhead and the take box start
-         where the headline starts (G39, 23 Dec) */
+      /* one left edge on the story page too: the headline, the first paragraph, each part's subhead and the words in the take
+         box line up with the headline; the take box, like the expert box, may reach past the text on wider screens, so either
+         its edge or its words start there (G39, 23 Dec) */
       const al = await page.evaluate(() => { const a = document.querySelector('.dp.open'); if (!a) return []; const h = a.querySelector('.dtop h1, h1'); if (!h) return [];
         const L = h.getBoundingClientRect().left, out = [];
-        for (const [what, el] of [['first paragraph', a.querySelector('.dtop > p, .dbody .dtop p')], ['a part subhead', a.querySelector('.dsec h4')], ['the take box', a.querySelector('.mytk')]]) {
+        { const bx = a.querySelector('.mytk'), w = a.querySelector('.mytk label, .mytk small');
+          if (bx && w) { const l1 = bx.getBoundingClientRect().left, l2 = w.getBoundingClientRect().left; if (Math.abs(l1 - L) > 1 && Math.abs(l2 - L) > 1) out.push(`on the story page the take box starts at ${Math.round(l1)} and its words at ${Math.round(l2)}, the headline at ${Math.round(L)}`); } }
+        for (const [what, el] of [['first paragraph', a.querySelector('.dtop > p, .dbody .dtop p')], ['a part subhead', a.querySelector('.dsec h4')]]) {
           if (!el) continue; const r = el.getBoundingClientRect(); if (r.width < 1) continue; if (Math.abs(r.left - L) > 1) out.push(`on the story page ${what} starts at ${Math.round(r.left)}, the headline at ${Math.round(L)}`); }
         return out; });
       for (const x of al) bad(x);
