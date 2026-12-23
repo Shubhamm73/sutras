@@ -50,7 +50,7 @@ const mkLooksOf=p=>{
  if(mkStepsArr(p).length>=2)s.push('steps');
  if(p._k=='poems'||(p.tp=='veda'&&p.vr&&(p.vr.dv||[]).length)||mkQt(p)||(Array.isArray(p.said)&&p.said.length))s.push('quote');
  /* a sad number (a grim story's toll) is never the card's big, counting figure (22 Dec, G20) */
- if(toneOf(p)!='grim'&&(HM.big.has(p.id)||(p.tp!='veda'&&p._k!='poems'&&(p.facts||[]).length&&figLike(p.facts[0][1]))))s.push('num');
+ if(toneOf(p)!='grim'&&(HM.big.has(p.id)||(p.tp!='veda'&&p._k!='poems'&&(p.facts||[]).length&&figLike(p.facts[0][1],p.facts[0][0]))))s.push('num');
  if(qDataOf(p))s.push('q');
  s.push('pic');
  return [...new Set(s)]};
@@ -90,7 +90,7 @@ function mkBody(p,lk){const fig=`<div class="mdh${p.hero?' hero':''}" data-a="1"
  if(lk=='ba'){const ba=mkBaOf(p);if(ba)return `<p class="pl mkh">${mkLead(p)}</p><div class="mkba"><div class="b"><b>${esc(ba.b[0])}</b><span>${esc(ba.b[1])}</span></div><div class="a"><b>${esc(ba.a[0])}</b><span>${esc(ba.a[1])}</span></div></div>`}
  if(lk=='steps'){const st=mkStepsArr(p);if(st.length>=2)return `<p class="pl mkh">${mkLead(p)}</p><ol class="mkst">${st.map((x,i)=>`<li><i>${i+1}</i><span>${esc(x.replace(/\*/g,''))}</span></li>`).join('')}</ol>`}
  if(lk=='board'&&p._k=='markets'&&p.art&&(p.art.tick||[]).length)return `<p class="pl">${mkLead(p)}</p><div class="mktick">${p.art.tick.slice(0,4).map(([n,v])=>`<div><small>${esc(n)}</small><b class="${mkTone(v)}">${esc(v)}</b></div>`).join('')}</div>`;
- if(lk=='num'&&(p.facts||[])[0]&&figLike(p.facts[0][1])){const cap=p.big||p.facts[0][0];return `<div class="bign"><b>${esc(p.facts[0][1])}</b><span>${esc(cap)}</span></div>${mkSame(cap,p.hook)?'':`<p class="pl mkh">${mkLead(p)}</p>`}`}
+ if(lk=='num'&&(p.facts||[])[0]&&figLike(p.facts[0][1],p.facts[0][0])){const cap=p.big||p.facts[0][0];return `<div class="bign"><b>${esc(p.facts[0][1])}</b><span>${esc(cap)}</span></div>${mkSame(cap,p.hook)?'':`<p class="pl mkh">${mkLead(p)}</p>`}`}
  return `<p class="pl">${mkLead(p)}</p>${fig}`}
 function mkWander(p){const I=wItems(p).slice(0,3);if(!I.length)return '';
  return `<div class="wan" role="group" aria-label="Wander from here"><span class="wlb">${ic('wander')}<span>Wander</span></span>${I.map(n=>`<button class="wch" data-wk="${esc(n.k)}" style="${vars(wTop(n))}"><span>${esc(wLabel(n))}</span></button>`).join('')}</div>`}

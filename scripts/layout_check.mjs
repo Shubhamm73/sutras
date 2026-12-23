@@ -83,12 +83,23 @@ const measure = () => {
       if (el.scrollWidth > el.clientWidth + 1 && (cs.textOverflow === 'ellipsis' || cs.whiteSpace.startsWith('nowrap'))) cut.push(`"${el.textContent.trim().slice(0, 30)}" is cut to one line`);
     }
   }
+  /* one left edge on every card of For you (his first item of 21 Dec, alignment; 23 Dec: the saffron Read pill sat 6px left of
+     the text above it): the grey line, the hook and the first button of the button row start at the same x */
+  const align = [];
+  for (const card of document.querySelectorAll('.feedin > article.post.mkc')) {
+    const mEl = card.querySelector('.ph1.mkm'), meta = vis(mEl); if (!meta) continue;
+    /* only the hook that sits beside the grey line; a question inside its own box is meant to be inset */
+    const pl = vis([...mEl.parentElement.children].find(e => e.matches('.pl'))), row = card.querySelector('.acts.mka');
+    const first = row ? [...row.children].map(vis).find(Boolean) : null;
+    for (const [what, r] of [['hook', pl], ['first button', first]]) if (r && Math.abs(r.l - meta.l) > 1)
+      align.push(`the ${what} of "${(card.querySelector('.pl') || card).textContent.trim().slice(0, 30)}" starts at ${Math.round(r.l)}, the card's text at ${Math.round(meta.l)}`);
+  }
   /* every menu button keeps a full tap size, however short the window (a squeezed menu was part of his 21 Dec report) */
   const short = side ? [...side.querySelectorAll('.it')].filter(b => b.offsetWidth > 0 && b.getBoundingClientRect().height < 40).length : 0;
   const named = side ? [...side.querySelectorAll('.it span')].filter(s => s.offsetWidth > 0 && getComputedStyle(s).opacity !== '0').length : 0;
   const app = document.querySelector('.app'), ar = app ? app.getBoundingClientRect() : {left: 0, right: de.clientWidth};
   return {v: de.dataset.v, cw: de.clientWidth, al: ar.left, ar: ar.right, aw: ar.right - ar.left, over: Math.max(de.scrollWidth, document.body.scrollWidth) - de.clientWidth,
-    side: vis(side), col: vis(col), rail: vis(rail), cut, short, named, tout: !!vis(side && side.querySelector('.tout')),
+    side: vis(side), col: vis(col), rail: vis(rail), cut, align, short, named, tout: !!vis(side && side.querySelector('.tout')),
     note: !!vis(document.querySelector('.vwfix')), bnav: !!vis(document.querySelector('.bnav')), scale: visualViewport ? visualViewport.scale : 1};
 };
 
@@ -148,6 +159,7 @@ for (const c of cases) {
   if (c.expect === 'ph' && !m.bnav) bad('the bottom menu is missing');
   if (c.note && !m.note) bad('the note about Chrome\'s Desktop site did not show');
   if (!c.note && m.note) bad('the Desktop site note showed on a page that fits');
+  for (const x of m.align.slice(0, 4)) bad(x);
   if (c.maxLoads && o.loads() > c.maxLoads) bad(`the page loaded ${o.loads()} times (at most ${c.maxLoads})`);
   if (c.expect !== 'ph') {
     const p = planFor(c.expect, c.W);
