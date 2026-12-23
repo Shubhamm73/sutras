@@ -1,0 +1,1158 @@
+{
+ "about": "The roster of poets, shayars and philosophers for the daily edition (Shubham, 23 Dec 2026). his: true marks the writers he named, none of whom may ever be dropped; the others are under-recognised writers who deserve the room. Who comes next: python3 scripts/check_day.py --writers. Rules: DAILY-EDITION.md \"Writers\" and docs/DATA-SPEC.md 5.5. lines pd = real lines may be printed within what `may` says; own = nothing of theirs may be printed or spoken, only their life and idea in our words with lines of our own. `start` is a place to begin, not a text to copy: open both pages and check the words and the name.",
+ "writers": [
+  {
+   "id": "ghalib",
+   "n": "Mirza Ghalib",
+   "years": "1797–1869",
+   "died": 1869,
+   "tr": "Urdu",
+   "lang": "ur",
+   "his": true,
+   "slot": [
+    "poem"
+   ],
+   "lines": "pd",
+   "idea": "The Delhi aristocrat who doubted everything, himself first, and made wit out of the largest questions: why there is something at all, and why a wish granted never feels like enough.",
+   "may": "Any of his Urdu verse. Check it is truly his: many couplets online carry his name wrongly.",
+   "al": [
+    "Ghalib"
+   ],
+   "start": [
+    {
+     "first": "Na tha kuchh to Khuda tha",
+     "from": "Divan-e-Ghalib, ghazal 32",
+     "read": [
+      "https://franpritchett.com/00ghalib/032/32_01.html",
+      "https://www.rekhta.org/ghazals/na-thaa-kuchh-to-khudaa-thaa-kuchh-na-hotaa-to-khudaa-hotaa-mirza-ghalib-ghazals"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rahim",
+   "n": "Rahim",
+   "years": "1556–1627",
+   "died": 1627,
+   "tr": "Hindi",
+   "lang": "hi",
+   "his": true,
+   "slot": [
+    "poem"
+   ],
+   "lines": "pd",
+   "idea": "Akbar’s general and minister, who knew both power and its loss, and wrote two-line dohas on tact, friendship and keeping your dignity when fortune turns.",
+   "may": "Any of his dohas.",
+   "al": [
+    "Abdul Rahim Khan-i-Khanan",
+    "Abdur Rahim Khan-e-Khana"
+   ],
+   "start": [
+    {
+     "first": "Rahiman dekhi baden ko",
+     "from": "Dohas",
+     "read": [
+      "https://bharatdiscovery.org/india/रहीम_के_दोहे",
+      "https://www.successcds.net/hindi/class6/summary/rahim-ke-dohe-chapter-5"
+     ]
+    },
+    {
+     "first": "Rahiman dhaaga prem ka",
+     "from": "Dohas",
+     "read": [
+      "https://bharatdiscovery.org/india/रहीम_के_दोहे",
+      "https://www.cs.colostate.edu/~malaiya/rahim.html"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "whitman",
+   "n": "Walt Whitman",
+   "years": "1819–1892",
+   "died": 1892,
+   "tr": "English",
+   "lang": "en",
+   "his": true,
+   "slot": [
+    "poem"
+   ],
+   "lines": "pd",
+   "idea": "The American who walked out of rhyme and metre and spoke as one person holding everyone: every body, every job and every contradiction belongs.",
+   "may": "Leaves of Grass (1855 to 1892).",
+   "start": [
+    {
+     "first": "Do I contradict myself?",
+     "from": "Song of Myself, section 51",
+     "read": [
+      "https://whitmanweb.iwp.uiowa.edu/song-myself/languages/english/section-51",
+      "https://rpo.library.utoronto.ca/poems/song-myself"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "khayyam",
+   "n": "Omar Khayyam",
+   "years": "1048–1131",
+   "died": 1131,
+   "tr": "Persian",
+   "lang": "fa",
+   "his": true,
+   "slot": [
+    "poem"
+   ],
+   "lines": "pd",
+   "idea": "An astronomer and mathematician who measured the year, then used four lines at a time to say that nobody knows what comes after, so be awake to today.",
+   "may": "Edward FitzGerald’s English (1859 to 1879), named as a free version, or our own translation. Many quatrains under his name are doubtful: say “attributed to”.",
+   "start": [
+    {
+     "first": "The Moving Finger writes",
+     "from": "Rubaiyat, tr. Edward FitzGerald, 1859",
+     "read": [
+      "https://rpo.library.utoronto.ca/content/rubaiyat-omar-khayyam-0",
+      "https://www.gutenberg.org/ebooks/246"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jaun-elia",
+   "n": "Jaun Elia",
+   "years": "1931–2002",
+   "died": 2002,
+   "tr": "Urdu",
+   "lang": "ur",
+   "his": true,
+   "slot": [
+    "poem"
+   ],
+   "lines": "own",
+   "idea": "Amroha’s brilliant, untidy exile in Karachi, who dropped the polite mask of the ghazal and said plainly that he had wasted himself, that love runs out, and that cleverness does not help.",
+   "may": "No line of his may be printed or spoken: his poems came out after 1928. Tell the life and the idea in our own words, with lines of our own.",
+   "al": [
+    "John Elia"
+   ]
+  },
+  {
+   "id": "nirala",
+   "n": "Suryakant Tripathi Nirala",
+   "years": "1899–1961",
+   "died": 1961,
+   "tr": "Hindi",
+   "lang": "hi",
+   "his": true,
+   "slot": [
+    "poem"
+   ],
+   "lines": "own",
+   "idea": "He buried most of his family young, lived poor and never bent: he broke Hindi verse free of fixed metre and turned pity into anger at what makes people poor.",
+   "may": "No line of his is printed unless a page read today proves it came out before 1929; the books people know are later. Tell the life and the idea in our own words, with lines of our own.",
+   "al": [
+    "Nirala"
+   ]
+  },
+  {
+   "id": "keats",
+   "n": "John Keats",
+   "years": "1795–1821",
+   "died": 1821,
+   "tr": "English",
+   "lang": "en",
+   "his": true,
+   "slot": [
+    "poem"
+   ],
+   "lines": "pd",
+   "idea": "Dead at 25, he trusted the senses and praised the strength to stay in doubt without grabbing at an answer.",
+   "may": "Any of his poems and letters.",
+   "start": [
+    {
+     "first": "A thing of beauty is a joy for ever",
+     "from": "Endymion, 1818",
+     "read": [
+      "https://www.poetryfoundation.org/poems-and-poets/poems/detail/44469",
+      "https://poets.org/anthology/thing-beauty"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rumi",
+   "n": "Rumi",
+   "years": "1207–1273",
+   "died": 1273,
+   "tr": "Persian",
+   "lang": "fa",
+   "his": true,
+   "slot": [
+    "poem",
+    "wis"
+   ],
+   "lines": "pd",
+   "idea": "A respected scholar of Konya whose friendship with Shams undid him; after that, longing itself became his teacher, and losing the self the point of love.",
+   "may": "R. A. Nicholson’s translations of 1898 and 1926 or E. H. Whinfield’s of 1887, or our own. Never the free modern versions (Coleman Barks and others): they are under copyright and often far from the Persian.",
+   "al": [
+    "Jalal al-Din Rumi",
+    "Jalaluddin Rumi"
+   ],
+   "start": [
+    {
+     "first": "Listen to the reed how it tells a tale",
+     "from": "Masnavi, book 1, tr. R. A. Nicholson, 1926",
+     "read": [
+      "https://dar-al-masnavi.org/n-I-0001.html",
+      "https://gutenberg.org/files/61724/61724-h/61724-h.htm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iqbal",
+   "n": "Allama Iqbal",
+   "years": "1877–1938",
+   "died": 1938,
+   "tr": "Urdu",
+   "lang": "ur",
+   "his": true,
+   "slot": [
+    "poem"
+   ],
+   "lines": "pd",
+   "idea": "Philosopher and poet of khudi, the self made strong: do not wait for fate, he says, become someone fate has to consult.",
+   "may": "Bang-e-Dara (1924), Asrar-e-Khudi (1915), Payam-e-Mashriq (1923) and Zabur-e-Ajam (1927). Not Bal-e-Jibril (1935) or Zarb-e-Kalim (1936), where “Khudi ko kar buland” and “Sitaron se aage” come from.",
+   "al": [
+    "Muhammad Iqbal"
+   ],
+   "start": [
+    {
+     "first": "Hazaron saal nargis apni be-noori pe roti hai",
+     "from": "Tulu-e-Islam, in Bang-e-Dara, 1924",
+     "read": [
+      "https://www.punjnud.com/?p=141910",
+      "https://en.wikipedia.org/wiki/Bang-e-Dara"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dinkar",
+   "n": "Ramdhari Singh Dinkar",
+   "years": "1908–1974",
+   "died": 1974,
+   "tr": "Hindi",
+   "lang": "hi",
+   "his": true,
+   "slot": [
+    "poem"
+   ],
+   "lines": "own",
+   "idea": "The voice of power joined to conscience: his Karna shows what a life costs when worth is judged by birth, and that staying neutral in the face of wrong is also a choice.",
+   "may": "No line of his may be printed or spoken: his poems came out after 1928. Tell the life and the idea in our own words, with lines of our own.",
+   "al": [
+    "Dinkar"
+   ]
+  },
+  {
+   "id": "shakespeare",
+   "n": "William Shakespeare",
+   "years": "1564–1616",
+   "died": 1616,
+   "tr": "English",
+   "lang": "en",
+   "his": true,
+   "slot": [
+    "poem",
+    "wis"
+   ],
+   "lines": "pd",
+   "idea": "He gave every side its best speech, the murderer’s and the fool’s, so we recognise ourselves in people we would never want to be.",
+   "may": "Any of the plays and sonnets.",
+   "start": [
+    {
+     "first": "Sweet are the uses of adversity",
+     "from": "As You Like It, act 2, scene 1",
+     "read": [
+      "https://www.folger.edu/explore/shakespeares-works/as-you-like-it/read/2/1",
+      "https://shakespeare.mit.edu/asyoulikeit/asyoulikeit.2.1.html"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "baudelaire",
+   "n": "Charles Baudelaire",
+   "years": "1821–1867",
+   "died": 1867,
+   "tr": "French",
+   "lang": "fr",
+   "his": true,
+   "slot": [
+    "poem"
+   ],
+   "lines": "pd",
+   "idea": "He walked Paris looking for beauty where nobody expected it, in smoke, boredom and decay, and named the pull between what we dream of and what we slump into.",
+   "may": "Our own translation from the French (Les Fleurs du mal, 1857 and 1861), or an English one from before 1929 (F. P. Sturm, 1906; Arthur Symons).",
+   "start": [
+    {
+     "first": "Exilé sur le sol au milieu des huées",
+     "from": "L’Albatros, Les Fleurs du mal, 1861; translate it ourselves",
+     "read": [
+      "https://www.lieder.net/lieder/get_text.html?TextId=21207",
+      "https://fr.vikidia.org/wiki/L%27Albatros"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir",
+   "n": "Mir Taqi Mir",
+   "years": "1723–1810",
+   "died": 1810,
+   "tr": "Urdu",
+   "lang": "ur",
+   "his": true,
+   "slot": [
+    "poem"
+   ],
+   "lines": "pd",
+   "idea": "Poor, proud and homeless as Delhi fell apart around him, he treated grief as a way of seeing clearly and said it in the plainest words Urdu has.",
+   "may": "Any of his Urdu verse. “Patta patta” is already in the app.",
+   "al": [
+    "Meer Taqi Meer"
+   ],
+   "start": [
+    {
+     "first": "Hasti apni habab ki si hai",
+     "from": "Ghazal",
+     "read": [
+      "https://rekhta.org/ghazals/hastii-apnii-habaab-kii-sii-hai-mir-taqi-mir-ghazals",
+      "https://www.poemhunter.com/i/ebooks/pdf/mir_taqi_mir_2012_4.pdf"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bachchan",
+   "n": "Harivansh Rai Bachchan",
+   "years": "1907–2003",
+   "died": 2003,
+   "tr": "Hindi",
+   "lang": "hi",
+   "his": true,
+   "slot": [
+    "poem"
+   ],
+   "lines": "own",
+   "idea": "He made a tavern stand for the whole of life: everyone may enter, the cup is short, so drink it fully awake.",
+   "may": "No line of his may be printed or spoken: his poems came out after 1928. Tell the life and the idea in our own words, with lines of our own. (Madhushala is from 1935.)",
+   "al": [
+    "Harivanshrai Bachchan"
+   ]
+  },
+  {
+   "id": "blake",
+   "n": "William Blake",
+   "years": "1757–1827",
+   "died": 1827,
+   "tr": "English",
+   "lang": "en",
+   "his": true,
+   "slot": [
+    "poem",
+    "wis"
+   ],
+   "lines": "pd",
+   "idea": "Engraver, rebel and seer of visions, who held that innocence and experience, heaven and hell, need each other, and that imagination sees more than measurement.",
+   "may": "Any of his poems and The Marriage of Heaven and Hell.",
+   "start": [
+    {
+     "first": "To see a World in a Grain of Sand",
+     "from": "Auguries of Innocence, written about 1803, printed 1863",
+     "read": [
+      "https://poets.org/poem/auguries-innocence",
+      "https://www.siue.edu/~jvoller/Common/AnimalTales/blake_auguries_of_innocence.pdf"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hafez",
+   "n": "Hafez",
+   "years": "1325–1390",
+   "died": 1390,
+   "tr": "Persian",
+   "lang": "fa",
+   "his": true,
+   "slot": [
+    "poem"
+   ],
+   "lines": "pd",
+   "idea": "Shiraz’s laughing poet, who hid prayer inside wine songs and used the tavern to embarrass the pious fraud next door.",
+   "may": "Gertrude Bell’s translation of 1897, or our own from the Persian. Most “Hafiz” lines shared online are modern inventions (Daniel Ladinsky): never print one.",
+   "al": [
+    "Hafiz"
+   ],
+   "start": [
+    {
+     "first": "From the garden of Heaven a western breeze",
+     "from": "Poem VII, tr. Gertrude Bell, 1897",
+     "read": [
+      "https://gutenberg.org/files/74883/74883-h/74883-h.htm",
+      "https://archive.org/details/poemsfromdivanof00hafiiala"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dard",
+   "n": "Khwaja Mir Dard",
+   "years": "1721–1785",
+   "died": 1785,
+   "tr": "Urdu",
+   "lang": "ur",
+   "his": true,
+   "slot": [
+    "poem"
+   ],
+   "lines": "pd",
+   "idea": "A Sufi who stayed in Delhi when invasion drove the other poets out, and found the one thing large enough to hold God: a human heart.",
+   "may": "Any Urdu verse of theirs (they died before 1929).",
+   "al": [
+    "Khwaja Meer Dard"
+   ],
+   "start": [
+    {
+     "first": "Arz-o-sama kahan teri wusat ko pa sake",
+     "from": "Ghazal",
+     "read": [
+      "https://rekhta.org/couplets/arz-o-samaa-kahaan-tirii-vusat-ko-paa-sake-khwaja-meer-dard-couplets-1",
+      "https://cs.colostate.edu/~malaiya/dard.html"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tulsidas",
+   "n": "Tulsidas",
+   "years": "1511–1623",
+   "died": 1623,
+   "tr": "Hindi",
+   "lang": "hi",
+   "his": true,
+   "slot": [
+    "poem"
+   ],
+   "lines": "pd",
+   "idea": "The devoted storyteller who carried the Ramayana out of Sanskrit into the speech of the village, and packed everyday ethics into single lines.",
+   "may": "Ramcharitmanas, Dohavali, Kavitavali and Vinay Patrika. Give the book and the number: several dohas passed around as his are in none of them.",
+   "al": [
+    "Tulsi Das",
+    "Goswami Tulsidas"
+   ],
+   "start": [
+    {
+     "first": "Parhit saris dharam nahin bhai",
+     "from": "Ramcharitmanas, Uttarkand 41",
+     "read": [
+      "https://www.sanskritdocuments.org/doc_giitaa/purajanagItARamacharitamanas.html",
+      "https://ramcharitmanas.vidhyamitra.com/uttara-kand/90/"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eliot",
+   "n": "T. S. Eliot",
+   "years": "1888–1965",
+   "died": 1965,
+   "tr": "English",
+   "lang": "en",
+   "his": true,
+   "slot": [
+    "poem"
+   ],
+   "lines": "pd",
+   "idea": "The neat banker who heard a civilisation in pieces: people measuring out small lives, afraid to ask the one question that matters.",
+   "may": "Prufrock (1917), Poems (1920), The Waste Land (1922) and The Hollow Men (1925). Not Four Quartets (1936 to 1942) or anything later.",
+   "al": [
+    "T.S. Eliot"
+   ],
+   "start": [
+    {
+     "first": "For I have known them all already, known them all",
+     "from": "The Love Song of J. Alfred Prufrock, 1917",
+     "read": [
+      "https://rpo.library.utoronto.ca/content/love-song-j-alfred-prufrock",
+      "https://gutenberg.org/cache/epub/1459/pg1459-images.html"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tagore",
+   "n": "Rabindranath Tagore",
+   "years": "1861–1941",
+   "died": 1941,
+   "tr": "Bengali",
+   "lang": "bn",
+   "his": true,
+   "slot": [
+    "poem",
+    "wis"
+   ],
+   "lines": "pd",
+   "idea": "Poet, painter, composer and founder of a university, who distrusted narrow nationalism and heard one life running through trees, people and prayer.",
+   "may": "Gitanjali (1912), The Gardener (1913), Stray Birds (1916) and Fireflies (1928) in his own English, or our own translation of Bengali printed before 1929.",
+   "al": [
+    "Tagore"
+   ],
+   "start": [
+    {
+     "first": "Where the mind is without fear and the head is held high",
+     "from": "Gitanjali 35, 1912",
+     "read": [
+      "https://poets.org/poem/gitanjali-35-0",
+      "https://rpo.library.utoronto.ca/poems/gitanjali-35"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kabir",
+   "n": "Kabir",
+   "years": "15th century",
+   "died": 1518,
+   "tr": "Hindi",
+   "lang": "hi",
+   "his": true,
+   "slot": [
+    "poem"
+   ],
+   "lines": "pd",
+   "idea": "A weaver of Banaras who made fun of priest and mullah alike and sent everyone back to the one place they had not looked: inside.",
+   "may": "Dohas and pads in the old collections (Kabir Granthavali, Bijak, Adi Granth), or Tagore’s English of 1915. Say “sung as Kabir’s” where the collections do not have it.",
+   "al": [
+    "Kabir Das",
+    "Sant Kabir"
+   ],
+   "start": [
+    {
+     "first": "Kasturi kundali basai",
+     "from": "Kabir Granthavali, sakhi",
+     "read": [
+      "https://bharatdiscovery.org/india/कबीर_के_दोहे",
+      "https://www.successcds.net/class10/hindi/important-questions/sparsh-saakhi-chapter-1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nietzsche",
+   "n": "Friedrich Nietzsche",
+   "years": "1844–1900",
+   "died": 1900,
+   "tr": "German",
+   "lang": "de",
+   "his": true,
+   "slot": [
+    "wis",
+    "poem"
+   ],
+   "lines": "pd",
+   "idea": "A sick, solitary walker in the Alps who asked what we would live for if nobody handed us our values, and answered: outgrow yourself, and love what happens to you.",
+   "may": "The Oscar Levy edition (1909 to 1913: Thomas Common, Anthony Ludovici and others), or our own translation. Not Kaufmann or Hollingdale.",
+   "start": [
+    {
+     "first": "What is great in man is that he is a bridge and not a goal",
+     "from": "Thus Spake Zarathustra, prologue 4, tr. Thomas Common, 1909",
+     "read": [
+      "https://standardebooks.org/ebooks/friedrich-nietzsche/thus-spake-zarathustra/thomas-common/text/prologue",
+      "https://gutenberg.org/files/1998/1998-h/1998-h.htm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dostoevsky",
+   "n": "Fyodor Dostoevsky",
+   "years": "1821–1881",
+   "died": 1881,
+   "tr": "Russian",
+   "lang": "ru",
+   "his": true,
+   "slot": [
+    "wis"
+   ],
+   "lines": "pd",
+   "idea": "He stood before a firing squad, was spared, and spent four years in a prison camp; his novels ask what a free person does with guilt, doubt and pain.",
+   "may": "Constance Garnett’s translations (1912 to 1920), or our own.",
+   "al": [
+    "Fyodor Dostoyevsky"
+   ]
+  },
+  {
+   "id": "kafka",
+   "n": "Franz Kafka",
+   "years": "1883–1924",
+   "died": 1924,
+   "tr": "German",
+   "lang": "de",
+   "his": true,
+   "slot": [
+    "wis"
+   ],
+   "lines": "pd",
+   "idea": "An insurance official in Prague who asked for his papers to be burned; he wrote the nightmare of being judged by a system that never tells you the charge.",
+   "may": "Our own translation of work printed in German before 1929 (The Metamorphosis 1915, The Trial 1925, The Castle 1926). English translations are from 1930 and later: do not quote them."
+  },
+  {
+   "id": "gibran",
+   "n": "Kahlil Gibran",
+   "years": "1883–1931",
+   "died": 1931,
+   "tr": "Arabic and English",
+   "lang": "en",
+   "his": true,
+   "slot": [
+    "wis",
+    "poem"
+   ],
+   "lines": "pd",
+   "idea": "A painter from the Lebanese mountains writing in New York, who put love, work and sorrow into short sentences people read aloud at weddings and funerals.",
+   "may": "The Madman (1918), The Forerunner (1920), The Prophet (1923), Sand and Foam (1926) and Jesus the Son of Man (1928).",
+   "al": [
+    "Khalil Gibran"
+   ]
+  },
+  {
+   "id": "dunbar",
+   "n": "Paul Laurence Dunbar",
+   "years": "1872–1906",
+   "died": 1906,
+   "tr": "English",
+   "lang": "en",
+   "his": false,
+   "slot": [
+    "poem"
+   ],
+   "lines": "pd",
+   "idea": "The son of people who had been enslaved, he ran a lift in Ohio while writing; readers wanted his cheerful dialect verse, and in plain English he told them what the smile was hiding.",
+   "may": "Any of his poems.",
+   "start": [
+    {
+     "first": "We wear the mask that grins and lies",
+     "from": "Majors and Minors, 1895",
+     "read": [
+      "https://rpo.library.utoronto.ca/content/we-wear-mask",
+      "https://etc.usf.edu/lit2go/187/lyrics-of-lowly-life/3819/we-wear-the-mask/"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nazeer",
+   "n": "Nazeer Akbarabadi",
+   "years": "1735–1830",
+   "died": 1830,
+   "tr": "Urdu",
+   "lang": "ur",
+   "his": false,
+   "slot": [
+    "poem"
+   ],
+   "lines": "pd",
+   "idea": "Agra’s poet of the street, who wrote about bread, kites, fairs and melons when critics thought that beneath poetry, and reminded the rich trader that everything stays behind.",
+   "may": "Any Urdu verse of theirs (they died before 1929).",
+   "al": [
+    "Nazir Akbarabadi"
+   ],
+   "start": [
+    {
+     "first": "Tuk hirs-o-hawa ko chhod miyan",
+     "from": "Banjara-nama",
+     "read": [
+      "https://rekhta.org/nazms/banjaara-naama-tuk-hirs-o-havaa-ko-chhod-miyaan-mat-des-bides-phire-maaraa-nazeer-akbarabadi-nazms",
+      "https://en.wikipedia.org/wiki/Banjaranama"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lal-ded",
+   "n": "Lal Ded",
+   "years": "14th century",
+   "died": 1392,
+   "tr": "Kashmiri",
+   "lang": "ks",
+   "his": false,
+   "slot": [
+    "poem"
+   ],
+   "lines": "pd",
+   "idea": "She walked out of a cruel marriage and across Kashmir, speaking four-line vakhs that Hindus and Muslims both still keep.",
+   "may": "George Grierson and Lionel Barnett’s Lalla-Vakyani (1920), or our own translation.",
+   "al": [
+    "Lalleshwari",
+    "Lalla"
+   ]
+  },
+  {
+   "id": "savitribai",
+   "n": "Savitribai Phule",
+   "years": "1831–1897",
+   "died": 1897,
+   "tr": "Marathi",
+   "lang": "mr",
+   "his": false,
+   "slot": [
+    "poem",
+    "wis"
+   ],
+   "lines": "pd",
+   "idea": "She opened schools for girls in Pune while people threw mud at her on the way to class, and wrote poems telling the poorest to get up and learn.",
+   "may": "Kavya Phule (1854) and Bavan Kashi Subodh Ratnakar (1892), in our own translation."
+  },
+  {
+   "id": "john-clare",
+   "n": "John Clare",
+   "years": "1793–1864",
+   "died": 1864,
+   "tr": "English",
+   "lang": "en",
+   "his": false,
+   "slot": [
+    "poem"
+   ],
+   "lines": "pd",
+   "idea": "A farm labourer who knew every nest in his parish and watched the open fields fenced off; he went on writing through more than twenty years in an asylum.",
+   "may": "Poems printed before 1929 (much of his work was first printed later: check the year)."
+  },
+  {
+   "id": "mah-laqa",
+   "n": "Mah Laqa Bai Chanda",
+   "years": "1768–1824",
+   "died": 1824,
+   "tr": "Urdu",
+   "lang": "ur",
+   "his": false,
+   "slot": [
+    "poem"
+   ],
+   "lines": "pd",
+   "idea": "Hyderabad’s courtesan, horse rider and patron of scholars, among the first women to have a collected book of Urdu ghazals.",
+   "may": "Any Urdu verse of theirs (they died before 1929)."
+  },
+  {
+   "id": "akka",
+   "n": "Akka Mahadevi",
+   "years": "12th century",
+   "died": 1160,
+   "tr": "Kannada",
+   "lang": "kn",
+   "his": false,
+   "slot": [
+    "poem"
+   ],
+   "lines": "pd",
+   "idea": "She left a palace and even her clothes behind, and wrote vachanas that treat jewels, shame and kings as things that rot.",
+   "may": "Our own translation only: the English ones people know are modern."
+  },
+  {
+   "id": "issa",
+   "n": "Kobayashi Issa",
+   "years": "1763–1828",
+   "died": 1828,
+   "tr": "Japanese",
+   "lang": "ja",
+   "his": false,
+   "slot": [
+    "poem"
+   ],
+   "lines": "pd",
+   "idea": "He lost his mother, his children and his house, and still wrote thousands of haiku in which fleas, frogs and sparrows are treated as family.",
+   "may": "Our own translation only."
+  },
+  {
+   "id": "akbar-allahabadi",
+   "n": "Akbar Allahabadi",
+   "years": "1846–1921",
+   "died": 1921,
+   "tr": "Urdu",
+   "lang": "ur",
+   "his": false,
+   "slot": [
+    "poem"
+   ],
+   "lines": "pd",
+   "idea": "A judge who used jokes to say what could not be said about empire, fashion and people who copy both.",
+   "may": "Any of his Urdu verse printed before 1929."
+  },
+  {
+   "id": "toru-dutt",
+   "n": "Toru Dutt",
+   "years": "1856–1877",
+   "died": 1877,
+   "tr": "English",
+   "lang": "en",
+   "his": false,
+   "slot": [
+    "poem"
+   ],
+   "lines": "pd",
+   "idea": "A Calcutta girl who wrote in English and French, turned Indian legends into ballads and died at 21, before her best book was printed.",
+   "may": "A Sheaf Gleaned in French Fields (1876) and Ancient Ballads and Legends of Hindustan (1882)."
+  },
+  {
+   "id": "maarri",
+   "n": "Al-Maarri",
+   "years": "973–1057",
+   "died": 1057,
+   "tr": "Arabic",
+   "lang": "ar",
+   "his": false,
+   "slot": [
+    "poem"
+   ],
+   "lines": "pd",
+   "idea": "Blind from childhood, vegetarian and stubborn, he stayed in his small Syrian town and trusted reason over every preacher.",
+   "may": "Ameen Rihani’s Luzumiyat (1918) or R. A. Nicholson’s versions (1921), or our own.",
+   "al": [
+    "Abu al-Ala al-Maarri"
+   ]
+  },
+  {
+   "id": "ravidas",
+   "n": "Ravidas",
+   "years": "15th century",
+   "died": 1520,
+   "tr": "Hindi",
+   "lang": "hi",
+   "his": false,
+   "slot": [
+    "poem"
+   ],
+   "lines": "pd",
+   "idea": "A leather worker of Banaras who sang of Begampura, a city without sorrow, tax or rank.",
+   "may": "His pads in the Adi Granth and the old collections.",
+   "al": [
+    "Raidas",
+    "Sant Ravidas"
+   ]
+  },
+  {
+   "id": "charlotte-mew",
+   "n": "Charlotte Mew",
+   "years": "1869–1928",
+   "died": 1928,
+   "tr": "English",
+   "lang": "en",
+   "his": false,
+   "slot": [
+    "poem"
+   ],
+   "lines": "pd",
+   "idea": "Thomas Hardy called her the best woman poet of her day; she wrote about people pushed to the edge of the room.",
+   "may": "The Farmer’s Bride (1916 and 1921)."
+  },
+  {
+   "id": "bulleh-shah",
+   "n": "Bulleh Shah",
+   "years": "1680–1757",
+   "died": 1757,
+   "tr": "Punjabi",
+   "lang": "pa",
+   "his": false,
+   "slot": [
+    "poem"
+   ],
+   "lines": "pd",
+   "idea": "A Punjabi Sufi who told scholars to put the books down for a minute and ask who they actually are.",
+   "may": "Any of his kafis; check the words against two printed or scholarly pages, since singers change them."
+  },
+  {
+   "id": "sor-juana",
+   "n": "Sor Juana Inés de la Cruz",
+   "years": "1648–1695",
+   "died": 1695,
+   "tr": "Spanish",
+   "lang": "es",
+   "his": false,
+   "slot": [
+    "poem",
+    "wis"
+   ],
+   "lines": "pd",
+   "idea": "A Mexican nun who chose the convent for its library, and answered the bishop who told her to stop studying.",
+   "may": "Our own translation only, or an English one from before 1929."
+  },
+  {
+   "id": "sarmad",
+   "n": "Sarmad Kashani",
+   "years": "1590–1661",
+   "died": 1661,
+   "tr": "Persian",
+   "lang": "fa",
+   "his": false,
+   "slot": [
+    "poem"
+   ],
+   "lines": "pd",
+   "idea": "A trader who gave away everything, wandered Delhi naked, and lost his head under Aurangzeb rather than finish a sentence he did not believe.",
+   "may": "His rubaiyat, in our own translation."
+  },
+  {
+   "id": "derozio",
+   "n": "Henry Louis Vivian Derozio",
+   "years": "1809–1831",
+   "died": 1831,
+   "tr": "English",
+   "lang": "en",
+   "his": false,
+   "slot": [
+    "poem"
+   ],
+   "lines": "pd",
+   "idea": "A Calcutta teacher barely older than his students, dismissed for teaching them to question, dead at 22.",
+   "may": "Poems (1827) and The Fakeer of Jungheera (1828)."
+  },
+  {
+   "id": "janabai",
+   "n": "Janabai",
+   "years": "c. 1258–1350",
+   "died": 1350,
+   "tr": "Marathi",
+   "lang": "mr",
+   "his": false,
+   "slot": [
+    "poem"
+   ],
+   "lines": "pd",
+   "idea": "A household servant in Pandharpur whose songs have God come down to help her grind the grain and sweep the floor.",
+   "may": "Our own translation from the Marathi abhangs."
+  },
+  {
+   "id": "khushal",
+   "n": "Khushal Khan Khattak",
+   "years": "1613–1689",
+   "died": 1689,
+   "tr": "Pashto",
+   "lang": "ps",
+   "his": false,
+   "slot": [
+    "poem"
+   ],
+   "lines": "pd",
+   "idea": "A chief who fought the Mughals with a sword and his own temper with verse, and wrote about honour, hawks and getting old.",
+   "may": "H. G. Raverty’s translation (1862), or our own."
+  },
+  {
+   "id": "vemana",
+   "n": "Vemana",
+   "years": "17th century",
+   "died": 1700,
+   "tr": "Telugu",
+   "lang": "te",
+   "his": false,
+   "slot": [
+    "poem"
+   ],
+   "lines": "pd",
+   "idea": "A wandering Telugu poet whose short verses every schoolchild once knew, blunt about pretence, caste and empty ritual.",
+   "may": "C. P. Brown’s translation (1829), or our own."
+  },
+  {
+   "id": "chakbast",
+   "n": "Brij Narayan Chakbast",
+   "years": "1882–1926",
+   "died": 1926,
+   "tr": "Urdu",
+   "lang": "ur",
+   "his": false,
+   "slot": [
+    "poem"
+   ],
+   "lines": "pd",
+   "idea": "A Lucknow lawyer who put the freedom movement into Urdu, and died at 44 on the way home from court.",
+   "may": "Subh-e-Watan and other work printed before 1929."
+  },
+  {
+   "id": "zebunnissa",
+   "n": "Zeb-un-Nissa",
+   "years": "1638–1702",
+   "died": 1702,
+   "tr": "Persian",
+   "lang": "fa",
+   "his": false,
+   "slot": [
+    "poem"
+   ],
+   "lines": "pd",
+   "idea": "Aurangzeb’s eldest daughter, scholar and patron, who wrote as Makhfi, the hidden one, and spent her last twenty years shut in a fort.",
+   "may": "The Divan of Zeb-un-Nissa, tr. Magan Lal and Jessie Duncan Westbrook (1913), or our own.",
+   "al": [
+    "Zebunnissa",
+    "Makhfi"
+   ]
+  },
+  {
+   "id": "pessoa",
+   "n": "Fernando Pessoa",
+   "years": "1888–1935",
+   "died": 1935,
+   "tr": "Portuguese and English",
+   "lang": "en",
+   "his": false,
+   "slot": [
+    "poem"
+   ],
+   "lines": "pd",
+   "idea": "A Lisbon office clerk who wrote as dozens of invented poets, each with his own birthday and beliefs.",
+   "may": "35 Sonnets (1918) and English Poems (1921), or our own translation of poems he printed before 1929. Not The Book of Disquiet (1982)."
+  },
+  {
+   "id": "rokeya",
+   "n": "Begum Rokeya",
+   "years": "1880–1932",
+   "died": 1932,
+   "tr": "Bengali and English",
+   "lang": "en",
+   "his": false,
+   "slot": [
+    "wis"
+   ],
+   "lines": "pd",
+   "idea": "She learned to read English by candle at night, started a school for Muslim girls in Calcutta, and imagined a country where women run the laboratories.",
+   "may": "Sultana’s Dream (1905) and Matichur (1904, 1922).",
+   "al": [
+    "Rokeya Sakhawat Hossain"
+   ]
+  },
+  {
+   "id": "kenko",
+   "n": "Yoshida Kenko",
+   "years": "c. 1283–1350",
+   "died": 1350,
+   "tr": "Japanese",
+   "lang": "ja",
+   "his": false,
+   "slot": [
+    "wis"
+   ],
+   "lines": "pd",
+   "idea": "A court guard turned monk who wrote down whatever crossed his mind, and noticed that things are lovely because they do not last.",
+   "may": "G. B. Sansom’s (1911) or William Porter’s (1914) translation, or our own."
+  },
+  {
+   "id": "schreiner",
+   "n": "Olive Schreiner",
+   "years": "1855–1920",
+   "died": 1920,
+   "tr": "English",
+   "lang": "en",
+   "his": false,
+   "slot": [
+    "wis"
+   ],
+   "lines": "pd",
+   "idea": "A South African governess whose short allegories, Dreams, were read aloud in prison by women fighting for the vote.",
+   "may": "The Story of an African Farm (1883), Dreams (1890) and Woman and Labour (1911)."
+  },
+  {
+   "id": "dubois",
+   "n": "W. E. B. Du Bois",
+   "years": "1868–1963",
+   "died": 1963,
+   "tr": "English",
+   "lang": "en",
+   "his": false,
+   "slot": [
+    "wis"
+   ],
+   "lines": "pd",
+   "idea": "The scholar who named double consciousness: always seeing yourself through the eyes of people who look down on you.",
+   "may": "The Souls of Black Folk (1903) and Darkwater (1920).",
+   "al": [
+    "W.E.B. Du Bois"
+   ]
+  },
+  {
+   "id": "chomei",
+   "n": "Kamo no Chomei",
+   "years": "1155–1216",
+   "died": 1216,
+   "tr": "Japanese",
+   "lang": "ja",
+   "his": false,
+   "slot": [
+    "wis"
+   ],
+   "lines": "pd",
+   "idea": "After fires, famine and an earthquake he moved into a hut ten feet square and wrote down why it was enough.",
+   "may": "F. Victor Dickins’s translation (1905 or 1907), or our own."
+  }
+ ],
+ "no": [
+  {
+   "has": [
+    "khudi ko kar buland"
+   ],
+   "why": "Iqbal, Bal-e-Jibril, 1935: printed after 1928"
+  },
+  {
+   "has": [
+    "sitaron se aage"
+   ],
+   "why": "Iqbal, Bal-e-Jibril, 1935: printed after 1928"
+  },
+  {
+   "has": [
+    "umr bhar ghalib yahi bhool"
+   ],
+   "why": "not Ghalib’s: it is in no edition of his divan"
+  },
+  {
+   "has": [
+    "dhool chehre pe thi"
+   ],
+   "why": "not Ghalib’s: it is in no edition of his divan"
+  },
+  {
+   "has": [
+    "akela hi chala tha janib"
+   ],
+   "why": "Majrooh Sultanpuri, 20th century"
+  },
+  {
+   "has": [
+    "the wound is the place where the light"
+   ],
+   "why": "a modern paraphrase sold as Rumi (Coleman Barks), under copyright"
+  },
+  {
+   "has": [
+    "out beyond ideas of wrongdoing"
+   ],
+   "why": "Coleman Barks’s modern version, under copyright"
+  },
+  {
+   "has": [
+    "even after all this time the sun never says"
+   ],
+   "why": "not Hafez: written by Daniel Ladinsky"
+  },
+  {
+   "has": [
+    "koshish karne walon ki"
+   ],
+   "why": "Sohan Lal Dwivedi, not Bachchan, and under copyright"
+  }
+ ],
+ "used": [
+  "patta patta boota boota",
+  "bura jo dekhan main chala",
+  "dheere dheere re mana",
+  "hazaaron khwahishein aisi",
+  "dil e naadaan tujhe hua kya hai"
+ ]
+}

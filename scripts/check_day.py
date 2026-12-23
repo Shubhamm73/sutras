@@ -8,6 +8,7 @@ Usage:
   python3 scripts/check_day.py --ideas                       # every lesson idea and work already taught
   python3 scripts/check_day.py --keys                        # every card key a go (Wander on) may point at
   python3 scripts/check_day.py --memes                       # every meme already shown (none may repeat)
+  python3 scripts/check_day.py --writers [DATE]              # whose turn it is for the poems and the Wisdom card
   python3 scripts/check_day.py --as-of 2026-12-19 --incoming /tmp/new-day.json
         # also apply every rule that starts on or before that date (a rule "from 19 Dec" checked on a 17 Dec day)
   python3 scripts/check_day.py --all-rules --incoming /tmp/new-day.json   # apply every dated rule, whatever the date
@@ -1629,6 +1630,16 @@ BRIEF_EN_FROM = '2026-12-22'
 BRIEF_HI_PART_MAX = 0.30    # each part: at most this share of its words in Hindi (Devanagari)
 BRIEF_HI_ALL = (0.05, 0.25)  # those parts together: Hindi words between these shares, so it stays Hinglish, mostly English
 BRIEF_HI_RUN = 3            # at most this many Hindi words in a row: short common words, never a Hindi sentence
+# From BRIEF_MIX_FROM (Shubham, 23 Dec: "95% is English only ... that is not acceptable. I wanted 60-40", then "60% English, 40%
+# Hindi. And when it comes to poems, shairis, and slokas, it needed to be mostly Hindi. Means 90 to 10") the mix is counted
+# twice, so that one never hides the other: the talking chapters (open, news, markets, world, lessons, close) and the
+# poems and verse chapters. It replaces the BRIEF_EN_FROM mix from that day, on his word.
+BRIEF_MIX_FROM = '2026-12-23'
+MIX_TALK = (0.37, 0.43)       # all the talking parts together: Hindi words, about 40%
+MIX_TALK_PART = (0.27, 0.53)  # each talking part, so the Hindi is spread and not kept for one part
+MIX_RUN = (8, 9)              # in a talking part: at most this many Hindi, and this many English, words in a row
+MIX_VERSE = (0.86, 0.95)      # the poems and verse parts together: Hindi words, about 90% (Sanskrit counts as Hindi)
+MIX_VERSE_PART = 0.80         # each of them at least this
 BRIEF_TOKEN = re.compile(r"[A-Za-z]+(?:['’][A-Za-z]+)?|[\u0900-\u0963\u0971-\u097F]+")
 URL_DATE = re.compile(r'(?<!\d)(20\d\d)[/-](0[1-9]|1[0-2])[/-](0[1-9]|[12]\d|3[01])(?!\d)')
 TWO_PART_SUFFIX = {'co.uk', 'org.uk', 'ac.uk', 'gov.uk', 'co.in', 'gov.in', 'nic.in', 'org.in', 'ac.in', 'com.au', 'net.au',
@@ -1955,6 +1966,8 @@ def check_brief_en(D):
     d = D.d
     if str(d.get('date', '')) < BRIEF_EN_FROM:
         return
+    if str(d.get('date', '')) >= BRIEF_MIX_FROM:
+        return check_brief_mix(D)
     L = d.get('listen')
     if not (isinstance(L, dict) and isinstance(L.get('parts'), list)):
         return
@@ -2011,6 +2024,85 @@ def check_brief_en(D):
             D.bad('listen', f'{round(100 * sh)}% of its words (poem lines aside) are Hindi; the briefing keeps between '
                             f'{int(BRIEF_HI_ALL[0] * 100)}% and {int(BRIEF_HI_ALL[1] * 100)}%: mostly English, still with a few '
                             f'common Hindi words (DATA-SPEC 12)')
+
+
+def _lat_run(say):
+    """the longest run of English (Latin) words in a row; a figure or a danda does not break it"""
+    run = top = 0
+    for t in BRIEF_TOKEN.findall(say):
+        run = 0 if DEVA.search(t) else run + 1
+        top = max(top, run)
+    return top
+
+
+def brief_mix_of(d):
+    """((Hindi, all) words of the talking parts, (Hindi, all) of the poems and verse parts, [problem lines per part])."""
+    byk = {c.get('key'): c for _, _, c in cards(d)}
+    talk, verse, out = [0, 0], [0, 0], []
+    for j, p in enumerate((d.get('listen') or {}).get('parts') or []):
+        if not isinstance(p, dict) or not isinstance(p.get('say'), str):
+            continue
+        w, ch, say, c = f'listen.parts[{j}] {p.get("to") or p.get("ch")}', p.get('ch'), p['say'], byk.get(p.get('to')) or {}
+        if ch == 'poems':
+            lines = [str(x) for x in c.get('lines') or [] if str(x).strip()]
+            m = re.search(r'“([^”]+)”(.*)$', say, re.S)
+            if not m:
+                out.append((w, 'a poem is read in its own lines first: put them between “ and ” in say, then explain them in Hindi (DATA-SPEC 12)'))
+                continue
+            q, after = m.group(1), m.group(2)
+            if _is_english_lines(lines):
+                miss = [x for x in lines if _brief_norm(x) and _brief_norm(x) not in _brief_norm(q)]
+                if miss:
+                    out.append((w, f'an English poem is read in its own lines, word for word; missing {miss[0][:40]!r}'))
+                say = say.replace(q, ' ')  # its own lines stay as written and are left out of the count
+            else:
+                lw = sum(len(BRIEF_TOKEN.findall(x)) for x in lines)
+                dv = sum(1 for t in BRIEF_TOKEN.findall(q) if DEVA.search(t))
+                if lw and not 0.7 * lw <= dv <= 1.5 * lw:
+                    out.append((w, f'the lines between “ and ” are the card’s own lines, all of them, in Devanagari for the voice: {dv} Devanagari '
+                                   f'words for {lw} words of lines'))
+            if len(BRIEF_TOKEN.findall(after)) < 10:
+                out.append((w, 'after the lines, explain them in simple Hindi, 10 words or more (DATA-SPEC 12)'))
+            hi, n, _ = _brief_mix(say)
+        elif ch == 'verse':
+            hi, n, _ = _brief_mix(say)
+            if n < 12:
+                out.append((w, 'after the shloka (read from vr.dv) say gives its meaning in simple Hindi and how to use it today, 12 words or more'))
+            sk, _, _ = _brief_mix(' '.join(map(str, (c.get('vr') or {}).get('dv') or [])))
+            hi, n = hi + sk, n + sk
+        else:
+            hi, n, top = _brief_mix(say)
+            talk[0] += hi
+            talk[1] += n
+            if n >= 10 and not MIX_TALK_PART[0] <= hi / n <= MIX_TALK_PART[1]:
+                out.append((w, f'{round(100 * hi / n)}% of its words are Hindi; the briefing talks about 60% English and 40% Hindi, and every part '
+                               f'keeps between {round(100 * MIX_TALK_PART[0])}% and {round(100 * MIX_TALK_PART[1])}% Hindi'))
+            if top > MIX_RUN[0]:
+                out.append((w, f'{top} Hindi words in a row (at most {MIX_RUN[0]}): mix the two inside each sentence, as people talk'))
+            if _lat_run(say) > MIX_RUN[1]:
+                out.append((w, f'{_lat_run(say)} English words in a row (at most {MIX_RUN[1]}): mix the two inside each sentence, as people talk'))
+            continue
+        verse[0] += hi
+        verse[1] += n
+        if n and hi / n < MIX_VERSE_PART:
+            out.append((w, f'{round(100 * hi / n)}% of its words are Hindi; poems, shayari and the shloka are about 90% Hindi, their explanation '
+                           f'included (at least {round(100 * MIX_VERSE_PART)}% in each part)'))
+    return talk, verse, out
+
+
+def check_brief_mix(D):
+    """From BRIEF_MIX_FROM: 60% English and 40% Hindi in the talking parts, 90% Hindi in the poems and the shloka."""
+    d = D.d
+    if not (isinstance(d.get('listen'), dict) and isinstance(d['listen'].get('parts'), list)):
+        return
+    talk, verse, out = brief_mix_of(d)
+    for w, p in out:
+        D.bad(w, p)
+    for (hi, n), (lo, top), what in ((talk, MIX_TALK, 'the talking parts (open, news, markets, world, lessons, close) are 60% English and 40% Hindi'),
+                                     (verse, MIX_VERSE, 'the poems and verse parts are 90% Hindi and 10% English')):
+        if n and not lo <= hi / n <= top:
+            D.bad('listen', f'{100 * hi / n:.1f}% of the words are Hindi; {what}, so keep it between {round(100 * lo)}% and {round(100 * top)}% '
+                            f'Hindi (Shubham, 23 Dec; DATA-SPEC 12)')
 
 
 def _is_english_lines(lines):
@@ -2277,6 +2369,7 @@ def check(path, raw=None):
     check_lessons_deep(D)
     check_gate(D)
     check_brief_en(D)
+    check_writers(D)
     check_plain(D)
     check_picture(D)
     check_go(D)
@@ -3273,7 +3366,7 @@ def report(D):
     return False
 
 
-DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'BIGFIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM', 'QUALITY_FROM', 'ONCE_FROM', 'TODAY_FROM', 'WISTODAY_FROM', 'HOOK_FROM', 'PIC_ALL_FROM', 'GUESS_FROM', 'MKT_FROM', 'ONE_FROM', 'STORIES_FROM', 'STORYPIC_FROM', 'FU_FROM', 'FUSAME_FROM', 'GLOSS_FROM', 'CALL_FROM', 'YOU_FROM', 'FRAMES_FROM', 'ONE_STORY_FROM', 'EN_FROM', 'BRIEF_EN_FROM', 'PLAIN_FROM', 'XPONE_FROM', 'YOU_REAL_FROM', 'SIGNAL_REAL_FROM', 'SAYONCE_FROM', 'PICSAY_FROM', 'RUPEE_FROM', 'SHAPE_FROM')
+DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'BIGFIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM', 'QUALITY_FROM', 'ONCE_FROM', 'TODAY_FROM', 'WISTODAY_FROM', 'HOOK_FROM', 'PIC_ALL_FROM', 'GUESS_FROM', 'MKT_FROM', 'ONE_FROM', 'STORIES_FROM', 'STORYPIC_FROM', 'FU_FROM', 'FUSAME_FROM', 'GLOSS_FROM', 'CALL_FROM', 'YOU_FROM', 'FRAMES_FROM', 'ONE_STORY_FROM', 'EN_FROM', 'BRIEF_EN_FROM', 'BRIEF_MIX_FROM', 'WRITERS_FROM', 'PLAIN_FROM', 'XPONE_FROM', 'YOU_REAL_FROM', 'SIGNAL_REAL_FROM', 'SAYONCE_FROM', 'PICSAY_FROM', 'RUPEE_FROM', 'SHAPE_FROM')
 
 
 def apply_rules_as_of(day):
@@ -3922,6 +4015,230 @@ def check_poem_en(D, w, c):
     lines = ' '.join(map(str, c.get('lines') or [])).lower()
     if en.strip().lower() and en.strip().lower() in lines:
         D.bad(w, 'en gives the meaning in English, not the poem again')
+
+
+# ---------- the writers (Shubham, 23 Dec: the poets, shayars and philosophers he admires "needed to be there in our daily
+# edition", and more under-recognised ones) ----------
+# DATA-SPEC 5.5, QUALITY-RULES 8, DAILY-EDITION "Writers". The roster is lib/writers.json; who ran when is read from the day
+# files, so nothing has to be kept by hand. From WRITERS_FROM the 3 poem cards are 2 writers from his list and 1 under-recognised
+# one, taken from the front of each queue, and the Wisdom card goes to a prose thinker of his list whenever one is due.
+WRITERS_FROM = '2026-12-23'
+WRITERS_FILE = os.path.join(ROOT, 'lib', 'writers.json')
+PD_YEAR = 1929        # real lines only from work first published before this year, and the same for a translation
+HIS_WINDOW = 6        # the two from his list come from the first 6 waiting, the very first always one of them
+LESS_WINDOW = 8       # the under-recognised one comes from the first 8 waiting
+WIS_DUE_DAYS = 30     # his prose thinkers come back to the Wisdom card after this many days
+
+
+def roster():
+    return json.load(open(WRITERS_FILE, encoding='utf-8'))
+
+
+def _wn(t):
+    t = unicodedata.normalize('NFKD', str(t or ''))
+    return re.sub(r'\s+', ' ', re.sub(r'[^a-z0-9 ]', '', re.sub(r'[-–—]', ' ', ''.join(x for x in t if not unicodedata.combining(x)).lower()))).strip()
+
+
+def writer_of(name, W):
+    """the roster writer a card's `by` (or wk.a) names, or None; "On NAME (...)" names one too"""
+    head = _wn(re.sub(r'^On ', '', re.split(r'[,(:]', str(name or ''))[0]))
+    for x in W:
+        if head in {_wn(n) for n in [x['n'], *x.get('al', [])]}:
+            return x
+    return None
+
+
+def writer_runs(before, W):
+    """{writer id: the last day it had a poem or Wisdom card} and the lines printed so far, from the day files before a day"""
+    last, lines = {}, {}
+    for f in sorted(glob.glob(os.path.join(DATA, 'day-*.json'))):
+        ds = os.path.basename(f)[4:14]
+        if ds >= before:
+            continue
+        try:
+            d = json.load(open(f, encoding='utf-8'))
+        except Exception:
+            continue
+        for c in d.get('poems') or []:
+            x = writer_of(c.get('by'), W)
+            if x:
+                last[x['id']] = ds
+            for ln in c.get('lines') or []:
+                lines.setdefault(_wn(ln), f'{c.get("key")} on {ds}')
+        for c in d.get('lessons') or []:
+            if c.get('tp') == 'wis':
+                x = writer_of((c.get('wk') or {}).get('a'), W)
+                if x:
+                    last[x['id']] = ds
+    return last, lines
+
+
+def writer_queues(before, W=None):
+    """who comes next, longest waiting first: (his poets, under-recognised poets, his prose thinkers due on the Wisdom card)"""
+    W = W or roster()['writers']
+    last, _ = writer_runs(before, W)
+    key = lambda x: (last.get(x['id'], ''), W.index(x))
+    his = sorted([x for x in W if x['his'] and x['slot'][0] == 'poem'], key=key)
+    less = sorted([x for x in W if not x['his'] and 'poem' in x['slot']], key=key)
+    lim = str(date.fromisoformat(before) - timedelta(days=WIS_DUE_DAYS))
+    wis = sorted([x for x in W if x['his'] and x['slot'][0] == 'wis' and last.get(x['id'], '') <= lim], key=key)
+    return his, less, wis, last
+
+
+def list_writers(day=None):
+    """who the day's poems and Wisdom card go to: python3 scripts/check_day.py --writers [YYYY-MM-DD]"""
+    from datetime import datetime, timezone
+    day = day or str(datetime.now(timezone(timedelta(hours=5, minutes=30))).date())
+    his, less, wis, last = writer_queues(day)
+
+    def show(x, mark=' '):
+        print(f' {mark} {x["n"]} ({x["years"]}), {x["tr"]}, last ran {last.get(x["id"], "never")}\n     {x["idea"]}\n     '
+              + ('IDEA ONLY, no line of theirs. ' if x['lines'] == 'own' else 'Lines allowed: ') + x['may'])
+        for s_ in x.get('start') or []:
+            print(f'     start: “{s_["first"]}” ({s_["from"]}); read {" and ".join(s_["read"])}')
+    print(f'WRITERS FOR {day} (DATA-SPEC 5.5)\n\n2 poems from his list: the first one (*) and any other of these\n')
+    for i, x in enumerate(his[:HIS_WINDOW]):
+        show(x, '*' if i == 0 else ' ')
+    print('\n1 poem by an under-recognised writer, any of these\n')
+    for x in less[:LESS_WINDOW]:
+        show(x)
+    print('\nThe Wisdom card' + (', one of these (his prose thinkers who are due)\n' if wis else ': any great work; none of his prose thinkers is due. '
+          'Under-recognised prose writers on the roster: ' + ', '.join(x['n'] for x in roster()['writers'] if not x['his'] and 'wis' in x['slot'])))
+    for x in wis:
+        show(x)
+    return 0
+
+
+def _old_year(y):
+    m = re.search(r'\d{3,4}', str(y if y is not None else ''))
+    return bool(m) and (int(m.group(0)) < PD_YEAR or str(y).startswith('-'))
+
+
+def _tr_ok(txt):
+    """a translation is named, and it is ours or from before PD_YEAR: 'tr. Sutras' or 'tr. NAME, 1909'"""
+    if re.search(r'\btr\. (by )?Sutras\b', txt):
+        return True
+    m = re.search(r'\btr\. [^,;]{3,60},? (\d{4})', txt)
+    return bool(m) and int(m.group(1)) < PD_YEAR
+
+
+def check_writers(D):
+    d = D.d
+    ds = str(d.get('date', ''))
+    if ds < WRITERS_FROM:
+        return
+    R = roster()
+    W = R['writers']
+    his, less, due, last = writer_queues(ds, W)
+    _, printed = writer_runs(ds, W)
+    P = [(i, c) for i, c in enumerate(d.get('poems') or []) if isinstance(c, dict)]
+    if len(P) != 3:
+        D.bad('poems', f'{len(P)} poems; from {WRITERS_FROM} a day has 3: two writers from his list and one under-recognised writer '
+                       f'(python3 scripts/check_day.py --writers)')
+    got = []
+    for i, c in P:
+        w, by = where('poems', i, c), str(c.get('by') or '')
+        x = writer_of(by, W)
+        if not x or 'poem' not in x['slot']:
+            D.bad(w, f'by {by!r} names no poet on the roster lib/writers.json; every poem card belongs to one of them (--writers says whose turn it is)')
+            continue
+        got.append(x)
+        lines = [str(y) for y in c.get('lines') or []]
+        body = json.dumps(c, ensure_ascii=False)
+        if len(by) > 60:
+            D.bad(w, f'by is {len(by)} characters; the app shows 60')
+        if x['lines'] == 'own':
+            want = f'On {x["n"]} ({x["years"]}): lines by Sutras'
+            if by != want:
+                D.bad(w, f'nothing {x["n"]} wrote may be printed ({x["may"]}) so the lines are our own, and by says so: {want!r}')
+            if c.get('wk') is not None:
+                D.bad(w, f'no wk on this card: the lines are ours, not from a work of {x["n"]}')
+            if not re.search(r'\b(our|Sutras)\b', ' '.join(str((c.get('xp') or {}).get(f) or '') for f in ('how', 'past', 'unk')) + str((c.get('dt') or {}).get('d') or '')):
+                D.bad(w, f'say plainly in xp.how or dt.d that the lines are Sutras’ own, written on {x["n"]}’s idea')
+        else:
+            if not by.startswith((x['n'], *x.get('al', []))) or x['years'] not in by:
+                D.bad(w, f'by gives the poet and the years first, then the work: "{x["n"]} ({x["years"]}), ..."')
+            k = c.get('wk')
+            if not (isinstance(k, dict) and writer_of(k.get('a'), W) is x and isinstance(k.get('w'), str) and k['w'].strip() and k.get('k') in WORK_KINDS):
+                D.bad(w, f'wk names the work the lines come from: {{"a": "{x["n"]}", "w": title, "k": "poem", "y": year it was first published}}')
+            elif x['died'] > 1800 and not _old_year(k.get('y')):
+                D.bad(w, f'wk.y is the year the work was first published, before {PD_YEAR} (it says {k.get("y")!r}); later work is told in our own words, never quoted')
+            if _is_english_lines(lines) and x['lang'] != 'en' and not _tr_ok(by):
+                D.bad(w, f'{x["n"]} did not write in English, so by names the translation: "..., tr. NAME, YEAR" from before {PD_YEAR}, or "..., tr. Sutras" for our own')
+            sites = {site_of(y[1]) for y in c.get('s') or [] if isinstance(y, list) and len(y) > 1} - {''}
+            if len(sites) < 2:
+                D.bad(w, f's lists 2 pages from different sites that print these lines under this name, both read today ({len(sites)} given): many '
+                         f'couplets online are credited to the wrong poet')
+        if x['lines'] == 'own' and not any(isinstance(y, list) and len(y) > 1 and str(y[1]).startswith('https://') for y in c.get('s') or []):
+            D.bad(w, f's lists a page about {x["n"]} read today')
+        for ln in lines:
+            if len(ln) > 90:
+                D.bad(w, 'a line is over 90 characters; the app cuts it. Break it where the reader breathes')
+            if _wn(ln) in printed and not (c.get('lv') in (2, 3) and c.get('ref')):
+                D.bad(w, f'the line {ln[:40]!r} already ran ({printed[_wn(ln)]}); choose another piece')
+            if len(_wn(ln)) > 12 and any(_wn(ln)[:18] in _wn(o) or _wn(o)[:18] in _wn(ln) for o in R['used']):
+                D.bad(w, f'the line {ln[:40]!r} is in one of the app’s built-in poems; choose another piece')
+    # the quoted things that must never appear, wherever a writer is quoted
+    for kind, i, c in cards(d):
+        if kind == 'poems' or c.get('tp') in ('wis', 'philo', 'grit', 'veda'):
+            t = _wn(json.dumps(c, ensure_ascii=False))
+            for n in R['no']:
+                if any(_wn(h) in t for h in n['has']):
+                    D.bad(where(kind, i, c), f'holds “{n["has"][0]}...”, which is never printed: {n["why"]} (lib/writers.json)')
+    ids = [x['id'] for x in got]
+    if len(set(ids)) != len(ids):
+        D.bad('poems', 'two poems by the same writer; each of the 3 belongs to a different one')
+    mine, other = [x for x in got if x['his']], [x for x in got if not x['his']]
+    if len(P) == 3 and len(got) == 3:
+        if len(mine) != 2 or len(other) != 1:
+            D.bad('poems', f'{len(mine)} from his list and {len(other)} under-recognised; a day has 2 and 1')
+        if len({x['tr'] for x in got}) < 2:
+            D.bad('poems', f'all three are {got[0]["tr"]}; mix the traditions')
+    if mine:
+        if his[0]['id'] not in ids:
+            D.bad('poems', f'{his[0]["n"]} has waited longest and must be one of the two from his list, so that nobody on it is ever left out')
+        front = [x['id'] for x in his[:HIS_WINDOW]]
+        for x in mine:
+            if x['id'] not in front:
+                D.bad('poems', f'{x["n"]} last ran {last.get(x["id"], "never")}; choose from the first {HIS_WINDOW} waiting: ' + ', '.join(y['n'] for y in his[:HIS_WINDOW]))
+    for x in other:
+        if x['id'] not in [y['id'] for y in less[:LESS_WINDOW]]:
+            D.bad('poems', f'{x["n"]} last ran {last.get(x["id"], "never")}; choose from the first {LESS_WINDOW} waiting: ' + ', '.join(y['n'] for y in less[:LESS_WINDOW]))
+    # the Wisdom card
+    for kind, i, c in cards(d):
+        if kind != 'lessons' or c.get('tp') != 'wis':
+            continue
+        w, k = where(kind, i, c), c.get('wk') or {}
+        x = writer_of(k.get('a'), W)
+        if due and (not x or x['id'] not in [y['id'] for y in due]):
+            D.bad(w, 'his prose thinkers are due on the Wisdom card: choose ' + ' or '.join(y['n'] for y in due) + ' (--writers)')
+        if x and x['lines'] == 'pd' and c.get('qt'):
+            if x['died'] > 1800 and not _old_year(k.get('y')):
+                D.bad(w, f'wk.y is the year the work was first published, before {PD_YEAR}, because the card quotes it')
+            if x['lang'] != 'en' and not _tr_ok(' ; '.join(str(y[0]) for y in c.get('s') or [] if isinstance(y, list) and y)):
+                D.bad(w, f'name the translation the quote comes from in a source’s name in s: "Thus Spake Zarathustra, tr. Thomas Common, 1909" (before '
+                         f'{PD_YEAR}), or "..., tr. Sutras" when it is our own')
+        if x and x['lines'] == 'own' and c.get('qt'):
+            D.bad(w, f'nothing {x["n"]} wrote may be quoted; choose another writer for the Wisdom card')
+
+
+def writers_file_problems():
+    """the roster itself: every one of his 25 is there, each entry whole"""
+    out, R = [], roster()
+    W = R['writers']
+    if sum(1 for x in W if x['his']) < 25:
+        out.append('his list has 25 writers and none may be dropped')
+    seen = set()
+    for x in W:
+        for n in [x['n'], *x.get('al', [])]:
+            if _wn(n) in seen:
+                out.append(f'{n}: named twice')
+            seen.add(_wn(n))
+        if x['lines'] not in ('pd', 'own') or not x['idea'] or not x['may'] or not set(x['slot']) <= {'poem', 'wis'} or not isinstance(x['died'], int):
+            out.append(f'{x["id"]}: needs lines pd or own, slot, died, idea and may')
+        if x['lines'] == 'own' and len(f'On {x["n"]} ({x["years"]}): lines by Sutras') > 60:
+            out.append(f'{x["id"]}: its credit line is over 60 characters')
+    return out
 
 
 # ---------- N1 Morning stories (from 2026-12-21) ----------
@@ -4628,7 +4945,12 @@ def main(argv):
         if paths and os.path.exists(lat) and open(lat, 'rb').read() != open(paths[-1], 'rb').read():
             print('FAIL data/latest.json is not byte-identical to the newest day')
             ok = False
+        for x in writers_file_problems():
+            print('FAIL lib/writers.json: ' + x)
+            ok = False
         return 0 if ok else 1
+    if argv[0] == '--writers':
+        return list_writers(argv[1] if len(argv) > 1 else None)
     if argv[0] == '--ideas':
         list_ideas()
         return 0
