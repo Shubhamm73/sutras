@@ -6,7 +6,8 @@
               tap shows something within 100 ms (300 ms on a slowed phone)
      saved    a phone holding the old app's saved data (scripts/fixtures/old-phone.json): nothing lost, everything opens. Also an empty
               book, Sunday, old editions, and mornings that go wrong: no file, a broken file, missing pictures and photos, no recording
-     listen   the player reads the reader's own twelve in their order and the page follows
+     listen   the player reads the reader's own posts in their order and the page follows; a bell and a few words between two, a bead
+              lit for each, and the reading goes on when those clips don't load
      offline  opens with no network, and takes over cleanly from the old app's offline copy
      speed    frame times while scrolling and opening a story, with the processor slowed down 6x (phone), 4x (tablet), 2x (laptop)
    --looks-warn: only a page that doesn't open, is empty or errors fails; everything else is a warning (Import today's feed)

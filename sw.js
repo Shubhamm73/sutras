@@ -30,6 +30,6 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
 /* the app asks, once it is idle, for the last week of days, the library, today's pictures and the fonts to be kept ready for offline reading */
 const FONTS=['inter-latin','inter-latin-ext','noto-serif-latin','noto-serif-latin-ext','noto-serif-devanagari'].map(f=>'./fonts/'+f+'.woff2');
 self.addEventListener('message',e=>{const w=e.data&&e.data.warm;if(!Array.isArray(w))return;const base=new URL(self.registration.scope).pathname;
- const days=w.filter(x=>typeof x=='string'&&/^((data|lib)\/[a-z0-9-]+\.json|art\/(p\/)?[a-z0-9-]+\.webp)$/.test(x)).slice(0,160);
+ const days=w.filter(x=>typeof x=='string'&&/^((data|lib)\/[a-z0-9-]+\.json|art\/(p\/)?[a-z0-9-]+\.webp)$/.test(x)).slice(0,260);
  e.waitUntil(caches.open(V).then(async c=>{for(const f of FONTS){if(!(await c.match(f)))try{const r=await fetch(f);if(r.ok)await c.put(f,r)}catch(x){}}
   for(const d of days){const key=base+d;if(/day-|^art\//.test(d)&&await c.match(key,{ignoreSearch:true}))continue;try{const r=await fetch(d,/^art\//.test(d)?{}:{cache:'no-cache'});if(r.ok)await c.put(key,r)}catch(x){}}}))});

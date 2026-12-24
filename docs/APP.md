@@ -3,7 +3,7 @@
 For anyone changing the app (AGENTS.md first). One page, no framework. The code is in src/ and `node tools/build.mjs` joins it into index.html, files in name order. Commit both. Visitors get dist/, made by `node tools/publish.mjs`: only the files named in FILES and FOLDERS there, minified. A new file the app fetches must be under one of those folders, or the live site answers 404.
 
 ## What the app does
-Home opens on the first post, told in full, and is one scroll of twelve, then an ending. Nothing else stands on it. Every post has the same movement: the ordinary thing on top, and the scroll opens it to its underside. A tap opens the fuller story; Back, Escape or a swipe to the right returns to the same place. Only Keep and Send show. Press and hold gives a note and Not for me.
+Home opens on the word सूत्र, a thread, and the first post, told in full. It is one scroll of fifteen posts (twelve for a day made before 25 December 2026), then an ending. Nothing else stands on it. One line of light runs through the whole page: out of the word, over each thing, down beside the words, and to a knot at the end with a bead for each post. Every post has the same movement: the ordinary thing on top, and the scroll opens it to its underside. A tap opens the fuller story; Back, Escape or a swipe to the right returns to the same place. Only Keep and Send show. Press and hold gives a note and Not for me.
 
 ## src/js
 | file | what |
@@ -16,30 +16,31 @@ Home opens on the first post, told in full, and is one scroll of twelve, then an
 | 12-pick | the scene the app chooses when the writer named none: by the words, then the subject |
 | 20-data | norm3 reads a format 3 day; norm2 turns older days, library cards and saved copies into the same shape. byId finds any post. Also: today's file, yesterday's when it is missing, the reserve |
 | 21-memory | what the phone remembers (below) |
-| 22-choose | the reader's twelve of the day's twenty |
+| 22-choose | the reader's fifteen of the day's twenty, never two of a kind side by side |
+| 23-thread | the thread: the figure between two posts (from the post it leads to, never twice in a day), the outline in each scene (art/lines.json), the knot. It measures the page once, then the browser's scroll draws it |
 | 30-home | the page, what is drawn and dropped as you scroll, seen and read, a kept line coming back |
-| 31-layers | everything that opens over Home, Back and swipe, the menu, the sheet from below |
+| 31-layers | everything that opens over Home, Back and swipe, the sheet from below. Explore and your book are pages that wait beside Home, already drawn (page, pageOn, pageOff): a menu tap or a finger only moves them. Every opening uses EASE, and starts once its page is drawn (hold) |
 | 32-story | the fuller story, a word explained, the quiz, notes, Not for me |
 | 33-keep-send | Keep; the card that is sent; the picture a link shows |
-| 34-listen | the recording: the reader's own twelve in their order, the page following |
-| 40, 41, 42 | Explore; your book and Sunday; Settings |
+| 34-listen | the recording: the reader's own posts in their order, the page following. Between two posts the voice stops, a clip from data/audio/cues rings and names what comes, and a bead lights. A clip that is missing or won't load is a pause, never a stop |
+| 40, 41, 42 | Explore, by the thirteen kinds; your book (flip turns its pages; only the page in hand and its neighbours exist) and Sunday; Settings, with a small post at the top that shows each choice |
 | 50, 60 | the account copy (Supabase, docs/ACCOUNTS.md); counts with no names |
 | 90-start | the first paint, a sent link, a newer copy of the day, the offline copy |
 
 ## src/css
-10-base holds the colours, the six text sizes and the tokens: use them, add none. 20-scene is all the movement. 30-home, 40-layers, 60-wide (tablet from 700, laptop from 1000 wide) and 70-light. Saffron is only for what can be tapped.
+10-base holds the colours, the six text sizes and the tokens: use them, add none. 20-scene is the movement of a scene, 25-thread the thread. 30-home, 40-layers, 60-wide (tablet from 700, laptop from 1000 wide) and 70-light. Saffron is only for what can be tapped.
 
 ## The movement
 Each of the nine ways to open (docs/SCENES.md) is a set of keyframes one second long. The browser's own scroll timeline drives them, from the shut post to the turn. Browsers without it get the same keyframes stepped from the scroll (30-home, step). With reduced motion a scene is shut or open. Move only transform and opacity. Any frame may be where a thumb stops: look at each scene at a quarter, a half and three quarters before it ships.
 
-A new thing: a grey picture on a clear ground in art/p/NAME.webp, its name in src/js/09-things.js, lib/scenes.json and docs/SCENES.md, in one commit.
+A new thing: a grey picture on a clear ground in art/p/NAME.webp, its name in src/js/09-things.js, lib/scenes.json and docs/SCENES.md, and `python3 tools/lines.py`, which writes its outline to art/lines.json for the thread to follow. All in one commit.
 
 ## What the phone remembers
-Saved data keeps its names and shapes for ever: people have it on their phones. dr_saved, dr_liked, dr_notes, dr_hl (marked lines), dr_hid, dr_read, dr_seen, dr_guess, dr_words and dr_calls hold posts by id, each with a small copy, so a kept post opens even when its day has changed. dr_taste3 (what they like), dr_day3 (today's twelve), dr_ret3 (lines that came back), dr_set, dr_tsz. A new key that should follow a reader to their other devices goes in ACK in 50-accounts.
+Saved data keeps its names and shapes for ever: people have it on their phones. dr_saved, dr_liked, dr_notes, dr_hl (marked lines), dr_hid, dr_read, dr_seen, dr_guess, dr_words and dr_calls hold posts by id, each with a small copy, so a kept post opens even when its day has changed. dr_taste3 (what they like), dr_day3 (today's posts), dr_ret3 (lines that came back), dr_set, dr_tsz. A new key that should follow a reader to their other devices goes in ACK in 50-accounts.
 Ids: p:KEY for a post, and from the older days n:DATE:KEY, m:DATE:KEY, x:KEY, t:KEY, wow:DATE:N, meme:DATE:N, w:KEY:N. l0 to l35 and p0 up are the first lessons (lib/starter.json).
 
 ## Never an empty page
-No file this morning: yesterday stays until ten, then twelve posts this reader hasn't seen. A broken file: the day before. No network: the offline copy (sw.js) holds the page, the last week, the library and today's pictures. Nothing at all: lib/reserve.json. If you change a font, an icon or a picture the offline copy keeps, raise V in sw.js by one.
+No file this morning: yesterday stays until ten, then posts this reader hasn't seen. A broken file: the day before. No network: the offline copy (sw.js) holds the page, the last week, the library and today's pictures. Nothing at all: lib/reserve.json. If you change a font, an icon or a picture the offline copy keeps, raise V in sw.js by one.
 
 ## Links people send
 s/DATE.KEY is a small page made by tools/publish.mjs. In a chat it shows the ordinary side only (tools/share_pictures.mjs draws the last week's), and it opens the app on that post, about to turn. Older links (#p=ID, ?p=DATE~ID) still open.

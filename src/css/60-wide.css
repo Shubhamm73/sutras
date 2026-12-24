@@ -15,3 +15,5 @@
 @media(hover:hover){.acts button:hover,.row:hover b,.nt:hover b,.subs button:hover,#nav button:hover,.cg:hover{opacity:.78}.post:hover .top{opacity:1}}
 .wide .setv .lh{max-width:720px;margin:0 auto;padding-left:0}
 .wide .end .words{min-height:92svh;padding-bottom:0}
+/* where a scene is narrower than the page, its sides fade as its top and foot do */
+@media(min-width:700px){.box::after{content:'';position:absolute;inset:0;z-index:9;pointer-events:none;background:linear-gradient(90deg,var(--bg),transparent 7% 93%,var(--bg))}}
