@@ -10,7 +10,7 @@ const credit=h=>h?`<p class="cr">Photo: ${h.pg?`<a href="${esc(h.pg)}" target="_
 function storyBody(p){const n=ST.notes[p.id]&&ST.notes[p.id]._note,hl=ST.hl[p.id]&&Array.isArray(ST.hl[p.id]._hl)?ST.hl[p.id]._hl.map(h=>typeof h=='string'?h:h&&(h.t||h.x)||'').filter(Boolean):[];
  const w=[p.who,p.work].filter(Boolean).join(', '),when=p.old?[p.when,TP[p.tp]&&TP[p.tp][0],/^\d{4}/.test(p.d)?dlong(p.d):''].filter(Boolean).join(' · '):'';
  return `<div class="stage"><div class="box"></div></div><div class="txt"><h2 class="top${big(p.top)}">${esc(p.top)}</h2>${when?`<p class="by">${esc(when)}</p>`:''}${verseHTML(p.verse)}<div class="turn">${paras(p.turn)}</div>${p.verse&&p.verse.roman.length?`<div class="rom">${p.verse.roman.map(l=>`<span>${esc(l)}</span>`).join('')}</div>`:''}${p.verse&&p.verse.en?`<p class="en">${esc(p.verse.en)}${p.verse.tr?` <span>${esc(p.verse.tr)}</span>`:''}</p>`:''}
- <div class="more">${moreHTML(p.more)}${quizHTML(p)}</div>${p.line?`<p class="line${lineCls(p.line)}">${esc(p.line)}</p>`:''}${n?`<button class="mynote" data-note>${esc(n)}</button>`:''}${hl.map(h=>`<p class="myhl">${esc(h)}</p>`).join('')}${actsHTML(p)}
+ <div class="more">${moreHTML(p.more)}${quizHTML(p)}</div>${p.line?`<p class="line${lineCls(p.line)}">${esc(p.line)}</p>`:''}${doHTML(p)}${n?`<button class="mynote" data-note>${esc(n)}</button>`:''}${hl.map(h=>`<p class="myhl">${esc(h)}</p>`).join('')}${actsHTML(p)}
  ${p.after?`<button class="aft" data-openid="p:${esc(p.after)}" data-after="${esc(p.after)}">Where this story was before</button>`:''}
  <div class="src">${w?`<p>${esc(w)}</p>`:''}${p.s.map(s=>`<a href="${esc(s[1])}" target="_blank" rel="noopener noreferrer">${esc(s[0])}</a>`).join('')}${credit(p.ph)}</div></div>`}
 let opening=0;

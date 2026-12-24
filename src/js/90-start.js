@@ -13,13 +13,15 @@ async function take(F){if(!F)return;if(later(F,DAY&&{date:DAY.date,updated:DAYF[
  const m=/^#p=(.+)$/.exec(location.hash),q=Q.get('p');let want=null;if(q){const[d,...r]=q.includes('~')?q.split('~'):[q.slice(0,10),'p:'+q.slice(11)];want={d,id:r.join('~')}}else if(m)want={d:'',id:decodeURIComponent(m[1])};
  if(want){history.replaceState({l:0},'',location.pathname);SENT=await Promise.race([byId(want.id,want.d),new Promise(r=>setTimeout(r,6000))])||null}
  let F=LOCAL&&LOCAL.date==today()?LOCAL:null;if(!F){const n=await Promise.race([NET,new Promise(r=>setTimeout(()=>r(undefined),LOCAL?2500:9000))]);F=norm(n)||LOCAL||norm(await NET)}
- if(!F){const L=await reserve().catch(()=>[]);if(L.length>5){learnPosts(L);LIST=choose(L,today(),12,{...COUNT,news:0});DAY={date:today(),fmt:3,posts:L,tomorrow:'',mkt:null};paint()}else paint()}
+ if(!F){const L=await reserve().catch(()=>[]);if(L.length>5){learnPosts(L);LIST=choose(L,today(),wantOf(L),{...cntOf(L),news:0});DAY={date:today(),fmt:3,posts:L,tomorrow:'',mkt:null};paint()}else paint()}
  else await open1(F);
  document.documentElement.classList.add('ready');if(document.fonts)document.fonts.ready.then(()=>THR.lay());NET.then(j=>take(norm(j))).catch(()=>{});
  if(SENT){const a=$('.post.sent',home);if(a)setTimeout(()=>{if(scrollY<20)glide(openY(a),2600)},1500)}
  const go=Q.get('go');if(go){history.replaceState({l:0},'',location.pathname);if(go=='saved')bookOpen();else if(go=='search'){const e=exploreOpen();setTimeout(()=>$('input',e).focus(),300)}else if(go=='listen')toast('Tap to hear today.','Listen',listen)}
  /* once the first scene stands, the pictures of the whole day come in behind it, so a quick thumb never meets an empty stage */
  if(SCN.ok)setTimeout(()=>{SCN.pre(LIST.map(p=>sceneOf(p)));for(const p of LIST)if(p.ph){const i=new Image;i.referrerPolicy='no-referrer';i.src=p.ph.u}},700);
+ /* Explore and the book are made ready while the reader looks at the first post */
+ setTimeout(()=>idle(()=>{pageOf('book');setTimeout(()=>idle(()=>pageOf('look')),500)}),1500);
  tally('open');const n=ddiff(today(),ls.get('dr_first','2000-01-01'))+1;if(n>=1&&n<=3)tally('new'+n);
  if(+ls.get('dr_fresh',0)&&Date.now()-ls.get('dr_fresh',0)<12e4){ls.set('dr_fresh',0);history.replaceState({l:0},'',location.pathname);toast('Fresh copy loaded. Everything you saved is still here.')}
  const E=new IntersectionObserver(x=>{if(x[0].isIntersecting)tally('end')});const en=$('.end');if(en)E.observe(en)

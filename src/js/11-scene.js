@@ -4,7 +4,7 @@ const HOWS=['shadow','over','opens','under','behind','inside','reaches','counts'
 const SCN=(()=>{let w=null,n=0;const wait=new Map();
  const boot=()=>{if(w)return w;const u=URL.createObjectURL(new Blob(['('+SCENEW.toString()+')()'],{type:'text/javascript'}));w=new Worker(u);w.postMessage({init:1,art:new URL('art/',location.href.split(/[?#]/)[0]).href,things:THINGS});
   w.onmessage=e=>{const m=e.data,f=wait.get(m.id);wait.delete(m.id);if(f)m.err?f[1](m.err):f[0](m)};return w};
- const ask=(sp,box)=>new Promise((ok,no)=>{const id=++n;if(box)box._q=id;wait.set(id,[ok,no]);boot().postMessage({id,sp,lt:isLt(),dpr:Math.min(2.5,devicePixelRatio||1)})});
+ const ask=(sp,box)=>new Promise((ok,no)=>{const id=++n;if(box)box._q=id;wait.set(id,[ok,no]);boot().postMessage({id,sp,lt:isLt(),dpr:Math.min(2.5,(devicePixelRatio||1)*(sp.d||1))})});
  const make=(t,b)=>{let e;if(t.b!=null){const p=b[t.b];e=document.createElement('canvas');e.width=p.width;e.height=p.height;const x=e.getContext('bitmaprenderer');if(x)x.transferFromImageBitmap(p);else e.getContext('2d').drawImage(p,0,0)}else e=document.createElement('div');
   e.className=t.c;if(t.s)e.style.cssText=t.s;for(const k of t.k)e.append(make(k,b));return e};
  return{draw:async(sp,box)=>{const m=await ask(sp,box);return make(m.t,m.b)},drop:id=>w&&wait.has(id)&&w.postMessage({drop:id}),pre:L=>boot().postMessage({pre:L}),ok:typeof OffscreenCanvas!='undefined'&&typeof Worker!='undefined'}})();

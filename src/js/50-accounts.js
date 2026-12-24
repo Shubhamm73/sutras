@@ -90,7 +90,7 @@ addEventListener('online',()=>{if(acIn())acSync()});
 /* ---- the box in Settings ---- */
 const acAgo=t=>{const s=(Date.now()-t)/1000;return s<60?'just now':s<3600?Math.round(s/60)+' min ago':s<86400?Math.round(s/3600)+' h ago':Math.round(s/86400)+' d ago'};
 function acBox(){if(!acCfg())return '';const err=AC.err?`<em>${esc(AC.err)}</em>`:'';
- if(!acIn())return `<div class="set acb"><div><b>The same book on every device</b><span>Sign in and your phone, tablet and laptop share what you keep and write. Signed out, everything stays on this device.</span>${err}</div><button data-ac="in">Sign in with Google</button></div>`;
+ if(!acIn())return `<div class="set acb"><div><b>The same book on every device</b><span>Signed out, everything stays on this one.</span>${err}</div><button class="acin" data-ac="in">Sign in with Google</button></div>`;
  const s=AC.s,n=AC.devs||1;return `<div class="set acb"><div><b>${esc(s.name||s.email||'Signed in')}</b><span>${s.name&&s.email?esc(s.email)+' · ':''}On ${n} ${n==1?'device':'devices'}${AC.last?' · '+acAgo(AC.last):''}</span>${err}</div><p class="acr"><button data-ac="now">Sync now</button><button data-ac="out">Sign out</button><button data-ac="del">Delete the online copy</button></p></div>`}
 function acPaint(){const b=$('.acb');if(!b)return;const t=document.createElement('template');t.innerHTML=acBox();b.replaceWith(t.content)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ac]');if(!b)return;const k=b.dataset.ac;buzz(6);

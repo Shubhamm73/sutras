@@ -3,7 +3,7 @@ const ST={};const STK={saved:'dr_saved',liked:'dr_liked',notes:'dr_notes',hl:'dr
 const loadST=()=>{for(const k in STK)ST[k]=obj(ls.get(STK[k],{}));ST.taste=obj(ls.get('dr_taste3',{}));if(!isObj(ST.taste.w))ST.taste={w:{},s:{},n:0};if(!isObj(ST.taste.s))ST.taste.s={};ST.days=obj(ls.get('dr_day3',{}))};loadST();
 const saveST=k=>ls.set(STK[k],ST[k]);
 /* the copy kept with a save is small and enough to show the line, and the post itself when the network is away */
-const slim=p=>p.old?{key:p.key,t:p.top,b:(p.turn||[])[0]||'',take:p.line,tp:p.tp,d:p.d,lines:p.verse?p.verse.lines:undefined,by:p.verse?p.verse.by:undefined,s:p.s}:{v3:1,key:p.key,d:p.d,sub:p.sub,mood:p.mood,idea:p.idea,top:p.top,turn:p.turn,line:p.line,more:p.more,s:p.s,ph:p.ph||undefined,scene:p.scene,verse:p.verse||undefined,who:p.who||undefined,work:p.work||undefined};
+const slim=p=>p.old?{key:p.key,t:p.top,b:(p.turn||[])[0]||'',take:p.line,tp:p.tp,d:p.d,lines:p.verse?p.verse.lines:undefined,by:p.verse?p.verse.by:undefined,s:p.s}:{v3:1,key:p.key,d:p.d,sub:p.sub,mood:p.mood,idea:p.idea,top:p.top,turn:p.turn,line:p.line,more:p.more,s:p.s,ph:p.ph||undefined,scene:p.scene,verse:p.verse||undefined,who:p.who||undefined,work:p.work||undefined,do:p.do||undefined,corner:p.corner||undefined};
 const kept=id=>!!ST.saved[id];
 function keepSet(p,on){if(on)ST.saved[p.id]={...slim(p),id:p.id,_at:Date.now(),_sv:Date.now()};else delete ST.saved[p.id];saveST('saved');if(on)learn(p,3);else learn(p,-3)}
 /* taste: small weights on the subject, the mood and the words of a post. Only the phone (and the reader's own account) ever holds it */
@@ -11,6 +11,8 @@ const STOP=new Set('the a an and or but of to in on at for from with by is are w
 const toks=p=>[...new Set(((p.idea||'')+' '+(p.top||'')).toLowerCase().replace(/[^a-z\u0900-\u097f ]+/g,' ').split(/\s+/).filter(w=>w.length>3&&!STOP.has(w)))].slice(0,14);
 function learn(p,n){if(!p||!n)return;const T=ST.taste,add=(k,v)=>{T.w[k]=Math.max(-8,Math.min(12,(T.w[k]||0)+v))};T.s[p.sub]=Math.max(-10,Math.min(30,(T.s[p.sub]||0)+n));add('m:'+p.mood,n*.3);if(p.side)add('d:'+p.side,n*.5);for(const t of toks(p))add(t,n*.45);
  T.n=(T.n||0)+1;const ks=Object.keys(T.w);if(ks.length>600)ks.sort((a,b)=>Math.abs(T.w[a])-Math.abs(T.w[b])).slice(0,120).forEach(k=>delete T.w[k]);ls.set('dr_taste3',T)}
+/* taste kept under the older names still counts */
+const fond=k=>(ST.taste.s[k]||0)+Object.keys(WASSUB).reduce((n,o)=>n+(WASSUB[o]==k?ST.taste.s[o]||0:0),0);
 const likes=p=>{const W=ST.taste.w;let s=(W['m:'+p.mood]||0)+(p.side?W['d:'+p.side]||0:0);for(const t of toks(p))s+=W[t]||0;return s};
 /* what happened to a post on Home: how long it was on screen decides seen, read, or passed over */
 const act3={open:p=>{learn(p,2)},send:p=>learn(p,4),nope:p=>learn(p,-5),skip:p=>learn(p,-.6),read:p=>learn(p,.5)};

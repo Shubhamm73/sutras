@@ -126,7 +126,7 @@ a{color:var(--sf);text-decoration:none}img{display:block;-webkit-user-drag:none}
 .nosda .post .st *{animation-play-state:paused;animation-delay:calc(var(--p,0)*-1s)}
 @media(prefers-reduced-motion:reduce){.post .st *{animation-play-state:paused;animation-delay:calc(var(--p,0)*-1s);transition:none}.post .st{transition:opacity .2s}}
 /* already open: in the fuller story, on Sunday, in the card we send */
-.story .st *,.sk .st *,.st.fix *,.st.fix{animation-timeline:auto!important;animation-play-state:paused!important;animation-delay:-1s!important;animation-duration:1s!important}.st.fix.shut *,.st.fix.shut{animation-delay:0s!important}
+.story .st *,.sk .st *,.bkp .st *,.st.fix *,.st.fix{animation-timeline:auto!important;animation-play-state:paused!important;animation-delay:-1s!important;animation-duration:1s!important}.st.fix.shut *,.st.fix.shut{animation-delay:0s!important}
 .flat{position:fixed;left:-3000px;top:0;container-type:inline-size;pointer-events:none}
 /* ===== the thread. u: how much of a piece is drawn (0 to 1), v: how much has been pulled through ===== */
 #home{position:relative}.thr{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:clip}.tk{position:absolute;left:0;width:1px;height:1px;pointer-events:none}
@@ -157,7 +157,7 @@ a{color:var(--sf);text-decoration:none}img{display:block;-webkit-user-drag:none}
 .sda .tS.first .tl{animation:tu 1.7s 1.4s cubic-bezier(.35,.1,.3,1) both,tv 1s linear forwards;animation-timeline:auto,--t}.sda .tS.first .tip{animation:tt 1.7s 1.4s cubic-bezier(.35,.1,.3,1) both;animation-timeline:auto}
 }
 /* the word it comes from: the letters hang from the thread, as they do from their own top line */
-.hd{position:relative;padding:4px var(--side) 0}.hd .day{padding:0;display:block}.hd .mean{display:flex;align-items:flex-start;gap:14px;margin-top:4px}.su{font:500 38px/54px var(--deva);height:54px;color:var(--ink);letter-spacing:0}.mean p{color:var(--mut);font-size:var(--t2);line-height:1.36;padding-top:21px;text-wrap:balance}
+.hd{position:relative;padding:4px var(--side) 0}.hd .day{padding:0;display:block}.hd .mean{display:flex;align-items:flex-start;gap:16px;margin-top:8px}.su{font:500 46px/66px var(--deva);height:66px;color:var(--ink);letter-spacing:0}.mean p{color:color-mix(in oklab,var(--ink) 74%,var(--bg));font:400 18px/1.42 var(--serif);letter-spacing:-.004em;padding-top:27px;text-wrap:balance}
 @media(min-width:700px){.hd .day,.hd .mean{max-width:620px;margin-left:auto;margin-right:auto}}
 .wide .hd{padding:0}.wide .hd .day{max-width:1460px;padding-left:calc(var(--sw) + 44px)}.wide .hd .mean{position:absolute;left:0;right:0;top:-8px;max-width:1460px;margin:0 auto}
 /* light mode: ink on paper */
@@ -174,6 +174,7 @@ a{color:var(--sf);text-decoration:none}img{display:block;-webkit-user-drag:none}
 :root{--gap:11svh}.mk{display:block;height:1px;margin-top:var(--gap)}.vs .mk{margin-top:9svh}
 .turn p{font-size:var(--t3);line-height:1.52}.turn p+p{margin-top:.72em}
 .words .line,.txt .line,.ret .line,.sk .line{font:400 var(--t4)/1.4 var(--serif);letter-spacing:-.012em;color:color-mix(in oklab,var(--c2) 46%,var(--ink));margin-top:1.05em;text-wrap:balance}.line.b{font-size:var(--t5);line-height:1.3;letter-spacing:-.018em}
+.do{display:flex;gap:12px;margin-top:18px;color:color-mix(in oklab,var(--ink) 82%,var(--bg));font-size:var(--t3);line-height:1.48}.do svg{flex:none;width:26px;height:16px;margin-top:.32em;fill:none;stroke:color-mix(in oklab,var(--c2) 70%,var(--ink));stroke-width:1.4;stroke-linecap:round}
 .lit{animation:lit 1.1s ease-out}@keyframes lit{0%{opacity:.35}35%{opacity:1;filter:brightness(1.35)}100%{opacity:1}}
 .since{color:var(--mut);font-size:var(--t2);line-height:1.45}.words .since{margin:14px 0 0}
 .by{color:var(--mut);font-size:var(--t2);margin-top:8px}
@@ -187,11 +188,15 @@ a{color:var(--sf);text-decoration:none}img{display:block;-webkit-user-drag:none}
 /* ===== the bar below: four small lights, gone while you read ===== */
 #nav{position:fixed;z-index:20;left:0;right:0;bottom:0;height:var(--nav);padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(transparent,var(--bg) 34%);transition:transform .28s var(--e),opacity .2s}#nav.off{transform:translate3d(0,100%,0)}#nav.gone{transform:translate3d(0,100%,0);visibility:hidden;transition:transform .28s var(--e),visibility 0s .28s}
 #nav button{display:grid;place-items:center;color:var(--mut)}#nav .ic{width:25px;height:25px}#nav span{position:absolute;opacity:0;pointer-events:none}#nav .on{color:var(--ink)}#nav .on .ic{stroke-width:2.1}
-/* the voice */
-#player{position:fixed;z-index:19;left:0;right:0;bottom:0;padding:0 6px calc(var(--nav) - 4px);height:calc(var(--nav) + 56px);display:grid;grid-template-columns:52px 1fr 46px 46px;align-items:center;background:linear-gradient(transparent,var(--bg) 22%);transform:translate3d(0,100%,0);transition:transform .3s var(--e)}#player.up{transform:none}#nav.off~#player.up{transform:translate3d(0,56px,0)}
-#player button{height:52px;display:grid;place-items:center;color:var(--sf)}#player .pt{display:block;color:var(--ink);font:400 var(--t2)/52px var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pf{position:absolute;left:0;right:0;top:12px;height:2px;background:var(--sf);transform-origin:0 50%;transform:scaleX(0)}
+/* the voice: its thread runs along the top of the bar, one bead a post, and trembles where the voice is */
+#player{position:fixed;z-index:19;left:0;right:0;bottom:0;padding:14px 6px calc(var(--nav) - 6px);height:calc(var(--nav) + 70px);display:grid;grid-template-columns:50px minmax(0,1fr) 40px 40px 44px;align-items:center;background:linear-gradient(transparent,var(--bg) 26%);transform:translate3d(0,100%,0);transition:transform .34s cubic-bezier(.22,.82,.24,1)}#player.up{transform:none}#nav.off~#player.up{transform:translate3d(0,54px,0)}
+#player button{height:52px;display:grid;place-items:center;color:var(--sf)}#player .pt{display:block;width:100%;min-width:0;text-align:left;padding:0 6px 0 4px;color:var(--ink)}#player .pt small,#player .pt span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#player .pt small{color:var(--mut);font-size:var(--t1);line-height:18px;padding-top:6px}#player .pt span{font:400 var(--t2)/22px var(--serif)}
+.pl0,.pf{position:absolute;left:0;right:0;top:17px;height:1.6px;background:color-mix(in oklab,#F4C98A 24%,transparent)}.pf{background:#F4C98A;box-shadow:0 0 10px #F4A34088;transform-origin:0 50%;transform:scaleX(0)}
+.pbs{position:absolute;left:0;right:0;top:17.8px;height:0}.pb{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:color-mix(in oklab,var(--c) 34%,var(--bg));transition:background-color .4s}.pb.on{background:color-mix(in oklab,var(--c) 84%,#fff);box-shadow:0 0 10px 1px color-mix(in oklab,var(--c) 60%,transparent)}
+.pw{position:absolute;left:-17px;top:10.8px;width:34px;height:14px;fill:none;stroke:#FBE3BC;stroke-width:1.6;stroke-linecap:round;opacity:0;transition:opacity .3s}.pw path{transform-origin:50% 50%;transform:scaleY(.1)}.run .pw{opacity:1}.run .pw path{animation:pw .52s ease-in-out infinite alternate}@keyframes pw{from{transform:scaleY(.18)}to{transform:scaleY(1)}}@media(prefers-reduced-motion:reduce){.run .pw path{animation:none}}
+.lt .pf{background:#B26A12;box-shadow:none}.lt .pl0{background:#B26A1240}.lt .pw{stroke:#8A4E08}.lt .pb.on{box-shadow:none;background:color-mix(in oklab,var(--c) 82%,#2a1a08)}
 .pl #home{padding-bottom:calc(var(--nav) + 100px)}
-#toast{position:fixed;z-index:60;left:50%;bottom:calc(var(--nav) + 14px);transform:translate(-50%,16px);opacity:0;pointer-events:none;display:flex;gap:16px;align-items:center;max-width:calc(100vw - 32px);width:max-content;padding:12px 18px;border-radius:24px;background:#26231f;color:#F3EFE8;font-size:var(--t2);line-height:1.35;transition:transform .24s var(--e),opacity .2s}#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#toast button{color:#F4A340;font-weight:550;min-height:28px;flex:none}.pl #toast{bottom:calc(var(--nav) + 66px)}
+#toast{position:fixed;z-index:60;left:50%;bottom:calc(var(--nav) + 14px);transform:translate(-50%,16px);opacity:0;pointer-events:none;display:flex;gap:16px;align-items:center;max-width:calc(100vw - 32px);width:max-content;padding:12px 18px;border-radius:24px;background:#26231f;color:#F3EFE8;font-size:var(--t2);line-height:1.35;transition:transform .24s var(--e),opacity .2s}#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#toast button{color:#F4A340;font-weight:550;min-height:28px;flex:none}.pl #toast{bottom:calc(var(--nav) + 78px)}
 /* the last page has room below, so its window is fully open when the scroll ends */
 .end .words{min-height:calc(100svh - var(--sh) - 18px)}.end{padding-bottom:0}#home{padding-bottom:0}
 /* a short phone: the picture keeps its width, and the space under it gives way so the first words still show */
@@ -220,7 +225,7 @@ table{width:100%;border-collapse:collapse;margin-top:.7em;font-size:var(--t2);fo
 .subs{padding:4px 0 6px}.subs button{position:relative;display:flex;align-items:center;width:100%;height:104px;padding:0 var(--side);font:400 var(--t5)/1.2 var(--serif);letter-spacing:-.018em;overflow:clip}.subs button b{position:relative;z-index:1;font-weight:400;text-shadow:0 0 14px var(--bg),0 0 6px var(--bg)}.subs .box{position:absolute;right:0;top:-12px;width:146px;height:128px;margin:0;-webkit-mask:linear-gradient(90deg,#0000,#000 34%);mask:linear-gradient(90deg,#0000,#000 34%)}.subs .st *{animation-play-state:paused;animation-delay:-.9s}.lib h2,.mk0 h2,.bx h2,.keeps h2,.hs h2{color:var(--mut);font-weight:400;font-size:var(--t2);padding:26px var(--side) 4px}.mk0{padding-bottom:20px}.mk0 table,.mk0 .by{width:calc(100% - 2*var(--side));margin:4px var(--side) 0}
 .qs{padding:0 var(--side);max-width:660px;margin:0 auto}.qs .row{padding:22px 0;color:var(--sf)}.q1{padding-bottom:20px}
 /* your book */
-.kl{position:relative;padding:16px var(--side) 18px;isolation:isolate}.kl b{display:block;font:400 var(--t4)/1.38 var(--serif);letter-spacing:-.012em;color:color-mix(in oklab,var(--c2) 46%,var(--ink));text-wrap:pretty}.kl span{margin-top:6px}.empty{padding:14svh var(--side) 6svh}.empty .line{font:400 var(--t5)/1.3 var(--serif)}.empty p+p{color:var(--mut);margin-top:14px}.wd{padding:8px var(--side);color:var(--mut);font-size:var(--t2)}.wd b{color:var(--ink);font-weight:500}
+.kl{position:relative;padding:16px var(--side) 18px;isolation:isolate}.kl b{display:block;font:400 var(--t4)/1.38 var(--serif);letter-spacing:-.012em;color:color-mix(in oklab,var(--c2) 46%,var(--ink));text-wrap:pretty}.kl span{margin-top:6px}.wd{padding:8px var(--side);color:var(--mut);font-size:var(--t2)}.wd b{color:var(--ink);font-weight:500}
 /* settings */
 .sets{max-width:660px;margin:0 auto}.set{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;padding:16px var(--side);flex-wrap:wrap}.set b{display:block;font-weight:400}.set div{flex:1 1 200px}.set span,.set em{display:block;color:var(--mut);font-size:var(--t2);line-height:1.4;font-style:normal}.set em{color:var(--r)}.acb button,.acr button{color:var(--sf);min-height:44px;font-size:var(--t2)}.acr{display:flex;gap:22px;width:100%;flex-wrap:wrap}.seg{display:flex;gap:4px;flex-wrap:wrap}.seg button{min-height:40px;padding:0 12px;border-radius:20px;color:var(--sf);font-size:var(--t2)}.seg .on{background:var(--box2);color:var(--ink)}
 .sw input{appearance:none;-webkit-appearance:none;width:50px;height:30px;border-radius:15px;background:#38332d;position:relative;flex:none;cursor:pointer;transition:background-color .2s}.sw input::after{content:'';position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .22s var(--e)}.sw input:checked{background:var(--sf)}.sw input:checked::after{transform:translateX(20px)}.tip{padding:14px var(--side) 0;color:var(--mut);font-size:var(--t2)}
@@ -230,6 +235,49 @@ table{width:100%;border-collapse:collapse;margin-top:.7em;font-size:var(--t2);fo
 .sbx textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:0;border-radius:14px;padding:14px;resize:none;outline:0;line-height:1.5}.card{aspect-ratio:4/5;width:min(100%,46svh);margin:0 auto;border-radius:14px;overflow:hidden;background:var(--bg)}.card img{width:100%;height:100%}.cwait{height:100%}
 
 .sr.three button{white-space:nowrap}
+
+/* ===== Explore and your book: pages that wait beside Home, drawn and still. One movement, only a transform; the thread is their edge ===== */
+.pg{transform:translate3d(calc(100% + 18px),0,0);transition:transform .38s cubic-bezier(.22,.82,.24,1)}.pg.at{transform:none}.pg.now,.pg.drag{transition:none}
+.pg::before{content:'';position:absolute;z-index:3;left:-1px;top:0;bottom:0;width:1.5px;background:linear-gradient(transparent,#F4C98A 18% 82%,transparent);box-shadow:0 0 12px 1px #F4A34066;pointer-events:none}
+.pdim{position:fixed;inset:0;z-index:9;background:#000;opacity:0;pointer-events:none;transition:opacity .34s ease-out}.pdim.on{opacity:.6}.pdim.drag{transition:none}#home{touch-action:pan-y pinch-zoom}
+.nl{position:absolute;left:0;top:44px;width:25%;height:2px;display:grid;place-items:center;pointer-events:none;transform:translate3d(calc(var(--ni,0)*100%),0,0);transition:transform .38s cubic-bezier(.22,.82,.24,1)}.nl.drag{transition:none}.nl b{display:block;width:20px;height:2px;border-radius:2px;background:#F4C98A;box-shadow:0 0 9px 1px #F4A34080}
+.wide .pg{transform:translate3d(0,40px,0);opacity:0;pointer-events:none;transition:transform .3s cubic-bezier(.22,.82,.24,1),opacity .2s ease-out}.wide .pg.at{transform:none;opacity:1;pointer-events:auto}.wide .pg.now{transition:none}.wide .pg::before{display:none}.wide .pdim{display:none}
+.wide .nl{left:12px;top:calc(50% - 133px);width:2px;height:56px;transform:translate3d(0,calc(var(--ni,0)*70px),0)}.wide .nl b{width:2px;height:22px}
+.lt .pg::before,.lt .nl b{background:#B26A12;box-shadow:none}
+@media(prefers-reduced-motion:reduce){.pg,.pdim,.nl{transition:none!important}}
+
+/* ===== the book. --bh: the height of a page; the picture gives way before the words do ===== */
+.lhb{display:flex;gap:2px;margin-right:-10px}.lhb .cg{margin:0}
+.bst{display:grid;grid-template-columns:repeat(var(--n),auto);justify-content:start;gap:24px;padding:2px var(--side) 8px}.bst button{position:relative;min-height:40px;color:var(--mut);font-size:var(--t3)}.bst [aria-selected=true]{color:var(--ink)}.bst [aria-selected=true]::after{content:'';position:absolute;left:0;right:0;bottom:4px;height:2px;border-radius:2px;background:#F4C98A;box-shadow:0 0 9px 1px #F4A34080}
+.bookv{--bh:clamp(410px,calc(100svh - 252px),640px);--sw:min(100vw,calc((var(--bh) - 216px)*412/360));--sh:calc(var(--sw)*360/412)}
+.bks{position:relative;height:var(--bh);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x pan-y;outline-offset:-3px}.bks::-webkit-scrollbar{display:none}.bks>i{position:absolute;top:0;width:100%;height:1px;scroll-snap-align:start;scroll-snap-stop:always;pointer-events:none}
+.bkv{position:sticky;left:0;width:100%;height:100%;perspective:1500px;perspective-origin:50% 46%;overflow:clip}
+.bkp{position:absolute;inset:0;background:var(--bg);transform-origin:0 50%;backface-visibility:hidden;will-change:transform;display:flex;flex-direction:column;cursor:pointer}
+.bkp::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#000,#000a);opacity:var(--s,0);pointer-events:none}
+/* the binding: the thread, stitched through the edge every page turns on */
+.bkp::before{content:'';position:absolute;z-index:3;left:8px;top:10px;bottom:10px;width:1.6px;border-radius:2px;background:repeating-linear-gradient(color-mix(in oklab,var(--c2) 55%,#F8D9A8) 0 17px,#0000 17px 27px);opacity:.8;pointer-events:none}
+.bkl{flex:none}.bkr{position:relative;padding:4px var(--side) 0 26px;max-width:640px;width:100%;margin:0 auto}.bkt{display:block;width:100%}.bkt:active{transform:none}.bkt .line{display:block;font:400 var(--t4)/1.38 var(--serif);letter-spacing:-.012em;color:color-mix(in oklab,var(--c2) 46%,var(--ink));text-wrap:balance}.bkt .line.b{font-size:var(--t5);line-height:1.3;letter-spacing:-.018em}.bkt span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:var(--mut);font-size:var(--t2);line-height:1.45;margin-top:12px}.bkr .do{font-size:var(--t2);margin-top:14px}.bkd{color:color-mix(in oklab,var(--mut) 80%,var(--bg));font-size:var(--t1);margin-top:12px}
+.bkn{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;padding:4px 8px 0;max-width:640px;margin:0 auto;color:var(--sf)}.bkn button{height:44px;display:grid;place-items:center}.bkc{text-align:center;color:var(--mut);font-size:var(--t1);margin-top:-4px;font-variant-numeric:tabular-nums}
+.bkn input{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:none;outline-offset:-8px;touch-action:none;cursor:pointer;margin:0}.bkn input::-webkit-slider-runnable-track{height:1.6px;border-radius:2px;background:linear-gradient(90deg,#F4C98A55,#F4C98A,#F4C98A55)}.bkn input::-moz-range-track{height:1.6px;border-radius:2px;background:linear-gradient(90deg,#F4C98A55,#F4C98A,#F4C98A55)}.bkn input::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;margin-top:-6.7px;border-radius:50%;background:#F4C98A;box-shadow:0 0 12px 2px #F4A34066}.bkn input::-moz-range-thumb{border:0;width:15px;height:15px;border-radius:50%;background:#F4C98A;box-shadow:0 0 12px 2px #F4A34066}
+.bke{padding:0 var(--side) 3svh;max-width:660px;margin:0 auto}.bke .box{margin:0 auto 8px;--sw:min(100vw,46svh)}.bke .line{font:400 var(--t5)/1.3 var(--serif)}.bke p+p{color:var(--mut);margin-top:14px}.bke .st *{animation-play-state:paused;animation-delay:-.9s}
+@media(min-width:700px){.bookv{--bh:clamp(480px,calc(100svh - 250px),820px);--sw:min(620px,calc((var(--bh) - 230px)*412/360))}.bkb .bst,.bookv .find{max-width:720px;margin-left:auto;margin-right:auto}.bookv .lh{max-width:720px;margin:0 auto}}
+.wide .bookv{--bh:clamp(420px,calc(100svh - 236px),760px);--sw:min(calc(50vw - 90px),calc((var(--bh) - 30px)*412/360),660px)}.wide .bookv .lh,.wide .bkb .bst,.wide .bookv .find{max-width:1200px;padding-left:0;padding-right:0}
+.wide .bks{max-width:1200px;margin:0 auto}.wide .bkv{perspective:2400px}.wide .bkp{background:none;display:block;will-change:auto;backface-visibility:visible;transform-style:preserve-3d}.wide .bkp::before,.wide .bkp::after{display:none}
+.wide .bkl,.wide .bkr{position:absolute;top:0;bottom:0;width:50%;max-width:none;margin:0;background:var(--bg);backface-visibility:hidden;will-change:transform;display:flex;flex-direction:column;justify-content:center}.wide .bkl{left:0;transform-origin:100% 50%;align-items:center}.wide .bkr{left:50%;transform-origin:0 50%;padding:0 7% 0 8%}
+.wide :is(.bkl,.bkr)::after{content:'';position:absolute;inset:0;background:#000;opacity:var(--s,0);pointer-events:none}.wide .bkr::before{content:'';position:absolute;left:-1px;top:3%;bottom:3%;width:1.8px;border-radius:2px;background:repeating-linear-gradient(color-mix(in oklab,var(--c2) 55%,#F8D9A8) 0 20px,#0000 20px 32px);opacity:.8}
+.wide .bkt .line{font-size:var(--t4)}.wide .bkt .line.b{font-size:var(--t5)}
+.lt .bkp::after{background:linear-gradient(90deg,#0005,#0002)}.lt.wide :is(.bkl,.bkr)::after{background:#0006}.lt .bkp::before,.lt .bkr::before{opacity:.95;filter:saturate(1.4) brightness(.7)}.lt .bst [aria-selected=true]::after,.lt .bkn input::-webkit-slider-thumb{background:#B26A12;box-shadow:none}.lt .bkn input::-webkit-slider-runnable-track{background:#B26A1288}
+
+.pg.at:not(.drag)::before{opacity:0;transition:opacity .12s .3s}
+:is(.bkl,.bke) .box{-webkit-mask:linear-gradient(90deg,#0000,#000 9% 91%,#0000);mask:linear-gradient(90deg,#0000,#000 9% 91%,#0000)}
+/* ===== settings: the thread down the side, a bead at each group ===== */
+.sets{position:relative;padding:0 0 12px}.ssm{position:relative;height:calc(var(--t4)*5.6 + 40px);margin-bottom:6px;padding:0 var(--side);display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate;overflow:clip}.ssm .box{position:absolute;z-index:-1;right:0;top:-30px;--sw:min(330px,82vw);--sh:calc(var(--sw)*360/412);margin:0;opacity:.85;-webkit-mask:radial-gradient(62% 60% at 66% 46%,#000 38%,#0000);mask:radial-gradient(62% 60% at 66% 46%,#000 38%,#0000)}.ssm .st *{animation-play-state:paused;animation-delay:-.94s}
+.lt .ssm :is(.line,.s2){text-shadow:0 0 14px #fff,0 0 5px #fff,0 0 3px #fff}.ssm .line{font:400 var(--t4)/1.36 var(--serif);letter-spacing:-.012em;color:color-mix(in oklab,var(--c2) 46%,var(--ink));max-width:17em;text-shadow:0 0 18px var(--bg),0 0 6px var(--bg);text-wrap:balance}.ssm .s2{margin-top:8px;font-size:var(--t3);line-height:1.5;max-width:30em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 14px var(--bg),0 0 5px var(--bg)}
+.sg{position:relative;padding:14px 0 6px 18px}.sg h2{position:relative;font-weight:400;font-size:var(--t2);color:var(--mut);padding:8px var(--side) 2px}.sg::before{content:'';position:absolute;left:var(--side);top:0;bottom:0;width:1.4px;background:color-mix(in oklab,#F4C98A 46%,var(--bg))}.sg h2::before{content:'';position:absolute;left:calc(var(--side) - 21.5px);top:calc(8px + .5em);width:8px;height:8px;border-radius:50%;background:#F4C98A;box-shadow:0 0 10px 1px #F4A34066}.sg:last-of-type::before{bottom:20px;background:linear-gradient(color-mix(in oklab,#F4C98A 46%,var(--bg)) 70%,transparent)}
+.sg .set{padding:13px var(--side);min-height:52px;color:var(--ink)}.sg .set span{font-size:var(--t2)}.sg .set:has(.tzs,.seg)>div{flex:1 1 74px}.sg .seg{margin-right:-12px}.acin{flex:none;padding:0 16px;border-radius:22px;background:var(--box2)}.sg .acb>div{flex:1 1 190px}
+.tzs{position:relative;display:grid;grid-template-columns:repeat(4,48px);align-items:end}.tzs::before{content:'';position:absolute;left:24px;right:24px;bottom:8px;height:1.4px;background:color-mix(in oklab,#F4C98A 46%,var(--bg))}.tzs button{position:relative;height:62px;display:grid;place-items:end center;padding-bottom:18px;color:var(--mut)}.tzs span{font-family:var(--serif);line-height:1;color:inherit!important;font-size:inherit}.tzs button::after{content:'';position:absolute;left:50%;bottom:5px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:color-mix(in oklab,#F4C98A 40%,var(--bg));transition:transform .24s var(--e),background-color .2s}.tzs .on{color:var(--ink)}.tzs .on::after{background:#F4C98A;transform:scale(1.75);box-shadow:0 0 10px 1px #F4A34066}
+.lt :is(.sg::before,.tzs::before){background:#B26A1270}.lt .sg h2::before,.lt .tzs .on::after{background:#B26A12;box-shadow:none}
+.wide .setv .ssm,.wide .sg h2,.wide .sg .set{padding-left:18px;padding-right:0}.wide .sg{padding-left:0}.wide .sg::before{left:0}.wide .sg h2::before{left:-3.5px}
 /* ===== tablet: one calm column, larger. Laptop and wide tablet: the picture stands on the left and the words pass on the right ===== */
 @media(min-width:700px){:root{--side:24px;--sw:min(620px,calc(var(--vh)*.58))}.post>.top,.sun .top,.day,.sun p,.dh,.end>.top{max-width:668px;margin-left:auto;margin-right:auto;width:100%}.words{max-width:668px}.ret,.sk .line,.sk .since,.none>*{max-width:668px;margin-left:auto;margin-right:auto}.lh,.find,.subs,.lib,.mkw,.keeps,.bx,.empty,.res,.hs{max-width:720px;margin-left:auto;margin-right:auto}.find{width:calc(100% - 48px)}.sbx{bottom:24px;border-radius:24px}}
 .wide{--side:0px;--navw:84px;--sw:min(56vw - 48px,calc(var(--vh)*1.04),900px);--t3:clamp(18px,1.55vw,21px);--t4:clamp(25px,2.35vw,32px);--t5:clamp(31px,3vw,42px)}.wide[data-tsz=s]{--t3:17px;--t4:24px;--t5:31px}.wide[data-tsz=l]{--t3:22px;--t4:31px;--t5:40px}.wide[data-tsz=x]{--t3:24.5px;--t4:34px;--t5:44px}
@@ -243,7 +291,7 @@ table{width:100%;border-collapse:collapse;margin-top:.7em;font-size:var(--t2);fo
 .wide .ret{max-width:760px;margin:0 auto;padding:14svh 0 20svh}.wide .sun{max-width:760px;margin:0 auto;padding-top:22svh}.wide .sk{max-width:760px;margin:0 auto}.wide .sun .top,.wide .sun p{padding-left:0;padding-right:0}.wide .end{min-height:110svh}
 .wide .story{max-width:1460px;margin:0 auto;display:grid;grid-template-columns:var(--sw) minmax(0,1fr);column-gap:44px;padding-right:40px}.wide .story .stage{position:sticky;top:calc((100svh - var(--sh))/2);align-self:start;margin-top:calc((100svh - var(--sh))/2)}.wide .txt{padding:16svh 0;max-width:600px;margin:0}.wide .bk{left:calc(var(--navw) + 8px);top:18px}
 .wide .older .lh{max-width:1240px;margin:0 auto;padding:26px 0 0 60px}.wide .dh{max-width:1240px;margin:0 auto;padding:30px 0 0}.wide .tab .lh{padding-top:40px}.wide .set,.wide .row,.wide .nt,.wide .kl,.wide .subs button,.wide .lib h2,.wide .mk0 h2,.wide .bx h2,.wide .keeps h2{padding-left:0;padding-right:0}.wide .mk0 table,.wide .mk0 .by{width:100%;margin-left:0}.wide .find{width:100%;margin-left:auto;margin-right:auto}.wide .setv .sets,.wide .hs,.wide .qs{padding-top:10px}
-.wide #player{left:var(--navw);right:0;height:72px;padding:0 24px 8px;max-width:900px;margin:0 auto}.wide #nav.off~#player.up{transform:none}.wide #toast{bottom:28px}.wide.pl #toast{bottom:84px}.wide .sbx{--side:26px}
+.wide #player{left:var(--navw);right:0;height:92px;padding:18px max(24px,calc(50vw - 420px)) 6px}.wide #nav.off~#player.up{transform:none}.wide #toast{bottom:28px}.wide.pl #toast{bottom:84px}.wide .sbx{--side:26px}
 @media(hover:hover){.acts button:hover,.row:hover b,.nt:hover b,.subs button:hover,#nav button:hover,.cg:hover{opacity:.78}.post:hover .top{opacity:1}}
 .wide .setv .lh{max-width:720px;margin:0 auto;padding-left:0}
 .wide .end .words{min-height:92svh;padding-bottom:0}
@@ -251,7 +299,7 @@ table{width:100%;border-collapse:collapse;margin-top:.7em;font-size:var(--t2);fo
 .lt{color-scheme:light;--bg:#fff;--ink:#17130E;--mut:#6B645A;--sf:#A85C00;--box:#F4F1EB;--box2:#E7E2D9;--ln:#E6E1D8;--g:#0B7A50;--r:#C2303A;scrollbar-color:#c9c2b6 transparent}
 .lt .words .line,.lt .txt .line,.lt .ret .line,.lt .sk .line,.lt .kl b{color:color-mix(in oklab,var(--c2) 42%,#17130E)}
 .lt .ln{background:linear-gradient(90deg,#0000,var(--c2) 30% 70%,#0000);box-shadow:none}.lt .gw{mix-blend-mode:multiply;opacity:.0}.lt .hush{background:radial-gradient(38% 34% at 50% 46%,#fff0 40%,#ffffffe0 100%)}.lt .hint{opacity:.3}
-.lt .sr .go{color:#fff}.lt .sbk{background:#17130e66}.lt .sw input{background:#c9c2b6}.lt .sbx textarea{background:#fff}.lt .dim{background:#17130e}
+.lt .sr .go{color:#fff}.lt .sbk{background:#17130e66}.lt .sw input:not(:checked){background:#c9c2b6}.lt .sbx textarea{background:#fff}.lt .dim{background:#17130e}
 </style></head>
 <body>
 <noscript><p style="padding:24px;color:#f3efe8">Sutras needs JavaScript turned on.</p></noscript>
@@ -480,7 +528,7 @@ const HOWS=['shadow','over','opens','under','behind','inside','reaches','counts'
 const SCN=(()=>{let w=null,n=0;const wait=new Map();
  const boot=()=>{if(w)return w;const u=URL.createObjectURL(new Blob(['('+SCENEW.toString()+')()'],{type:'text/javascript'}));w=new Worker(u);w.postMessage({init:1,art:new URL('art/',location.href.split(/[?#]/)[0]).href,things:THINGS});
   w.onmessage=e=>{const m=e.data,f=wait.get(m.id);wait.delete(m.id);if(f)m.err?f[1](m.err):f[0](m)};return w};
- const ask=(sp,box)=>new Promise((ok,no)=>{const id=++n;if(box)box._q=id;wait.set(id,[ok,no]);boot().postMessage({id,sp,lt:isLt(),dpr:Math.min(2.5,devicePixelRatio||1)})});
+ const ask=(sp,box)=>new Promise((ok,no)=>{const id=++n;if(box)box._q=id;wait.set(id,[ok,no]);boot().postMessage({id,sp,lt:isLt(),dpr:Math.min(2.5,(devicePixelRatio||1)*(sp.d||1))})});
  const make=(t,b)=>{let e;if(t.b!=null){const p=b[t.b];e=document.createElement('canvas');e.width=p.width;e.height=p.height;const x=e.getContext('bitmaprenderer');if(x)x.transferFromImageBitmap(p);else e.getContext('2d').drawImage(p,0,0)}else e=document.createElement('div');
   e.className=t.c;if(t.s)e.style.cssText=t.s;for(const k of t.k)e.append(make(k,b));return e};
  return{draw:async(sp,box)=>{const m=await ask(sp,box);return make(m.t,m.b)},drop:id=>w&&wait.has(id)&&w.postMessage({drop:id}),pre:L=>boot().postMessage({pre:L}),ok:typeof OffscreenCanvas!='undefined'&&typeof Worker!='undefined'}})();
@@ -528,28 +576,31 @@ const WORDS=[[/\broti|chapati|phulka|\batta\b/,'roti'],[/matchbox|matchstick/,'m
 [/virus|vaccine|ebola|covid|outbreak|infect/,'virus'],[/bacteria|germ|microb/,'germs'],[/medicine|drug|pill|doctor|hospital/,'pills'],[/\bdna\b|gene|cell\b/,'dna'],[/brain|mind|memory|thought/,'brain'],[/nerve|neuron/,'neuron'],[/heart|love|ishq|dil\b/,'heart'],[/eye|see\b|look at/,'eye'],[/teeth|tooth/,'tooth'],[/sleep|night|dream|insomnia/,'bed'],[/tired|sad|alone|lonely|grief|regret|sorrow/,'person-low'],[/friend/,'two-talking'],[/father|mother|parent|son\b|daughter|child/,'parent-child'],[/family|relatives/,'family-table'],[/husband|wife|couple|partner/,'couple'],[/boss|office|manager|job\b|work\b|career|busy/,'person-suit'],[/crowd|people|society|everyone/,'crowd'],[/queue|wait/,'queue'],[/old age|elder|aging/,'person-old'],[/walk/,'person-walk'],[/run\b|running|race/,'person-run'],[/climb|mountain|everest/,'person-climb'],[/choice|decid|decision/,'signpost'],[/balance|fair|weigh/,'scales'],[/argue|fight|conflict/,'tug'],[/mask|pretend|fake|lie\b|lying/,'mask'],[/mirror|vanity|self\b/,'mirror'],[/puppet|control/,'puppet'],[/trap|scam|fraud/,'mousetrap'],[/chain|habit/,'chain'],[/knot|thread/,'knotted-thread'],[/domino|effect|chain reaction/,'dominoes'],[/clock|time\b|minute|hour|late\b/,'clock'],[/book|novel|read\b|library|printed/,'books'],[/letter|mail|email/,'envelope'],[/poem|poet|verse|write|writer|ink/,'quill'],[/news|headline|journalis/,'newspaper'],[/exam|school|student|study|test\b/,'exam-paper'],[/math|number|sum\b|statistic|percent|average/,'calculator'],[/game theory|player/,'pawns'],[/idea|invent|light\b/,'bulb'],[/magnet/,'magnet'],[/atom|quantum|physics/,'atom'],[/chemi|acid|molecul|salt|sugar/,'molecule'],[/lab|experiment|researcher|scientist/,'flask'],[/search|find/,'magnifier'],[/speak|talk|say|word/,'speech-bubble'],
 [/crow|raven/,'crow'],[/bird|sparrow|owl/,'birds'],[/\bbee\b|bees|honey/,'bee'],[/\bant\b|ants\b/,'ant'],[/spider/,'spider-web'],[/snake|cobra/,'snake'],[/turtle|tortoise/,'turtle'],[/whale/,'whale'],[/octopus/,'octopus'],[/fish|shark/,'fish'],[/coral|reef/,'reef'],[/elephant/,'elephant'],[/\bcat\b|tiger|lion|leopard/,'cat'],[/\bdog\b|wolf/,'dog'],[/\bcow\b|cattle|milk/,'cow'],[/sheep|goat/,'sheep'],[/\bbat\b|bats\b/,'bat'],[/butterfl|moth/,'butterfly'],[/tree|forest|wood\b/,'tree'],[/leaf|leaves|autumn/,'leaf'],[/flower|rose\b|bloom/,'flower'],[/seed|plant|grow/,'sprout'],[/mushroom|fung/,'mushrooms'],[/rain|monsoon|storm/,'raindrops'],[/lightning|thunder|electric/,'bolt'],[/cloud/,'cloud'],[/ice|arctic|glacier|snow/,'iceberg'],[/volcano|lava/,'volcano'],[/ocean|sea\b|wave|tsunami/,'wave'],[/sun\b|sunlight|heat|summer|temperature/,'sun'],[/moon/,'sun'],[/fire|burn|flame/,'flame'],[/candle|lamp|diya|diwali/,'diya'],[/river|boat/,'rowboat'],[/water|drink/,'tap'],[/wind|kite/,'kite'],[/egg|chicken/,'egg'],[/statue|monument/,'empty-plinth']];
 /* what each subject opens to when the words name only one thing: [way, thing underneath] pairs, picked by the post's own key so it never changes */
-const UNDER={people:[['shadow','person-low'],['shadow','mask'],['over','mirror'],['inside','heart'],['over','puppet']],power:[['behind','king'],['over','puppet'],['opens','banknote'],['under','gears'],['behind','hand']],ai:[['opens','gears'],['over','mirror'],['inside','network'],['behind','crowd']],science:[['opens','molecule'],['under','germs'],['opens','gears'],['behind','magnifier'],['under','roots']],cricket:[['reaches','eye'],['shadow','lock'],['inside','brain'],['behind','stadium']],thinkers:[['inside','flame'],['shadow','person-think'],['opens','candle'],['over','mirror']],shayari:[['inside','flame'],['over','diya'],['shadow','tree'],['inside','bare-tree']],news:[['opens','hourglass'],['reaches','house'],['under','dominoes'],['behind','crowd']]};
-const FIRST={people:'person-stand',power:'pawn',ai:'robot',science:'magnifier',cricket:'bat-and-ball',thinkers:'books',shayari:'person-sit',news:'newspaper'};
+const UNDER={people:[['shadow','person-low'],['shadow','mask'],['over','mirror'],['inside','heart'],['over','puppet']],power:[['behind','king'],['over','puppet'],['opens','banknote'],['under','gears'],['behind','hand']],ai:[['opens','gears'],['over','mirror'],['inside','network'],['behind','crowd']],world:[['opens','molecule'],['under','germs'],['opens','gears'],['behind','magnifier'],['under','roots']],sport:[['reaches','eye'],['shadow','lock'],['inside','brain'],['behind','stadium']],book:[['inside','flame'],['shadow','person-think'],['opens','candle'],['over','mirror']],shayari:[['inside','flame'],['over','diya'],['shadow','tree'],['inside','bare-tree']],news:[['opens','hourglass'],['reaches','house'],['under','dominoes'],['behind','crowd']],shloka:[['opens','sun'],['behind','sun'],['under','roots'],['over','diya']],shastra:[['shadow','person-think'],['behind','banyan'],['opens','diya'],['over','mirror']],man:[['shadow','person-low'],['inside','heart'],['over','mirror'],['behind','person-climb']],poem:[['shadow','kite'],['behind','cloud'],['opens','birds'],['over','lantern']],saying:[['over','mirror'],['opens','mask'],['shadow','two-masks']]};
+const FIRST={people:'person-stand',power:'pawn',ai:'robot',world:'magnifier',sport:'bat-and-ball',book:'books',shayari:'person-sit',shloka:'diya',shastra:'book-open',man:'person-stand',poem:'quill',saying:'speech-bubble',news:'newspaper'};
 const PAIR={light:[['lamp','rose'],['steel','ember'],['dusk','river'],['ice','sun'],['leaf','gold'],['rain','copper']],warm:[['dawn','rose'],['lamp','leaf'],['dusk','plum']],calm:[['moon','violet'],['rain','dawn'],['river','lamp']],tense:[['steel','brick'],['ember','sea'],['rain','ember']],grim:[['grey','grey']]};
-const WHERE={news:'hall',power:'hall',science:'table',ai:'racks',cricket:'field',people:'room',thinkers:'table',shayari:'night'};
+const WHERE={news:'hall',power:'hall',world:'table',ai:'racks',sport:'field',people:'room',book:'table',shayari:'night',shloka:'hills',shastra:'table',man:'street',poem:'night',saying:'room'};
 const find1=(t,not)=>{t=t.toLowerCase();let b=null,at=1e9;for(const[r,n]of WORDS){if(n==not||!THINGS[n])continue;const m=r.exec(t);if(m&&m.index<at){at=m.index;b=n}}return b};
-function pickScene(p){const sub=UNDER[p.sub]?p.sub:'science',h=hash(p.key||p.id||p.top||'x'),mood=PAIR[p.mood]?p.mood:'light',[light,light2]=PAIR[mood][h%PAIR[mood].length];
+function pickScene(p){const sub=UNDER[kindOf(p.sub)]?kindOf(p.sub):'world',h=hash(p.key||p.id||p.top||'x'),mood=PAIR[p.mood]?p.mood:'light',[light,light2]=PAIR[mood][h%PAIR[mood].length];
  const a=find1((p.top||'')+' '+(p.idea||''))||find1((p.turn||[]).join(' '))||FIRST[sub],u=UNDER[sub],k=u[(h>>>5)%u.length];
  let[how,b]=k;if(b==a||(how=='inside'&&!INSIDE.has(a))){const v=u.find(x=>x[1]!=a&&x[0]!='inside')||['opens','sun'];[how,b]=v}
  return{how:mood=='grim'?'still':how,a,b,light,light2,place:mood=='grim'?'hills':WHERE[sub]||'table'}}
 /* ---------- the day files: format 3 is read as it is; the older days (format 2) are put into the same shape ---------- */
-const SUBS={people:'People',power:'Power and money',ai:'AI',science:'Science around you',cricket:'Cricket',thinkers:'Books and thinkers',shayari:'Shayari',news:'News'};
-const COUNT={people:2,power:2,ai:1,science:2,cricket:1,thinkers:1,shayari:1,news:2};
+/* the thirteen kinds. The first days of format 3 and everything saved from them used three other names: kindOf reads both */
+const SUBS={shloka:'Shloka',shastra:'Shastra',man:'Being a man',shayari:'Shayari',poem:'Poem',book:'From a book',saying:'Famous saying',people:'People',ai:'AI',sport:'Sport',power:'Power and money',news:'News',world:'How the world works'};
+const WASSUB={thinkers:'book',science:'world',cricket:'sport'},kindOf=k=>SUBS[k]?k:WASSUB[k]||'people',NEWK=/^(shloka|shastra|man|poem|book|saying|sport|world)$/;
+const cap1=t=>t?t[0].toUpperCase()+t.slice(1):'',kindName=p=>p.old&&TP[p.tp]?TP[p.tp][0]:p.sub=='world'&&p.corner?cap1(p.corner):SUBS[p.sub]||'';
+const COUNT={shloka:1,shastra:1,man:1,shayari:1,poem:1,book:1,saying:1,people:1,ai:1,sport:1,power:1,news:1,world:3},COUNT12={people:2,power:2,ai:1,world:2,sport:1,book:1,shayari:1,news:2};
 /* the older topics, by the subject they sit under now */
-const TP={micro:['Economics','power'],game:['Game theory','people'],psych:['Psychology','people'],pers:['Persuasion','people'],ethics:['Ethics','thinkers'],math:['Math','science'],ml:['Machine learning','ai'],philo:['Philosophy','thinkers'],veda:['Shastras and Vedas','thinkers'],macro:['The economy','power'],fin:['Finance','power'],wis:['Wisdom','thinkers'],cs:['Computing','ai'],ai:['AI','ai'],power:['Power','power'],hist:['History','thinkers'],how:['How things work','science'],big:['Big ideas','thinkers'],story:['True stories','people'],nature:['Nature','science'],words:['Words','shayari'],money:['Money','power'],stat:['Statistics','science'],bio:['Biology','science'],phys:['Physics','science'],chem:['Everyday chemistry','science'],envs:['Environmental science','science'],mnat:['Mother nature','science'],anim:['Animal kingdom','science'],grit:['Manhood and mental toughness','people'],news:['World news','news'],world:['World news','news'],markets:['Markets','power'],poem:['Poetry and shayari','shayari'],meme:['Memes','people'],wow:['Wait, what?','science']};
+const TP={micro:['Economics','power'],game:['Game theory','people'],psych:['Psychology','people'],pers:['Persuasion','people'],ethics:['Ethics','book'],math:['Math','world'],ml:['Machine learning','ai'],philo:['Philosophy','book'],veda:['Shastras and Vedas','shastra'],macro:['The economy','power'],fin:['Finance','power'],wis:['Wisdom','book'],cs:['Computing','ai'],ai:['AI','ai'],power:['Power','power'],hist:['History','book'],how:['How things work','world'],big:['Big ideas','book'],story:['True stories','people'],nature:['Nature','world'],words:['Words','shayari'],money:['Money','power'],stat:['Statistics','world'],bio:['Biology','world'],phys:['Physics','world'],chem:['Everyday chemistry','world'],envs:['Environmental science','world'],mnat:['Mother nature','world'],anim:['Animal kingdom','world'],grit:['Manhood and mental toughness','man'],news:['World news','news'],world:['World news','news'],markets:['Markets','power'],poem:['Poetry and shayari','shayari'],meme:['Memes','people'],wow:['Wait, what?','world']};
 const src=a=>(Array.isArray(a)?a:[]).filter(s=>Array.isArray(s)&&okU(s[1])).slice(0,4).map(s=>[str(String(s[0]),80)||host(s[1]),s[1]]);
 const phOf=h=>isObj(h)&&okU(h.u)&&+h.w>0&&+h.h>0?{u:h.u,w:+h.w,h:+h.h,by:str(String(h.by||''),80),lic:str(String(h.lic||''),40),pg:okU(h.pg)?h.pg:'',alt:str(String(h.alt||''),200)}:null;
 const list=(a,n,m)=>(Array.isArray(a)?a:typeof a=='string'?[a]:[]).filter(x=>typeof x=='string'&&x.trim()).slice(0,n).map(x=>x.trim().slice(0,m));
 function norm3(p,d){if(!isObj(p)||!str(p.top,400)||!p.key)return null;const key=String(p.key).slice(0,90);
- const v=isObj(p.verse)&&Array.isArray(p.verse.lines)&&p.verse.lines.length?{by:str(p.verse.by,80),years:str(String(p.verse.years||''),30),lines:list(p.verse.lines,8,200),roman:list(p.verse.roman,8,200),en:str(p.verse.en,500),tr:str(p.verse.tr,80),own:!!p.verse.own}:null;
- return{id:'p:'+key,key,d,sub:SUBS[p.sub]?p.sub:'people',side:p.side,idea:str(p.idea,200),mood:['light','warm','calm','tense','grim'].includes(p.mood)?p.mood:'light',top:str(p.top,300),turn:list(p.turn,4,900),line:str(p.line,220),
+ const v=isObj(p.verse)&&Array.isArray(p.verse.lines)&&p.verse.lines.length?{by:[str(p.verse.by,80),str(String(p.verse.at||''),40)].filter(Boolean).join(' '),years:str(String(p.verse.years||''),30),lines:list(p.verse.lines,8,200),roman:list(p.verse.roman,8,200),en:str(p.verse.en,500),tr:str(p.verse.tr,80),own:!!p.verse.own}:null;
+ return{id:'p:'+key,key,d,sub:kindOf(p.sub),k15:NEWK.test(p.sub),corner:str(p.corner,30),do:str(p.do,240),side:p.side,idea:str(p.idea,200),mood:['light','warm','calm','tense','grim'].includes(p.mood)?p.mood:'light',top:str(p.top,300),turn:list(p.turn,4,900),line:str(p.line,220),
   more:(Array.isArray(p.more)?p.more:[]).slice(0,8).map(m=>typeof m=='string'?m.trim().slice(0,1400):isObj(m)&&str(m.q,300)&&str(m.a,900)?{q:str(m.q,300),a:str(m.a,900)}:null).filter(Boolean),
-  s:src(p.s),ph:phOf(p.ph),scene:p.scene,after:str(p.after,90),news:str(p.new,240),kept:!!p.kept,verse:v,who:str(p.who,90),work:str(p.work,120)}}
+  s:src(p.s),ph:phOf(p.ph),scene:p.scene,after:str(p.after,90),news:str(p.new,240),kept:!!p.kept,verse:v,who:str(p.who,90),work:[str(p.work,120),str(String(p.at||''),40)].filter(Boolean).join(' ')}}
 /* one older card -> the new shape. Everything it said is kept: the longer parts go into the fuller story */
 const un=s=>String(s||'').replace(/\*/g,'').trim();
 const tbl=(cap,rows,cols)=>rows&&rows.length?{t:un(cap),cols,rows}:null;
@@ -627,7 +678,7 @@ const ST={};const STK={saved:'dr_saved',liked:'dr_liked',notes:'dr_notes',hl:'dr
 const loadST=()=>{for(const k in STK)ST[k]=obj(ls.get(STK[k],{}));ST.taste=obj(ls.get('dr_taste3',{}));if(!isObj(ST.taste.w))ST.taste={w:{},s:{},n:0};if(!isObj(ST.taste.s))ST.taste.s={};ST.days=obj(ls.get('dr_day3',{}))};loadST();
 const saveST=k=>ls.set(STK[k],ST[k]);
 /* the copy kept with a save is small and enough to show the line, and the post itself when the network is away */
-const slim=p=>p.old?{key:p.key,t:p.top,b:(p.turn||[])[0]||'',take:p.line,tp:p.tp,d:p.d,lines:p.verse?p.verse.lines:undefined,by:p.verse?p.verse.by:undefined,s:p.s}:{v3:1,key:p.key,d:p.d,sub:p.sub,mood:p.mood,idea:p.idea,top:p.top,turn:p.turn,line:p.line,more:p.more,s:p.s,ph:p.ph||undefined,scene:p.scene,verse:p.verse||undefined,who:p.who||undefined,work:p.work||undefined};
+const slim=p=>p.old?{key:p.key,t:p.top,b:(p.turn||[])[0]||'',take:p.line,tp:p.tp,d:p.d,lines:p.verse?p.verse.lines:undefined,by:p.verse?p.verse.by:undefined,s:p.s}:{v3:1,key:p.key,d:p.d,sub:p.sub,mood:p.mood,idea:p.idea,top:p.top,turn:p.turn,line:p.line,more:p.more,s:p.s,ph:p.ph||undefined,scene:p.scene,verse:p.verse||undefined,who:p.who||undefined,work:p.work||undefined,do:p.do||undefined,corner:p.corner||undefined};
 const kept=id=>!!ST.saved[id];
 function keepSet(p,on){if(on)ST.saved[p.id]={...slim(p),id:p.id,_at:Date.now(),_sv:Date.now()};else delete ST.saved[p.id];saveST('saved');if(on)learn(p,3);else learn(p,-3)}
 /* taste: small weights on the subject, the mood and the words of a post. Only the phone (and the reader's own account) ever holds it */
@@ -635,6 +686,8 @@ const STOP=new Set('the a an and or but of to in on at for from with by is are w
 const toks=p=>[...new Set(((p.idea||'')+' '+(p.top||'')).toLowerCase().replace(/[^a-z\u0900-\u097f ]+/g,' ').split(/\s+/).filter(w=>w.length>3&&!STOP.has(w)))].slice(0,14);
 function learn(p,n){if(!p||!n)return;const T=ST.taste,add=(k,v)=>{T.w[k]=Math.max(-8,Math.min(12,(T.w[k]||0)+v))};T.s[p.sub]=Math.max(-10,Math.min(30,(T.s[p.sub]||0)+n));add('m:'+p.mood,n*.3);if(p.side)add('d:'+p.side,n*.5);for(const t of toks(p))add(t,n*.45);
  T.n=(T.n||0)+1;const ks=Object.keys(T.w);if(ks.length>600)ks.sort((a,b)=>Math.abs(T.w[a])-Math.abs(T.w[b])).slice(0,120).forEach(k=>delete T.w[k]);ls.set('dr_taste3',T)}
+/* taste kept under the older names still counts */
+const fond=k=>(ST.taste.s[k]||0)+Object.keys(WASSUB).reduce((n,o)=>n+(WASSUB[o]==k?ST.taste.s[o]||0:0),0);
 const likes=p=>{const W=ST.taste.w;let s=(W['m:'+p.mood]||0)+(p.side?W['d:'+p.side]||0:0);for(const t of toks(p))s+=W[t]||0;return s};
 /* what happened to a post on Home: how long it was on screen decides seen, read, or passed over */
 const act3={open:p=>{learn(p,2)},send:p=>learn(p,4),nope:p=>learn(p,-5),skip:p=>learn(p,-.6),read:p=>learn(p,.5)};
@@ -643,40 +696,42 @@ const markRead=p=>{if(!ST.read[p.id]){ST.read[p.id]=Date.now();lazySave('read');
 const lazyT={};const lazySave=k=>{clearTimeout(lazyT[k]);lazyT[k]=setTimeout(()=>idle(()=>saveST(k)),700)};
 const flushST=()=>{for(const k in lazyT){clearTimeout(lazyT[k]);if(STK[k])saveST(k)}};
 addEventListener('pagehide',flushST);document.addEventListener('visibilitychange',()=>{if(document.hidden)flushST()});
-/* ---------- twelve of the day's twenty, for this reader. Chosen once a day, kept all day (dr_day3), known only to this phone ----------
+/* ---------- the reader's fifteen of the day's twenty (twelve on a day made before 25 December). Chosen once a day, kept all day (dr_day3), known only to this phone ----------
    The subject counts are respected; within a subject the posts closest to what the reader kept, sent and opened win; one of
    the twelve is always from outside that taste; a story they followed and yesterday's promise always come. */
 const HEAVY={grim:3,tense:2,calm:1,warm:0,light:0};
-function choose(P,seed,want=12,cnt=COUNT){const rnd=i=>(hash(seed+'|'+i)%1000)/1000,pos=new Map(P.map((p,i)=>[p.id,i])),T=ST.taste,any=(T.n||0)>=6;
+const wantOf=P=>P.some(p=>p.k15)?15:12,cntOf=P=>wantOf(P)==15?COUNT:COUNT12;
+function choose(P,seed,want=wantOf(P),cnt=cntOf(P)){const rnd=i=>(hash(seed+'|'+i)%1000)/1000,pos=new Map(P.map((p,i)=>[p.id,i])),T=ST.taste,any=(T.n||0)>=6;
  const must=p=>p.kept||(p.after&&followed(p.after))?1:0;
  const by={};for(const p of P)(by[p.sub]||(by[p.sub]=[])).push(p);
  const fit=p=>must(p)*100+(any?Math.max(-6,Math.min(6,likes(p)))*1.0:0)-pos.get(p.id)*.12+(ST.read[p.id]?-50:0);
  const out=[],rest=[];let odd=null;
  for(const s of Object.keys(by)){const L=by[s].slice().sort((a,b)=>fit(b)-fit(a)),n=Math.min(cnt[s]||0,L.length);out.push(...L.slice(0,n));rest.push(...L.slice(n))}
  /* a subject with nothing real today: another takes its place, the reader's own favourites first, never a third of a subject before the rest have two */
- rest.sort((a,b)=>(T.s[b.sub]||0)*.2+fit(b)-(T.s[a.sub]||0)*.2-fit(a));
- while(out.length<want&&rest.length)out.push(rest.shift());
+ rest.sort((a,b)=>fond(b.sub)*.2+fit(b)-fond(a.sub)*.2-fit(a));
+ const has=k=>out.filter(p=>p.sub==k).length;
+ while(out.length<want&&rest.length){let i=rest.findIndex(p=>has(p.sub)<(p.sub=='world'?4:2));if(i<0)i=0;out.push(rest.splice(i,1)[0])}
  /* the one from outside: the post least like what they read, put in for its nearest neighbour in the same subject */
  if(any&&rest.length){const S=rest.filter(p=>out.some(q=>q.sub==p.sub&&!must(q))).sort((a,b)=>likes(a)-likes(b)||rnd(a.id)-rnd(b.id));odd=S[0];if(odd){const q=out.filter(x=>x.sub==odd.sub&&!must(x)).sort((a,b)=>fit(a)-fit(b))[0];out[out.indexOf(q)]=odd}}
  return order(out.slice(0,want),pos)}
-/* reading order: the file's own order as far as it goes, then: the first is never grim, no subject twice in a row, a light one after a heavy one */
-function order(L,pos){const left=L.slice().sort((a,b)=>pos.get(a.id)-pos.get(b.id)),o=[];
- const cost=(p,i)=>{const q=o[o.length-1];let c=i;if(!q)return c+(p.mood=='grim'?100:0)+HEAVY[p.mood]*4;if(p.sub==q.sub)c+=60;if(HEAVY[q.mood]>=2&&HEAVY[p.mood]>=1)c+=HEAVY[p.mood]*9;if(p.mood=='grim'&&left.length==1)c+=30;
-  /* don't leave three of a kind for the end */const same=left.filter(x=>x.sub==p.sub).length;return c-(same*2>left.length?12:0)};
- while(left.length){let b=0,bc=1e9;left.forEach((p,i)=>{const c=cost(p,i);if(c<bc){bc=c;b=i}});o.push(left.splice(b,1)[0])}
- for(let k=1;k<o.length;k++)if(o[k].sub==o[k-1].sub)for(let j=0;j<o.length;j++){const c=o.slice();[c[k],c[j]]=[c[j],c[k]];if(c[0].mood!='grim'&&c.every((p,i)=>!i||p.sub!=c[i-1].sub)){o.splice(0,o.length,...c);break}}
+/* reading order: the file's own order as far as it goes, and: the first is never grim, no kind twice in a row, verses and shastras apart
+   from each other, a light one after a heavy one. Two posts change places while that makes the day better */
+const VERSY=/^(shloka|shastra|shayari|poem)$/;
+function order(L,pos){const o=L.slice().sort((a,b)=>pos.get(a.id)-pos.get(b.id)),at=new Map(o.map((p,i)=>[p.id,i]));
+ const cost=o=>{let c=0;o.forEach((p,i)=>{c+=Math.abs(i-at.get(p.id))*1.6;const q=o[i-1],z=o[i-2];if(!q){c+=p.mood=='grim'?400:HEAVY[p.mood]*3;return}if(p.sub==q.sub)c+=100;if(z&&p.sub==z.sub)c+=8;if(VERSY.test(p.sub)&&(VERSY.test(q.sub)||z&&VERSY.test(z.sub)))c+=50;if(HEAVY[q.mood]>=2&&HEAVY[p.mood]>=1)c+=HEAVY[p.mood]*7;if(p.mood=='grim'&&(i==o.length-1||i<4))c+=30});return c};
+ let best=cost(o);for(let r=0;r<8;r++){let d=0;for(let i=0;i<o.length;i++)for(let j=i+1;j<o.length;j++){[o[i],o[j]]=[o[j],o[i]];const c=cost(o);if(c<best-1e-6){best=c;d=1}else[o[i],o[j]]=[o[j],o[i]]}if(!d)break}
  return o}
 const followed=k=>['p:'+k,'x:'+k,'t:'+k].some(i=>ST.read[i]||ST.saved[i]||ST.seen[i])||Object.keys(ST.read).some(i=>i.endsWith(':'+k));
 /* the reader's day */
 function dayFor(F){const d=F.date,S=ST.days;if(S.d==d&&S.v==1&&Array.isArray(S.ids)){const m=new Map(F.posts.map(p=>[p.id,p])),L=S.ids.map(i=>m.get(i)).filter(Boolean);
   if(L.length>=Math.min(12,F.posts.length)||L.length>=10)return L}
- const L=F.fmt==3?choose(F.posts,d):choose(F.posts.filter(p=>p.kind!='meme'),d,12,{people:2,power:2,ai:1,science:2,cricket:1,thinkers:2,shayari:1,news:2});
+ const L=F.fmt==3?choose(F.posts,d):choose(F.posts.filter(p=>p.kind!='meme'),d,12,{people:2,power:2,ai:1,world:2,sport:1,book:1,shastra:1,man:1,shayari:1,news:2});
  ST.days={v:1,d,ids:L.map(p=>p.id)};ls.set('dr_day3',ST.days);return L}
 /* no new edition by ten in the morning: twelve the reader has not been shown, then the reserve. Never an empty page */
 async function dayWithout(F,t){const S=ST.days;const pool=[],have=new Set(),add=P=>{for(const p of P)if(!have.has(p.id)&&!ST.seen[p.id]&&!ST.read[p.id]&&p.sub!='news'){have.add(p.id);pool.push(p)}};
  const all=await index().catch(()=>[]);for(const d of [F&&F.date,...all].filter((x,i,a)=>x&&a.indexOf(x)==i).slice(0,6)){const x=d==(F&&F.date)?F:await loadDay(d);if(x&&x.fmt==3)add(x.posts)}
  const R=await reserve().catch(()=>[]);if(S.d==t&&S.v==2&&Array.isArray(S.ids)){const m=new Map([...KNOW.values(),...pool,...R].map(p=>[p.id,p]));const L=S.ids.map(i=>m.get(i)).filter(Boolean);if(L.length>8){learnPosts(L);return L}}
- add(R);if(pool.length<6)return null;const L=choose(pool,t,12,{...COUNT,news:0,people:3,science:3});ST.days={v:2,d:t,ids:L.map(p=>p.id)};ls.set('dr_day3',ST.days);learnPosts(L);return L}
+ add(R);if(pool.length<6)return null;const L=choose(pool,t,wantOf(pool),{...cntOf(pool),news:0,people:3,world:4});ST.days={v:2,d:t,ids:L.map(p=>p.id)};ls.set('dr_day3',ST.days);learnPosts(L);return L}
 /* ---------- सूत्र: the thread. It starts as the line the word hangs from, runs through every post and is tied off at the end.
    Between two posts it draws a figure of its own; in a scene it is the ground, and then the outline of the thing standing on it
    (art/lines.json, made by tools/lines.py); as the scene opens it is pulled through and hangs beside the words, with one bead a post.
@@ -699,15 +754,25 @@ const THR=(()=>{const AB=Array.from({length:92},(_,i)=>String.fromCharCode(35+i)
   spiral:r=>{const n=r(1.6,2.5),q=r()<.5?1:-1;return t=>{const u=t<.5?t*2:2-2*t,k=(1-u)*1.9+.12,a=TAU*n*u*(t<.5?1:1)+(t<.5?0:Math.PI),z=env(t,.3);return[C2(a)*k*q*z,S2(a)*k*z]}},
   coil:r=>{const n=6+(r()*4|0),s=r(.42,.58);return t=>[-S2(TAU*n*t)*s*1.1,C2(TAU*n*t)*s*1.5]},
   bounce:r=>{const n=3+(r()*3|0),k=r(.55,.85),b=r()<.35;return t=>{if(b)t=1-t;const u=t*n,i=Math.min(n-1,u|0),f=u-i;return[0,1.1-4*f*(1-f)*2.5*Math.pow(k,i)]}},
-  steps:r=>{const n=4+(r()*3|0),q=r()<.6?-1:1;return t=>{const u=t*n,i=Math.floor(u),f=u-i,e=f<.5?0:Math.min(1,(f-.5)/.12);return[0,q*((i+e)/n-.5)*3.1]}},
-  peaks:r=>{const n=4+(r()*3|0),h=Array.from({length:n+1},()=>r(.35,1.45));return t=>{const u=t*n,i=Math.min(n-1,u|0),f=u-i;return[0,.9-(f<.5?2*f:2-2*f)*h[i]*1.5]}},
+  steps:r=>{const n=4+(r()*3|0),q=r()<.6?-1:1,k=r(.34,.46);return t=>{const u=t*n,i=Math.floor(u),f=u-i,g=Math.min(1,Math.max(0,(f-(1-k))/k)),e=g*g*(3-2*g);return[0,q*((i+e)/n-.5)*3.1]}},
+  peaks:r=>{const n=3+(r()*3|0),h=Array.from({length:n+1},()=>r(.45,1.45));return t=>{const u=t*n,i=Math.min(n-1,u|0),f=u-i;return[0,.9-(.5-.5*C2(TAU*f))**1.25*h[i]*1.7]}},
   ripple:r=>{const n=r(3,4.6);return t=>[0,S2(TAU*n*Math.pow(t,1.7))*1.25*Math.pow(1-t,.6)*1.2]},
   kolam:r=>{const n=3+(r()*2|0),s=r(.62,.75);return t=>{const u=t*n,f=u%1,i=u|0,a=TAU*f;return[-S2(a)*s*1.15,(i%2?1:-1)*(1-C2(a))*s]}},
+  /* rails: along one, back along the other, then over the sleepers between them. Its own width, not carried by the line (WHOLE) */
+  rails:r=>{const n=5+(r()*4|0),h=r(.62,.8),w=r(2.5,3.1);return t=>{if(t<.24)return[-w+2*w*t/.24,-h];if(t<.31){const v=Math.PI*(t-.24)/.07;return[w+S2(v)*h*.8,-C2(v)*h]}if(t<.55)return[w-2*w*(t-.31)/.24,h];if(t<.62){const v=Math.PI*(t-.55)/.07;return[-w-S2(v)*h*.8,h*(1+C2(v))/2+0]}
+   const u=(t-.62)/.38;return[-w+2*w*u,-h*.98*Math.max(-1,Math.min(1,S2(TAU*n*u)*3))]}},
+  /* a thought gone over and over, and then let go */
+  tangle:r=>{const a=r(2.6,3.4),b=r(4.1,5.2),c=r(6.3,7.6),q=r(0,6);return t=>{const k=Math.pow(1-t,.75)*1.5;return[(S2(TAU*a*t+q)*.95+S2(TAU*c*t)*.6)*k,(C2(TAU*b*t+q)*.8+S2(TAU*a*1.7*t)*.5)*k*.92]}},
+  /* a phone going off: two or three short bursts */
+  buzz:r=>{const n=2+(r()*2|0),f=r(6,8);return t=>{const u=t*n,i=u|0,x=u-i,e=Math.max(0,S2(Math.PI*Math.min(1,x/.62)))*(x<.62?1:0);return[0,S2(TAU*f*x)*e*1.05*(1-i*.14)]}},
+  /* steam: tall slow curls that lean and thin out */
+  steam:r=>{const n=3+(r()*2|0),l=r(.5,.9);return t=>{const u=t*n,i=u|0,f=u-i,e=S2(Math.PI*f);return[S2(TAU*f)*.9*l,-(e*e)*1.9*(1-i*.12)+.8+S2(TAU*2*f)*.12]}},
   hand:r=>{const a=[r(.7,1.2),r(.4,1),r(.8,1.5)],n=[r(1.6,2.2),r(3,4),r(4.4,5.6)];return t=>[-S2(TAU*n[1]*t)*a[1]*.9,S2(TAU*n[0]*t)*a[0]*.5-S2(TAU*n[1]*t+1)*a[2]*.72]}};
- const FN=[...Object.keys(FIG),'petals','knot','eight','weave','orbit'],LIKE={cricket:['bounce','ripple'],sport:['bounce','ripple'],ai:['weave','steps'],power:['steps','peaks'],news:['peaks','wave'],science:['orbit','spiral'],world:['orbit','ripple','spiral'],people:['eight','loops'],man:['knot','peaks'],thinkers:['spiral','hand'],shastra:['spiral','kolam'],shloka:['kolam','petals'],shayari:['hand','loops'],poem:['hand','wave'],book:['loops','petals'],saying:['loops','eight']},
-  THEME=[[/heart|brain|mri|person-old|germs|virus|tooth|pills/,'pulse'],[/kettle|bulb|battery|pylon|lamp|chip|magnet|mic/,'coil'],[/wave|boat|ship|fish|whale|rain|tap|sea|reef|steamer|submarine|octopus|turtle/,'ripple'],[/ball|bat|stump|bowler|helmet|stadium/,'bounce'],[/coin|bank|wallet|receipt|price|market|stairs|scales/,'steps'],[/planet|atom|satellite|globe|moon|telescope|space/,'orbit'],[/flower|butterfl|bee|leaf|sprout|tree|banyan/,'petals'],[/knot|thread|chain|loom|web/,'knot'],[/quill|book|envelope|exam|newspaper/,'hand']];
- /* the figure for each post of the day: what suits it, never one twice until all have been used */
- const figures=(L,d)=>{const used=[];return L.map((p,i)=>{if(p.mood=='grim')return'';const o=sceneOf(p),r=rng(d+'|f|'+p.id),want=[...THEME.filter(q=>q[0].test(o.a||'')).map(q=>q[1]),...(LIKE[p.sub]||[]),...FN.slice().sort((a,b)=>hash(d+i+a)-hash(d+i+b))];const f=want.find(x=>!used.includes(x))||want[r()*want.length|0];used.push(f);if(used.length>=FN.length)used.length=0;return f})};
+ const FN=[...Object.keys(FIG),'petals','knot','eight','weave','orbit'],LIKE={sport:['bounce','ripple'],ai:['weave','coil'],power:['steps','peaks'],news:['peaks','wave'],world:['orbit','ripple','spiral'],people:['eight','loops','tangle'],man:['knot','peaks'],shastra:['spiral','kolam'],shloka:['kolam','petals'],shayari:['hand','loops'],poem:['hand','wave'],book:['loops','petals'],saying:['loops','eight']},
+  THEME=[[/train|tatkal|railway|metro\b|\btracks?\b|\brails?\b/,'rails'],[/heart|chest|hospital|doctor|blood|pulse|breath|fever|nurse|\bmri\b/,'pulse'],[/phone|buzz|\bring|\bcalls?\b|\btexts?\b|alarm|signal|whatsapp|radio/,'buzz'],[/water|rain|river|\bsea\b|ocean|dishes|wash|swim|boat|ship|wave|\btap\b|monsoon|fish|whale|reef|tears|cloud/,'ripple'],[/worr|over everything|over it|can’t sleep|regret|anxi|argu|confus|tangle|forgot|remember|blank|was gone|mistake|sorry|decid|lie\b|excuse/,'tangle'],[/\bball|\bbat\b|\bsix\b|sixes|cricket|wicket|bowl|stump|\bruns?\b|over\b.*over|football|jump/,'bounce'],[/steam|chai|\btea\b|cook|kettle|smoke|\bfire\b|match(box|stick)|candle|\bdal\b|coffee|kitchen|diya|flame/,'steam'],[/₹|rupee|price|salary|market|stair|climb|promotion|\bcosts?\b|\bbank|money|\bloan|\bpaid?\b|ladder/,'steps'],[/mountain|\bhill|\bpeak|king\b|throne|empire|parliament|election/,'peaks'],[/\bstars?\b|moon|planet|\bsun\b|space|atom|orbit|satellite|telescope|galaxy/,'orbit'],[/flower|tree|leaf|leaves|wheat|roti|seed|\bbees?\b|garden|methi|farm|forest|butterfl/,'petals'],[/\bknot|thread|promise|marri|wedding|friend|family|father|mother|\btie|\bson\b|chain/,'knot'],[/\btwo\b|husband|wife|couple|twice|mirror|changed|both/,'eight'],[/poem|write|wrote|letter|\bbook|\bpen\b|\bread\b|diary|sign(ed|ature)|exam/,'hand'],[/wire|electric|spring|batter(y|ies)|\bmic\b|magnet|bulb|current/,'coil'],[/\bai\b|robot|network|computer|internet|\bweb\b|algorithm|spider/,'weave'],[/clock|\btime\b|years?|\bold\b|hour|minute|wait/,'spiral'],[/walk|road|journey|snake|dance|wind\b/,'wave']];
+ /* the figure that leads to each post: what its first words are about, then the thing in its picture, then the rest of it, then its kind.
+    Never one twice in a day until all have been used; and when nothing fits, one that is the day's own */
+ const figures=(L,d)=>{const used=[];return L.map((p,i)=>{if(p.mood=='grim')return'';const o=sceneOf(p),r=rng(d+'|f|'+p.id),low=t=>String(t||'').toLowerCase(),hits=t=>THEME.filter(q=>q[0].test(low(t))).map(q=>q[1]),want=[...hits(p.top),...hits(o.a),...hits((p.idea||'')+' '+(o.b||'')),...(LIKE[p.sub]||[]),...hits((p.turn||[]).join(' ')),...FN.slice().sort((a,b)=>hash(d+i+a)-hash(d+i+b))];const f=want.find(x=>!used.includes(x))||want[r()*want.length|0];used.push(f);if(used.length>=FN.length)used.length=0;return f})};
  /* figures that close on themselves: the thread runs in, draws the whole of it and runs on (or back to the side it came from) */
  const SHUT={petals:r=>{const k=3+(r()*5|0),q=r()<.5?1:-1,d=r(.28,.5);return u=>{const a=Math.PI/2-q*TAU*u,z=d+(1-d)*Math.abs(C2(k*(a-Math.PI/2)/2));return[C2(a)*z*1.18,S2(a)*z]}},
   knot:r=>{const q=r()<.5?1:-1,m=r(.7,1.35);return u=>{const a=TAU*u;return[(S2(a)+2*m*S2(2*a))*.36*q,(2*m*C2(2*a)-C2(a))*.33+.12]}},
@@ -718,19 +783,20 @@ const THR=(()=>{const AB=Array.from({length:92},(_,i)=>String.fromCharCode(35+i)
  const SMALL=[r=>{const q=r()<.5?1:-1;return u=>[-S2(TAU*u)*1.05,q*(1-C2(TAU*u))*.9]},r=>{const n=2+(r()*3|0);return u=>[0,S2(TAU*n*u)*.55]},r=>{const n=2+(r()*2|0);return u=>[-S2(TAU*n*u)*.8,(C2(TAU*n*u)-1)*.5]},r=>u=>[0,-Math.max(0,1-Math.abs(u-.5)*7)*1.7+Math.max(0,1-Math.abs(u-.66)*8)*.8],r=>{const q=r()<.5?1:-1;return u=>[0,q*(1-Math.abs(2*u-1))**2*1.8]},r=>{const q=r()<.5?1:-1;return u=>[-S2(2*TAU*u)*.7*(1-u*.5),q*(1-C2(2*TAU*u))*.7*(1-u*.5)]}];
  /* G: from (xa,0) through its figure to (xb,zone), then straight down past the heading to h. Where the figure stands, how it leans, how
     large it is, how the line sways and who keeps it company all come from the day and the post */
+ const WHOLE=/^rails$/;
  const between=(xa,xb,zone,h,fig,r,lo,hi)=>{const w=hi-lo,down=[[xb,zone+Math.min(12,(h-zone)*.5)],[xb,h]],put=P=>soft(P.concat(down).map((o,i)=>[Math.min(hi,Math.max(lo,o[0])),Math.min(h,Math.max(i?2:0,o[1]))]));
   if(!fig){const P=[[xa,0]];for(let i=1;i<12;i++){const t=i/12,e=t*t*(3-2*t);P.push([xa+(xb-xa)*e,zone*(t<.5?.5-2*(.5-t)**2:.5+2*(t-.5)**2)])}P.push([xb,zone]);return put(P)}
-  const F0=(SHUT[fig]||FIG[fig])(r),lean=r(-.42,.42),big=r(.78,1.12),fl=r(.82,1.25),same=Math.abs(xa-xb)<w*.3;let F=F0,mv=0;
+  const F0=(SHUT[fig]||FIG[fig])(r),lean=WHOLE.test(fig)?0:r(-.42,.42),big=r(.78,1.12),fl=r(.82,1.25),same=Math.abs(xa-xb)<w*.3;let F=F0,mv=0;
   /* a closed figure is fitted into the space between the posts, however it leans */
   if(SHUT[fig]){const q=xa<xb||same&&xa<(lo+hi)/2?1:-1;let a=9,b=-9;for(let i=0;i<=60;i++){const o=F0(i/60),y=o[0]*fl*q*S2(lean)+o[1]*C2(lean);a=Math.min(a,y);b=Math.max(b,y)}const k=Math.min(1,zone*.94/((b-a)*Math.min(zone*.42,w*.15)*big));F=u=>{const o=F0(u);return[o[0]*k,o[1]*k]};mv=-(a+b)/2*k*Math.min(zone*.42,w*.15)*big}
   if(same){const R=Math.min(zone*.42,w*.15)*big,q=xa<(lo+hi)/2?1:-1,cx=xa+q*w*r(.42,.66),cy=zone*.5+mv,T=u=>{const o=F(u),X=o[0]*fl*q,Y=o[1];return[cx+(X*C2(lean)-Y*S2(lean))*R,cy+(X*S2(lean)+Y*C2(lean))*R]},z=T(0),P=[[xa,0],[xa+q*w*.03,z[1]*.55],[xa+q*w*.14,z[1]*r(.8,1)],[z[0]-q*R*r(.8,1.2),z[1]+r(-3,3)]];
    for(let i=0;i<=130;i++)P.push(T(i/130));const ey=Math.min(zone-6,z[1]+zone*r(.06,.16));P.push([z[0]-q*R*.9,ey],[xb+q*w*.14,ey+(zone-ey)*.25],[xb+q*w*.02,ey+(zone-ey)*.7],[xb,zone]);return put(P)}
-  const sg=xa<xb?1:-1,shut=!!SHUT[fig],R=shut?Math.min(zone*.42,w*.15)*big:Math.min(zone*.27,w*.09)*big,wd=shut?0:r(.46,.72),c=shut?r(.3,.7):r(.14+wd/2,.86-wd/2),P=[],N=220,
+  const sg=xa<xb?1:-1,shut=!!SHUT[fig],R=shut?Math.min(zone*.42,w*.15)*big:Math.min(zone*.27,w*.09)*big,wd=shut?0:WHOLE.test(fig)?Math.min(.66,6.4*R/w):r(.46,.72),c=shut?r(.3,.7):r(.14+wd/2,.86-wd/2),P=[],N=WHOLE.test(fig)?420:220,
    sw=[r(-.13,.13),r(-.08,.08),r(0,6),r(0,6)],T=u=>{const o=F(u),X=o[0]*fl*sg,Y=o[1];return shut?[(X*C2(lean)-Y*S2(lean))*R,(X*S2(lean)+Y*C2(lean))*R]:[X*R*1.15,Y*R+X*R*lean*.5]},z=shut?T(0):[0,0],cy=shut?zone*.5+mv+z[1]:zone*.5,
    /* the companions take the room that is left on either side */
    comp=[];for(const[x0,x1]of[[.13,c-(shut?R*1.7/w:wd/2)-.02],[c+(shut?R*1.7/w:wd/2)+.02,.87]])if(x1-x0>.09&&r()<.72){const k=Math.min(x1-x0,r(.10,.2)),x=r(x0,x1-k);comp.push([x,k,SMALL[r()*SMALL.length|0](r),Math.min(zone*.17,k*w*.24)*r(.7,1.1)])}
   let done=!shut;for(let i=0;i<=N;i++){const t=i/N;let x=xa+(xb-xa)*(t<.08?t*t/.16+t*.5:t>.92?1-((1-t)**2/.16+(1-t)*.5):t),y=(cy+zone*(sw[0]*S2(TAU*t*.8+sw[2])+sw[1]*S2(TAU*t*1.9+sw[3]))*env(t,.3)*(shut?.4:1));if(t<.14)y*=1-(1-t/.14)**2.2;if(t>.86)y+=(zone-y)*((t-.86)/.14)**2.2;
-   if(!shut){const u=(t-c)/wd+.5;if(u>0&&u<1){const o=T(u),e=env(u,.13);x+=o[0]*e;y+=o[1]*e}}
+   if(!shut){const u=(t-c)/wd+.5;if(u>0&&u<1){if(WHOLE.test(fig)){const o=F(u),e=Math.min(1,u*18,(1-u)*18),m=wd*w/2/3.1;x=xa+(xb-xa)*c+o[0]*m*sg;y+=o[1]*R*1.1*e}else{const o=T(u),e=env(u,.13);x+=o[0]*e;y+=o[1]*e}}}
    for(const[a,k,G,q]of comp){const u=(t-a)/k;if(u>0&&u<1){const o=G(u),e=env(u,.1);x+=o[0]*q*sg*e;y+=o[1]*q*e}}
    P.push([x,y]);if(!done&&t>=c){done=true;for(let j=1;j<130;j++){const o=T(j/130);P.push([x+o[0]-z[0],Math.min(zone-2,Math.max(2,y+o[1]-z[1]))])}}}
   P[0]=[xa,0];P[P.length-1]=[xb,zone];return put(P)};
@@ -746,6 +812,11 @@ const THR=(()=>{const AB=Array.from({length:92},(_,i)=>String.fromCharCode(35+i)
   const b=stands(o);P=outline(o.a).map(z=>T(b.x+z[0]*b.w,b.y+z[1]*b.h));if(q<0)P.reverse();g=b.g*k;
   const a=P[0],z=P[P.length-1],c1=Math.min(60*k,Math.abs(a[0]-xa)*.7),c2=Math.min(60*k,Math.abs(xb-z[0])*.7);
   return`M${f1(xa)} 0C${f1(xa)} ${f1(g*.62)} ${f1(xa)} ${f1(g)} ${f1(xa+q*c1)} ${f1(g)}L${f1(a[0])} ${f1(g)}L${ln(P)}L${f1(z[0])} ${f1(g)}L${f1(xb-q*c2)} ${f1(g)}C${f1(xb)} ${f1(g)} ${f1(xb)} ${f1(g+(h-g)*.4)} ${f1(xb)} ${f1(h)}`};
+ /* the line the word hangs from. At its far end it already draws the figure of the first post, small */
+ const headline=(x0,xe,h,rr,fig,r,from)=>{const end=xe-rr-6,P=[[x0,1.5]],F=fig&&(SHUT[fig]||FIG[fig]),wd=Math.min(96,end-from);if(!F||wd<50)return`M${f1(x0)} 1.5L${f1(xe-rr)} 1.5C${f1(xe-rr*.3)} 1.5 ${f1(xe)} ${f1(rr*.3)} ${f1(xe)} ${f1(rr)}L${f1(xe)} ${f1(h)}`;
+  const f=F(r),shut=SHUT[fig],c=end-wd/2-r(0,Math.max(0,end-from-wd)*.5),R=shut?15:12;P.push([c-wd/2-20,1.5],[c-wd/2-6,1.5]);if(shut){let b=-9;for(let i=0;i<=40;i++)b=Math.max(b,f(i/40)[1]);const z=f(0),up=Math.min(0,.55-b);P.push([c-R*1.6,1.5]);for(let i=0;i<=110;i++){const o=f(i/110);P.push([c+o[0]*R,1.5+(o[1]+up)*R*env(i/110,.06)])}P.push([c+R*1.6,1.5])}
+  else for(let i=0;i<=120;i++){const u=i/120,o=f(u),e=env(u,.14);P.push([c-wd/2+wd*u+(WHOLE.test(fig)?(o[0]/3.1+1-2*u)*wd/2*Math.min(1,u*18,(1-u)*18):o[0]*R*e),1.5+Math.max(-26,Math.min(13,o[1]*R*e-3*e))])}
+  P.push([c+wd/2+6,1.5],[xe-rr,1.5],[xe-rr*.45,2.5],[xe-rr*.12,rr*.35],[xe,rr],[xe,h]);return soft(P)};
  let uid=0;
  const svg=(cls,w,h,d,a,b,x1,y1,x2,y2)=>{const e=document.createElementNS('http://www.w3.org/2000/svg','svg'),id='tg'+(++uid);e.setAttribute('class',cls);e.setAttribute('width',f1(w));e.setAttribute('height',f1(h));e.setAttribute('aria-hidden','true');
   e.innerHTML=`<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}"><stop style="--tc:${a}"/><stop offset="1" style="--tc:${b}"/></linearGradient></defs><g class="tl" stroke="url(#${id})"><path class="g3" pathLength="1" d="${d}"/><path class="g2" pathLength="1" d="${d}"/><path class="g1" pathLength="1" d="${d}"/><path class="g0" pathLength="1" d="${d}"/></g><path class="tip" pathLength="1" d="${d}"/>`;return e};
@@ -763,7 +834,7 @@ const THR=(()=>{const AB=Array.from({length:92},(_,i)=>String.fromCharCode(35+i)
    /* in at one side, out at the other */
    const xa=side(m,right),xb=side(m,!right),ca=col(o.light),cb=col(o.light2,ca);
    if(was){const y0=was.y,h=m.top-y0,zone=wide?h:Math.max(40,Math.min(h-10,m.tt-10-y0)),e=svg('tG'+(grim?' gr':''),W,h,between(was.x,xa,zone,h,grim?'':figs[i],r,wide?m.bx+6:9.5,wide?m.bx+m.bw-6:W-9.5),was.c,ca,0,0,0,h);e.style.cssText=`top:${f1(y0)}px;--h:${f1(h)}px`;out.push(e);ON.push({k:'G',e,y:y0,h})}
-   else if(hr){const x0=hr.left-H.left-2,y0=hr.top-H.top+hr.height*SHI,h=m.top-y0+2,xe=xa,rr=Math.min(26,h*.3),d=`M${f1(x0)} 1.500L${f1(xe-rr)} 1.500C${f1(xe-rr*.3)} 1.500 ${f1(xe)} ${f1(rr*.3)} ${f1(xe)} ${f1(rr)}L${f1(xe)} ${f1(h)}`;const e=svg('tG hdl',W,h,d,'#F4C98A',ca,0,0,0,h);e.style.cssText=`top:${f1(y0-1.5)}px;--h:${f1(h)}px`;out.push(e)}
+   else if(hr){const x0=hr.left-H.left-2,y0=hr.top-H.top+hr.height*SHI,h=m.top-y0+2,xe=xa,rr=Math.min(26,h*.3),d=headline(x0,xe,h,rr,figs[0],r,hr.right-H.left+(wide?250:150));const e=svg('tG hdl',W,h,d,'#F4C98A',ca,0,0,0,h);e.style.cssText=`top:${f1(y0-1.5)}px;--h:${f1(h)}px`;out.push(e)}
    /* in the scene */
    const v0=m.s._v;const S=svg('tS'+(i?'':' first')+(grim?' gr':''),m.s.offsetWidth,m.sh,inside(o,p,xa-m.sl,xb-m.sl,k,m.bx-m.sl,m.sh,r),ca,grim?ca:cb,0,0,0,m.sh);if(v0!=null)S.style.setProperty('--v',Math.min(1,Math.max(0,(v0-.05)/.55)).toFixed(3));m.s.append(S);const tk=el('tk');tk.style.top=f1(m.top-m.pt)+'px';m.a.append(tk);m.a.style.setProperty('--sh1',m.sh+'px');ON.push({k:'S',e:S,y:m.top,h:m.sh,a:m.a});
    /* beside the words, down to where the next figure starts */
@@ -790,9 +861,10 @@ const paras=t=>t.map(x=>`<p>${esc(x)}</p>`).join('');
 const big=t=>t.length<=80?' b':'';
 const lineCls=t=>t.length<=64?' b':'';
 const verseHTML=v=>v?`<div class="verse${/[\u0900-\u097f]/.test(v.lines[0])?' dv':''}" lang="${/[\u0900-\u097f]/.test(v.lines[0])?'hi':'en'}">${v.lines.map(l=>`<span>${esc(l)}</span>`).join('')}</div>${v.by?`<p class="by">${esc(v.own?'After '+v.by:v.by)}</p>`:''}`:'';
+const doHTML=p=>p.do?`<p class="do"><svg viewBox="0 0 26 16" aria-hidden="true"><path d="M1 9C6 9 9 15 13 12S13 2 10 4s1 9 6 8 6-4 9-4"/></svg><span>${esc(p.do)}</span></p>`:'';
 const actsHTML=p=>`<div class="acts"><button class="kb${kept(p.id)?' on':''}" data-keep aria-pressed="${kept(p.id)}">${ic('keep')}<span>${kept(p.id)?'Kept':'Keep'}</span></button><button data-send>${ic('send')}<span>Send</span></button></div>`;
 function postEl(p){learnPosts([p]);const a=el('post s-'+p.sub+' m-'+p.mood+(p.verse?' vs':''),null,'article'),o=sceneOf(p);a.dataset.id=p.id;COL(a,o);a._p=p;a._o=o;
- a.innerHTML=`<h2 class="top${big(p.top)}">${esc(p.top)}</h2><div class="stage"><div class="box"></div></div><div class="words">${p.news&&followed(p.after)?`<p class="since">${esc(p.news)}</p>`:''}${verseHTML(p.verse)}<i class="mk"></i><div class="turn">${paras(p.turn)}</div>${p.line?`<p class="line${lineCls(p.line)}">${esc(p.line)}</p>`:''}${actsHTML(p)}</div>`;
+ a.innerHTML=`<h2 class="top${big(p.top)}">${esc(p.top)}</h2><div class="stage"><div class="box"></div></div><div class="words">${p.news&&followed(p.after)?`<p class="since">${esc(p.news)}</p>`:''}${verseHTML(p.verse)}<i class="mk"></i><div class="turn">${paras(p.turn)}</div>${p.line?`<p class="line${lineCls(p.line)}">${esc(p.line)}</p>`:''}${doHTML(p)}${actsHTML(p)}</div>`;
  $('.box',a)._p=p;watch(a);return a}
 /* ---- what is near is drawn, what is far gives its pictures back ---- */
 const near=new IntersectionObserver(E=>{for(const e of E){const b=e.target.querySelector('.box');if(!b)continue;if(e.isIntersecting)fill(b,e.target._o);else empty(b)}},{rootMargin:'110% 0px 150% 0px'});
@@ -811,13 +883,14 @@ const WIDE=()=>document.documentElement.classList.contains('wide');let stT=0;con
 if(!SDA||RM.matches){addEventListener('scroll',step,{passive:true});addEventListener('resize',step,{passive:true})}
 RM.addEventListener&&RM.addEventListener('change',()=>location.reload());
 /* ---- the page of the day ---- */
-const greet=d=>`<p class="day">${wday(d)}, ${dlong(d)}</p><div class="mean"><span class="su" lang="sa">सूत्र</span><p><i lang="sa-Latn">Sutra</i>: a thread. Also, a short line that holds a lot.</p></div>`;
+const greet=d=>`<p class="day">${wday(d)}, ${dlong(d)}</p><div class="mean"><span class="su" lang="sa">सूत्र</span><p>a thread. Also, a short line that holds a lot.</p></div>`;
 function retPick(){/* a line kept weeks ago comes back once, in the middle of a day: after two weeks, then two months, then half a year */
  const t=today(),r=ST.ret;if(r._d==t)return r._id&&ST.saved[r._id]?r._id:null;const W=[14,60,180],c=Object.entries(ST.saved).filter(([id,s])=>isObj(s)&&(s.line||s.take)&&(s._at||s._sv)&&!LIST.some(p=>p.id==id)).map(([id,s])=>{const n=(r[id]||0),age=(Date.now()-(s._at||s._sv))/864e5;return[id,n<3&&age>=W[n]?age-W[n]:-1]}).filter(x=>x[1]>=0).sort((a,b)=>b[1]-a[1]);
  const id=c.length?c[0][0]:null;r._d=t;r._id=id;if(id)r[id]=(r[id]||0)+1;saveST('ret');return id}
 const ago=t=>{const n=Math.round((Date.now()-t)/864e5);return n<1?'today':n==1?'yesterday':n<14?n+' days ago':n<60?Math.round(n/7)+' weeks ago':n<340?Math.round(n/30)+' months ago':'a year ago'};
-function retEl(id){const s=ST.saved[id],e=el('ret',`<p class="since">You kept this ${ago(s._at||s._sv)}.</p><button class="line b" data-openid="${esc(id)}" data-d="${esc(s.d||'')}">${esc(s.line||String(s.take||'').replace(/\*/g,''))}</button>`,'section');COL(e,sceneOf({sub:s.sub||'thinkers',top:s.top||s.t||'',turn:[],mood:s.mood||'calm',key:id,scene:s.scene}));return e}
-function endEl(){const n=LIST.length,t=DAY&&DAY.tomorrow,e=el('post end',`<h2 class="top b">${t?esc(t):'That’s all for today.'}</h2><div class="stage"><div class="box"></div></div><div class="words"><i class="mk"></i><div class="turn"><p>${n==12?'That was all twelve.':'That was the last one.'} ${t?'See you in the morning.':'New ones come in the morning.'}</p></div><div class="kn"></div><div class="acts"><button data-older>${ic('next')}<span>Older posts</span></button></div></div>`,'section');e._o={how:'opens',a:'window',b:'sun',light:'moon',light2:'dawn',place:'night',seed:7};COL(e,e._o);$('.box',e)._p={sub:'people',top:'tomorrow'};watch(e);return e}
+function retEl(id){const s=ST.saved[id],e=el('ret',`<p class="since">You kept this ${ago(s._at||s._sv)}.</p><button class="line b" data-openid="${esc(id)}" data-d="${esc(s.d||'')}">${esc(s.line||String(s.take||'').replace(/\*/g,''))}</button>`,'section');COL(e,sceneOf({sub:kindOf(s.sub||'book'),top:s.top||s.t||'',turn:[],mood:s.mood||'calm',key:id,scene:s.scene}));return e}
+const NUMW=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
+function endEl(){const n=LIST.length,t=DAY&&DAY.tomorrow,e=el('post end',`<h2 class="top b">${t?esc(t):'That’s all for today.'}</h2><div class="stage"><div class="box"></div></div><div class="words"><i class="mk"></i><div class="turn"><p>${n>7&&NUMW[n]?'That was all '+NUMW[n]+'.':'That was the last one.'} ${t?'See you in the morning.':'New ones come in the morning.'}</p></div><div class="kn"></div><div class="acts"><button data-older>${ic('next')}<span>Older posts</span></button></div></div>`,'section');e._o={how:'opens',a:'window',b:'sun',light:'moon',light2:'dawn',place:'night',seed:7};COL(e,e._o);$('.box',e)._p={sub:'people',top:'tomorrow'};watch(e);return e}
 function paint(){for(const o of[near,eye,foot,vis])o.disconnect();LIVE.clear();CUR=null;const f=document.createDocumentFragment();
  if(!LIST.length){f.append(el('none',`<p class="day">Sutras</p><h2 class="top b">Today’s posts are on their way.</h2><p>Check your connection, then try again.</p><div class="acts"><button data-again><span>Try again</span></button></div>`,'section'));home.replaceChildren(f);return}
  f.append(el('hd',greet(DAY?DAY.show||DAY.date:today())));
@@ -835,14 +908,17 @@ for(const e of['touchstart','wheel','keydown'])addEventListener(e,()=>cancelAnim
 /* ---------- layers over Home (a story, Explore, your book, older posts): each has its own scroll, so Home never moves.
    Back, Escape and a swipe from the left all close the top one ---------- */
 const views=$('#views'),LAY=[];
+/* one curve for everything that opens, and a movement that starts only when its page has been drawn: whatever the building costs is
+   over before the first frame of the movement, so nothing jumps at the start */
+const EASE='cubic-bezier(.22,.82,.24,1)',hold=a=>{a.pause();a.currentTime=0;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(a.playState=='paused')a.play()}))};
 function layer(cls,html,o={}){const e=el('layer '+cls,null,'section');e.setAttribute('role','dialog');e.tabIndex=-1;if(o.label)e.setAttribute('aria-label',o.label);const s=el('scr');if(typeof html=='string')s.innerHTML=html;else if(html)s.append(html);e.append(s);e._s=s;e._x=o;views.append(e);
  const L={e,close:o.close,tab:o.tab,back:document.activeElement};LAY.push(L);if(!o.quiet)history.pushState({l:LAY.length},'');document.documentElement.classList.add('over');home.inert=true;LAY.slice(0,-1).forEach(x=>x.e.inert=true);
- if(!RM.matches&&o.anim!==0){e.animate(o.tab?[{opacity:0},{opacity:1}]:[{transform:`translate3d(${o.wide?'0,28px':'100%,0'},0)`,opacity:o.wide?0:1},{transform:'none',opacity:1}],{duration:o.tab?160:320,easing:'cubic-bezier(.2,.8,.2,1)'});if(!o.tab&&!o.wide)under(e,1)}
- if(!o.tab)swipe(e);e.focus({preventScroll:true});navPaint();return e}
+ if(!RM.matches&&o.anim!==0){hold(e.animate([{transform:`translate3d(${o.wide?'0,28px':'100%,0'},0)`,opacity:o.wide?0:1},{transform:'none',opacity:1}],{duration:340,easing:EASE,fill:'backwards'}));if(!o.wide)under(e,1)}
+ swipe(e);e.focus({preventScroll:true});navPaint();return e}
 /* the page underneath dims and comes back */
 const under=(e,on)=>{let d=e.previousElementSibling;if(!d||!d.classList.contains('dim')){d=el('dim');e.before(d)}d.animate([{opacity:on?0:.6},{opacity:on?.6:0}],{duration:on?320:240,fill:'both',easing:'ease-out'});return d};
-function drop(L,fast){const e=L.e,d=e.previousElementSibling&&e.previousElementSibling.classList.contains('dim')?e.previousElementSibling:null,fin=()=>{e.remove();if(d)d.remove()};if(L.close)try{L.close()}catch(x){}
- e.classList.add('go');if(fast||RM.matches){fin()}else{const x=+e.dataset.x||0;const a=e.animate(L.tab?[{opacity:1},{opacity:0}]:[{transform:e._x.wide?'none':`translate3d(${x}px,0,0)`,opacity:1},{transform:e._x.wide?'translate3d(0,28px,0)':'translate3d(100%,0,0)',opacity:e._x.wide?0:1}],{duration:L.tab?120:240,easing:'cubic-bezier(.3,.6,.3,1)',fill:'both'});if(d)d.animate([{opacity:.6*(1-x/innerWidth)},{opacity:0}],{duration:240,fill:'both'});a.onfinish=a.oncancel=fin;setTimeout(fin,400)}
+function drop(L,fast){if(L.tab){pageOff(L,fast);return}const e=L.e,d=e.previousElementSibling&&e.previousElementSibling.classList.contains('dim')?e.previousElementSibling:null,fin=()=>{e.remove();if(d)d.remove()};if(L.close)try{L.close()}catch(x){}
+ e.classList.add('go');if(fast||RM.matches){fin()}else{const x=+e.dataset.x||0;const a=e.animate([{transform:e._x.wide?'none':`translate3d(${x}px,0,0)`,opacity:1},{transform:e._x.wide?'translate3d(0,28px,0)':'translate3d(100%,0,0)',opacity:e._x.wide?0:1}],{duration:260,easing:'cubic-bezier(.3,.6,.3,1)',fill:'both'});if(d)d.animate([{opacity:.6*(1-x/innerWidth)},{opacity:0}],{duration:240,fill:'both'});a.onfinish=a.oncancel=fin;setTimeout(fin,400)}
  try{L.back&&L.back.isConnected&&L.back.focus({preventScroll:true})}catch(x){}}
 function popTo(n,fast){while(LAY.length>n)drop(LAY.pop(),fast);LAY.forEach((x,i)=>x.e.inert=i<LAY.length-1);home.inert=LAY.length>0;document.documentElement.classList.toggle('over',LAY.length>0);navPaint()}
 const back=()=>{if(sheetOn()||LAY.length)history.back()};
@@ -860,7 +936,32 @@ function swipe(e){let x0=0,y0=0,t0=0,on=0,d=0,id=null;const s=e._s;
 const nav=$('#nav');const NAVS=[['home','Home'],['look','Explore'],['ear','Listen'],['book','Your book']];
 nav.innerHTML=NAVS.map(([k,l])=>`<button data-nav="${k}" aria-label="${l}">${ic(k)}<span>${l}</span></button>`).join('');
 const tabNow=()=>{const L=LAY.find(x=>x.tab);return L?L.tab:'home'};
-function navPaint(){const t=tabNow();$$('button',nav).forEach(b=>{const k=b.dataset.nav,on=k==t||(k=='ear'&&PL.on);b.classList.toggle('on',on);if(k==t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});nav.classList.toggle('gone',LAY.some(x=>!x.tab));navShow(true)}
+/* ---- Explore and your book are pages that wait beside Home, already drawn. A tap only moves them: on a phone from the right, over
+   Home; on a laptop up from below. The thread under the menu runs to the one you tapped ---- */
+const PAGES={},PG=['look','book'];
+const page=(k,cls,label,html)=>{const e=el('layer pg '+cls,null,'section');e.dataset.pg=k;e.setAttribute('role','dialog');e.setAttribute('aria-label',label);e.tabIndex=-1;e.inert=true;const s=el('scr',html);e.append(s);e._s=s;e._x={tab:k};PAGES[k]=e;const n=PG.slice(PG.indexOf(k)+1).map(x=>PAGES[x]).find(Boolean);n?n.before(e):views.prepend(e);s.addEventListener('scroll',()=>roll2(s),{passive:true});return e};
+const pageOf=k=>PAGES[k]||(k=='look'?exploreMake():bookMake());
+const still=(e,f)=>{e.classList.add('now');f();e.offsetWidth;e.classList.remove('now')};
+const pdim=el('pdim');views.before(pdim);
+function pageOn(k,fast){const e=pageOf(k),L=LAY.find(x=>x.tab),was=L&&L.e;if(was===e)return e;if(e._need)e._need();const f=()=>e.classList.add('at');
+ if(!L){LAY.unshift({e,tab:k,back:document.activeElement});history.pushState({l:LAY.length},'')}else{L.e=e;L.tab=k;was.inert=true}
+ document.documentElement.classList.add('over');home.inert=true;e.inert=false;pdim.classList.add('on');
+ if(fast||RM.matches){still(e,f);if(was)still(was,()=>was.classList.remove('at'))}
+ /* the page on the left of the two lies under: going right the new one slides over, going left the old one slides away */
+ else if(was&&PG.indexOf(k)<PG.indexOf(was.dataset.pg)){still(e,f);was.classList.remove('at')}else{f();if(was)setTimeout(()=>{if(!LAY.some(x=>x.e===was))still(was,()=>was.classList.remove('at'))},420)}
+ e.focus({preventScroll:true});navPaint();return e}
+function pageOff(L,fast){const e=L.e,f=()=>e.classList.remove('at');e.inert=true;e.style.transform='';pdim.classList.remove('on');pdim.style.opacity='';fast||RM.matches?still(e,f):f();try{L.back&&L.back.isConnected&&L.back.focus({preventScroll:true})}catch(x){}}
+/* a finger moves the page itself: Explore in from the right edge of Home, and any page back to the right */
+{let id=null,x0=0,y0=0,t0=0,on=0,d=0,e=null,dir=0;const W=()=>innerWidth,put=x=>{e.style.transform=`translate3d(${x}px,0,0)`;const k=1-x/W();pdim.style.opacity=k*.6;navTo(k*NAVI[e.dataset.pg],0)};
+ const down=v=>{if(v.pointerType=='mouse'||id!=null||sheetOn()||WIDE()||RM.matches||v.target.closest('input,textarea,.bks'))return;const L=LAY[LAY.length-1];if(L&&!L.tab)return;dir=L?1:-1;e=L?L.e:null;id=v.pointerId;x0=v.clientX;y0=v.clientY;t0=performance.now();on=0;d=0};
+ const move=v=>{if(v.pointerId!==id)return;const dx=v.clientX-x0,dy=v.clientY-y0;if(!on){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){id=null;return}if(dx*dir>14&&Math.abs(dx)>Math.abs(dy)*1.7){on=1;x0=v.clientX;if(!e){if(!PAGES.look){id=null;return}e=PAGES.look}e.classList.add('drag');pdim.classList.add('drag')}else return}d=v.clientX-x0;put(dir>0?Math.max(0,d):Math.max(0,W()+Math.min(0,d)))};
+ const up=v=>{if(v.pointerId!==id)return;id=null;if(!on)return;const go=v.type!='pointercancel'&&(d*dir>W()*.34||d*dir>36&&d*dir/(performance.now()-t0)>.5);e.offsetWidth;e.classList.remove('drag');pdim.classList.remove('drag');pdim.style.opacity='';e.style.transform='';
+  if(go){buzz(5);dir>0?history.back():pageOn('look')}else navPaint()};
+ for(const t of[home,views]){t.addEventListener('pointerdown',down,{passive:true});t.addEventListener('pointermove',move,{passive:true});t.addEventListener('pointerup',up);t.addEventListener('pointercancel',up)}}
+/* the thread under the menu */
+const NAVI={home:0,look:1,ear:2,book:3};nav.insertAdjacentHTML('beforeend','<i class="nl"><b></b></i>');const nline=$('.nl',nav);let navAt=0;
+function navTo(i,anim=1){if(i===navAt)return;const far=Math.abs(i-navAt);navAt=i;nline.classList.toggle('drag',!anim);nline.style.setProperty('--ni',i);if(anim&&!RM.matches&&far>.3)nline.firstChild.animate([{transform:'none'},{transform:WIDE()?'scaleY(2.6)':`scaleX(${1.6+far*.7})`,offset:.38},{transform:'none'}],{duration:380,easing:'ease-out'})}
+function navPaint(){const t=tabNow();$$('button',nav).forEach(b=>{const k=b.dataset.nav,on=k==t||(k=='ear'&&PL.on);b.classList.toggle('on',on);if(k==t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});nav.classList.toggle('gone',LAY.some(x=>!x.tab));navShow(true);navTo(NAVI[t])}
 let navUp=true;const navShow=v=>{if(v!=navUp){navUp=v;nav.classList.toggle('off',!v)}};
 let ly=0,acc=0;const roll=y=>{const d=y-ly;ly=y;if(y<60||!LAY.length&&y+innerHeight>document.documentElement.scrollHeight-24){acc=0;navShow(true);return}acc=Math.sign(d)==Math.sign(acc)?acc+d:d;if(acc>18)navShow(false);else if(acc<-26)navShow(true)};
 addEventListener('scroll',()=>{if(!LAY.length)roll(scrollY)},{passive:true});
@@ -868,7 +969,7 @@ nav.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(!b)re
  if(k=='ear'){listen();return}
  if(k=='home'){if(LAY.length)history.go(-LAY.length);else glide(0,Math.min(900,300+scrollY/8));return}
  if(k==t){LAY.find(x=>x.tab==k).e._s.scrollTo({top:0,behavior:'smooth'});return}
- const open=k=='look'?exploreOpen:bookOpen;if(LAY.length){popTo(0,1);history.replaceState({l:0},'');open()}else open()});
+ pageOn(k)});
 /* ---- a sheet from below: a note, not for me ---- */
 const sheet=$('#sheet');const sheetOn=()=>!sheet.hidden;
 function sheetUp(html,fn){$('#toast').classList.remove('on');sheet.innerHTML=`<div class="sbk"></div><div class="sbx" role="dialog" aria-modal="true">${html}</div>`;sheet.hidden=false;history.pushState({l:LAY.length,s:1},'');const b=$('.sbx',sheet);if(!RM.matches){b.animate([{transform:'translate3d(0,100%,0)'},{transform:'none'}],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'});$('.sbk',sheet).animate([{opacity:0},{opacity:1}],{duration:200})}fn&&fn(b)}
@@ -887,7 +988,7 @@ const credit=h=>h?`<p class="cr">Photo: ${h.pg?`<a href="${esc(h.pg)}" target="_
 function storyBody(p){const n=ST.notes[p.id]&&ST.notes[p.id]._note,hl=ST.hl[p.id]&&Array.isArray(ST.hl[p.id]._hl)?ST.hl[p.id]._hl.map(h=>typeof h=='string'?h:h&&(h.t||h.x)||'').filter(Boolean):[];
  const w=[p.who,p.work].filter(Boolean).join(', '),when=p.old?[p.when,TP[p.tp]&&TP[p.tp][0],/^\d{4}/.test(p.d)?dlong(p.d):''].filter(Boolean).join(' · '):'';
  return `<div class="stage"><div class="box"></div></div><div class="txt"><h2 class="top${big(p.top)}">${esc(p.top)}</h2>${when?`<p class="by">${esc(when)}</p>`:''}${verseHTML(p.verse)}<div class="turn">${paras(p.turn)}</div>${p.verse&&p.verse.roman.length?`<div class="rom">${p.verse.roman.map(l=>`<span>${esc(l)}</span>`).join('')}</div>`:''}${p.verse&&p.verse.en?`<p class="en">${esc(p.verse.en)}${p.verse.tr?` <span>${esc(p.verse.tr)}</span>`:''}</p>`:''}
- <div class="more">${moreHTML(p.more)}${quizHTML(p)}</div>${p.line?`<p class="line${lineCls(p.line)}">${esc(p.line)}</p>`:''}${n?`<button class="mynote" data-note>${esc(n)}</button>`:''}${hl.map(h=>`<p class="myhl">${esc(h)}</p>`).join('')}${actsHTML(p)}
+ <div class="more">${moreHTML(p.more)}${quizHTML(p)}</div>${p.line?`<p class="line${lineCls(p.line)}">${esc(p.line)}</p>`:''}${doHTML(p)}${n?`<button class="mynote" data-note>${esc(n)}</button>`:''}${hl.map(h=>`<p class="myhl">${esc(h)}</p>`).join('')}${actsHTML(p)}
  ${p.after?`<button class="aft" data-openid="p:${esc(p.after)}" data-after="${esc(p.after)}">Where this story was before</button>`:''}
  <div class="src">${w?`<p>${esc(w)}</p>`:''}${p.s.map(s=>`<a href="${esc(s[1])}" target="_blank" rel="noopener noreferrer">${esc(s[0])}</a>`).join('')}${credit(p.ph)}</div></div>`}
 let opening=0;
@@ -968,14 +1069,36 @@ async function sendTap(p){buzz(8);const url=linkFor(p),text=p.top;let card=CARDS
     if(navigator.share){try{await navigator.share(d);act3.send(p);tally('challenge');sheetOff()}catch(x){if(x&&x.name!='AbortError')copy(text+'\n'+url)}}else copy(text+'\n'+url)}
    else if(w=='l')copy(url);else if(w=='i'&&blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sutras-'+(p.key||'card')+'.jpg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);act3.send(p);toast('Picture saved.')}}})
  async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copied. Paste it to someone.')}catch(e){prompt('Copy this',t)}act3.send(p);sheetOff()}}
-/* ---------- Listen: one voice reads the reader's own twelve, in their order, and the page follows. The scene opens on the pause ----------
-   data/audio/brief-DATE.json: parts {ch, to, t0, t1, tt, say}. tt is the second the underside starts. */
-const PL={on:false,play:false,seg:[],i:0,a:null,d:null,open:-1};const player=$('#player');
+/* ---------- Listen: one voice reads the reader's own posts, in their order, and the page follows. The scene opens on the pause.
+   Between two posts: quiet, then a soft bell and a few words that name what comes ("अब एक श्लोक"), and the next bead on the thread lights.
+   data/audio/brief-DATE.json: parts {ch, to, t0, t1, tt, say}. tt is the second the underside starts.
+   data/audio/cues/cues.json: {cues: {KIND: [{f, dur, tv}]}}, clips that hold the bell and the words. None yet, or one that won't load: a pause ---------- */
+const PL={on:false,play:false,seg:[],i:0,a:null,d:null,open:-1,gap:0};const player=$('#player');
 const briefOf=async d=>{const u='data/audio/brief-'+d+'.json';let j=await getJ(u);try{const c=await caches.open('sutras-audio');if(j)c.put(u,new Response(JSON.stringify(j),{headers:{'content-type':'application/json'}}));else{const m=await c.match(u);j=m?await m.json():null}}catch(e){}return j&&Array.isArray(j.parts)?j:null};
-async function listen(){if(PL.on){PL.play?PL.a.pause():PL.a.play().catch(()=>{});return}
+/* ---- the cues ---- */
+let CUES=null;const cuesOf=()=>CUES||(CUES=getJ('data/audio/cues/cues.json').then(j=>{const c=j&&isObj(j.cues)?j.cues:null;if(!c)CUES=null;return c}));
+const CUEDIR='data/audio/cues/';
+function cueFor(C,p,n){if(!C||!p)return null;const L=C['world/'+p.corner]&&p.sub=='world'?C['world/'+p.corner]:C[p.sub]||C[Object.keys(WASSUB).find(o=>WASSUB[o]==p.sub)];if(!Array.isArray(L)||!L.length)return null;const u=PL.used||(PL.used={});let k=(hash(PL.d+'|'+p.sub)+n)%L.length;if(L.length>1&&u[p.sub]===k)k=(k+1)%L.length;u[p.sub]=k;const x=L[k];return x&&typeof x.f=='string'&&/^[\w-]+\.(mp3|ogg|m4a)$/.test(x.f)?x:null}
+const later2=(f,ms)=>{const g=PL.gap;PL.w=setTimeout(()=>{if(PL.on&&PL.gap===g&&g)f()},ms)};
+let gapN=0;
+/* from one part to the next */
+function nextPart(i){const n=PL.seg[i];if(!n){stop();return}clearTimeout(PL.w);clearTimeout(PL.z);PL.z=0;PL.gap=++gapN;PL.held=0;PL.to=i;PL.a.pause();PL.i=i;PL.open=-1;const p=n.n>=0&&n.n<LIST.length?LIST[n.n]:null,first=!PL.seg.slice(0,i).some(x=>x.n>=0);
+ follow(n,0);bar();media();pp();
+ const go=()=>{PL.gap=0;PL.a.currentTime=n.t0;PL.a.playbackRate=rateOf();PL.a.play().catch(()=>{PL.play=false;pp()})},bead=()=>{ring(i)};PL.go=go;
+ if(SET.bell===false||!p){later2(()=>{if(p)bead();go()},p?1200:900);return}
+ const x=first?{f:'bell.mp3',dur:1.6}:cueFor(PL.C,p,n.n);if(!x||!PL.C){later2(()=>{bead();later2(go,850)},650);return}
+ const c=PL.c||(PL.c=new Audio);c.src=CUEDIR+x.f;c.muted=false;c.playbackRate=rateOf();let done=0;const end=()=>{if(done)return;done=1;c.onended=c.onerror=null;later2(go,350)};
+ later2(()=>{bead();c.onended=end;c.onerror=end;const pr=c.play();if(pr)pr.catch(end);/* a clip that hangs never stops the reading */later2(end,((+x.dur||3)+2.5)*1000/rateOf())},600)}
+const rateOf=()=>[.88,1,1.15][{s:0,f:2}[SET.rate]??1];
+/* the bead lights: on the player's thread, and on the page */
+function ring(i){const b=$$('.pb',player)[i];if(b){b.classList.add('on');if(!RM.matches)b.animate([{transform:'scale(.4)'},{transform:'scale(2.3)',offset:.3},{transform:'none'}],{duration:900,easing:'ease-out'})}const s=PL.seg[i],a=s&&s.n>=0&&artOf(s.n);if(a&&!RM.matches){const t=$('.top',a);t.animate([{opacity:.45},{opacity:1}],{duration:900,easing:'ease-out'})}buzz(5)}
+const toggle=()=>{if(PL.gap){if(PL.held){PL.held=0;PL.play=true;PL.go()}else{PL.held=1;PL.play=false;PL.gap=++gapN;clearTimeout(PL.w);if(PL.c)PL.c.pause()}pp();return}PL.play?PL.a.pause():PL.a.play().catch(()=>{})};
+async function listen(){if(PL.on){toggle();return}
  const d=DAY&&DAY.date;if(!d)return;if(LAY.length)history.go(-LAY.length);
  /* the sound must start inside the tap, or phones refuse it; the parts list follows a moment later */
- const a=PL.a||(PL.a=new Audio);a.preload='auto';const url='data/audio/brief-'+d+'.mp3';a.src=url;PL.on=true;PL.d=d;PL.i=0;PL.seg=[];PL.open=-1;PL.wait=true;bar();navPaint();const pr=a.play();a.muted=true;if(pr)pr.catch(()=>{});
+ const a=PL.a||(PL.a=new Audio);a.preload='auto';const url='data/audio/brief-'+d+'.mp3';a.src=url;PL.on=true;PL.gap=0;PL.used={};PL.C=null;cuesOf().then(c=>PL.C=c).catch(()=>{});
+ /* the bell's own player is woken inside the same tap */
+ if(!PL.c){PL.c=new Audio(CUEDIR+'bell.mp3');PL.c.preload='auto'}PL.c.muted=true;PL.c.onended=PL.c.onerror=null;{const q=PL.c.play();if(q)q.then(()=>{if(!PL.gap){PL.c.pause();PL.c.currentTime=0}}).catch(()=>{})}PL.d=d;PL.i=0;PL.seg=[];PL.open=-1;PL.wait=true;bar();navPaint();const pr=a.play();a.muted=true;if(pr)pr.catch(()=>{});
  const J=await briefOf(d);if(!PL.on)return;if(!J){stop();toast('There’s no recording for this one yet.');return}
  const at=new Map(J.parts.filter(x=>x.to).map(x=>[x.to,x])),S=[],hi=J.parts.find(x=>/^(hello|open)$/.test(x.ch)),by=J.parts.find(x=>/^(bye|close|end)$/.test(x.ch));
  if(hi)S.push({...hi,n:-1});LIST.forEach((p,i)=>{const x=at.get(p.key);if(x)S.push({...x,n:i})});if(by)S.push({...by,n:LIST.length});if(S.filter(x=>x.n>=0&&x.n<LIST.length).length<3){stop();toast('There’s no recording for this one yet.');return}
@@ -986,23 +1109,25 @@ async function listen(){if(PL.on){PL.play?PL.a.pause():PL.a.play().catch(()=>{})
  const ready=()=>new Promise((y,n)=>{if(a.readyState>=1)return y();a.addEventListener('loadedmetadata',y,{once:true});a.addEventListener('error',n,{once:true});setTimeout(n,9000)});
  try{await ready();const k=a.seekable;if(!k.length||k.end(k.length-1)<S[S.length-1].t0)throw 0;go();idle(whole)}
  catch(e){const b=await whole().catch(()=>null);if(!PL.on)return;if(!b){stop();toast('The recording needs the internet the first time.');return}a.src=b;PL.blob=b;try{await ready()}catch(x){}a.play().catch(()=>{});go()}}
-function seg(i){const s=PL.seg[i];if(!s){stop();return}PL.i=i;PL.open=-1;PL.a.currentTime=s.t0;PL.wait=false;follow(s,0);bar();media()}
+function seg(i){const s=PL.seg[i];if(!s){stop();return}clearTimeout(PL.w);clearTimeout(PL.z);PL.z=0;PL.gap=0;if(PL.c&&!PL.c.muted)PL.c.pause();PL.a.playbackRate=rateOf();$$('.pb',player).forEach((b,k)=>b.classList.toggle('on',k<=i));PL.i=i;PL.open=-1;PL.a.currentTime=s.t0;PL.wait=false;follow(s,0);bar();media()}
 const artOf=n=>home.querySelectorAll('article.post:not(.sent)')[n];
 function follow(s,open){if(LAY.length||document.hidden)return;if(s.n<0){glide(0,600);return}const a=artOf(s.n);if(!a){const e=$('.end',home);if(e)glide(open?openY(e):goTop(e),1200);return}$$('.now',home).forEach(x=>x.classList.remove('now'));a.classList.add('now');fill($('.box',a),a._o);glide(open?openY(a):goTop(a),open?1700:1100)}
-function tick(){const a=PL.a;if(!PL.on||PL.wait||!PL.seg.length)return;const s=PL.seg[PL.i],t=a.currentTime;const tt=s.tt||s.t0+(s.t1-s.t0)*.38;
- if(PL.open!=PL.i&&s.n>=0&&t>=tt-.7){PL.open=PL.i;follow(s,1)}
- if(t>=s.t1-.03){const p=s.n>=0&&LIST[s.n];if(p)markRead(p);const n=PL.seg[PL.i+1];if(!n){stop();return}
-  /* the next part in this reader's order is often elsewhere in the recording */
-  if(Math.abs(n.t0-s.t1)<1.5&&n.t0>=s.t1){PL.i++;PL.open=-1;follow(n,0);bar();media()}else seg(PL.i+1)}
- const f=$('.pf',player);if(f){const D=PL.seg.reduce((x,q)=>x+q.t1-q.t0,0),g=PL.seg.slice(0,PL.i).reduce((x,q)=>x+q.t1-q.t0,0)+Math.max(0,t-PL.seg[PL.i].t0);f.style.transform=`scaleX(${Math.min(1,g/D).toFixed(4)})`}}
-function stop(){PL.on=false;PL.play=false;clearInterval(PL.t);if(PL.a){PL.a.pause();PL.a.muted=false}if(PL.blob){URL.revokeObjectURL(PL.blob);PL.blob=null}$$('.now',home).forEach(x=>x.classList.remove('now'));player.classList.remove('up');setTimeout(()=>{if(!PL.on){player.hidden=true;player.innerHTML=''}},240);document.documentElement.classList.remove('pl');navPaint();try{navigator.mediaSession.playbackState='none'}catch(e){}}
-function bar(){const s=PL.seg[PL.i],p=s&&s.n>=0&&LIST[s.n],t=p?(p.line||p.top):s&&s.n>=LIST.length?'Until tomorrow':PL.wait?'One moment':'Good morning';
- if(player.hidden||!player.firstChild){player.hidden=false;player.innerHTML=`<div class="pf"></div><button data-p="t" aria-label="Pause">${ic('pause')}</button><button class="pt" data-p="g"></button><button data-p="n" aria-label="Next">${ic('next')}</button><button data-p="x" aria-label="Stop">${ic('x')}</button>`;requestAnimationFrame(()=>player.classList.add('up'));document.documentElement.classList.add('pl');clearInterval(PL.t);PL.t=setInterval(tick,120);
-  PL.a.onplay=()=>{PL.play=true;pp()};PL.a.onpause=()=>{PL.play=false;pp()};PL.a.onended=()=>{if(PL.on)stop()}}
- $('.pt',player).textContent=t}
-const pp=()=>{const b=$('[data-p=t]',player);if(b){b.innerHTML=ic(PL.play?'pause':'play');b.setAttribute('aria-label',PL.play?'Pause':'Play')}try{navigator.mediaSession.playbackState=PL.play?'playing':'paused'}catch(e){}};
-player.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;buzz(5);const k=b.dataset.p;if(k=='t')PL.play?PL.a.pause():PL.a.play().catch(()=>{});else if(k=='n')seg(PL.i+1);else if(k=='x')stop();else{const s=PL.seg[PL.i];if(LAY.length)history.go(-LAY.length);setTimeout(()=>s&&follow(s,PL.open==PL.i),60)}});
-function media(){if(!('mediaSession' in navigator))return;const s=PL.seg[PL.i],p=s&&s.n>=0&&LIST[s.n];try{navigator.mediaSession.metadata=new MediaMetadata({title:p?p.top:'Sutras',artist:'Sutras',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});const H=(k,f)=>navigator.mediaSession.setActionHandler(k,f);H('play',()=>PL.a.play());H('pause',()=>PL.a.pause());H('nexttrack',()=>seg(PL.i+1));H('previoustrack',()=>seg(Math.max(0,PL.a.currentTime-PL.seg[PL.i].t0>4?PL.i:PL.i-1)));H('stop',stop)}catch(e){}}
+function endPart(){const s=PL.seg[PL.i],p=s.n>=0&&LIST[s.n];if(p)markRead(p);nextPart(PL.i+1)}
+function tick(){const a=PL.a;if(!PL.on||PL.wait||!PL.seg.length)return;const s=PL.seg[PL.i],t=a.currentTime,tt=s.tt||s.t0+(s.t1-s.t0)*.38;
+ if(!PL.gap){if(PL.open!=PL.i&&s.n>=0&&t>=tt-.7){PL.open=PL.i;follow(s,1)}
+  /* the last quarter second is timed, so not a sound of the next part is heard before its bell */
+  const left=(s.t1-.03-t)/a.playbackRate;if(left<=0){endPart();return}if(left<.3&&!PL.z&&PL.play){const i=PL.i;PL.z=setTimeout(()=>{PL.z=0;if(PL.on&&!PL.gap&&PL.i==i&&PL.play)endPart()},left*1000)}}
+ const f=$('.pf',player);if(f){const D=PL.D||(PL.D=PL.seg.reduce((x,q)=>x+q.t1-q.t0,0)),g=PL.seg.slice(0,PL.i).reduce((x,q)=>x+q.t1-q.t0,0)+(PL.gap?0:Math.min(s.t1-s.t0,Math.max(0,t-s.t0)));const k=Math.min(1,g/D);f.style.transform=`scaleX(${k.toFixed(4)})`;const w=$('.pw',player);if(w)w.style.transform=`translate3d(${(k*player.clientWidth).toFixed(1)}px,0,0)`}}
+function stop(){PL.on=false;PL.play=false;PL.gap=0;PL.D=0;clearTimeout(PL.w);clearTimeout(PL.z);PL.z=0;clearInterval(PL.t);if(PL.c)PL.c.pause();if(PL.a){PL.a.pause();PL.a.muted=false}if(PL.blob){URL.revokeObjectURL(PL.blob);PL.blob=null}$$('.now',home).forEach(x=>x.classList.remove('now'));player.classList.remove('up');setTimeout(()=>{if(!PL.on){player.hidden=true;player.innerHTML=''}},240);document.documentElement.classList.remove('pl');navPaint();try{navigator.mediaSession.playbackState='none'}catch(e){}}
+function bar(){const s=PL.seg[PL.i],p=s&&s.n>=0&&LIST[s.n],t=p?p.top:s&&s.n>=LIST.length?'Until tomorrow':PL.wait?'One moment':'Good morning';
+ if(player.hidden||!player.firstChild){player.hidden=false;player.innerHTML=`<div class="pl0"></div><div class="pf"></div><div class="pbs"></div><svg class="pw" viewBox="0 0 34 14" aria-hidden="true"><path d="M1 7c3 0 3-5 6-5s3 10 6 10 3-10 6-10 3 8 6 8 3-3 8-3"/></svg><button data-p="t" aria-label="Pause">${ic('pause')}</button><button class="pt" data-p="g"><small></small><span></span></button><button data-p="b" aria-label="The post before">${ic('back')}</button><button data-p="n" aria-label="The next post">${ic('next')}</button><button data-p="x" aria-label="Stop">${ic('x')}</button>`;requestAnimationFrame(()=>player.classList.add('up'));document.documentElement.classList.add('pl');clearInterval(PL.t);PL.t=setInterval(tick,120);
+  PL.a.onplay=()=>{PL.play=true;pp()};PL.a.onpause=()=>{if(PL.gap)return;PL.play=false;pp()};PL.a.onended=()=>{if(PL.on&&!PL.gap)endPart()}}
+ const bs=$('.pbs',player);if(PL.seg.length&&!bs.firstChild){const D=PL.D=PL.seg.reduce((x,q)=>x+q.t1-q.t0,0);let g=0;bs.innerHTML=PL.seg.map((q,i)=>{const x=g/D*100;g+=q.t1-q.t0;const z=q.n>=0&&LIST[q.n],o=z&&sceneOf(z);return `<i class="pb${i<=PL.i&&!PL.gap?' on':''}" style="left:${x.toFixed(2)}%;--c:${o?LIGHTS[o.light2]||LIGHTS[o.light]:'#F4C98A'}"${z?'':' hidden'}></i>`}).join('')}
+ const w=$('.pt span',player);if(w.textContent!=t){w.textContent=t;$('.pt small',player).textContent=p?kindName(p):'Today’s briefing';if(!RM.matches)w.parentNode.animate([{opacity:0},{opacity:1}],{duration:320})}}
+const pp=()=>{const b=$('[data-p=t]',player);if(b){b.innerHTML=ic(PL.play?'pause':'play');b.setAttribute('aria-label',PL.play?'Pause':'Play')}player.classList.toggle('run',PL.play&&!PL.gap);try{navigator.mediaSession.playbackState=PL.play?'playing':'paused'}catch(e){}};
+const jump=d=>{const s=PL.seg[PL.i];if(d<0)seg(!PL.gap&&s&&PL.a.currentTime-s.t0>4?PL.i:Math.max(0,PL.i-1));else seg(PL.i+1);if(PL.on&&!PL.play)PL.a.play().catch(()=>{})};
+player.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;buzz(5);const k=b.dataset.p;if(k=='t')toggle();else if(k=='n')jump(1);else if(k=='b')jump(-1);else if(k=='x')stop();else{const s=PL.seg[PL.i];if(LAY.length)history.go(-LAY.length);setTimeout(()=>s&&follow(s,PL.open==PL.i),60)}});
+function media(){if(!('mediaSession' in navigator))return;const s=PL.seg[PL.i],p=s&&s.n>=0&&LIST[s.n];try{navigator.mediaSession.metadata=new MediaMetadata({title:p?p.top:'Sutras',artist:p?kindName(p):'Today’s briefing',album:'Sutras',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});const H=(k,f)=>navigator.mediaSession.setActionHandler(k,f);H('play',()=>PL.gap||!PL.play?toggle():0);H('pause',()=>PL.play?toggle():0);H('nexttrack',()=>jump(1));H('previoustrack',()=>jump(-1));H('stop',stop)}catch(e){}}
 /* the screen stays awake while it reads to you */
 let wake=null;const wakeOn=async()=>{try{if(PL.play&&!wake&&!document.hidden&&navigator.wakeLock){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>wake=null)}else if(!PL.play&&wake){wake.release();wake=null}}catch(e){}};setInterval(wakeOn,3000);
 /* ---------- behind the door and Explore: older posts, the subjects, the whole library, quizzes, the market table, search ---------- */
@@ -1025,18 +1150,20 @@ async function pile(f){const o=[],ds=await index();const got=[];for(let i=0;i<ds
 function pileOpen(name,f){const e=layer('older',`<header class="lh"><h1>${esc(name)}</h1></header>`,{label:name});e.append(el('bk',ic('back'),'button'));$('.bk',e).setAttribute('aria-label','Back');$('.bk',e).onclick=back;let L=null;run(e,async()=>{if(!L){L=await pile(f);L.sort((a,b)=>(ST.read[a.id]?1:0)-(ST.read[b.id]?1:0))}if(!L.length)return null;return{posts:L.splice(0,6)}})}
 const mktHTML=m=>m&&m.rows.length?`<section class="mk0"><h2>Markets</h2>${m.when?`<p class="by">${esc(m.when)}</p>`:''}<table>${m.rows.map(r=>`<tr><td>${esc(r.l)}</td><td>${esc(r.v)}</td><td class="${/^[−-]/.test(String(r.ch||''))?'dn':'up'}">${esc(r.ch||'')}</td></tr>`).join('')}</table>${m.s&&m.s.length?`<p class="by">${m.s.map(s=>`<a href="${esc(s[1])}" target="_blank" rel="noopener noreferrer">${esc(s[0])}</a>`).join(', ')}</p>`:''}</section>`:'';
 const TOPICS=[['Money and the economy',['micro','macro','fin','money','markets']],['Mind and behaviour',['psych','pers','game','grit']],['Big ideas',['philo','ethics','wis','veda','big']],['Science',['phys','chem','bio','envs','mnat','anim','nature','how']],['Numbers and machines',['math','stat','cs','ml','ai']],['History and true stories',['hist','story','power']],['Poetry and words',['poem','words']]];
-function exploreOpen(){const e=layer('tab ex',`<header class="lh"><h1>Explore</h1></header><label class="find">${ic('find')}<input type="search" placeholder="Search every post" aria-label="Search every post" enterkeyhint="search" autocomplete="off"></label><div class="res" hidden></div><div class="xb">
+const exploreOpen=()=>pageOn('look');
+function exploreMake(){const e=page('look','tab ex','Explore',`<header class="lh"><h1>Explore</h1></header><label class="find">${ic('find')}<input type="search" placeholder="Search every post" aria-label="Search every post" enterkeyhint="search" autocomplete="off"></label><div class="res" hidden></div><div class="xb">
  <section class="subs">${Object.entries(SUBS).map(([k,n])=>`<button data-sub="${k}"><b>${esc(n)}</b><div class="box"></div></button>`).join('')}</section>
  <section class="lib"><h2>The library</h2>${TOPICS.map(([n,t],i)=>`<button class="row" data-top="${i}"><b>${esc(n)}</b><span>${t.filter(x=>TP[x]).map(x=>TP[x][0]).join(', ')}</span></button>`).join('')}<button class="row" data-qz><b>Quiz yourself</b><span>Questions from everything so far</span></button><button class="row" data-older><b>Older posts</b><span>Day by day</span></button></section>
- <div class="mkw">${mktHTML(DAY&&DAY.mkt)}</div></div>`,{tab:'look',label:'Explore'});
- const SP={people:['two-talking','dusk','room'],power:['king','brick','table'],ai:['robot','ice','table'],science:['planet','sea','space'],cricket:['stumps','leaf','field'],thinkers:['books','lamp','table'],shayari:['diya','flame','night'],news:['globe','rain','table']};
- setTimeout(()=>$$('[data-sub]',e).forEach(b=>{const[a,light,place]=SP[b.dataset.sub];COL(b,{light});fill($('.box',b),{how:'still',a,light,light2:light,place,seed:3})}),180);
- if(!(DAY&&DAY.mkt))index().then(async ds=>{for(const d of ds.slice(0,4)){const x=await loadDay(d);if(x&&x.mkt){const w=$('.mkw',e);if(w)w.innerHTML=mktHTML(x.mkt);return}}});
- const inp=$('input',e),res=$('.res',e),xb=$('.xb',e);let t=0;const go=async()=>{const q=inp.value.trim().toLowerCase();res.hidden=q.length<2;xb.hidden=q.length>=2;if(q.length<2)return;const r=await search(q);if(inp.value.trim().toLowerCase()!=q)return;res.innerHTML=r.length?r.slice(0,40).map(p=>row(p,[p.old&&TP[p.tp]?TP[p.tp][0]:SUBS[p.sub],dayName(p.d)].filter(Boolean).join(' · '))).join(''):`<p class="nada">Nothing on “${esc(q)}” yet.</p>`};
+ <div class="mkw"></div></div>`);
+ /* the picture of each kind, small, drawn one after another while nothing moves */
+ const SP={shloka:['temple','gold','hills'],shastra:['book-open','flame','table'],man:['person-climb','copper','hills'],shayari:['quill','rose','night'],poem:['kite','dawn','field'],book:['books','lamp','table'],saying:['speech-bubble','leaf','room'],people:['two-talking','dusk','room'],ai:['robot','ice','table'],sport:['stumps','moss','field'],power:['king','brick','table'],news:['globe','rain','space'],world:['atom','sea','space']};
+ (async()=>{for(const b of $$('[data-sub]',e)){const[a,light,place]=SP[b.dataset.sub]||SP.world;COL(b,{light});await new Promise(r=>idle(r));await fill($('.box',b),{how:'still',a,light,light2:light,place,seed:3,d:.5})}})();
+ /* the market table: today's, or the last one there is */
+ let md='';e._need=async()=>{const d=DAY&&DAY.date||'';if(md==d&&d)return;md=d;const w=$('.mkw',e);if(DAY&&DAY.mkt){w.innerHTML=mktHTML(DAY.mkt);return}for(const x of(await index()).slice(0,4)){const F=await loadDay(x);if(F&&F.mkt){w.innerHTML=mktHTML(F.mkt);return}}};e._need();
+ const inp=$('input',e),res=$('.res',e),xb=$('.xb',e);let t=0;const go=async()=>{const q=inp.value.trim().toLowerCase();res.hidden=q.length<2;xb.hidden=q.length>=2;if(q.length<2)return;const r=await search(q);if(inp.value.trim().toLowerCase()!=q)return;res.innerHTML=r.length?r.slice(0,40).map(p=>row(p,[kindName(p),dayName(p.d)].filter(Boolean).join(' · '))).join(''):`<p class="nada">Nothing on “${esc(q)}” yet.</p>`};
  inp.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(go,140)});inp.addEventListener('focus',()=>{pile(()=>false)},{once:true});
- e._s.addEventListener('scroll',()=>roll2(e._s),{passive:true});
  e.addEventListener('click',v=>{const a=v.target.closest('[data-sub]'),b=v.target.closest('[data-top]');if(a){buzz(5);pileOpen(SUBS[a.dataset.sub],p=>p.sub==a.dataset.sub)}else if(b){buzz(5);const[n,T]=TOPICS[+b.dataset.top];pileOpen(n,p=>p.old&&T.includes(p.tp))}else if(v.target.closest('[data-qz]'))quizOpen()});return e}
-async function search(q){const W=q.split(/\s+/).filter(Boolean);await pile(()=>false);const o=[];for(const p of KNOW.values()){const a=(p.top+' '+(p.idea||'')+' '+(p.who||'')+' '+(p.verse?p.verse.by:'')).toLowerCase(),b=(p.turn.join(' ')+' '+p.line+' '+(p.old&&TP[p.tp]?TP[p.tp][0]:SUBS[p.sub])).toLowerCase();let s=0;for(const w of W){if(a.includes(w))s+=a.split(/[^\p{L}\p{N}]+/u).includes(w)?6:4;else if(b.includes(w))s+=2;else{s=-1;break}}if(s>0)o.push([s,p])}
+async function search(q){const W=q.split(/\s+/).filter(Boolean);await pile(()=>false);const o=[];for(const p of KNOW.values()){const a=(p.top+' '+(p.idea||'')+' '+(p.who||'')+' '+(p.verse?p.verse.by:'')).toLowerCase(),b=(p.turn.join(' ')+' '+p.line+' '+kindName(p)+' '+SUBS[p.sub]+' '+(p.do||'')).toLowerCase();let s=0;for(const w of W){if(a.includes(w))s+=a.split(/[^\p{L}\p{N}]+/u).includes(w)?6:4;else if(b.includes(w))s+=2;else{s=-1;break}}if(s>0)o.push([s,p])}
  return o.sort((a,b)=>b[0]-a[0]||String(b[1].d).localeCompare(String(a[1].d))).map(x=>x[1])}
 /* quizzes: five at a time from the lessons, the ones never answered first, then the ones missed */
 async function quizOpen(){const e=layer('older qz',`<header class="lh"><h1>Quiz yourself</h1></header><div class="qs"></div>`,{label:'Quiz yourself'});e.append(el('bk',ic('back'),'button'));$('.bk',e).setAttribute('aria-label','Back');$('.bk',e).onclick=back;const P=(await pile(p=>p.q&&p.q.o)).map(p=>[ST.guess[p.id]?ST.guess[p.id].ok?2:1:0,Math.random(),p]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]);const b=$('.qs',e);
@@ -1044,31 +1171,78 @@ async function quizOpen(){const e=layer('older qz',`<header class="lh"><h1>Quiz 
 /* ---------- your own book: the lines you kept, what you wrote, everything saved before; and the quiet page on Sunday ---------- */
 const lineOf=s=>s.line||String(s.take||s.t||s.top||'').replace(/\*/g,'');
 const keptList=()=>Object.entries(ST.saved).filter(([,s])=>isObj(s)&&lineOf(s)).map(([id,s])=>({id,s,at:+(s._at||s._sv||0)})).sort((a,b)=>b.at-a.at);
-const lineBtn=(k)=>{const o=sceneOf({sub:k.s.sub||(TP[k.s.tp]||TP.wis)[1],top:k.s.top||k.s.t||'',turn:[],mood:k.s.mood||'calm',key:k.id,scene:k.s.scene}),c=LIGHTS[o.light2]||'#EFB765';return `<button class="kl" style="--c2:${c}" data-openid="${esc(k.id)}" data-d="${esc(k.s.d||'')}"><b>${esc(lineOf(k.s))}</b>${(k.s.top||k.s.t||'')!=lineOf(k.s)?`<span>${esc(k.s.top||k.s.t||'')}</span>`:''}</button>`};
+const lineBtn=(k)=>{const o=sceneOf({sub:k.s.sub?kindOf(k.s.sub):(TP[k.s.tp]||TP.wis)[1],top:k.s.top||k.s.t||'',turn:[],mood:k.s.mood||'calm',key:k.id,scene:k.s.scene}),c=LIGHTS[o.light2]||'#EFB765';return `<button class="kl" style="--c2:${c}" data-openid="${esc(k.id)}" data-d="${esc(k.s.d||'')}"><b>${esc(lineOf(k.s))}</b>${(k.s.top||k.s.t||'')!=lineOf(k.s)?`<span>${esc(k.s.top||k.s.t||'')}</span>`:''}</button>`};
 const monthOf=t=>{const d=IST(t);return MONS[d.getMonth()]+(d.getFullYear()!=IST().getFullYear()?' '+d.getFullYear():'')};
-let BOOKREST=null;const bookRest=e=>{const f=BOOKREST;BOOKREST=null;if(f)setTimeout(()=>idle(()=>{const k=$('.keeps',e);if(k&&e.isConnected)k.insertAdjacentHTML('beforeend',f())}),260)};
-function bookHTML(){const K=keptList(),N=Object.entries(ST.notes).filter(([,n])=>isObj(n)&&n._note).sort((a,b)=>(b[1]._at||0)-(a[1]._at||0)),L=Object.entries(ST.liked).filter(([id,s])=>isObj(s)&&!ST.saved[id]&&(s.t||s.top)).map(([id,s])=>({id,s,at:+(s._at||0)})).sort((a,b)=>b.at-a.at),H=Object.entries(ST.hl).flatMap(([id,s])=>isObj(s)&&Array.isArray(s._hl)?s._hl.map(h=>[id,s,typeof h=='string'?h:h&&(h.t||h.x)]).filter(x=>x[2]):[]),W=Object.entries(ST.words).filter(([,v])=>v&&v.m);
- /* a long book shows its first lines at once and the rest a moment later */
- let h='',m='';const lines=(A)=>{let h='';for(const k of A){const n=k.at?monthOf(k.at):'';if(n!=m){m=n;if(n)h+=`<h2>${n}</h2>`}h+=lineBtn(k)}return h};h=lines(K.slice(0,40));BOOKREST=K.length>40?()=>lines(K.slice(40)):null;
- return `<header class="lh"><h1>Your book</h1><button class="cg" data-set aria-label="Settings">${ic('cog')}</button></header>
- ${K.length?`<div class="keeps">${h}</div>`:`<div class="empty"><p class="line b">The lines you keep will live here.</p><p>Tap Keep under any post. A line you kept comes back to you weeks later, on an ordinary morning.</p></div>`}
- ${N.length?`<section class="bx"><h2>What you wrote</h2>${N.map(([id,n])=>`<button class="nt" data-openid="${esc(id)}" data-d="${esc(n.d||'')}"><b>${esc(n._note)}</b><span>${esc(n.top||n.t||'')}</span></button>`).join('')}</section>`:''}
- ${H.length?`<section class="bx"><h2>What you marked</h2>${H.map(([id,s,t])=>`<button class="nt" data-openid="${esc(id)}" data-d="${esc(s.d||'')}"><b>${esc(t)}</b><span>${esc(s.t||s.top||'')}</span></button>`).join('')}</section>`:''}
- ${L.length?`<section class="bx"><h2>What you liked</h2>${L.map(k=>`<button class="row" data-openid="${esc(k.id)}" data-d="${esc(k.s.d||'')}"><b>${esc(k.s.t||k.s.top)}</b></button>`).join('')}</section>`:''}
- ${W.length?`<section class="bx"><h2>Words you learned</h2>${W.map(([w,v])=>`<p class="wd"><b>${esc(v.t||w)}</b> ${esc(v.m)}</p>`).join('')}</section>`:''}
- <section class="bx"><button class="row" data-hist><b>Everything you’ve read</b><span>${(n=>n==1?'1 post':n+' posts')(Object.keys(ST.read).length)}</span></button></section>`}
-function bookOpen(){const e=layer('tab bookv',bookHTML(),{tab:'book',label:'Your book'});e._s.addEventListener('scroll',()=>roll2(e._s),{passive:true});e.addEventListener('click',v=>{if(v.target.closest('[data-set]'))setOpen();else if(v.target.closest('[data-hist]'))histOpen()});e._r=()=>{e._s.innerHTML=bookHTML();bookRest(e)};bookRest(e);return e}
-const bookFresh=()=>{const L=LAY.find(x=>x.tab=='book');if(L)L.e._r()};
+/* what the reader made or gathered, in four parts */
+const LIVEK=/^(shloka|shastra|man)$/,kindOfKept=s=>s.sub?kindOf(s.sub):(TP[s.tp]||TP.wis)[1];
+const liveList=()=>keptList().filter(k=>k.s.do||LIVEK.test(kindOfKept(k.s)));
+const notesList=()=>Object.entries(ST.notes).filter(([,n])=>isObj(n)&&n._note).sort((a,b)=>(b[1]._at||0)-(a[1]._at||0));
+const marksList=()=>Object.entries(ST.hl).flatMap(([id,s])=>isObj(s)&&Array.isArray(s._hl)?s._hl.map(h=>[id,s,typeof h=='string'?h:h&&(h.t||h.x)]).filter(x=>x[2]):[]);
+const likedList=()=>Object.entries(ST.liked).filter(([id,s])=>isObj(s)&&!ST.saved[id]&&(s.t||s.top)).map(([id,s])=>({id,s,at:+(s._at||0)})).sort((a,b)=>b.at-a.at);
+const wordsList=()=>Object.entries(ST.words).filter(([,v])=>v&&v.m);
+const sceneKept=k=>sceneOf({sub:kindOfKept(k.s),top:k.s.top||k.s.t||'',turn:[],mood:k.s.mood||'calm',key:k.id,scene:k.s.scene,ph:k.s.ph&&phOf(k.s.ph)});
+/* ---- the pages. The browser's own sideways scroll gives the feel (a finger, a trackpad, the arrow keys); each page is turned about its
+   bound edge by how far that scroll has gone. On a laptop it is an open book: the picture on the left leaf, the words on the right one.
+   Only the page in hand and its neighbours exist, so five hundred lines cost what five do ---- */
+function flip(L,at=0,done){const w=el('bkw'),N=L.length;w.innerHTML=`<div class="bks" tabindex="0" role="group" aria-label="Pages"><div class="bkv"></div>${L.map((_,i)=>`<i style="left:${i*100}%"></i>`).join('')}</div>${N>1?`<div class="bkn"><button data-t="-1" aria-label="Page before">${ic('back')}</button><input type="range" min="0" max="${N-1}" step="any" value="${at}" aria-label="Turn to a page"><button data-t="1" aria-label="Next page">${ic('next')}</button></div><p class="bkc"></p>`:''}`;
+ const s=$('.bks',w),v=$('.bkv',w),rg=$('input',w),cn=$('.bkc',w),P=new Map();let W=0,q=0,idleT=0,scrub=0,cur=-1;
+ const make=i=>{const k=L[i],o=sceneKept(k),t=k.s.top||k.s.t||'',ln=lineOf(k.s),a=el('bkp',`<div class="bkl"><div class="box"></div></div><div class="bkr"><button class="bkt" data-openid="${esc(k.id)}" data-d="${esc(k.s.d||'')}"><b class="line${ln.length<=84?' b':''}">${esc(ln)}</b>${t&&t!=ln?`<span>${esc(t)}</span>`:''}</button>${doHTML(k.s)}<p class="bkd">${k.at?'Kept in '+monthOf(k.at):''}</p></div>`,'article');a._o=o;COL(a,o);$('.box',a)._p={sub:kindOfKept(k.s),top:t};$('.bkl',a).dataset.openid=k.id;$('.bkl',a).dataset.d=k.s.d||'';a._l=$('.bkl',a);a._r=$('.bkr',a);v.append(a);return a};
+ const draw=()=>{clearTimeout(idleT);const go=()=>{for(const[i,a]of P)if(Math.abs(i-cur)<2)fill($('.box',a),a._o)};idleT=setTimeout(go,scrub?140:0)};
+ const paint=()=>{q=0;if(!W)W=s.clientWidth;if(!W)return;const x=Math.max(0,Math.min(N-1,s.scrollLeft/W)),i=Math.min(N-1,Math.floor(x+.0004)),t=Math.max(0,x-i),wide=WIDE();
+  for(let j=Math.max(0,i-1);j<=Math.min(N-1,i+2);j++)if(!P.has(j))P.set(j,make(j));for(const[j,a]of P)if(j<i-2||j>i+3){empty($('.box',a));a.remove();P.delete(j)}
+  for(const[j,a]of P){const d=j-i;if(!wide){/* one page: it turns away to the left and the next one is already lying under it */
+     a.style.visibility=d==0||d==1&&t>0?'visible':'hidden';a.style.zIndex=d==0?2:1;a.style.transform=d==0&&t>0?`rotateY(${(-t*112).toFixed(2)}deg)`:'none';a.style.setProperty('--s',d==0?(t*.75).toFixed(3):d==1?((1-t)*.72).toFixed(3):0);a._l.style.transform=a._r.style.transform='';a._l.style.visibility=a._r.style.visibility=''}
+   else{/* an open book: the leaf between carries the words of this page on its front and the picture of the next on its back */
+     a.style.transform='none';a.style.visibility='visible';a.style.zIndex=d==0?(t<.5?3:1):d==1?(t<.5?1:3):0;const L0=d==0||d==1&&t>=.5,R0=d==1&&t>0||d==0&&t<.5;a._l.style.visibility=L0?'visible':'hidden';a._r.style.visibility=R0?'visible':'hidden';
+     a._r.style.transform=d==0&&t>0?`rotateY(${(-t*180).toFixed(2)}deg)`:'none';a._l.style.transform=d==1?`rotateY(${((1-t)*180).toFixed(2)}deg)`:'none';a._r.style.zIndex=d==0?2:1;a.style.setProperty('--s',0);a._r.style.setProperty('--s',d==0?(t*.8).toFixed(3):((1-t)*.5).toFixed(3));a._l.style.setProperty('--s',d==1?((1-t)*.8).toFixed(3):(t*.5).toFixed(3))}
+   a.inert=!(d==0&&t<.02)}
+  const n=Math.round(x);if(n!=cur){cur=n;if(cn)cn.textContent=`${n+1} of ${N}`;if(w.isConnected&&scrub!=2)buzz(3);draw()}if(rg&&!scrub)rg.value=x;if(done)done(n)};
+ const kick=()=>{if(!q)q=requestAnimationFrame(paint)};s.addEventListener('scroll',kick,{passive:true});
+ const ro=new ResizeObserver(()=>{const n=Math.max(0,cur),W1=s.clientWidth;if(W1&&W1!=W){W=W1;s.scrollLeft=n*W;kick()}});ro.observe(s);
+ const turn=d=>{const n=Math.max(0,Math.min(N-1,Math.round(s.scrollLeft/W)+d));if(RM.matches)s.scrollLeft=n*W;else sway(n*W)};
+ /* a slow, even turn for the arrows (the browser's own is too quick to see a page go over) */
+ let aT=0;const sway=y=>{cancelAnimationFrame(aT);const y0=s.scrollLeft,t0=performance.now(),D=560;s.style.scrollSnapType='none';const f=t=>{const k=Math.min(1,(t-t0)/D),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;s.scrollLeft=y0+(y-y0)*e;if(k<1)aT=requestAnimationFrame(f);else s.style.scrollSnapType=''};aT=requestAnimationFrame(f)};
+ for(const k of['touchstart','wheel'])s.addEventListener(k,()=>{cancelAnimationFrame(aT);s.style.scrollSnapType=''},{passive:true});
+ w.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){buzz(4);turn(+b.dataset.t)}});
+ w.addEventListener('keydown',e=>{const d={ArrowRight:1,PageDown:1,ArrowLeft:-1,PageUp:-1}[e.key];if(d&&e.target!==rg){e.preventDefault();turn(d)}});
+ if(rg){rg.addEventListener('input',()=>{scrub=1;cancelAnimationFrame(aT);s.style.scrollSnapType='none';s.scrollLeft=rg.value*W;clearTimeout(rg._t);rg._t=setTimeout(rg._e,500)});rg._e=()=>{clearTimeout(rg._t);if(!scrub)return;scrub=0;sway(Math.round(rg.value)*W);draw()};rg.addEventListener('change',rg._e)}
+ scrub=2;requestAnimationFrame(()=>{W=s.clientWidth;s.scrollLeft=at*W;paint();scrub=0});w._go=n=>{s.scrollLeft=n*W};w._n=()=>Math.max(0,cur);return w}
+/* ---- the whole book ---- */
+const plural=(n,a,b)=>n==1?'1 '+a:n+' '+b;
+function yoursHTML(){const N=notesList(),H=marksList(),L=likedList(),W=wordsList(),lim=(A,f)=>A.slice(0,400).map(f).join('');
+ return `${N.length?`<section class="bx"><h2>What you wrote</h2>${lim(N,([id,n])=>`<button class="nt" data-openid="${esc(id)}" data-d="${esc(n.d||'')}"><b>${esc(n._note)}</b><span>${esc(n.top||n.t||'')}</span></button>`)}</section>`:''}
+ ${H.length?`<section class="bx"><h2>What you marked</h2>${lim(H,([id,s,t])=>`<button class="nt" data-openid="${esc(id)}" data-d="${esc(s.d||'')}"><b>${esc(t)}</b><span>${esc(s.t||s.top||'')}</span></button>`)}</section>`:''}
+ ${L.length?`<section class="bx"><h2>What you liked</h2>${lim(L,k=>`<button class="row" data-openid="${esc(k.id)}" data-d="${esc(k.s.d||'')}"><b>${esc(k.s.t||k.s.top)}</b></button>`)}</section>`:''}
+ ${W.length?`<section class="bx"><h2>Words you learned</h2>${lim(W,([w,v])=>`<p class="wd"><b>${esc(v.t||w)}</b> ${esc(v.m)}</p>`)}</section>`:''}
+ <section class="bx"><button class="row" data-hist><b>Everything you’ve read</b><span>${plural(Object.keys(ST.read).length,'post','posts')}</span></button></section>`}
+function bookDraw(e){const B=e._b||(e._b={k:'kept',at:{}}),K=keptList(),V=liveList(),more=notesList().length+marksList().length+likedList().length+wordsList().length;
+ if(B.f&&B.f.isConnected)B.at[B.k]=B.id=B.f._n();if(B.k=='live'&&!V.length||B.k=='yours'&&!K.length&&!more)B.k='kept';
+ const T=[['kept','Kept',K.length],['live','To live by',V.length],['yours','Yours',1]].filter(x=>x[2]);
+ e._s.innerHTML=`<header class="lh"><h1>Your book</h1><div class="lhb">${K.length+more>3?`<button class="cg" data-find aria-label="Find a line">${ic('find')}</button>`:''}<button class="cg" data-set aria-label="Settings">${ic('cog')}</button></div></header><label class="find" hidden>${ic('find')}<input type="search" placeholder="Find a line" aria-label="Find a line" enterkeyhint="search" autocomplete="off"></label><div class="res" hidden></div><div class="bkb">${K.length&&T.length>1?`<div class="bst" role="tablist" style="--n:${T.length}">${T.map(([k,n])=>`<button role="tab" data-b="${k}" aria-selected="${k==B.k}">${n}</button>`).join('')}</div>`:''}<div class="bkh"></div></div>`;
+ const h=$('.bkh',e);B.f=null;
+ if(B.k=='yours')h.innerHTML=yoursHTML();
+ else if(!K.length){h.innerHTML=`<div class="bke"><div class="box"></div><p class="line b">The lines you keep will live here.</p><p>Tap Keep under any post, and it becomes a page. Weeks later, on an ordinary morning, one of them comes back to you.</p></div>${yoursHTML()}`;const b=$('.box',h);COL(b.parentNode,{light:'lamp'});b._p={sub:'book',top:''};fill(b,{how:'still',a:'book-open',light:'lamp',light2:'lamp',place:'table',seed:5})}
+ else{const L=B.k=='live'?V:K,n=Math.min(L.length-1,B.at[B.k]||0);B.f=flip(L,n);h.append(B.f)}}
+const bookOpen=()=>pageOn('book');
+function bookMake(){const e=page('book','tab bookv','Your book','');const seg=k=>{const B=e._b;if(B.k==k)return;if(B.f)B.at[B.k]=B.f._n();B.f=null;B.k=k;const h=$('.bkh',e),f=()=>{bookDraw(e);const n=$('.bkh',e);if(!RM.matches)n.animate([{opacity:0,transform:'translate3d(0,10px,0)'},{opacity:1,transform:'none'}],{duration:240,easing:'ease-out'})};if(RM.matches)f();else{const a=h.animate([{opacity:1},{opacity:0}],{duration:110,fill:'forwards'});a.onfinish=f}};
+ const find=on=>{const f=$('.find',e),r=$('.res',e),b=$('.bkb',e),i=$('input',f);f.hidden=!on;if(on)i.focus();else{i.value='';r.hidden=true;b.hidden=false}};
+ const go=()=>{const q=$('.find input',e).value.trim().toLowerCase(),r=$('.res',e),b=$('.bkb',e);r.hidden=q.length<2;b.hidden=q.length>=2;if(q.length<2)return;const W=q.split(/\s+/),hit=(...t)=>{const x=t.join(' ').toLowerCase();return W.every(w=>x.includes(w))},K=keptList().filter(k=>hit(lineOf(k.s),k.s.top||k.s.t||'',(k.s.turn||[]).join(' '),k.s.do||'',k.s.who||'',k.s.verse?k.s.verse.by:k.s.by||'')),N=notesList().filter(([,n])=>hit(n._note,n.top||n.t||'')),H=marksList().filter(([,s,t])=>hit(t,s.t||s.top||''));
+  r.innerHTML=K.slice(0,60).map(lineBtn).join('')+[...N.slice(0,20).map(([id,n])=>[id,n.d,n._note,n.top||n.t]),...H.slice(0,20).map(([id,s,t])=>[id,s.d,t,s.t||s.top])].map(x=>`<button class="nt" data-openid="${esc(x[0])}" data-d="${esc(x[1]||'')}"><b>${esc(x[2])}</b><span>${esc(x[3]||'')}</span></button>`).join('')||`<p class="nada">Nothing with “${esc(q)}” in your book.</p>`};
+ let t=0;e.addEventListener('input',v=>{if(v.target.matches('.find input')){clearTimeout(t);t=setTimeout(go,90)}});
+ e.addEventListener('click',v=>{const T=v.target,b=T.closest('[data-b]');if(b){buzz(5);seg(b.dataset.b)}else if(T.closest('[data-find]'))find($('.find',e).hidden);else if(T.closest('[data-set]'))setOpen();else if(T.closest('[data-hist]'))histOpen()});
+ e._r=()=>{e._d=0;bookDraw(e)};e._need=()=>{if(e._d)e._r()};e._r();return e}
+/* a book that isn't being looked at is written again in a quiet moment, so it is ready when it is opened */
+let bfT=0;const bookFresh=()=>{const e=PAGES.book;if(!e)return;if(tabNow()=='book'&&LAY.length<2){e._r();return}e._d=1;clearTimeout(bfT);bfT=setTimeout(()=>idle(()=>{if(e._d)e._r()}),900)};
 async function histOpen(){const e=layer('older',`<header class="lh"><h1>What you’ve read</h1></header><div class="hs"></div>`,{label:'What you’ve read'});e.append(el('bk',ic('back'),'button'));$('.bk',e).setAttribute('aria-label','Back');$('.bk',e).onclick=back;await pile(()=>false);const R=Object.entries(ST.read).sort((a,b)=>b[1]-a[1]);let m='',h='';for(const[id,t]of R.slice(0,600)){const p=KNOW.get(id);if(!p)continue;const d=+t>1e12?iso(IST(+t)):'';if(d&&d!=m){m=d;h+=`<h2>${wday(d)}, ${dlong(d)}</h2>`}h+=row(p)}$('.hs',e).innerHTML=h||'<p class="nada">Posts you finish will be listed here.</p>'}
 /* ---- Sunday ---- */
 const isSunday=()=>wday(today())=='Sunday';
 function weekKeeps(){const t0=Date.now()-7*864e5;return keptList().filter(k=>k.at>=t0||(FAKE&&k.at))}
 async function sundayPaint(F){const K=weekKeeps();let P=[];if(K.length<5){const ds=[...new Set([F.date,...await index()])].filter(d=>ddiff(today(),d)<=7&&d!=today()).slice(0,7),pool=[];for(const d of ds){const x=d==F.date?F:await loadDay(d);if(x)pool.push(...x.posts.filter(p=>p.sub!='news'&&p.mood!='grim'&&p.kind!='meme'&&!ST.hid[p.id]&&!ST.saved[p.id]))}
-   P=choose(pool.sort((a,b)=>(ST.read[a.id]?1:0)-(ST.read[b.id]?1:0)||hash(a.id)%97-hash(b.id)%97),'sun'+today(),7,{people:2,power:1,ai:0,science:1,cricket:1,thinkers:1,shayari:1,news:0})}
+   P=choose(pool.sort((a,b)=>(ST.read[a.id]?1:0)-(ST.read[b.id]?1:0)||hash(a.id)%97-hash(b.id)%97),'sun'+today(),7,{shloka:1,man:1,people:1,world:1,book:1,saying:1,shayari:1,ai:0,news:0,power:0,sport:0,poem:0,shastra:0})}
  LIST=P;for(const o of[near,eye,foot,vis])o.disconnect();LIVE.clear();CUR=null;const f=document.createDocumentFragment(),n=K.length;f.append(el('hd',greet(today())));
  const W=['','one line','two lines','three lines','four lines','five lines','six lines','seven lines','eight lines','nine lines','ten lines'];
  f.append(el('sun',`<h2 class="top b">${n?`You kept ${W[n]||n+' lines'} this week.`:'Nothing new today. It’s Sunday.'}</h2><p>${n?'Nothing new today. Read them again, slowly.':'Here’s what the week was worth keeping.'}</p>`,'section'));
- K.forEach(k=>{const o=sceneOf({sub:k.s.sub||(TP[k.s.tp]||TP.wis)[1],top:k.s.top||k.s.t||'',turn:[],mood:k.s.mood||'calm',key:k.id,scene:k.s.scene,ph:k.s.ph&&phOf(k.s.ph)}),a=el('sk',`<div class="stage"><div class="box"></div></div><button class="line b" data-openid="${esc(k.id)}" data-d="${esc(k.s.d||'')}">${esc(lineOf(k.s))}</button><p class="since">${(k.s.top||k.s.t||'')!=lineOf(k.s)?esc(k.s.top||k.s.t||''):''}</p>`,'section');a._o=o;COL(a,o);$('.box',a)._p={sub:'people',top:''};near.observe(a);f.append(a)});
+ K.forEach(k=>{const o=sceneOf({sub:k.s.sub?kindOf(k.s.sub):(TP[k.s.tp]||TP.wis)[1],top:k.s.top||k.s.t||'',turn:[],mood:k.s.mood||'calm',key:k.id,scene:k.s.scene,ph:k.s.ph&&phOf(k.s.ph)}),a=el('sk',`<div class="stage"><div class="box"></div></div><button class="line b" data-openid="${esc(k.id)}" data-d="${esc(k.s.d||'')}">${esc(lineOf(k.s))}</button><p class="since">${(k.s.top||k.s.t||'')!=lineOf(k.s)?esc(k.s.top||k.s.t||''):''}</p>`,'section');a._o=o;COL(a,o);$('.box',a)._p={sub:'people',top:''};near.observe(a);f.append(a)});
  if(P.length&&n)f.append(el('sun two',`<p>And ${P.length==1?'one':'a few'} from the week you may have missed.</p>`,'section'));
  P.forEach((p,i)=>{const a=postEl(p);a._i=null;f.append(a)});
  const e=el('post end',`<h2 class="top b">New posts come on Monday morning.</h2><div class="acts"><button data-older>${ic('next')}<span>Older posts${F.date==today()?', and today’s':''}</span></button></div>`,'section');f.append(e);home.replaceChildren(f);if(!SDA||RM.matches)step()}
@@ -1089,16 +1263,22 @@ function exportBook(){const K=keptList(),o=['# My Sutras','','## Kept',''];for(c
  const H=Object.values(ST.hl).filter(s=>isObj(s)&&Array.isArray(s._hl));if(H.length){o.push('','## Marked','');for(const s of H)for(const h of s._hl)o.push('- '+(typeof h=='string'?h:h&&(h.t||h.x)||'')+' ('+(s.t||s.top||'')+')')}
  const W=Object.entries(ST.words).filter(([,v])=>v&&v.m);if(W.length){o.push('','## Words','');for(const[w,v]of W)o.push('- '+(v.t||w)+': '+v.m)}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([o.join('\n')],{type:'text/markdown'}));a.download='my-sutras.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-function setOpen(){const e=layer('older setv',null,{label:'Settings'});const draw=()=>{e._s.innerHTML=`<header class="lh"><h1>Settings</h1></header><div class="sets">
- <label class="set sw"><div><b>Light mode</b><span>White page, dark words.</span></div><input type="checkbox" role="switch" data-s="lt" ${SET.lt?'checked':''}></label>
- <div class="set"><div><b>Text size</b></div><p class="seg">${Object.entries(TSZ).map(([k,n])=>`<button data-tsz="${k}" class="${k==tszOf()?'on':''}" aria-pressed="${k==tszOf()}">${n}</button>`).join('')}</p></div>
- ${acBox()}${standalone()?'':`<button class="set" data-s="inst"><div><b>Install Sutras</b><span>Opens full screen from your home screen.</span></div></button>`}
- <button class="set" data-s="exp"><div><b>Save a copy of your book</b><span>Your lines, notes and words in one text file.</span></div></button>
- <button class="set" data-s="fresh"><div><b>Fresh install</b><span>Loads the newest version from scratch. Everything you saved stays.</span></div></button>
- <p class="tip">Press and hold any post to write a note, or to see fewer like it.</p><p class="tip"><a href="privacy.html">Privacy</a></p></div>`};draw();
+/* a small sample of a post stands at the top, and every choice shows on it at once */
+const RATES={s:'Slower',m:'Normal',f:'Faster'};
+const setSave=(k,v)=>{SET[k]=v;ls.set('dr_set',{...obj(ls.get('dr_set',{})),[k]:v})};
+function setOpen(){const e=layer('older setv',null,{label:'Settings'}),p=LIST.find(x=>x.line&&x.mood!='grim'&&x.line.length<70)||LIST[0]||{line:'A short line that holds a lot.',top:'',id:'s',turn:[],sub:'book',mood:'light'},o={...sceneOf(p.ph?{...p,ph:null}:p),d:.6};
+ const grp=(t,h)=>`<section class="sg"><h2>${t}</h2>${h}</section>`,row=(k,t,d)=>`<button class="set" data-s="${k}"><div><b>${t}</b>${d?`<span>${d}</span>`:''}</div></button>`,sw=(k,t,d,on)=>`<label class="set sw"><div><b>${t}</b>${d?`<span>${d}</span>`:''}</div><input type="checkbox" role="switch" data-s="${k}" ${on?'checked':''}></label>`;
+ e._s.innerHTML=`<header class="lh"><h1>Settings</h1></header><div class="sets"><div class="ssm" aria-hidden="true"><div class="box"></div><p class="line">${esc(p.line||p.top)}</p><p class="s2">${esc((p.turn[0]||p.top||'').split(/(?<=[.?!”])\s/)[0])}</p></div>
+ ${grp('How it looks',sw('lt','Light mode','',SET.lt))}
+ ${grp('Reading',`<div class="set"><div><b>Text size</b></div><p class="tzs">${Object.entries(TSZ).map(([k,n],i)=>`<button data-tsz="${k}" class="${k==tszOf()?'on':''}" aria-pressed="${k==tszOf()}" aria-label="${n}"><span style="font-size:${[16,20,25,31][i]}px">A</span></button>`).join('')}</p></div>`)}
+ ${grp('Listening',sw('bell','A bell between posts','And a few words on what comes next.',SET.bell!==false)+`<div class="set"><div><b>The voice</b></div><p class="seg">${Object.entries(RATES).map(([k,n])=>`<button data-rate="${k}" class="${k==(SET.rate||'m')?'on':''}" aria-pressed="${k==(SET.rate||'m')}">${n}</button>`).join('')}</p></div>`)}
+ ${acBox()?grp('Your account',acBox()):''}
+ ${grp('The app',(standalone()?'':row('inst','Install Sutras','Opens full screen, like any other app.'))+row('exp','Save a copy of your book','One text file.')+row('fresh','Fresh install','The newest version. Everything you saved stays.')+`<a class="set" href="privacy.html"><div><b>Privacy</b></div></a>`)}
+ <p class="tip">Press and hold any post to write a note, or to see fewer like it.</p></div>`;
+ {const b=$('.ssm .box',e);b._p=p;COL(b.parentNode,o);setTimeout(()=>fill(b,o),RM.matches?0:380)}
  e.append(el('bk',ic('back'),'button'));$('.bk',e).setAttribute('aria-label','Back');$('.bk',e).onclick=back;let arm=0;
- e.addEventListener('click',v=>{const t=v.target.closest('button[data-tsz]');/* the page itself carries data-tsz too */if(t){ls.set('dr_tsz',t.dataset.tsz);tszApply();$$('[data-tsz]',e).forEach(b=>{b.classList.toggle('on',b===t);b.setAttribute('aria-pressed',b===t)});buzz(5);return}const b=v.target.closest('button[data-s]');if(!b)return;buzz(6);const k=b.dataset.s;if(k=='inst')install();else if(k=='exp')exportBook();else if(k=='fresh'){if(Date.now()<arm)freshInstall();else{arm=Date.now()+4000;$('span',b).textContent='Tap again to start.';setTimeout(()=>{if(b.isConnected)$('span',b).textContent='Loads the newest version from scratch. Everything you saved stays.'},4100)}}});
- e.addEventListener('change',v=>{if(v.target.dataset.s=='lt')themeSet(v.target.checked)})}
+ e.addEventListener('click',v=>{const t=v.target.closest('button[data-tsz]');/* the page itself carries data-tsz too */if(t){ls.set('dr_tsz',t.dataset.tsz);tszApply();$$('[data-tsz]',e).forEach(b=>{b.classList.toggle('on',b===t);b.setAttribute('aria-pressed',b===t)});buzz(5);return}const rt=v.target.closest('[data-rate]');if(rt){setSave('rate',rt.dataset.rate);$$('[data-rate]',e).forEach(b=>{b.classList.toggle('on',b===rt);b.setAttribute('aria-pressed',b===rt)});if(PL.a)PL.a.playbackRate=rateOf();buzz(5);return}const b=v.target.closest('button[data-s]');if(!b)return;buzz(6);const k=b.dataset.s;if(k=='inst')install();else if(k=='exp')exportBook();else if(k=='fresh'){if(Date.now()<arm)freshInstall();else{arm=Date.now()+4000;$('span',b).textContent='Tap again to start.';setTimeout(()=>{if(b.isConnected)$('span',b).textContent='The newest version. Everything you saved stays.'},4100)}}});
+ e.addEventListener('change',v=>{const k=v.target.dataset.s;buzz(5);if(k=='lt')themeSet(v.target.checked);else if(k=='bell')setSave('bell',v.target.checked)})}
 /* ---------- accounts (docs/ACCOUNTS.md). Google sign-in through Supabase, so likes, saves,
    notes, highlights, what was read and the mix follow a reader to every device. Plain fetch, no SDK. Open to anyone
    with the link; the app works the same signed out and keeps everything on the device.
@@ -1191,7 +1371,7 @@ addEventListener('online',()=>{if(acIn())acSync()});
 /* ---- the box in Settings ---- */
 const acAgo=t=>{const s=(Date.now()-t)/1000;return s<60?'just now':s<3600?Math.round(s/60)+' min ago':s<86400?Math.round(s/3600)+' h ago':Math.round(s/86400)+' d ago'};
 function acBox(){if(!acCfg())return '';const err=AC.err?`<em>${esc(AC.err)}</em>`:'';
- if(!acIn())return `<div class="set acb"><div><b>The same book on every device</b><span>Sign in and your phone, tablet and laptop share what you keep and write. Signed out, everything stays on this device.</span>${err}</div><button data-ac="in">Sign in with Google</button></div>`;
+ if(!acIn())return `<div class="set acb"><div><b>The same book on every device</b><span>Signed out, everything stays on this one.</span>${err}</div><button class="acin" data-ac="in">Sign in with Google</button></div>`;
  const s=AC.s,n=AC.devs||1;return `<div class="set acb"><div><b>${esc(s.name||s.email||'Signed in')}</b><span>${s.name&&s.email?esc(s.email)+' · ':''}On ${n} ${n==1?'device':'devices'}${AC.last?' · '+acAgo(AC.last):''}</span>${err}</div><p class="acr"><button data-ac="now">Sync now</button><button data-ac="out">Sign out</button><button data-ac="del">Delete the online copy</button></p></div>`}
 function acPaint(){const b=$('.acb');if(!b)return;const t=document.createElement('template');t.innerHTML=acBox();b.replaceWith(t.content)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ac]');if(!b)return;const k=b.dataset.ac;buzz(6);
@@ -1218,13 +1398,15 @@ async function take(F){if(!F)return;if(later(F,DAY&&{date:DAY.date,updated:DAYF[
  const m=/^#p=(.+)$/.exec(location.hash),q=Q.get('p');let want=null;if(q){const[d,...r]=q.includes('~')?q.split('~'):[q.slice(0,10),'p:'+q.slice(11)];want={d,id:r.join('~')}}else if(m)want={d:'',id:decodeURIComponent(m[1])};
  if(want){history.replaceState({l:0},'',location.pathname);SENT=await Promise.race([byId(want.id,want.d),new Promise(r=>setTimeout(r,6000))])||null}
  let F=LOCAL&&LOCAL.date==today()?LOCAL:null;if(!F){const n=await Promise.race([NET,new Promise(r=>setTimeout(()=>r(undefined),LOCAL?2500:9000))]);F=norm(n)||LOCAL||norm(await NET)}
- if(!F){const L=await reserve().catch(()=>[]);if(L.length>5){learnPosts(L);LIST=choose(L,today(),12,{...COUNT,news:0});DAY={date:today(),fmt:3,posts:L,tomorrow:'',mkt:null};paint()}else paint()}
+ if(!F){const L=await reserve().catch(()=>[]);if(L.length>5){learnPosts(L);LIST=choose(L,today(),wantOf(L),{...cntOf(L),news:0});DAY={date:today(),fmt:3,posts:L,tomorrow:'',mkt:null};paint()}else paint()}
  else await open1(F);
  document.documentElement.classList.add('ready');if(document.fonts)document.fonts.ready.then(()=>THR.lay());NET.then(j=>take(norm(j))).catch(()=>{});
  if(SENT){const a=$('.post.sent',home);if(a)setTimeout(()=>{if(scrollY<20)glide(openY(a),2600)},1500)}
  const go=Q.get('go');if(go){history.replaceState({l:0},'',location.pathname);if(go=='saved')bookOpen();else if(go=='search'){const e=exploreOpen();setTimeout(()=>$('input',e).focus(),300)}else if(go=='listen')toast('Tap to hear today.','Listen',listen)}
  /* once the first scene stands, the pictures of the whole day come in behind it, so a quick thumb never meets an empty stage */
  if(SCN.ok)setTimeout(()=>{SCN.pre(LIST.map(p=>sceneOf(p)));for(const p of LIST)if(p.ph){const i=new Image;i.referrerPolicy='no-referrer';i.src=p.ph.u}},700);
+ /* Explore and the book are made ready while the reader looks at the first post */
+ setTimeout(()=>idle(()=>{pageOf('book');setTimeout(()=>idle(()=>pageOf('look')),500)}),1500);
  tally('open');const n=ddiff(today(),ls.get('dr_first','2000-01-01'))+1;if(n>=1&&n<=3)tally('new'+n);
  if(+ls.get('dr_fresh',0)&&Date.now()-ls.get('dr_fresh',0)<12e4){ls.set('dr_fresh',0);history.replaceState({l:0},'',location.pathname);toast('Fresh copy loaded. Everything you saved is still here.')}
  const E=new IntersectionObserver(x=>{if(x[0].isIntersecting)tally('end')});const en=$('.end');if(en)E.observe(en)
