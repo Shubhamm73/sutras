@@ -587,6 +587,17 @@ def _flat(t):
     return re.sub(r'[^a-z0-9\u0900-\u097F]+', '', t.translate(str.maketrans('āīūñṭḍṇśṣṛḥṃáéíóú', 'aiuntdnssrhmaeiou')))
 
 
+def _nearest(q, h):
+    """the page's own words nearest to a proof that isn't there, so the writer can copy them"""
+    t = html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'(?is)<(script|style|noscript)\b.*?</\1>', ' ', h))).split()
+    want, n = {_flat(x) for x in q.split()} - {''}, len(q.split())
+    if not want or len(t) < n:
+        return ''
+    tf = [_flat(x) for x in t]
+    k = max(range(0, len(t) - n + 1), key=lambda i: len(want & set(tf[i:i + n])))
+    return ' '.join(t[max(0, k - 3):k + n + 4]) if len(want & set(tf[k:k + n])) >= .5 * len(want) else ''
+
+
 def live_faults(d, fetch=None):
     """({key: faults}, summary line). A page that is gone, or a post none of whose proofs is on its own readable pages, is a
     fault. Pages that can't be read from here are counted and never held against the post."""
@@ -613,13 +624,18 @@ def live_faults(d, fetch=None):
                 hit += 1
             else:
                 miss.append(q)
+                near = _nearest(q, h)
+                print(f'  {p.get("key")}: not on the page word for word: “{q[:160]}”' + (f'\n      the page says: “{near[:260]}”' if near else ''))
         seen, checked = seen + hit, checked + readable
         if miss:
-            msg = f'not on the page word for word: “{miss[0][:110]}”'
             if hit == 0:
-                f.append(msg + '. Copy the proof exactly from the page, or the post has no proof')
-            else:
-                print(f'  look again, {p.get("key")}: {msg}')
+                f.append(f'not on the page word for word: “{miss[0][:110]}”. Copy the proof exactly from the page, or the post has no proof')
+            else:   # a figure on the face that only stands in words the page doesn't have
+                good = [v for _, q in p['proof'] if q not in miss for _, v, _ in _nums(V.norm(q))]
+                bad = {v: q for q in miss for _, v, _ in _nums(V.norm(q))}
+                for m, v, _ in dict.fromkeys(_nums(' '.join([str(p.get('top')), *(p.get('turn') or []), str(p.get('line'))]))):
+                    if v in bad and v not in good:
+                        f.append(f'the figure {m} on the face rests on words that are not on the page: “{bad[v][:110]}”')
         for x in ('u', 'pg'):
             if isinstance(p.get('ph'), dict) and res.get(p['ph'].get(x), ('ok',))[0] == 'gone':
                 f.append(f'the photo {p["ph"][x]} does not open')
