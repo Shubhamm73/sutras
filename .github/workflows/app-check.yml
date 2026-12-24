@@ -15,7 +15,7 @@ on:
         required: false
         default: ''
 permissions:
-  contents: read
+  contents: write   # only for [look]: pictures put on the work branch itself, for a person to judge; never main
 concurrency:
   group: app-check-${{ github.ref }}
   cancel-in-progress: true
@@ -48,6 +48,12 @@ jobs:
           node tools/build.mjs --check && node tools/publish.mjs
           f=$(ls rehearsal/daily-reels-*.json 2>/dev/null | sort | tail -1); f=${f:-$(grep -l '"fmt": *3' data/day-*.json | sort | tail -1)}; [ -n "$DAY" ] && f="data/day-$DAY.json"
           node scripts/app_check.mjs --root dist --part "${{ steps.go.outputs.run }}" --day-file "${f:-scripts/fixtures/sample-day.json}"
+      - name: Pictures of the photo posts on this work branch, when the commit says [look]
+        if: always() && contains(github.event.head_commit.message, '[look]') && contains(steps.go.outputs.run, 'posts') && startsWith(github.ref, 'refs/heads/claude/')
+        run: |
+          B=${GITHUB_REF#refs/heads/}; git config user.name app-check; git config user.email actions@users.noreply.github.com
+          mkdir -p _look; cp app-check/post-412-*.jpg app-check/post-1300-*.jpg _look/ 2>/dev/null || true
+          git add -f _look; git commit -q -m "Pictures to look at [part: none]"; git pull -q --no-edit origin "$B"; git push -q origin "HEAD:$B"
       - uses: actions/upload-artifact@v4
         if: always() && steps.go.outputs.run != ''
         with:
