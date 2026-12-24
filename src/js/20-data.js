@@ -1,0 +1,82 @@
+/* ---------- the day files: format 3 is read as it is; the older days (format 2) are put into the same shape ---------- */
+const SUBS={people:'People',power:'Power and money',ai:'AI',science:'Science around you',cricket:'Cricket',thinkers:'Books and thinkers',shayari:'Shayari',news:'News'};
+const COUNT={people:2,power:2,ai:1,science:2,cricket:1,thinkers:1,shayari:1,news:2};
+/* the older topics, by the subject they sit under now */
+const TP={micro:['Economics','power'],game:['Game theory','people'],psych:['Psychology','people'],pers:['Persuasion','people'],ethics:['Ethics','thinkers'],math:['Math','science'],ml:['Machine learning','ai'],philo:['Philosophy','thinkers'],veda:['Shastras and Vedas','thinkers'],macro:['The economy','power'],fin:['Finance','power'],wis:['Wisdom','thinkers'],cs:['Computing','ai'],ai:['AI','ai'],power:['Power','power'],hist:['History','thinkers'],how:['How things work','science'],big:['Big ideas','thinkers'],story:['True stories','people'],nature:['Nature','science'],words:['Words','shayari'],money:['Money','power'],stat:['Statistics','science'],bio:['Biology','science'],phys:['Physics','science'],chem:['Everyday chemistry','science'],envs:['Environmental science','science'],mnat:['Mother nature','science'],anim:['Animal kingdom','science'],grit:['Manhood and mental toughness','people'],news:['World news','news'],world:['World news','news'],markets:['Markets','power'],poem:['Poetry and shayari','shayari'],meme:['Memes','people'],wow:['Wait, what?','science']};
+const src=a=>(Array.isArray(a)?a:[]).filter(s=>Array.isArray(s)&&okU(s[1])).slice(0,4).map(s=>[str(String(s[0]),80)||host(s[1]),s[1]]);
+const phOf=h=>isObj(h)&&okU(h.u)&&+h.w>0&&+h.h>0?{u:h.u,w:+h.w,h:+h.h,by:str(String(h.by||''),80),lic:str(String(h.lic||''),40),pg:okU(h.pg)?h.pg:'',alt:str(String(h.alt||''),200)}:null;
+const list=(a,n,m)=>(Array.isArray(a)?a:typeof a=='string'?[a]:[]).filter(x=>typeof x=='string'&&x.trim()).slice(0,n).map(x=>x.trim().slice(0,m));
+function norm3(p,d){if(!isObj(p)||!str(p.top,400)||!p.key)return null;const key=String(p.key).slice(0,90);
+ const v=isObj(p.verse)&&Array.isArray(p.verse.lines)&&p.verse.lines.length?{by:str(p.verse.by,80),years:str(String(p.verse.years||''),30),lines:list(p.verse.lines,8,200),roman:list(p.verse.roman,8,200),en:str(p.verse.en,500),tr:str(p.verse.tr,80),own:!!p.verse.own}:null;
+ return{id:'p:'+key,key,d,sub:SUBS[p.sub]?p.sub:'people',side:p.side,idea:str(p.idea,200),mood:['light','warm','calm','tense','grim'].includes(p.mood)?p.mood:'light',top:str(p.top,300),turn:list(p.turn,4,900),line:str(p.line,220),
+  more:(Array.isArray(p.more)?p.more:[]).slice(0,8).map(m=>typeof m=='string'?m.trim().slice(0,1400):isObj(m)&&str(m.q,300)&&str(m.a,900)?{q:str(m.q,300),a:str(m.a,900)}:null).filter(Boolean),
+  s:src(p.s),ph:phOf(p.ph),scene:p.scene,after:str(p.after,90),news:str(p.new,240),kept:!!p.kept,verse:v,who:str(p.who,90),work:str(p.work,120)}}
+/* one older card -> the new shape. Everything it said is kept: the longer parts go into the fuller story */
+const un=s=>String(s||'').replace(/\*/g,'').trim();
+const tbl=(cap,rows,cols)=>rows&&rows.length?{t:un(cap),cols,rows}:null;
+function chart2(v){if(!isObj(v))return null;const f=(x,o=v)=>x==null||x===''?'':typeof x=='number'?(o.pre||'')+x.toLocaleString('en-US',{maximumFractionDigits:o.dec??2})+(o.suf||o.unit||''):String(x);
+ const I=Array.isArray(v.items)?v.items:[],k=v.k;
+ if(k=='steps')return I.length?{steps:I.map(x=>un(typeof x=='string'?x:x.l||x.t||'')).filter(Boolean),t:un(v.cap)}:null;
+ if(['bars','hbars','dbars','donut'].includes(k)&&I.length)return{t:un(v.cap),bars:I.filter(x=>typeof x.v=='number').map(x=>[un(x.l),x.v,f(x.v),!!x.hi])};
+ if(k=='line'&&Array.isArray(v.pts))return tbl(v.cap||v.l,v.pts.filter(x=>x.l).map(x=>[un(x.l),f(x.v)]));
+ if(k=='snapshot'&&Array.isArray(v.tiles))return tbl(v.cap,v.tiles.map(x=>[un(x.l),f(x.v,x),x.c!=null?(x.c>0?'+':'')+x.c+'%':'']));
+ if(k=='split'&&Array.isArray(v.rows))return tbl(v.cap,v.rows.map(r=>[un(r.l),`${r.la||''} ${f(r.a)}`,`${r.lb||''} ${f(r.b)}`]));
+ if(k=='spans'&&I.length)return tbl(v.cap,I.map(x=>[un(x.l),f(x.a,{dec:0}).replace(/,/g,'')+(x.b!=null?' to '+f(x.b,{dec:0}).replace(/,/g,''):'')]));
+ if(k=='hemi')return tbl(v.cap,[[un(v.la),f(v.a)],[un(v.lb),f(v.b)]]);
+ if((k=='stat'||k=='gauge'||k=='chip'||k=='oil')&&v.v!=null)return tbl(v.cap,[[un(v.l),f(v.v)]]);
+ if(k=='link')return tbl(v.cap,[[`${un(v.a)} and ${un(v.b)}`,f(v.v)],...(v.l?[[un(v.l),'']]:[])]);
+ if(I.length)return tbl(v.cap,I.map(x=>[un(x.l),[un(x.v!=null?f(x.v):''),un(x.s)].filter(Boolean).join(' · ')]));return null}
+function norm2(p,d,kind){if(!isObj(p))return null;const tp=p.tp&&TP[p.tp]?p.tp:kind,sub=(TP[tp]||TP.news)[1],x=obj(p.xp),dt=obj(p.dt),M=[];
+ const say=(h,t)=>{t=Array.isArray(t)?t.map(un).filter(Boolean):un(t);if(t&&t.length)M.push({h,t})};
+ const top=un(p.big&&kind!='poem'?p.t:p.t||p.hook),turn=list([un(p.b||p.why||'')],1,900);if(!top)return null;
+ if(p.hook&&un(p.hook)!=top)M.push({h:'',t:un(p.hook),lead:1});
+ if(kind!='wow')say(kind=='news'||kind=='markets'||kind=='world'?'Why it matters':'',p.b?p.why:'');if(p.you)say('What it means for you',p.you);
+ for(const[k,h]of[['d','The longer story'],['m','Where it goes wrong'],['e','An example'],['w','Using it']]){const o=obj(dt[k]);if(o.p)say(o.h||h,o.p);if(o.pts)M.push({h:o.p?'':(o.h||h),li:list(o.pts,8,400).map(un)})}
+ if(typeof p.dt=='string')say('The longer story',p.dt);
+ if(p.rl&&p.rl.x)say('Going deeper',p.rl.x);say('How it works',x.how);say('How it began',x.past);say('What nobody knows yet',x.unk);
+ const c=chart2(p.v);if(c)M.push({chart:c});if(isObj(x.data)&&Array.isArray(x.data.rows))M.push({chart:tbl(x.data.cap,x.data.rows.map(r=>r.map(un)),x.data.cols)});
+ if(Array.isArray(p.facts)&&p.facts.length)M.push({chart:tbl('In figures',p.facts.filter(Array.isArray).map(r=>r.map(un)))});
+ if(isObj(p.sides)&&p.sides.q)M.push({h:un(p.sides.q),li:[...['yes','no'].map(k=>p.sides[k]&&un(p.sides[k].l)+': '+list(p.sides[k].pts,3,300).map(un).join(' ')).filter(Boolean)]});
+ if(isObj(p.qt)&&p.qt.q)M.push({h:'',t:'“'+un(p.qt.q)+'” '+un(p.qt.by)});if(isObj(p.pq)&&p.pq.q){M.push({h:'In their own words',t:'“'+un(p.pq.q)+'”'});if(p.pq.m)M.push({h:'',t:un(p.pq.m)})}
+ if(isObj(p.tv))say('What is known',[p.tv.v,p.tv.c].filter(Boolean).map(un).join(' '));if(isObj(p.out))say('What happened after',p.out.r);
+ if(Array.isArray(p.said))M.push({h:'Who said what',li:p.said.filter(isObj).map(s=>un(s.by)+': “'+un(s.w)+'”')});
+ if(isObj(p.vr)&&Array.isArray(p.vr.dv)){M.push({h:'The verse',t:p.vr.dv.join('\n'),v:1});if(p.vr.en)M.push({h:'',t:un(p.vr.en)})}
+ if(Array.isArray(p.sk))M.push({h:'Word by word',li:p.sk.filter(Array.isArray).map(r=>r.slice(0,3).map(un).join(' · '))});
+ if(Array.isArray(p.frames))M.push({chart:{steps:p.frames.map(un)}});if(p.amp)say('',p.amp);if(p.try)say('Try it',p.try);
+ if(isObj(p.mine))M.push({h:'For you',li:Object.values(p.mine).map(un)});
+ const T=[...(Array.isArray(p.gloss)?p.gloss:[]),...(Array.isArray(x.terms)?x.terms:[]),...(Array.isArray(p.gl)?p.gl:[]),...(isObj(p.term)?[[p.term.w,p.term.m]]:[])].filter(g=>Array.isArray(g)&&g[0]&&g[1]).map(g=>[un(g[0]),un(g[1])]);
+ if(T.length)M.push({h:'Words in this one',li:T.filter((g,i)=>T.findIndex(z=>z[0].toLowerCase()==g[0].toLowerCase())==i).map(g=>g[0]+': '+g[1])});
+ const q=isObj(p.q)&&Array.isArray(p.q.o)&&p.q.o.length>1?{q:un(p.q.q),o:p.q.o.map(un).slice(0,4),a:+p.q.a|0,w:un(p.q.w)}:isObj(p.ask)&&p.ask.q?(Array.isArray(p.ask.o)&&p.ask.o.length>1?{q:un(p.ask.q),o:p.ask.o.map(un),a:+(p.ask.i??p.ask.a)|0,w:un(typeof p.ask.a=='string'?p.ask.a:'')}:{q:un(p.ask.q),o:null,w:un(p.ask.a)}):null;
+ const lines=Array.isArray(p.lines)?p.lines.map(un):null,verse=lines&&lines.length?{by:un(p.by),lines,roman:[],en:un(p.en),years:'',tr:''}:null;
+ return{key:p.key||'',d,sub,tp,kind,old:1,idea:un(p.idea||p.sh),mood:/grim|sad|somb/.test(p.mood||'')||/grim|sombre/.test(p.tone||'')?'grim':/tense/.test(p.mood||p.tone||'')?'tense':'calm',top,turn,line:un(p.take||p.see||p.big||''),more:M,q,s:src([...(p.s||[]),...(Array.isArray(p.full)?[p.full]:[])].filter((s,i,a)=>Array.isArray(s)&&a.findIndex(z=>z&&z[1]==s[1])==i)),ph:phOf(p.ph),verse,who:isObj(p.wk)?un(p.wk.a):'',work:isObj(p.wk)?un(p.wk.w):'',when:un(p.when)}}
+/* the same ids the app has always used, so everything saved, noted or read on a phone still finds its card */
+function posts2(d){const dt=d.date,o=[],A=(a,k,id)=>(Array.isArray(a)?a:[]).forEach((p,i)=>{const n=norm2(p,dt,k);if(n){n.id=id(p,i);o.push(n)}});
+ A(d.news,'news',(p,i)=>'n:'+dt+':'+(p.key||i));A(d.markets,'markets',(p,i)=>'m:'+dt+':'+(p.key||i));A(d.world,'world',(p,i)=>'w:'+(p.key||dt+i)+':'+(p.rev||1));
+ A(d.lessons,'lesson',(p,i)=>'x:'+(p.key||dt+':'+i));A(d.poems,'poem',(p,i)=>'x:'+(p.key||dt+':'+i));A(d.timeless,'timeless',(p,i)=>'t:'+(p.key||dt+':'+i));
+ (Array.isArray(d.wow)?d.wow:[]).forEach((w,i)=>{if(!isObj(w)||!w.t)return;const n=norm2({...w,s:[w.s],tp:'wow'},dt,'wow');if(n){n.id='wow:'+dt+':'+i;o.push(n)}});
+ (Array.isArray(d.memes)?d.memes:[]).forEach((m,i)=>{if(!isObj(m)||!m.t)return;const n=norm2({t:m.t,b:m.why,s:[m.s],xp:m.xp,tp:'meme'},dt,'meme');if(n){n.id='meme:'+dt+':'+i;n.key=m.key;if(m.k!='clip'&&okU(m.m))n.ph={u:m.m,w:+m.w||1,h:+m.h||1,by:str(m.by,80),lic:'',pg:'',alt:str(m.alt,200)};o.push(n)}});
+ return o}
+const DAYF={};/* date -> {date, fmt, posts, tomorrow, mkt, updated} */
+function norm(j){if(!isObj(j)||!/^\d{4}-\d\d-\d\d$/.test(j.date||''))return null;
+ if(+j.fmt>=3||Array.isArray(j.posts)){const seen=new Set(),P=(j.posts||[]).map(p=>norm3(p,j.date)).filter(p=>p&&!seen.has(p.id)&&seen.add(p.id));if(!P.length)return null;
+  return{date:j.date,fmt:3,updated:str(j.updated,40),posts:P,tomorrow:isObj(j.tomorrow)?str(j.tomorrow.t,240):'',mkt:isObj(j.mkt)&&Array.isArray(j.mkt.rows)?{when:str(j.mkt.when,60),rows:j.mkt.rows.filter(isObj).slice(0,10),s:src(j.mkt.s)}:null}}
+ const P=posts2(j);if(!P.length)return null;return{date:j.date,fmt:2,updated:str(j.updated,40),posts:P,tomorrow:'',mkt:Array.isArray(j.mkt)?{when:'',rows:j.mkt.filter(isObj).slice(0,10),s:[]}:null}}
+const getJ=(u,o)=>fetch(u,o||{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+const LK='dailyreels-latest';
+/* today's file: the saved copy opens at once, the network copy takes its place when it is newer */
+const NET=FAKE?getJ('data/day-'+FAKE+'.json').catch(()=>null).then(j=>j||getJ('data/latest.json')):getJ('data/latest.json?t='+Date.now(),{cache:'no-store'}).then(async j=>{if(j&&norm(j))return j;
+  const ix=await getJ('data/index.json?t='+Date.now(),{cache:'no-store'}),ds=((ix&&ix.days)||[]).map(x=>x&&x.date).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x||'')).sort().reverse();
+  for(const d of ds.slice(0,4)){const x=await getJ('data/day-'+d+'.json');if(x&&norm(x))return x}return null}).then(j=>{if(j)try{localStorage.setItem(LK,JSON.stringify(j))}catch(e){}return j});
+const LOCAL=FAKE?null:norm(ls.get(LK,null));
+let INDEX=null;const index=()=>INDEX||(INDEX=getJ('data/index.json').then(j=>((j&&j.days)||[]).filter(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.date)).map(x=>x.date).filter(d=>d<=(FAKE||'9999')).sort().reverse()).then(a=>{if(!a.length)INDEX=null;return a}));
+const DAYP={};const loadDay=d=>DAYF[d]?Promise.resolve(DAYF[d]):DAYP[d]||(DAYP[d]=getJ('data/day-'+d+'.json').then(j=>{const n=norm(j);delete DAYP[d];if(n)DAYF[d]=n;return n}));
+let RESV=null;const reserve=()=>RESV||(RESV=getJ('lib/reserve.json').then(j=>{const P=((j&&j.posts)||[]).map(p=>norm3(p,'reserve')).filter(Boolean);if(!P.length)RESV=null;return P}));
+let LIBR=null;/* the timeless library and the first lessons */
+const library=()=>LIBR||(LIBR=Promise.all([getJ('lib/timeless.json'),getJ('lib/starter.json')]).then(([t,s])=>{const o=[];((t&&t.cards)||[]).forEach(c=>{const n=norm2(c,'library','timeless');if(n){n.id='t:'+c.key;o.push(n)}});((s&&s.cards)||[]).forEach(c=>{const n=norm2(c,'library',c.lines?'poem':'lesson');if(n){n.id=c.id;o.push(n)}});if(!o.length)LIBR=null;return o}));
+/* any post by its id, from what is loaded, the day it was made on, the library, or the copy kept with a save */
+const KNOW=new Map();const learnPosts=P=>{for(const p of P)if(!KNOW.has(p.id))KNOW.set(p.id,p);return P};
+async function byId(id,d){if(KNOW.has(id))return KNOW.get(id);const m=/^(?:n|m|wow|meme):(\d{4}-\d\d-\d\d):/.exec(id);d=/^\d{4}-/.test(d||'')?d:m&&m[1];
+ if(d){const x=await loadDay(d);if(x)learnPosts(x.posts);if(KNOW.has(id))return KNOW.get(id)}
+ if(/^(t:|l\d|p\d)/.test(id)){learnPosts(await library());if(KNOW.has(id))return KNOW.get(id)}
+ if(id.startsWith('p:')){learnPosts(await reserve());if(KNOW.has(id))return KNOW.get(id)}
+ const S=ST.saved[id]||ST.notes[id]||ST.liked[id]||ST.hl[id];if(isObj(S)){const n=S.v3?norm3({...S,turn:S.turn||[]},S.d):norm2(S,S.d||'',S.lines?'poem':'lesson');if(n){n.id=id;return n}}return null}

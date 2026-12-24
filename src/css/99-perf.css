@@ -1,6 +1,0 @@
-/* measuring aid for the scroll check (?perf=...): each class switches one part off; readers never get these classes */
-.pf-nocv .post{content-visibility:visible!important}
-.pf-nobg .bgl{display:none!important}
-.pf-nokin .kw{animation:none!important}
-.pf-noanim *,.pf-noanim *::before,.pf-noanim *::after{animation:none!important;transition:none!important}
-.pf-nohdr .hdr{position:relative!important;background:#000!important}

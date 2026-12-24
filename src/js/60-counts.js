@@ -1,0 +1,4 @@
+/* ---------- counts with no names (supabase/counts.sql, privacy.html): one number per day and event, nothing about the reader ---------- */
+let tlOff=false;function tally(ev){if(navigator.webdriver||FAKE||tlOff||!ACC_CFG.url)return;const td=today();if(ls.get('dr_tlyoff','')==td)return;const st=obj(ls.get('dr_tly',{})),S=st.d===td&&Array.isArray(st.s)?st.s:[],k='app|'+ev;if(S.includes(k))return;S.push(k);ls.set('dr_tly',{d:td,s:S.slice(-200)});
+ fetch(ACC_CFG.url+'/rest/v1/rpc/sutras_bump',{method:'POST',headers:{apikey:ACC_CFG.key,'Content-Type':'application/json'},body:JSON.stringify({p_day:td,p_card:'app',p_ev:ev}),keepalive:true}).then(r=>{if(r.status==404){tlOff=true;ls.set('dr_tlyoff',td)}}).catch(()=>{})}
+const tallyRead=()=>{if(LIST.length&&LIST.every(p=>ST.read[p.id]))tally('all')};
