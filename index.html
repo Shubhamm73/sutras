@@ -511,7 +511,7 @@ function chart2(v){if(!isObj(v))return null;const f=(x,o=v)=>x==null||x===''?'':
  if(k=='spans'&&I.length)return tbl(v.cap,I.map(x=>[un(x.l),f(x.a,{dec:0}).replace(/,/g,'')+(x.b!=null?' to '+f(x.b,{dec:0}).replace(/,/g,''):'')]));
  if(k=='hemi')return tbl(v.cap,[[un(v.la),f(v.a)],[un(v.lb),f(v.b)]]);
  if((k=='stat'||k=='gauge'||k=='chip'||k=='oil')&&v.v!=null)return tbl(v.cap,[[un(v.l),f(v.v)]]);
- if(k=='link')return tbl(v.cap,[[`${un(v.a)} and ${un(v.b)}`,f(v.v)],...(v.l?[[un(v.l),'']]:[])]);
+ if(k=='link'){const L=x=>un(isObj(x)?x.l:x);return tbl(v.cap,[[L(v.a),L(v.b)],...(v.mid||v.v!=null||v.l?[[un(v.mid||v.l||''),v.v!=null?f(v.v):'']]:[])])}
  if(I.length)return tbl(v.cap,I.map(x=>[un(x.l),[un(x.v!=null?f(x.v):''),un(x.s)].filter(Boolean).join(' · ')]));return null}
 function norm2(p,d,kind){if(!isObj(p))return null;const tp=p.tp&&TP[p.tp]?p.tp:kind,sub=(TP[tp]||TP.news)[1],x=obj(p.xp),dt=obj(p.dt),M=[];
  const say=(h,t)=>{t=Array.isArray(t)?t.map(un).filter(Boolean):un(t);if(t&&t.length)M.push({h,t})};
