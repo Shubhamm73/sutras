@@ -70,13 +70,13 @@ const THR=(()=>{const AB=Array.from({length:92},(_,i)=>String.fromCharCode(35+i)
  const fit=(n,w,h)=>{const m=THINGS[n],k=Math.min(w/m[0],h/m[1]);return[m[0]*k,m[1]*k]},LID=/^(cooker|gift|clay-pot|pot|tiffin|kettle|ballot-box)$/;
  const stands=o=>{const at=(w,h,cx,b)=>{const[a,c]=fit(o.a,w,h);return{x:cx-a/2,y:b-c,w:a,h:c,g:b}};switch(o.how){case'over':return at(300,176,206,218);case'shadow':return at(150,118,116,242);case'opens':return at(290,LID.test(o.a)?170:250,206,260);case'under':return at(220,112,206,218);case'behind':{const b=at(170,104,206,260);return{x:206-b.w*.95,y:259-(259-b.y)*1.9,w:b.w*1.9,h:b.h*1.9,g:261}}case'inside':{const b=at(300,300,206,334);return{x:206-b.w*.47,y:216-(216-b.y)*.94,w:b.w*.94,h:b.h*.94,g:327}}case'reaches':return at(150,130,92,218);default:return at(300,190,206,218)}};
  /* S: in at the top (xa), down to the ground, over the thing, along the ground, out at the foot (xb). k and ox put the frame on the page */
- const inside=(o,p,xa,xb,k,ox,h,r)=>{const T=(x,y)=>[ox+x*k,y*k],q=xa<xb?1:-1;let P,g;
+ let FT=null;const inside=(o,p,xa,xb,k,ox,h,r)=>{FT=null;const T=(x,y)=>[ox+x*k,y*k],q=xa<xb?1:-1;let P,g;
   if(o.u||p.mood=='grim'||o.how=='counts'||!outline(o.a)){
    if(o.u&&p.mood!='grim'){/* a photo: once round what everyone missed */const c=T(o.focus[0]*4.12,Math.min(78,Math.max(26,o.focus[1]))*3.6),a=r(58,74)*k,b=a*r(.72,.9);P=[[xa,0],[xa,h*.03],[xa+q*10*k,h*.07]];for(let i=0;i<=60;i++){const t=i/60,u=-Math.PI*.7+t*TAU*1.42,e=(.94+.2*t)*(1+.05*S2(t*9));P.push([c[0]+q*C2(u)*a*e,c[1]+S2(u)*b*e])}P.push([xb-q*34*k,h*.8],[xb-q*4*k,h*.88],[xb,h*.95],[xb,h]);return soft(P)}
    if(o.how=='counts'&&p.mood!='grim'){const N=o.of,cols=N<=5?N:N<=10?5:N<=12?4:N<=15?5:7,rows=Math.ceil(N/cols),cw=340/cols,ch=Math.min(cw*2.3,240/rows),y0=190-ch*rows/2,x0=206-cw*cols/2;P=[[xa,0],[xa,T(0,y0+ch*.6)[1]]];let s=q;for(let j=0;j<rows;j++){const y=y0+(j+1)*ch+3,a=T(s>0?x0+cw*.1:412-x0-cw*.1,y),b=T(s>0?412-x0-cw*.1:x0+cw*.1,y);P.push(a,[a[0]+(b[0]-a[0])*.33,a[1]+1],[a[0]+(b[0]-a[0])*.66,a[1]-1],b);if(j<rows-1)P.push([b[0]+s*cw*.34*k,b[1]+ch*.5*k]);s=-s}if(s==q)P.push([P[P.length-1][0],T(0,316)[1]]);P.push([xb,h*.95],[xb,h]);return soft(P)}
    g=216*k;return`M${f1(xa)} 0C${f1(xa)} ${f1(g*.8)} ${f1(xa+q*30*k)} ${f1(g)} ${f1(xa+q*96*k)} ${f1(g)}L${f1(xb-q*96*k)} ${f1(g)}C${f1(xb-q*30*k)} ${f1(g)} ${f1(xb)} ${f1(g*1.12)} ${f1(xb)} ${f1(h)}`}
   const b=stands(o);P=outline(o.a).map(z=>T(b.x+z[0]*b.w,b.y+z[1]*b.h));if(q<0)P.reverse();g=b.g*k;
-  const a=P[0],z=P[P.length-1],c1=Math.min(60*k,Math.abs(a[0]-xa)*.7),c2=Math.min(60*k,Math.abs(xb-z[0])*.7);
+  const a=P[0],z=P[P.length-1];FT=[a[0],g];const c1=Math.min(60*k,Math.abs(a[0]-xa)*.7),c2=Math.min(60*k,Math.abs(xb-z[0])*.7);
   return`M${f1(xa)} 0C${f1(xa)} ${f1(g*.62)} ${f1(xa)} ${f1(g)} ${f1(xa+q*c1)} ${f1(g)}L${f1(a[0])} ${f1(g)}L${ln(P)}L${f1(z[0])} ${f1(g)}L${f1(xb-q*c2)} ${f1(g)}C${f1(xb)} ${f1(g)} ${f1(xb)} ${f1(g+(h-g)*.4)} ${f1(xb)} ${f1(h)}`};
  /* the line the word hangs from. At its far end it already draws the figure of the first post, small */
  const headline=(x0,xe,h,rr,fig,r,from)=>{const end=xe-rr-6,P=[[x0,1.5]],F=fig&&(SHUT[fig]||FIG[fig]),wd=Math.min(96,end-from);if(!F||wd<50)return`M${f1(x0)} 1.5L${f1(xe-rr)} 1.5C${f1(xe-rr*.3)} 1.5 ${f1(xe)} ${f1(rr*.3)} ${f1(xe)} ${f1(rr)}L${f1(xe)} ${f1(h)}`;
@@ -85,8 +85,8 @@ const THR=(()=>{const AB=Array.from({length:92},(_,i)=>String.fromCharCode(35+i)
   P.push([c+wd/2+6,1.5],[xe-rr,1.5],[xe-rr*.45,2.5],[xe-rr*.12,rr*.35],[xe,rr],[xe,h]);return soft(P)};
  let uid=0;
  /* one piece of thread: its three strands (tl) */
- const svg=(cls,w,h,d,a,b,x1,y1,x2,y2,r,far)=>{const e=el(cls),id='tg'+(++uid),D=YARN.spin(d,r,far);e.setAttribute('aria-hidden','true');e.style.width=f1(w)+'px';e.style.height=f1(h)+'px';
-  e.innerHTML=`<svg width="${f1(w)}" height="${f1(h)}"><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}"><stop style="--tc:${a}"/><stop offset="1" style="--tc:${b}"/></linearGradient></defs><g class="tl" stroke="url(#${id})">${D.map((q,i)=>`<path class="y${i}" pathLength="1" d="${q}"/>`).join('')}</g></svg>`;e._d=d;return e};
+ const svg=(cls,w,h,d,a,b,x1,y1,x2,y2,r,far)=>{const e=el(cls),id='tg'+(++uid),D=YARN.cuts(d,r,far,/hdl|tK/.test(cls)?1:14),n=D[0].length;e.setAttribute('aria-hidden','true');e.style.width=f1(w)+'px';e.style.height=f1(h)+'px';
+  e.innerHTML=`<svg width="${f1(w)}" height="${f1(h)}"><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}"><stop style="--tc:${a}"/><stop offset="1" style="--tc:${b}"/></linearGradient></defs><path class="un" d="${d}"/><g class="tl" stroke="url(#${id})"${n>1?` style="--n:${n}"`:''}>${D.map((q,i)=>`<g class="y${i}">${q.map((z,j)=>`<path${n>1?` class="ck" style="--j:${j}"`:''} pathLength="1" d="${z}"/>`).join('')}</g>`).join('')}</g></svg>`;e._d=d;return e};
  /* the loose end that leads it: the strands part there. There is only one, and it rides whichever piece is being drawn (sway) */
  const END=[[-5,0,0,0,5,-.6,10,-3.4],[-5,0,1,.5,6,1.2,12.5,.2,15,-.2,16.6,.6,17.5,2],[-5,0,0,.3,4,2,7.5,5.2]];
  const strip=(x,y,h,c,gr,r)=>{const e=el('tW'+(gr?' gr':'')),id='tg'+(++uid),H=f1(h),D=YARN.spin(`M8 0L8 ${f1(Math.max(8,h))}`,r,.55);e.style.cssText=`left:${f1(x)}px;top:${f1(y)}px;height:${H}px;--h:${H}px;--tc:${c}`;
@@ -104,7 +104,7 @@ const THR=(()=>{const AB=Array.from({length:92},(_,i)=>String.fromCharCode(35+i)
   if(!over)YARN.tiles(rng(date+'|yarn'));else over.remove();$$('.tS,.tk',home).forEach(e=>e.remove());HD=null;over=el('thr');over.setAttribute('aria-hidden','true');ON=[];
   /* the two sides it may hang on: in the margins of a phone; under the picture on a laptop */
   const side=(m,right)=>wide?m.bx+m.bw*(right?.88:.12):right?Math.min(W-9.5,m.wr+11):Math.max(9.5,m.wl-11);
-  let was=null;const out=[];
+  let was=null,D0=null;const out=[];
   L.forEach((m,i)=>{const p=m.a._p||{id:'end',mood:'calm',sub:'end'},o=m.a._o,r=rng(date+'|'+p.id+'|'+i),right=was?(SHUT[figs[i]]&&r()<.55?was.right:!was.right):true,k=m.bw/412,grim=p.mood=='grim';
    /* in at one side, out at the other */
    const xa=side(m,right),xb=side(m,!right),ca=col(o.light),cb=col(o.light2,ca);
@@ -112,34 +112,37 @@ const THR=(()=>{const AB=Array.from({length:92},(_,i)=>String.fromCharCode(35+i)
    if(was){const y0=was.y,h=m.top-y0,zone=wide?h:Math.max(40,Math.min(h-10,m.tt-10-y0)),e=svg('tG'+(grim?' gr':''),W,h,between(was.x,xa,zone,h,grim?'':figs[i],r,wide?m.bx+6:9.5,wide?m.bx+m.bw-6:W-9.5),was.c,ca,0,0,0,h,r);e.style.top=f1(y0)+'px';e.style.setProperty('--h',f1(h)+'px');out.push(e);ON.push({k:'G',e,y:y0,h,c:was.c,c2:ca,gr:grim})}
    else if(hr){const x0=hr.left-H.left-2,y0=(bl?bl.getBoundingClientRect().bottom-parseFloat(getComputedStyle(hdw).fontSize)*SHI:hr.top)-H.top,h=m.top-y0+2,xe=xa,rr=Math.min(26,h*.3),d=headline(x0,xe,h,rr,figs[0],r,mr?mr.right-H.left+10:hr.right-H.left+150);const e=svg('tG hdl',W,h,d,'#F4C98A',ca,0,0,0,h,r,.4);e.style.top=f1(y0-1.5)+'px';e.style.setProperty('--h',f1(h)+'px');out.push(e);HD={k:'G',e,y:y0-1.5,h,c:'#F4C98A',c2:ca}}
    /* in the scene */
-   const v0=m.s._v;const S=svg('tS'+(i?'':' first')+(grim?' gr':''),m.s.offsetWidth,m.sh,inside(o,p,xa-m.sl,xb-m.sl,k,m.bx-m.sl,m.sh,r),ca,grim?ca:cb,0,0,0,m.sh,r,1.25);if(v0!=null)S.style.setProperty('--v',Math.min(1,Math.max(0,(v0-.05)/.55)).toFixed(3));m.s.append(S);const tk=el('tk');tk.style.top=f1(m.top-m.pt)+'px';m.a.append(tk);m.a.style.setProperty('--sh1',m.sh+'px');ON.push({k:'S',e:S,y:m.top,h:m.sh,a:m.a,c:ca,c2:cb,gr:grim,s:m.s,fi:!i});
+   const v0=m.s._v;const S=svg('tS'+(i?'':' first')+(grim?' gr':''),m.s.offsetWidth,m.sh,inside(o,p,xa-m.sl,xb-m.sl,k,m.bx-m.sl,m.sh,r),ca,grim?ca:cb,0,0,0,m.sh,r,1.25);if(v0!=null)S.style.setProperty('--v',Math.min(1,Math.max(0,(v0-.05)/.55)).toFixed(3));m.s.append(S);if(!i)D0=[S,S._d,FT];const tk=el('tk');tk.style.top=f1(m.top-m.pt)+'px';m.a.append(tk);m.a.style.setProperty('--sh1',m.sh+'px');ON.push({k:'S',e:S,y:m.top,h:m.sh,a:m.a,c:ca,c2:cb,gr:grim,s:m.s,fi:!i});
    /* beside the words, down to where the next figure starts */
    const nx=L[i+1],y0=m.top+m.sh,y1=nx?(wide?nx.pt:Math.min(nx.pt-8,m.ac+14)):0;
    if(nx){const e=strip(xb,y0,y1-y0,cb,grim,r);if(!i)e.classList.add('wf');out.push(e);ON.push({k:'W',e,y:y0,h:y1-y0,x:xb,c:cb,gr:grim});if(m.ly&&!wide){const b=el('tb'+(grim?' gr':''),'<i></i>');b.style.cssText=`left:${f1(xb)}px;top:${f1(m.ly)}px;--tc:${cb}`;out.push(b);ON.push({k:'b',e:b,y:m.ly,h:30})}was={x:xb,y:y1,c:cb,right:!right}}
    else knot(m,xb,cb,L,out,date,y0,wide,H)});
-  over.append(...out);home.prepend(over);tips();if(!SDA||RM.matches)step3()};
+  over.append(...out);home.prepend(over);if(D0)DAWN.go(...D0);tips();if(!SDA||RM.matches)step3()};
  /* the last post ties it off: one bead for each post turned over, wound from the thread itself */
- const knot=(m,xb,cb,L,out,date,y0,wide,H)=>{const w=$('.kn',m.a);if(!w)return;const q=w.getBoundingClientRect(),yk=q.top-H.top,x0=q.left-H.left,ww=q.width,hh=q.height,n=L.length-1,r=rng(date+'|knot'),from=xb<x0+ww/2?1:-1;
+ const knot=(m,xb,cb,L,out,date,y0,wide,H)=>{const w=$('.kn',m.a);if(!w)return;const q=w.getBoundingClientRect(),yk=q.top-H.top,x0=q.left-H.left,ww=q.width,hh=86,n=L.length-1,r=rng(date+'|knot'),from=xb<x0+ww/2?1:-1;
   const e=yk>y0&&!wide&&strip(xb,y0,yk-y0,cb,false,r);if(e){out.push(e);ON.push({k:'W',e,y:y0,h:yk-y0,x:xb,c:cb})}
-  const kw=72,a=from>0?14:ww-14,b=from>0?ww-kw-6:kw+6,y=hh*.46,sag=r(7,12),X=t=>a+(b-a)*t,Y=t=>y+S2(Math.PI*t)*sag+S2(TAU*t*r(1,1.01))*2;let P=[[wide?a:xb-x0,wide?y-20:0],[wide?a:xb-x0,y*.5]];for(let i=0;i<=16;i++)P.push([X(i/16),Y(i/16)]);
+  const kw=72,a=from>0?14:ww-14,b=from>0?ww-kw-6:kw+6,y=hh*.46,sag=r(3.5,5),X=t=>a+(b-a)*t,Y=t=>y+S2(Math.PI*t)*sag+S2(TAU*t*r(1,1.01))*2;let P=[[wide?a:xb-x0,wide?y-20:0],[wide?a:xb-x0,y*.5]];for(let i=0;i<=16;i++)P.push([X(i/16),Y(i/16)]);
   const c=[b+from*kw*.44,y+2];for(let i=0;i<=44;i++){const u=TAU*(i/44)+Math.PI/2;P.push([c[0]+from*(S2(u)+2*S2(2*u))*-9.6,c[1]-(C2(u)-2*C2(2*u))*8.6])}P.push([c[0]+from*31,y-3],[c[0]+from*40,y+8],[c[0]+from*35,y+22]);
-  const s=svg('tK gr',ww,hh,soft(P),'#F4C98A','#F4C98A',0,0,from>0?ww:0,0,r,0),D=YARN.strands(soft(P),r,0),Q=YARN.flat(soft(P)).P,X2=[];s.classList.remove('gr');$$('.tl path',s).forEach((e,i)=>e.setAttribute('d',YARN.pen(D[i])));
+  const s=svg('tK gr',ww,hh,soft(P),'#F4C98A','#F4C98A',0,0,from>0?ww:0,0,r,0),D=YARN.strands(soft(P),r,0),Q=YARN.flat(soft(P)).P,X2=[];s.classList.remove('gr');$('.tl',s).removeAttribute('style');$$('.tl>g',s).forEach((e,i)=>e.innerHTML=`<path pathLength="1" d="${YARN.pen(D[i])}"/>`);
   /* really tied: where the thread crosses itself it goes over, then under */
   for(let i=1;i<Q.length;i++)for(let j=i+3;j<Q.length;j++){const[a,b]=[Q[i-1],Q[i]],[c1,d1]=[Q[j-1],Q[j]],z=(b[0]-a[0])*(d1[1]-c1[1])-(b[1]-a[1])*(d1[0]-c1[0]);if(!z)continue;const u=((c1[0]-a[0])*(d1[1]-c1[1])-(c1[1]-a[1])*(d1[0]-c1[0]))/z,v=((c1[0]-a[0])*(b[1]-a[1])-(c1[1]-a[1])*(b[0]-a[0]))/z;if(u>=0&&u<1&&v>=0&&v<1)X2.push(i,j)}
   const tie=X2.sort((a,b)=>a-b).filter((_,i)=>i%2).map(i=>{const at=(q,k)=>q.slice(Math.max(0,i-k),i+k);return`<g class="ty" style="--i:${(i/Q.length).toFixed(3)}"><path class="yc" d="M${ln(at(Q,2))}"/>${D.map((q,n)=>`<path class="y${n}" d="M${ln(at(q,4))}"/>`).join('')}</g>`}).join('');
-  const g=$('svg',s);g.insertAdjacentHTML('beforeend',tie+L.slice(0,n).map((z,i)=>{const t=(i+.7)/(n+.4),a=Math.atan2(Y(t+.01)-Y(t),X(t+.01)-X(t))*57.3+r(-10,10);return`<g transform="translate(${f1(X(t))} ${f1(Y(t))}) rotate(${f1(a)})"><g class="bd" style="--i:${i}">${YARN.bead(r,r(5.1,5.9))}</g></g>`}).join(''));w.replaceChildren(s);ON.push({k:'K',e:s,y:yk,h:hh})};
+  const g=$('svg',s);g.insertAdjacentHTML('beforeend',tie+L.slice(0,n).map((z,i)=>{const t=(i+.7)/(n+.4),a=Math.atan2(Y(t+.01)-Y(t),X(t+.01)-X(t))*57.3+r(-10,10);return`<g transform="translate(${f1(X(t))} ${f1(Y(t))}) rotate(${f1(a)})"><g class="bd" style="--i:${i}">${YARN.bead(r,r(5.1,5.9))}</g></g>`}).join(''));w.replaceChildren(s);CLOTH.put(w,L.slice(0,n).map(z=>z.a._p).filter(Boolean),date,Math.min(a,b)+2,Math.min(Math.abs(b-a)-4,wide?400:500),y+sag*.7-3);ON.push({k:'K',e:s,y:yk,h:hh})};
  /* the loose end leans back as the page moves, and swings to rest when it stops: one small spring, only while something moves */
- let FR=null,fk=null,sw=0,sv=0,sy=0,sR=0,st0=0;const tips=()=>{if(!FR){const NS='http://www.w3.org/2000/svg';FR=document.createElementNS(NS,'g');FR.setAttribute('class','fr');FR._d=[0,1,2].map(k=>{const p=document.createElementNS(NS,'path');p.setAttribute('class','y'+k);FR.append(p);return p})}fk=null;FR.remove();if(RM.matches)return;sy=scrollY;st0=performance.now();sway()};
+ let FR=null,fk=null,sw=0,sv=0,sy=0,sR=0,st0=0,rp=0;const tips=()=>{if(!FR){const NS='http://www.w3.org/2000/svg';FR=document.createElementNS(NS,'g');FR.setAttribute('class','fr');FR._d=[0,1,2].map(k=>{const p=document.createElementNS(NS,'path');p.setAttribute('class','y'+k);FR.append(p);return p})}fk=null;rp=0;FR.remove();if(RM.matches)return;sy=scrollY;st0=performance.now();sway()};
  const done=q=>1-parseFloat(getComputedStyle($('.tl',q.e)).strokeDashoffset);
  const sway=()=>{if(!sR&&FR&&!RM.matches)sR=requestAnimationFrame(f=>{sR=0;const y=scrollY,d=Math.max(-60,Math.min(60,y-sy)),early=f-st0<3300;sy=y;sv+=-d*.5-sw*.075-sv*.17+(early?S2(f/95)*1.2:0);sw=Math.max(-46,Math.min(46,sw+sv));
   /* the piece in hand is the first that isn't whole yet; the first two of the day draw themselves */
   const tip=y-home.offsetTop+innerHeight-SV*.28;let q=null,u=0;if(early&&HD&&(u=done(HD))<.999)q=HD;else for(const z of ON){if(z.k=='b')continue;if(z.fi){if(early&&(u=done(z))<.999){q=z;break}continue}u=(tip-z.y)/z.h;if(u<1){q=z;break}}
   /* it lives in the drawing of its piece and takes its colour. Written as a line and not moved as a layer, which would have the page sorted again on every frame */
+  /* when the first piece is laid, the thread goes on from there: the next piece grows out of it, and the loose end never leaves the page */
+  if(q&&q.k=='W'&&fk&&fk.fi&&early&&u>0){rp=f;q.e.style.animation='none';q.gr0=1}
+  if(rp){const w=q&&q.gr0?q:ON.find(z=>z.gr0);let t=(f-rp)/420;if(t>=1||w!==q){rp=0;t=1}t=t*t*(3-2*t);if(w){w.e.firstChild.style.clipPath=rp?`inset(0 -20px ${f1(Math.min(1,Math.max(0,u))*w.h*(1-t))}px -20px)`:'';if(w===q)u*=t;if(!rp)w.gr0=0}}
   if(!q||q.k=='K'){if(fk!==q){fk=q;FR.remove()}}
   else{u=Math.max(0,u);let x,Y,a=90;if(q.k=='W'){x=8;Y=u*q.h}else{const P=q.P||(q.P=YARN.flat(q.e._d).P),n=u*(P.length-1),i=Math.min(P.length-2,n|0),t=n-i,A=P[i],B=P[i+1],C=P[Math.min(P.length-1,i+3)],Z=P[Math.max(0,i-2)];x=A[0]+(B[0]-A[0])*t;Y=A[1]+(B[1]-A[1])*t;a=Math.atan2(C[1]-Z[1],C[0]-Z[0])*57.3}
    if(fk!==q){fk=q;const g=q.k=='W'?$('.wt',q.e):$('svg',q.e),l=q.k!='W'&&$('.tl',g);l?FR.setAttribute('stroke',l.getAttribute('stroke')):FR.removeAttribute('stroke');g.append(FR)}
    END.forEach((p,k)=>{let d='';for(let i=0;i<p.length;i+=2){/* it bends more towards its tip */const w=(a+sw*(.35+Math.max(0,p[i])/14))/57.3,c=C2(w),n=S2(w);d+=(i?i==2?'C':' ':'M')+f1(x+p[i]*c-p[i+1]*n)+' '+f1(Y+p[i]*n+p[i+1]*c)}FR._d[k].setAttribute('d',d)})}
-  if(early||Math.abs(sw)>.2||Math.abs(sv)>.1||d)sway()})};
+  if(early||rp||Math.abs(sw)>.2||Math.abs(sv)>.1||d)sway()})};
  addEventListener('scroll',sway,{passive:true});
  /* browsers that can't tie a movement to the scroll, and readers who want none: the same thread, stepped */
  let sT=0;const step3=()=>{if(sT)return;sT=requestAnimationFrame(()=>{sT=0;const top=scrollY-home.offsetTop,tip=top+vh*tipY;for(const q of ON){const on=q.y<top+vh*1.3&&q.y+q.h>top-vh;let u=(tip-q.y)/q.h;u=u<0?0:u>1?1:u;if(RM.matches)u=1;if(q.k=='S'&&q.e.classList.contains('first'))u=1;if(!on||q.u===u)continue;q.u=u;q.e.style.setProperty('--u',u.toFixed(4))}})};

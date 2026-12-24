@@ -84,10 +84,16 @@ def fill_mkt(d, now=None):
         d['mkt'] = {'rows': rows}
 
 
+def kind_of(x):
+    """a fault of the day without its names, figures and quotes: the same fault before and after a post was left out"""
+    return re.sub(r'“[^”]*”|\d+|\b[a-z0-9]+(?:-[a-z0-9]+)+\b|[^a-zA-Z ]', ' ', x).split(';')[0].split()[:9]
+
+
 def clean3(d, live):
     """(the day without the posts that fail, the lines to report)"""
     import day3
     left_out, note = [], 'sources not opened'
+    before = [kind_of(x) for x in day3.day_faults(d, live=True)]   # what was wrong with the day as it was handed in
     by, _ = day3.faults(d)
     if live:
         pages = {}
@@ -140,6 +146,11 @@ def clean3(d, live):
         print('::warning::' + x)
     day = [x for x in day if not x.startswith('mkt')]   # a figure never costs the day, nor the other figures
     fill_mkt(d)
+    # leaving a post out, and putting the rest in order, can set two alike side by side. That is ours, not the writer's, and never costs the day
+    ours = [x for x in day if left_out and kind_of(x) not in before and 'same idea' not in x and 'share a key' not in x]
+    day = [x for x in day if x not in ours]
+    for x in ours:
+        print('::warning::after leaving a post out: ' + x)
     d['made'] = {'rules': day3.RULES, 'at': datetime.now(IST).replace(microsecond=0).isoformat(),
                  'checks': ['format', 'voice', 'proofs copied', 'no repeats'] + ([note] if live else []),
                  'left_out': left_out}

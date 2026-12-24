@@ -7,7 +7,7 @@ One line starts everything, in any AI tool on any account:
 - A practice run that publishes nothing: "Rehearse the Sutras edition for DATE: clone https://github.com/Shubhamm73/sutras and follow REHEARSAL in DAILY-EDITION.md, from start to finish."
 
 You need web search, a way to open web pages, Python 3, and a way to add one file to the repository (PUBLISH). No other key, account or app. A tool with no git reads files at https://raw.githubusercontent.com/Shubhamm73/sutras/main/PATH. TODAY means the date in India.
-Read this file, docs/GOLD.md, docs/FORMAT.md and docs/SCENES.md in full. They are short on purpose. docs/old/ is about days before 25 December 2026: don't read it, and don't copy the voice of those days.
+Read this file, docs/GOLD.md, docs/FORMAT.md and docs/SCENES.md in full. docs/old/ is about days before 25 December 2026: don't read it or copy that voice.
 
 SCHEDULED RUN
 1. Before 6 AM in India, stop. Say nothing.
@@ -28,9 +28,9 @@ The reader is one person in India with a phone and a cup of chai, twelve minutes
 **say.** The same post, spoken in about 40 words.
 
 ### How it should sound
-1. **One person talking to one person.** Say it aloud before you write it down. If you'd never say it to a friend, it's wrong, however good it looks.
+1. **One person talking to one person.** Say it aloud before you write it. If you'd never say it to a friend, it's wrong.
 2. **Each sentence needs the one before it.** If a sentence could stand alone as a headline, join it to its neighbour or cut it. A pile of true sentences is still a pile.
-3. **Whole sentences, small words.** Keep the "the", the "it" and the "so". Never write in headlines ("Fixed monthly investing scoops double units on dips").
+3. **Whole sentences, small words.** Keep the "the", the "it" and the "so". Never headlines ("Fixed monthly investing scoops double units").
 4. **People do things. Ideas don't.** "Clashing thoughts itch" is nobody. "You skipped the gym" is somebody.
 5. **One thought a post.** Other facts, however lovely, go to more or in the bin.
 6. **Real things.** A lift, a biscuit packet, a 3 AM ceiling. Rupees, kilos, minutes. At most three figures on the face, each from a source; an everyday price goes in words ("a twenty-rupee chai").
@@ -53,7 +53,7 @@ The reader is one person in India with a phone and a cup of chai, twelve minutes
 - An underside most readers already know is not one. "Sugar is bad for you" has no other side.
 
 ## The day
-Make 20 posts. The first 15 are the day for a new reader: **one of every kind, and three of world.** The other five are spares of any kind, and the app picks each reader's 15. Every kind is its own thing. A shloka is not a shastra, and a shayari is not a poem.
+Make 20 posts. The first 15 are the day for a new reader: **one of every kind, and three of world.** The other five are spares of any kind, and the app picks each reader's 15. A shloka is not a shastra, and a shayari is not a poem.
 
 | sub | what it is, and where its underside hides |
 |---|---|
@@ -128,7 +128,7 @@ Watch it: https://api.github.com/repos/Shubhamm73/sutras/actions/runs?head_sha=Y
 When it is live and nothing was left out, say nothing. Otherwise tell one short line: what failed, in plain words.
 
 ## Rehearsal
-For practice, or to try a new tool. It is the whole job for DATE, honestly done, and it publishes nothing.
+The whole job for DATE, honestly done, publishing nothing.
 - Work as if it were the morning of DATE: `--brief DATE`, `"date": "DATE"`, and only news and pages dated the day before or earlier.
 - Do steps 2 to 9. A day already published for DATE doesn't matter, and don't open it.
 - Save the finished file as rehearsal/daily-reels-DATE.json in your copy of the repository, never in inbox/. Don't push. Then say in one line where the file is and anything in these rules that was unclear.

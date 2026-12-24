@@ -1,5 +1,5 @@
 # Scenes: how a post opens
-A scene is one ordinary thing and its underside. It stays on screen while the reader scrolls: they see the ordinary thing with `top`, and as they reach `turn` it opens and the other thing appears. So a scene is the post told a second time, without words.
+A scene is one ordinary thing and its underside. It stays on screen while the reader scrolls: they see the ordinary thing with `top`, and as they reach `turn` it opens and the other thing appears.
 
 ## What to write
 ```json
@@ -14,13 +14,13 @@ A scene is one ordinary thing and its underside. It stays on screen while the re
 | place | where a stands | may be left out: a plain dark surface |
 | n, of | counts only: 3 of 10 people | counts only |
 
-A wrong or missing scene never breaks a post: the app picks one from the words, the subject and the mood. A chosen one is always better.
+A wrong or missing scene never breaks a post: the app picks one from the words, the subject and the mood.
 
 ## How to choose, in this order
 1. Take the one object in `top` that a reader could touch. That is **a**. (“Your mother counts whistles”: cooker.)
 2. Take the one object the `turn` is really about. That is **b**. (Hotter water: thermometer.) If it is a feeling, take the thing that stands for it: a lock, a knot, a puppet, a bare tree.
 3. Pick the way whose sentence below is true of this post. If two fit, take the one nobody has used today.
-4. Look at it with no words: would a stranger guess there is more to this thing than they thought? If b only repeats a, choose again.
+4. Look at it with no words: would a stranger guess there is more to this thing than they thought? If b only repeats a, choose again. docs/gold.json shows twenty.
 
 Never use the same way more than 3 times in a day, or the same pair twice in a month.
 
@@ -34,7 +34,7 @@ Never use the same way more than 3 times in a day, or the same pair twice in a m
 | behind | Someone or something bigger is behind it | we step back, a turns small, and b stands huge behind it | pawn, king |
 | inside | This is what he or it carries within | a goes dark, and b lights up in its chest | person-stand, birdcage. Best with a person, robot, phone, house, clay-pot, and a small compact b. A crowd or a train is too wide for a chest: use shadow |
 | reaches | Something far away touches your home | a line of light runs along the ground from a to b, and b lights up | tanker, cooker: oil and your gas bill |
-| counts | It is so many out of so many | a row of the same thing, and n of them light up | person-stand, 3 of 10. `of` is 20 at most: more would be too small to see. For a big number, use 1 of 10. With a b, n of them turn out to be b, and the rest light up: person-phone, robot, 2 of 3 |
+| counts | It is so many out of so many | a row of the same thing, and n of them light up | person-stand, 3 of 10. `of` is 20 at most. For a big number, use 1 of 10. With a b, n of them turn out to be b, and the rest light up: person-phone, robot, 2 of 3 |
 | still | There is nothing to turn. Stand here a moment | only the light rises, slowly. **Every grim post uses this** with light grey | mine-tower |
 
 ## A post with a real photo (`ph`)
@@ -64,6 +64,5 @@ Need a thing that isn’t here? Use the nearest. Never invent a name.
 Warm (lamp, dusk, dawn, flame) for people and home. Cold (steel, ice, rain, moon) for the polite surface of things. Going from cold to warm feels like the truth coming out. red and brick only for danger or anger. grey only for grief.
 
 ## Places
-**table** (a plain dark surface (safe for any object)), **room** (a room with a window), **street** (a street at night), **city** (a city skyline), **hall** (a pillared hall, power and offices), **stage** (a stage with one spotlight), **racks** (rows of servers), **hills** (hills), **field** (open field), **forest** (trees), **desert** (desert), **water** (sea or river), **deep** (under the sea), **night** (night with a moon), **space** (stars, nothing to stand on), **aurora** (northern lights), **doors** (a lift or doorway).
+**table** (plain and dark, safe for any object), **room** (a room with a window), **street** (a street at night), **city** (a city skyline), **hall** (a pillared hall, power and offices), **stage** (a stage with one spotlight), **racks** (rows of servers), **hills** (hills), **field** (open field), **forest** (trees), **desert** (desert), **water** (sea or river), **deep** (under the sea), **night** (night with a moon), **space** (stars, nothing to stand on), **aurora** (northern lights), **doors** (a lift or doorway).
 
-docs/gold.json shows twenty of them, done this way.

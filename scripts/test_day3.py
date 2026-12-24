@@ -153,5 +153,22 @@ ok(filled([]) == filled(None) == list(D.MKT), 'all missing')
 ok(filled([{**FIVE[0], 'd': '2026-12-22'}] + FIVE[1:]) == ['Sensex'], 'an older close takes the place of a newer one')
 os.remove(I.DATA + '/day-2026-12-24.json')
 I.DATA = old
+# 7. whichever posts fall out in the morning, a day whose own faults were none is published as long as 14 are left
+import contextlib, io
+was, whole, lost = D.faults, pick + [p for p in G if p not in pick], []
+day = {'fmt': 3, 'date': '2026-12-25', 'updated': '2026-12-25T07:00:00+05:30', 'hello': 'सुप्रभात, आज की बातें शुरू करते हैं।', 'bye': 'बस, आज के लिए इतना ही, कल मिलते हैं।', 'mkt': {'rows': []}}
+clean = D.day_faults
+D.day_faults = lambda d, live=False: [x for x in clean(d, live) if d.get('posts') is not whole]   # the file as handed in had none
+for k in range(80):
+    out = set(random.Random(k).sample([p['key'] for p in whole], len(whole) - 14 if k % 2 else 3))
+    D.faults = lambda d, *a, **b: ({x: ['a source is gone'] for x in out}, [])
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            got = I.clean3({**day, 'posts': whole}, False)
+        ok(len(got['posts']) == len(whole) - len(out), f'morning {k}: posts went missing')
+    except SystemExit:
+        lost.append(k)
+D.faults, D.day_faults = was, clean
+ok(not lost, f'{len(lost)} of 80 mornings refused because of what was left out')
 print('ALL GOOD' if not bad else f'{bad} WRONG')
 sys.exit(1 if bad else 0)

@@ -2,7 +2,7 @@
 const SET=Object.assign({lt:false},obj(ls.get('dr_set',{})));
 function themeSet(on){SET.lt=!!on;ls.set('dr_set',{...obj(ls.get('dr_set',{})),lt:SET.lt});const f=()=>{document.documentElement.classList.toggle('lt',SET.lt);const m=$('meta[name=theme-color]');if(m)m.content=SET.lt?'#ffffff':'#000000'};
  /* the pictures are drawn for the page they stand on: near ones are drawn again */
- const again=()=>$$('.box').forEach(b=>{const h=b.closest('.post,.sk,.story');if(b._on&&b._o){const o=b._o;b._o=null;fill(b,o)}});if(document.startViewTransition&&!RM.matches)document.startViewTransition(f).finished.then(again,again);else{f();again()}}
+ const again=()=>$$('.box').forEach(b=>{const h=b.closest('.post,.sk,.story');if(b._on&&b._o){const o=b._o;b._o=null;fill(b,o)}});const re=()=>{again();CLOTH.redo()};if(document.startViewTransition&&!RM.matches)document.startViewTransition(f).finished.then(re,re);else{f();re()}}
 const TSZ={s:'Smaller',m:'Standard',l:'Larger',x:'Largest'};const tszOf=()=>{const v=ls.get('dr_tsz','m');return TSZ[v]?v:'m'};const tszApply=()=>{document.documentElement.dataset.tsz=tszOf()};tszApply();
 const standalone=()=>['standalone','fullscreen','minimal-ui'].some(m=>matchMedia('(display-mode: '+m+')').matches)||navigator.standalone===true;
 let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e});addEventListener('appinstalled',()=>{bip=null;ls.set('dr_inst',1);tally('install');toast('Installed. Open Sutras from your apps.')});

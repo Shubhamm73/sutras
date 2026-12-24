@@ -1,9 +1,18 @@
+/* until the thread's small pieces are wound, nothing stands in for them */
+:root{--yarn:linear-gradient(#0000,#0000);--yarnv:var(--yarn);--sew:var(--yarn);--sewh:var(--yarn);--bd0:var(--yarn);--bd1:var(--yarn);--bd2:var(--yarn)}
 /* ===== the thread. u: how much of a piece is drawn (0 to 1), v: how much has been pulled through ===== */
 #home{position:relative}.thr{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:clip}.tk{position:absolute;left:0;width:1px;height:1px;pointer-events:none}
 .tG,.tS{position:absolute;left:0;pointer-events:none;overflow:visible}.tS{top:0;z-index:3}
 :is(.thr,.tS) stop,.tK linearGradient stop{stop-color:color-mix(in oklab,var(--tc) 62%,#fff)}
-.thr svg,.tS svg,.tK svg{display:block;overflow:visible;fill:none;stroke-linejoin:round}.tl{stroke-dasharray:1 1.2;stroke-dashoffset:calc(1 - var(--u,0) - var(--v,0))}
-.y0{stroke-width:1.5}.y1{stroke-width:1.25;opacity:.78}.y2{stroke-width:.85;opacity:.62}
+.thr svg,.tS svg,.tK svg{display:block;overflow:visible;fill:none;stroke-linejoin:round}@property --U{syntax:'<number>';inherits:true;initial-value:0}@property --V{syntax:'<number>';inherits:true;initial-value:0}
+.tl{--U:var(--u,0);--V:var(--v,0);stroke-dasharray:1 1.2;stroke-dashoffset:calc(1 - var(--U) - var(--V))}
+/* the whole line under its strands, too faint to see. Some graphics drivers, asked for a strand that has nothing yet in one tile of the
+   screen, repeat there what they drew last in the tile before: a second head under the picture. This gives every tile a line of its own to repeat */
+.un{stroke:#888;stroke-width:1.5;stroke-opacity:.004}
+/* a long piece is cut into n lengths, one after another, and only the length in hand is painted again. Three whole strands on every
+   frame were more than some screens could finish in time, and then a piece of the thread showed twice */
+.ck{stroke-dashoffset:calc(1 - clamp(0,var(--U)*var(--n) - var(--j),1) - clamp(0,var(--V)*var(--n) - var(--j),1));opacity:calc(min(1,max(0,var(--U)*var(--n) - var(--j))*9999)*min(1,max(0,1 + var(--j) - var(--V)*var(--n))*9999))}
+.y0{stroke-width:1.5}.y1{stroke-width:1.25;stroke-opacity:.78}.y2{stroke-width:.85;stroke-opacity:.62}
 /* the loose end rides the line */
 .fr{stroke-linecap:round}.wt{position:absolute;left:0;top:0;stroke:color-mix(in oklab,var(--tc) 62%,#fff)}
 .gr{opacity:.42}.hdl{--u:1}
@@ -14,8 +23,12 @@
 .tb{position:absolute;width:0;height:30px}.tb i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;background:color-mix(in oklab,var(--tc) 62%,#fff);-webkit-mask:var(--bd1);mask:var(--bd1);rotate:90deg;transform:scale(var(--u,0))}
 .yc{stroke:var(--bg);stroke-width:5}.ty,.bd{stroke:color-mix(in oklab,#F4C98A 62%,#fff)}.bd{stroke-linecap:round}.bd circle{stroke:none;fill:color-mix(in oklab,#F4C98A 52%,var(--bg))}
 .bd{transform-box:fill-box;transform-origin:center}
-.kn{height:86px;margin:18px 0 -6px}.tK{display:block;overflow:visible}
-@keyframes tu{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes tv{from{stroke-dashoffset:0}to{stroke-dashoffset:-1}}
+.kn{position:relative;display:flow-root;min-height:86px;margin:18px 0 -6px}.tK{display:block;overflow:visible;position:absolute;left:0;top:0;z-index:1}
+/* where there is one column the last picture goes up with the page, so the last words and the whole cloth fit under it */
+html:not(.wide) .end .stage{position:relative}html:not(.wide) .end .words{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+/* the day's cloth, hung from the string of beads (24-cloth.js) */
+.cloth{position:relative;perspective:700px}.cw{position:relative;transform-origin:50% 0;opacity:0;transition:opacity .7s}.hung .cw{opacity:1}.cq,.cv{display:block;position:absolute;left:0;width:100%}.cq{top:0;height:calc(var(--ch) + 32px)}.cv{top:12px;height:var(--ch)}.cs{position:absolute;left:0;top:12px;opacity:0}.cs svg{display:block;overflow:visible;stroke:#FFE2B4;fill:none}.on .cw{will-change:transform}
+@keyframes tu{from{--U:0;stroke-dashoffset:1}to{--U:1;stroke-dashoffset:0}}@keyframes tv{from{--V:0;stroke-dashoffset:0}to{--V:1;stroke-dashoffset:-1}}
 @keyframes tu1{from{transform:translate3d(0,-100%,0)}to{transform:none}}@keyframes tu2{from{transform:translate3d(0,100%,0)}to{transform:none}}
 @keyframes tz3{from{opacity:0}to{opacity:1}}@keyframes tz{from{transform:scale(0)}60%{transform:scale(1.35)}to{transform:none}}
 @media(prefers-reduced-motion:no-preference){
@@ -27,9 +40,12 @@
 .sda .tb{view-timeline:--b block}.sda .tb i{animation:tz 1s linear both;animation-timeline:--b;animation-range:cover 28svh cover 34svh}
 .sda .tK{view-timeline:--k block}.sda .tK .tl{animation:tu 1s linear both;animation-timeline:--k;animation-range:cover 12svh cover 34svh}.sda .tK .ty{animation:tz3 1s linear both;animation-timeline:--k;animation-range:cover calc(12svh + var(--i)*22svh - 1px) cover calc(12.4svh + var(--i)*22svh)}.sda .tK .bd{animation:tz 1s linear both;animation-timeline:--k;animation-range:cover calc(13svh + var(--i)*1svh) cover calc(17svh + var(--i)*1svh)}
 /* the first of the day draws itself: out of the word, down, and over the first thing */
-.hdl .tl{animation:tu 1.1s .35s cubic-bezier(.5,.1,.5,1) both}.sda .wf{animation:tz3 .3s 2.9s both}
+.hdl .tl{animation:tu 1.1s .35s cubic-bezier(.5,.1,.5,1) both}.sda .wf{animation:tz3 .01s 3.1s both}
 .sda .tS.first .tl{animation:tu 1.7s 1.4s cubic-bezier(.35,.1,.3,1) both,tv 1s linear forwards;animation-timeline:auto,--t;animation-range:normal,cover calc(100svh - var(--sh) - var(--gap) - 70px) cover calc(100svh - var(--sh) - 60px)}.wide.sda .tS.first .tl{animation-range:normal,cover 49svh cover 66svh}
 }
+/* the day's first light (24-dawn.js): what covers the first picture until the thread touches it. The thread is quicker that once */
+.dawn{position:absolute;inset:-1px 0;z-index:2;overflow:hidden;pointer-events:none}.dawn i{position:absolute;display:block}.dawn .sh{inset:0;background:var(--bg)}.dawn .ir{background:radial-gradient(closest-side,transparent 1%,var(--bg) 7.5%);will-change:transform,opacity}.dawn .gl{opacity:0;border-radius:50%;background:radial-gradient(closest-side,#FFE7C0,#F4C98A66 30%,#F4A34000);will-change:transform,opacity}.lt .dawn .gl{background:radial-gradient(closest-side,#F4B25A99,#F4C98A55 35%,#F4A34000)}
+.dawning .hdl .tl{animation-duration:.75s;animation-delay:.1s}.sda .dawning .wf{animation-delay:2.3s}.sda .dawning .tS.first .tl{animation-duration:1.5s,1s;animation-delay:.8s,0s;animation-timing-function:cubic-bezier(.3,.2,.35,1),linear}
 /* the word it comes from: the letters hang from the thread, as they do from their own top line */
 .hd{position:relative;padding:4px var(--side) 0}.hd .day{padding:0;display:block}.hd .mean{display:flex;align-items:flex-start;gap:16px;margin-top:8px}.su i{display:inline-block;width:0;height:0}.su{flex:none;margin-top:-.065em;font:500 46px/66px NS,DV,serif;height:66px;color:var(--ink);letter-spacing:0}.mean p{color:color-mix(in oklab,var(--ink) 74%,var(--bg));font:400 18px/1.42 var(--serif);letter-spacing:-.004em;padding-top:27px;text-wrap:balance}
 @media(min-width:700px){.hd .day,.hd .mean{max-width:620px;margin-left:auto;margin-right:auto}}

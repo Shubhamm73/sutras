@@ -4,12 +4,20 @@
 "Always make sure polished, refined, and smooth like butter experience across all app is a must have and non-negotiable."
 Nothing goes live that misses this: every tap, swipe, screen and transition, including older parts that a change touches, is checked on screen at phone, tablet landscape and laptop sizes and timed for smoothness (scripts/feel_check.mjs and scripts/scroll_perf.mjs) before it is pushed.
 
+## 24 Dec 2026, evening (his asks, 4:34 PM to 8:10 PM IST)
+- [x] The book turns its pages like a Kindle: held, followed, with its back showing; on a laptop with a two-finger drag or the arrows.
+- [x] The thread is a sketched, sewn line, never a neon tube, and the beads are one warm gold that belongs to it.
+- [x] The picture on a turning page holds still, and Markets shows each row with its own close.
+- [x] "All four": the day woven into a gold cloth at the end, first light on the first picture, light along a kept line, and the picture carried into its story and back.
+- [x] Tomorrow's path: five test days (whole, with gaps, sad first, sad on top of the file, only 14 posts) came out whole with no step by hand. What is left out never costs the morning (scripts/test_day3.py, 7).
+- [ ] Seen by him on the S23 Ultra, a real trackpad and Safari.
+
 ## 24 Dec 2026, round two (his "Yes, build it all", 2:42 PM IST)
-- [ ] The thread: सूत्र, one thread through the whole day, never the same twice.
-- [ ] 15 posts shown, 20 made, 13 kinds, each its own: shloka, shastra, being a man, shayari, poem, from a book, famous saying, people, AI, sport, power and money, news, and three of how the world works ("we can't limit that").
-- [ ] Shloka, shastra and man posts leave one small thing to do today, and it is kept under "to live by".
-- [ ] The briefing: a pause, a bell and a few words before each post.
-- [ ] Menus buttery smooth, the book as pages, settings in the same light.
+- [x] The thread: सूत्र, one thread through the whole day, never the same twice.
+- [x] 15 posts shown, 20 made, 13 kinds, each its own: shloka, shastra, being a man, shayari, poem, from a book, famous saying, people, AI, sport, power and money, news, and three of how the world works ("we can't limit that").
+- [x] Shloka, shastra and man posts leave one small thing to do today, and it is kept under "to live by".
+- [x] The briefing: a pause, a bell and a few words before each post.
+- [x] Menus buttery smooth, the book as pages, settings in the same light.
 
 ## 24 Dec 2026: Sutras, made again (his go, 11:55 AM IST: "let's start implementing each and everything")
 What it is: Sutras turns ordinary things over and shows you the underside. The six things he agreed that morning:

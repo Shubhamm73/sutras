@@ -470,7 +470,8 @@ def arrange(P):
 
             def cost(p):
                 same = sum(x.get('sub') == p.get('sub') for x in left)   # the kind with most posts left goes first, so none is stranded
-                return (100 * bool(last and last.get('sub') == p.get('sub')) + 50 * (p.get('mood') in ('grim', 'tense') and (not last or last.get('mood') == 'grim'))
+                f = [(V.words(str((x or {}).get('top') or '')) or [''])[0].lower() for x in (last, p)]   # two that both begin with You
+                return (100 * bool(last and last.get('sub') == p.get('sub')) + 30 * (f[0] == f[1] and f[0] not in ('', 'the', 'a')) + 50 * (p.get('mood') in ('grim', 'tense') and (not last or last.get('mood') == 'grim'))
                         - 6 * same + left.index(p) * .1)
             p = min(k or left, key=cost)
             left.remove(p)

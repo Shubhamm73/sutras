@@ -2,7 +2,8 @@
    Each movement is written once, as one second of keyframes. The scroll plays it (below); where the browser can't tie
    it to the scroll, --p (0 to 1, set by 30-home.js) steps the very same second ===== */
 .stage{position:sticky;top:0;z-index:2;height:var(--sh);background:var(--bg);container-type:normal}
-.stage::after{content:'';position:absolute;left:0;right:0;top:100%;height:26px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
+/* the words slip softly under the picture; the thread runs beside them, in the margin, and stays whole */
+.stage::after{content:'';position:absolute;left:calc(var(--side) - 2px);right:calc(var(--side) - 2px);top:100%;height:26px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
 .box{width:var(--sw);height:var(--sh);margin:0 auto;container-type:inline-size;contain:strict}
 .st{--k:calc(100cqw/412);position:relative;width:100%;height:100%;overflow:clip;isolation:isolate;pointer-events:none;-webkit-mask:linear-gradient(#0000 .8%,#000 9%,#000 90%,#0000 99.2%);mask:linear-gradient(#0000 .8%,#000 9%,#000 90%,#0000 99.2%)}
 .sl{position:absolute;display:block}.b{will-change:opacity}.rf{opacity:.8}
