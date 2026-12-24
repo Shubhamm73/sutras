@@ -54,6 +54,7 @@ Sutras turns an ordinary thing over and shows you the underside. Every post, pic
 - **No edition this morning.** Readers see yesterday's day, then the reserve, so nothing is empty. Run the START HERE line any time the same day. A run that failed for the network: `gh api -X POST repos/Shubhamm73/sutras/actions/runs/RUN_ID/rerun-failed-jobs`.
 - **The app broke after a change.** `git revert --no-edit SHA` on fresh main, run the checks, push. If the change touched icons, fonts or other files the offline copy keeps, raise V in sw.js by one.
 - **A live day has a wrong fact.** Only on the owner's ask: fix a copy (keep every key), `python3 scripts/import_day.py /tmp/day.json --correct`, `python3 scripts/check_day.py --all`, commit data/ as "Correct day DATE: what changed", push, then run "Make the spoken briefing" with that date only if spoken words changed (it costs his key).
+- **Only the market table is wrong or old.** On the owner's ask: `python3 scripts/import_day.py table.json --markets DATE` changes nothing else, and the recording stays.
 - **The recording failed.** Run "Make the spoken briefing" by hand with the date. The day shows without it.
 - **Undo a redo.** `git show SHA:data/day-DATE.json > /tmp/day.json` from before it, and import it again the same way. A published day can be replaced, never removed.
 

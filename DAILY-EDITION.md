@@ -95,7 +95,7 @@ Make 20 posts. The first 15 are the day for a new reader: **one of every kind, a
 
    A post without a good answer is rewritten from nothing or cut. **Cut to 20**, so at least three go, and list those in `cut` with the reason. Read the 20 in one go and fix whatever repeats. Then write more and say for them.
 
-**8. Pictures.** docs/SCENES.md: choose how each post opens. News and sport get a real photo when a free one exists (docs/FORMAT.md says where to look).
+**8. Pictures and markets.** docs/SCENES.md: choose how each post opens. News and sport get a real photo when a free one exists. Then `mkt`, five last closes, every day: leave out only a figure you can’t confirm, never the table. docs/FORMAT.md has both.
 
 **9. Check.** `python3 scripts/check_day.py --incoming /tmp/day.json --live`. Fix everything by writing better, never by dropping a source. If it trips on a line you believe in, say it another way. Repeat until PASS. If it adds SOURCES NOT CHECKED, compare every proof with its page yourself. Then read the face of every post you changed once more: a fix made for a checker is often the worst line in the day.
 

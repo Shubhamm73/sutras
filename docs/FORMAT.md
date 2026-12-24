@@ -10,9 +10,9 @@ One JSON file: UTF-8, plain text only, curly quotes “ ” ’, no HTML, no * o
  "hello": "spoken first line", "bye": "spoken last line",
  "read": [["key", "what I didn't know a minute ago", "who I'd send it to"], one for each post],
  "cut": [["what the post was", "why it was weaker"], at least three],
- "mkt": {"when": "Close, Thu 24 Dec", "rows": [{"l": "Sensex", "v": "82,965.33", "ch": "+0.16%"}], "s": [two pages from different sites]}}
+ "mkt": {"rows": [{"l": "Sensex", "v": "82,179.20", "ch": "−0.95%", "d": "2026-12-24", "s": [two page addresses]}, ...]}}
 ```
-`mkt` is a small table for the Explore page: Sensex, Nifty 50, USD/INR (₹), Gold (COMEX, $ an ounce) and Brent ($ a barrel), in that order, each the last official close and its change from the close before. If two pages disagree on one, open a third and take the figure two of them give. If all five still can't be settled, leave `mkt` out: the app keeps the last good table with its date.
+`mkt` is the table on Explore, in this order: Sensex, Nifty 50, USD/INR (₹, the closing rate), Gold (COMEX, front month, $ an ounce) and Brent ($ a barrel). A row is the last close (`v`), its change from the one before (`ch`), the day it closed (`d`: in the morning, yesterday or Friday) and in `s` two pages from different sites showing that figure. Never a price from an open market. Leave out only a row you can’t confirm: the app keeps its last good close, with its date.
 `tomorrow` may be left out.
 
 ## A post

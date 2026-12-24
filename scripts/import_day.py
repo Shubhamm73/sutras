@@ -2,6 +2,7 @@
 """Add one new day to data/ after it passes scripts/check_day.py.
 
 Usage: python3 scripts/import_day.py <incoming-day.json> [--today YYYY-MM-DD] [--redo | --correct]
+       python3 scripts/import_day.py <table.json> --markets YYYY-MM-DD
 
 It refuses, and changes nothing, when:
 - the incoming day fails the checker;
@@ -17,6 +18,8 @@ day keeps every key the published day had (later days link to them), must pass t
 rules, and data/latest.json changes only when it is the newest day. Its old spoken briefing is removed; make it
 again with the workflow "Make the spoken briefing" (run it by hand with that date). Then run
 python3 scripts/check_day.py --all: every later day must still pass.
+--markets: puts only the market table ({"rows": [...]}, docs/FORMAT.md) into a published format 3 day, row by row, by hand on the
+person's own ask. The posts, the recording, the index and the history stay as they are.
 A format 3 day (docs/FORMAT.md): a post that fails the checker, or whose source page is gone or doesn't hold its proof
 (--live opens them), is left out with a warning and the rest is put in order again and published, as long as day3.MIN_LIVE
 posts are left. `made` records the rules version, the checks and what was left out.
@@ -48,6 +51,37 @@ def without_pages(p, gone):
     """the same post without some of its source pages and the proofs that stood on them"""
     keep = [i for i, (_, u) in enumerate(p['s'], 1) if u not in gone]
     return {**p, 's': [p['s'][i - 1] for i in keep], 'proof': [[keep.index(n) + 1, q] for n, q in p['proof'] if n in keep]}
+
+
+def fill_mkt(d, now=None):
+    """the market table, row by row: a row that stands goes in, and in place of one that is missing or fails the check the
+    last good one stays, with the day it closed on (`kept`). So one doubtful figure never empties the table"""
+    import day3
+    m = d.get('mkt')
+    bad = day3.mkt_faults(m, d['date'], now) if 'mkt' in d else {'': 'is missing from the day file'}
+    for l, x in bad.items():
+        print(f'::warning title=Markets, {l or "the table"}::{x}')
+    got = {} if '' in bad else {r['l']: r for r in m['rows'] if r['l'] not in bad}
+    last = {}
+    for f in sorted(glob.glob(os.path.join(DATA, 'day-*.json')), reverse=True):
+        if os.path.basename(f)[4:14] < d['date']:
+            q = (json.load(open(f, encoding='utf-8')).get('mkt') or {})
+            for r in q.get('rows', []) if isinstance(q, dict) else []:
+                if r.get('d'):
+                    last.setdefault(r['l'], r)
+        if len(last) == len(day3.MKT):
+            break
+    rows = []
+    for l in day3.MKT:
+        a, b = got.get(l), last.get(l)
+        if b and (not a or a['d'] < b['d']):
+            rows.append({**b, 'kept': True})
+            print(f'Markets: {l} keeps its close of {b["d"]}')
+        elif a:
+            rows.append(a)
+    d.pop('mkt', None)
+    if rows:
+        d['mkt'] = {'rows': rows}
 
 
 def clean3(d, live):
@@ -104,10 +138,8 @@ def clean3(d, live):
     day = [x for x in day if x not in off]
     for x in off:
         print('::warning::' + x)
-    if 'mkt' in d and any(x.startswith('mkt') for x in day):
-        print('::warning::the market table was left out: ' + next(x for x in day if x.startswith('mkt')))
-        d.pop('mkt')
-        day = [x for x in day if not x.startswith('mkt')]
+    day = [x for x in day if not x.startswith('mkt')]   # a figure never costs the day, nor the other figures
+    fill_mkt(d)
     d['made'] = {'rules': day3.RULES, 'at': datetime.now(IST).replace(microsecond=0).isoformat(),
                  'checks': ['format', 'voice', 'proofs copied', 'no repeats'] + ([note] if live else []),
                  'left_out': left_out}
@@ -126,11 +158,46 @@ def write(path, text):
     os.replace(tmp, path)
 
 
+def later(prev, dd):
+    """a later `updated` than the copy it replaces, still on its own day, so a phone that opened the earlier copy takes the new one"""
+    end = datetime(dd.year, dd.month, dd.day, 23, 59, 59, tzinfo=IST)
+    t = min(datetime.now(IST).replace(microsecond=0), end)
+    try:
+        t = max(t, min(datetime.fromisoformat(prev) + timedelta(seconds=1), end))
+    except (TypeError, ValueError):
+        pass
+    return t.isoformat()
+
+
+def markets(src, ds):
+    import day3
+    out = os.path.join(DATA, f'day-{ds}.json')
+    if not re.fullmatch(r'\d{4}-\d\d-\d\d', ds) or not os.path.exists(out):
+        fail(f'{ds} is not published')
+    d, m = json.load(open(out, encoding='utf-8')), json.load(open(src, encoding='utf-8'))
+    if d.get('fmt') != 3:
+        fail(f'{ds} is from before format 3 and stays as it is')
+    bad = day3.mkt_faults(m, ds)
+    if bad or not m['rows']:
+        fail('; '.join(f'{k or "the table"}: {x}' for k, x in bad.items()) or 'the table has no rows')
+    d['mkt'] = m
+    fill_mkt(d)
+    d['updated'] = later(d.get('updated'), datetime.strptime(ds, '%Y-%m-%d'))
+    write(out, compact(d))
+    lp = os.path.join(DATA, 'latest.json')
+    if json.load(open(lp, encoding='utf-8')).get('date') == ds:
+        write(lp, compact(d))
+    print(f'MARKETS {ds}')
+    return 0
+
+
 def main(argv):
     if not argv:
         print(__doc__)
         return 2
     src = argv[0]
+    if '--markets' in argv:
+        return markets(src, (argv[argv.index('--markets') + 1:] or [''])[0])
     today = datetime.now(IST).date()
     if '--today' in argv:
         today = datetime.strptime(argv[argv.index('--today') + 1], '%Y-%m-%d').date()

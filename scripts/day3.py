@@ -17,7 +17,7 @@ from datetime import date, datetime, timedelta, timezone
 import check_day as C
 import voice as V
 
-RULES = '3.1'               # goes up with every change to the writing rules or this file; written into the day as `made`
+RULES = '3.2'               # goes up with every change to the writing rules or this file; written into the day as `made`
 SUBS = ('shloka', 'shastra', 'man', 'shayari', 'poem', 'book', 'saying', 'people', 'ai', 'sport', 'power', 'news', 'world')
 OLD_SUBS = {'thinkers': 'book', 'science': 'world', 'cricket': 'sport'}   # 24 December 2026 only
 SHOWN = {**{s: 1 for s in SUBS}, 'world': 3}      # the first 15: the day for someone new
@@ -482,6 +482,35 @@ def arrange(P):
     return a + line_up(rest, set(range(2, 99, 3)), a[-1] if a else None)
 
 
+MKT = ('Sensex', 'Nifty 50', 'USD/INR', 'Gold', 'Brent')
+
+
+def mkt_faults(m, date, now=None):
+    """{row: what is wrong}. Each row of the market table stands alone; '' is a fault of the table itself"""
+    rows = m.get('rows') if isinstance(m, dict) else None
+    names = [r.get('l') if isinstance(r, dict) else None for r in rows] if isinstance(rows, list) else []
+    if not isinstance(rows, list) or names != [x for x in MKT if x in names]:
+        return {'': 'is {"rows": [...]}: Sensex, Nifty 50, USD/INR, Gold and Brent, in that order, without the ones you can’t confirm'}
+    now, out = now or datetime.now(IST), {}
+    for r in rows:
+        l, s = r['l'], r.get('s') if isinstance(r.get('s'), list) else []
+        try:
+            c = datetime.strptime(str(r.get('d')), '%Y-%m-%d').replace(tzinfo=IST)
+        except ValueError:
+            c = None
+        # when that day's close is known, on India's clock: Mumbai at 4 PM, New York and London in the night after
+        shut = c and c + (timedelta(hours=25, minutes=30) if l in ('Gold', 'Brent') else timedelta(hours=16))
+        if not re.fullmatch({'USD/INR': '₹', 'Gold': r'\$', 'Brent': r'\$'}.get(l, '') + r'\d[\d,]*\.\d+', str(r.get('v'))) or not re.fullmatch(r'[+−-]\d+\.\d+%|0\.00%', str(r.get('ch'))):
+            out[l] = 'v is the close (Sensex 82,179.20, ₹93.00, $90.65) and ch its change, like "+0.24%"'
+        elif not c or str(r['d']) > str(date) or now < shut:
+            out[l] = 'd is the day it closed on, as YYYY-MM-DD, and that market must have closed by now'
+        elif not r.get('kept') and str((c + timedelta(days=6)).date()) < str(date):
+            out[l] = 'this close is almost a week old: find the last one, or leave the row out'
+        elif not r.get('kept') and len({C.site_of(u) for u in s if isinstance(u, str) and u.startswith('https://')}) < 2:
+            out[l] = 's holds two pages from different sites that show this figure'
+    return out
+
+
 def day_faults(d, live=False):
     """faults of the day as a whole; live=True is the publishing run, after bad posts were left out"""
     out, P = [], posts_of(d)
@@ -605,17 +634,10 @@ def day_faults(d, live=False):
     t = d.get('tomorrow')
     if t is not None and not (isinstance(t, dict) and set(t) == {'t', 'idea'} and 15 <= len(str(t['t'])) <= 110 and str(t['idea']).strip()):
         out.append('tomorrow is {"t": one line, up to 110 characters, "idea": what tomorrow’s post is about}, or leave it out')
-    m = d.get('mkt')
-    if m is not None:
-        rows = m.get('rows') if isinstance(m, dict) else None
-        if not (isinstance(rows, list) and [str(r.get('l')) for r in rows if isinstance(r, dict)] == ['Sensex', 'Nifty 50', 'USD/INR', 'Gold', 'Brent']):
-            out.append('mkt.rows are Sensex, Nifty 50, USD/INR, Gold and Brent, in that order, each {l, v, ch}; leave mkt out when you can’t confirm all five')
-        elif not (m.get('when') and isinstance(m.get('s'), list) and len({C.site_of(x[1]) for x in m['s'] if isinstance(x, list) and len(x) == 2}) >= 2):
-            out.append('mkt has when ("Close, Wed 23 Dec") and s: pages from two different sites that show these closes')
-        else:
-            for r in rows:
-                if not (re.search(r'\d', str(r.get('v'))) and re.fullmatch(r'[+−-]?\d+(\.\d+)?%', str(r.get('ch')))):
-                    out.append(f'mkt {r.get("l")}: v is the close and ch the change, like "+0.24%"')
+    if 'mkt' not in d:
+        out.append('mkt is missing: the last closes of the five markets, each row by itself ({"rows": []} when you could confirm none)')
+    else:
+        out += [f'mkt {k}: {x}' if k else f'mkt {x}' for k, x in mkt_faults(d['mkt'], d.get('date')).items()]
     return out
 
 

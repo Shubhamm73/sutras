@@ -27,11 +27,11 @@ function flip(L,at=0){const w=el('bkw'),N=L.length;w.innerHTML=`<div class="bka"
  const clamp=(x,a,b)=>x<a?a:x>b?b:x,smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
  /* a cut: the outer box turns with the line, the inner one is the page's own frame */
  const cut=(c,inner)=>{const e=el('bkcut '+c,null,c=='bkp'?'article':'div'),n=el('bkf');n.innerHTML=c=='bkp'?inner:'<i class="bksd"></i><div class="bkq">'+inner+'<i class="bkveil"></i><i class="bkcurl"></i></div>';e.append(n);e._n=n;if(c!='bkp'){e._c=$('.bkcurl',e);e._l=$('.bkveil',e);e._s=$('.bksd',e)}v.append(e);return e};
- const size=e=>{e.style.cssText+=`;left:${-S}px;top:${-S}px;width:${S}px;height:${2*S}px;transform-origin:${S}px ${S}px`;e._n.style.cssText=`left:${S}px;top:${S}px;width:${W}px;height:${H}px`;e._t=''};
+ const size=e=>{if(e.matches('.bkp')){e._u=e._t='';return}e.style.cssText+=`;left:${-S}px;top:${-S}px;width:${S}px;height:${2*S}px;transform-origin:${S}px ${S}px`;e._n.style.cssText=`left:${S}px;top:${S}px;width:${W}px;height:${H}px`;e._t=''};
  const make=i=>{const k=L[i],o=sceneKept(k),t=k.s.top||k.s.t||'',ln=lineOf(k.s),pic='<div class="bkl"><div class="box"></div></div>',
    words=`<div class="bkr"><button class="bkt" data-openid="${esc(k.id)}" data-d="${esc(k.s.d||'')}"><b class="line${ln.length<=84?' b':''}">${esc(ln)}</b>${t&&t!=ln?`<span>${esc(t)}</span>`:''}</button>${doHTML(k.s)}<p class="bkd">${k.at?'Kept in '+monthOf(k.at):''}</p></div>`;
   const K=cut('bkp',wide?words:pic+words),F=cut(wide?'bfl pic':'bfl',wide?pic:''),pg={K,F,o,i};COL(K,o);COL(F,o);size(K);size(F);
-  const b=$('.box',wide?F:K);b._p={sub:kindOfKept(k.s),top:t};pg.box=b;
+  const b=$('.box',wide?F:K);b._p={sub:kindOfKept(k.s),top:t};pg.box=b;b._un=()=>!own&&Math.round(pos)!=i;
   if(!wide){const l=$('.bkl',K),r=$('.bkr',K),f=()=>l.offsetHeight+r.offsetHeight+4-H;let x=f();if(l.offsetHeight-x<110){K.classList.add('tt');x=f()}
    /* many words: the picture gives way */
    if(x>0){const h=Math.max(72,l.offsetHeight-x);K.style.setProperty('--sh',h+'px');K.style.setProperty('--sw',h*412/360+'px')}
@@ -41,11 +41,15 @@ function flip(L,at=0){const w=el('bkw'),N=L.length;w.innerHTML=`<div class="bka"
   P.set(i,pg);return pg};
  const kill=pg=>{empty(pg.box);pg.K.remove();pg.F.remove();P.delete(pg.i)};
  /* a page is paper: its scene is made of a dozen moving layers, so it is drawn once into one picture, and a turn carries only that */
- const flat=async pg=>{const b=pg.box,st=b.firstElementChild;if(own||!st||pg.o.u||st===pg.fl||st.classList.contains('w-none')||!P.has(pg.i))return;const w=b.clientWidth,h=b.clientHeight,k=Math.min(2.5,devicePixelRatio||1);if(!w)return;const c=document.createElement('canvas');c.className='bkfl';c.width=Math.round(w*k);c.height=Math.round(h*k);const x=c.getContext('2d');st.getAnimations().forEach(a=>a.cancel());st.classList.add('fix');COL(st,pg.o);try{await flatScene(st,x,0,0,c.width)}catch(e){return}
-  x.globalCompositeOperation='destination-in';for(const[X,Y,A]of[[0,c.height,[[.008,0],[.09,1],[.9,1],[.992,0]]],[c.width,0,[[0,0],[.09,1],[.91,1],[1,0]]]]){const g=x.createLinearGradient(0,0,X,Y);A.forEach(q=>g.addColorStop(q[0],q[1]?'#000':'#0000'));x.fillStyle=g;x.fillRect(0,0,c.width,c.height)}pg.fl=c;b.replaceChildren(c);if(!RM.matches)c.animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease-out'})};
+ const flat=async pg=>{const b=pg.box,st=b.firstElementChild;if(own||!st||st===pg.fl||st.classList.contains('w-none')||!P.has(pg.i))return;const w=b.clientWidth,h=b.clientHeight,k=Math.min(2.5,devicePixelRatio||1);if(!w)return;const c=document.createElement('canvas');c.className='bkfl';c.width=Math.round(w*k);c.height=Math.round(h*k);const x=c.getContext('2d'),cs=getComputedStyle(st),op=+cs.opacity;x.imageSmoothingQuality='high';for(const q of['--c1','--c2'])st.style.setProperty(q,cs.getPropertyValue(q));st.getAnimations().forEach(a=>a.cancel());st.classList.add('fix');try{await flatScene(st,x,0,0,c.width)}catch(e){return}
+  x.globalCompositeOperation='destination-in';for(const[X,Y,A]of[[0,c.height,[[.008,0],[.09,1],[.9,1],[.992,0]]],[c.width,0,[[0,0],[.09,1],[.91,1],[1,0]]]]){const g=x.createLinearGradient(0,0,X,Y);A.forEach(q=>g.addColorStop(q[0],q[1]?'#000':'#0000'));x.fillStyle=g;x.fillRect(0,0,c.width,c.height)}pg.fl=c;b.replaceChildren(c);/* it takes the scene's place as it is: a scene still coming up goes on coming up, and nothing blinks */if(op<.99&&!RM.matches)c.animate([{opacity:op},{opacity:1}],{duration:320*(1-op),easing:'ease-out'})};
  /* the pages round the one in hand, made and drawn in a quiet moment, so the next turn finds them ready */
- const ready=()=>{clearTimeout(idleT);idleT=setTimeout(()=>{if(own||!W)return;for(const j of[cur,cur+1,cur-1,cur+2])if(j>=0&&j<N){const pg=P.get(j)||make(j);if(Math.abs(j-cur)<2)fill(pg.box,pg.o).then(()=>flat(pg))}for(const pg of[...P.values()])if(Math.abs(pg.i-cur)>2)kill(pg);place(pos)},scrub?140:30)};
+ const ready=()=>{clearTimeout(idleT);idleT=setTimeout(()=>{if(own||!W)return;for(const j of[cur,cur+1,cur-1,cur+2])if(j>=0&&j<N&&!P.has(j))make(j);draw(++dn);for(const pg of[...P.values()])if(Math.abs(pg.i-cur)>2)kill(pg);place(pos)},scrub?140:30)};
+ /* one picture after another, each in a quiet moment, so no two of them ever fall into the same frame */
+ let dn=0;const draw=async n=>{for(const j of[cur,cur+1,cur-1,cur+2]){const pg=P.get(j);if(!pg)continue;if(j!=cur)await new Promise(r=>idle(r));if(n!=dn||own)return;await fill(pg.box,pg.o);if(Math.abs(j-cur)>1)continue;if(j!=cur)await new Promise(r=>idle(r));if(n!=dn||own)return;await flat(pg)}};
  const set=(e,M,T,z,on)=>{const a=MS(M);if(e._t!==a){e._t=a;e.style.transform=a}const b=MS(M2(MI(M),T));if(e._u!==b){e._u=b;e._n.style.transform=b}if(e._z!==z){e._z=z;e.style.zIndex=z}if(e._on!==on){e._on=on;e.style.visibility=on?'visible':'hidden'}};
+ /* the page in hand lies still, and is cut where it lies. It must never be turned and turned back: every edge in its picture would shimmer */
+ const cutK=(e,l,z,on)=>{const k=l?l.sx/l.cx:0,a=l?`polygon(-9px -9px,${(l.f+.4-k*(l.y+9)).toFixed(2)}px -9px,${(l.f+.4+k*(H+9-l.y)).toFixed(2)}px ${H+9}px,-9px ${H+9}px)`:'none';if(e._t!==a){e._t=a;e.style.clipPath=a}if(e._z!==z){e._z=z;e.style.zIndex=z}if(e._on!==on){e._on=on;e.style.visibility=on?'visible':'hidden'}};
  /* the line for a leaf turned by t (0 lying, 1 turned): where it crosses, and how far it leans. g: where the paper was taken, -1 its top, 1 its foot */
  const line=(t,g,y)=>{const sp=wide?W/2:0,lw=W-sp,f=W-t*lw,lean=-g*(wide?.36:.5)*smooth(t/.09)*Math.pow(1-t,.75),room=Math.max(0,f-sp)/Math.max(60,Math.max(y,H-y)),k=clamp(Math.tan(lean),-room,room),h=Math.hypot(1,k),sx=k/h,cx=1/h;return{f,sx,cx,y}};
  /* the last leaf of an open book has nothing on its back */
@@ -54,17 +58,17 @@ function flip(L,at=0){const w=el('bkw'),N=L.length;w.innerHTML=`<div class="bka"
  /* put every sheet where it belongs for a position: 3.4 is the fourth page, turned by 0.4 */
  const place=x=>{if(!W)return;pos=x;const i=clamp(Math.floor(x+.0002),0,N-1),t=clamp(x-i,0,1),out=[W+60,0],R0=[1,0,0,1,...out],fade=RM.matches;
   for(let j=i;j<=Math.min(N-1,i+(t>0?1:0));j++)if(!P.has(j))make(j);
-  const last=i==N-1,moving=t>.0004||tug;let M=R0,T=ID;
-  if(moving&&!fade){const u=last?tug:t,l=line(u,G,Y||H*.6);/* the frame of the line: along it is down, across it is right */M=[l.cx,-l.sx,l.sx,l.cx,l.f,l.y];const c=l.sx,d=l.cx,R=[2*c*c-1,2*c*d,2*c*d,2*d*d-1,0,0];R[4]=l.f-(R[0]*l.f+R[2]*l.y);R[5]=l.y-(R[1]*l.f+R[3]*l.y);T=R;
+  const last=i==N-1,moving=t>.0004||tug;let M=R0,T=ID,C=null;
+  if(moving&&!fade){const u=last?tug:t,l=C=line(u,G,Y||H*.6);/* the frame of the line: along it is down, across it is right */M=[l.cx,-l.sx,l.sx,l.cx,l.f,l.y];const c=l.sx,d=l.cx,R=[2*c*c-1,2*c*d,2*c*d,2*d*d-1,0,0];R[4]=l.f-(R[0]*l.f+R[2]*l.y);R[5]=l.y-(R[1]*l.f+R[3]*l.y);T=R;
    const e=Math.min(1,u/.06)*Math.min(1,(1-u)/.1);U.style.transform=MS(M);U.style.opacity=e.toFixed(3);const b=wide?last?endF():P.get(i+1).F:P.get(i).F,Q=wide?M2(T,[-1,0,0,1,W,0]):T;{b._c.style.transform=MS(M2(MI(Q),M));b._s.style.opacity=Math.min(1,u/.05).toFixed(3);if(wide)b._c.style.opacity=b._l.style.opacity=(Math.min(1,u/.04)*smooth((1-u)/.3)).toFixed(3)}if(wide&&last)set(b,M,Q,4,1)}else{U.style.opacity=0;if(Z)set(Z,R0,ID,-1,0)}
   for(const pg of P.values()){const d=pg.i-i;
    if(!wide){/* one page */
-    if(d==0){const a=moving&&!fade;set(pg.K,M,ID,3,1);set(pg.F,a?M:R0,a?T:ID,a?4:-1,a||!moving);if(fade)pg.K.style.opacity=1-t}
-    else{if(fade)pg.K.style.opacity=1;const on=d==1||d==-1&&!(last&&moving);set(pg.K,R0,ID,d==1?1:0,on);set(pg.F,R0,ID,-1,on)}}
+    if(d==0){const a=moving&&!fade;cutK(pg.K,C,3,1);set(pg.F,a?M:R0,a?T:ID,a?4:-1,a||!moving);if(fade)pg.K.style.opacity=1-t}
+    else{if(fade)pg.K.style.opacity=1;const on=d==1||d==-1&&!(last&&moving);cutK(pg.K,null,d==1?1:0,on);set(pg.F,R0,ID,-1,on)}}
    else{/* the open book: words to the right of the spine, pictures to its left; the picture of the next page is the back of this leaf */
-    if(d==0){set(pg.K,M,ID,3,1);set(pg.F,R0,ID,1,1)}
-    else if(d==1){set(pg.K,R0,ID,1,1);const on=moving&&!fade;set(pg.F,on?M:R0,on?M2(T,[-1,0,0,1,W,0]):ID,on?4:0,1);}
-    else{const on=d==-1&&!(last&&moving);set(pg.K,R0,ID,0,on);set(pg.F,R0,ID,0,on)}
+    if(d==0){cutK(pg.K,C,3,1);set(pg.F,R0,ID,1,1)}
+    else if(d==1){cutK(pg.K,null,1,1);const on=moving&&!fade;set(pg.F,on?M:R0,on?M2(T,[-1,0,0,1,W,0]):ID,on?4:0,1);}
+    else{const on=d==-1&&!(last&&moving);cutK(pg.K,null,0,on);set(pg.F,R0,ID,0,on)}
     if(fade){pg.K.style.opacity=d==0?1-t:1;if(d==1&&t>0)set(pg.F,R0,ID,0,1);pg.F.style.opacity=d==0?1-t:1}}
    const lit=pg.F._z>3;if(!lit&&pg.F._a){pg.F._s.style.opacity=0;if(wide)pg.F._c.style.opacity=pg.F._l.style.opacity=0}pg.F._a=lit;const sh=pg.K.inert,ih=!(d==0&&!moving);if(sh!==ih)pg.K.inert=ih}
   const n=Math.round(x);if(n!=cur){cur=n;if(cn)cn.textContent=`${n+1} of ${N}`;w._on&&w._on(n)}if(rg){th.style.transform=`translate3d(${((TW-15)*x/(N-1)).toFixed(2)}px,0,0)`;if(!scrub&&!moving)rg.value=x}if(!moving&&!own)ready()};

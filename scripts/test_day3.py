@@ -125,5 +125,33 @@ print('broken posts: 26 tried')
 for s, want in (('It isn’t a price. It’s a bet.', 1), ('The price didn’t go up. The biscuit went down.', 1), ('Men don’t run out of love. They run out of reasons.', 1), ('It was not a loan but a gift.', 1),
                 ('He wasn’t late, he was scared.', 1), ('You didn’t fight. The cricket stopped.', 0), ('They could all say yes to her, because it was only for a while.', 0), ('She doesn’t call. She waits for you to.', 1)):
     ok(bool(V.flips(s)) == bool(want), f'flip or not: {s}')
+# 6. the market table: one figure that can't be confirmed never holds back the others
+import tempfile
+import import_day as I
+from datetime import datetime
+row = lambda l, v, d, **k: {'l': l, 'v': v, 'ch': '−0.95%', 'd': d, 's': ['https://a.example.com/x', 'https://b.example.org/y'], **k}
+FIVE = [row('Sensex', '82,179.20', '2026-12-24'), row('Nifty 50', '25,280.40', '2026-12-24'), row('USD/INR', '₹93.00', '2026-12-24'), row('Gold', '$3,602.60', '2026-12-24'), row('Brent', '$90.65', '2026-12-24')]
+AT = datetime(2026, 12, 25, 6, 0, tzinfo=D.IST)
+mf = lambda rows, at=AT, day='2026-12-25': D.mkt_faults({'rows': rows}, day, at)
+ok(mf(FIVE) == {}, f'a good table fails: {mf(FIVE)}')
+ok(mf([]) == {} and mf([FIVE[0], FIVE[4]]) == {}, 'a table with rows missing fails')
+ok('' in mf(FIVE[::-1]) and '' in D.mkt_faults({'when': 'Close'}, '2026-12-25', AT), 'a table out of order passes')
+ok(set(mf(FIVE, datetime(2026, 12, 24, 17, 0, tzinfo=D.IST), '2026-12-24')) == {'Gold', 'Brent'}, 'a price from a market still open passes')
+ok(set(mf(FIVE, datetime(2026, 12, 24, 11, 0, tzinfo=D.IST), '2026-12-24')) == set(D.MKT), 'a morning price in Mumbai passes as a close')
+ok(set(mf([{**FIVE[0], 's': FIVE[0]['s'][:1]}, {**FIVE[1], 'v': 'about 25,000'}, {**FIVE[2], 'd': '2026-12-12'}, {**FIVE[3], 'ch': 'up'}, FIVE[4]])) == set(D.MKT[:4]), 'a bad row passes, or takes a good one with it')
+old, I.DATA = I.DATA, tempfile.mkdtemp()
+json.dump({'date': '2026-12-24', 'mkt': {'rows': [{**r, 'd': '2026-12-23', 'v': r['v'][:-1] + '7'} for r in FIVE]}}, open(I.DATA + '/day-2026-12-24.json', 'w'))
+def filled(m):
+    d = {'date': '2026-12-25', **({} if m is None else {'mkt': {'rows': m}})}
+    I.fill_mkt(d, AT)
+    ok([r['l'] for r in d['mkt']['rows']] == list(D.MKT) and D.mkt_faults(d['mkt'], '2026-12-25', AT) == {}, 'the filled table is not whole')
+    return [r['l'] for r in d['mkt']['rows'] if r.get('kept')]
+ok(filled(FIVE) == [], 'a good table keeps an old row')
+ok(filled(FIVE[:3] + FIVE[4:]) == ['Gold'], 'one row missing')
+ok(filled([FIVE[0], {**FIVE[1], 's': []}, FIVE[4]]) == ['Nifty 50', 'USD/INR', 'Gold'], 'several missing')
+ok(filled([]) == filled(None) == list(D.MKT), 'all missing')
+ok(filled([{**FIVE[0], 'd': '2026-12-22'}] + FIVE[1:]) == ['Sensex'], 'an older close takes the place of a newer one')
+os.remove(I.DATA + '/day-2026-12-24.json')
+I.DATA = old
 print('ALL GOOD' if not bad else f'{bad} WRONG')
 sys.exit(1 if bad else 0)
