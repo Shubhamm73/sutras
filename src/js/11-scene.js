@@ -4,10 +4,10 @@ const HOWS=['shadow','over','opens','under','behind','inside','reaches','counts'
 const SCN=(()=>{let w=null,n=0;const wait=new Map();
  const boot=()=>{if(w)return w;const u=URL.createObjectURL(new Blob(['('+SCENEW.toString()+')()'],{type:'text/javascript'}));w=new Worker(u);w.postMessage({init:1,art:new URL('art/',location.href.split(/[?#]/)[0]).href,things:THINGS});
   w.onmessage=e=>{const m=e.data,f=wait.get(m.id);wait.delete(m.id);if(f)m.err?f[1](m.err):f[0](m)};return w};
- const ask=sp=>new Promise((ok,no)=>{const id=++n;wait.set(id,[ok,no]);boot().postMessage({id,sp,lt:isLt(),dpr:Math.min(2.5,devicePixelRatio||1)})});
+ const ask=(sp,box)=>new Promise((ok,no)=>{const id=++n;if(box)box._q=id;wait.set(id,[ok,no]);boot().postMessage({id,sp,lt:isLt(),dpr:Math.min(2.5,devicePixelRatio||1)})});
  const make=(t,b)=>{let e;if(t.b!=null){const p=b[t.b];e=document.createElement('canvas');e.width=p.width;e.height=p.height;const x=e.getContext('bitmaprenderer');if(x)x.transferFromImageBitmap(p);else e.getContext('2d').drawImage(p,0,0)}else e=document.createElement('div');
   e.className=t.c;if(t.s)e.style.cssText=t.s;for(const k of t.k)e.append(make(k,b));return e};
- return{draw:async sp=>{const m=await ask(sp);return make(m.t,m.b)},ok:typeof OffscreenCanvas!='undefined'&&typeof Worker!='undefined'}})();
+ return{draw:async(sp,box)=>{const m=await ask(sp,box);return make(m.t,m.b)},drop:id=>w&&wait.has(id)&&w.postMessage({drop:id}),pre:L=>boot().postMessage({pre:L}),ok:typeof OffscreenCanvas!='undefined'&&typeof Worker!='undefined'}})();
 /* a scene the writer named, made safe; or one the app chooses from the words, the subject and the mood (12-pick.js) */
 const thingOK=n=>typeof n=='string'&&THINGS[n];
 /* a wide thing (a crowd, a train) is a smudge inside somebody's chest: it is their shadow instead */
@@ -26,7 +26,7 @@ const COL=(e,o)=>{e.style.setProperty('--c1',LIGHTS[o.light]||'#8E8B86');e.style
 /* fills one stage. o: the scene; the box keeps its size before, during and after, so nothing ever jumps */
 async function fill(box,o){if(box._o===o&&(box._on||box._busy))return;box._o=o;box._busy=1;const mine=box._n=(box._n||0)+1;
  try{let st;
-  if(o.u){st=o.how=='lift'?await SCN.draw(o):el('st w-look');const w=el('sl ph'),m=new Image;m.alt=o.alt||'';m.decoding='async';m.draggable=false;m.referrerPolicy='no-referrer';w.style.setProperty('--fx',o.focus[0]+'%');w.style.setProperty('--fy',o.focus[1]+'%');m.style.objectPosition=o.focus[0]+'% '+o.focus[1]+'%';w.append(m);
+  if(o.u){st=o.how=='lift'?await SCN.draw(o,box):el('st w-look');const w=el('sl ph'),m=new Image;m.alt=o.alt||'';m.decoding='async';m.draggable=false;m.referrerPolicy='no-referrer';w.style.setProperty('--fx',o.focus[0]+'%');w.style.setProperty('--fy',o.focus[1]+'%');m.style.objectPosition=o.focus[0]+'% '+o.focus[1]+'%';w.append(m);
    const ok=new Promise((y,n)=>{m.onload=y;m.onerror=n});m.src=o.u;
    /* lift: the photo's upper half stays, its lower half melts into the light, and the writer's thing rises in front of it */
    if(o.how=='lift'){const w2=w.cloneNode(true);w2.classList.add('ph2');st.firstElementChild.after(w2)}
@@ -34,9 +34,9 @@ async function fill(box,o){if(box._o===o&&(box._on||box._busy))return;box._o=o;b
    const real=st,ro=o;
    try{await Promise.race([ok,new Promise((_,n)=>setTimeout(n,1500))]);if(m.decode)await m.decode()}catch(e){/* no photo, or a slow one: the scene the app would have drawn stands in. A late photo takes its place only while nobody is looking */
     ok.then(()=>m.decode?m.decode():0).then(()=>{const put=()=>{if(mine!==box._n||!box.isConnected)return;const r=box.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight){COL(box.closest('[data-id]')||box,ro);box.replaceChildren(real)}else setTimeout(put,900)};put()}).catch(()=>{});
-    o={...pickScene(box._p||{sub:'news',top:''}),seed:1};if(thingOK(ro.b)){o.b=ro.b;o.light2=ro.light2;if(o.how=='counts'||o.how=='still')o.how='over'}if(o.how=='inside')o.how=insideWay(o);COL(box.closest('[data-id]')||box,o);st=await SCN.draw(o)}}
-  else st=await SCN.draw(o);
+    o={...pickScene(box._p||{sub:'news',top:''}),seed:1};if(thingOK(ro.b)){o.b=ro.b;o.light2=ro.light2;if(o.how=='counts'||o.how=='still')o.how='over'}if(o.how=='inside')o.how=insideWay(o);COL(box.closest('[data-id]')||box,o);st=await SCN.draw(o,box)}}
+  else st=await SCN.draw(o,box);
   if(mine!==box._n)return;box.replaceChildren(st);box._on=1;st.animate&&!RM.matches&&st.animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease-out'})}
  catch(e){if(mine===box._n){box.replaceChildren(el('st w-none'));box._on=1}}
  finally{if(mine===box._n)box._busy=0}}
-const empty=box=>{if(!box._on&&!box._busy)return;box._n=(box._n||0)+1;box._on=box._busy=0;box._o=null;box.replaceChildren()};
+const empty=box=>{if(!box._on&&!box._busy)return;box._n=(box._n||0)+1;box._on=box._busy=0;if(box._q){SCN.drop(box._q);box._q=0}box._o=null;box.replaceChildren()};

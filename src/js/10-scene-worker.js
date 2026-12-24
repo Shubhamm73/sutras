@@ -83,7 +83,12 @@ async function mk(sp){seedn=(sp.seed%2147483646||1)+1;for(let i=0;i<4;i++)rnd();
  return st}
 /* bitmaps out, in the order they are met */
 const flat=async e=>{const o={c:e.cls,s:e.css,k:[]};if(e.cv){o.b=OUT.length;OUT.push(e.cv.transferToImageBitmap())}for(const q of e.kids)o.k.push(await flat(q));return o};
-let chain=Promise.resolve();
-onmessage=e=>{const m=e.data;if(m.init){ART=m.art;PC=m.things;return}
- chain=chain.then(async()=>{try{if(LT!==m.lt)LT=m.lt;DPR=m.dpr;OUT=[];const t=await flat(await mk(m.sp));postMessage({id:m.id,t,b:OUT},OUT)}catch(x){postMessage({id:m.id,err:String(x&&x.message||x)})}})};
+/* one drawing at a time, nearest first; but everything a waiting scene needs is fetched at once, and a scene that was scrolled past is dropped */
+const wants=sp=>{const p=sp.how=='counts'?'space':sp.place||'table';return[...[sp.a,sp.b].filter(n=>n&&PC[n]).map(n=>`p/${n}.webp`),...(sp.u?[]:[`bk-${p}.webp`,`fr-${p}.webp`])]},NOFR=/^fr-(table|night|space|room|water|deep|doors)\./,
+ fetchAll=sp=>{for(const f of wants(sp))if(!NOFR.test(f))pic(ART+f).catch(()=>{})};
+let Q=[],busy=false;
+const next=async()=>{if(busy)return;const m=Q.shift();if(!m)return;busy=true;try{if(LT!==m.lt)LT=m.lt;DPR=m.dpr;OUT=[];const t=await flat(await mk(m.sp));postMessage({id:m.id,t,b:OUT},OUT)}catch(x){postMessage({id:m.id,err:String(x&&x.message||x)})}busy=false;next()};
+onmessage=e=>{const m=e.data;if(m.init){ART=m.art;PC=m.things;return}if(m.pre){for(const sp of m.pre)fetchAll(sp);return}
+ if(m.drop){const i=Q.findIndex(q=>q.id==m.drop);if(i>=0){Q.splice(i,1);postMessage({id:m.drop,err:'passed'})}return}
+ fetchAll(m.sp);Q.push(m);next()};
 }
