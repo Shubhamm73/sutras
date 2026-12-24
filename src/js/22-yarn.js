@@ -1,6 +1,6 @@
 /* ---------- the yarn. A calm line in, the same line as a hand would sew it out: a few thin strands that wander round each other, part and
    meet again, drawn over once more here and there, with a stray fibre now and then. Everything is worked out once, from the day; each
-   strand is cut into short lengths that follow on from each other, so while it is drawn only the length in hand is painted again ---------- */
+   strand is one path from end to end, so drawing it is only a dash that grows ---------- */
 const YARN=(()=>{const TAU=Math.PI*2,f1=v=>Math.round(v*10)/10;
  /* any path of M L Q C, as points a step apart */
  const flat=(d,step=3.6)=>{const T=d.match(/[MLQC]|-?\d*\.?\d+/g)||[],P=[];let i=0,c='',x=0,y=0;const n=()=>+T[i++],to=(a,b)=>{const k=P.length;if(!k||Math.abs(P[k-1][0]-a)+Math.abs(P[k-1][1]-b)>.05)P.push([a,b]);x=a;y=b};
@@ -21,17 +21,14 @@ const YARN=(()=>{const TAU=Math.PI*2,f1=v=>Math.round(v*10)/10;
   let ph=0;const PH=[];for(let i=0;i<N;i++){ph+=TAU*step/(1+tw(i*step)*.34);PH.push(ph)}
   /* a hair longer at both ends, so no seam shows between two pieces */
   const lap=(i,j)=>{const l=Math.hypot(P[i][0]-P[j][0],P[i][1]-P[j][1])||1;P[i]=[P[i][0]+(P[i][0]-P[j][0])/l*1.2,P[i][1]+(P[i][1]-P[j][1])/l*1.2]};lap(0,1);lap(N-1,N-2);
-  const w0=r(0,TAU);return S.map((q,k)=>{const O=[],at=O.at_=[],own=drift(r,len,44+k*9),h=q.hair&&far1?r(20,q.hair):1e9;let next=h;
-   for(let i=0;i<N;i++){const s=i*step,e=end(i),a=q.a*(.42+.5*(open(s)+1)/2*1.5+bend[i]*.35),l=Math.max(0,far(s)-.15)*(q.loose||0)*far1,v=(a*Math.sin(PH[i]/q.l+(q.p||0)+w0)+own(s)*.28+l*(k%2?1:-1))*e+wob(s)*.8*e*Math.min(1,s/40,(len-s)/40),x=P[i][0]+nx[i]*v,y=P[i][1]+ny[i]*v;at.push(O.length);O.push([x,y]);
+  const w0=r(0,TAU);return S.map((q,k)=>{const O=[],own=drift(r,len,44+k*9),h=q.hair&&far1?r(20,q.hair):1e9;let next=h;
+   for(let i=0;i<N;i++){const s=i*step,e=end(i),a=q.a*(.42+.5*(open(s)+1)/2*1.5+bend[i]*.35),l=Math.max(0,far(s)-.15)*(q.loose||0)*far1,v=(a*Math.sin(PH[i]/q.l+(q.p||0)+w0)+own(s)*.28+l*(k%2?1:-1))*e+wob(s)*.8*e*Math.min(1,s/40,(len-s)/40),x=P[i][0]+nx[i]*v,y=P[i][1]+ny[i]*v;O.push([x,y]);
     /* a stray fibre: out along a small curve and back the same way, so the strand stays one line */
     if(s>next&&s<len-24&&i<N-2){next=s+r(q.hair*.6,q.hair*1.9);const g=r()<.5?1:-1,L=r(5,10),tx=ny[i],ty=-nx[i],b=r(.75,1.15),H=[1,2,3].map(j=>{const t=j/3;return[x+(tx*b*t+nx[i]*g*Math.pow(t,1.9)*.62)*L,y+(ty*b*t+ny[i]*g*Math.pow(t,1.9)*.62)*L]});O.push(...H,H[2],H[1],H[0],[x,y])}}
    return O})},spin=(d,r,far)=>strands(d,r,far).map(pen);
- /* the same strands in n lengths. All three are cut at the same places along the line, and each length begins exactly where the last one ended */
- const cuts=(d,r,far,most)=>{const T=strands(d,r,far),N=T[0].at_.length,n=Math.max(1,Math.min(most,Math.round(N/26))),m=(a,b)=>f1((a[0]+b[0])/2)+' '+f1((a[1]+b[1])/2);
-  return T.map(Q=>Array.from({length:n},(_,j)=>{const a=Q.at_[Math.round(j*(N-1)/n)],b=Q.at_[Math.round((j+1)*(N-1)/n)];let o='M'+(j?m(Q[a-1],Q[a]):f1(Q[0][0])+' '+f1(Q[0][1]));for(let i=j?a:1;i<b;i++)o+=`Q${f1(Q[i][0])} ${f1(Q[i][1])} ${m(Q[i],Q[i+1])}`;if(j==n-1)o+=`L${f1(Q[b][0])} ${f1(Q[b][1])}`;return o}))};
  const svg=(w,h,D)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" fill="none" stroke="#000">${D.map((d,i)=>`<path d="${d}" stroke-width="${S[i%3].w}" opacity="${[1,.78,.62][i%3]}"/>`).join('')}</svg>`,url=t=>`url("data:image/svg+xml,${encodeURIComponent(t)}")`;
  /* a bead is the same thread, wound over itself a few times where the line passes: no two alike */
  const bead=(r,R)=>{let o=`<circle r="${f1(R*.88)}"/>`;for(let k=0;k<6;k++){const u=-.84+1.68*k/5+r(-.05,.05),h=Math.sqrt(1-u*u*.94)*R*r(.95,1.03),s=R*r(.14,.26),X=u*R*.92;o+=`<path d="M${(X-s).toFixed(2)} ${(-h).toFixed(2)}Q${(X+R*r(.2,.34)).toFixed(2)} ${(-h*.1).toFixed(2)} ${(X+s*.7).toFixed(2)} ${h.toFixed(2)}" stroke-width="${([1.45,1.05,1.25][k%3]*R/5.6).toFixed(2)}" opacity="${[1,.72,.88][k%3]}"/>`}return o};
  /* the small cloths of it for what never moves along: a length for the briefing's bar and the menus, one that hangs, the stitches that bind the book, and three beads. Used as masks, so each takes the colour of its place */
  const tiles=r=>{const st=document.documentElement.style;st.setProperty('--yarn',url(svg(320,14,spin('M0 7L320 7',r,.7))));st.setProperty('--yarnv',url(svg(14,320,spin('M7 0L7 320',r,.7))));for(let i=0;i<3;i++)st.setProperty('--bd'+i,url(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 16 16" fill="none" stroke="#000" stroke-linecap="round"><g transform="rotate(${f1(r(-14,14))})">${bead(r,6.6).replace('<circle','<circle fill="#000" fill-opacity=".42" stroke="none"')}</g></svg>`));let y=0;const D=[];for(let i=0;i<5;i++){const h=r(15,20);D.push(...spin(`M${f1(5+r(-.6,.6))} ${f1(y)}L${f1(5+r(-.6,.6))} ${f1(y+h)}`,r,.3));y+=h+r(8.5,11)}st.setProperty('--sew',url(svg(10,Math.round(y),D)));st.setProperty('--sewh',Math.round(y)+'px')};
- return{spin,strands,cuts,flat,pen,tiles,bead}})();
+ return{spin,strands,flat,pen,tiles,bead}})();

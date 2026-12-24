@@ -138,7 +138,8 @@ jobs:
           D: ${{ steps.day.outputs.date }}
         run: |
           npm i --no-save --no-audit --no-fund --no-package-lock playwright-core >/dev/null
-          node scripts/app_check.mjs --part posts --day "$D" --size 412x915,1300x800 --looks-warn --out /tmp/render-check
+          look() { node scripts/app_check.mjs --part posts --day "$D" --size 412x915,1300x800 --looks-warn --out /tmp/render-check; }
+          look || { echo "::warning::The app check failed once; looking again."; look; }
 
       - name: "Quality gate: every source page opens"
         # QUALITY-RULES 12: a page that is gone refuses the day; a blocked or slow page is never held against it

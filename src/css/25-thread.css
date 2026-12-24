@@ -4,14 +4,10 @@
 #home{position:relative}.thr{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:clip}.tk{position:absolute;left:0;width:1px;height:1px;pointer-events:none}
 .tG,.tS{position:absolute;left:0;pointer-events:none;overflow:visible}.tS{top:0;z-index:3}
 :is(.thr,.tS) stop,.tK linearGradient stop{stop-color:color-mix(in oklab,var(--tc) 62%,#fff)}
-.thr svg,.tS svg,.tK svg{display:block;overflow:visible;fill:none;stroke-linejoin:round}@property --U{syntax:'<number>';inherits:true;initial-value:0}@property --V{syntax:'<number>';inherits:true;initial-value:0}
-.tl{--U:var(--u,0);--V:var(--v,0);stroke-dasharray:1 1.2;stroke-dashoffset:calc(1 - var(--U) - var(--V))}
+.thr svg,.tS svg,.tK svg{display:block;overflow:visible;fill:none;stroke-linejoin:round}.tl{stroke-dasharray:1 1.2;stroke-dashoffset:calc(1 - var(--u,0) - var(--v,0))}
 /* the whole line under its strands, too faint to see. Some graphics drivers, asked for a strand that has nothing yet in one tile of the
    screen, repeat there what they drew last in the tile before: a second head under the picture. This gives every tile a line of its own to repeat */
 .un{stroke:#888;stroke-width:1.5;stroke-opacity:.004}
-/* a long piece is cut into n lengths, one after another, and only the length in hand is painted again. Three whole strands on every
-   frame were more than some screens could finish in time, and then a piece of the thread showed twice */
-.ck{stroke-dashoffset:calc(1 - clamp(0,var(--U)*var(--n) - var(--j),1) - clamp(0,var(--V)*var(--n) - var(--j),1));opacity:calc(min(1,max(0,var(--U)*var(--n) - var(--j))*9999)*min(1,max(0,1 + var(--j) - var(--V)*var(--n))*9999))}
 .y0{stroke-width:1.5}.y1{stroke-width:1.25;stroke-opacity:.78}.y2{stroke-width:.85;stroke-opacity:.62}
 /* the loose end rides the line */
 .fr{stroke-linecap:round}.wt{position:absolute;left:0;top:0;stroke:color-mix(in oklab,var(--tc) 62%,#fff)}
@@ -28,7 +24,7 @@
 html:not(.wide) .end .stage{position:relative}html:not(.wide) .end .words{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 /* the day's cloth, hung from the string of beads (24-cloth.js) */
 .cloth{position:relative;perspective:700px}.cw{position:relative;transform-origin:50% 0;opacity:0;transition:opacity .7s}.hung .cw{opacity:1}.cq,.cv{display:block;position:absolute;left:0;width:100%}.cq{top:0;height:calc(var(--ch) + 32px)}.cv{top:12px;height:var(--ch)}.cs{position:absolute;left:0;top:12px;opacity:0}.cs svg{display:block;overflow:visible;stroke:#FFE2B4;fill:none}.on .cw{will-change:transform}
-@keyframes tu{from{--U:0;stroke-dashoffset:1}to{--U:1;stroke-dashoffset:0}}@keyframes tv{from{--V:0;stroke-dashoffset:0}to{--V:1;stroke-dashoffset:-1}}
+@keyframes tu{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes tv{from{stroke-dashoffset:0}to{stroke-dashoffset:-1}}
 @keyframes tu1{from{transform:translate3d(0,-100%,0)}to{transform:none}}@keyframes tu2{from{transform:translate3d(0,100%,0)}to{transform:none}}
 @keyframes tz3{from{opacity:0}to{opacity:1}}@keyframes tz{from{transform:scale(0)}60%{transform:scale(1.35)}to{transform:none}}
 @media(prefers-reduced-motion:no-preference){

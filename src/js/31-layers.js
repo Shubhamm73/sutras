@@ -4,8 +4,11 @@ const views=$('#views'),LAY=[];
 /* one curve for everything that opens, and a movement that starts only when its page has been drawn: whatever the building costs is
    over before the first frame of the movement, so nothing jumps at the start */
 const EASE='cubic-bezier(.22,.82,.24,1)',hold=a=>{a.pause();a.currentTime=0;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(a.playState=='paused')a.play()}))};
+/* Home is switched off for the keyboard and for screen readers while something lies over it. The browser then styles all of Home again, so it
+   waits until the page has come in (or gone): it used to be most of what a tap cost */
+let hT=0;const homeOff=()=>{clearTimeout(hT);const on=LAY.length>0,f=()=>{const w=LAY.length>0;if(home.inert!==w)home.inert=w};hT=setTimeout(()=>on&&self.requestIdleCallback?requestIdleCallback(f,{timeout:1200}):f(),on?560:270)};
 function layer(cls,html,o={}){const e=el('layer '+cls,null,'section');e.setAttribute('role','dialog');e.tabIndex=-1;if(o.label)e.setAttribute('aria-label',o.label);const s=el('scr');if(typeof html=='string')s.innerHTML=html;else if(html)s.append(html);e.append(s);e._s=s;e._x=o;views.append(e);
- const L={e,close:o.close,tab:o.tab,back:document.activeElement};LAY.push(L);if(!o.quiet)history.pushState({l:LAY.length},'');document.documentElement.classList.add('over');home.inert=true;LAY.slice(0,-1).forEach(x=>x.e.inert=true);
+ const L={e,close:o.close,tab:o.tab,back:document.activeElement};LAY.push(L);if(!o.quiet)history.pushState({l:LAY.length},'');document.documentElement.classList.add('over');homeOff();LAY.slice(0,-1).forEach(x=>x.e.inert=true);
  if(!RM.matches&&o.anim!==0){hold(e.animate([{transform:`translate3d(${o.wide?'0,28px':'100%,0'},0)`,opacity:o.wide?0:1},{transform:'none',opacity:1}],{duration:340,easing:EASE,fill:'backwards'}));if(!o.wide)under(e,1)}
  swipe(e);e.focus({preventScroll:true});navPaint();return e}
 /* the page underneath dims and comes back */
@@ -13,7 +16,7 @@ const under=(e,on)=>{let d=e.previousElementSibling;if(!d||!d.classList.contains
 function drop(L,fast){if(L.tab){pageOff(L,fast);return}if(L.e._x.step){L.e._x.step.close(fast,()=>L.back);return}const e=L.e,d=e.previousElementSibling&&e.previousElementSibling.classList.contains('dim')?e.previousElementSibling:null,fin=()=>{e.remove();if(d)d.remove()};if(L.close)try{L.close()}catch(x){}
  e.classList.add('go');if(fast||RM.matches){fin()}else{const x=+e.dataset.x||0;const a=e.animate([{transform:e._x.wide?'none':`translate3d(${x}px,0,0)`,opacity:1},{transform:e._x.wide?'translate3d(0,28px,0)':'translate3d(100%,0,0)',opacity:e._x.wide?0:1}],{duration:260,easing:'cubic-bezier(.3,.6,.3,1)',fill:'both'});if(d)d.animate([{opacity:.6*(1-x/innerWidth)},{opacity:0}],{duration:240,fill:'both'});a.onfinish=a.oncancel=fin;setTimeout(fin,400)}
  try{L.back&&L.back.isConnected&&L.back.focus({preventScroll:true})}catch(x){}}
-function popTo(n,fast){while(LAY.length>n)drop(LAY.pop(),fast);LAY.forEach((x,i)=>x.e.inert=i<LAY.length-1);home.inert=LAY.length>0;document.documentElement.classList.toggle('over',LAY.length>0);navPaint()}
+function popTo(n,fast){while(LAY.length>n)drop(LAY.pop(),fast);LAY.forEach((x,i)=>x.e.inert=i<LAY.length-1);homeOff();document.documentElement.classList.toggle('over',LAY.length>0);navPaint()}
 const back=()=>{if(sheetOn()||LAY.length)history.back()};
 addEventListener('popstate',e=>{if(sheetOn())sheetClose();const n=e.state&&e.state.l||0;if(n<LAY.length)popTo(n,e.hasUAVisualTransition||SWIPED);SWIPED=false});
 addEventListener('keydown',e=>{if(e.key=='Escape')back()});
@@ -38,7 +41,7 @@ const still=(e,f)=>{e.classList.add('now');f();e.offsetWidth;e.classList.remove(
 const pdim=el('pdim');views.before(pdim);
 function pageOn(k,fast){const e=pageOf(k),L=LAY.find(x=>x.tab),was=L&&L.e;if(was===e)return e;if(e._need)e._need();const f=()=>e.classList.add('at');
  if(!L){LAY.unshift({e,tab:k,back:document.activeElement});history.pushState({l:LAY.length},'')}else{L.e=e;L.tab=k;was.inert=true}
- document.documentElement.classList.add('over');home.inert=true;e.inert=false;pdim.classList.add('on');
+ document.documentElement.classList.add('over');homeOff();e.inert=false;pdim.classList.add('on');
  if(fast||RM.matches){still(e,f);if(was)still(was,()=>was.classList.remove('at'))}
  /* the page on the left of the two lies under: going right the new one slides over, going left the old one slides away */
  else if(was&&PG.indexOf(k)<PG.indexOf(was.dataset.pg)){still(e,f);was.classList.remove('at')}else{f();if(was)setTimeout(()=>{if(!LAY.some(x=>x.e===was))still(was,()=>was.classList.remove('at'))},420)}

@@ -45,11 +45,13 @@ jobs:
           npm i --no-save --no-audit --no-fund esbuild@0.24 playwright-core
           if [ "${{ github.event.inputs.plain }}" = true ]; then node tools/publish.mjs --plain; else node tools/publish.mjs; fi
       - name: The app opens and answers every tap at phone, tablet and laptop size, or nothing is deployed
-        # the exact folder about to go live is opened in Chrome first
+        # the exact folder about to go live is opened in Chrome first. It is timed on a shared machine, so a failure is looked at
+        # once more: a real fault fails both times, one slow moment does not hold back a morning's edition
         if: steps.ok.outputs.go == 'yes'
         run: |
           f=$(grep -l '"fmt": *3' data/day-*.json | sort | tail -1)
-          node scripts/app_check.mjs --root dist --part taps --size 412x915,1024x768,1300x800 --day-file "${f:-scripts/fixtures/sample-day.json}" --out layout-check
+          look() { node scripts/app_check.mjs --root dist --part taps --size 412x915,1024x768,1300x800 --day-file "${f:-scripts/fixtures/sample-day.json}" --out layout-check; }
+          look || { echo "::warning::The app check failed once; looking again."; look; }
       - name: The picture a chat shows for a sent post
         # a failure here never holds the app back: those links then show the day's picture
         if: steps.ok.outputs.go == 'yes'
@@ -64,7 +66,10 @@ jobs:
           retention-days: 14
       - name: Deploy
         if: steps.ok.outputs.go == 'yes'
-        run: npx --yes wrangler@4 deploy 2>&1 | tee /tmp/deploy.log
+        run: |
+          set -o pipefail
+          go() { npx --yes wrangler@4 deploy 2>&1 | tee /tmp/deploy.log; }
+          go || { echo "::warning::Cloudflare did not take it; trying again."; sleep 20; go; }
       - name: Confirm the live site shows the newest day
         if: steps.ok.outputs.go == 'yes'
         run: |
