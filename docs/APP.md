@@ -3,7 +3,7 @@
 For anyone changing the app (AGENTS.md first). One page, no framework. The code is in src/ and `node tools/build.mjs` joins it into index.html, files in name order. Commit both. Visitors get dist/, made by `node tools/publish.mjs`: only the files named in FILES and FOLDERS there, minified. A new file the app fetches must be under one of those folders, or the live site answers 404.
 
 ## What the app does
-Home opens on the word सूत्र, a thread, and the first post, told in full. It is one scroll of fifteen posts (twelve for a day made before 25 December 2026), then an ending. Nothing else stands on it. One line of light runs through the whole page: out of the word, over each thing, down beside the words, and to a knot at the end with a bead for each post. Every post has the same movement: the ordinary thing on top, and the scroll opens it to its underside. A tap opens the fuller story; Back, Escape or a swipe to the right returns to the same place. Only Keep and Send show. Press and hold gives a note and Not for me.
+Home opens on the word सूत्र, a thread, and the first post, told in full. It is one scroll of fifteen posts (twelve for a day made before 25 December 2026), then an ending. Nothing else stands on it. One sewn thread runs through the whole page: out of the word, over each thing, down beside the words, and to a knot at the end with a bead for each post. It is thread and never light: no glow on it, on the beads or on any gold line of the menus, the book, Settings and the briefing. Every post has the same movement: the ordinary thing on top, and the scroll opens it to its underside. A tap opens the fuller story; Back, Escape or a swipe to the right returns to the same place. Only Keep and Send show. Press and hold gives a note and Not for me.
 
 ## src/js
 | file | what |
@@ -17,7 +17,8 @@ Home opens on the word सूत्र, a thread, and the first post, told in fu
 | 20-data | norm3 reads a format 3 day; norm2 turns older days, library cards and saved copies into the same shape. byId finds any post. Also: today's file, yesterday's when it is missing, the reserve |
 | 21-memory | what the phone remembers (below) |
 | 22-choose | the reader's fifteen of the day's twenty, never two of a kind side by side |
-| 23-thread | the thread: the figure between two posts (from the post it leads to, never twice in a day), the outline in each scene (art/lines.json), the knot. It measures the page once, then the browser's scroll draws it |
+| 22-yarn | turns any calm line into three strands that part and meet, winds a bead from the same strands, and makes the small pieces (--yarn, --yarnv, --sew, --bd0 to 2) that every gold line and dot in the app is cut from. Use those for a new one |
+| 23-thread | the thread: the figure between two posts (from the post it leads to, never twice in a day), the outline in each scene (art/lines.json), the knot. It measures the page once, then the browser's scroll draws it. One loose end (sway) rides whichever piece is being drawn and swings on a small spring |
 | 30-home | the page, what is drawn and dropped as you scroll, seen and read, a kept line coming back |
 | 31-layers | everything that opens over Home, Back and swipe, the sheet from below. Explore and your book are pages that wait beside Home, already drawn (page, pageOn, pageOff): a menu tap or a finger only moves them. Every opening uses EASE, and starts once its page is drawn (hold) |
 | 32-story | the fuller story, a word explained, the quiz, notes, Not for me |
