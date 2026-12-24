@@ -285,7 +285,7 @@ def _has_line(line, tx):
 def science_faults(p):
     """how sure we may sound"""
     out, t = [], text_of(p)
-    m = re.search(r'\b(stud(?:y|ies)|science|research(?:ers)?|psychology|psychologists|scientists) (?:has |have )?(?:shows?|showed|shown|proves?|proved|proven|says?|confirms?|confirmed)\b', t, re.I)
+    m = re.search(r'(?<!the )(?<!those )(?<!these )(?<!two )\b(stud(?:y|ies)|science|research(?:ers)?|psychology|psychologists|scientists) (?:has |have )?(?:shows?|showed|shown|proves?|proved|proven|says?|confirms?|confirmed)\b', t, re.I)
     if m:
         out.append(f'“{m.group(0)}” hides who found it. Say who, and how many people or where, or say “one small study”')
     m = re.search(r'\b(proves|proven|proved) that\b', t, re.I)
@@ -473,8 +473,8 @@ def day_faults(d, live=False):
                 out.append(f'{a.get("key")} and {b.get("key")} are the same idea')
     ways = [str((p.get('scene') or {}).get('how')) for p in P if isinstance(p.get('scene'), dict) and p['scene'].get('how')]
     for w in set(ways) - {'still'}:
-        if ways.count(w) > 4:
-            out.append(f'{ways.count(w)} scenes open the same way ({w}); 3 is plenty in a day')
+        if ways.count(w) > 3:
+            out.append(f'{ways.count(w)} scenes open the same way ({w}); 3 at most in a day')
     ph = [p for p in P if p.get('sub') in ('news', 'cricket')]
     if not live and ph and sum(bool(p.get('ph')) for p in ph) < len(ph) / 2:
         out.append('fewer than half of the news and cricket posts have a real photo; look again on Wikimedia Commons for the place, the person or the thing itself')
@@ -629,6 +629,8 @@ def live_faults(d, fetch=None):
         if f:
             by[p.get('key')] = f
     ok = sum(1 for s, _ in res.values() if s == 'ok')
+    if ok < len(urls) * .6:
+        print('  This machine can’t open most of the pages, so a PASS here says nothing about them. Compare every proof with its page by hand; the publishing run opens them all again.')
     return by, f'{len(urls)} pages: {ok} opened, {sum(1 for s, _ in res.values() if s == "unknown")} could not be read from here; {seen} of {checked} proofs found word for word'
 
 
@@ -694,10 +696,15 @@ def brief(day=None):
         g.setdefault({'poem': 'poems'}.get(e.get('tp'), e.get('tp') or 'more'), []).append((e.get('i') or e.get('t') or e.get('k')).split(':')[0])
     for k in sorted(g):
         print(f'  {k}: ' + '; '.join(dict.fromkeys(g[k])))
-    print('\nTOPS of the last 3 days, so today sounds different:')
-    for d in past_days3(ds)[-3:]:
-        for p in posts_of(d):
-            print(f'  {d["date"]} {p.get("top")}')
+    if ctx['works']:
+        print('\nBOOKS AND PEOPLE that had their post (a work once ever, a person once in 30 days):')
+        print('  ' + '; '.join(sorted(f'{w} ({d})' for w, d in ctx['works'].items())))
+        print('  people: ' + '; '.join(sorted(f'{a} ({d})' for a, d in ctx['authors'].items() if d > ctx['month'])))
+    tops = [(d['date'], p.get('top')) for d in past_days3(ds)[-3:] for p in posts_of(d)]
+    if tops:
+        print('\nTOPS of the last 3 days, so today sounds different:')
+        for x, t in tops:
+            print(f'  {x} {t}')
     return 0
 
 

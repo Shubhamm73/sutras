@@ -28,7 +28,7 @@ One JSON file: UTF-8, plain text only, curly quotes “ ” ’, no HTML, no * o
 | more | a list of 2 to 5 paragraphs, about 90 to 180 words together. One may be a question the reader taps: {"q": "...", "a": "..."}, never on grim or shayari. At most two hard words, explained like this: {fiscal deficit\|What the government spends beyond what it earns.} |
 | say | ["the ordinary side", "the turn and the line"], spoken, about 40 words together |
 | s | 1 to 4 pages you opened: ["Publisher", "https://the exact page"]. News: two different sites |
-| proof | [[1, "the page's own words"], ...] where 1 means the first page in s. Copy exactly, 3 to 60 words. Enough of them to carry the turn, and every figure on the face must be in one (or be a year in the page's address) |
+| proof | [[1, "the page's own words"], ...] where 1 means the first page in s. Copy exactly, 3 to 60 words. Enough of them to carry the turn, and every figure on the face must be in one (or be a year in the page's address). Write an everyday number in words: "a one-rupee coin", "at thirty-six" |
 | scene | how the post opens: docs/SCENES.md |
 | ph | a real photo, for news and cricket whenever a free one exists |
 | after, new | only when a story continues: the earlier post's key, and one short line on what changed |
@@ -53,4 +53,4 @@ https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=
 ```json
 {"u": "thumburl, its 960px size, nothing after the ?", "w": 960, "h": 640, "by": "Artist, plain name", "lic": "CC BY-SA 4.0", "pg": "descriptionurl", "alt": "what the photo shows, 20 to 160 characters"}
 ```
-Allowed: CC0, Public domain, CC BY, CC BY-SA, OGL 3; also Unsplash, Pexels and NASA images. Nothing hurt or dead, no maps, charts or scans, no photo we've used before. If the photo is of another day, `alt` says the year. No honest photo? Leave ph out, and a drawn scene opens the post.
+The address may be on upload.wikimedia.org or thumb.wikimedia.org. Allowed: CC0, Public domain, CC BY, CC BY-SA, OGL 3; also Unsplash, Pexels and NASA images. Nothing hurt or dead, no maps, charts or scans, no photo we've used before. Not allowed: India's government licence (GODL). If the photo is of another day, `alt` says the year. No honest photo? Leave ph out, and a drawn scene opens the post.
