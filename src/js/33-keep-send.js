@@ -1,8 +1,7 @@
 /* ---------- the two things a reader can do: Keep and Send ---------- */
 function keepTap(p,b){const on=!kept(p.id);keepSet(p,on);buzz(on?[8,30,14]:6);
  $$('[data-id]').forEach(h=>{if(h._p&&h._p.id==p.id)$$('[data-keep]',h).forEach(k=>{k.classList.toggle('on',on);k.setAttribute('aria-pressed',on);$('span',k).textContent=on?'Kept':'Keep'})});
- if(on&&!RM.matches){$('.ic',b).animate([{transform:'scale(.7)'},{transform:'scale(1.25)',offset:.45},{transform:'none'}],{duration:340,easing:'ease-out'});const l=$('.line',b.closest('[data-id]'));if(l){l.classList.remove('lit');void l.offsetWidth;l.classList.add('lit')}}
- if(on&&!ls.get('dr_kept1',0)){ls.set('dr_kept1',1);toast('Kept in your book.')}}
+ if(on&&!RM.matches){$('.ic',b).animate([{transform:'scale(.7)'},{transform:'scale(1.25)',offset:.45},{transform:'none'}],{duration:340,easing:'ease-out'});const l=$('.line',b.closest('[data-id]'));if(l){l.classList.remove('lit');void l.offsetWidth;l.classList.add('lit')}}}
 /* the card: the ordinary side small, the line that stays large, on the opened picture. A grim post sends its first words and its source, nothing more */
 const wrap=(x,t,w)=>{const o=[];let l='';for(const q of t.split(/\s+/)){const n=l?l+' '+q:q;if(x.measureText(n).width>w&&l){o.push(l);l=q}else l=n}if(l)o.push(l);return o};
 async function flatScene(st,x,X,Y,W){/* draws an opened scene from its layers; each stands where its last keyframe leaves it */
@@ -19,8 +18,8 @@ async function cardFor(p){const W=1080,H=1350,c=document.createElement('canvas')
  x.textBaseline='alphabetic';x.fillStyle=ink;const small=(t,y,f)=>{x.font=f;const L=wrap(x,t,W-160);L.forEach((l,i)=>x.fillText(l,80,y+i*parseInt(f.match(/\d+/g).find(n=>+n>20))*1.36));return L.length};
  if(p.verse&&!grim){x.fillStyle=bg;x.globalAlpha=.0;x.globalAlpha=1;let y=96+T-60;const dv=/[\u0900-\u097f]/.test(p.verse.lines[0]),L=p.verse.lines;let s=L.length>2?50:58;const f=()=>`400 ${s}px ${dv?dev:serif}`;x.font=f();while(s>30&&L.some(l=>x.measureText(l).width>W-160)){s-=2;x.font=f()}x.fillStyle=ink;L.forEach((l,i)=>x.fillText(l,80,y+i*s*1.6));y+=L.length*s*1.6;x.fillStyle=mut;x.font=`400 32px DI,Inter,sans-serif`;x.fillText(p.verse.by.split(/[,(]/)[0],80,y+6)}
  else if(grim){x.fillStyle=ink;const n=small(p.top,96+T-40,`400 50px ${serif}`);x.fillStyle=mut;x.font='400 30px DI,Inter,sans-serif';if(p.s[0])x.fillText(p.s[0][0],80,96+T-40+n*68+14)}
- else{x.fillStyle=mut;x.font=`400 34px DI,Inter,sans-serif`;let L=wrap(x,p.top,W-160).slice(0,3);let s=p.line.length>80?56:p.line.length>52?62:70,B;for(;s>40;s-=2){x.font=`400 ${s}px ${serif}`;B=wrap(x,p.line||p.top,W-150);if(B.length*s*1.26+L.length*46<330)break}
-  let y=H-150-(B.length-1)*s*1.26;x.fillStyle=ink;B.forEach((l,i)=>x.fillText(l,80,y+i*s*1.26));y-=s+20+(L.length-1)*46;x.fillStyle=mut;x.font=`400 34px DI,Inter,sans-serif`;L.forEach((l,i)=>x.fillText(l,80,y+i*46))}
+ else{x.fillStyle=mut;x.font=`400 34px DI,Inter,sans-serif`;x.font=`400 42px DI,Inter,sans-serif`;let L=wrap(x,p.top,W-160).slice(0,3);let s=p.line.length>80?56:p.line.length>52?62:70,B;for(;s>40;s-=2){x.font=`400 ${s}px ${serif}`;B=wrap(x,p.line||p.top,W-150);if(B.length*s*1.26+L.length*56<370)break}
+  let y=H-150-(B.length-1)*s*1.26;x.fillStyle=ink;B.forEach((l,i)=>x.fillText(l,80,y+i*s*1.26));y-=s+24+(L.length-1)*56;x.fillStyle=lt?'#4A443B':'#CFC8BC';x.font=`400 42px DI,Inter,sans-serif`;L.forEach((l,i)=>x.fillText(l,80,y+i*56))}
  x.fillStyle=mut;x.font='500 30px DI,Inter,sans-serif';x.fillText('Sutras',80,H-62);x.textAlign='right';x.font='400 30px DI,Inter,sans-serif';x.fillText(location.host.replace(/^www\./,''),W-80,H-62);
  return new Promise(ok=>c.toBlob(ok,'image/jpeg',.9))}
 /* the picture a chat shows for a sent link: the ordinary side only, wide (tools/share_pictures.mjs draws these when the app is published) */

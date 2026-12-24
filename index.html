@@ -58,7 +58,7 @@ a{color:var(--sf);text-decoration:none}img{display:block;-webkit-user-drag:none}
 .stage{position:sticky;top:0;z-index:2;height:var(--sh);background:var(--bg);container-type:normal}
 .stage::after{content:'';position:absolute;left:0;right:0;top:100%;height:26px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
 .box{width:var(--sw);height:var(--sh);margin:0 auto;container-type:inline-size;contain:strict}
-.st{--k:calc(100cqw/412);position:relative;width:100%;height:100%;overflow:clip;isolation:isolate;pointer-events:none;-webkit-mask:linear-gradient(#0000,#000 9%,#000 90%,#0000);mask:linear-gradient(#0000,#000 9%,#000 90%,#0000)}
+.st{--k:calc(100cqw/412);position:relative;width:100%;height:100%;overflow:clip;isolation:isolate;pointer-events:none;-webkit-mask:linear-gradient(#0000 .8%,#000 9%,#000 90%,#0000 99.2%);mask:linear-gradient(#0000 .8%,#000 9%,#000 90%,#0000 99.2%)}
 .sl{position:absolute;display:block}.b{will-change:opacity}.rf{opacity:.8}
 .st *{animation-duration:1s;animation-fill-mode:both;animation-timing-function:linear}
 .ln{left:6%;right:6%;top:60%;height:2px;margin-top:-1px;border-radius:2px;background:linear-gradient(90deg,#0000,color-mix(in oklab,var(--c2) 60%,#fff) 30% 70%,#0000);box-shadow:0 0 14px 1px var(--c2);opacity:0;animation-name:ln}
@@ -107,16 +107,17 @@ a{color:var(--sf);text-decoration:none}img{display:block;-webkit-user-drag:none}
 /* the reflection that isn't the same thing */
 .hint{opacity:.42}
 
-/* a real photo: the light closes in on what everyone missed, or it lifts and the other thing stands under it */
+/* a real photo: the light closes in on what everyone missed, or it melts into the light and the other thing rises in front of it */
 .ph{inset:0;overflow:hidden;animation-name:ph;transform-origin:var(--fx) var(--fy)}.ph img{width:100%;height:100%;object-fit:cover;display:block}@keyframes ph{0%{transform:scale(1.02)}100%{transform:scale(1.42)}}
 .hush{inset:-2px;background:radial-gradient(38% 34% at 50% 46%,#0000 40%,#000000d9 100%);animation-name:in}
 .m-grim .ph{animation-name:phg}@keyframes phg{0%{transform:none}100%{transform:scale(1.04)}}.m-grim .hush{animation-name:none;opacity:0}.w-look .hush{animation-name:hu}@keyframes hu{0%,30%{opacity:0}100%{opacity:1}}
-.w-lift .ph{transform-origin:50% 0;border-radius:calc(6*var(--k));animation-name:pl}@keyframes pl{0%,12%{transform:none}90%,100%{transform:translateY(6%) scale(.62)}}.w-lift .ph img{-webkit-mask:linear-gradient(#0000,#000 9%,#000 92%,#0000);mask:linear-gradient(#0000,#000 9%,#000 92%,#0000)}
-.w-lift .hush{display:none}.w-lift .B,.w-lift .rf{animation-name:lfb}@keyframes lfb{0%,30%{opacity:0;transform:translateY(24%)}88%,100%{opacity:1;transform:none}}.w-lift .ln{top:66%}.w-lift .ph{height:92%}
+.w-lift .ph{animation-name:pl,pf}@keyframes pl{0%,8%{transform:none}90%,100%{transform:translateY(-10%) scale(1.03)}}@keyframes pf{0%,14%{opacity:1}64%,100%{opacity:0}}
+.w-lift .ph2{animation-name:pl;-webkit-mask:linear-gradient(#000 38%,#0000 74%);mask:linear-gradient(#000 38%,#0000 74%)}
+.w-lift .hush{display:none}.w-lift .b2{animation-name:lg}@keyframes lg{0%,6%{opacity:0}40%,100%{opacity:1}}.w-lift .B{animation-name:lfb}@keyframes lfb{0%,18%{opacity:0;transform:translateY(34%)}52%{opacity:1}90%,100%{opacity:1;transform:none}}
 
 /* ---- tied to the scroll: the turn begins as the words of the underside come into sight, and is complete when they are where the eye reads ---- */
 .sda .post{timeline-scope:--t}.sda .mk{view-timeline:--t block}
-@media(prefers-reduced-motion:no-preference){.sda .post .st *{animation-timeline:--t;animation-duration:auto;animation-range:cover max(10svh,calc(72svh - var(--sh) - 64px)) cover calc(100svh - var(--sh) - 76px)}}
+@media(prefers-reduced-motion:no-preference){.sda .post .st *{animation-timeline:--t;animation-duration:auto;animation-range:cover calc(100svh - var(--sh) - var(--gap) - 84px) cover calc(100svh - var(--sh) - 22px)}}
 .nosda .post .st *{animation-play-state:paused;animation-delay:calc(var(--p,0)*-1s)}
 @media(prefers-reduced-motion:reduce){.post .st *{animation-play-state:paused;animation-delay:calc(var(--p,0)*-1s);transition:none}.post .st{transition:opacity .2s}}
 /* already open: in the fuller story, on Sunday, in the card we send */
@@ -130,7 +131,8 @@ a{color:var(--sf);text-decoration:none}img{display:block;-webkit-user-drag:none}
 .top{font:400 var(--t4)/1.34 var(--serif);letter-spacing:-.012em;color:var(--ink);padding:18px var(--side) 0;text-wrap:pretty;overflow-wrap:break-word}.top.b{font-size:var(--t5);line-height:1.26;letter-spacing:-.018em;text-wrap:balance}
 .post>.top{min-height:calc(var(--t5)*3.1);display:flex;align-items:flex-end;padding-bottom:4px}
 .words{position:relative;padding:0 var(--side);max-width:620px;margin:0 auto}
-.mk{display:block;height:1px;margin-top:28svh}.vs .mk{margin-top:18svh}
+/* --gap: from the picture to the turn. Small enough that the first words stand on the first screen, and that no thumb stops in an empty stretch */
+:root{--gap:11svh}.mk{display:block;height:1px;margin-top:var(--gap)}.vs .mk{margin-top:9svh}
 .turn p{font-size:var(--t3);line-height:1.52}.turn p+p{margin-top:.72em}
 .words .line,.txt .line,.ret .line,.sk .line{font:400 var(--t4)/1.4 var(--serif);letter-spacing:-.012em;color:color-mix(in oklab,var(--c2) 46%,var(--ink));margin-top:1.05em;text-wrap:balance}.line.b{font-size:var(--t5);line-height:1.3;letter-spacing:-.018em}
 .lit{animation:lit 1.1s ease-out}@keyframes lit{0%{opacity:.35}35%{opacity:1;filter:brightness(1.35)}100%{opacity:1}}
@@ -187,16 +189,16 @@ table{width:100%;border-collapse:collapse;margin-top:.7em;font-size:var(--t2);fo
 .sr.three button{white-space:nowrap}
 /* ===== tablet: one calm column, larger. Laptop and wide tablet: the picture stands on the left and the words pass on the right ===== */
 @media(min-width:700px){:root{--side:24px;--sw:min(620px,calc(var(--vh)*.58))}.post>.top,.sun .top,.day,.sun p,.dh,.end>.top{max-width:668px;margin-left:auto;margin-right:auto;width:100%}.words{max-width:668px}.ret,.sk .line,.sk .since,.none>*{max-width:668px;margin-left:auto;margin-right:auto}.lh,.find,.subs,.lib,.mkw,.keeps,.bx,.empty,.res,.hs{max-width:720px;margin-left:auto;margin-right:auto}.find{width:calc(100% - 48px)}.sbx{bottom:24px;border-radius:24px}}
-.wide{--side:0px;--navw:84px;--sw:min(50vw - 60px,calc(var(--vh)*.86),660px);--t3:18px;--t4:24px;--t5:32px}.wide[data-tsz=s]{--t3:16.5px;--t4:22px;--t5:29px}.wide[data-tsz=l]{--t3:20px;--t4:26px;--t5:34px}.wide[data-tsz=x]{--t3:22px;--t4:29px;--t5:37px}
+.wide{--side:0px;--navw:84px;--sw:min(56vw - 48px,calc(var(--vh)*1.04),900px);--t3:clamp(18px,1.55vw,21px);--t4:clamp(25px,2.35vw,32px);--t5:clamp(31px,3vw,42px)}.wide[data-tsz=s]{--t3:17px;--t4:24px;--t5:31px}.wide[data-tsz=l]{--t3:22px;--t4:31px;--t5:40px}.wide[data-tsz=x]{--t3:24.5px;--t4:34px;--t5:44px}
 .wide #home,.wide .scr{padding-left:var(--navw)}.wide #home{padding-top:0}
 .wide #nav{left:0;right:auto;top:0;bottom:0;width:var(--navw);height:auto;padding:0;display:flex;flex-direction:column;justify-content:center;gap:14px;background:none;transform:none!important;visibility:visible!important}.wide #nav.gone{z-index:20}.wide #nav button{height:56px;width:100%}
-.wide .post{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:56px;max-width:1240px;margin:0 auto;padding:0 40px 0 0;min-height:150svh}
-.wide .post>.top{grid-column:2;grid-row:1;display:block;padding:30svh 0 0;min-height:0;max-width:520px;margin:0}.wide .post>.stage{grid-column:1;grid-row:1/3;top:calc((100svh - var(--sh))/2);margin-top:calc((100svh - var(--sh))/2);align-self:start}.wide .stage::after{display:none}
-.wide .post>.words{grid-column:2;grid-row:2;padding:0 0 30svh;margin:0;max-width:520px}.wide .mk{margin-top:34svh}.wide .vs .mk{margin-top:26svh}
-.wide.sda .post .st *{animation-range:cover 37svh cover 66svh}
-.wide .hd{position:absolute;left:0;right:0;top:20px}.wide .day{max-width:1240px;margin:0 auto;padding:0 0 0 calc(50% + 28px)}
+.wide .post{display:grid;grid-template-columns:var(--sw) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:44px;max-width:1460px;margin:0 auto;padding:0 40px 0 0;min-height:118svh}
+.wide .post>.top{grid-column:2;grid-row:1;display:block;padding:22svh 0 0;min-height:0;max-width:580px;margin:0}.wide .post>.stage{grid-column:1;grid-row:1/3;top:calc((100svh - var(--sh))/2);margin-top:calc((100svh - var(--sh))/2);align-self:start}.wide .stage::after{display:none}
+.wide .post>.words{grid-column:2;grid-row:2;padding:0 0 12svh;margin:0;max-width:580px}.wide .mk{margin-top:19svh}.wide .vs .mk{margin-top:12svh}
+.wide.sda .post .st *{animation-range:cover 47svh cover 72svh}
+.wide .hd{position:absolute;left:0;right:0;top:20px}.wide .day{max-width:1460px;margin:0 auto;padding:0 0 0 calc(var(--sw) + 44px)}
 .wide .ret{max-width:760px;margin:0 auto;padding:14svh 0 20svh}.wide .sun{max-width:760px;margin:0 auto;padding-top:22svh}.wide .sk{max-width:760px;margin:0 auto}.wide .sun .top,.wide .sun p{padding-left:0;padding-right:0}.wide .end{min-height:110svh}
-.wide .story{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;padding-right:40px}.wide .story .stage{position:sticky;top:calc((100svh - var(--sh))/2);align-self:start;margin-top:calc((100svh - var(--sh))/2)}.wide .txt{padding:16svh 0;max-width:560px;margin:0}.wide .bk{left:calc(var(--navw) + 8px);top:18px}
+.wide .story{max-width:1460px;margin:0 auto;display:grid;grid-template-columns:var(--sw) minmax(0,1fr);column-gap:44px;padding-right:40px}.wide .story .stage{position:sticky;top:calc((100svh - var(--sh))/2);align-self:start;margin-top:calc((100svh - var(--sh))/2)}.wide .txt{padding:16svh 0;max-width:600px;margin:0}.wide .bk{left:calc(var(--navw) + 8px);top:18px}
 .wide .older .lh{max-width:1240px;margin:0 auto;padding:26px 0 0 60px}.wide .dh{max-width:1240px;margin:0 auto;padding:30px 0 0}.wide .tab .lh{padding-top:40px}.wide .set,.wide .row,.wide .nt,.wide .kl,.wide .subs button,.wide .lib h2,.wide .mk0 h2,.wide .bx h2,.wide .keeps h2{padding-left:0;padding-right:0}.wide .mk0 table,.wide .mk0 .by{width:100%;margin-left:0}.wide .find{width:100%;margin-left:auto;margin-right:auto}.wide .setv .sets,.wide .hs,.wide .qs{padding-top:10px}
 .wide #player{left:var(--navw);right:0;height:72px;padding:0 24px 8px;max-width:900px;margin:0 auto}.wide #nav.off~#player.up{transform:none}.wide #toast{bottom:28px}.wide.pl #toast{bottom:84px}.wide .sbx{--side:26px}
 @media(hover:hover){.acts button:hover,.row:hover b,.nt:hover b,.subs button:hover,#nav button:hover,.cg:hover{opacity:.78}.post:hover .top{opacity:1}}
@@ -409,8 +411,8 @@ async function mk(sp){seedn=(sp.seed%2147483646||1)+1;for(let i=0;i<4;i++)rnd();
   const sheet=(from,to,t)=>{const s=D(),c=cv(SW*s,SH*s),x=c.getContext('2d');for(let i=from;i<to;i++)x.drawImage(t.c,(x0+(i%cols)*cw+(cw-t.w)/2)*s,(y0+(i/cols|0)*ch+(ch-t.h))*s,t.w*s,t.h*s);return c};
   const on=put(sheet(0,n,l),'on',0,0,SW,SH);const wp=el('sl wp',el('wi',on));wp.css='inset:0';
   st.append(await bg('b b1',1.5,hx,'space'),gl('b b2',SW/2,170,110,1.6,1.1,.7),put(sheet(0,N,d),'off',0,0,SW,SH),wp)}
- else if(how=='lift'){const b=await T(sp.b,250,148,'dark',h2);/* the photo itself is put on top by 11-scene.js */
-  st.append(gl('b b2',SW/2,250,84,1.6,1.05,1.9,h2),stand(b,'th B',SW/2,LINE+112),put(floor(b,40),'rf B',SW/2-b.w/2-10,LINE+110,b.w+20,Math.min(b.h,40)),ln())}
+ else if(how=='lift'){const b=await T(sp.b,330,186,'dark',h2);/* the photo itself is put on top by 11-scene.js */
+  st.append(gl('b b2',SW/2,262,128,1.9,1.05,2.1,h2),stand(b,'th B',SW/2,SH-30),put(floor(b,30),'rf B',SW/2-b.w/2-10,SH-32,b.w+20,Math.min(b.h,30)))}
  else{const a=await T(sp.a,300,190,'dark');st.append(await bg('b b1',.95),gl('b b2',SW/2,150,86,1.7,1.2,1.15),await far('fr'),stand(a,'th A',SW/2,LINE+2),put(floor(a,110),'rf A',SW/2-a.w/2-10,LINE,a.w+20,Math.min(a.h,110)))}
  return st}
 /* bitmaps out, in the order they are met */
@@ -432,7 +434,7 @@ const SCN=(()=>{let w=null,n=0;const wait=new Map();
 /* a scene the writer named, made safe; or one the app chooses from the words, the subject and the mood (12-pick.js) */
 const thingOK=n=>typeof n=='string'&&THINGS[n];
 function sceneOf(p){const s=isObj(p.scene)?p.scene:null,k=pickScene(p),L=n=>LIGHTS[n]?n:null;let o;
- if(p.ph){const g=p.mood=='grim';o={how:!g&&s&&thingOK(s.b)?'lift':'look',b:s&&s.b,light:L(s&&s.light)||k.light,light2:L(s&&s.light2)||k.light2,focus:!g&&s&&Array.isArray(s.focus)&&s.focus.every(x=>+x>=0&&+x<=100)?s.focus.map(Number):[50,42],u:p.ph.u,alt:p.ph.alt}}
+ if(p.ph){const g=p.mood=='grim';o={how:!g&&s&&thingOK(s.b)?'lift':'look',b:s&&s.b,light:L(s&&s.light)||k.light,light2:L(s&&s.light2)||k.light2,focus:!g&&s&&Array.isArray(s.focus)&&s.focus.every(x=>+x>=0&&+x<=100)?s.focus.map(Number):[50,p.ph.h>p.ph.w*1.05?22:42],u:p.ph.u,alt:p.ph.alt}}
  else if(p.mood=='grim')o={how:'still',a:s&&thingOK(s.a)?s.a:k.a,light:'grey',light2:'grey',place:s&&PLACES.includes(s.place)?s.place:'hills'};
  else if(s&&HOWS.includes(s.how)&&thingOK(s.a)&&(thingOK(s.b)||s.how=='counts'||s.how=='still'))o={how:s.how,a:s.a,b:s.b,n:Math.max(0,+s.n|0)||1,of:Math.min(20,Math.max(2,+s.of|0||10)),light:L(s.light)||k.light,light2:L(s.light2)||L(s.light)||k.light2,place:PLACES.includes(s.place)?s.place:'table'};
  else o={...k,...(s&&thingOK(s.a)?{a:s.a}:{}),...(s&&thingOK(s.b)?{b:s.b}:{}),light:L(s&&s.light)||k.light,light2:L(s&&s.light2)||k.light2};
@@ -446,11 +448,14 @@ const COL=(e,o)=>{e.style.setProperty('--c1',LIGHTS[o.light]||'#8E8B86');e.style
 async function fill(box,o){if(box._o===o&&(box._on||box._busy))return;box._o=o;box._busy=1;const mine=box._n=(box._n||0)+1;
  try{let st;
   if(o.u){st=o.how=='lift'?await SCN.draw(o):el('st w-look');const w=el('sl ph'),m=new Image;m.alt=o.alt||'';m.decoding='async';m.draggable=false;m.referrerPolicy='no-referrer';w.style.setProperty('--fx',o.focus[0]+'%');w.style.setProperty('--fy',o.focus[1]+'%');m.style.objectPosition=o.focus[0]+'% '+o.focus[1]+'%';w.append(m);
-   const ok=new Promise((y,n)=>{m.onload=y;m.onerror=n});m.src=o.u;st.append(w,el('sl hush'));
+   const ok=new Promise((y,n)=>{m.onload=y;m.onerror=n});m.src=o.u;
+   /* lift: the photo's upper half stays, its lower half melts into the light, and the writer's thing rises in front of it */
+   if(o.how=='lift'){const w2=w.cloneNode(true);w2.classList.add('ph2');st.firstElementChild.after(w2)}
+   st.append(w,el('sl hush'));
    const real=st,ro=o;
    try{await Promise.race([ok,new Promise((_,n)=>setTimeout(n,1500))]);if(m.decode)await m.decode()}catch(e){/* no photo, or a slow one: the scene the app would have drawn stands in. A late photo takes its place only while nobody is looking */
     ok.then(()=>m.decode?m.decode():0).then(()=>{const put=()=>{if(mine!==box._n||!box.isConnected)return;const r=box.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight){COL(box.closest('[data-id]')||box,ro);box.replaceChildren(real)}else setTimeout(put,900)};put()}).catch(()=>{});
-    o={...pickScene(box._p||{sub:'news',top:''}),seed:1};if(o.how=='inside'&&!INSIDE.has(o.a))o.how='opens';COL(box.closest('[data-id]')||box,o);st=await SCN.draw(o)}}
+    o={...pickScene(box._p||{sub:'news',top:''}),seed:1};if(thingOK(ro.b)){o.b=ro.b;o.light2=ro.light2;if(o.how=='counts'||o.how=='still')o.how='over'}if(o.how=='inside'&&!INSIDE.has(o.a))o.how='opens';COL(box.closest('[data-id]')||box,o);st=await SCN.draw(o)}}
   else st=await SCN.draw(o);
   if(mine!==box._n)return;box.replaceChildren(st);box._on=1;st.animate&&!RM.matches&&st.animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease-out'})}
  catch(e){if(mine===box._n){box.replaceChildren(el('st w-none'));box._on=1}}
@@ -640,7 +645,7 @@ const LIVE=new Set();
 const vis=new IntersectionObserver(E=>{for(const e of E)e.isIntersecting?LIVE.add(e.target):LIVE.delete(e.target);if(!SDA||RM.matches)step()},{rootMargin:'20% 0px 20% 0px'});
 function watch(a){near.observe(a);vis.observe(a);if(a._p){eye.observe(a);const f=$('.acts',a);if(f)foot.observe(f)}}
 /* browsers without scroll-tied styles: the same keyframes, stepped from where the post stands. With reduced motion: open or shut, nothing between */
-const WIDE=()=>document.documentElement.classList.contains('wide');let stT=0;const step=()=>{if(stT)return;stT=requestAnimationFrame(()=>{stT=0;const H=innerHeight,W=[];for(const a of LIVE){const m=$('.mk',a),s=$('.stage',a);if(!m||!s)continue;const y=m.getBoundingClientRect().top,sh=s.offsetHeight,w=WIDE(),y0=w?H*.63:H-Math.max(H*.1,H*.72-sh-64),y1=w?H*.34:Math.min(sh+90,H*.72);let p=(y0-y)/Math.max(60,y0-y1);p=p<0?0:p>1?1:p;if(RM.matches)p=p>.5?1:0;W.push([s,p])}for(const[s,p]of W)if(s._v!==p){s._v=p;s.style.setProperty('--p',p.toFixed(3))}})};
+const WIDE=()=>document.documentElement.classList.contains('wide');let stT=0;const step=()=>{if(stT)return;stT=requestAnimationFrame(()=>{stT=0;const H=innerHeight,W=[];for(const a of LIVE){const m=$('.mk',a),s=$('.stage',a);if(!m||!s)continue;const y=m.getBoundingClientRect().top,sh=s.offsetHeight,w=WIDE(),y0=w?H*.53:sh+H*.11+84,y1=w?H*.28:sh+22;let p=(y0-y)/Math.max(60,y0-y1);p=p<0?0:p>1?1:p;if(RM.matches)p=p>.5?1:0;W.push([s,p])}for(const[s,p]of W)if(s._v!==p){s._v=p;s.style.setProperty('--p',p.toFixed(3))}})};
 if(!SDA||RM.matches){addEventListener('scroll',step,{passive:true});addEventListener('resize',step,{passive:true})}
 RM.addEventListener&&RM.addEventListener('change',()=>location.reload());
 /* ---- the page of the day ---- */
@@ -660,7 +665,7 @@ function paint(){for(const o of[near,eye,foot,vis])o.disconnect();LIVE.clear();C
 const onPost=i=>{if(i>=2)tally('r3');if(i>=5)tally('r6');if(i>=8)tally('r9')};
 let SENT=null;
 /* where an opened post stands: its scene at the top, the turn just under it */
-const openY=a=>{const m=$('.mk',a),s=$('.stage',a);return scrollY+m.getBoundingClientRect().top-(WIDE()?innerHeight*.32:Math.min(s.offsetHeight+44,innerHeight*.66))};
+const openY=a=>{const m=$('.mk',a),s=$('.stage',a);return scrollY+m.getBoundingClientRect().top-(WIDE()?innerHeight*.27:s.offsetHeight+18)};
 const goTop=a=>scrollY+a.getBoundingClientRect().top-(a._i===0?200:0);
 let glideT=0;/* a slow, even glide (the browser's own smooth scroll is too quick for the turn); a touch ends it */
 function glide(y,ms=1100){cancelAnimationFrame(glideT);y=Math.max(0,y);if(RM.matches){scrollTo(0,y);return}const y0=scrollY,d=y-y0,t0=performance.now();if(Math.abs(d)>innerHeight*3){scrollTo(0,y);return}const f=t=>{const k=Math.min(1,(t-t0)/ms),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;scrollTo(0,y0+d*e);if(k<1)glideT=requestAnimationFrame(f)};glideT=requestAnimationFrame(f)}
@@ -762,8 +767,7 @@ function noteSheet(p){const n=ST.notes[p.id];sheetUp(`<p class="sq">${esc(p.line
 /* ---------- the two things a reader can do: Keep and Send ---------- */
 function keepTap(p,b){const on=!kept(p.id);keepSet(p,on);buzz(on?[8,30,14]:6);
  $$('[data-id]').forEach(h=>{if(h._p&&h._p.id==p.id)$$('[data-keep]',h).forEach(k=>{k.classList.toggle('on',on);k.setAttribute('aria-pressed',on);$('span',k).textContent=on?'Kept':'Keep'})});
- if(on&&!RM.matches){$('.ic',b).animate([{transform:'scale(.7)'},{transform:'scale(1.25)',offset:.45},{transform:'none'}],{duration:340,easing:'ease-out'});const l=$('.line',b.closest('[data-id]'));if(l){l.classList.remove('lit');void l.offsetWidth;l.classList.add('lit')}}
- if(on&&!ls.get('dr_kept1',0)){ls.set('dr_kept1',1);toast('Kept in your book.')}}
+ if(on&&!RM.matches){$('.ic',b).animate([{transform:'scale(.7)'},{transform:'scale(1.25)',offset:.45},{transform:'none'}],{duration:340,easing:'ease-out'});const l=$('.line',b.closest('[data-id]'));if(l){l.classList.remove('lit');void l.offsetWidth;l.classList.add('lit')}}}
 /* the card: the ordinary side small, the line that stays large, on the opened picture. A grim post sends its first words and its source, nothing more */
 const wrap=(x,t,w)=>{const o=[];let l='';for(const q of t.split(/\s+/)){const n=l?l+' '+q:q;if(x.measureText(n).width>w&&l){o.push(l);l=q}else l=n}if(l)o.push(l);return o};
 async function flatScene(st,x,X,Y,W){/* draws an opened scene from its layers; each stands where its last keyframe leaves it */
@@ -780,8 +784,8 @@ async function cardFor(p){const W=1080,H=1350,c=document.createElement('canvas')
  x.textBaseline='alphabetic';x.fillStyle=ink;const small=(t,y,f)=>{x.font=f;const L=wrap(x,t,W-160);L.forEach((l,i)=>x.fillText(l,80,y+i*parseInt(f.match(/\d+/g).find(n=>+n>20))*1.36));return L.length};
  if(p.verse&&!grim){x.fillStyle=bg;x.globalAlpha=.0;x.globalAlpha=1;let y=96+T-60;const dv=/[\u0900-\u097f]/.test(p.verse.lines[0]),L=p.verse.lines;let s=L.length>2?50:58;const f=()=>`400 ${s}px ${dv?dev:serif}`;x.font=f();while(s>30&&L.some(l=>x.measureText(l).width>W-160)){s-=2;x.font=f()}x.fillStyle=ink;L.forEach((l,i)=>x.fillText(l,80,y+i*s*1.6));y+=L.length*s*1.6;x.fillStyle=mut;x.font=`400 32px DI,Inter,sans-serif`;x.fillText(p.verse.by.split(/[,(]/)[0],80,y+6)}
  else if(grim){x.fillStyle=ink;const n=small(p.top,96+T-40,`400 50px ${serif}`);x.fillStyle=mut;x.font='400 30px DI,Inter,sans-serif';if(p.s[0])x.fillText(p.s[0][0],80,96+T-40+n*68+14)}
- else{x.fillStyle=mut;x.font=`400 34px DI,Inter,sans-serif`;let L=wrap(x,p.top,W-160).slice(0,3);let s=p.line.length>80?56:p.line.length>52?62:70,B;for(;s>40;s-=2){x.font=`400 ${s}px ${serif}`;B=wrap(x,p.line||p.top,W-150);if(B.length*s*1.26+L.length*46<330)break}
-  let y=H-150-(B.length-1)*s*1.26;x.fillStyle=ink;B.forEach((l,i)=>x.fillText(l,80,y+i*s*1.26));y-=s+20+(L.length-1)*46;x.fillStyle=mut;x.font=`400 34px DI,Inter,sans-serif`;L.forEach((l,i)=>x.fillText(l,80,y+i*46))}
+ else{x.fillStyle=mut;x.font=`400 34px DI,Inter,sans-serif`;x.font=`400 42px DI,Inter,sans-serif`;let L=wrap(x,p.top,W-160).slice(0,3);let s=p.line.length>80?56:p.line.length>52?62:70,B;for(;s>40;s-=2){x.font=`400 ${s}px ${serif}`;B=wrap(x,p.line||p.top,W-150);if(B.length*s*1.26+L.length*56<370)break}
+  let y=H-150-(B.length-1)*s*1.26;x.fillStyle=ink;B.forEach((l,i)=>x.fillText(l,80,y+i*s*1.26));y-=s+24+(L.length-1)*56;x.fillStyle=lt?'#4A443B':'#CFC8BC';x.font=`400 42px DI,Inter,sans-serif`;L.forEach((l,i)=>x.fillText(l,80,y+i*56))}
  x.fillStyle=mut;x.font='500 30px DI,Inter,sans-serif';x.fillText('Sutras',80,H-62);x.textAlign='right';x.font='400 30px DI,Inter,sans-serif';x.fillText(location.host.replace(/^www\./,''),W-80,H-62);
  return new Promise(ok=>c.toBlob(ok,'image/jpeg',.9))}
 /* the picture a chat shows for a sent link: the ordinary side only, wide (tools/share_pictures.mjs draws these when the app is published) */

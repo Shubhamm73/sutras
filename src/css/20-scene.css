@@ -4,7 +4,7 @@
 .stage{position:sticky;top:0;z-index:2;height:var(--sh);background:var(--bg);container-type:normal}
 .stage::after{content:'';position:absolute;left:0;right:0;top:100%;height:26px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
 .box{width:var(--sw);height:var(--sh);margin:0 auto;container-type:inline-size;contain:strict}
-.st{--k:calc(100cqw/412);position:relative;width:100%;height:100%;overflow:clip;isolation:isolate;pointer-events:none;-webkit-mask:linear-gradient(#0000,#000 9%,#000 90%,#0000);mask:linear-gradient(#0000,#000 9%,#000 90%,#0000)}
+.st{--k:calc(100cqw/412);position:relative;width:100%;height:100%;overflow:clip;isolation:isolate;pointer-events:none;-webkit-mask:linear-gradient(#0000 .8%,#000 9%,#000 90%,#0000 99.2%);mask:linear-gradient(#0000 .8%,#000 9%,#000 90%,#0000 99.2%)}
 .sl{position:absolute;display:block}.b{will-change:opacity}.rf{opacity:.8}
 .st *{animation-duration:1s;animation-fill-mode:both;animation-timing-function:linear}
 .ln{left:6%;right:6%;top:60%;height:2px;margin-top:-1px;border-radius:2px;background:linear-gradient(90deg,#0000,color-mix(in oklab,var(--c2) 60%,#fff) 30% 70%,#0000);box-shadow:0 0 14px 1px var(--c2);opacity:0;animation-name:ln}
@@ -53,16 +53,17 @@
 /* the reflection that isn't the same thing */
 .hint{opacity:.42}
 
-/* a real photo: the light closes in on what everyone missed, or it lifts and the other thing stands under it */
+/* a real photo: the light closes in on what everyone missed, or it melts into the light and the other thing rises in front of it */
 .ph{inset:0;overflow:hidden;animation-name:ph;transform-origin:var(--fx) var(--fy)}.ph img{width:100%;height:100%;object-fit:cover;display:block}@keyframes ph{0%{transform:scale(1.02)}100%{transform:scale(1.42)}}
 .hush{inset:-2px;background:radial-gradient(38% 34% at 50% 46%,#0000 40%,#000000d9 100%);animation-name:in}
 .m-grim .ph{animation-name:phg}@keyframes phg{0%{transform:none}100%{transform:scale(1.04)}}.m-grim .hush{animation-name:none;opacity:0}.w-look .hush{animation-name:hu}@keyframes hu{0%,30%{opacity:0}100%{opacity:1}}
-.w-lift .ph{transform-origin:50% 0;border-radius:calc(6*var(--k));animation-name:pl}@keyframes pl{0%,12%{transform:none}90%,100%{transform:translateY(6%) scale(.62)}}.w-lift .ph img{-webkit-mask:linear-gradient(#0000,#000 9%,#000 92%,#0000);mask:linear-gradient(#0000,#000 9%,#000 92%,#0000)}
-.w-lift .hush{display:none}.w-lift .B,.w-lift .rf{animation-name:lfb}@keyframes lfb{0%,30%{opacity:0;transform:translateY(24%)}88%,100%{opacity:1;transform:none}}.w-lift .ln{top:66%}.w-lift .ph{height:92%}
+.w-lift .ph{animation-name:pl,pf}@keyframes pl{0%,8%{transform:none}90%,100%{transform:translateY(-10%) scale(1.03)}}@keyframes pf{0%,14%{opacity:1}64%,100%{opacity:0}}
+.w-lift .ph2{animation-name:pl;-webkit-mask:linear-gradient(#000 38%,#0000 74%);mask:linear-gradient(#000 38%,#0000 74%)}
+.w-lift .hush{display:none}.w-lift .b2{animation-name:lg}@keyframes lg{0%,6%{opacity:0}40%,100%{opacity:1}}.w-lift .B{animation-name:lfb}@keyframes lfb{0%,18%{opacity:0;transform:translateY(34%)}52%{opacity:1}90%,100%{opacity:1;transform:none}}
 
 /* ---- tied to the scroll: the turn begins as the words of the underside come into sight, and is complete when they are where the eye reads ---- */
 .sda .post{timeline-scope:--t}.sda .mk{view-timeline:--t block}
-@media(prefers-reduced-motion:no-preference){.sda .post .st *{animation-timeline:--t;animation-duration:auto;animation-range:cover max(10svh,calc(72svh - var(--sh) - 64px)) cover calc(100svh - var(--sh) - 76px)}}
+@media(prefers-reduced-motion:no-preference){.sda .post .st *{animation-timeline:--t;animation-duration:auto;animation-range:cover calc(100svh - var(--sh) - var(--gap) - 84px) cover calc(100svh - var(--sh) - 22px)}}
 .nosda .post .st *{animation-play-state:paused;animation-delay:calc(var(--p,0)*-1s)}
 @media(prefers-reduced-motion:reduce){.post .st *{animation-play-state:paused;animation-delay:calc(var(--p,0)*-1s);transition:none}.post .st{transition:opacity .2s}}
 /* already open: in the fuller story, on Sunday, in the card we send */

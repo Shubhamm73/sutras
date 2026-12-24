@@ -40,7 +40,7 @@ Never use the same way more than 3 times in a day, or the same pair twice in a m
 | still | There is nothing to turn. Stand here a moment | only the light rises, slowly. **Every grim post uses this** with light grey | mine-tower |
 
 ## A post with a real photo (`ph`)
-The photo is the ordinary side, so there is no `a`. Either name what it opens to: `"scene": {"b": "hourglass", "light2": "sun"}`, and the photo lifts to show it. Or point at the detail everyone missed: `"scene": {"focus": [30, 45]}` (percent from the left, percent from the top), and the light closes in on it. Do that only if you have looked at the picture. With neither, or on a grim post, the light simply settles on the photo.
+The photo is the ordinary side, so there is no `a`. Either name what it opens to: `"scene": {"b": "hourglass", "light2": "sun"}`, and the photo’s lower half melts into the light while that thing rises in front of it. Or point at the detail everyone missed: `"scene": {"focus": [30, 45]}` (percent from the left, percent from the top), and the light closes in on it. Do that only if you have looked at the picture. With neither, or on a grim post, the light simply settles on the photo.
 
 ## Things (a and b)
 **People:** person-stand, person-walk, person-run, person-sit, person-think, person-low, person-phone, person-suit, person-kurta, person-old, person-read, person-point, person-push, person-climb, worker, couple, parent-child, family-table, two-talking, tug, puppet, rope-walker, queue, crowd, people-walking.

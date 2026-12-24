@@ -73,8 +73,8 @@ async function mk(sp){seedn=(sp.seed%2147483646||1)+1;for(let i=0;i<4;i++)rnd();
   const sheet=(from,to,t)=>{const s=D(),c=cv(SW*s,SH*s),x=c.getContext('2d');for(let i=from;i<to;i++)x.drawImage(t.c,(x0+(i%cols)*cw+(cw-t.w)/2)*s,(y0+(i/cols|0)*ch+(ch-t.h))*s,t.w*s,t.h*s);return c};
   const on=put(sheet(0,n,l),'on',0,0,SW,SH);const wp=el('sl wp',el('wi',on));wp.css='inset:0';
   st.append(await bg('b b1',1.5,hx,'space'),gl('b b2',SW/2,170,110,1.6,1.1,.7),put(sheet(0,N,d),'off',0,0,SW,SH),wp)}
- else if(how=='lift'){const b=await T(sp.b,250,148,'dark',h2);/* the photo itself is put on top by 11-scene.js */
-  st.append(gl('b b2',SW/2,250,84,1.6,1.05,1.9,h2),stand(b,'th B',SW/2,LINE+112),put(floor(b,40),'rf B',SW/2-b.w/2-10,LINE+110,b.w+20,Math.min(b.h,40)),ln())}
+ else if(how=='lift'){const b=await T(sp.b,330,186,'dark',h2);/* the photo itself is put on top by 11-scene.js */
+  st.append(gl('b b2',SW/2,262,128,1.9,1.05,2.1,h2),stand(b,'th B',SW/2,SH-30),put(floor(b,30),'rf B',SW/2-b.w/2-10,SH-32,b.w+20,Math.min(b.h,30)))}
  else{const a=await T(sp.a,300,190,'dark');st.append(await bg('b b1',.95),gl('b b2',SW/2,150,86,1.7,1.2,1.15),await far('fr'),stand(a,'th A',SW/2,LINE+2),put(floor(a,110),'rf A',SW/2-a.w/2-10,LINE,a.w+20,Math.min(a.h,110)))}
  return st}
 /* bitmaps out, in the order they are met */

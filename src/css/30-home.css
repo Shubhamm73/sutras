@@ -6,7 +6,8 @@
 .top{font:400 var(--t4)/1.34 var(--serif);letter-spacing:-.012em;color:var(--ink);padding:18px var(--side) 0;text-wrap:pretty;overflow-wrap:break-word}.top.b{font-size:var(--t5);line-height:1.26;letter-spacing:-.018em;text-wrap:balance}
 .post>.top{min-height:calc(var(--t5)*3.1);display:flex;align-items:flex-end;padding-bottom:4px}
 .words{position:relative;padding:0 var(--side);max-width:620px;margin:0 auto}
-.mk{display:block;height:1px;margin-top:28svh}.vs .mk{margin-top:18svh}
+/* --gap: from the picture to the turn. Small enough that the first words stand on the first screen, and that no thumb stops in an empty stretch */
+:root{--gap:11svh}.mk{display:block;height:1px;margin-top:var(--gap)}.vs .mk{margin-top:9svh}
 .turn p{font-size:var(--t3);line-height:1.52}.turn p+p{margin-top:.72em}
 .words .line,.txt .line,.ret .line,.sk .line{font:400 var(--t4)/1.4 var(--serif);letter-spacing:-.012em;color:color-mix(in oklab,var(--c2) 46%,var(--ink));margin-top:1.05em;text-wrap:balance}.line.b{font-size:var(--t5);line-height:1.3;letter-spacing:-.018em}
 .lit{animation:lit 1.1s ease-out}@keyframes lit{0%{opacity:.35}35%{opacity:1;filter:brightness(1.35)}100%{opacity:1}}
