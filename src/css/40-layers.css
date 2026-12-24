@@ -78,3 +78,4 @@ table{width:100%;border-collapse:collapse;margin-top:.7em;font-size:var(--t2);fo
 .wide .setv .lh{max-width:660px;padding:26px 0 0 18px}.wide .bookv .lh{padding-right:26px}
 @media(min-width:700px){.subs .box{-webkit-mask:linear-gradient(90deg,#0000,#000 38% 74%,#0000);mask:linear-gradient(90deg,#0000,#000 38% 74%,#0000)}}
 .wide .ex :is(.lh,.find,.res,.subs,.lib,.mkw,.mk0){max-width:1000px}.wide .ex :is(.subs,.lib){display:grid;grid-template-columns:1fr 1fr;column-gap:52px}.wide .ex .lib h2{grid-column:1/-1}
+.tt .bkd{display:none}.tt .bkt span{-webkit-line-clamp:1;margin-top:8px}.tt .do{margin-top:8px}
