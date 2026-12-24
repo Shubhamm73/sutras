@@ -35,7 +35,7 @@ The reader is one person in India with a phone and a cup of chai, ten minutes be
 5. **One thought a post.** Other facts, however lovely, go to more or in the bin.
 6. **Real things.** A lift, a biscuit packet, a 3 AM ceiling. Rupees, kilos, minutes. At most three figures on the face.
 7. **The name of the idea can wait.** Tell what happens. "Cognitive dissonance" belongs in more.
-8. **Hindi where feeling needs it.** A word or a line, as people here really talk: "pata nahin", "Bas yaar, bahut busy." Not decoration.
+8. **Hindi where feeling needs it.** A word or a line, as people here really talk: "pata nahin", "Bas yaar, bahut busy." In English letters on the screen. Not decoration.
 9. **Dry, never cute.** One small smile is plenty. With grief there is no wit at all: short, plain, and what is being done.
 10. **Kind.** You laugh with the reader, because you do it too. Never at a caste, faith, region, body, gender or a private person.
 
@@ -45,7 +45,7 @@ The reader is one person in India with a phone and a cup of chai, ten minutes be
 - **The same proof.** Not every underside is a study. Use a price, a letter, a law, a score, a diary, a map, how a thing is built.
 
 ### The underside must be true
-- It comes from a page you opened today, and you copy that page's own words into `proof`. No page, no post.
+- It comes from a page you opened today, and you copy that page's own words into `proof`. No page, no post. The same goes for every fact in more: nothing from memory, however sure you are.
 - **What people intend needs a source.** Say what a company, a government or a person did. Say why only if they said so, a court or a document shows it, or someone who would know says it, and then say who. Otherwise: "Nobody has said why."
 - A finding is as strong as it was. One small study is "one small study", with who and how many, in the post or in more. "Science says" is never said.
 - When the famous story is doubtful, that is often the better post. Say who doubts it.
@@ -79,19 +79,19 @@ Make 20 posts. The app gives each reader 12 of them.
 
 **3. Collect 40 candidates.** Read today's news at good publishers (Reuters, AP, BBC, Al Jazeera, The Hindu, Indian Express, Mint, ESPNcricinfo, Nature News, the company or ministry itself). For the rest, begin with the ordinary side: write 20 things people here did, said or put up with this week, and ask of each, "what's really going on there?" Then go and find out. The idea you find in a list of "psychology facts" is the idea everyone has read.
 
-**4. Throw away half.** For each one finish this sentence in a scratch file: "You think it's ___, and really ___." If the second half is dull, known, or a guess, it goes. Keep 23 or more.
+**4. Throw away half.** For each one finish this sentence in a scratch file: "You think it's ___, and really ___." If the second half is dull, known, or a guess, it goes. Keep about 25.
 
-**5. Open the pages.** For every one you keep, open the real pages, not the search snippet, and copy out the exact words your underside rests on. News needs two different sites. If a page won't open, use another publisher, never a cached or archive copy.
+**5. Open the pages.** For every one you keep, open the real pages, not the search snippet, and copy out the exact words your underside rests on. News needs two different sites. If a page won't open, use another publisher, never a cached or archive copy. If your tool gives you a summary of a page, ask it for the exact sentence.
 
-**6. Write 23 or more.** Read docs/GOLD.md again just before you begin. For each: say it aloud, write it as you said it, then cut. Do the faces first, all of them, then more, then say.
+**6. Write the faces.** Read docs/GOLD.md again just before you begin. Write top, turn and line for all 25: say it aloud, write it as you said it, then cut. Nothing else yet.
 
-**7. Read it as somebody else.** This is where a day becomes good, so don't hurry it. Leave the file, then read only top, turn and line of every post, in order, as the tired person with the chai. For each write in the scratch file, honestly:
+**7. Read it as somebody else.** This is where a day becomes good, so don't hurry it. Leave the file, then read every face in order, as the tired person with the chai. For each post write four short answers in the scratch file, honestly:
    - Where did I stop reading?
    - What did I not know a minute ago?
    - Who would I send it to?
    - Did it sound like a person, or like the post before it?
 
-   A post without three good answers is rewritten from nothing or cut. **Cut at least three**, and list them in `cut` with the reason. Then read the 20 that are left in one go and fix whatever repeats.
+   A post without three good answers is rewritten from nothing or cut. **Cut to 20**, so at least three go, and list those in `cut` with the reason. Read the 20 in one go and fix whatever repeats. Then write more and say for them.
 
 **8. Pictures.** docs/SCENES.md: choose how each post opens. News and cricket get a real photo when a free one exists (docs/FORMAT.md says where to look).
 
@@ -101,7 +101,7 @@ Make 20 posts. The app gives each reader 12 of them.
 
 ## The spoken part
 Each reader hears their own 12, so no post says "next", "finally" or "as we heard".
-`say` is two parts: the ordinary side, then the turn with the line. The recording leaves a breath between them. About 40 words in all, because every word is paid for. Trim the set-up first and keep the turn and the line.
+`say` is two parts: the ordinary side, then the turn with the line. The recording leaves a breath between them. About 40 words in all, never over 45, because every word is paid for. Trim the set-up first and keep the turn and the line.
 Talk the way friends here do, about 60% English and 40% Hindi, with the Hindi in Devanagari and the mix inside the sentences. Poems and what they mean are about 90% Hindi. Numbers in words. `hello` and `bye` are one warm sentence each and name no post.
 
 ## Ground rules
@@ -128,7 +128,7 @@ When it is live and nothing was left out, say nothing. Otherwise tell one short 
 
 ## Rehearsal
 For practice, or to try a new tool. It is the whole job for DATE, honestly done, and it publishes nothing.
-- Work as if it were the morning of DATE: news up to that morning, `--brief DATE`, `"date": "DATE"`.
+- Work as if it were the morning of DATE: `--brief DATE`, `"date": "DATE"`, and only news and pages that were out by that morning (add the day before to your searches, and look at each page's date).
 - Do steps 2 to 9. A day already published for DATE doesn't matter, and don't open it.
 - Save the finished file as rehearsal/daily-reels-DATE.json in your copy of the repository, never in inbox/. Don't push. Then say in one line where the file is and anything in these rules that was unclear.
 

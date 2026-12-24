@@ -285,7 +285,7 @@ def _has_line(line, tx):
 def science_faults(p):
     """how sure we may sound"""
     out, t = [], text_of(p)
-    m = re.search(r'\b(stud(?:y|ies)|science|research(?:ers)?|psychology|psychologists|scientists) (?:has |have )?(?:shows?|showed|shown|proves?|proved|proven|says?|confirms?|confirmed)\b', t, re.I)
+    m = re.search(r'(?<!the )(?<!those )(?<!these )(?<!two )\b(stud(?:y|ies)|science|research(?:ers)?|psychology|psychologists|scientists) (?:has |have )?(?:shows?|showed|shown|proves?|proved|proven|says?|confirms?|confirmed)\b', t, re.I)
     if m:
         out.append(f'“{m.group(0)}” hides who found it. Say who, and how many people or where, or say “one small study”')
     m = re.search(r'\b(proves|proven|proved) that\b', t, re.I)
@@ -473,8 +473,8 @@ def day_faults(d, live=False):
                 out.append(f'{a.get("key")} and {b.get("key")} are the same idea')
     ways = [str((p.get('scene') or {}).get('how')) for p in P if isinstance(p.get('scene'), dict) and p['scene'].get('how')]
     for w in set(ways) - {'still'}:
-        if ways.count(w) > 4:
-            out.append(f'{ways.count(w)} scenes open the same way ({w}); 3 is plenty in a day')
+        if ways.count(w) > 3:
+            out.append(f'{ways.count(w)} scenes open the same way ({w}); 3 at most in a day')
     ph = [p for p in P if p.get('sub') in ('news', 'cricket')]
     if not live and ph and sum(bool(p.get('ph')) for p in ph) < len(ph) / 2:
         out.append('fewer than half of the news and cricket posts have a real photo; look again on Wikimedia Commons for the place, the person or the thing itself')
@@ -587,6 +587,29 @@ def _flat(t):
     return re.sub(r'[^a-z0-9\u0900-\u097F]+', '', t.translate(str.maketrans('āīūñṭḍṇśṣṛḥṃáéíóú', 'aiuntdnssrhmaeiou')))
 
 
+def _raw(h):
+    """the page with its data blocks too: many news sites keep the article in a script and draw it later"""
+    t = re.sub(r'\\u([0-9a-fA-F]{4})', lambda m: chr(int(m.group(1), 16)), h)
+    t = re.sub(r'\\[nrt]', ' ', t).replace('\\', '')
+    return re.sub(r'[^a-z0-9\u0900-\u097F]+', '', html.unescape(re.sub(r'<[^>]+>', ' ', html.unescape(t))).lower())
+
+
+def _has_story(h):
+    """does the page as served hold an article, or only a headline and a menu?"""
+    return sum(len(re.sub(r'<[^>]+>', '', x)) for x in re.findall(r'(?is)<p\b[^>]*>(.*?)</p>', re.sub(r'(?is)<(script|style|noscript)\b.*?</\1>', ' ', h))) > 1200
+
+
+def _nearest(q, h):
+    """the page's own words nearest to a proof that isn't there, so the writer can copy them"""
+    t = html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'(?is)<(script|style|noscript)\b.*?</\1>', ' ', h))).split()
+    want, n = {_flat(x) for x in q.split()} - {''}, len(q.split())
+    if not want or len(t) < n:
+        return ''
+    tf = [_flat(x) for x in t]
+    k = max(range(0, len(t) - n + 1), key=lambda i: len(want & set(tf[i:i + n])))
+    return ' '.join(t[max(0, k - 3):k + n + 4]) if len(want & set(tf[k:k + n])) >= .5 * len(want) else ''
+
+
 def live_faults(d, fetch=None):
     """({key: faults}, summary line). A page that is gone, or a post none of whose proofs is on its own readable pages, is a
     fault. Pages that can't be read from here are counted and never held against the post."""
@@ -595,7 +618,7 @@ def live_faults(d, fetch=None):
     urls = sorted({u for p in P for _, u in p.get('s') or []} | {x for p in P if isinstance(p.get('ph'), dict) for x in (p['ph'].get('u'), p['ph'].get('pg')) if x})
     with ThreadPoolExecutor(12) as ex:
         res = dict(zip(urls, ex.map(fetch, urls)))
-    by, day, seen, checked = {}, date.fromisoformat(d['date']), 0, 0
+    by, day, seen, checked, thin = {}, date.fromisoformat(d['date']), 0, 0, []
     for p in P:
         f, ds, hit, readable = [], [], 0, 0
         for _, u in p.get('s') or []:
@@ -608,18 +631,27 @@ def live_faults(d, fetch=None):
             st, h = res.get((p.get('s') or [])[n - 1][1], ('unknown', ''))
             if st != 'ok' or h.lstrip().startswith('%PDF') or len(_flat(h)) < 1500:
                 continue
+            found = _flat(q) in _flat(h) or _flat(q) in _raw(h)
+            if not found and not _has_story(h):
+                thin.append(p['s'][n - 1][0])
+                continue
             readable += 1
-            if _flat(q) in _flat(h):
+            if found:
                 hit += 1
             else:
                 miss.append(q)
+                near = _nearest(q, h)
+                print(f'  {p.get("key")}: not on the page word for word: “{q[:160]}”' + (f'\n      the page says: “{near[:260]}”' if near else ''))
         seen, checked = seen + hit, checked + readable
         if miss:
-            msg = f'not on the page word for word: “{miss[0][:110]}”'
             if hit == 0:
-                f.append(msg + '. Copy the proof exactly from the page, or the post has no proof')
-            else:
-                print(f'  look again, {p.get("key")}: {msg}')
+                f.append(f'not on the page word for word: “{miss[0][:110]}”. Copy the proof exactly from the page, or the post has no proof')
+            else:   # a figure on the face that only stands in words the page doesn't have
+                good = [v for _, q in p['proof'] if q not in miss for _, v, _ in _nums(V.norm(q))]
+                bad = {v: q for q in miss for _, v, _ in _nums(V.norm(q))}
+                for m, v, _ in dict.fromkeys(_nums(' '.join([str(p.get('top')), *(p.get('turn') or []), str(p.get('line'))]))):
+                    if v in bad and v not in good:
+                        f.append(f'the figure {m} on the face rests on words that are not on the page: “{bad[v][:110]}”')
         for x in ('u', 'pg'):
             if isinstance(p.get('ph'), dict) and res.get(p['ph'].get(x), ('ok',))[0] == 'gone':
                 f.append(f'the photo {p["ph"][x]} does not open')
@@ -629,6 +661,10 @@ def live_faults(d, fetch=None):
         if f:
             by[p.get('key')] = f
     ok = sum(1 for s, _ in res.values() if s == 'ok')
+    if ok < len(urls) * .6:
+        print('  This machine can’t open most of the pages, so a PASS here says nothing about them. Compare every proof with its page by hand; the publishing run opens them all again.')
+    if thin:
+        print(f'  {len(thin)} proofs stand on pages that show their story only in a browser ({", ".join(sorted(set(thin)))}): not checked here, never held against a post')
     return by, f'{len(urls)} pages: {ok} opened, {sum(1 for s, _ in res.values() if s == "unknown")} could not be read from here; {seen} of {checked} proofs found word for word'
 
 
@@ -694,10 +730,15 @@ def brief(day=None):
         g.setdefault({'poem': 'poems'}.get(e.get('tp'), e.get('tp') or 'more'), []).append((e.get('i') or e.get('t') or e.get('k')).split(':')[0])
     for k in sorted(g):
         print(f'  {k}: ' + '; '.join(dict.fromkeys(g[k])))
-    print('\nTOPS of the last 3 days, so today sounds different:')
-    for d in past_days3(ds)[-3:]:
-        for p in posts_of(d):
-            print(f'  {d["date"]} {p.get("top")}')
+    if ctx['works']:
+        print('\nBOOKS AND PEOPLE that had their post (a work once ever, a person once in 30 days):')
+        print('  ' + '; '.join(sorted(f'{w} ({d})' for w, d in ctx['works'].items())))
+        print('  people: ' + '; '.join(sorted(f'{a} ({d})' for a, d in ctx['authors'].items() if d > ctx['month'])))
+    tops = [(d['date'], p.get('top')) for d in past_days3(ds)[-3:] for p in posts_of(d)]
+    if tops:
+        print('\nTOPS of the last 3 days, so today sounds different:')
+        for x, t in tops:
+            print(f'  {x} {t}')
     return 0
 
 

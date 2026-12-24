@@ -11,7 +11,7 @@ import json, re, sys
 # the small words that hold spoken English together; headline writing drops them
 SMALL = set('''a an the this that these those it its he him his she her they them their we us our you your i me my mine
 who whom whose which what when where why how there here then than so and but or nor if because though although while until
-as at by for from in into of off on onto out over to up with without about after before again between through under down
+as at by for from like most else in into of off on onto out over to up with without about after before again between through under down
 is are was were be been being am do does did done has have had having can could will would shall should may might must
 not no never only just even still also too very all any some every each both either one ones another other same such own
 isn’t aren’t wasn’t weren’t don’t doesn’t didn’t hasn’t haven’t hadn’t can’t couldn’t won’t wouldn’t shouldn’t
