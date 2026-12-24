@@ -587,6 +587,18 @@ def _flat(t):
     return re.sub(r'[^a-z0-9\u0900-\u097F]+', '', t.translate(str.maketrans('āīūñṭḍṇśṣṛḥṃáéíóú', 'aiuntdnssrhmaeiou')))
 
 
+def _raw(h):
+    """the page with its data blocks too: many news sites keep the article in a script and draw it later"""
+    t = re.sub(r'\\u([0-9a-fA-F]{4})', lambda m: chr(int(m.group(1), 16)), h)
+    t = re.sub(r'\\[nrt]', ' ', t).replace('\\', '')
+    return re.sub(r'[^a-z0-9\u0900-\u097F]+', '', html.unescape(re.sub(r'<[^>]+>', ' ', html.unescape(t))).lower())
+
+
+def _has_story(h):
+    """does the page as served hold an article, or only a headline and a menu?"""
+    return sum(len(re.sub(r'<[^>]+>', '', x)) for x in re.findall(r'(?is)<p\b[^>]*>(.*?)</p>', re.sub(r'(?is)<(script|style|noscript)\b.*?</\1>', ' ', h))) > 1200
+
+
 def _nearest(q, h):
     """the page's own words nearest to a proof that isn't there, so the writer can copy them"""
     t = html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'(?is)<(script|style|noscript)\b.*?</\1>', ' ', h))).split()
@@ -606,7 +618,7 @@ def live_faults(d, fetch=None):
     urls = sorted({u for p in P for _, u in p.get('s') or []} | {x for p in P if isinstance(p.get('ph'), dict) for x in (p['ph'].get('u'), p['ph'].get('pg')) if x})
     with ThreadPoolExecutor(12) as ex:
         res = dict(zip(urls, ex.map(fetch, urls)))
-    by, day, seen, checked = {}, date.fromisoformat(d['date']), 0, 0
+    by, day, seen, checked, thin = {}, date.fromisoformat(d['date']), 0, 0, []
     for p in P:
         f, ds, hit, readable = [], [], 0, 0
         for _, u in p.get('s') or []:
@@ -619,8 +631,12 @@ def live_faults(d, fetch=None):
             st, h = res.get((p.get('s') or [])[n - 1][1], ('unknown', ''))
             if st != 'ok' or h.lstrip().startswith('%PDF') or len(_flat(h)) < 1500:
                 continue
+            found = _flat(q) in _flat(h) or _flat(q) in _raw(h)
+            if not found and not _has_story(h):
+                thin.append(p['s'][n - 1][0])
+                continue
             readable += 1
-            if _flat(q) in _flat(h):
+            if found:
                 hit += 1
             else:
                 miss.append(q)
@@ -647,6 +663,8 @@ def live_faults(d, fetch=None):
     ok = sum(1 for s, _ in res.values() if s == 'ok')
     if ok < len(urls) * .6:
         print('  This machine can’t open most of the pages, so a PASS here says nothing about them. Compare every proof with its page by hand; the publishing run opens them all again.')
+    if thin:
+        print(f'  {len(thin)} proofs stand on pages that show their story only in a browser ({", ".join(sorted(set(thin)))}): not checked here, never held against a post')
     return by, f'{len(urls)} pages: {ok} opened, {sum(1 for s, _ in res.values() if s == "unknown")} could not be read from here; {seen} of {checked} proofs found word for word'
 
 
