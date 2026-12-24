@@ -11,7 +11,7 @@ A scene is one ordinary thing and its underside. It stays on screen while the re
 |---|---|---|
 | how | how it opens: one of the nine ways below | yes |
 | a | the ordinary thing, the one in `top` | yes |
-| b | the underside, the one in `turn` | yes, except counts and still |
+| b | the underside, the one in `turn` | yes, except still. In counts only if it is true |
 | light, light2 | the colour before and after. Two different ones make the turn felt | light2 may be left out |
 | place | where a stands | may be left out: a plain dark surface |
 | n, of | counts only: 3 of 10 people | counts only |
@@ -34,9 +34,9 @@ Never use the same way more than 3 times in a day, or the same pair twice in a m
 | opens | This is what is in it | the thing splits down the middle, or its lid comes off, and b stands in the light inside | phone, banknote: your free app |
 | under | What you see is the small part | the picture sinks through the floor, and b was below it | raindrops, germs: the smell of rain |
 | behind | Someone or something bigger is behind it | we step back, a turns small, and b stands huge behind it | pawn, king |
-| inside | This is what he or it carries within | a goes dark, and b lights up in its chest | person-stand, birdcage. Best with a person, robot, phone, house, clay-pot |
+| inside | This is what he or it carries within | a goes dark, and b lights up in its chest | person-stand, birdcage. Best with a person, robot, phone, house, clay-pot, and a small compact b. A crowd or a train is too wide for a chest: use shadow |
 | reaches | Something far away touches your home | a line of light runs along the ground from a to b, and b lights up | tanker, cooker: oil and your gas bill |
-| counts | It is so many out of so many | a row of the same thing, and n of them light up | person-stand, 3 of 10. `of` is 20 at most: more would be too small to see. For a big number, use 1 of 10 |
+| counts | It is so many out of so many | a row of the same thing, and n of them light up | person-stand, 3 of 10. `of` is 20 at most: more would be too small to see. For a big number, use 1 of 10. With a b, n of them turn out to be b, and the rest light up: person-phone, robot, 2 of 3 |
 | still | There is nothing to turn. Stand here a moment | only the light rises, slowly. **Every grim post uses this** with light grey | mine-tower |
 
 ## A post with a real photo (`ph`)
@@ -47,7 +47,7 @@ The photo is the ordinary side, so there is no `a`. Either name what it opens to
 
 **Cricket and games:** batter, bowler, bat-and-ball, cricket-ball, stumps, helmet, floodlight, stadium, trophy, medal, pawn, pawns, king, seesaw, spinning-top, kite, dumbbell.
 
-**Kitchen and home:** cooker, pot, clay-pot, tiffin, chai, cup, kettle, rice, samosa, empty-plate, packet, biscuits, basket, banana, melon, fridge, sofa, bed, chair, tv, window, door, lamp-post, lantern, diya, candle, match, tap, umbrella, birdcage, stairs, ladder, house, brick-wall, fence.
+**Kitchen and home:** cooker, pot, clay-pot, tiffin, chai, cup, kettle, rice, roti, samosa, empty-plate, packet, biscuits, basket, banana, melon, fridge, sofa, bed, chair, tv, window, door, lamp-post, lantern, diya, candle, match, matchbox, tap, umbrella, birdcage, stairs, ladder, house, brick-wall, fence.
 
 **Things people carry, want and show:** phone, laptop, camera, headphones, wallet, briefcase, suitcase, shoe, shirt, ring, gift, crown, mirror, mask, two-masks, key, lock, clock, hourglass, bell, calculator, receipt, price-tag, banknote, coin, coins, newspaper, envelope, book-open, books, quill, exam-paper, magnifier, microscope, telescope, compass, needle, spool-of-thread, knotted-thread, knot, chain, loom, drum, tabla, sitar, mic, pills, thermometer, battery, bulb, magnet, flask, prism, sword.
 
@@ -57,7 +57,7 @@ The photo is the ordinary side, so there is no `a`. Either name what it opens to
 
 **Nature and science:** tree, bare-tree, banyan, palm, pines, roots, sprout, leaf, flower, reeds, mushrooms, nest, egg, birds, crow, bat, bee, butterfly, butterflies, ant, snake, turtle, fish, whale, octopus, reef, cat, dog, cow, sheep, elephant, iceberg, volcano, wave, raindrops, balloon, party-balloon, germs, virus, dna, neuron, molecule, atom, planet.
 
-A few that need a word: person-low is someone sitting on the floor with their head on their knees. raindrops is rain falling on cracked earth. germs is bacteria seen close. tug is two people pulling a rope. empty-plinth is where a statue would stand. mine-tower is the wheel above a coal mine. sun is a plain bright disc, also a full moon. With a lid that comes off in “opens”: cooker, pot, clay-pot, tiffin, kettle, gift, ballot-box.
+A few that need a word: person-low is someone sitting on the floor with their head on their knees. raindrops is rain falling on cracked earth. germs is bacteria seen close. tug is two people pulling a rope. empty-plinth is where a statue would stand. mine-tower is the wheel above a coal mine. match is a burning match. empty-plate is a wiped thali with its katori. mic on a stage is the moment everyone turns to you. sun is a plain bright disc, also a full moon. With a lid that comes off in “opens”: cooker, pot, clay-pot, tiffin, kettle, gift, ballot-box.
 
 Need a thing that isn’t here? Use the nearest. Never invent a name.
 

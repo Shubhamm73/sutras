@@ -11,7 +11,7 @@ on:
         required: false
         default: ''
       day:
-        description: 'The day to open (YYYY-MM-DD); empty means the newest in the new format, else the sample day'
+        description: 'The day to open (YYYY-MM-DD); empty means the rehearsal file on this branch, else the newest in the new format, else the sample day'
         required: false
         default: ''
 permissions:
@@ -46,7 +46,7 @@ jobs:
         run: |
           npm i --no-save --no-audit --no-fund playwright-core esbuild@0.24
           node tools/build.mjs --check && node tools/publish.mjs
-          f=$(grep -l '"fmt": *3' data/day-*.json | sort | tail -1); [ -n "$DAY" ] && f="data/day-$DAY.json"
+          f=$(ls rehearsal/daily-reels-*.json 2>/dev/null | sort | tail -1); f=${f:-$(grep -l '"fmt": *3' data/day-*.json | sort | tail -1)}; [ -n "$DAY" ] && f="data/day-$DAY.json"
           node scripts/app_check.mjs --root dist --part "${{ steps.go.outputs.run }}" --day-file "${f:-scripts/fixtures/sample-day.json}"
       - uses: actions/upload-artifact@v4
         if: always() && steps.go.outputs.run != ''

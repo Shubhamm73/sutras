@@ -318,9 +318,11 @@
    "scene": {
     "how": "counts",
     "a": "person-phone",
-    "n": 1,
+    "b": "robot",
+    "n": 2,
     "of": 3,
     "light": "steel",
+    "light2": "lamp",
     "place": "city"
    }
   },
@@ -547,7 +549,7 @@
    ],
    "scene": {
     "how": "behind",
-    "a": "match",
+    "a": "matchbox",
     "b": "worker",
     "light": "flame",
     "light2": "paper"
@@ -605,11 +607,11 @@
    ],
    "scene": {
     "how": "over",
-    "a": "gavel",
+    "a": "mic",
     "b": "person-low",
     "light": "steel",
     "light2": "lamp",
-    "place": "hall"
+    "place": "stage"
    },
    "who": "Mahatma Gandhi",
    "work": "The Story of My Experiments with Truth"
@@ -673,7 +675,7 @@
    ],
    "scene": {
     "how": "reaches",
-    "a": "empty-plate",
+    "a": "roti",
     "b": "cargo-ship",
     "light": "lamp",
     "light2": "sea"
@@ -721,7 +723,7 @@
     ]
    ],
    "scene": {
-    "how": "inside",
+    "how": "shadow",
     "a": "person-stand",
     "b": "crowd",
     "light": "dusk",

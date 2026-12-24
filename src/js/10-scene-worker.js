@@ -61,16 +61,20 @@ async function mk(sp){seedn=(sp.seed%2147483646||1)+1;for(let i=0;i<4;i++)rnd();
    cut=(cls,x,yy,w,h,fx,fy,fw,fh)=>{const s=a.c.width/a.w,c=cv(w*s,h*s);c.getContext('2d').drawImage(a.c,-fx*s,-fy*s);return put(c,cls,SW/2-a.w/2+x,yy,w,h)};
   st.append(await bg('b b1',.8),gl('b b2',SW/2,lid?128:170,lid?80:74,1.15,1.5,2.0),await far('fr'));
   if(lid){const h=a.h*lid;st.cls+=' lid';st.append(stand(b,'th B',SW/2,y-(a.h-h)*.72),cut('body',0,y-a.h+h-.5,a.w,a.h-h+.5,0,h-.5),cut('cap',0,y-a.h,a.w,h,0,0),put(floor(a,90),'rf',SW/2-a.w/2-10,y-3,a.w+20,Math.min(a.h,90)),ln())}
-  else{const go=Math.min(146,Math.max(b.w/2+14,a.w*.36))/(a.w/2)*100;st.css='--go:'+go.toFixed(1)+'%';st.append(stand(b,'th B',SW/2,y-6),put(floor(b,80),'rf B',SW/2-b.w/2-10,y-6,b.w+20,Math.min(b.h,80)),cut('hl',0,y-a.h,a.w/2,a.h,0,0),cut('hr',a.w/2,y-a.h,a.w/2,a.h,a.w/2,0),ln())}}
+  else{const go=Math.min(146,Math.max(b.w/2+14,a.w*.36))/(a.w/2)*100;st.css='--go:'+go.toFixed(1)+'%';st.append(stand(b,'th B',SW/2,y-6),put(floor(b,80),'rf B',SW/2-b.w/2-10,y-6,b.w+20,Math.min(b.h,80)),cut('hl',0,y-a.h,a.w/2+.7,a.h,0,0),cut('hr',a.w/2,y-a.h,a.w/2,a.h,a.w/2,0),ln())}}
  else if(how=='under'){const a=await T(sp.a,220,112,'dark'),b=await T(sp.b,330,206,'dark',h2),c=el('cm',await bg('b b1',1),await far('fr'),put(glow(SW+48,330,SW/2+OV,130,88,1.6,1.15,h2,1.5),'b b2',-OV,LINE,SW+48,330),stand(a,'th A',SW/2,LINE+2),put(b,'th B',SW/2-b.w/2,LINE+16,b.w,b.h),ln());st.append(c)}
- else if(how=='behind'){const a=await T(sp.a,170,104,'dark'),b=await T(sp.b,370,262,'dark',h2);
-  st.append(await bg('b b1',.9),gl('b b2',SW/2,136,96,1.4,1.25,1.7,h2),el('sl bb',stand(b,'th B',SW/2,LINE+30)),gl('b veil',SW/2,LINE+70,40,3,.6,.35,h2),ln(),el('sl aa',stand(a,'th A',SW/2,LINE+44)))}
+ else if(how=='behind'){const a=await T(sp.a,170,104,'dark'),b=await T(sp.b,370,232,'dark',h2),aa=el('sl aa',stand(a,'th A',SW/2,LINE+44));/* a narrow giant (a person): the small thing steps aside, so that it never stands between their feet */
+  if(b.w<b.h*.62)aa.css=`--dx:${(-(b.w*.5+a.w*.5+10)/SW*100).toFixed(1)}%`;
+  st.append(await bg('b b1',.9),gl('b b2',SW/2,136,96,1.4,1.25,1.7,h2),el('sl bb',stand(b,'th B',SW/2,LINE+30)),gl('b veil',SW/2,LINE+70,40,3,.6,.35,h2),ln(),aa)}
  else if(how=='inside'){const a=await T(sp.a,300,300,'dark'),hd=HOLD[sp.a]||[.5,.5],r=Math.min(a.w,a.h)*(sp.k||(/person|couple/.test(sp.a)?.40:.46)),b=await T(sp.b,r*1.25,r,'lit',h2),cx=SW/2-a.w/2+a.w*hd[0],cy=SH-26-a.h+a.h*hd[1];
   st.append(await bg('b b1',1.1),gl('b b2',cx,cy,62,1.5,1.5,.8),await far('fr'),stand(a,'th A',SW/2,SH-26),put(glow(200,200,100,100,26,1,1,h2,1.5),'gw',cx-100,cy-100,200,200),put(b,'th B',cx-b.w/2,cy-b.h/2,b.w,b.h))}
  else if(how=='reaches'){const a=await T(sp.a,150,130,'dark'),b=await T(sp.b,160,140,'dark',h2);
   st.append(gl('b b1',92,150,84,1.1,1.3,1.5,hx,SH,LINE),gl('b b2',318,146,92,1.1,1.3,2.0,h2,SH,LINE),stand(a,'th A',92,LINE+2),put(floor(a,90),'rf A',92-a.w/2-10,LINE,a.w+20,Math.min(a.h,90)),stand(b,'th B',318,LINE+2),put(floor(b,90),'rf B',318-b.w/2-10,LINE,b.w+20,Math.min(b.h,90)),el('sl ln lr'))}
  else if(how=='counts'){let N=sp.of||10,n=sp.n||1;if(N>20){n=Math.max(n>0?1:0,Math.round(n/N*20));N=20}const cols=N<=5?N:N<=10?5:N<=12?4:N<=15?5:7,rows=Math.ceil(N/cols),cw=340/cols,ch=Math.min(cw*2.3,240/rows),d=await T(sp.a,cw*.84,ch*.86,'dark'),l=await T(sp.a,cw*.84,ch*.86,'lit',h2),x0=SW/2-cw*cols/2,y0=190-ch*rows/2;
   const sheet=(from,to,t)=>{const s=D(),c=cv(SW*s,SH*s),x=c.getContext('2d');for(let i=from;i<to;i++)x.drawImage(t.c,(x0+(i%cols)*cw+(cw-t.w)/2)*s,(y0+(i/cols|0)*ch+(ch-t.h))*s,t.w*s,t.h*s);return c};
+  /* with b: n of them turn out to be b, and the rest, the real ones, light up */
+  if(sp.b){const q=await T(sp.b,cw*.84,Math.min(ch*.86,d.h*1.06),'dark',h2),k=N-n,on=put(sheet(0,k,l),'on',0,0,SW,SH),wp=el('sl wp',el('wi',on));wp.css='inset:0';
+   st.append(await bg('b b1',1.5,hx,'space'),gl('b b2',SW/2,170,110,1.6,1.1,1.15),put(sheet(0,k,d),'off',0,0,SW,SH),put(sheet(k,N,d),'gone',0,0,SW,SH),put(sheet(k,N,q),'come',0,0,SW,SH),wp);return st}
   const on=put(sheet(0,n,l),'on',0,0,SW,SH);const wp=el('sl wp',el('wi',on));wp.css='inset:0';
   st.append(await bg('b b1',1.5,hx,'space'),gl('b b2',SW/2,170,110,1.6,1.1,.7),put(sheet(0,N,d),'off',0,0,SW,SH),wp)}
  else if(how=='lift'){const b=await T(sp.b,330,186,'dark',h2);/* the photo itself is put on top by 11-scene.js */

@@ -10,12 +10,14 @@ const SCN=(()=>{let w=null,n=0;const wait=new Map();
  return{draw:async sp=>{const m=await ask(sp);return make(m.t,m.b)},ok:typeof OffscreenCanvas!='undefined'&&typeof Worker!='undefined'}})();
 /* a scene the writer named, made safe; or one the app chooses from the words, the subject and the mood (12-pick.js) */
 const thingOK=n=>typeof n=='string'&&THINGS[n];
+/* a wide thing (a crowd, a train) is a smudge inside somebody's chest: it is their shadow instead */
+const insideWay=o=>{const t=THINGS[o.b];return!INSIDE.has(o.a)?'opens':t&&t[0]/t[1]>2.25?'shadow':'inside'};
 function sceneOf(p){const s=isObj(p.scene)?p.scene:null,k=pickScene(p),L=n=>LIGHTS[n]?n:null;let o;
  if(p.ph){const g=p.mood=='grim';o={how:!g&&s&&thingOK(s.b)?'lift':'look',b:s&&s.b,light:L(s&&s.light)||k.light,light2:L(s&&s.light2)||k.light2,focus:!g&&s&&Array.isArray(s.focus)&&s.focus.every(x=>+x>=0&&+x<=100)?s.focus.map(Number):[50,p.ph.h>p.ph.w*1.05?22:42],u:p.ph.u,alt:p.ph.alt}}
  else if(p.mood=='grim')o={how:'still',a:s&&thingOK(s.a)?s.a:k.a,light:'grey',light2:'grey',place:s&&PLACES.includes(s.place)?s.place:'hills'};
  else if(s&&HOWS.includes(s.how)&&thingOK(s.a)&&(thingOK(s.b)||s.how=='counts'||s.how=='still'))o={how:s.how,a:s.a,b:s.b,n:Math.max(0,+s.n|0)||1,of:Math.min(20,Math.max(2,+s.of|0||10)),light:L(s.light)||k.light,light2:L(s.light2)||L(s.light)||k.light2,place:PLACES.includes(s.place)?s.place:'table'};
  else o={...k,...(s&&thingOK(s.a)?{a:s.a}:{}),...(s&&thingOK(s.b)?{b:s.b}:{}),light:L(s&&s.light)||k.light,light2:L(s&&s.light2)||k.light2};
- if(o.how=='inside'&&!INSIDE.has(o.a))o.how='opens';if(o.how=='counts')o.n=Math.min(o.n,o.of);
+ if(o.how=='inside')o.how=insideWay(o);if(o.how=='counts')o.n=Math.min(o.n,o.of);
  o.seed=hash(p.key||p.id||'x')%1e9;return o}
 /* the movement: scroll-tied styles where the browser has them, the same keyframes stepped from the scroll where it hasn't */
 const SDA=CSS.supports('animation-timeline:view()')&&CSS.supports('timeline-scope:--a');
@@ -32,7 +34,7 @@ async function fill(box,o){if(box._o===o&&(box._on||box._busy))return;box._o=o;b
    const real=st,ro=o;
    try{await Promise.race([ok,new Promise((_,n)=>setTimeout(n,1500))]);if(m.decode)await m.decode()}catch(e){/* no photo, or a slow one: the scene the app would have drawn stands in. A late photo takes its place only while nobody is looking */
     ok.then(()=>m.decode?m.decode():0).then(()=>{const put=()=>{if(mine!==box._n||!box.isConnected)return;const r=box.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight){COL(box.closest('[data-id]')||box,ro);box.replaceChildren(real)}else setTimeout(put,900)};put()}).catch(()=>{});
-    o={...pickScene(box._p||{sub:'news',top:''}),seed:1};if(thingOK(ro.b)){o.b=ro.b;o.light2=ro.light2;if(o.how=='counts'||o.how=='still')o.how='over'}if(o.how=='inside'&&!INSIDE.has(o.a))o.how='opens';COL(box.closest('[data-id]')||box,o);st=await SCN.draw(o)}}
+    o={...pickScene(box._p||{sub:'news',top:''}),seed:1};if(thingOK(ro.b)){o.b=ro.b;o.light2=ro.light2;if(o.how=='counts'||o.how=='still')o.how='over'}if(o.how=='inside')o.how=insideWay(o);COL(box.closest('[data-id]')||box,o);st=await SCN.draw(o)}}
   else st=await SCN.draw(o);
   if(mine!==box._n)return;box.replaceChildren(st);box._on=1;st.animate&&!RM.matches&&st.animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease-out'})}
  catch(e){if(mine===box._n){box.replaceChildren(el('st w-none'));box._on=1}}

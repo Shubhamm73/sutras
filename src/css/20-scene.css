@@ -35,7 +35,7 @@
 .w-under .b1{animation-name:u1}@keyframes u1{0%,40%{opacity:1}100%{opacity:.5}}.w-under .ln{animation-name:lu}@keyframes lu{0%,10%{opacity:0;transform:scaleX(.1)}45%{opacity:1;transform:none}100%{opacity:.7}}
 /* behind */
 .bb,.aa{inset:0;animation-name:bb;transform-origin:50% 72%}@keyframes bb{0%,25%{opacity:0;transform:scale(1.12)}85%,100%{opacity:1;transform:none}}
-.aa{animation-name:aa}@keyframes aa{0%,8%{transform:scale(1.9)}88%,100%{transform:scale(1)}}.veil{mix-blend-mode:normal;opacity:0}
+.aa{animation-name:aa}@keyframes aa{0%,8%{transform:scale(1.9)}88%,100%{transform:translateX(var(--dx,0%)) scale(1)}}.veil{mix-blend-mode:normal;opacity:0}
 .w-behind .ln{top:72%}
 /* inside */
 .w-inside .A{animation-name:ia;transform-origin:50% 60%}@keyframes ia{0%{transform:scale(.94)}100%{transform:scale(1.05)}}
@@ -47,6 +47,7 @@
 .w-reaches .B{animation-name:rb}@keyframes rb{0%,30%{opacity:.0}75%,100%{opacity:1}}
 /* counts */
 .wp{overflow:hidden;animation-name:wo}.wi{position:absolute;inset:0;animation-name:wi}@keyframes wo{0%,16%{transform:translateX(-100%)}85%,100%{transform:none}}@keyframes wi{0%,16%{transform:translateX(100%)}85%,100%{transform:none}}
+.w-counts .gone{animation-name:cg}@keyframes cg{0%,26%{opacity:1}58%,100%{opacity:0}}.w-counts .come{animation-name:cc}@keyframes cc{0%,32%{opacity:0;transform:translateY(1.5%)}66%,100%{opacity:1;transform:none}}
 .w-counts .off{animation-name:of}@keyframes of{0%{opacity:1}100%{opacity:.8}}
 .w-still .A,.w-still .rf{animation-name:none}
 
