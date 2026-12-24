@@ -115,8 +115,8 @@ def main(argv):
                 e = int(.02 * V.sr)
                 v[:e] *= np.linspace(0, 1, e)
                 v[-e:] *= np.linspace(1, 0, e)
-                v *= .11 / max(loud(v), 1e-4)
-                b = bell(V.sr) * .085
+                v *= .195 / max(loud(v), 1e-4)      # as loud as the briefing itself
+                b = bell(V.sr) * .28
                 y = np.zeros(max(len(b), int(VOICE_AT * V.sr) + len(v)) + int(.05 * V.sr), 'float32')
                 y[:len(b)] += b
                 y[int(VOICE_AT * V.sr):int(VOICE_AT * V.sr) + len(v)] += v
@@ -124,7 +124,7 @@ def main(argv):
                 B.to_mp3((y * 32767).astype('<i2').tobytes(), V.sr, os.path.join(OUT, name(k, i)), s)
                 info[k, i] = {'f': name(k, i), 'say': s, 'dur': round(len(y) / V.sr, 2), 'tv': VOICE_AT, 'hz': round(B.pitch((v * 32767).clip(-32767, 32767).astype('<i2').tobytes(), V.sr))}
         print(f'{len(todo)} lines, {V.sent} characters sent, voice {B.VOICE}')
-    b = bell() * .085
+    b = bell() * .28      # soft, but heard on a phone in a room
     B.to_mp3((b * 32767).astype('<i2').tobytes(), 24000, os.path.join(OUT, 'bell.mp3'), 'bell')
     cues = {k: [info[k, i] for i in range(len(L)) if (k, i) in info] for k, L in CUES.items()}
     with open(f, 'w', encoding='utf-8') as h:
