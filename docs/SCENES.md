@@ -53,7 +53,7 @@ The photo is the ordinary side, so there is no `a`. Either name what it opens to
 
 **Signs of what is really meant:** heart, brain, eye, tooth, hand, speech-bubble, search-box, map-pin, signpost, flag, anchor, hook, mousetrap, spider-web, dominoes, scales, weighing-scale, gears, gavel, ballot-box, podium, empty-plinth, globe, cubes, crates, mosaic, pigeonholes, bolt, flame, sun, raindrop, cloud.
 
-**Machines, places and power:** car, bus, truck, banana-truck, rickshaw, scooter, cycle, train, plane, drone, satellite, spaceship, missile, launchpad, cargo-ship, tanker, steamer, sailboat, rowboat, submarine, tank, cart, factory, pumpjack, barrel, pipes, pylon, turbine, windmill, radio-mast, crane, mine-tower, servers, chip, robot, network, decision-tree, skyline, village, market, bank, parliament, temple, gate, ruins, lighthouse, howrah-bridge, mri.
+**Machines, places and power:** car, bus, truck, banana-truck, rickshaw, scooter, cycle, train, plane, drone, satellite, spaceship, missile, launchpad, cargo-ship, tanker, steamer, sailboat, rowboat, submarine, tank, cart, factory, pumpjack, barrel, pipes, pylon, turbine, windmill, radio-mast, crane, mine-tower, servers, chip, robot, network, decision-tree, skyline, village, market, bank, parliament, temple, mosque, gate, ruins, lighthouse, howrah-bridge, mri.
 
 **Nature and science:** tree, bare-tree, banyan, palm, pines, roots, sprout, leaf, flower, reeds, mushrooms, nest, egg, birds, crow, bat, bee, butterfly, butterflies, ant, snake, turtle, fish, whale, octopus, reef, cat, dog, cow, sheep, elephant, iceberg, volcano, wave, raindrops, balloon, party-balloon, germs, virus, dna, neuron, molecule, atom, planet.
 
