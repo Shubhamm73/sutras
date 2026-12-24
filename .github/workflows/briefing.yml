@@ -22,6 +22,10 @@ on:
       date:
         description: 'Day to (re)make (YYYY-MM-DD). Empty means the newest published day.'
         required: false
+      cues:
+        description: 'yes: make the missing clips of the bell and words between posts (scripts/make_cues.py), and no briefing'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -56,13 +60,14 @@ jobs:
           D="${{ github.event.inputs.date }}"
           [ -z "$D" ] && D=$(python3 -c "import json;print(json.load(open('data/latest.json'))['date'])")
           echo "date=$D" >> "$GITHUB_OUTPUT"
-          if [ "${{ github.event_name }}" = push ] && [[ "$MSG" != *"[make briefing]"* ]]; then echo "Push: samples only."; echo "go=no" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event.inputs.cues }}" = yes ]; then echo "cues=yes" >> "$GITHUB_OUTPUT"; echo "go=no" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = push ] && [[ "$MSG" != *"[make briefing]"* ]]; then echo "Push: samples only."; echo "go=no" >> "$GITHUB_OUTPUT"
           elif [ ! -f "data/day-$D.json" ]; then echo "No day file for $D."; echo "go=no" >> "$GITHUB_OUTPUT"
           elif [ -f "data/audio/brief-$D.mp3" ] && [ "${{ github.event_name }}" = workflow_run ]; then echo "Briefing for $D already made."; echo "go=no" >> "$GITHUB_OUTPUT"
           else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
 
       - name: Set up the encoder
-        if: steps.day.outputs.go == 'yes' || steps.day.outputs.samples == 'yes'
+        if: steps.day.outputs.go == 'yes' || steps.day.outputs.samples == 'yes' || steps.day.outputs.cues == 'yes'
         run: |
           command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
           ffmpeg -hide_banner -version | head -1
@@ -73,6 +78,13 @@ jobs:
         continue-on-error: true
         run: python3 scripts/make_briefing.py --samples
 
+      - name: The bell and the words between posts
+        if: steps.day.outputs.cues == 'yes'
+        continue-on-error: true
+        run: |
+          [ -n "$SUTRAS_RAW" ] && export SUTRAS_RAW="$SUTRAS_RAW/cues"
+          python3 scripts/make_cues.py
+
       - name: Read the day aloud
         if: steps.day.outputs.go == 'yes'
         continue-on-error: true
@@ -81,7 +93,7 @@ jobs:
         run: python3 scripts/make_briefing.py "$D"
 
       - name: Commit and push
-        if: steps.day.outputs.go == 'yes' || steps.day.outputs.samples == 'yes'
+        if: steps.day.outputs.go == 'yes' || steps.day.outputs.samples == 'yes' || steps.day.outputs.cues == 'yes'
         env:
           D: ${{ steps.day.outputs.date }}
           GH_TOKEN: ${{ github.token }}

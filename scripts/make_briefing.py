@@ -107,8 +107,8 @@ def script(d):
         P = [{'ch': 'hello', 'say': plain(d.get('hello'))}]
         for p in d.get('posts') or []:
             a, b = (p.get('say') or ['', ''])[:2]
-            P.append({'ch': 'post', 'to': p['key'], 'half': 0, 'verse': p.get('sub') == 'shayari', 'say': plain(a)})
-            P.append({'ch': 'post', 'to': p['key'], 'half': 1, 'verse': p.get('sub') == 'shayari', 'say': plain(b)})
+            P.append({'ch': 'post', 'to': p['key'], 'half': 0, 'verse': bool(p.get('verse')), 'sans': p.get('sub') in ('shloka', 'shastra'), 'say': plain(a)})
+            P.append({'ch': 'post', 'to': p['key'], 'half': 1, 'verse': bool(p.get('verse')), 'sans': p.get('sub') in ('shloka', 'shastra'), 'say': plain(b)})
         return [p for p in P + [{'ch': 'bye', 'say': plain(d.get('bye'))}] if p['say']]
     L = d.get('listen')
     parts = (L or {}).get('parts') if isinstance(L, dict) else None
@@ -136,7 +136,7 @@ def estimate(P, d, speed=1.0):  # seconds
 
 STYLE = 'warm, calm and clear, like a friend telling you the morning news; natural and unhurried'   # one, for every word, every day
 GAP_TURN = 0.85   # format 3: the breath before the turn (gaps between posts are GAP_CH)
-MAX_SEC3 = 480    # format 3 holds all 20 posts; a reader hears 12, about 4 minutes
+MAX_SEC3 = 480    # format 3 holds all 20 posts; a reader hears 15, about 5 minutes
 BLOCKS = (('open', 'news'), ('markets', 'world', 'lessons'), ('poems', 'verse', 'close'))   # only if the one call fails
 PAUSE = ' <long pause> '
 
@@ -427,7 +427,7 @@ def render3(d, P, voice=VOICE):
     the same reading twice, by half posts and by whole posts, before anything is paid for again."""
     V = Voice(voice)
     texts = [p['say'] for p in P]
-    chs = ['poems' if p.get('verse') and p.get('half') else 'talk' for p in P]
+    chs = [('verse' if p.get('sans') else 'poems') if p.get('verse') and p.get('half') else 'talk' for p in P]
     pcm = V.say(PAUSE.join(texts), STYLE)
     calls, how, pad = 1, 'halves', .06
     n = len(pcm) // 2 / V.sr
@@ -442,7 +442,7 @@ def render3(d, P, voice=VOICE):
                 units.append([i, i + 1] if i + 1 < len(P) and P[i + 1].get('to') == p['to'] else [i])
         units.sort()
         T = [PAUSE.join(texts[i] for i in u) for u in units]
-        K = ['poems' if any(P[i].get('verse') for i in u) else 'talk' for u in units]
+        K = [('verse' if P[u[0]].get('sans') else 'poems') if any(P[i].get('verse') for i in u) else 'talk' for u in units]
         whole = split_parts(pcm, V.sr, [t.replace(PAUSE, ' ') for t in T], K)
         how = 'whole posts'
         if whole:
