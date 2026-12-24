@@ -8,6 +8,8 @@
  --serif:NS,DV,Georgia,'Noto Serif',serif;--sans:DI,DV,Inter,system-ui,sans-serif;--deva:DV,'Noto Serif Devanagari',serif;
  --t1:13px;--t2:15px;--t3:17px;--t4:22px;--t5:26px;--t6:34px;--side:20px;--e:cubic-bezier(.2,.8,.2,1);
  --vh:100svh;--sw:min(100vw,calc(var(--vh)*.52));--sh:calc(var(--sw)*360/412);--nav:calc(56px + env(safe-area-inset-bottom))}
+/* a phone's picture goes edge to edge, also with the browser's bars showing */
+@media(max-width:699px) and (orientation:portrait){:root{--sw:min(100vw,calc(var(--vh)*.62))}}
 [data-tsz=s]{--t2:14px;--t3:16px;--t4:20px;--t5:24px}[data-tsz=l]{--t1:14px;--t2:16.5px;--t3:19px;--t4:24px;--t5:28.5px}[data-tsz=x]{--t1:15px;--t2:18px;--t3:21px;--t4:26.5px;--t5:31px;--t6:36px}
 *{box-sizing:border-box;margin:0;min-width:0}html{background:var(--bg);-webkit-text-size-adjust:100%;scrollbar-color:#3a352f transparent}
 body{background:var(--bg);color:var(--ink);font:400 var(--t3)/1.52 var(--sans);letter-spacing:-.008em;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;overflow-x:clip;overscroll-behavior-y:none}

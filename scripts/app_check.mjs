@@ -10,7 +10,7 @@
      offline  opens with no network, and takes over cleanly from the old app's offline copy
      speed    frame times while scrolling and opening a story, with the processor slowed down 6x (phone), 4x (tablet), 2x (laptop)
    --looks-warn: only a page that doesn't open, is empty or errors fails; everything else is a warning (Import today's feed)
-   Usage:  node scripts/app_check.mjs [--root .|dist] [--part ...] [--day YYYY-MM-DD | --day-file FILE] [--size 412x915] [--out app-check]
+   Usage:  node scripts/app_check.mjs [--root .|dist] [--part ...] [--day YYYY-MM-DD | --day-file FILE] [--size 412x915] [--out app-check] [--real-photos]
    Needs:  npm i --no-save playwright-core  and Google Chrome (or CHROME_PATH). Pictures of the day's posts are saved in --out to look at.
    Exit:   0 clean, 1 problems, 2 could not run */
 import http from 'node:http';
@@ -50,6 +50,7 @@ async function page(W, H, o = {}) {
   if (o.lt) await c.addInitScript(() => { if (!localStorage.dr_set) localStorage.dr_set = '{"lt":true}'; });
   if (o.store) await c.addInitScript(s => { if (!sessionStorage.seeded) { sessionStorage.seeded = 1; for (const k in s) localStorage.setItem(k, s[k]); } }, o.store);
   const p = await c.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/ERR_|Failed to load/.test(m.text())) p.errs.push(m.text()); });
+  if (process.argv.includes('--real-photos')) return p;/* the photos themselves, for a person to judge */
   await c.route(/^https:\/\//, r => /\.(jpe?g|png|webp)|wikimedia/i.test(r.request().url()) && !o.nophoto ? setTimeout(() => r.fulfill({body: PHOTO, contentType: 'image/jpeg'}).catch(() => {}), o.slow || 0) : r.abort());
   return p;
 }

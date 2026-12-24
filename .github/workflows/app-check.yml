@@ -52,7 +52,8 @@ jobs:
         if: always() && contains(github.event.head_commit.message, '[look]') && contains(steps.go.outputs.run, 'posts') && startsWith(github.ref, 'refs/heads/claude/')
         run: |
           B=${GITHUB_REF#refs/heads/}; git config user.name app-check; git config user.email actions@users.noreply.github.com
-          mkdir -p _look; cp app-check/post-412-*.jpg app-check/post-1300-*.jpg _look/ 2>/dev/null || true
+          f=$(ls rehearsal/daily-reels-*.json | sort | tail -1); node scripts/app_check.mjs --root dist --part posts --size 412x780,1300x800 --real-photos --day-file "$f" --out /tmp/look || true
+          mkdir -p _look; cp /tmp/look/post-*.jpg _look/ || true
           git add -f _look; git commit -q -m "Pictures to look at [part: none]"; git pull -q --no-edit origin "$B"; git push -q origin "HEAD:$B"
       - uses: actions/upload-artifact@v4
         if: always() && steps.go.outputs.run != ''
