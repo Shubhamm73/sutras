@@ -216,7 +216,10 @@ def main(argv):
     for p in d.get('posts') or []:
         e = {'k': p['key'], 'kind': 'post', 'tp': p['sub'], 't': p['top'], 'fp': check_day.fingerprint(p['top']), 'i': p['idea'],
              'c': ' '.join(p['turn'])[:160], 'l': p['line'], 'd': ds, 'lv': 1}
-        if p.get('who') and p.get('work'):
+        for a, b in (('corner', 'cn'), ('shelf', 'sh'), ('do', 'do')):
+            if p.get(a):
+                e[b] = p[a]
+        if p.get('who') and p.get('work') and p['sub'] in ('book', 'thinkers'):
             e['wk'] = check_day.work_id({'a': p['who'], 'w': p['work']})
             e['wa'] = ' '.join(sorted(check_day.idea_stems(p['who'])))
         hist['entries'].append(e)

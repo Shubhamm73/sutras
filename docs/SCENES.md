@@ -1,7 +1,5 @@
-# Scenes: how a post opens (APP, 24 Dec 2026, v1)
+# Scenes: how a post opens
 A scene is one ordinary thing and its underside. It stays on screen while the reader scrolls: they see the ordinary thing with `top`, and as they reach `turn` it opens and the other thing appears. So a scene is the post told a second time, without words.
-
-**The same names as a list for the checker: `scenes.json` beside this file** (it goes to `lib/scenes.json` in the repo; APP owns it).
 
 ## What to write
 ```json

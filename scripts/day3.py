@@ -1,4 +1,4 @@
-"""The checker for a day in format 3: 20 short posts, each an ordinary thing turned over (docs/FORMAT.md).
+"""The checker for a day in format 3: 20 short posts of 13 kinds, each an ordinary thing turned over (docs/FORMAT.md).
 scripts/check_day.py calls it by itself for a file whose "fmt" is 3; days before that keep the old rules.
 
 What it can see: that a post is whole, that its figures and quotes are on its source pages (--live), that nothing was
@@ -17,20 +17,27 @@ from datetime import date, datetime, timedelta, timezone
 import check_day as C
 import voice as V
 
-RULES = '3.0'               # goes up with every change to the writing rules or this file; written into the day as `made`
-SUBS = ('people', 'power', 'ai', 'science', 'cricket', 'thinkers', 'shayari', 'news')
-MADE = {'people': 3, 'power': 3, 'ai': 2, 'science': 3, 'cricket': 2, 'thinkers': 2, 'shayari': 2, 'news': 3}   # the usual 20
-SHOWN = {'people': 2, 'power': 2, 'ai': 1, 'science': 2, 'cricket': 1, 'thinkers': 1, 'shayari': 1, 'news': 2}  # the first 12
-LEAST = {'people': 2, 'power': 2, 'ai': 1, 'science': 2, 'cricket': 1, 'thinkers': 1, 'shayari': 1, 'news': 1}
+RULES = '3.1'               # goes up with every change to the writing rules or this file; written into the day as `made`
+SUBS = ('shloka', 'shastra', 'man', 'shayari', 'poem', 'book', 'saying', 'people', 'ai', 'sport', 'power', 'news', 'world')
+OLD_SUBS = {'thinkers': 'book', 'science': 'world', 'cricket': 'sport'}   # 24 December 2026 only
+SHOWN = {**{s: 1 for s in SUBS}, 'world': 3}      # the first 15: the day for someone new
+HEAD = sum(SHOWN.values())
+MAY_MISS, MISS = ('ai', 'sport', 'power', 'news'), 2   # kinds that need something real that day; at most two may be missing
+MOST = {'world': 5, 'people': 3}                  # of one kind in the whole day; 2 of any other, 3 of sport or news on a big day
+LIVED = ('shloka', 'shastra', 'man')              # each leaves one small thing to do today
+VERSE = ('shloka', 'shayari', 'poem')
+OLD_WORDS = ('shloka', 'shastra', 'shayari', 'poem')   # spread out, never bunched
+SHELVES = ('self-help', 'novel', 'biography', 'ideas')
+CORNERS = ('physics', 'chemistry', 'biology', 'body', 'animals', 'plants', 'oceans', 'space', 'environment', 'maths', 'made things', 'cities')
 MOODS = ('light', 'warm', 'calm', 'tense', 'grim')
 FIELDS = {'key', 'sub', 'side', 'idea', 'mood', 'top', 'turn', 'line', 'more', 'say', 's', 'proof', 'ph', 'scene', 'after', 'new',
-          'kept', 'verse', 'who', 'work'}
+          'kept', 'verse', 'who', 'work', 'at', 'do', 'corner', 'shelf'}
 DAY_FIELDS = {'fmt', 'date', 'updated', 'posts', 'tomorrow', 'hello', 'bye', 'mkt', 'made', 'cut', 'read'}
 N_POSTS, MIN_LIVE = (18, 20), 14
-SAY_POST, SAY_POEM = 50, 62   # spoken words: a poem has more, because its verse is read out whole
+SAY_POST, SAY_POEM = 50, 62   # spoken words: a shloka, a shayari or a poem has more, because its verse is read out whole
 OPENED = {}                  # what the last look at the sources could open: {'ok': n, 'of': n}
 FLIPS, YOU_OPEN, SAME_OPEN, ASK_OPEN, NO_TURNS, STUDIES = 3, 6, 3, 2, 7, 7
-SAY_DAY = (560, 900)        # spoken words in the whole day: about 4 to 6 minutes and what a morning's recording costs today
+SAY_DAY = (560, 950)        # spoken words in the whole day: about 4 to 6 minutes and what a morning's recording costs today
 KEY = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
 FIG = re.compile(r'(?<![\w.])[₹$€£]?\d[\d,]*(?:\.\d+)?%?')
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -69,6 +76,26 @@ def same_idea(a, b):
     return n >= 2 and n / min(len(a), len(b)) >= .75
 
 
+HIS_TURN = 4   # how many of his poets may be chosen from, in each kind
+
+
+def poets(ds, W):
+    """({kind: his poets}, {kind: poets who should be better known}, when each last ran), longest waiting first"""
+    his, less, _, last = C.writer_queues(ds, W)
+    k = lambda x: 'shayari' if x['lang'] in ('ur', 'fa') else 'poem'
+    return ({t: [x for x in his if k(x) == t] for t in ('shayari', 'poem')}, {t: [x for x in less if k(x) == t] for t in ('shayari', 'poem')}, last)
+
+
+def waiting_corners(ds):
+    """the corners of how the world works, longest waiting first"""
+    last = {}
+    for d in past_days3(ds):
+        for p in posts_of(d):
+            if p.get('sub') == 'world':
+                last[p.get('corner')] = d['date']
+    return sorted(CORNERS, key=lambda c: (last.get(c, ''), CORNERS.index(c)))
+
+
 def posts_of(d):
     return [p for p in d.get('posts') or [] if isinstance(p, dict)]
 
@@ -94,7 +121,7 @@ def text_of(p):
     return ' '.join(V.norm(x) for x in out if x)
 
 
-def shape_faults(p):
+def shape_faults(p, old=False):
     out = []
     bad = out.append
     extra = set(p) - FIELDS
@@ -102,12 +129,29 @@ def shape_faults(p):
         bad(f'has fields the app does not know: {", ".join(sorted(extra))} (docs/FORMAT.md)')
     if not (isinstance(p.get('key'), str) and KEY.match(p['key']) and len(p['key']) <= 48):
         bad('key is small letters, digits and hyphens, up to 48 characters')
-    if p.get('sub') not in SUBS:
+    sub = p.get('sub')
+    if sub not in SUBS and not (old and sub in OLD_SUBS):
         bad(f'sub is one of {", ".join(SUBS)}')
     if p.get('mood') not in MOODS:
         bad(f'mood is one of {", ".join(MOODS)}')
-    if p.get('sub') == 'science' and p.get('side') not in ('made', 'nature'):
-        bad('a science post has side: "made" (things people built) or "nature"')
+    if 'side' in p and not old:
+        bad('side is from the old format; a world post has corner')
+    do = p.get('do')
+    if sub in LIVED:
+        if not (isinstance(do, str) and 4 <= len(do.split()) and len(do) <= 140 and len(V.sents(do)) <= 2):
+            bad(f'a {sub} post has do: one small thing, in one sentence of up to 140 characters, that a tired person can do today')
+        elif re.search(r'\b(always|never again|every day|daily|for the rest of|be more|become|try to be|remember that|believe)\b', do, re.I):
+            bad(f'do is one act today, not a resolution: “{do}”')
+    elif do is not None:
+        bad(f'do belongs to {", ".join(LIVED)} posts only')
+    if sub == 'world' and not (isinstance(p.get('corner'), str) and re.fullmatch(r'[a-z][a-z ]{2,22}', p['corner'])):
+        bad(f'a world post names its corner: {", ".join(CORNERS)}, or a new one in small letters')
+    if sub == 'shastra' and not (p.get('work') and p.get('at')):
+        bad('a shastra post names work (the text) and at (where in it: chapter and verse, or the episode)')
+    if sub == 'book' and not (p.get('who') and p.get('work') and p.get('shelf') in SHELVES):
+        bad(f'a book post names who (the author), work (the title) and shelf: {", ".join(SHELVES)}')
+    if sub == 'saying' and not (p.get('who') and re.search(r'“[^”]{6,}”', str(p.get('top')))):
+        bad('a saying post has the saying in curly quotes in top, and who: the one who can be shown to have said it first, or “Nobody knows”')
     for f in ('top', 'line', 'idea'):
         if not (isinstance(p.get(f), str) and p[f].strip()):
             bad(f'{f} is missing')
@@ -140,8 +184,8 @@ def shape_faults(p):
         tot = len(V.words(' '.join(x if isinstance(x, str) else f'{x.get("q")} {x.get("a")}' for x in more if isinstance(x, (str, dict)))))
         if not 60 <= tot <= 260:
             bad(f'more is {tot} words in all; about 90 to 180 is a story, more is an article')
-        if q > 1 or (q and (p.get('mood') == 'grim' or p.get('sub') == 'shayari')):
-            bad('at most one question in more, and none on a grim or shayari post')
+        if q > 1 or (q and (p.get('mood') == 'grim' or p.get('sub') in VERSE)):
+            bad('at most one question in more, and none on a grim post or one with a verse')
         terms = V.TERM.findall(' '.join(x if isinstance(x, str) else str(x.get('a')) for x in more if isinstance(x, (str, dict))))
         if len(terms) > 2:
             bad('at most two {word|meaning} in more; if it needs a third, use plainer words')
@@ -157,8 +201,6 @@ def shape_faults(p):
         if C.PLACEHOLDER.search(t[1]):
             bad(f'{t[0]} still holds a placeholder')
             break
-    if p.get('sub') == 'thinkers' and not (p.get('who') and p.get('work')):
-        bad('a thinkers post names who and work: the person, and the book, letter or speech it comes from')
     if p.get('after') and not (isinstance(p.get('new'), str) and 5 <= len(p['new']) <= 110):
         bad('a post with after has new: one short line on what changed')
     if p.get('mood') == 'light' and p.get('sub') == 'news' and re.search(r'\b(dead|died|killed|bodies|deaths?|funeral|missing)\b', ' '.join([str(p.get('top')), *p['turn']]), re.I):
@@ -194,8 +236,8 @@ def proof_faults(p):
             out.append(f'{u} is a search result, not a page you read')
     if p.get('sub') == 'news' and len({C.site_of(u) for _, u in s}) < 2:
         out.append('a news post rests on two different sites that both report it')
-    if p.get('sub') == 'shayari' and not (p.get('verse') or {}).get('own') and len({C.site_of(u) for _, u in s}) < 2:
-        out.append('a verse needs two different sites that print it under this poet’s name; many couplets online carry the wrong one')
+    if p.get('verse') and not (p.get('verse') or {}).get('own') and len({C.site_of(u) for _, u in s}) < 2:
+        out.append('a verse needs two different sites that print it under this name; many lines online carry the wrong one')
     if not (isinstance(pr, list) and pr and all(isinstance(x, list) and len(x) == 2 and isinstance(x[0], int) and 1 <= x[0] <= len(s) and isinstance(x[1], str) for x in pr)):
         return out + ['proof is missing: [[1, "the source’s own words, copied exactly"]], where 1 is the first source in s. Copy the sentence your underside rests on']
     for n, q in pr:
@@ -213,11 +255,11 @@ def proof_faults(p):
 
 
 def verse_faults(p, W, printed, no):
-    v = p.get('verse')
-    if p.get('sub') != 'shayari':
-        return ['verse belongs to shayari posts only'] if v else []
+    v, sub = p.get('verse'), p.get('sub')
+    if sub not in VERSE and not (sub == 'shastra' and v):
+        return ['verse belongs to shloka, shayari, poem and shastra posts only'] if v else []
     if not isinstance(v, dict):
-        return ['a shayari post has verse: {by, years, year, lines, roman, en}']
+        return [f'a {sub} post has verse (docs/FORMAT.md)']
     out = []
     lines, rom = v.get('lines') or [], v.get('roman') or []
     if not (isinstance(lines, list) and 1 <= len(lines) <= 6 and all(isinstance(x, str) and x.strip() and len(x) <= 90 for x in lines)):
@@ -229,9 +271,23 @@ def verse_faults(p, W, printed, no):
         out.append('verse.lines are all in Devanagari; the English letters go in roman')
     if not (isinstance(v.get('en'), str) and 6 <= len(v['en'].split()) <= 45):
         out.append('verse.en says plainly what the lines mean, in one or two sentences')
+    if sub in ('shloka', 'shastra'):
+        if not (v.get('by') and v.get('at')):
+            out.append('verse has by (the text, like “Bhagavad Gita”) and at (the place in it, like “6.35”)')
+        if not deva:
+            out.append('a shloka stands in Devanagari, copied letter by letter from a good edition')
+        if v.get('tr') and v['tr'] != 'Sutras' and not C._tr_ok('tr. ' + str(v['tr'])):
+            out.append(f'verse.en is our own plain words, or a translation from before {C.PD_YEAR} named in tr')
+        for ln in lines:
+            n = _deva(ln)
+            if n in printed:
+                out.append(f'the verse {ln[:40]!r} already ran ({printed[n]}); choose another')
+        return out
     x = C.writer_of(v.get('by'), W)
     if not x:
         return out + [f'verse.by {v.get("by")!r} is not on the roster lib/writers.json (python3 scripts/check_day.py --brief shows whose turn it is)']
+    if (x['lang'] in ('ur', 'fa')) != (sub == 'shayari'):
+        out.append(f'{x["n"]} goes under {"shayari" if x["lang"] in ("ur", "fa") else "poem"}: shayari is Urdu and Persian verse, a poem is everything else (dohas, Hindi, English, the world)')
     if x['lines'] == 'own':
         if v.get('own') is not True:
             out.append(f'nothing {x["n"]} wrote may be printed. Tell the life and the idea, write lines of our own, and set verse.own to true')
@@ -255,25 +311,29 @@ def verse_faults(p, W, printed, no):
     return out
 
 
+def _deva(t):
+    return re.sub(r'[^\u0900-\u0963]', '', str(t)).replace('ः', '').replace('म्', 'ं')
+
+
 def say_faults(p):
     s = p.get('say')
     if not (isinstance(s, list) and len(s) == 2 and all(isinstance(x, str) and x.strip() for x in s)):
         return ['say is two spoken parts: [the ordinary side, the underside with the line]']
     out, tx = [], ' '.join(s)
     hi, n, _ = C._brief_mix(tx)
-    top = SAY_POEM if p.get('sub') == 'shayari' else SAY_POST
+    top = SAY_POEM if p.get('verse') else SAY_POST
     if not 22 <= n <= top:
         out.append(f'say is {n} words; about 40 is right and {top} is the most (each word is paid for, and the listener is making chai)')
     if re.search(r'\d', tx):
         out.append('say has digits; write numbers as they are spoken (seventeen percent, दस रुपये)')
-    if p.get('sub') == 'shayari':
+    if p.get('verse'):
         q = tx   # lines quoted in English don't count: the talk around them is Hindi
         for x in (p.get('verse') or {}).get('lines') or []:
             if not C.DEVA.search(str(x)):
                 q = re.sub(r'\W+'.join(map(re.escape, re.findall(r'\w+', str(x)))), ' ', q, flags=re.I)
         hi, n, _ = C._brief_mix(q)
         if n and hi / n < .8:
-            out.append(f'say is {round(100 * hi / n)}% Hindi; a poem and its meaning are spoken about 90% in Hindi')
+            out.append(f'say is {round(100 * hi / n)}% Hindi; a verse and its meaning are spoken about 90% in Hindi')
         v = p.get('verse') or {}
         if any(C.DEVA.search(str(x)) for x in v.get('lines') or []):
             miss = [x for x in v['lines'] if not _has_line(x, tx)]
@@ -297,7 +357,7 @@ def science_faults(p):
     if m:
         out.append(f'“{m.group(0)}” hides who found it. Say who, and how many people or where, or say “one small study”')
     m = re.search(r'\b(proves|proven|proved) that\b', t, re.I)
-    if m and p.get('sub') in ('people', 'ai', 'power'):
+    if m and p.get('sub') in ('people', 'man', 'ai', 'power'):
         out.append('a study suggests; it doesn’t prove. Say it at the strength it has')
     return out
 
@@ -346,7 +406,7 @@ def post_faults(p, ctx):
                 break
     elif p['after'] not in ctx['keys']:
         out.append(f'after {p["after"]!r} is no earlier post (python3 scripts/check_day.py --brief lists the running stories)')
-    if p.get('sub') == 'thinkers' and p.get('who') and p.get('work'):
+    if p.get('sub') == 'book' and p.get('who') and p.get('work'):
         w = C.work_id({'a': p['who'], 'w': p['work']})
         if w in ctx['works']:
             out.append(f'{p["work"]} already had its post ({ctx["works"][w]})')
@@ -365,47 +425,61 @@ def post_faults(p, ctx):
 
 # ---------- the day ----------
 def order_faults(P):
-    out, head = [], P[:12]
+    out, head = [], P[:HEAD]
     n = {s: sum(p.get('sub') == s for p in head) for s in SUBS}
-    for s in SUBS:
-        if not max(0, SHOWN[s] - 1) <= n[s] <= SHOWN[s] + 1:
-            out.append(f'the first 12 posts have {n[s]} {s}; about {SHOWN[s]} is the mix')
-    if n['people'] < 1 or n['science'] < 1:
-        out.append('the first 12 need people and science in them')
-    for a, b in zip(head, head[1:]):
+    gone = [s for s in SUBS if not n[s]]
+    if len(gone) > MISS or set(gone) - set(MAY_MISS) or n['world'] < 3:
+        out.append(f'the first {HEAD} posts have one of each kind and three of world; missing: {", ".join(gone) or "a world post"}')
+    if any(n[s] > SHOWN[s] + (2 if gone else 1) for s in SUBS):
+        out.append(f'the first {HEAD} posts have too many of ' + ', '.join(s for s in SUBS if n[s] > SHOWN[s] + 1))
+    for a, b in zip(P, P[1:]):
         if a.get('sub') == b.get('sub'):
             out.append(f'{a.get("key")} and {b.get("key")} are both {a.get("sub")} and stand side by side')
         if a.get('mood') == 'grim' and b.get('mood') in ('grim', 'tense'):
             out.append(f'{b.get("key")} is heavy right after a grim post; put something light or calm between them')
+    w = [i for i, p in enumerate(head) if p.get('sub') in OLD_WORDS]
+    for i, j in zip(w, w[1:]):
+        if j - i < 3:
+            out.append(f'{head[i].get("key")} and {head[j].get("key")} are both old words; keep at least two other posts between shloka, shastra, shayari and poem')
     if head and head[0].get('mood') in ('grim', 'tense'):
         out.append('the first post is heavy; open the day with the one a sleepy person would smile or stop at')
     if len(P) > 13 and all(p.get('mood') == 'grim' for p in P[-2:]):
         out.append('the day ends on two sad posts; put a lighter one last')
     if sum(p.get('mood') == 'grim' for p in head) > 2:
-        out.append('more than two grim posts among the first 12')
+        out.append(f'more than two grim posts among the first {HEAD}')
     return out
 
 
 def arrange(P):
     """the same posts in an order that keeps the rules above: used after a post was left out"""
-    left, out = list(P), []
-    want = dict(SHOWN)
-    while left:
-        prev = out[-1] if out else None
-        def cost(p):
-            c = left.index(p) * .1
-            if prev and prev.get('sub') == p.get('sub'):
-                c += 100
-            if p.get('mood') in ('grim', 'tense') and (not prev or prev.get('mood') == 'grim'):
-                c += 50
-            if len(out) < 12 and want.get(p.get('sub'), 0) <= 0:
-                c += 20
-            return c
-        p = min(left, key=cost)
-        left.remove(p)
-        out.append(p)
-        want[p.get('sub')] = want.get(p.get('sub'), 0) - 1
-    return out
+    want, head, rest = dict(SHOWN), [], []
+    for p in P:
+        if want.get(p.get('sub'), 0) > 0:
+            want[p['sub']] -= 1
+            head.append(p)
+        else:
+            rest.append(p)
+    while len(head) < HEAD and rest:
+        head.append(rest.pop(0))
+
+    def line_up(left, slots, prev):
+        out = []
+        for i in range(len(left)):
+            last = out[-1] if out else prev
+            k = [p for p in left if p.get('sub') in OLD_WORDS] if i in slots else [p for p in left if p.get('sub') not in OLD_WORDS]
+
+            def cost(p):
+                same = sum(x.get('sub') == p.get('sub') for x in left)   # the kind with most posts left goes first, so none is stranded
+                return (100 * bool(last and last.get('sub') == p.get('sub')) + 50 * (p.get('mood') in ('grim', 'tense') and (not last or last.get('mood') == 'grim'))
+                        - 6 * same + left.index(p) * .1)
+            p = min(k or left, key=cost)
+            left.remove(p)
+            out.append(p)
+        return out
+    n = sum(p.get('sub') in OLD_WORDS for p in head)
+    step = max(3, (len(head) - 1) // max(1, n))
+    a = line_up(head, {1 + step * i for i in range(n)}, None)
+    return a + line_up(rest, set(range(2, 99, 3)), a[-1] if a else None)
 
 
 def day_faults(d, live=False):
@@ -431,10 +505,16 @@ def day_faults(d, live=False):
     n = {s: sum(p.get('sub') == s for p in P) for s in SUBS}
     if not live:
         for s in SUBS:
-            if not LEAST[s] <= n[s] <= MADE[s] + 1:
-                out.append(f'{n[s]} {s} posts; a day has {LEAST[s]} to {MADE[s] + 1} ({MADE[s]} is usual)')
-        if {'made', 'nature'} - {p.get('side') for p in P if p.get('sub') == 'science'}:
-            out.append('science needs at least one post on a thing people made and one from nature')
+            top = MOST.get(s, 3 if s in ('sport', 'news') else 2)
+            if n[s] > top:
+                out.append(f'{n[s]} {s} posts; {top} at most')
+        cs = [p.get('corner') for p in P if p.get('sub') == 'world']
+        if len(set(cs)) < len(cs):
+            out.append('two world posts come from the same corner')
+        wait = waiting_corners(str(d.get('date')))
+        late = [c for c in cs if c in CORNERS and c not in wait[:len(cs) + 2]]
+        if late:
+            out.append(f'{", ".join(late)} had a turn not long ago; these corners have waited longest: {", ".join(wait[:len(cs) + 2])}')
         c = d.get('cut')
         if not (isinstance(c, list) and len(c) >= 3 and all(isinstance(x, list) and len(x) == 2 and all(isinstance(y, str) and len(y) > 5 for y in x) for x in c)):
             out.append('cut is missing: write at least 3 posts more than you need, throw the weakest away, and list them as [["what it was", "why it was weaker"], ...]')
@@ -460,10 +540,10 @@ def day_faults(d, live=False):
         k = [a for a, b in first if b == w]
         if len(k) > SAME_OPEN:
             out.append(f'{len(k)} posts open with “{w}”: {", ".join(k)}')
-    for (a, x), (b, y) in zip(first[:12], first[1:12]):
+    for (a, x), (b, y) in zip(first[:HEAD], first[1:HEAD]):
         if x == y and x not in ('the', 'a', ''):
             out.append(f'{a} and {b} stand side by side and both open with “{x}”')
-    ask = [p['key'] for p in P if str(p.get('top') or '').rstrip('”').endswith('?') and '“' not in p['top'] and p.get('sub') != 'shayari']
+    ask = [p['key'] for p in P if str(p.get('top') or '').rstrip('”').endswith('?') and '“' not in p['top'] and p.get('sub') not in VERSE]
     if len(ask) > ASK_OPEN:
         out.append(f'{len(ask)} posts open with a question (at most {ASK_OPEN}): {", ".join(ask)}')
     no = [p.get('key') for p in P if p.get('turn') and V.sents(p['turn'][0]) and V.NEG.search(V.sents(p['turn'][0])[0]) and len(V.words(V.sents(p['turn'][0])[0])) <= 9]
@@ -492,17 +572,17 @@ def day_faults(d, live=False):
     for w in set(ways) - {'still'}:
         if ways.count(w) > 3:
             out.append(f'{ways.count(w)} scenes open the same way ({w}); 3 at most in a day')
-    ph = [p for p in P if p.get('sub') in ('news', 'cricket')]
+    ph = [p for p in P if p.get('sub') in ('news', 'sport')]
     if not live and ph and sum(bool(p.get('ph')) for p in ph) < len(ph) / 2:
-        out.append('fewer than half of the news and cricket posts have a real photo; look again on Wikimedia Commons for the place, the person or the thing itself')
+        out.append('fewer than half of the news and sport posts have a real photo; look again on Wikimedia Commons for the place, the person or the thing itself')
     # the poets take turns
     if not live:
         W = C.roster()['writers']
-        his, _, _, _ = C.writer_queues(str(d.get('date')), W)
-        got = [C.writer_of((p.get('verse') or {}).get('by'), W) for p in P if p.get('sub') == 'shayari']
+        his = [x for q in poets(str(d.get('date')), W)[0].values() for x in q[:HIS_TURN]]
+        got = [C.writer_of((p.get('verse') or {}).get('by'), W) for p in P if p.get('sub') in ('shayari', 'poem')]
         got = [x['id'] for x in got if x]
-        if got and not set(got) & {x['id'] for x in his[:C.HIS_WINDOW]}:
-            out.append('one shayari post goes to a poet of his list who has waited longest: ' + ', '.join(x['n'] for x in his[:C.HIS_WINDOW]))
+        if got and not set(got) & {x['id'] for x in his}:
+            out.append('the shayari or the poem goes to a poet of his list who has waited longest: ' + ', '.join(x['n'] for x in his))
         if len(set(got)) != len(got):
             out.append('two posts by the same poet')
     # spoken
@@ -512,7 +592,7 @@ def day_faults(d, live=False):
         if isinstance(s, list):
             h, n1, _ = C._brief_mix(' '.join(map(str, s)))
             tot += n1
-            if p.get('sub') != 'shayari':
+            if not p.get('verse'):
                 hi, n_ = hi + h, n_ + n1
     if not SAY_DAY[0] * (.7 if live else 1) <= tot <= SAY_DAY[1]:
         out.append(f'the spoken parts come to {tot} words; {SAY_DAY[0]} to {SAY_DAY[1]} in all, about 40 a post')
@@ -521,7 +601,7 @@ def day_faults(d, live=False):
     for f in ('hello', 'bye'):
         x = d.get(f)
         if not (isinstance(x, str) and 4 <= len(C.BRIEF_TOKEN.findall(x)) <= 34 and not re.search(r'\d', x)):
-            out.append(f'{f} is the briefing’s {"first" if f == "hello" else "last"} line, spoken, up to 30 words, no digits, and names no post (each reader hears a different 12)')
+            out.append(f'{f} is the briefing’s {"first" if f == "hello" else "last"} line, spoken, up to 30 words, no digits, and names no post (each reader hears a different 15)')
     t = d.get('tomorrow')
     if t is not None and not (isinstance(t, dict) and set(t) == {'t', 'idea'} and 15 <= len(str(t['t'])) <= 110 and str(t['idea']).strip()):
         out.append('tomorrow is {"t": one line, up to 110 characters, "idea": what tomorrow’s post is about}, or leave it out')
@@ -546,7 +626,11 @@ def context(ds, incoming=None, with_shelf=True):
     works, authors, photos, promise = {}, {}, {}, None
     for d in past_days3(ds):
         for p in posts_of(d):
-            if p.get('who') and p.get('work'):
+            v = p.get('verse') or {}
+            if p.get('sub') in ('shloka', 'shastra') and v:
+                for ln in v.get('lines') or []:
+                    printed[_deva(ln)] = f'{v.get("by")} {v.get("at")}, {d["date"]}'
+            if p.get('who') and p.get('work') and p.get('sub') in ('book', 'thinkers'):
                 works[C.work_id({'a': p['who'], 'w': p['work']})] = d['date']
                 authors[' '.join(sorted(C.idea_stems(p['who'])))] = d['date']
         for c in posts_of(d) + [c for _, _, c in C.all_cards(d)]:
@@ -592,7 +676,7 @@ def second_look(d):
         m = re.search(r'\b(compan(?:y|ies)|governments?|banks?|brands?|they|he|she|leaders?|politicians?|Google|Apple|Meta|China|America|Washington|Beijing|Delhi) (?:just |only |really )?(?:wants?|wanted|hopes?|hoped|knows?|knew|hides?|hid|fears?|feared|pretends?|is trying|are trying|plans?) (?:you|to|that|your)\b[^.]{0,60}', t)
         if m:
             out.append(f'{p.get("key")}: “…{m.group(0)}…” says what somebody intends. Is that in the source, in their own words or from someone who would know? If not, say only what they did')
-        if p.get('sub') in ('news', 'cricket') and not p.get('ph') and p.get('mood') != 'grim':
+        if p.get('sub') in ('news', 'sport') and not p.get('ph') and p.get('mood') != 'grim':
             out.append(f'{p.get("key")}: no photo. Is there really none on Commons of the place, the person or the ground?')
     return out
 
@@ -689,7 +773,7 @@ def check(D, published=False):
     """published: a day already in data/, as the import left it (posts may have been left out, and later rules may differ)"""
     if published and D.d['made'].get('rules') != RULES:   # a day keeps the rules it was made under; only its shape is checked now
         for p in posts_of(D.d):
-            for x in shape_faults(p):
+            for x in shape_faults(p, old=True):
                 D.bad(str(p.get('key')), x)
         return D
     by, day = faults(D.d, live=published, published=published)
@@ -727,17 +811,25 @@ def brief(day=None):
     lim = str(date.fromisoformat(ds) - timedelta(days=14))
     print('RUNNING STORIES of the last 14 days (if one moved, a post may continue it: after = the key, new = what changed)')
     for e in ctx['past']:
-        if e.get('d', '')[:2] == '20' and e['d'] >= lim and (e.get('tp') in ('news', 'power', 'cricket', 'ai')):
+        if e.get('d', '')[:2] == '20' and e['d'] >= lim and (e.get('tp') in ('news', 'power', 'cricket', 'sport', 'ai')):
             print(f'  {e["d"]}  {e["k"]}: {e["t"]}')
-    print('\nPOETS. One shayari post goes to one of the first six (longest waiting first); the other to anyone here.')
-    his, less, _, last = C.writer_queues(ds, ctx['W'])
-    for tag, L in (('his list', his[:C.HIS_WINDOW]), ('should be better known', less[:C.LESS_WINDOW])):
-        print(f' {tag}:')
-        for x in L:
-            print(f'  {x["n"]} ({x["years"]}), last {last.get(x["id"], "never")}. {x["idea"]}\n     '
-                  + ('NO LINES of theirs may be printed: tell the life and the idea, with lines of our own (own: true). ' if x['lines'] == 'own' else 'Lines you may use: ') + x['may'])
-            for s in x.get('start') or []:
-                print(f'     a place to start: “{s["first"]}” ({s["from"]}); {" and ".join(s["read"])}')
+    wait = waiting_corners(ds)
+    print(f'\nCORNERS of the world, longest waiting first. Take your world posts from the front: {", ".join(wait)}. Or bring a new one.')
+    sh = [(e.get('d'), e.get('sh')) for e in ctx['past'] if e.get('sh')]
+    print(f'BOOK SHELF: yesterday’s was {sh[-1][1]}; take another.' if sh else 'BOOK SHELF: any.')
+    his, less, last = poets(ds, ctx['W'])
+    print('\nPOETS, longest waiting first. The shayari or the poem goes to one of “his list”; the other to anyone here.')
+    for k in ('shayari', 'poem'):
+        for tag, L in ((f'{k}, his list', his[k][:HIS_TURN]), (f'{k}, should be better known', less[k][:4])):
+            print(f' {tag}:')
+            for x in L:
+                print(f'  {x["n"]} ({x["years"]}), last {last.get(x["id"], "never")}. {x["idea"]}\n     '
+                      + ('NO LINES of theirs may be printed: tell the life and the idea, with lines of our own (own: true). ' if x['lines'] == 'own' else 'Lines you may use: ') + x['may'])
+                for y in (x.get('start') or [])[:1]:
+                    print(f'     a place to start: “{y["first"]}” ({y["from"]}); {" and ".join(y["read"])}')
+    sv = {v for k, v in ctx['printed'].items() if C.DEVA.search(k)}
+    if sv:
+        print('\nSHLOKAS already shown: ' + '; '.join(sorted(sv)))
     print('\nTAKEN. These ideas were told already; the checker refuses them in any words.')
     g = {}
     for e in ctx['past']:

@@ -4,6 +4,13 @@
 "Always make sure polished, refined, and smooth like butter experience across all app is a must have and non-negotiable."
 Nothing goes live that misses this: every tap, swipe, screen and transition, including older parts that a change touches, is checked on screen at phone, tablet landscape and laptop sizes and timed for smoothness (scripts/feel_check.mjs and scripts/scroll_perf.mjs) before it is pushed.
 
+## 24 Dec 2026, round two (his "Yes, build it all", 2:42 PM IST)
+- [ ] The thread: सूत्र, one thread through the whole day, never the same twice.
+- [ ] 15 posts shown, 20 made, 13 kinds, each its own: shloka, shastra, being a man, shayari, poem, from a book, famous saying, people, AI, sport, power and money, news, and three of how the world works ("we can't limit that").
+- [ ] Shloka, shastra and man posts leave one small thing to do today, and it is kept under "to live by".
+- [ ] The briefing: a pause, a bell and a few words before each post.
+- [ ] Menus buttery smooth, the book as pages, settings in the same light.
+
 ## 24 Dec 2026: Sutras, made again (his go, 11:55 AM IST: "let's start implementing each and everything")
 What it is: Sutras turns ordinary things over and shows you the underside. The six things he agreed that morning:
 1. What it is about: "what's really going on under ordinary life".
@@ -16,8 +23,8 @@ What it is: Sutras turns ordinary things over and shows you the underside. The s
 - [x] The checker for the new day, with proof (scripts/test_day3.py): the 20 gold posts pass, the old cards of 20 to 24 Dec are caught.
 - [x] Two rehearsals in a row (22 and 23 December), by an AI that had seen only the repository, that read well to a tired person at 7 AM.
 - [x] 24 December's edition made again from the rules alone: 20 posts, every readable source checked, not live yet.
-- [ ] The app changed over, checked for smoothness at the three sizes.
-- [ ] Main switched, once, with everything together.
+- [x] The app changed over, checked for smoothness at the three sizes.
+- [x] Main switched, once, with everything together (24 Dec, afternoon).
 
 Agreed with Shubham on 15 Dec 2026 (all defaults). Worked one item at a time, in this order.
 Each item is checked on screen at phone, tablet and laptop sizes before it is ticked.

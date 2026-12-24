@@ -43,7 +43,7 @@
   },
   {
    "key": "smell-of-first-rain",
-   "sub": "science",
+   "sub": "world",
    "idea": "geosmin: the smell of rain is soil bacteria calling insects",
    "mood": "light",
    "top": "The first rain falls on dry ground, and you stop whatever you’re doing to smell it.",
@@ -68,7 +68,6 @@
      "https://bigthink.com/high-culture/mitti-attar-rain-perfume/"
     ]
    ],
-   "side": "nature",
    "scene": {
     "how": "under",
     "a": "raindrops",
@@ -86,7 +85,8 @@
      1,
      "The springtails eat the Streptomyces, so the geosmin is attracting them to a valuable food source."
     ]
-   ]
+   ],
+   "corner": "biology"
   },
   {
    "key": "google-pays-apple",
@@ -131,7 +131,7 @@
   },
   {
    "key": "batters-look-ahead",
-   "sub": "cricket",
+   "sub": "sport",
    "idea": "good batters look at the bounce point, not the ball",
    "mood": "light",
    "top": "“Watch the ball,” every coach tells you.",
@@ -176,7 +176,7 @@
   },
   {
    "key": "cooker-whistles",
-   "sub": "science",
+   "sub": "world",
    "idea": "a pressure cooker works by hotter water, not by squeezing",
    "mood": "light",
    "top": "In most Indian kitchens, dal is timed in whistles.",
@@ -203,7 +203,6 @@
      "https://en.wikipedia.org/wiki/Pressure_cooker"
     ]
    ],
-   "side": "made",
    "scene": {
     "how": "opens",
     "a": "cooker",
@@ -220,7 +219,8 @@
      2,
      "At standard pressure the boiling point of water is 100 °C"
     ]
-   ]
+   ],
+   "corner": "physics"
   },
   {
    "key": "ai-never-leaves-a-blank",
@@ -307,7 +307,7 @@
   },
   {
    "key": "emperor-in-bed",
-   "sub": "thinkers",
+   "sub": "book",
    "idea": "Marcus Aurelius argued with himself about getting out of bed",
    "mood": "light",
    "top": "The most powerful man in the world didn’t want to get out of bed.",
@@ -342,7 +342,8 @@
      1,
      "Or have I been made for this, to lie in the bed-clothes and keep myself warm?"
     ]
-   ]
+   ],
+   "shelf": "ideas"
   },
   {
    "key": "ghalib-neend-kyun",
@@ -489,7 +490,7 @@
   },
   {
    "key": "crows-remember",
-   "sub": "science",
+   "sub": "world",
    "idea": "crows remember a dangerous face and teach it",
    "mood": "light",
    "top": "Most of us have shooed a crow off the balcony and forgotten it by lunch.",
@@ -514,7 +515,6 @@
      "https://nwf.org/Magazines/National-Wildlife/2013/DecJan/Animals/Crows-Recognizing-Faces"
     ]
    ],
-   "side": "nature",
    "scene": {
     "how": "behind",
     "a": "crow",
@@ -528,11 +528,12 @@
      1,
      "scolding rose from 20 per cent of the birds after the banding to an astonishing 60 per cent after five years"
     ]
-   ]
+   ],
+   "corner": "animals"
   },
   {
    "key": "sachin-no-cover-drive",
-   "sub": "cricket",
+   "sub": "sport",
    "idea": "Tendulkar’s 241 at Sydney without a cover drive",
    "mood": "warm",
    "top": "Everybody came to watch Sachin’s cover drive.",
@@ -584,7 +585,7 @@
   },
   {
    "key": "thoreau-went-home",
-   "sub": "thinkers",
+   "sub": "book",
    "idea": "Thoreau at Walden was never a hermit",
    "mood": "light",
    "top": "Thoreau went to live alone in the woods, and became the saint of needing nobody.",
@@ -624,11 +625,12 @@
      1,
      "Thoreau occasionally returned home for meals and laundry"
     ]
-   ]
+   ],
+   "shelf": "ideas"
   },
   {
    "key": "rahim-the-knot",
-   "sub": "shayari",
+   "sub": "poem",
    "idea": "Rahim: the thread of love keeps a knot",
    "mood": "calm",
    "top": "Two people make up after a fight. It’s still not the same, and neither of them says so.",
@@ -783,7 +785,7 @@
   },
   {
    "key": "srinath-bowls-to-miss",
-   "sub": "cricket",
+   "sub": "sport",
    "idea": "Srinath bowled wide so that Kumble could take all ten",
    "mood": "warm",
    "top": "Everyone remembers that Anil Kumble took all ten against Pakistan in Delhi. The over before the tenth wasn’t his.",
@@ -834,7 +836,7 @@
   },
   {
    "key": "how-much-does-it-hurt",
-   "sub": "people",
+   "sub": "man",
    "idea": "men report less pain when a woman is asking",
    "mood": "warm",
    "top": "He stubs his toe on the bed, goes quiet for a moment, and says, “Kuch nahi hua.”",
@@ -880,7 +882,8 @@
     "light": "steel",
     "light2": "dusk",
     "place": "room"
-   }
+   },
+   "do": "If somebody asks you today how you are, give them one true answer."
   },
   {
    "key": "ai-in-your-voice",
@@ -926,8 +929,7 @@
   },
   {
    "key": "mosquito-picked-you",
-   "sub": "science",
-   "side": "nature",
+   "sub": "world",
    "idea": "mosquitoes choose people by skin smell, not sweet blood",
    "mood": "light",
    "top": "Four people in a room, one mosquito, and it’s your ankle again. “Tumhara khoon meetha hai,” says your aunt.",
@@ -977,7 +979,8 @@
     "light": "dusk",
     "light2": "leaf",
     "place": "room"
-   }
+   },
+   "corner": "body"
   },
   {
    "key": "ship-flag-monrovia",
@@ -1047,7 +1050,7 @@
   },
   {
    "key": "kafka-letter-stopped",
-   "sub": "thinkers",
+   "sub": "book",
    "idea": "Kafka’s letter to his father never got past his mother",
    "mood": "calm",
    "who": "Franz Kafka",
@@ -1099,7 +1102,8 @@
     "light": "lamp",
     "light2": "moon",
     "place": "room"
-   }
+   },
+   "shelf": "biography"
   },
   {
    "key": "ghalib-not-a-brick",
@@ -1270,8 +1274,7 @@
   },
   {
    "key": "paracetamol-mystery",
-   "sub": "science",
-   "side": "made",
+   "sub": "world",
    "idea": "how paracetamol stops pain is still not settled",
    "mood": "calm",
    "top": "There’s a strip of paracetamol in your house right now. Fridge door, bedside drawer or your mother’s purse.",
@@ -1313,11 +1316,12 @@
     "light": "steel",
     "light2": "violet",
     "place": "table"
-   }
+   },
+   "corner": "body"
   },
   {
    "key": "darwin-marry-list",
-   "sub": "thinkers",
+   "sub": "book",
    "idea": "Darwin’s two-column list on whether to marry",
    "mood": "light",
    "who": "Charles Darwin",
@@ -1369,7 +1373,8 @@
     "light": "paper",
     "light2": "rose",
     "place": "room"
-   }
+   },
+   "shelf": "biography"
   },
   {
    "key": "nazeer-banjara",
@@ -1433,8 +1438,7 @@
   },
   {
    "key": "steel-dabba-heals",
-   "sub": "science",
-   "side": "made",
+   "sub": "world",
    "idea": "stainless steel seals its own scratches with a chromium skin",
    "mood": "warm",
    "top": "Your mother’s steel dabba has been washed every day for years, and there still isn’t a spot of rust on it.",
@@ -1492,7 +1496,8 @@
     "light": "steel",
     "light2": "lamp",
     "place": "table"
-   }
+   },
+   "corner": "chemistry"
   },
   {
    "key": "what-is-your-package",
@@ -1611,8 +1616,7 @@
   },
   {
    "key": "street-dog-three-pats",
-   "sub": "science",
-   "side": "nature",
+   "sub": "world",
    "idea": "street dogs learn to trust people by petting, not by food",
    "mood": "warm",
    "top": "There’s a dog near your gate, and it waits for you every morning because of the biscuit.",
@@ -1653,11 +1657,12 @@
     "light": "dawn",
     "light2": "flame",
     "place": "street"
-   }
+   },
+   "corner": "animals"
   },
   {
    "key": "franklin-speckled-axe",
-   "sub": "thinkers",
+   "sub": "book",
    "idea": "Franklin never fixed his untidiness and settled for a speckled axe",
    "mood": "light",
    "who": "Benjamin Franklin",
@@ -1697,7 +1702,8 @@
     "light": "paper",
     "light2": "copper",
     "place": "table"
-   }
+   },
+   "shelf": "biography"
   },
   {
    "key": "your-tv-looks-back",
@@ -1771,7 +1777,7 @@
   },
   {
    "key": "rahim-keep-it-inside",
-   "sub": "shayari",
+   "sub": "poem",
    "idea": "Rahim says hide your pain, in a verse everybody has read",
    "mood": "calm",
    "top": "“Sab theek hai,” you tell them, and you ask about their children.",
@@ -1880,8 +1886,7 @@
   },
   {
    "key": "gas-has-no-smell",
-   "sub": "science",
-   "side": "made",
+   "sub": "world",
    "idea": "cooking gas has no smell, so a stink is added as a warning",
    "mood": "calm",
    "top": "The kitchen smells of gas, and your hand’s on the regulator before you’ve even thought about it.",
@@ -1939,11 +1944,12 @@
     "light": "ember",
     "light2": "moss",
     "place": "room"
-   }
+   },
+   "corner": "chemistry"
   },
   {
    "key": "viswanath-called-him-back",
-   "sub": "cricket",
+   "sub": "sport",
    "idea": "Viswanath called Bob Taylor back in 1980 and lost the Test",
    "mood": "warm",
    "top": "Bombay, February 1980. The umpire’s finger was up, Bob Taylor was out, and England were in deep trouble.",
@@ -2079,7 +2085,7 @@
   },
   {
    "key": "ambedkar-no-peon-no-water",
-   "sub": "thinkers",
+   "sub": "book",
    "idea": "Ambedkar’s school tap: no peon, no water",
    "mood": "calm",
    "who": "B. R. Ambedkar",
@@ -2134,11 +2140,12 @@
     "light": "rain",
     "light2": "copper",
     "place": "hall"
-   }
+   },
+   "shelf": "biography"
   },
   {
    "key": "issa-and-still",
-   "sub": "shayari",
+   "sub": "poem",
    "idea": "Issa: knowing everything passes does not end grief",
    "mood": "calm",
    "top": "“Everything passes,” people say when you’ve lost someone. They mean it kindly.",
@@ -2211,6 +2218,579 @@
     "light": "dawn",
     "light2": "moon",
     "place": "water"
+   }
+  },
+  {
+   "key": "gita-mind-wanders",
+   "sub": "shloka",
+   "mood": "warm",
+   "idea": "the wandering mind: practice means coming back",
+   "top": "You sat down to work. Eleven minutes later you were watching a stranger wash a carpet.",
+   "verse": {
+    "by": "Bhagavad Gita",
+    "at": "6.35",
+    "lines": [
+     "असंशयं महाबाहो मनो दुर्निग्रहं चलम्।",
+     "अभ्यासेन तु कौन्तेय वैराग्येण च गृह्यते॥"
+    ],
+    "roman": [
+     "asanshayam mahabaho mano durnigraham chalam",
+     "abhyasena tu kaunteya vairagyena cha grihyate"
+    ],
+    "en": "No doubt about it, the mind is restless and hard to hold. But with practice, and with letting go, it can be held."
+   },
+   "turn": [
+    "Arjuna had just said it about himself. The mind is like the wind, he told Krishna, so how is anybody supposed to hold it?",
+    "Look at the first word of the answer. Asanshayam, no doubt. Krishna agrees with him. He doesn’t call him weak, and he doesn’t tell him to try harder. He gives him one plain word instead, abhyasa, and all it means is doing it again."
+   ],
+   "line": "It will wander. The practice is the walk back.",
+   "do": "Today, when your mind runs off, bring it back once, and don’t scold it.",
+   "more": [
+    "Arjuna’s list, one verse earlier, could be anyone’s on a Monday. He calls the mind restless, turbulent, strong and obstinate. He was asking on a battlefield, with two armies waiting.",
+    "There are two halves to the answer. The other one is vairagya, letting go. In your case it might only mean wanting the next video a little less. You don’t have to hate the phone. You put it face down, and after a while it stops calling.",
+    "So change what you count. If you drifted off nine times this morning and came back nine times, that wasn’t a bad morning. By this verse, it was nine rounds of practice."
+   ],
+   "s": [
+    [
+     "Bhagavad Gita, Swami Mukundananda",
+     "https://www.holy-bhagavad-gita.org/chapter/6/verse/35"
+    ],
+    [
+     "Bharat Discovery",
+     "https://bharatdiscovery.org/india/गीता_6:35"
+    ],
+    [
+     "Bhagavad Gita 6.34, Swami Mukundananda",
+     "https://www.holy-bhagavad-gita.org/chapter/6/verse/34"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "the mind is indeed very difficult to restrain"
+    ],
+    [
+     1,
+     "by practice and detachment, it can be controlled"
+    ],
+    [
+     2,
+     "असंशयं महाबाहो मनो दुर्निग्रहं चलम्"
+    ],
+    [
+     3,
+     "The mind is very restless, turbulent, strong and obstinate, O Krishna."
+    ]
+   ],
+   "scene": {
+    "how": "inside",
+    "a": "person-sit",
+    "b": "kite",
+    "light": "steel",
+    "light2": "dawn",
+    "place": "room"
+   }
+  },
+  {
+   "key": "gita-go-to-bed",
+   "sub": "shloka",
+   "mood": "light",
+   "idea": "the Gita asks for enough food and sleep, not punishment",
+   "top": "It’s past one in the morning, and you’re watching a video about discipline.",
+   "verse": {
+    "by": "Bhagavad Gita",
+    "at": "6.16",
+    "lines": [
+     "नात्यश्नतस्तु योगोऽस्ति न चैकान्तमनश्नतः।",
+     "न चातिस्वप्नशीलस्य जाग्रतो नैव चार्जुन॥"
+    ],
+    "roman": [
+     "natyashnatas tu yogo ’sti na chaikantam anashnatah",
+     "na chatisvapnashilasya jagrato naiva charjuna"
+    ],
+    "en": "Yoga is not for the one who eats too much, Arjuna, or the one who will not eat. Nor for the one who sleeps too much, or the one who stays awake."
+   },
+   "turn": [
+    "You’d think a holy book would be proud of the man who starves himself and never sleeps. This one puts him in the same list as the man who can’t stop eating and the man who won’t get up.",
+    "And it’s being said to a soldier, on the field, before a war. If there was ever a day for skipping dinner and pushing through, it was that one."
+   ],
+   "line": "Some of what you call willpower is only sleep.",
+   "do": "Tonight, put the phone in another room at the hour you’d tell a younger brother to.",
+   "more": [
+    "The verse after it says what does work, and it’s almost disappointing. Be measured in how you eat, how you rest and play, how you work and when you sleep, and the practice takes your sorrow away. That’s the whole secret.",
+    "It’s a kind thing to put in a book like this. Most of us punish ourselves first and feel serious about it. No breakfast, four hours of sleep, a new routine from Monday. By Thursday it’s over, and we decide that we’re lazy.",
+    "If you’d love to sleep and can’t, night after night, this verse isn’t scolding you. That’s one to take to a doctor."
+   ],
+   "s": [
+    [
+     "Bhagavad Gita, Swami Mukundananda",
+     "https://www.holy-bhagavad-gita.org/chapter/6/verse/16"
+    ],
+    [
+     "Bharat Discovery",
+     "https://bharatdiscovery.org/india/गीता_6:16"
+    ],
+    [
+     "Bhagavad Gita 6.17, Swami Mukundananda",
+     "https://www.holy-bhagavad-gita.org/chapter/6/verse/17"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "those who eat too much or too little, sleep too much or too little, cannot attain success in Yog"
+    ],
+    [
+     2,
+     "योगोऽस्ति न चैकान्तमनश्नत"
+    ],
+    [
+     3,
+     "those who are temperate in eating and recreation, balanced in work, and regulated in sleep"
+    ]
+   ],
+   "scene": {
+    "how": "shadow",
+    "a": "person-phone",
+    "b": "bed",
+    "light": "ice",
+    "light2": "moon",
+    "place": "night"
+   }
+  },
+  {
+   "key": "yaksha-strangest-thing",
+   "sub": "shastra",
+   "mood": "calm",
+   "idea": "everyone sees death daily and believes they will stay",
+   "work": "Mahabharata",
+   "at": "Vana Parva, the questions at the lake",
+   "top": "You’ve been meaning to go and see someone. After this project, you said. After Holi.",
+   "turn": [
+    "In the Mahabharata, four brothers lie dead beside a lake. The spirit that guards the water will let the fifth one drink only if he can answer its questions. What, it asks Yudhishthira, is the strangest thing there is?",
+    "He’s a king, and he has seen a good deal. Every day, he says, people go off to the house of death. And the ones who are left go on thinking that they’re staying."
+   ],
+   "line": "We all know it. We just don’t think it means us.",
+   "do": "Ring that one person today, before lunch, for no reason.",
+   "more": [
+    "In Sanskrit he finishes with four small words, kim ashcharyam atah param. What could be stranger than this? You can hear that he isn’t frightened. He’s a bit amazed at us.",
+    "His answers please the spirit, so it offers him one brother back. He could have asked for Bhima or Arjuna, the strong ones. He asked for Nakula, his stepmother’s son, so that each of the two mothers would still have a boy alive. He got all four.",
+    "You could read that as a sad story. But look at what he does with it. He knows that nobody is staying, and what it makes him is fair."
+   ],
+   "s": [
+    [
+     "Mahabharata (Gita Press) 3.316.116",
+     "https://vedapath.app/en/mahabharata/vana-parva/316/116"
+    ],
+    [
+     "Wikipedia, “Yaksha Prashna”",
+     "https://en.wikipedia.org/wiki/Yaksha_Prashna"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "शेषा: स्थावरमिच्छन्ति किमाश्चर्यमत: परम्"
+    ],
+    [
+     2,
+     "Every day numerous living entities are dying and going to the abode of Yama"
+    ]
+   ],
+   "scene": {
+    "how": "under",
+    "a": "reeds",
+    "b": "hourglass",
+    "light": "river",
+    "light2": "moon",
+    "place": "water"
+   }
+  },
+  {
+   "key": "kautilya-fish-in-water",
+   "sub": "shastra",
+   "mood": "light",
+   "idea": "Kautilya: design for temptation instead of trusting to character",
+   "work": "Arthashastra",
+   "at": "2.9",
+   "top": "“Haan haan, payment ho gaya,” he says, and you don’t check, because you’ve known him for years.",
+   "turn": [
+    "Kautilya would have checked. He wrote a whole book on running a kingdom, and he’d thought hard about the men who handle its money. You can’t tell, he says, when a fish moving in the water is drinking it.",
+    "With honey on the tip of your tongue, he says, you’re going to taste it. So he didn’t go looking for saints. He moved people from one job to the next before any of them got too comfortable beside the jar."
+   ],
+   "line": "Trust him. And look at the passbook.",
+   "do": "Open one thing you pay for without looking, an auto-pay or a shared bill, and read it line by line.",
+   "more": [
+    "He goes on. You can follow a bird that’s flying high up in the sky, he says, more easily than you can follow what a man like that has in mind. He sounds like someone who has sat through a few audits.",
+    "It works in a family or a small shop too. Decide on the first day that you’ll both look at the account on the first of every month. Then looking is only what you do on the first, and nobody ever has to be accused of anything.",
+    "And there’s one official nobody checks. You know what he spends at eleven at night, with his thumb. That’s you."
+   ],
+   "s": [
+    [
+     "Arthashastra 2.9, tr. R. Shamasastry",
+     "https://www.wisdomlib.org/hinduism/book/kautilya-arthashastra/d/doc366055.html"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "Just as fish moving under water cannot possibly be found out either as drinking or not drinking water"
+    ],
+    [
+     1,
+     "Just as it is impossible not to taste the honey or the poison that finds itself at the tip of the tongue"
+    ],
+    [
+     1,
+     "It is possible to mark the movements of birds flying high up in the sky"
+    ],
+    [
+     1,
+     "transferred from one work to another"
+    ]
+   ],
+   "scene": {
+    "how": "under",
+    "a": "wallet",
+    "b": "fish",
+    "light": "gold",
+    "light2": "river",
+    "place": "water"
+   }
+  },
+  {
+   "key": "anger-at-the-gym",
+   "sub": "man",
+   "mood": "light",
+   "idea": "venting feeds anger; slowing the body lowers it",
+   "top": "“Bhai, gym chal. Saara gussa nikal jayega.”",
+   "turn": [
+    "So you go, and you hit the bag till your hands hurt, and you come home sweaty and still furious with him.",
+    "That’s about what you’d expect. Two researchers in Ohio went through 154 studies on anger. Letting it out didn’t bring it down, and jogging was the one most likely to push it up. What did work was dull: slow breathing, sitting still, ten minutes out of the room. Anger needs a racing body, so slow that down first."
+   ],
+   "line": "Hitting things is easy. Try sitting down while it’s still shouting at you.",
+   "do": "The next time it comes, breathe out for longer than you breathe in, ten times, before you type anything.",
+   "more": [
+    "Go to the gym anyway, for your heart and your back. Just don’t send your anger there and expect it to stay behind.",
+    "This isn’t swallowing it, either. Whatever he did, he still did it, and it’ll be true ten minutes from now. The difference is that by then you can say it in one sentence, in a voice he can hear.",
+    "There’s a kind of anger that’s bigger than this. If people at home go quiet when you walk in, or you’ve scared yourself, ten breaths won’t be enough. Talk to a doctor or a counsellor. That’s a strong thing to do, and most men leave it too long."
+   ],
+   "s": [
+    [
+     "ScienceAlert",
+     "https://www.sciencealert.com/venting-doesnt-reduce-anger-but-something-else-does-review-finds"
+    ],
+    [
+     "Ohio State University",
+     "https://news.osu.edu/breathe-dont-vent-turning-down-the-heat-is-key-to-managing-anger/"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "154 studies on anger"
+    ],
+    [
+     1,
+     "there’s not a shred of scientific evidence to support catharsis theory"
+    ],
+    [
+     2,
+     "even going for a run is not an effective strategy"
+    ],
+    [
+     2,
+     "most likely to increase anger"
+    ]
+   ],
+   "scene": {
+    "how": "over",
+    "a": "dumbbell",
+    "b": "person-sit",
+    "light": "red",
+    "light2": "river",
+    "place": "room"
+   }
+  },
+  {
+   "key": "new-father-gone-soft",
+   "sub": "man",
+   "mood": "warm",
+   "idea": "fathers’ testosterone falls when they care for a baby",
+   "top": "He’s got a crying baby on one arm and the milk warming with the other, and his friends say he’s gone soft.",
+   "turn": [
+    "Something has changed, and it can be measured. In the Philippines, scientists followed 624 men for about four and a half years. The ones with more testosterone were likelier to become fathers. Then the baby came, and it fell by about a quarter.",
+    "It was lower still in the men who did three hours or more of the washing, feeding and carrying every day. The men who left that to somebody else kept more of it."
+   ],
+   "line": "His body had heard about the new job before his friends did.",
+   "do": "Do one whole job today for someone smaller or older than you, start to finish, and don’t announce it.",
+   "more": [
+    "Nobody is less of a man for it. One of the scientists pointed out that you don’t need much testosterone to have a sex drive. Another expert’s guess was that a father with a little less of it may be a bit quicker to notice what the child wants.",
+    "It’s one study, from one country, and it’s about averages. It can’t tell you anything about your own number. It only says that caring for a child is something a man’s body gets ready for, in the same way as it got him ready to find someone.",
+    "If your own father never did the nights, he may not have been told that he was allowed to. You have been told now."
+   ],
+   "s": [
+    [
+     "PNAS (Gettler and others)",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC3182719"
+    ],
+    [
+     "NPR",
+     "https://www.npr.org/2011/09/17/140557571/fatherhood-not-testosterone-makes-the-man"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "large representative study in the Philippines (n = 624)"
+    ],
+    [
+     1,
+     "large declines in waking (median: −26%)"
+    ],
+    [
+     1,
+     "3 h or more of daily childcare had lower T at follow-up"
+    ],
+    [
+     2,
+     "You don’t need a lot of testosterone to have libido"
+    ]
+   ],
+   "scene": {
+    "how": "over",
+    "a": "dumbbell",
+    "b": "parent-child",
+    "light": "steel",
+    "light2": "lamp",
+    "place": "room"
+   }
+  },
+  {
+   "key": "be-the-change-poster",
+   "sub": "saying",
+   "mood": "light",
+   "idea": "“Be the change” is not known to be Gandhi’s; it was a teacher’s, in 1974",
+   "who": "Arleen Lorrance",
+   "work": "The Love Project, 1974",
+   "top": "“Be the change you wish to see in the world.” It’s on the school wall, beside a drawing of Gandhi.",
+   "turn": [
+    "Nobody has found him saying it. The oldest one anybody can show is from 1974, by an American teacher called Arleen Lorrance, and she was writing about a project of her own.",
+    "Gandhi did write something near it, in 1913. If we could change ourselves, he said, the tendencies in the world would also change. You’d never guess what the article was about. It was about snakebites."
+   ],
+   "line": "He got the poster. She had written the line.",
+   "more": [
+    "His version is longer, and it asks for more. As a man changes his own nature, he wrote, so does the attitude of the world change towards him. You go first, and the world may answer.",
+    "The poster gets used the other way round. “Be the change” becomes a reason to do your own small nice thing and leave the big ones alone. That suits whoever would rather you didn’t ask for the big ones.",
+    "If you like the line, keep it. Just say it’s hers. She has waited long enough."
+   ],
+   "s": [
+    [
+     "Quote Investigator",
+     "https://quoteinvestigator.com/2017/10/23/be-change/"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "If we could change ourselves, the tendencies in the world would also change."
+    ],
+    [
+     1,
+     "As a man changes his own nature, so does the attitude of the world change towards him."
+    ],
+    [
+     1,
+     "be the change you want to see happen"
+    ],
+    [
+     1,
+     "In 1913 Mohandas Gandhi published a piece about snakebites"
+    ],
+    [
+     1,
+     "in 1974 within a book chapter written by educator Arleen Lorrance"
+    ]
+   ],
+   "scene": {
+    "how": "behind",
+    "a": "mirror",
+    "b": "quill",
+    "light": "paper",
+    "light2": "lamp",
+    "place": "hall"
+   }
+  },
+  {
+   "key": "one-family-jackal",
+   "sub": "saying",
+   "mood": "light",
+   "idea": "vasudhaiva kutumbakam is spoken by a hungry jackal in the Hitopadesha",
+   "who": "Nobody knows",
+   "work": "Hitopadesha, and the Maha Upanishad",
+   "top": "“Vasudhaiva kutumbakam.” The world is one family. It’s on the wall of our Parliament, and no big speech is safe from it.",
+   "turn": [
+    "In the Hitopadesha, it’s a jackal who says it. He has seen a plump young deer, and he’d like to eat him. The deer’s old friend, a crow, has just asked what anyone would ask: who is this fellow, and what does he want?",
+    "Only small minds talk like that, says the jackal. To big hearts the whole world is family. The deer is charmed and lets him in. Not long after, the deer is caught in a farmer’s net, and the jackal is sitting close by, waiting."
+   ],
+   "line": "It’s a beautiful line. Check who is saying it, and when he last ate.",
+   "more": [
+    "The crow saves the day. He tells the deer to lie still and play dead, and when the farmer loosens the net, the deer runs. The farmer throws his club after him. It misses the deer and hits the jackal.",
+    "The verse is also in the Maha Upanishad, and nobody is hungry there. It’s meant, and it’s as good as it sounds. So the thought is sound. The storyteller only noticed that the best lines are the ones a cheat will borrow.",
+    "You’ll hear “we’re like a family here” at some job interview. It may be true. Ask what the crow asked."
+   ],
+   "s": [
+    [
+     "Deccan Herald",
+     "https://www.deccanherald.com/opinion/babushka-doll-style-layering-of-stories-1043617.html"
+    ],
+    [
+     "Hitopadesha, tr. Edwin Arnold, Columbia University",
+     "https://franpritchett.com/00litlinks/hitopadesha_arnold/1_winningfriends.html"
+    ],
+    [
+     "Wikipedia, “Vasudhaiva Kutumbakam”",
+     "https://en.wikipedia.org/wiki/Vasudhaiva_Kutumbakam"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "fell for the platitude"
+    ],
+    [
+     2,
+     "if I could but get this soft meat for a meal!"
+    ],
+    [
+     2,
+     "the club which the husbandman flung after him in a rage struck Small-wit, the Jackal"
+    ],
+    [
+     3,
+     "Chapter 6 of the Maha Upanishad"
+    ]
+   ],
+   "scene": {
+    "how": "shadow",
+    "a": "speech-bubble",
+    "b": "tooth",
+    "light": "gold",
+    "light2": "brick",
+    "place": "forest"
+   }
+  },
+  {
+   "key": "blake-im-fine",
+   "sub": "poem",
+   "mood": "tense",
+   "idea": "anger you tell ends; anger you hide grows",
+   "top": "“Nothing. I’m fine,” you told him, and you’ve been very polite to him ever since.",
+   "verse": {
+    "by": "William Blake",
+    "years": "1757–1827",
+    "year": 1794,
+    "lines": [
+     "I was angry with my friend:",
+     "I told my wrath, my wrath did end.",
+     "I was angry with my foe:",
+     "I told it not, my wrath did grow."
+    ],
+    "en": "I told my friend that I was angry, and it was over. I told my enemy nothing, and it grew."
+   },
+   "turn": [
+    "It sounds like something a child would skip to. But look at how little there is between the two halves. He was just as angry both times. One of them he told.",
+    "Then the poem goes on, and he looks after the anger like a plant. He waters it with his tears, and he gives it sun, and the sun is his smiles. One morning there’s an apple on it, and it shines."
+   ],
+   "line": "“I’m fine” is how you water it.",
+   "more": [
+    "The enemy sees the apple, of course, and comes for it in the dark. In the last two lines he’s lying under the tree, and the poet is glad. Blake doesn’t say that this is bad. He lets you hear how glad he is.",
+    "In his notebook the poem had another name: “Christian Forbearance”. So this is what he thought was going on under some people’s patience.",
+    "You don’t have to make a scene. “That hurt a bit, yesterday, what you said” is eight words. It’s a horrible eight words, and then it’s over."
+   ],
+   "s": [
+    [
+     "Representative Poetry Online, University of Toronto",
+     "https://rpo.library.utoronto.ca/content/poison-tree"
+    ],
+    [
+     "Wikipedia, “A Poison Tree”",
+     "https://en.wikipedia.org/wiki/A_Poison_Tree"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "I told my wrath, my wrath did end"
+    ],
+    [
+     1,
+     "I told it not, my wrath did grow"
+    ]
+   ],
+   "scene": {
+    "how": "under",
+    "a": "two-talking",
+    "b": "roots",
+    "light": "steel",
+    "light2": "brick",
+    "place": "forest"
+   }
+  },
+  {
+   "key": "ivan-ilyich-gerasim",
+   "sub": "book",
+   "mood": "calm",
+   "idea": "Ivan Ilyich: the one person who did not lie to a dying man",
+   "who": "Leo Tolstoy",
+   "work": "The Death of Ivan Ilyich",
+   "shelf": "novel",
+   "top": "In the hospital room, everyone tells him he’s looking better today.",
+   "turn": [
+    "In Tolstoy’s story, Ivan Ilyich gets it from his wife, his doctor and his friends. He’s a judge, and he’s dying, and what wears him out more than the pain is that nobody will say so.",
+    "Only the boy who does the dirty work in the house won’t join in. Gerasim lifts the sick man’s legs on to his own shoulders, because it hurts less that way, and he sits like that half the night. We shall all of us die, he says. So why should he grudge a little trouble?"
+   ],
+   "line": "He held the legs up, and he didn’t change the subject.",
+   "more": [
+    "How he got ill is almost silly. He’d been fixing up a new flat, and he climbed up to show the man how he wanted the curtains hung. He slipped and knocked his side. He was rather proud of those curtains.",
+    "And there’s one thing he can’t tell anybody. He wants someone to pity him the way you’d pity a sick child, to stroke him and cry over him. He knows he’s an important man with a grey beard, and that it’s impossible.",
+    "So if you’re visiting this week, you don’t need a cheerful face. Sit down. Ask what hurts. If he wants to talk about it, let him, and stay for a bit when he stops."
+   ],
+   "s": [
+    [
+     "University of Minnesota, the full text in English",
+     "https://open.lib.umn.edu/ivanilich/chapter/full-text-english/"
+    ],
+    [
+     "University of Minnesota, chapter 7",
+     "https://open.lib.umn.edu/ivanilich/chapter/english-and-russian-chapter-7/"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "the deception, the lie, which for some reason they all accepted"
+    ],
+    [
+     2,
+     "Gerasim alone did not lie"
+    ],
+    [
+     2,
+     "We shall all of us die"
+    ],
+    [
+     1,
+     "only knocked his side against the knob of the window frame"
+    ]
+   ],
+   "scene": {
+    "how": "shadow",
+    "a": "flower",
+    "b": "hand",
+    "light": "steel",
+    "light2": "lamp",
+    "place": "room"
    }
   }
  ]

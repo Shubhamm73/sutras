@@ -88,7 +88,40 @@ broken('its mood is calm', lambda p: p.update(mood='light'), gr)
 broken('a dash', lambda p: p.update(line='The excuse is for you — not for them.'))
 broken('digits', lambda p: p.update(say=[p['say'][0], p['say'][1] + ' That was 6 o’clock.']))
 broken('the app has no', lambda p: p['scene'].update(a='unicorn'))
-print('broken posts: 15 tried')
+at = lambda k: next(i for i, p in enumerate(G) if p['key'] == k)
+sl, sa, wo, bk, sy, pm = at('gita-go-to-bed'), at('yaksha-strangest-thing'), at('crows-remember'), at('ivan-ilyich-gerasim'), at('be-the-change-poster'), at('rahim-the-knot')
+broken('has do: one small thing', lambda p: p.pop('do'), sl)
+broken('not a resolution', lambda p: p.update(do='Always be more disciplined with your sleep.'), sl)
+broken('do belongs to', lambda p: p.update(do='Drink one glass of water now.'))
+broken('letter by letter', lambda p: p['verse'].update(lines=['natyashnatas tu yogo'], roman=[]), sl)
+broken('and at (the place', lambda p: p['verse'].pop('at'), sl)
+broken('names work', lambda p: p.pop('at'), sa)
+broken('names its corner', lambda p: p.pop('corner'), wo)
+broken('and shelf', lambda p: p.update(shelf='wisdom'), bk)
+broken('in curly quotes', lambda p: p.update(top='There’s a line on the school wall, beside a drawing of Gandhi, and you know it by heart.'), sy)
+broken('goes under poem', lambda p: p.update(sub='shayari'), pm)
+broken('the verse is spoken', lambda p: p.update(say=['रात के एक बज गए हैं, और आप अभी तक जाग रहे हैं।', 'न बहुत खाना, न भूखे रहना, न बहुत सोना, न रात भर जागना, गीता बस इतना कहती है, और कुछ नहीं।']), sl)
+
+# 5. a day of 15 shown and 20 made, put in order from the gold posts
+pick, n = [], {s: 0 for s in D.SUBS}
+for p in G:
+    if n[p['sub']] < D.SHOWN[p['sub']]:
+        pick.append(p)
+        n[p['sub']] += 1
+pick = D.arrange(pick)
+ok(len(pick) == D.HEAD, f'the gold posts make {len(pick)} of {D.HEAD}')
+ok(not D.order_faults(pick), 'a day put in order still has faults: ' + '; '.join(D.order_faults(pick))[:300])
+import random
+for k in range(200):   # whatever order a writer hands in, and whichever posts fall out, the import can put it right
+    q = pick + [p for p in G if p not in pick][:5]
+    random.Random(k).shuffle(q)
+    f = [x for x in D.order_faults(D.arrange(q)) if 'side by side' in x or 'old words' in x or 'missing' in x]
+    ok(not f, f'shuffle {k}: {f[:2]}')
+ok(any('missing: ' in x for x in D.order_faults([p for p in pick if p['sub'] != 'shloka'])), 'a day without a shloka passes')
+i = [k for k, p in enumerate(pick) if p['sub'] in D.OLD_WORDS]
+jam = [pick[k] for k in i] + [p for k, p in enumerate(pick) if k not in i]
+ok(any('old words' in x for x in D.order_faults(jam)), 'four old words in a row pass')
+print('broken posts: 26 tried')
 for s, want in (('It isn’t a price. It’s a bet.', 1), ('The price didn’t go up. The biscuit went down.', 1), ('Men don’t run out of love. They run out of reasons.', 1), ('It was not a loan but a gift.', 1),
                 ('He wasn’t late, he was scared.', 1), ('You didn’t fight. The cricket stopped.', 0), ('They could all say yes to her, because it was only for a while.', 0), ('She doesn’t call. She waits for you to.', 1)):
     ok(bool(V.flips(s)) == bool(want), f'flip or not: {s}')

@@ -16,7 +16,8 @@ Sutras turns an ordinary thing over and shows you the underside. Every post, pic
 | scripts/test_day3.py | proves the checker: gold passes, the old stiff cards are caught |
 | scripts/import_day.py | publishes a day; leaves out a post that fails |
 | scripts/make_briefing.py | the recording: one voice (Kore), one style, one paid call a day |
-| lib/writers.json, lib/reserve.json | the poets; the posts for a morning that never comes |
+| scripts/make_cues.py, data/audio/cues/ | the bell and the few words before each post in the briefing. Recorded once and kept; a new kind of post needs its words there |
+| lib/writers.json, lib/reserve.json | the poets; the posts for a morning that never comes. The 13 kinds of post are SUBS in scripts/day3.py |
 | docs/APP.md | where things live in the app |
 | scripts/app_check.mjs | opens the app at every size and taps through it: `node scripts/app_check.mjs --part NAMES` |
 | docs/old/ | the rules for days before 25 December 2026. Those days stay as they are, checked by the old part of check_day.py |
