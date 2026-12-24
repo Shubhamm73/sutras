@@ -25,8 +25,10 @@ LEAST = {'people': 2, 'power': 2, 'ai': 1, 'science': 2, 'cricket': 1, 'thinkers
 MOODS = ('light', 'warm', 'calm', 'tense', 'grim')
 FIELDS = {'key', 'sub', 'side', 'idea', 'mood', 'top', 'turn', 'line', 'more', 'say', 's', 'proof', 'ph', 'scene', 'after', 'new',
           'kept', 'verse', 'who', 'work'}
-DAY_FIELDS = {'fmt', 'date', 'updated', 'posts', 'tomorrow', 'hello', 'bye', 'mkt', 'made', 'cut'}
+DAY_FIELDS = {'fmt', 'date', 'updated', 'posts', 'tomorrow', 'hello', 'bye', 'mkt', 'made', 'cut', 'read'}
 N_POSTS, MIN_LIVE = (18, 20), 14
+SAY_POST, SAY_POEM = 50, 62   # spoken words: a poem has more, because its verse is read out whole
+OPENED = {}                  # what the last look at the sources could open: {'ok': n, 'of': n}
 FLIPS, YOU_OPEN, SAME_OPEN, ASK_OPEN, NO_TURNS, STUDIES = 3, 6, 3, 2, 7, 7
 SAY_DAY = (560, 900)        # spoken words in the whole day: about 4 to 6 minutes and what a morning's recording costs today
 KEY = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
@@ -259,11 +261,17 @@ def say_faults(p):
         return ['say is two spoken parts: [the ordinary side, the underside with the line]']
     out, tx = [], ' '.join(s)
     hi, n, _ = C._brief_mix(tx)
-    if not 22 <= n <= (62 if p.get('sub') == 'shayari' else 52):
-        out.append(f'say is {n} words; about 40 is right (each word is paid for, and the listener is making chai)')
+    top = SAY_POEM if p.get('sub') == 'shayari' else SAY_POST
+    if not 22 <= n <= top:
+        out.append(f'say is {n} words; about 40 is right and {top} is the most (each word is paid for, and the listener is making chai)')
     if re.search(r'\d', tx):
         out.append('say has digits; write numbers as they are spoken (seventeen percent, दस रुपये)')
     if p.get('sub') == 'shayari':
+        q = tx   # lines quoted in English don't count: the talk around them is Hindi
+        for x in (p.get('verse') or {}).get('lines') or []:
+            if not C.DEVA.search(str(x)):
+                q = re.sub(r'\W+'.join(map(re.escape, re.findall(r'\w+', str(x)))), ' ', q, flags=re.I)
+        hi, n, _ = C._brief_mix(q)
         if n and hi / n < .8:
             out.append(f'say is {round(100 * hi / n)}% Hindi; a poem and its meaning are spoken about 90% in Hindi')
         v = p.get('verse') or {}
@@ -318,8 +326,8 @@ def scene_faults(p):
             out.append('with a photo, scene names what it opens to: {"b": ..., "light2": ...} (or focus)')
     elif not how or not x.get('a') or (how not in ('counts', 'still') and not x.get('b')):
         out.append('scene needs how, a (the ordinary thing) and b (the underside)')
-    if how == 'counts' and not (isinstance(x.get('n'), int) and isinstance(x.get('of'), int) and 0 < x['n'] <= x['of'] <= 100):
-        out.append('scene.how "counts" needs n and of: {"n": 3, "of": 10}')
+    if how == 'counts' and not (isinstance(x.get('n'), int) and isinstance(x.get('of'), int) and 0 < x['n'] <= x['of'] <= 20):
+        out.append('scene.how "counts" needs n and of, 20 at most: {"n": 3, "of": 10}')
     return out
 
 
@@ -430,6 +438,13 @@ def day_faults(d, live=False):
         c = d.get('cut')
         if not (isinstance(c, list) and len(c) >= 3 and all(isinstance(x, list) and len(x) == 2 and all(isinstance(y, str) and len(y) > 5 for y in x) for x in c)):
             out.append('cut is missing: write at least 3 posts more than you need, throw the weakest away, and list them as [["what it was", "why it was weaker"], ...]')
+        rd = d.get('read')
+        rd = [[V.norm(y).strip() for y in x] for x in rd if isinstance(x, list) and len(x) == 3 and all(isinstance(y, str) for y in x)] if isinstance(rd, list) else []
+        lines = {V.norm(p.get(f)).strip().lower() for p in P for f in ('top', 'line', 'idea')}
+        miss = {p.get('key') for p in P} - {k for k, a, b in rd if len(a.split()) >= 4 and len(b.split()) >= 2 and a.lower() not in lines}
+        if miss or len({a.lower() for _, a, _ in rd}) < len(rd):
+            out.append('read is your second read (DAILY-EDITION.md, step 7): [["key", "what you didn’t know a minute ago", "who you’d send it to"], ...] for every post, no two alike, '
+                       'not the post’s own line again' + (f'. Missing: {", ".join(sorted(map(str, miss)))[:300]}' if miss else ''))
     out += order_faults(P)
     faces = [(p.get('key'), ' '.join([*(x for x in p.get('turn') or [] if isinstance(x, str)), str(p.get('line') or '')])) for p in P]
     fl = [(k, V.flips(t)) for k, t in faces]
@@ -663,8 +678,7 @@ def live_faults(d, fetch=None):
         if f:
             by[p.get('key')] = f
     ok = sum(1 for s, _ in res.values() if s == 'ok')
-    if len(urls) > 10 and ok < len(urls) * .6:
-        print('  This machine can’t open most of the pages, so a PASS here says nothing about them. Compare every proof with its page by hand; the publishing run opens them all again.')
+    OPENED.update(ok=ok, of=len(urls))
     if thin:
         print(f'  {len(thin)} proofs stand on pages that show their story only in a browser ({", ".join(sorted(set(thin)))}): not checked here, never held against a post')
     return by, f'{len(urls)} pages: {ok} opened, {sum(1 for s, _ in res.values() if s == "unknown")} could not be read from here; {seen} of {checked} proofs found word for word'

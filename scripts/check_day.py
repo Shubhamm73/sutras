@@ -4991,7 +4991,14 @@ def main(argv):
             day3.check_live(D)
         elif live and D.d:
             check_live(D)
-        return 0 if report(D) else 1
+        ok = report(D)
+        if ok and D.d.get('fmt') == 3:
+            import day3
+            o = day3.OPENED if live else {}
+            if o.get('ok', 0) < .5 * o.get('of', 1):
+                print('SOURCES NOT CHECKED: ' + (f'this machine opened {o["ok"]} of {o["of"]} pages' if o else 'add --live to open them')
+                      + '. The PASS is for the writing only. Compare every proof with its page yourself; the publishing run on GitHub opens them all and leaves out a post that fails.')
+        return 0 if ok else 1
     return 0 if all([report(check(p)) for p in argv]) else 1
 
 

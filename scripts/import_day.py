@@ -63,6 +63,8 @@ def clean3(d, live):
             return pages[u]
         lb, note = day3.live_faults(d, fetch)
         print('Sources: ' + note)
+        if day3.OPENED['ok'] < .4 * day3.OPENED['of']:
+            fail(f'only {day3.OPENED["ok"]} of {day3.OPENED["of"]} source pages opened, so nothing could be checked and nothing was written. Run it again')
         for p in day3.posts_of(d):   # a page that is gone goes; the post stays when its other pages carry it
             f = lb.get(p.get('key')) or []
             gone = [u for _, u in p.get('s') or [] if pages.get(u, ('',))[0] == 'gone']
@@ -93,7 +95,7 @@ def clean3(d, live):
     keep = [p for p in day3.posts_of(d) if p.get('key') not in by]
     if len(keep) < day3.MIN_LIVE:
         fail(f'only {len(keep)} posts pass, and a day needs {day3.MIN_LIVE}; nothing was written, and readers keep the day before')
-    d = {k: v for k, v in d.items() if k not in ('cut', 'made')}
+    d = {k: v for k, v in d.items() if k not in ('cut', 'made', 'read')}
     d['posts'] = keep
     if left_out and day3.order_faults(keep):
         d['posts'] = day3.arrange(keep)
