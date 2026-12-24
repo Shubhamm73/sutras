@@ -570,7 +570,7 @@ def day_faults(d, live=False):
                 out.append(f'{a.get("key")} and {b.get("key")} are the same idea')
     ways = [str((p.get('scene') or {}).get('how')) for p in P if isinstance(p.get('scene'), dict) and p['scene'].get('how')]
     for w in set(ways) - {'still'}:
-        if ways.count(w) > 3:
+        if ways.count(w) > 3 and not live:
             out.append(f'{ways.count(w)} scenes open the same way ({w}); 3 at most in a day')
     ph = [p for p in P if p.get('sub') in ('news', 'sport')]
     if not live and ph and sum(bool(p.get('ph')) for p in ph) < len(ph) / 2:

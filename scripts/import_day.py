@@ -97,11 +97,13 @@ def clean3(d, live):
         fail(f'only {len(keep)} posts pass, and a day needs {day3.MIN_LIVE}; nothing was written, and readers keep the day before')
     d = {k: v for k, v in d.items() if k not in ('cut', 'made', 'read')}
     d['posts'] = keep
-    if left_out and day3.order_faults(keep):
+    if day3.order_faults(keep):   # the order is the easiest thing to put right, so it never costs a morning
         d['posts'] = day3.arrange(keep)
     day = day3.day_faults(d, live=True)
-    if left_out:   # the mix can be a little off after posts were left out; the rest of the day still has to be sound
-        day = [x for x in day if x not in day3.order_faults(d['posts'])]
+    off = [x for x in day if x in day3.order_faults(d['posts'])]   # a kind that is missing is no reason to show yesterday
+    day = [x for x in day if x not in off]
+    for x in off:
+        print('::warning::' + x)
     if 'mkt' in d and any(x.startswith('mkt') for x in day):
         print('::warning::the market table was left out: ' + next(x for x in day if x.startswith('mkt')))
         d.pop('mkt')
