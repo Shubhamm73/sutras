@@ -1,0 +1,10 @@
+/* ===== The light-and-colour look (24 Dec): its named colours, type, space and motion. Every new style uses only these. =====
+   From TYPE.md (settled 23 Dec, 4:20 PM IST). One rule for type: the first thing Sutras says is in the serif; everything after it,
+   and everything you tap, is in the sans. */
+:root{
+ --n-serif:Georgia,'Noto Serif','Times New Roman',serif;--n-sans:'DR Inter',Inter,system-ui,sans-serif;--n-deva:'Noto Serif Devanagari',serif;
+ --t1:13px;--t2:15px;--t3:17px;--t4:22px;--t5:26px;--t6:34px;--tn:60px;
+ --n-bg:#000;--n-ink:#F3EFE8;--n-mut:#9A948A;--n-sf:#F4A340;--n-box:#151412;--n-box2:#24211D;--n-ln:#211F1C;--n-g:#2FC48D;--n-r:#FF6B70;
+ --n-side:16px;--n-post:44px;--n-r1:14px;--n-r2:24px;
+ --n-e:cubic-bezier(.2,.8,.2,1);--n-eo:cubic-bezier(.4,0,1,1);--n-d1:120ms;--n-d2:220ms;--n-d3:340ms}
+html.lt{--n-bg:#fff;--n-ink:#1B1814;--n-mut:#6E675D;--n-sf:#A85F00;--n-box:#F4F1EC;--n-box2:#E9E4DB;--n-ln:#E6E1D8;--n-g:#0B8457;--n-r:#C62F35}

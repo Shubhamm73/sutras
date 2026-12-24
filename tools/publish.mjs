@@ -33,7 +33,9 @@ for (const f of UNSERVED_FONTS) rmSync(join(out, 'fonts', f + '.woff2'), {force:
    the app's own offline copy (sw.js) is what makes it open without the network */
 writeFileSync(join(out, '_headers'), [
   '/', '/index.html', '/sw.js', '/manifest.webmanifest', '/data/*', '/lib/*'
-].map(p => p + '\n  Cache-Control: no-cache').join('\n') + '\n');
+].map(p => p + '\n  Cache-Control: no-cache').join('\n')
+  /* a post's light carries its own fingerprint in its name, so a copy is good for ever (the day's index beside it is not) */
+  + '\n/data/lights/:day/*\n  ! Cache-Control\n  Cache-Control: public, max-age=31536000, immutable\n');
 
 if (!plain) {
   let esbuild;

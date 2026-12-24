@@ -1,0 +1,37 @@
+/* ===== The light of a post: one frame, 412 by 300 (234 of it takes room), that melts into the black at its edges (src/js/24zzzz1-lights.js) =====
+   .sc is there from the first paint with its height fixed, so nothing ever jumps. Its glow (::before, the post's own colour)
+   shows until the drawn layers are ready, and stays if they never come (offline, a very old day): no post is without its light
+   and its movement. Only transform and opacity move, tied to the scroll by the browser itself. */
+.sc{--k:calc(100cqw/412);position:absolute;left:0;right:0;top:calc(var(--k)*-26);height:calc(300*var(--k));overflow:clip;pointer-events:none;contain:layout paint style;isolation:isolate;-webkit-user-select:none;user-select:none}
+/* the scene slides up under the first line (26) and the text comes up over its fading foot (40): the box keeps the height between */
+.scw{container-type:inline-size;position:relative;aspect-ratio:412/234;margin:0 calc(var(--side,16px)*-1);z-index:-1;pointer-events:none}
+/* beside a verse the scene stands behind the lines, not between them */
+.scw.side{position:absolute;inset:0 0 auto;margin:0;aspect-ratio:412/300}.scw.side .sc{top:0}
+.scl{position:absolute;inset:0;font-size:13px;line-height:1.35;color:var(--ink)}.scl b{font-weight:650;font-size:15px;font-variant-numeric:tabular-nums}.scl em{font-style:normal}
+.scl.bars span{position:absolute;display:grid;justify-items:center;text-align:center;translate:-50% 0;overflow-wrap:anywhere}.scl.bars .up{translate:-50% calc(-100% - 6px)}
+.scl.share{inset:auto 16px calc(26*var(--k));display:flex;gap:18px;color:var(--mut)}.scl.share b{color:var(--ink)}
+
+.sc::before{content:"";position:absolute;inset:0;background:radial-gradient(58% 46% at 50% 56%,color-mix(in oklab,var(--c,#8E8B86) 62%,#000),color-mix(in oklab,var(--c,#8E8B86) 26%,#000) 46%,#0000 100%);opacity:.8}
+.sc.on::before{opacity:0;transition:opacity .26s}
+.sc .l{position:absolute}.sc .l img{display:block;width:100%;height:100%}.sc .wo{position:absolute;inset:0;overflow:hidden}.sc .wi{position:absolute;inset:0}
+.sc .l.m3,.sc .l.dr{transform:var(--b)}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+.sc{view-timeline:--sc block}
+.sc::before{animation:scg linear both;animation-timeline:--sc}@keyframes scg{from{transform:translate3d(0,-14px,0) scale(.94)}to{transform:translate3d(0,14px,0) scale(1.06)}}
+.sc .l{animation:scm linear both;animation-timeline:--sc}@keyframes scm{from{transform:var(--a)}to{transform:var(--b)}}
+.sc .l.m3{animation-name:scm3}@keyframes scm3{0%{transform:var(--a)}50%{transform:var(--m)}100%{transform:var(--b)}}
+.sc .l.bk{animation-name:scm,sclit}@keyframes sclit{0%{opacity:.25}22%,88%{opacity:1}100%{opacity:.4}}
+/* bars grow from the line, their figures riding on them; coins come on in three steps; a flame never quite stands still */
+.sc .l.ba{animation-name:scgr;animation-range:cover 14% cover 44%}@keyframes scgr{from{transform:scaleY(.02)}to{transform:none}}
+.scl.bars span{animation:scgu linear both;animation-timeline:--sc;animation-range:cover 14% cover 44%}@keyframes scgu{from{transform:translateY(calc(var(--g)*var(--k)))}to{transform:none}}
+.scl.bars .dn{animation-name:scgd}@keyframes scgd{from{transform:translateY(calc(var(--g)*var(--k)*-1))}to{transform:none}}
+.sc .l.on{animation-name:scm,scon}.sc .l.o0{animation-range:cover,cover 22% cover 32%}.sc .l.o1{animation-range:cover,cover 30% cover 40%}.sc .l.o2{animation-range:cover,cover 38% cover 48%}@keyframes scon{from{opacity:0}to{opacity:1}}
+.sc .l.r-w{animation-range:cover 14% cover 86%}.sc .l.r-o{animation-range:cover 10% cover 46%}
+.sc .wp .wo{animation:scwo linear both;animation-timeline:--sc;animation-range:cover 24% cover 66%}.sc .wp .wi{animation:scwi linear both;animation-timeline:--sc;animation-range:cover 24% cover 66%}
+@keyframes scwo{from{transform:translateX(-101%)}to{transform:none}}@keyframes scwi{from{transform:translateX(101%)}to{transform:none}}
+.sc .wp.up .wo{animation-name:scwou}.sc .wp.up .wi{animation-name:scwiu}@keyframes scwou{from{transform:translateY(101%)}to{transform:none}}@keyframes scwiu{from{transform:translateY(-101%)}to{transform:none}}
+}}
+/* calm motion (You, Settings) and an open story hold the feed's scenes still */
+html.calm .sc .l,html.calm .sc::before,html.calm .sc .wo,html.calm .sc .wi,html.calm .scl span{animation:none}
+
+@media(prefers-reduced-motion:no-preference){html:not(.calm) .sc .l.fl img{animation:scfl 3.7s ease-in-out infinite}}@keyframes scfl{0%,100%{opacity:1;transform:none}18%{opacity:.92}31%{transform:translate(.4px,-1px)}52%{opacity:.88}64%{opacity:.97;transform:translate(-.5px,.6px)}83%{opacity:.92}}

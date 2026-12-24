@@ -2406,7 +2406,29 @@ def check(path, raw=None):
     check_pic_says(D)
     check_rupee(D)
     check_shape_day(D)
+    check_look(D)
     return D
+
+
+# ---------- the light and the voice of every post (the light-and-colour look, 24 Dec; rules in scripts/look_rules.py) ----------
+# LIGHT_FROM: every card names its light (`li`, DATA-SPEC 6.8). VOICE_FROM: every card is told in a voice (`vo`, DATA-SPEC 3.29).
+# Both start on the first edition not yet published when the look goes live; a day before them may carry the fields too.
+LIGHT_FROM = '2026-12-25'
+VOICE_FROM = '2026-12-25'
+
+
+def check_look(D):
+    import look_rules as LR
+    ds = str(D.d.get('date', ''))
+    has = [f for f in ('li', 'vo') if any(isinstance(c, dict) and c.get(f) for _, _, c in LR.posts(D.d))]
+    if ds >= LIGHT_FROM or 'li' in has:
+        for k, m in LR.light_problems(D.d, LR.before_of(ds)):
+            if ds >= LIGHT_FROM or 'has no li' not in m:
+                D.bad(k, m)
+    if ds >= VOICE_FROM or 'vo' in has:
+        for k, m in LR.voice_problems(D.d):
+            if ds >= VOICE_FROM or 'has no vo' not in m:
+                D.bad(k, m)
 
 
 # ---------- wander on: every card opens onward ideas (Shubham, 18 Dec: rabbit holes) ----------
@@ -2485,7 +2507,7 @@ TIMELESS_FROM = '2026-12-19'
 TIMELESS_COUNT = (7, 10)
 TIMELESS_TOPICS = ('hist', 'how', 'big', 'story', 'nature', 'words')
 TL_MIN_TOPICS = 4
-TL_FIELDS = {'key', 'tp', 'sh', 't', 'hook', 'b', 'take', 'see', 's', 'go', 'ask', 'v', 'rl', 'xp', 'ph', 'look', 'ba', 'stl', 'gloss', 'frames'}  # xp: the expert layer, required from XP_ALL_FROM
+TL_FIELDS = {'key', 'tp', 'sh', 't', 'hook', 'b', 'take', 'see', 's', 'go', 'ask', 'v', 'rl', 'xp', 'ph', 'look', 'ba', 'stl', 'gloss', 'frames', 'li', 'vo'}  # xp: the expert layer, required from XP_ALL_FROM
 TL_LIMITS = {'sh': (3, 16), 't': (12, 89), 'hook': (40, 109), 'b': (160, 379), 'take': (20, 150), 'ask.q': (15, 150), 'ask.a': (15, 200)}
 LIBRARY = os.path.join(ROOT, 'lib', 'timeless.json')
 KEY_RX = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
@@ -2966,7 +2988,7 @@ def check_wow(D):
         if not isinstance(w, dict):
             D.bad(at, 'each wow fact is {"t", "why", "s", "k"?}')
             continue
-        extra = set(w) - {'t', 'why', 's', 'k', 'xp', 'gs'}
+        extra = set(w) - {'t', 'why', 's', 'k', 'xp', 'gs', 'li', 'vo'}
         if extra:
             D.bad(at, f'unknown fields: {", ".join(sorted(extra))}')
         t, why, s = w.get('t'), w.get('why'), w.get('s')
@@ -3208,7 +3230,7 @@ def check_looks(D):
 MEMES_FROM = '2026-12-20'
 MEMES_N = (3, 6)
 MEME_KINDS = ('pic', 'gif', 'clip')
-MEME_FIELDS = {'key', 't', 'k', 'm', 'w', 'h', 'by', 's', 'why', 'alt', 'xp'}
+MEME_FIELDS = {'key', 't', 'k', 'm', 'w', 'h', 'by', 's', 'why', 'alt', 'xp', 'li', 'vo'}
 MEME_LEN = {'t': (12, 90), 'by': (2, 60), 'why': (40, 200), 'alt': (20, 160)}
 # where a meme's media may be shown from: the original host's own file address (no copies, no repost farms)
 MEME_MEDIA = {
@@ -3366,7 +3388,7 @@ def report(D):
     return False
 
 
-DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'BIGFIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM', 'QUALITY_FROM', 'ONCE_FROM', 'TODAY_FROM', 'WISTODAY_FROM', 'HOOK_FROM', 'PIC_ALL_FROM', 'GUESS_FROM', 'MKT_FROM', 'ONE_FROM', 'STORIES_FROM', 'STORYPIC_FROM', 'FU_FROM', 'FUSAME_FROM', 'GLOSS_FROM', 'CALL_FROM', 'YOU_FROM', 'FRAMES_FROM', 'ONE_STORY_FROM', 'EN_FROM', 'BRIEF_EN_FROM', 'BRIEF_MIX_FROM', 'WRITERS_FROM', 'PLAIN_FROM', 'XPONE_FROM', 'YOU_REAL_FROM', 'SIGNAL_REAL_FROM', 'SAYONCE_FROM', 'PICSAY_FROM', 'RUPEE_FROM', 'SHAPE_FROM')
+DATED = ('DEEP', 'SOFT_FROM', 'LISTEN_FROM', 'BRIEF_LESSONS_FROM', 'SNAP_FROM', 'XCHECK_FROM', 'INSIGHT_FROM', 'GATE_FROM', 'PICTURE_FROM', 'GO_FROM', 'TIMELESS_FROM', 'RL_FROM', 'SIDES_FROM', 'ARC_FROM', 'MINE_FROM', 'WOW_FROM', 'LOOKS_FROM', 'BIG_FROM', 'BIGFIG_FROM', 'LEVELS_FROM', 'MEMES_FROM', 'SCI_FROM', 'PHOTO_FROM', 'XP_ALL_FROM', 'SIGNAL_FROM', 'QUALITY_FROM', 'ONCE_FROM', 'TODAY_FROM', 'WISTODAY_FROM', 'HOOK_FROM', 'PIC_ALL_FROM', 'GUESS_FROM', 'MKT_FROM', 'ONE_FROM', 'STORIES_FROM', 'STORYPIC_FROM', 'FU_FROM', 'FUSAME_FROM', 'GLOSS_FROM', 'CALL_FROM', 'YOU_FROM', 'FRAMES_FROM', 'ONE_STORY_FROM', 'EN_FROM', 'BRIEF_EN_FROM', 'BRIEF_MIX_FROM', 'WRITERS_FROM', 'PLAIN_FROM', 'XPONE_FROM', 'YOU_REAL_FROM', 'SIGNAL_REAL_FROM', 'SAYONCE_FROM', 'PICSAY_FROM', 'RUPEE_FROM', 'SHAPE_FROM', 'LIGHT_FROM', 'VOICE_FROM')
 
 
 def apply_rules_as_of(day):

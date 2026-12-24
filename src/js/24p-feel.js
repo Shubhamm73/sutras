@@ -165,7 +165,7 @@ addEventListener('online',()=>{offCheck();toast('Back online')});addEventListene
 /* once the app is idle, ask the offline helper to keep the last week of days and the fonts ready */
 function warmOffline(){if(!navigator.serviceWorker||!navigator.serviceWorker.controller||(navigator.connection&&navigator.connection.saveData))return;
  const days=[state.data.date,...state.index.map(x=>x.date)].filter(Boolean).sort().reverse().slice(0,8);
- navigator.serviceWorker.controller.postMessage({warm:['data/latest.json','data/index.json',...days.map(d=>'data/day-'+d+'.json')]});
+ navigator.serviceWorker.controller.postMessage({warm:['data/latest.json','data/index.json',...days.map(d=>'data/day-'+d+'.json'),...days.map(d=>'data/lights/'+d+'.json')],lights:typeof lightFiles=='function'?lightFiles(state.data.date):[]});
  try{if(LX&&LX.j)audioURL(LX.j.date,true)}catch(e){}}
 setTimeout(()=>idle(warmOffline),9000);
 

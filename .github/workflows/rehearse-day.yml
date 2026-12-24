@@ -50,6 +50,18 @@ jobs:
           if [ -f "data/day-$D.json" ]; then python3 scripts/import_day.py /tmp/incoming.json --today "$D" --redo
           else python3 scripts/import_day.py /tmp/incoming.json --today "$D"; fi
 
+      - name: Draw the light of every post
+        # DATA-SPEC 6.8: the scene behind each post, in its own colour, in layers that move with the scroll. No AI, no key.
+        # A post with no usable `li` gets a scene by itself, so this never holds the day back; if the step fails altogether, the
+        # app shows each post's own colour as a glow, and "Draw a day's lights" can be run by hand later.
+        if: success()
+        continue-on-error: true
+        env:
+          D: ${{ steps.f.outputs.date }}
+        run: |
+          python3 -m pip install -q numpy scipy pillow
+          python3 scripts/draw_lights.py "$D"
+
       - name: Every card of the day renders cleanly
         env:
           D: ${{ steps.f.outputs.date }}

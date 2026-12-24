@@ -1,0 +1,38 @@
+name: Draw a day's lights
+# By hand: draws the scenes of one published day again (or of every day, or of the timeless library) and puts them on main, then
+# deploys. For a morning whose lights step failed, or after lights/ changed. No AI, no key. Drawing changes only data/lights/.
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'A date (YYYY-MM-DD), several with spaces, --all, or --library'
+        required: true
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: import-day
+  cancel-in-progress: false
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Draw
+        env:
+          DAYS: ${{ github.event.inputs.days }}
+        run: |
+          case "$DAYS" in *[!-0-9a-z\ ]*) echo "::error::dates, --all or --library only"; exit 1;; esac
+          python3 -m pip install -q numpy scipy pillow
+          python3 scripts/draw_lights.py $DAYS
+      - name: Commit and deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "daily-reels-bot" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/lights
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git commit -q -m "Lights drawn again: ${{ github.event.inputs.days }}"
+          git push origin HEAD:${GITHUB_REF#refs/heads/} || { git pull --rebase origin ${GITHUB_REF#refs/heads/} && git push origin HEAD:${GITHUB_REF#refs/heads/}; }
+          if [ "$GITHUB_REF" = refs/heads/main ]; then gh workflow run deploy.yml --ref main; fi

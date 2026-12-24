@@ -1,0 +1,161 @@
+# thing: words that call for it. Used only when a card brings no `li` of its own. A word ending in * matches any ending.
+person: resign* | appointed | leader | minister | prime minister | president | senator | actor | director | biograph*
+walker: walk* | commuter* | pedestrian | road of truth | long road
+phone-person: scroll* | notification* | selfie | tiktok | young users | app design
+sitter: alone | lonely | waiting | patien* | burnout | grief
+thinker: philosoph* | ponder | overthink* | self-deceit | dostoevsky | belief* | gettier | socrates | descartes
+climber: climb* | mountaineer* | effort | lift yourself | uplift
+pointer: blame* | accus* | attribution | obedience
+sage: gita | krishna | upanishad* | veda* | yoga | sage | guru | kabir | rahim | sufi
+pusher: sisyphus | push* | nudge* | uphill
+reader: memoir | novel | reading | essay | diary | anna karenina | novelist
+queue: queue* | line up | waiting list | visa* | migrant* | asylum
+crowd: crowd* | protest* | rally | audience | social proof | election* | vote* | voters | bystander* | groupthink | consent
+talk: negotiat* | talks | conversation* | dialogue | truce* | ceasefire | persua* | favour | reciprocity | friendship | small talk
+family: families | pilgrim* | refugee* | exodus | migration of people | caravan
+ropewalker: tightrope | balance act | rope walker | steadiness
+hourglass: time | short life | hours | deadline* | procrastinat* | patience | time discount*
+matka: matka | clay pot | earthen
+cup: tea | coffee | cup | mug | sip
+bulb: invent* | idea of the day | edison | light bulb | electricity bill* | filament
+lock: encrypt* | password* | sign-in | privacy | cyber* | breach* | hack* | ransomware | security flaw
+books: library | dictionar* | encyclop* | textbook | jikji | printing | gutenberg | books | lords
+coins: compound* | savings | inflation | profit* | revenue | earnings | interest rate* | rate hike* | dividend* | sip | sips | averaging | wages | salary | reserves
+coin: rupee* | currency | peso | yen | euro | forex | exchange rate*
+flask: chemical* | chemist* | acid* | reaction | soap | molecul* mix | catalyst* | ammonia | haber | maillard
+microscope: virus* | bacteri* | microb* | anthrax | ebola | measles | mers | worm* | genome of a worm | cells | lab | laborator* | vaccine*
+magnet: magnet* | attract*
+king: chess* | brinkmanship | strateg* | monarch king | crown prince | checkmate | nash
+pawn: game theory | prisoner* dilemma | focal point* | commitment
+pawns: army of | rivals | arms race | security dilemma | free rider* | collective
+dominoes: domino* | cascade* | chain reaction | contagion | collapse* | spillover | ripple*
+trophy: medal* | champion* | cup crown | trophy | wins | clinch* | record win | tournament | squash
+masks: masks | theatre | impostor | charisma | hypocri* | acting | pratfall | first impression*
+camera: photo* | camera | photograph* | clip | film*
+phone: phone* | smartphone* | whatsapp | screen time | text message*
+laptop: laptop* | software | website* | algorithm* | programming | code | recursion | caching | browser
+chip: chip* | semiconductor* | nvidia | micron | processor* | gpu | graphics chips | transistor* | asml
+lantern: lantern* | lamp of | night watch
+diya: diya* | lamp* | flame* | candle* | diwali | light knock* | darkness to light
+globe: globe | geograph* | summit | g20 | united nations | un | world leaders | treaty | trade pact | european union | eu
+prism: refract* | snell* | rainbow* | prism | spectrum | bent inside water | optics
+basket: apples | fruit* | basket | harvest | groceries
+cubes: blocks | building block* | sugar cube* | lego | modular
+spinning-top: spin* | gyroscope* | rotation | earth's tilt
+book-open: poem* | verse* | shayari | ghazal* | wisdom | meditations | letters
+gavel: court* | judge* | lawsuit* | sue* | trial | convict* | law | legal | supreme court | penalty | fine* | verdict | rule of law
+key: public-key | secret* | unlock* | password reuse | digital signature*
+bell: bell* | temple bell | alarm* | wake up | jagrata | stopping bell | ringing
+clock: clock* | quartz | alarm clock | circadian | jet lag | time zone* | o’clock | minute* past | overnight
+scales: fair* | justice | equal* | trade-off* | deadweight | tariff* | ethics | moral | median | mean | average | weigh* | trolley
+pendulum: pendulum | regression to the mean | swing back | cycles
+seesaw: supply and demand | elasticity | leverage | lever* | tilt | balance of
+gears: gear* | mechanis* | machine* | engine* | automation | flywheel
+mic: speech* | podcast | singer* | song* | comedian | broadcast* | address to
+chair: resigns | empty seat | vacant | absent* | steps down | dies | passed away | farewell
+umbrella: insurance | hedg* | umbrella | drizzle | risk premium
+ladder: ladder* | promotion | rung* | moon that
+stairs: step by step | small steps | kaizen | habit* | progress | gradual* | deliberate practice | routine
+crates: supply chain | export* | import* | shipment* | goods | warehouse* | quota*
+cart: shopping | supermarket* | shopper* | price tag | consumer* | black friday | decoy | contrast effect | giffen | onion price* | retail
+mosaic: mosaic* | tiles | pixel* | pattern* of
+loom: loom* | weav* | textile* | threads | fabric
+truck: truck* | lorry | freight | diesel van*
+banana-truck: banana*
+car: car | cars | petrol cars | driver* | highway | self-driving | traffic agency | speeding | vehicle*
+bus: bus | buses | commut* | public transport | nitrogen dioxide
+train: train | trains | railway* | rail | metro | tram
+rickshaw: rickshaw* | auto driver* | street food
+cycle: bicycle* | cycling | bike-shed* | bike
+ship: ship* | vessel* | cargo | container* | panama | suez | canal* | archimedes | port
+steamer: ferry | steamer | cruise | boat hits
+sailboat: sail* | voyage* | shackleton | endurance | odyssey | trade wind*
+rowboat: rowing | boat* | river of | fisherman | crossing the river | ghat
+plane: flight* | airline* | aircraft | airport* | boeing | jet stream* | aviation
+warplane: air strike* | airstrike* | fighter jet* | bomb* | strikes rock
+rocket: rocket* | starship | spacex | launch* | booster
+satellite: satellite* | gps | relativity | voyager | orbit
+balloon: hot-air balloon | balloon* | bernoulli | float* up
+drone: drone* | uav
+house: home* | house price* | mortgage* | rent | household* | settler*
+village: village* | rural | town* | farmland | neighbour* village
+temple: temple* | mandir | shrine* | varanasi | puja
+gate: iran* | tehran | mosque | persia* | khayyam | hormuz | saudi | gulf leaders | doha | middle east
+ruins: pharaoh* | rome | roman | ancient | archaeolog* | greek | athens | empire* | plato | aristotle | seneca | aurelius | ruin* | gyges
+bank: bank | banks | central bank | federal reserve | fed | bond* | treasury | sovereign default | ecb | lender* | loan* | debt*
+parliament: parliament* | house of | senate | congress | lawmakers | sabha | shutdown | constitution* | veto* | government falls | separation of powers
+factory: factor* | plant | manufactur* | industrial | emission* | smokestack* | explosives plant
+lighthouse: lighthouse* | guide* us | coast guard | warning light | north star
+pumpjack: oil | crude | brent | opec | barrel* | petroleum | gas pools | ongc | drilling
+pylon: grid | blackout* | power cut* | electric* | electricity | transmission | power line*
+turbine: wind power | renewable* | clean energy | solar | wind turbine* | climate plan*
+windmill: windmill* | grain | mill's | flour | dutch
+crane: construct* | infrastructure | builder* | housing plan | urban plan* | skyscraper*
+skyline: city | cities | wall street | dow | nasdaq | s&p | sensex | nifty | stocks | shares | mumbai | new york | urban | stock market
+servers: data centre* | cloud | server* | byzantine | cap theorem | database* | git | merkle | backup* | hashing | distributed | memory hierarchy | bloom filter*
+market: bazaar* | market stall* | vendor* | auction* | winner's curse | barter | comparative advantage | trade pays | price discrimination | lemons
+launchpad: launch pad | countdown | fuel leak
+tree: tree* | oxygen | growth of | big tree | root of | seasons | carbon dioxide
+bare-tree: winter | autumn | famine | withered | cold spell | frost*
+banyan: banyan | ancestry | bodhi | siddhartha | buddha*
+palm: palm | tropical | island* | kerala | desert island | coconut
+reeds: reed* | wetland* | marsh* | malaria | mosquito* | beaver* | swamp*
+birds: bird* | migrat* bird* | flock* | murmuration | freedom of | wings | arctic tern
+crow: crow* | raven* | clever bird*
+fish: fish* | shark* | sardine* | tuna | overfish* | commons
+whale: whale* | dolphin* | sonar | deep sea
+otter: otter* | seal | hippo
+butterfly: butterfl* | monarch | metamorph* | chaos | butterfly effect
+butterflies: wings of | garden* | pollinat* | bees | bee
+bat: bat | bats | echolocation
+beetle: beetle* | insect* | termite* | ant | ants | dung
+elephant: elephant* | memory of | mammoth | blind men
+cat: cat | cats | schrödinger* | purr* | curiosity
+wombat: wombat* | shrew | burrow* | mammal* | rodent*
+leaf: leaf | leaves | photosynth* | autumn leaves | letting go | matrasparsha
+iceberg: iceberg* | ice sheet* | arctic | antarctic* | glacier* | hidden depth* | hidden cost* | sea ice | penguin*
+volcano: volcan* | eruption* | magma | tambora | lava
+wave: tsunami | wave* | doppler | surf | monsoon | storm* | el niño | cyclone* | hurricane* | enso | pacific water
+pines: snow* | forest* | christmas | pine*
+planet: planet* | saturn | jupiter | solar system | neptune | planet x*
+mars: mars | red planet | venus
+star: sun | star* | supernova | galaxy | universe | solar wind | full moon | moon | cosmic | telescope map
+atom: atom* | nuclear | quantum | radioactiv* | uranium | superconduct* | electron*
+molecule: molecule* | caffeine | carbon | capsaicin | micelle* | polymer* | rust* | ozone | montreal protocol | oxide
+dna: dna | gene* | genome | evolution | heredit* | mutation* | roundworm
+network: neural | network* | deep learning | dropout | attention | context window | transformer* | embeddings | language model* | tokens | chatbot* | ai model* | overfit* | backprop* | birthday
+decision-tree: decision tree* | random forest* | classif* | probabilit* | expected value | bayes* | gradient | nearest neighbour* | k-means | binary search
+robot: robot* | artificial intelligence | ai | automation of | humanoid* | anthropic | openai | deepmind | agi
+neuron: brain* | neuron* | psycholog* | cognitive | dopamine | nerve* | bias | memory | emotion*
+telescope: telescope* | astronom* | hubble | dark matter | galile* | observ*
+octopus: octopus* | camouflag* | squid
+reef: coral* | reef*
+submarine: submarine* | torpedo | nuclear-powered | navy
+needle: needle* | stitch* | sewing | acupuncture | vaccin* jab | injection*
+sword: sword* | samurai | warrior* | courage | discipline | arjuna | battle of | shortest war | stoic*
+mirror: mirror* | reflection | self-image | spotlight effect | vanity | ego | identity | theseus | whitman
+pot: cook* | boil* | pressure cooker | kitchen | induction | recipe* | maillard browning
+pigeonholes: pigeonhole* | sort* | filing | spam filter* | mailbox*
+quill: poet* | writer* | manuscript | signed | signs | moving finger | declaration
+envelope: letter* | email* | mail | post office | spam
+sheep: sheep | herd* | wool | shepherd
+cow: cow* | milk | dairy | cattle | veganism
+dog: dog* | shiba | pavlov* | loyal*
+mushrooms: mushroom* | fung* | mycorrhiz* | mold
+roots: roots | underground fung* | rhizome | grassroots | etymolog* | word for | word comes
+kite: kite* | patang | string* of
+radio-mast: radio* | 5g | signal* | morse | shannon | broadcast tower | telecom*
+brick-wall: wall* | brick* | barrier* | hedge of | trench* | block* deal
+fence: border* | fence* | boundar* | harm principle | paternalism
+birdcage: cage* | freedom | frankl | confin* | prison* | hostage* | captive | jail*
+mri: mri | scan* | hospital* | pacemaker | surger* | heart device | patient* | medicine | doctor*
+pipes: pipe* | valve* | pipeline* | plumbing | liquidity | circular flow | gas supply | water supply
+podium: secretary-general | sworn | inaugurat* | announces | press conference | peace board
+door: door* | exit | entry | foot-in-the-door | threshold | hinge | opportunity
+shirt: shirt* | uniform* | jersey | cotton
+drum: drum* | rhythm | beat | music*
+tank: tank | tanks | army | troops | military | war | gaza | invasion | kerch | sanctions
+missile: missile* | arsenal | ballistic | warhead* | pyongyang
+rice: rice | hunger | food price* | grain bowl | biryani | famine risk
+signpost: fork in | choice* | crossroads | trivia | decision fatigue | default effect | go no-go | direction
+bridge: howrah | bridge* | cantilever | span

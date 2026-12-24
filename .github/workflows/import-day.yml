@@ -125,6 +125,18 @@ jobs:
           python3 -m pip install -q pillow fonttools brotli
           python3 scripts/og_image.py data/latest.json data/og.png
 
+      - name: Draw the light of every post
+        # DATA-SPEC 6.8: the scene behind each post, in its own colour, in layers that move with the scroll. No AI, no key.
+        # A post with no usable `li` gets a scene by itself, so this never holds the day back; if the step fails altogether, the
+        # app shows each post's own colour as a glow, and "Draw a day's lights" can be run by hand later.
+        if: steps.go.outputs.go == 'yes'
+        continue-on-error: true
+        env:
+          D: ${{ steps.day.outputs.date }}
+        run: |
+          python3 -m pip install -q numpy scipy pillow
+          python3 scripts/draw_lights.py "$D"
+
       - name: Every card of the day renders cleanly
         # pushed days only: whoever pushed can fix the file and push again. The Drive backup keeps checker-only.
         # A push whose message has [inbox dry run] runs this on that day even if it is already published, and publishes nothing.

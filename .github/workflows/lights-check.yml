@@ -1,0 +1,33 @@
+name: Lights check
+# Every post's light in real Chrome: opens, moves with the scroll, stays smooth. Runs on work branches and by hand; changes nothing on main.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['src/js/24zzzz1-lights.js', 'src/css/n*.css', 'lights/**', 'data/lights/**', 'scripts/draw_lights.py', 'scripts/lights_check.mjs', '.github/workflows/lights-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: lights-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  lights:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          npm i --no-save --no-audit --no-fund playwright-core
+          python3 -m pip install -q numpy scipy pillow
+      - name: The painter draws the newest day here too
+        run: python3 scripts/draw_lights.py "$(python3 -c "import json;d=json.load(open('data/index.json'))['days'];print(max(x['date'] if isinstance(x,dict) else x for x in d))")"
+      - name: Every scene opens, moves and stays smooth
+        run: node scripts/lights_check.mjs --out lights-shots | tee lights-report.txt; exit ${PIPESTATUS[0]}
+      - name: Put the pictures on this work branch (never on main)
+        if: always() && startsWith(github.ref, 'refs/heads/claude/')
+        run: |
+          git config user.name "lights-check" && git config user.email "actions@users.noreply.github.com"
+          git checkout -q -- data index.html 2>/dev/null || true; git clean -fdq data/lights || true
+          mkdir -p _lights && rm -f _lights/* && cp lights-shots/* lights-report.txt _lights/ 2>/dev/null || true
+          git add _lights && git commit -q -m "Lights check pictures (work branch only)" && for i in 1 2 3; do git pull -q --rebase origin ${GITHUB_REF#refs/heads/} && git push -q origin HEAD:${GITHUB_REF#refs/heads/} && break; sleep 4; done || true

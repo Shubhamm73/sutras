@@ -1,0 +1,37 @@
+# what a topic falls back on when no word fits (first free one wins; the rest give variety)
+news: globe signpost podium talk skyline crowd
+world: globe skyline ship crane parliament
+markets: skyline coins bank coin crates pipes
+micro: market scales cart coins crates seesaw
+macro: bank pipes coins crane seesaw
+money: coin coins bank
+fin: coins bank coin umbrella key
+game: king pawn dominoes pawns signpost
+psych: neuron mirror masks thinker signpost
+pers: talk door masks mic magnet
+ethics: scales signpost gavel fence
+math: decision-tree cubes prism spinning-top mosaic dominoes
+stat: decision-tree pigeonholes cubes
+cs: servers laptop lock pigeonholes network
+ai: network robot chip neuron
+ml: decision-tree network magnet robot
+philo: thinker mirror ruins signpost door
+veda: sage temple diya banyan bell
+wis: reader books quill lantern stairs
+power: king podium parliament
+hist: ruins books quill sword lantern
+how: gears bulb cubes pipes clock
+big: signpost dominoes stairs iceberg door
+story: walker lantern sailboat reader family
+nature: tree leaf birds pines beetle
+words: quill book-open roots envelope
+bio: dna microscope leaf
+phys: pendulum prism atom magnet spinning-top
+chem: flask molecule pot
+envs: tree wave turbine factory
+mnat: wave volcano aurora pines
+anim: birds elephant fish whale beetle otter
+grit: climber stairs sword ropewalker walker
+poem: diya book-open rowboat birds leaf tree lantern
+meme: masks phone-person cat camera chair
+wow: planet butterfly key star balloon whale
