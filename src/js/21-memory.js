@@ -1,7 +1,7 @@
 /* ---------- what this phone remembers. The older lists keep their names and shapes (dr_*), so nothing saved is lost ---------- */
 const ST={};const STK={saved:'dr_saved',liked:'dr_liked',notes:'dr_notes',hl:'dr_hl',hid:'dr_hid',read:'dr_read',seen:'dr_seen',guess:'dr_guess',words:'dr_words',calls:'dr_calls',ret:'dr_ret3'};
 const loadST=()=>{for(const k in STK)ST[k]=obj(ls.get(STK[k],{}));ST.taste=obj(ls.get('dr_taste3',{}));if(!isObj(ST.taste.w))ST.taste={w:{},s:{},n:0};if(!isObj(ST.taste.s))ST.taste.s={};ST.days=obj(ls.get('dr_day3',{}))};loadST();
-const saveST=k=>ls.set(STK[k],ST[k]);
+const saveST=k=>{ls.set(STK[k],ST[k]);if(/^(saved|notes|hl|liked|words)$/.test(k))bookFresh()};
 /* the copy kept with a save is small and enough to show the line, and the post itself when the network is away */
 const slim=p=>p.old?{key:p.key,t:p.top,b:(p.turn||[])[0]||'',take:p.line,tp:p.tp,d:p.d,lines:p.verse?p.verse.lines:undefined,by:p.verse?p.verse.by:undefined,s:p.s}:{v3:1,key:p.key,d:p.d,sub:p.sub,mood:p.mood,idea:p.idea,top:p.top,turn:p.turn,line:p.line,more:p.more,s:p.s,ph:p.ph||undefined,scene:p.scene,verse:p.verse||undefined,who:p.who||undefined,work:p.work||undefined,do:p.do||undefined,corner:p.corner||undefined};
 const kept=id=>!!ST.saved[id];

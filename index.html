@@ -203,7 +203,7 @@ a{color:var(--sf);text-decoration:none}img{display:block;-webkit-user-drag:none}
 @media(max-width:699px) and (max-height:690px){:root,.post{--gap:6svh}}
 /* a short screen: a smaller word at the top and the first picture tucked closer, so the first words of the turn still show */
 @media(max-width:699px) and (max-height:790px){.su{font-size:38px;line-height:54.5px;height:54.5px}.mean p{font-size:16.5px;padding-top:21px}.hd .mean{margin-top:2px}.hd+.post{--gap:8svh}.hd+.post .words{margin-top:-14px}}
-@media(max-width:699px) and (max-height:690px){.hd+.post{--gap:2svh}.hd+.post .words{margin-top:-20px}}
+@media(max-width:699px) and (max-height:690px){.hd+.post{--gap:1svh}.hd+.post .words{margin-top:-28px}}
 /* ===== layers: the fuller story, older posts, Explore, your book, settings ===== */
 .layer{position:fixed;inset:0;z-index:10;background:var(--bg);will-change:transform;touch-action:pan-y}.layer.st0,.layer.older{z-index:30}.dim{position:fixed;inset:0;z-index:30;background:#000;opacity:0;pointer-events:none}
 .scr{position:absolute;inset:0;overflow-y:auto;overflow-x:clip;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:env(safe-area-inset-top) 0 calc(var(--nav) + 30px)}.scr>*{position:relative}
@@ -294,7 +294,7 @@ table{width:100%;border-collapse:collapse;margin-top:.7em;font-size:var(--t2);fo
 .wide .post>.words{grid-column:2;grid-row:2;padding:0 0 12svh;margin:0;max-width:580px}.wide .mk{margin-top:19svh}.wide .vs .mk{margin-top:12svh}
 .wide.sda .post .st *{animation-range:cover 47svh cover 72svh}
 .wide .hd{position:absolute;left:var(--navw);right:0;top:20px}.wide .day{max-width:1460px;margin:0 auto;padding:0 0 0 calc(var(--sw) + 44px)}
-.wide .ret{max-width:760px;margin:0 auto;padding:14svh 0 20svh}.wide .sun{max-width:1460px;margin:0 auto;padding:22svh 0 9svh calc(var(--sw) + 44px)}.wide .sun .top,.wide .sun p{padding-left:0;padding-right:0;margin-left:0}.wide .end{min-height:110svh}
+.wide .ret{max-width:1460px;margin:0 auto;padding:14svh 0 20svh calc(var(--sw) + 44px)}.wide .ret>*{margin-left:0;margin-right:0}.wide .ret::before{inset:0}.wide .sun{max-width:1460px;margin:0 auto;padding:22svh 0 9svh calc(var(--sw) + 44px)}.wide .sun .top,.wide .sun p{padding-left:0;padding-right:0;margin-left:0}.wide .end{min-height:110svh}
 .wide .story{max-width:1460px;margin:0 auto;display:grid;grid-template-columns:var(--sw) minmax(0,1fr);column-gap:44px;padding-right:40px}.wide .story .stage{position:sticky;top:calc((100svh - var(--sh))/2);align-self:start;margin-top:calc((100svh - var(--sh))/2)}.wide .txt{padding:16svh 0;max-width:600px;margin:0}.wide .bk{left:calc(var(--navw) + 8px);top:18px}
 .wide .older .lh{max-width:1240px;margin:0 auto;padding:26px 0 0 60px}.wide .dh{max-width:1240px;margin:0 auto;padding:30px 0 0}.wide .tab .lh{padding-top:40px}.wide .set,.wide .row,.wide .nt,.wide .kl,.wide .subs button,.wide .lib h2,.wide .mk0 h2,.wide .bx h2,.wide .keeps h2{padding-left:0;padding-right:0}.wide .mk0 table,.wide .mk0 .by{width:100%;margin-left:0}.wide .find{width:100%;margin-left:auto;margin-right:auto}.wide .setv .sets,.wide .hs,.wide .qs{padding-top:10px}
 .wide #player{left:var(--navw);right:0;height:92px;padding:18px max(24px,calc(50vw - 420px)) 6px}.wide #nav.off~#player.up{transform:none}.wide #toast{bottom:28px}.wide.pl #toast{bottom:84px}.wide .sbx{--side:26px}
@@ -684,7 +684,7 @@ async function byId(id,d){if(KNOW.has(id))return KNOW.get(id);const m=/^(?:n|m|w
 /* ---------- what this phone remembers. The older lists keep their names and shapes (dr_*), so nothing saved is lost ---------- */
 const ST={};const STK={saved:'dr_saved',liked:'dr_liked',notes:'dr_notes',hl:'dr_hl',hid:'dr_hid',read:'dr_read',seen:'dr_seen',guess:'dr_guess',words:'dr_words',calls:'dr_calls',ret:'dr_ret3'};
 const loadST=()=>{for(const k in STK)ST[k]=obj(ls.get(STK[k],{}));ST.taste=obj(ls.get('dr_taste3',{}));if(!isObj(ST.taste.w))ST.taste={w:{},s:{},n:0};if(!isObj(ST.taste.s))ST.taste.s={};ST.days=obj(ls.get('dr_day3',{}))};loadST();
-const saveST=k=>ls.set(STK[k],ST[k]);
+const saveST=k=>{ls.set(STK[k],ST[k]);if(/^(saved|notes|hl|liked|words)$/.test(k))bookFresh()};
 /* the copy kept with a save is small and enough to show the line, and the post itself when the network is away */
 const slim=p=>p.old?{key:p.key,t:p.top,b:(p.turn||[])[0]||'',take:p.line,tp:p.tp,d:p.d,lines:p.verse?p.verse.lines:undefined,by:p.verse?p.verse.by:undefined,s:p.s}:{v3:1,key:p.key,d:p.d,sub:p.sub,mood:p.mood,idea:p.idea,top:p.top,turn:p.turn,line:p.line,more:p.more,s:p.s,ph:p.ph||undefined,scene:p.scene,verse:p.verse||undefined,who:p.who||undefined,work:p.work||undefined,do:p.do||undefined,corner:p.corner||undefined};
 const kept=id=>!!ST.saved[id];
@@ -832,7 +832,9 @@ const THR=(()=>{const AB=Array.from({length:92},(_,i)=>String.fromCharCode(35+i)
  /* read the page once, then write it once */
  const lay=()=>{const posts=$$('.post',home);W=home.clientWidth;vh=innerHeight;if(!posts.length||!J)return;const H=home.getBoundingClientRect(),wide=WIDE(),L=posts.map(a=>{const s=$('.stage',a),b=$('.box',a),t=$('.top',a),w=$('.words',a),ac=$('.acts',a),l=$('.line',a),pr=a.getBoundingClientRect(),rg=document.createRange();rg.selectNodeContents(t);const tr=rg.getBoundingClientRect(),wr=w.getBoundingClientRect(),cs=getComputedStyle(w);
    const sh=s.offsetHeight,bw=b.offsetWidth,top=wide?pr.top+(vh-sh)/2:t.getBoundingClientRect().bottom,bx=b.getBoundingClientRect().left;
-   return{a,s,sh,bw,bx:bx-H.left,top:top-H.top,pt:pr.top-H.top,sl:s.getBoundingClientRect().left-H.left,tt:tr.top-H.top,wl:wr.left+parseFloat(cs.paddingLeft)-H.left,wr:wr.right-parseFloat(cs.paddingRight)-H.left,ac:(ac?ac.getBoundingClientRect().bottom:wr.bottom)-H.top,ly:l?l.getBoundingClientRect().top+Math.min(18,l.offsetHeight/2)-H.top:0}});
+   /* a line that came back stands between two posts: the thread runs past it, and makes its figure after */
+   const rt=a.previousElementSibling,rl=rt&&rt.classList.contains('ret')&&$('.line',rt),sk=rl?rl.getBoundingClientRect().bottom+34-H.top:0;
+   return{sk,a,s,sh,bw,bx:bx-H.left,top:top-H.top,pt:pr.top-H.top,sl:s.getBoundingClientRect().left-H.left,tt:tr.top-H.top,wl:wr.left+parseFloat(cs.paddingLeft)-H.left,wr:wr.right-parseFloat(cs.paddingRight)-H.left,ac:(ac?ac.getBoundingClientRect().bottom:wr.bottom)-H.top,ly:l?l.getBoundingClientRect().top+Math.min(18,l.offsetHeight/2)-H.top:0}});
   const hdw=$('.hd .su',home),hr=hdw&&hdw.getBoundingClientRect(),mp=$('.hd .mean p',home),mr=mp&&(()=>{const g=document.createRange();g.selectNodeContents(mp);return g.getBoundingClientRect()})(),hd=$('.hd',home),date=DAY&&(DAY.show||DAY.date)||today(),figs=figures(posts.map(a=>a._p||{id:'end',mood:'calm',sub:'end'}),date);
   if(over)over.remove();$$('.tS,.tk',home).forEach(e=>e.remove());over=el('thr');over.setAttribute('aria-hidden','true');ON=[];
   /* the two sides it may hang on: in the margins of a phone; under the picture on a laptop */
@@ -841,6 +843,7 @@ const THR=(()=>{const AB=Array.from({length:92},(_,i)=>String.fromCharCode(35+i)
   L.forEach((m,i)=>{const p=m.a._p||{id:'end',mood:'calm',sub:'end'},o=m.a._o,r=rng(date+'|'+p.id+'|'+i),right=was?(SHUT[figs[i]]&&r()<.55?was.right:!was.right):true,k=m.bw/412,grim=p.mood=='grim';
    /* in at one side, out at the other */
    const xa=side(m,right),xb=side(m,!right),ca=col(o.light),cb=col(o.light2,ca);
+   if(was&&m.sk>was.y){const e=el('tW'+(grim?' gr':''),'<i></i>'),h=m.sk-was.y;e.style.cssText=`left:${f1(was.x)}px;top:${f1(was.y)}px;height:${f1(h)}px;--h:${f1(h)}px;--tc:${was.c}`;out.push(e);ON.push({k:'W',e,y:was.y,h});was.y=m.sk}
    if(was){const y0=was.y,h=m.top-y0,zone=wide?h:Math.max(40,Math.min(h-10,m.tt-10-y0)),e=svg('tG'+(grim?' gr':''),W,h,between(was.x,xa,zone,h,grim?'':figs[i],r,wide?m.bx+6:9.5,wide?m.bx+m.bw-6:W-9.5),was.c,ca,0,0,0,h);e.style.cssText=`top:${f1(y0)}px;--h:${f1(h)}px`;out.push(e);ON.push({k:'G',e,y:y0,h})}
    else if(hr){const x0=hr.left-H.left-2,y0=hr.top-H.top+hr.height*SHI,h=m.top-y0+2,xe=xa,rr=Math.min(26,h*.3),d=headline(x0,xe,h,rr,figs[0],r,mr?mr.right-H.left+10:hr.right-H.left+150);const e=svg('tG hdl',W,h,d,'#F4C98A',ca,0,0,0,h);e.style.cssText=`top:${f1(y0-1.5)}px;--h:${f1(h)}px`;out.push(e)}
    /* in the scene */
@@ -1242,7 +1245,7 @@ function bookMake(){const e=page('book','tab bookv','Your book','');const seg=k=
   r.innerHTML=K.slice(0,60).map(lineBtn).join('')+[...N.slice(0,20).map(([id,n])=>[id,n.d,n._note,n.top||n.t]),...H.slice(0,20).map(([id,s,t])=>[id,s.d,t,s.t||s.top])].map(x=>`<button class="nt" data-openid="${esc(x[0])}" data-d="${esc(x[1]||'')}"><b>${esc(x[2])}</b><span>${esc(x[3]||'')}</span></button>`).join('')||`<p class="nada">Nothing with “${esc(q)}” in your book.</p>`};
  let t=0;e.addEventListener('input',v=>{if(v.target.matches('.find input')){clearTimeout(t);t=setTimeout(go,90)}});
  e.addEventListener('click',v=>{const T=v.target,b=T.closest('[data-b]');if(b){buzz(5);seg(b.dataset.b)}else if(T.closest('[data-find]'))find($('.find',e).hidden);else if(T.closest('[data-set]'))setOpen();else if(T.closest('[data-hist]'))histOpen()});
- e._r=()=>{e._d=0;bookDraw(e)};e._need=()=>{if(e._d)e._r()};e._r();return e}
+ e._r=()=>{e._d=0;bookDraw(e)};e._need=()=>{if(e._d)e._r();const c=$('[data-hist] span',e);if(c)c.textContent=plural(Object.keys(ST.read).length,'post','posts')};e._r();return e}
 /* a book that isn't being looked at is written again in a quiet moment, so it is ready when it is opened */
 let bfT=0;const bookFresh=()=>{const e=PAGES.book;if(!e)return;if(tabNow()=='book'&&LAY.length<2){e._r();return}e._d=1;clearTimeout(bfT);bfT=setTimeout(()=>idle(()=>{if(e._d)e._r()}),900)};
 async function histOpen(){const e=layer('older',`<header class="lh"><h1>What you’ve read</h1></header><div class="hs"></div>`,{label:'What you’ve read'});e.append(el('bk',ic('back'),'button'));$('.bk',e).setAttribute('aria-label','Back');$('.bk',e).onclick=back;await pile(()=>false);const R=Object.entries(ST.read).sort((a,b)=>b[1]-a[1]);let m='',h='';for(const[id,t]of R.slice(0,600)){const p=KNOW.get(id);if(!p)continue;const d=+t>1e12?iso(IST(+t)):'';if(d&&d!=m){m=d;h+=`<h2>${wday(d)}, ${dlong(d)}</h2>`}h+=row(p)}$('.hs',e).innerHTML=h||'<p class="nada">Posts you finish will be listed here.</p>'}

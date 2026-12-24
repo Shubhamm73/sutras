@@ -90,7 +90,9 @@ const THR=(()=>{const AB=Array.from({length:92},(_,i)=>String.fromCharCode(35+i)
  /* read the page once, then write it once */
  const lay=()=>{const posts=$$('.post',home);W=home.clientWidth;vh=innerHeight;if(!posts.length||!J)return;const H=home.getBoundingClientRect(),wide=WIDE(),L=posts.map(a=>{const s=$('.stage',a),b=$('.box',a),t=$('.top',a),w=$('.words',a),ac=$('.acts',a),l=$('.line',a),pr=a.getBoundingClientRect(),rg=document.createRange();rg.selectNodeContents(t);const tr=rg.getBoundingClientRect(),wr=w.getBoundingClientRect(),cs=getComputedStyle(w);
    const sh=s.offsetHeight,bw=b.offsetWidth,top=wide?pr.top+(vh-sh)/2:t.getBoundingClientRect().bottom,bx=b.getBoundingClientRect().left;
-   return{a,s,sh,bw,bx:bx-H.left,top:top-H.top,pt:pr.top-H.top,sl:s.getBoundingClientRect().left-H.left,tt:tr.top-H.top,wl:wr.left+parseFloat(cs.paddingLeft)-H.left,wr:wr.right-parseFloat(cs.paddingRight)-H.left,ac:(ac?ac.getBoundingClientRect().bottom:wr.bottom)-H.top,ly:l?l.getBoundingClientRect().top+Math.min(18,l.offsetHeight/2)-H.top:0}});
+   /* a line that came back stands between two posts: the thread runs past it, and makes its figure after */
+   const rt=a.previousElementSibling,rl=rt&&rt.classList.contains('ret')&&$('.line',rt),sk=rl?rl.getBoundingClientRect().bottom+34-H.top:0;
+   return{sk,a,s,sh,bw,bx:bx-H.left,top:top-H.top,pt:pr.top-H.top,sl:s.getBoundingClientRect().left-H.left,tt:tr.top-H.top,wl:wr.left+parseFloat(cs.paddingLeft)-H.left,wr:wr.right-parseFloat(cs.paddingRight)-H.left,ac:(ac?ac.getBoundingClientRect().bottom:wr.bottom)-H.top,ly:l?l.getBoundingClientRect().top+Math.min(18,l.offsetHeight/2)-H.top:0}});
   const hdw=$('.hd .su',home),hr=hdw&&hdw.getBoundingClientRect(),mp=$('.hd .mean p',home),mr=mp&&(()=>{const g=document.createRange();g.selectNodeContents(mp);return g.getBoundingClientRect()})(),hd=$('.hd',home),date=DAY&&(DAY.show||DAY.date)||today(),figs=figures(posts.map(a=>a._p||{id:'end',mood:'calm',sub:'end'}),date);
   if(over)over.remove();$$('.tS,.tk',home).forEach(e=>e.remove());over=el('thr');over.setAttribute('aria-hidden','true');ON=[];
   /* the two sides it may hang on: in the margins of a phone; under the picture on a laptop */
@@ -99,6 +101,7 @@ const THR=(()=>{const AB=Array.from({length:92},(_,i)=>String.fromCharCode(35+i)
   L.forEach((m,i)=>{const p=m.a._p||{id:'end',mood:'calm',sub:'end'},o=m.a._o,r=rng(date+'|'+p.id+'|'+i),right=was?(SHUT[figs[i]]&&r()<.55?was.right:!was.right):true,k=m.bw/412,grim=p.mood=='grim';
    /* in at one side, out at the other */
    const xa=side(m,right),xb=side(m,!right),ca=col(o.light),cb=col(o.light2,ca);
+   if(was&&m.sk>was.y){const e=el('tW'+(grim?' gr':''),'<i></i>'),h=m.sk-was.y;e.style.cssText=`left:${f1(was.x)}px;top:${f1(was.y)}px;height:${f1(h)}px;--h:${f1(h)}px;--tc:${was.c}`;out.push(e);ON.push({k:'W',e,y:was.y,h});was.y=m.sk}
    if(was){const y0=was.y,h=m.top-y0,zone=wide?h:Math.max(40,Math.min(h-10,m.tt-10-y0)),e=svg('tG'+(grim?' gr':''),W,h,between(was.x,xa,zone,h,grim?'':figs[i],r,wide?m.bx+6:9.5,wide?m.bx+m.bw-6:W-9.5),was.c,ca,0,0,0,h);e.style.cssText=`top:${f1(y0)}px;--h:${f1(h)}px`;out.push(e);ON.push({k:'G',e,y:y0,h})}
    else if(hr){const x0=hr.left-H.left-2,y0=hr.top-H.top+hr.height*SHI,h=m.top-y0+2,xe=xa,rr=Math.min(26,h*.3),d=headline(x0,xe,h,rr,figs[0],r,mr?mr.right-H.left+10:hr.right-H.left+150);const e=svg('tG hdl',W,h,d,'#F4C98A',ca,0,0,0,h);e.style.cssText=`top:${f1(y0-1.5)}px;--h:${f1(h)}px`;out.push(e)}
    /* in the scene */

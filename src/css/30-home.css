@@ -39,4 +39,4 @@
 @media(max-width:699px) and (max-height:690px){:root,.post{--gap:6svh}}
 /* a short screen: a smaller word at the top and the first picture tucked closer, so the first words of the turn still show */
 @media(max-width:699px) and (max-height:790px){.su{font-size:38px;line-height:54.5px;height:54.5px}.mean p{font-size:16.5px;padding-top:21px}.hd .mean{margin-top:2px}.hd+.post{--gap:8svh}.hd+.post .words{margin-top:-14px}}
-@media(max-width:699px) and (max-height:690px){.hd+.post{--gap:2svh}.hd+.post .words{margin-top:-20px}}
+@media(max-width:699px) and (max-height:690px){.hd+.post{--gap:1svh}.hd+.post .words{margin-top:-28px}}
