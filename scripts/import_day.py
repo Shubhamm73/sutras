@@ -17,11 +17,14 @@ day keeps every key the published day had (later days link to them), must pass t
 rules, and data/latest.json changes only when it is the newest day. Its old spoken briefing is removed; make it
 again with the workflow "Make the spoken briefing" (run it by hand with that date). Then run
 python3 scripts/check_day.py --all: every later day must still pass.
+A format 3 day (docs/FORMAT.md): a post that fails the checker, or whose source page is gone or doesn't hold its proof
+(--live opens them), is left out with a warning and the rest is put in order again and published, as long as day3.MIN_LIVE
+posts are left. `made` records the rules version, the checks and what was left out.
 On success it writes data/day-DATE.json and data/latest.json (byte-identical), appends the day to
 data/index.json and every non-world card to data/history-YYYY-MM.json, and prints "IMPORTED DATE".
 Standard library only.
 """
-import json, os, sys, glob
+import json, os, re, sys, glob
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -39,6 +42,79 @@ def fail(msg):
 
 def compact(d):
     return json.dumps(d, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
+
+
+def without_pages(p, gone):
+    """the same post without some of its source pages and the proofs that stood on them"""
+    keep = [i for i, (_, u) in enumerate(p['s'], 1) if u not in gone]
+    return {**p, 's': [p['s'][i - 1] for i in keep], 'proof': [[keep.index(n) + 1, q] for n, q in p['proof'] if n in keep]}
+
+
+def clean3(d, live):
+    """(the day without the posts that fail, the lines to report)"""
+    import day3
+    left_out, note = [], 'sources not opened'
+    by, _ = day3.faults(d)
+    if live:
+        pages = {}
+        def fetch(u):
+            if u not in pages:
+                pages[u] = day3.C.fetch_page(u)
+            return pages[u]
+        lb, note = day3.live_faults(d, fetch)
+        print('Sources: ' + note)
+        if day3.OPENED['ok'] < .4 * day3.OPENED['of']:
+            fail(f'only {day3.OPENED["ok"]} of {day3.OPENED["of"]} source pages opened, so nothing could be checked and nothing was written. Run it again')
+        for p in day3.posts_of(d):   # a page that is gone goes; the post stays when its other pages carry it
+            f = lb.get(p.get('key')) or []
+            gone = [u for _, u in p.get('s') or [] if pages.get(u, ('',))[0] == 'gone']
+            if not gone or p['key'] in by:
+                continue
+            q = without_pages(p, gone)
+            one = {'date': d['date'], 'posts': [q]}
+            if q['s'] and q['proof'] and p['key'] not in day3.faults(one)[0] and not day3.live_faults(one, fetch)[0]:
+                print(f'::warning title={p["key"]}: a source was left out::{", ".join(gone)} does not open; its other pages carry the post')
+                p.update(q)
+                lb.pop(p['key'])
+        for k, f in lb.items():
+            by.setdefault(k, []).extend(f)
+    # a photo or a scene that fails costs the post only its photo or its scene: the app draws a fitting one
+    for p in day3.posts_of(d):
+        f = by.get(p.get('key'))
+        for part, rx in (('ph', r'ph\b|this photo|the photo|with a photo'), ('scene', r'scene|a grim post uses scene')):
+            if f and any(re.match(rx, x) for x in f):
+                print(f'::warning title={p["key"]}: {part} left out::' + next(x for x in f if re.match(rx, x)))
+                p.pop(part, None)
+                f[:] = [x for x in f if not re.match(rx, x)]
+        if f == []:
+            by.pop(p['key'])
+    for k, f in by.items():
+        left_out.append([k, f[0]])
+        for x in f:
+            print(f'::warning title=Left out: {k}::{x}')
+    keep = [p for p in day3.posts_of(d) if p.get('key') not in by]
+    if len(keep) < day3.MIN_LIVE:
+        fail(f'only {len(keep)} posts pass, and a day needs {day3.MIN_LIVE}; nothing was written, and readers keep the day before')
+    d = {k: v for k, v in d.items() if k not in ('cut', 'made', 'read')}
+    d['posts'] = keep
+    if left_out and day3.order_faults(keep):
+        d['posts'] = day3.arrange(keep)
+    day = day3.day_faults(d, live=True)
+    if left_out:   # the mix can be a little off after posts were left out; the rest of the day still has to be sound
+        day = [x for x in day if x not in day3.order_faults(d['posts'])]
+    if 'mkt' in d and any(x.startswith('mkt') for x in day):
+        print('::warning::the market table was left out: ' + next(x for x in day if x.startswith('mkt')))
+        d.pop('mkt')
+        day = [x for x in day if not x.startswith('mkt')]
+    d['made'] = {'rules': day3.RULES, 'at': datetime.now(IST).replace(microsecond=0).isoformat(),
+                 'checks': ['format', 'voice', 'proofs copied', 'no repeats'] + ([note] if live else []),
+                 'left_out': left_out}
+    if day:
+        for x in day:
+            print('::error::' + x)
+        fail('the day as a whole did not pass (above); nothing was written')
+    print(f'PASS {d["date"]}: {len(d["posts"])} posts, {len(left_out)} left out, rules {day3.RULES}')
+    return d
 
 
 def write(path, text):
@@ -79,7 +155,8 @@ def main(argv):
         if not os.path.exists(out):
             fail(f'{ds} is not published; --correct only replaces a published day')
         old = json.load(open(out, encoding='utf-8'))
-        gone = sorted({c['key'] for _, _, c in check_day.cards(old)} - {c.get('key') for _, _, c in check_day.cards(d)})
+        keys = lambda x: {p.get('key') for p in x.get('posts') or []} | {c.get('key') for _, _, c in check_day.cards(x)}
+        gone = sorted(keys(old) - keys(d)) if d.get('fmt') == 3 else sorted({c['key'] for _, _, c in check_day.cards(old)} - {c.get('key') for _, _, c in check_day.cards(d)})
         if gone:
             fail(f'a correction keeps every key of the published day; missing: {", ".join(gone[:6])}')
     elif redo:
@@ -109,10 +186,15 @@ def main(argv):
             pass
         if str(d.get('updated', '')) <= cand.isoformat():
             d['updated'] = cand.isoformat()
-    text = compact(d)
-    D = check_day.check(out, text)
-    if not check_day.report(D):
-        fail('the day did not pass the checker; nothing was written')
+    fmt3 = d.get('fmt') == 3
+    if fmt3:
+        d = clean3(d, '--live' in argv)
+        text = compact(d)
+    else:
+        text = compact(d)
+        D = check_day.check(out, text)
+        if not check_day.report(D):
+            fail('the day did not pass the checker; nothing was written')
 
     # index.json
     ip = os.path.join(DATA, 'index.json')
@@ -121,13 +203,23 @@ def main(argv):
         idx['days'] = [e for e in idx.get('days', []) if e.get('date') != ds]
     if any(e.get('date') == ds for e in idx.get('days', [])):
         fail(f'index.json already lists {ds}')
-    idx.setdefault('days', []).append(dict(sorted({'date': ds, **{k: len(d.get(k) or []) for k in check_day.KINDS}}.items())))
+    if fmt3:
+        idx.setdefault('days', []).append({'date': ds, 'fmt': 3, 'posts': len(d['posts'])})
+    else:
+        idx.setdefault('days', []).append(dict(sorted({'date': ds, **{k: len(d.get(k) or []) for k in check_day.KINDS}}.items())))
     idx['days'].sort(key=lambda e: e.get('date', ''))
     # history
     hp = os.path.join(DATA, f'history-{ds[:7]}.json')
     hist = json.load(open(hp, encoding='utf-8')) if os.path.exists(hp) else {'month': ds[:7], 'entries': []}
     if redo or correct:
         hist['entries'] = [e for e in hist.get('entries', []) if e.get('d') != ds]
+    for p in d.get('posts') or []:
+        e = {'k': p['key'], 'kind': 'post', 'tp': p['sub'], 't': p['top'], 'fp': check_day.fingerprint(p['top']), 'i': p['idea'],
+             'c': ' '.join(p['turn'])[:160], 'l': p['line'], 'd': ds, 'lv': 1}
+        if p.get('who') and p.get('work'):
+            e['wk'] = check_day.work_id({'a': p['who'], 'w': p['work']})
+            e['wa'] = ' '.join(sorted(check_day.idea_stems(p['who'])))
+        hist['entries'].append(e)
     for kind, i, c in check_day.all_cards(d):
         if kind == 'world':
             continue

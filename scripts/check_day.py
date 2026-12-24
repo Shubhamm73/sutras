@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Check one Sutras day file against docs/DATA-SPEC.md and docs/QUALITY-RULES.md.
+"""Check one Sutras day file against docs/FORMAT.md (from 25 Dec 2026, by scripts/day3.py) or the old docs/old/ rules.
 
 Usage:
   python3 scripts/check_day.py data/day-2026-12-15.json      # a day already in the repo
   python3 scripts/check_day.py --incoming /tmp/new-day.json  # a day about to be added
   python3 scripts/check_day.py --all                         # every day in data/
+  python3 scripts/check_day.py --brief [DATE]                # for the writer: what is promised, running, whose turn, taken
   python3 scripts/check_day.py --ideas                       # every lesson idea and work already taught
   python3 scripts/check_day.py --keys                        # every card key a go (Wander on) may point at
   python3 scripts/check_day.py --memes                       # every meme already shown (none may repeat)
@@ -35,6 +36,7 @@ DATA = os.path.join(ROOT, 'data')
 VOCAB = json.load(open(os.path.join(ROOT, 'scripts', 'vocab.json'), encoding='utf-8'))
 
 FIRST_DAILY = '2026-12-15'  # first day written in format 2 by the daily process
+FMT3_FROM = '2026-12-25'    # the first day that must be in format 3 (scripts/day3.py); 24 Dec was redone in it
 KINDS = ['news', 'markets', 'world', 'lessons', 'poems']
 COUNTS = {'news': (8, 10), 'markets': (5, 7), 'world': (0, 5), 'lessons': (13, 17), 'poems': (2, 3)}
 # From 17 Dec lessons are deeper (DATA-SPEC 4 "Lessons, from 17 Dec") and three topics join:
@@ -2347,6 +2349,12 @@ def check(path, raw=None):
     if not isinstance(d, dict):
         D.bad('file', 'top level must be an object')
         return D
+    if d.get('fmt') == 3:
+        import day3
+        return day3.check(D, published=isinstance(d.get('made'), dict))
+    if d.get('fmt') == 2 and str(d.get('date', '')) >= FMT3_FROM:
+        D.bad('file', f'from {FMT3_FROM} a day is written in format 3: 20 short posts (DAILY-EDITION.md, docs/FORMAT.md)')
+        return D
     if d.get('fmt') != 2:
         D.note = 'format 1 (old day): basic checks only'
         check_format1(D)
@@ -4059,6 +4067,13 @@ def writer_runs(before, W):
             d = json.load(open(f, encoding='utf-8'))
         except Exception:
             continue
+        for p in d.get('posts') or []:   # format 3
+            v = p.get('verse') or {}
+            x = writer_of(v.get('by') or p.get('who'), W)
+            if x:
+                last[x['id']] = ds
+            for ln in v.get('roman') or v.get('lines') or []:
+                lines.setdefault(_wn(ln), f'{p.get("key")} on {ds}')
         for c in d.get('poems') or []:
             x = writer_of(c.get('by'), W)
             if x:
@@ -4909,7 +4924,10 @@ def main(argv):
         except Exception as ex:
             D = Day(argv[1], {})
             D.bad('file', f'not valid JSON: {ex}')
-        if isinstance(D.d, dict) and D.d:
+        if isinstance(D.d, dict) and D.d.get('fmt') == 3:
+            import day3
+            day3.check_live(D)
+        elif isinstance(D.d, dict) and D.d:
             check_live(D)
         return 0 if report(D) else 1
     live = '--live' in argv
@@ -4949,6 +4967,9 @@ def main(argv):
             print('FAIL lib/writers.json: ' + x)
             ok = False
         return 0 if ok else 1
+    if argv[0] == '--brief':
+        import day3
+        return day3.brief(argv[1] if len(argv) > 1 else None)
     if argv[0] == '--writers':
         return list_writers(argv[1] if len(argv) > 1 else None)
     if argv[0] == '--ideas':
@@ -4965,9 +4986,19 @@ def main(argv):
         return 0
     if argv[0] == '--incoming':
         D = check(argv[1])
-        if live and D.d:
+        if live and D.d.get('fmt') == 3:
+            import day3
+            day3.check_live(D)
+        elif live and D.d:
             check_live(D)
-        return 0 if report(D) else 1
+        ok = report(D)
+        if ok and D.d.get('fmt') == 3:
+            import day3
+            o = day3.OPENED if live else {}
+            if o.get('ok', 0) < .5 * o.get('of', 1):
+                print('SOURCES NOT CHECKED: ' + (f'this machine opened {o["ok"]} of {o["of"]} pages' if o else 'add --live to open them')
+                      + '. The PASS is for the writing only. Compare every proof with its page yourself; the publishing run on GitHub opens them all and leaves out a post that fails.')
+        return 0 if ok else 1
     return 0 if all([report(check(p)) for p in argv]) else 1
 
 

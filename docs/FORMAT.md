@@ -1,0 +1,58 @@
+# The day file (format 3)
+
+One JSON file: UTF-8, plain text only, curly quotes “ ” ’, no HTML, no * or ". Save it with python3's json module and `ensure_ascii=False`. docs/gold.json holds 20 whole posts: copy the shape, never the words.
+
+## The day
+```json
+{"fmt": 3, "date": "2026-12-25", "updated": "2026-12-25T07:20:00+05:30",
+ "posts": [20 posts in reading order],
+ "tomorrow": {"t": "Tomorrow: why nobody in your family will take the last samosa.", "idea": "the last piece on the plate"},
+ "hello": "spoken first line", "bye": "spoken last line",
+ "read": [["key", "what I didn't know a minute ago", "who I'd send it to"], one for each post],
+ "cut": [["what the post was", "why it was weaker"], at least three],
+ "mkt": {"when": "Close, Thu 24 Dec", "rows": [{"l": "Sensex", "v": "82,965.33", "ch": "+0.16%"}], "s": [two pages from different sites]}}
+```
+`mkt` is a small table for the Explore page: Sensex, Nifty 50, USD/INR (₹), Gold (COMEX, $ an ounce) and Brent ($ a barrel), in that order, each the last official close and its change from the close before. If two pages disagree on one, open a third and take the figure two of them give. If all five still can't be settled, leave `mkt` out: the app keeps the last good table with its date.
+`tomorrow` may be left out.
+
+## A post
+| field | what goes in |
+|---|---|
+| key | short name: small letters, digits, hyphens. Never used before |
+| sub | people, power, ai, science, cricket, thinkers, shayari or news |
+| side | science only: "made" or "nature" |
+| idea | the point in a few plain words, as you'd file it ("men’s friendships last on doing things together"). Readers don't see it. It keeps us from telling a thing twice |
+| mood | light, warm, calm, tense or grim. A death in the news is never light |
+| top | the ordinary side, up to 150 characters |
+| turn | a list of 1 to 3 paragraphs, about 40 to 90 words together |
+| line | the sutra, up to 115 characters |
+| more | a list of 2 to 5 paragraphs, about 90 to 180 words together. One may be a question the reader taps: {"q": "...", "a": "..."}, never on grim or shayari. At most two hard words, explained like this: {fiscal deficit\|What the government spends beyond what it earns.} |
+| say | ["the ordinary side", "the turn and the line"], spoken, about 40 words together, 50 at most (62 for a poem) |
+| s | 1 to 4 pages you opened: ["Publisher", "https://the exact page"]. News: two different sites |
+| proof | [[1, "the page's own words"], ...] where 1 means the first page in s. Copy exactly, 3 to 60 words. Enough of them to carry the turn, and every figure on the face must be in one (or be a year in the page's address). Write an everyday number in words: "a one-rupee coin", "at thirty-six" |
+| scene | how the post opens: docs/SCENES.md |
+| ph | a real photo, for news and cricket whenever a free one exists |
+| after, new | only when a story continues: the earlier post's key, and one short line on what changed |
+| kept | true, on the one post that keeps yesterday's promise |
+| who, work | thinkers: the person, and the book, letter or speech |
+| verse | shayari, below |
+
+## A verse
+```json
+{"by": "Mirza Ghalib", "years": "1797–1869", "year": 1869,
+ "lines": ["मौत का एक दिन मुअय्यन है", "नींद क्यूँ रात भर नहीं आती"],
+ "roman": ["Maut ka ek din muayyan hai", "Neend kyun raat bhar nahin aati"],
+ "en": "The day of death is fixed. Then why does sleep not come all night?"}
+```
+Readers see top, the verse, turn, line. Hindi and Urdu lines are in Devanagari with `roman` beside them. English poems have `lines` only. `year` is when the lines were first published, or the poet's last year, and must be before 1929. A translated verse has `tr`: "Edward FitzGerald, 1859" (also before 1929) or "Sutras" for our own.
+Find the lines on two different sites under this poet's name and follow the better page letter by letter. For a poet marked NO LINES, write lines of our own on their idea, set `own`: true, and say in more that the lines are ours.
+In `say`, the verse is spoken word for word.
+
+## A photo
+Look on Wikimedia Commons for the thing itself (the person, the ground, the street), never a stand-in.
+https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=Eden%20Gardens%20stadium&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=960&format=json
+Or the search page https://commons.wikimedia.org/w/index.php?title=Special:Search&ns6=1&search=Eden+Gardens+stadium and the file's own page.
+```json
+{"u": "thumburl, its 960px size, nothing after the ?", "w": 960, "h": 640, "by": "Artist, plain name", "lic": "CC BY-SA 4.0", "pg": "descriptionurl", "alt": "what the photo shows, 20 to 160 characters"}
+```
+The address may be on upload.wikimedia.org or thumb.wikimedia.org. Allowed: CC0, Public domain, CC BY, CC BY-SA, OGL 3; also Unsplash, Pexels and NASA images. Nothing hurt or dead, no maps, charts or scans, no photo we've used before. Not allowed: India's government licence (GODL). If the photo is of another day, `alt` says the year. No honest photo, or only one that jars (a smiling face on a loss)? Leave ph out, and a drawn scene opens the post.

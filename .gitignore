@@ -4,3 +4,5 @@ render-check/
 package-lock.json
 dist/
 layout-check/
+app-check/
+_look/

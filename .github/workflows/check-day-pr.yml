@@ -55,17 +55,20 @@ jobs:
 
       - name: The checker, and the day added in this run's own copy only
         working-directory: sutras
-        run: python3 scripts/import_day.py /tmp/incoming.json
+        id: imp
+        run: |
+          python3 -c "import json;print('fmt=%s'%json.load(open('/tmp/incoming.json')).get('fmt'))" >> "$GITHUB_OUTPUT"
+          python3 scripts/import_day.py /tmp/incoming.json --live
 
-      - name: Every card of the day renders cleanly
+      - name: Every post of the day on screen, shut and opened
         working-directory: sutras
         env:
           D: ${{ steps.f.outputs.date }}
         run: |
-          npm i --no-save --no-audit --no-fund --no-package-lock jsdom playwright-core pngjs >/dev/null
-          node scripts/render_check.mjs --day "$D" --size 390x844 --size 1024x768 --size 1440x900 --out /tmp/render-check
-
+          npm i --no-save --no-audit --no-fund --no-package-lock playwright-core >/dev/null
+          node scripts/app_check.mjs --part posts --day "$D" --size 412x915,1300x800 --out /tmp/render-check
       - name: "Quality gate: every source page opens"
+        if: steps.imp.outputs.fmt == '2'
         working-directory: sutras
         run: python3 scripts/check_day.py --live-only /tmp/incoming.json
 
