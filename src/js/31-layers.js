@@ -28,7 +28,7 @@ nav.innerHTML=NAVS.map(([k,l])=>`<button data-nav="${k}" aria-label="${l}">${ic(
 const tabNow=()=>{const L=LAY.find(x=>x.tab);return L?L.tab:'home'};
 function navPaint(){const t=tabNow();$$('button',nav).forEach(b=>{const k=b.dataset.nav,on=k==t||(k=='ear'&&PL.on);b.classList.toggle('on',on);if(k==t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});nav.classList.toggle('gone',LAY.some(x=>!x.tab));navShow(true)}
 let navUp=true;const navShow=v=>{if(v!=navUp){navUp=v;nav.classList.toggle('off',!v)}};
-let ly=0,acc=0;const roll=y=>{const d=y-ly;ly=y;if(y<60){acc=0;navShow(true);return}acc=Math.sign(d)==Math.sign(acc)?acc+d:d;if(acc>18)navShow(false);else if(acc<-26)navShow(true)};
+let ly=0,acc=0;const roll=y=>{const d=y-ly;ly=y;if(y<60||!LAY.length&&y+innerHeight>document.documentElement.scrollHeight-24){acc=0;navShow(true);return}acc=Math.sign(d)==Math.sign(acc)?acc+d:d;if(acc>18)navShow(false);else if(acc<-26)navShow(true)};
 addEventListener('scroll',()=>{if(!LAY.length)roll(scrollY)},{passive:true});
 nav.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(!b)return;buzz(5);const k=b.dataset.nav,t=tabNow();
  if(k=='ear'){listen();return}

@@ -153,6 +153,8 @@ a{color:var(--sf);text-decoration:none}img{display:block;-webkit-user-drag:none}
 #player button{height:52px;display:grid;place-items:center;color:var(--sf)}#player .pt{display:block;color:var(--ink);font:400 var(--t2)/52px var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pf{position:absolute;left:0;right:0;top:12px;height:2px;background:var(--sf);transform-origin:0 50%;transform:scaleX(0)}
 .pl #home{padding-bottom:calc(var(--nav) + 100px)}
 #toast{position:fixed;z-index:60;left:50%;bottom:calc(var(--nav) + 14px);transform:translate(-50%,16px);opacity:0;pointer-events:none;display:flex;gap:16px;align-items:center;max-width:calc(100vw - 32px);width:max-content;padding:12px 18px;border-radius:24px;background:#26231f;color:#F3EFE8;font-size:var(--t2);line-height:1.35;transition:transform .24s var(--e),opacity .2s}#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#toast button{color:#F4A340;font-weight:550;min-height:28px;flex:none}.pl #toast{bottom:calc(var(--nav) + 66px)}
+/* the last page has room below, so its window is fully open when the scroll ends */
+.end .words{min-height:calc(100svh - var(--sh) - 18px)}.end{padding-bottom:0}#home{padding-bottom:0}
 /* ===== layers: the fuller story, older posts, Explore, your book, settings ===== */
 .layer{position:fixed;inset:0;z-index:10;background:var(--bg);will-change:transform;touch-action:pan-y}.layer.st0,.layer.older{z-index:30}.dim{position:fixed;inset:0;z-index:30;background:#000;opacity:0;pointer-events:none}
 .scr{position:absolute;inset:0;overflow-y:auto;overflow-x:clip;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:env(safe-area-inset-top) 0 calc(var(--nav) + 30px)}.scr>*{position:relative}
@@ -203,6 +205,7 @@ table{width:100%;border-collapse:collapse;margin-top:.7em;font-size:var(--t2);fo
 .wide #player{left:var(--navw);right:0;height:72px;padding:0 24px 8px;max-width:900px;margin:0 auto}.wide #nav.off~#player.up{transform:none}.wide #toast{bottom:28px}.wide.pl #toast{bottom:84px}.wide .sbx{--side:26px}
 @media(hover:hover){.acts button:hover,.row:hover b,.nt:hover b,.subs button:hover,#nav button:hover,.cg:hover{opacity:.78}.post:hover .top{opacity:1}}
 .wide .setv .lh{max-width:720px;margin:0 auto;padding-left:0}
+.wide .end .words{min-height:92svh;padding-bottom:0}
 /* ===== light mode: paper instead of black. The scenes are drawn for paper too (10-scene-worker.js), so nothing stays dark ===== */
 .lt{color-scheme:light;--bg:#fff;--ink:#17130E;--mut:#6B645A;--sf:#A85C00;--box:#F4F1EB;--box2:#E7E2D9;--ln:#E6E1D8;--g:#0B7A50;--r:#C2303A;scrollbar-color:#c9c2b6 transparent}
 .lt .words .line,.lt .txt .line,.lt .ret .line,.lt .sk .line,.lt .kl b{color:color-mix(in oklab,var(--c2) 42%,#17130E)}
@@ -700,7 +703,7 @@ nav.innerHTML=NAVS.map(([k,l])=>`<button data-nav="${k}" aria-label="${l}">${ic(
 const tabNow=()=>{const L=LAY.find(x=>x.tab);return L?L.tab:'home'};
 function navPaint(){const t=tabNow();$$('button',nav).forEach(b=>{const k=b.dataset.nav,on=k==t||(k=='ear'&&PL.on);b.classList.toggle('on',on);if(k==t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});nav.classList.toggle('gone',LAY.some(x=>!x.tab));navShow(true)}
 let navUp=true;const navShow=v=>{if(v!=navUp){navUp=v;nav.classList.toggle('off',!v)}};
-let ly=0,acc=0;const roll=y=>{const d=y-ly;ly=y;if(y<60){acc=0;navShow(true);return}acc=Math.sign(d)==Math.sign(acc)?acc+d:d;if(acc>18)navShow(false);else if(acc<-26)navShow(true)};
+let ly=0,acc=0;const roll=y=>{const d=y-ly;ly=y;if(y<60||!LAY.length&&y+innerHeight>document.documentElement.scrollHeight-24){acc=0;navShow(true);return}acc=Math.sign(d)==Math.sign(acc)?acc+d:d;if(acc>18)navShow(false);else if(acc<-26)navShow(true)};
 addEventListener('scroll',()=>{if(!LAY.length)roll(scrollY)},{passive:true});
 nav.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(!b)return;buzz(5);const k=b.dataset.nav,t=tabNow();
  if(k=='ear'){listen();return}
