@@ -67,9 +67,9 @@ a{color:var(--sf);text-decoration:none}img{display:block;-webkit-user-drag:none}
 .b1{animation-name:out}@keyframes out{0%,40%{opacity:1}100%{opacity:.25}}
 /* over */
 .wd,.fc{position:absolute;inset:0;transform-origin:50% 60%}.w-over{perspective:calc(1100*var(--k));perspective-origin:50% 60%}.wd{transform-style:preserve-3d;animation-name:wd}.fc{backface-visibility:hidden}.f2{transform:rotateX(180deg)}
-@keyframes wd{0%,8%{transform:rotateX(0)}50%{transform:rotateX(-90deg)}92%,100%{transform:rotateX(-180deg)}}
-.f1{animation-name:f1}.f2{animation-name:f2}@keyframes f1{0%,10%{opacity:1}27%,100%{opacity:0}}@keyframes f2{0%,73%{opacity:0;transform:rotateX(180deg)}90%,100%{opacity:1;transform:rotateX(180deg)}}
-.w-over .ln{animation-name:lnv}@keyframes lnv{0%,8%{opacity:0;transform:scaleX(.1)}26%,74%{opacity:1;transform:none}92%,100%{opacity:0;transform:none}}
+@keyframes wd{0%,8%{transform:rotateX(0)}36%{transform:rotateX(-13deg)}50%{transform:rotateX(-90deg)}64%{transform:rotateX(-167deg)}92%,100%{transform:rotateX(-180deg)}}
+.f1{animation-name:f1}.f2{animation-name:f2}@keyframes f1{0%,30%{opacity:1}44%,100%{opacity:0}}@keyframes f2{0%,56%{opacity:0;transform:rotateX(180deg)}70%,100%{opacity:1;transform:rotateX(180deg)}}
+.w-over .ln{animation-name:lnv}@keyframes lnv{0%,8%{opacity:0;transform:scaleX(.1)}42%,58%{opacity:1;transform:none}84%,100%{opacity:0;transform:none}}
 /* shadow */
 .w-shadow .s1{opacity:.7;transform-origin:50% 96%;animation-name:s1}@keyframes s1{0%{opacity:.66;transform:skewX(-6deg)}60%,100%{opacity:0;transform:skewX(-6deg) scale(1.5)}}
 .w-shadow .s2{transform-origin:40% 96%;animation-name:s2}@keyframes s2{0%,28%{opacity:0;transform:scale(.62)}90%,100%{opacity:.86;transform:none}}
@@ -116,11 +116,11 @@ a{color:var(--sf);text-decoration:none}img{display:block;-webkit-user-drag:none}
 
 /* ---- tied to the scroll: the turn begins as the words of the underside come into sight, and is complete when they are where the eye reads ---- */
 .sda .post{timeline-scope:--t}.sda .mk{view-timeline:--t block}
-@media(prefers-reduced-motion:no-preference){.sda .post .st *{animation-timeline:--t;animation-duration:auto;animation-range:cover 10svh cover calc(100svh - var(--sh) - 76px)}}
+@media(prefers-reduced-motion:no-preference){.sda .post .st *{animation-timeline:--t;animation-duration:auto;animation-range:cover max(10svh,calc(72svh - var(--sh) - 64px)) cover calc(100svh - var(--sh) - 76px)}}
 .nosda .post .st *{animation-play-state:paused;animation-delay:calc(var(--p,0)*-1s)}
 @media(prefers-reduced-motion:reduce){.post .st *{animation-play-state:paused;animation-delay:calc(var(--p,0)*-1s);transition:none}.post .st{transition:opacity .2s}}
 /* already open: in the fuller story, on Sunday, in the card we send */
-.story .st *,.sk .st *,.st.fix *,.st.fix{animation-timeline:auto!important;animation-play-state:paused!important;animation-delay:-1s!important;animation-duration:1s!important}
+.story .st *,.sk .st *,.st.fix *,.st.fix{animation-timeline:auto!important;animation-play-state:paused!important;animation-delay:-1s!important;animation-duration:1s!important}.st.fix.shut *,.st.fix.shut{animation-delay:0s!important}
 .flat{position:fixed;left:-3000px;top:0;container-type:inline-size;pointer-events:none}
 /* ===== a post: the ordinary side, the picture, the turn, the line that stays, Keep and Send. Space between posts, no lines or boxes ===== */
 #home{display:block;max-width:100vw;padding:calc(14px + env(safe-area-inset-top)) 0 calc(var(--nav) + 40px)}
@@ -187,19 +187,20 @@ table{width:100%;border-collapse:collapse;margin-top:.7em;font-size:var(--t2);fo
 .sr.three button{white-space:nowrap}
 /* ===== tablet: one calm column, larger. Laptop and wide tablet: the picture stands on the left and the words pass on the right ===== */
 @media(min-width:700px){:root{--side:24px;--sw:min(620px,calc(var(--vh)*.58))}.post>.top,.sun .top,.day,.sun p,.dh,.end>.top{max-width:668px;margin-left:auto;margin-right:auto;width:100%}.words{max-width:668px}.ret,.sk .line,.sk .since,.none>*{max-width:668px;margin-left:auto;margin-right:auto}.lh,.find,.subs,.lib,.mkw,.keeps,.bx,.empty,.res,.hs{max-width:720px;margin-left:auto;margin-right:auto}.find{width:calc(100% - 48px)}.sbx{bottom:24px;border-radius:24px}}
-.wide{--side:0px;--navw:84px;--sw:min(50vw - 60px,calc(var(--vh)*.86),660px);--t3:18px;--t4:24px;--t5:32px}
+.wide{--side:0px;--navw:84px;--sw:min(50vw - 60px,calc(var(--vh)*.86),660px);--t3:18px;--t4:24px;--t5:32px}.wide[data-tsz=s]{--t3:16.5px;--t4:22px;--t5:29px}.wide[data-tsz=l]{--t3:20px;--t4:26px;--t5:34px}.wide[data-tsz=x]{--t3:22px;--t4:29px;--t5:37px}
 .wide #home,.wide .scr{padding-left:var(--navw)}.wide #home{padding-top:0}
 .wide #nav{left:0;right:auto;top:0;bottom:0;width:var(--navw);height:auto;padding:0;display:flex;flex-direction:column;justify-content:center;gap:14px;background:none;transform:none!important;visibility:visible!important}.wide #nav.gone{z-index:20}.wide #nav button{height:56px;width:100%}
 .wide .post{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:56px;max-width:1240px;margin:0 auto;padding:0 40px 0 0;min-height:150svh}
 .wide .post>.top{grid-column:2;grid-row:1;display:block;padding:30svh 0 0;min-height:0;max-width:520px;margin:0}.wide .post>.stage{grid-column:1;grid-row:1/3;top:calc((100svh - var(--sh))/2);margin-top:calc((100svh - var(--sh))/2);align-self:start}.wide .stage::after{display:none}
-.wide .post>.words{grid-column:2;grid-row:2;padding:0 0 30svh;margin:0;max-width:520px}.wide .mk{margin-top:26svh}.wide .vs .mk{margin-top:20svh}
-.wide.sda .post .st *{animation-range:cover 16svh cover 56svh}
+.wide .post>.words{grid-column:2;grid-row:2;padding:0 0 30svh;margin:0;max-width:520px}.wide .mk{margin-top:34svh}.wide .vs .mk{margin-top:26svh}
+.wide.sda .post .st *{animation-range:cover 37svh cover 66svh}
 .wide .hd{position:absolute;left:0;right:0;top:20px}.wide .day{max-width:1240px;margin:0 auto;padding:0 0 0 calc(50% + 28px)}
 .wide .ret{max-width:760px;margin:0 auto;padding:14svh 0 20svh}.wide .sun{max-width:760px;margin:0 auto;padding-top:22svh}.wide .sk{max-width:760px;margin:0 auto}.wide .sun .top,.wide .sun p{padding-left:0;padding-right:0}.wide .end{min-height:110svh}
 .wide .story{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;padding-right:40px}.wide .story .stage{position:sticky;top:calc((100svh - var(--sh))/2);align-self:start;margin-top:calc((100svh - var(--sh))/2)}.wide .txt{padding:16svh 0;max-width:560px;margin:0}.wide .bk{left:calc(var(--navw) + 8px);top:18px}
 .wide .older .lh{max-width:1240px;margin:0 auto;padding:26px 0 0 60px}.wide .dh{max-width:1240px;margin:0 auto;padding:30px 0 0}.wide .tab .lh{padding-top:40px}.wide .set,.wide .row,.wide .nt,.wide .kl,.wide .subs button,.wide .lib h2,.wide .mk0 h2,.wide .bx h2,.wide .keeps h2{padding-left:0;padding-right:0}.wide .mk0 table,.wide .mk0 .by{width:100%;margin-left:0}.wide .find{width:100%;margin-left:auto;margin-right:auto}.wide .setv .sets,.wide .hs,.wide .qs{padding-top:10px}
 .wide #player{left:var(--navw);right:0;height:72px;padding:0 24px 8px;max-width:900px;margin:0 auto}.wide #nav.off~#player.up{transform:none}.wide #toast{bottom:28px}.wide.pl #toast{bottom:84px}.wide .sbx{--side:26px}
 @media(hover:hover){.acts button:hover,.row:hover b,.nt:hover b,.subs button:hover,#nav button:hover,.cg:hover{opacity:.78}.post:hover .top{opacity:1}}
+.wide .setv .lh{max-width:720px;margin:0 auto;padding-left:0}
 /* ===== light mode: paper instead of black. The scenes are drawn for paper too (10-scene-worker.js), so nothing stays dark ===== */
 .lt{color-scheme:light;--bg:#fff;--ink:#17130E;--mut:#6B645A;--sf:#A85C00;--box:#F4F1EB;--box2:#E7E2D9;--ln:#E6E1D8;--g:#0B7A50;--r:#C2303A;scrollbar-color:#c9c2b6 transparent}
 .lt .words .line,.lt .txt .line,.lt .ret .line,.lt .sk .line,.lt .kl b{color:color-mix(in oklab,var(--c2) 42%,#17130E)}
@@ -446,7 +447,10 @@ async function fill(box,o){if(box._o===o&&(box._on||box._busy))return;box._o=o;b
  try{let st;
   if(o.u){st=o.how=='lift'?await SCN.draw(o):el('st w-look');const w=el('sl ph'),m=new Image;m.alt=o.alt||'';m.decoding='async';m.draggable=false;m.referrerPolicy='no-referrer';w.style.setProperty('--fx',o.focus[0]+'%');w.style.setProperty('--fy',o.focus[1]+'%');m.style.objectPosition=o.focus[0]+'% '+o.focus[1]+'%';w.append(m);
    const ok=new Promise((y,n)=>{m.onload=y;m.onerror=n});m.src=o.u;st.append(w,el('sl hush'));
-   try{await Promise.race([ok,new Promise((_,n)=>setTimeout(n,12000))]);if(m.decode)await m.decode().catch(()=>{})}catch(e){/* no photo: the scene the app would have drawn */o={...pickScene(box._p||{sub:'news',top:''}),seed:1};if(o.how=='inside'&&!INSIDE.has(o.a))o.how='opens';COL(box.closest('[data-id]')||box,o);st=await SCN.draw(o)}}
+   const real=st,ro=o;
+   try{await Promise.race([ok,new Promise((_,n)=>setTimeout(n,1500))]);if(m.decode)await m.decode()}catch(e){/* no photo, or a slow one: the scene the app would have drawn stands in. A late photo takes its place only while nobody is looking */
+    ok.then(()=>m.decode?m.decode():0).then(()=>{const put=()=>{if(mine!==box._n||!box.isConnected)return;const r=box.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight){COL(box.closest('[data-id]')||box,ro);box.replaceChildren(real)}else setTimeout(put,900)};put()}).catch(()=>{});
+    o={...pickScene(box._p||{sub:'news',top:''}),seed:1};if(o.how=='inside'&&!INSIDE.has(o.a))o.how='opens';COL(box.closest('[data-id]')||box,o);st=await SCN.draw(o)}}
   else st=await SCN.draw(o);
   if(mine!==box._n)return;box.replaceChildren(st);box._on=1;st.animate&&!RM.matches&&st.animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease-out'})}
  catch(e){if(mine===box._n){box.replaceChildren(el('st w-none'));box._on=1}}
@@ -554,7 +558,10 @@ async function byId(id,d){if(KNOW.has(id))return KNOW.get(id);const m=/^(?:n|m|w
  if(d){const x=await loadDay(d);if(x)learnPosts(x.posts);if(KNOW.has(id))return KNOW.get(id)}
  if(/^(t:|l\d|p\d)/.test(id)){learnPosts(await library());if(KNOW.has(id))return KNOW.get(id)}
  if(id.startsWith('p:')){learnPosts(await reserve());if(KNOW.has(id))return KNOW.get(id)}
- const S=ST.saved[id]||ST.notes[id]||ST.liked[id]||ST.hl[id];if(isObj(S)){const n=S.v3?norm3({...S,turn:S.turn||[]},S.d):norm2(S,S.d||'',S.lines?'poem':'lesson');if(n){n.id=id;return n}}return null}
+ const S=ST.saved[id]||ST.notes[id]||ST.liked[id]||ST.hl[id];if(isObj(S)){const n=S.v3?norm3({...S,turn:S.turn||[]},S.d):norm2(S,S.d||'',S.lines?'poem':'lesson');if(n){n.id=id;return n}}
+ /* an old link names no day: look back through the days for it */
+ if(/^[pxt]:/.test(id))for(const q of (await index()).slice(0,120)){const x=await loadDay(q);if(x){learnPosts(x.posts);if(KNOW.has(id))return KNOW.get(id)}}
+ return null}
 /* ---------- what this phone remembers. The older lists keep their names and shapes (dr_*), so nothing saved is lost ---------- */
 const ST={};const STK={saved:'dr_saved',liked:'dr_liked',notes:'dr_notes',hl:'dr_hl',hid:'dr_hid',read:'dr_read',seen:'dr_seen',guess:'dr_guess',words:'dr_words',calls:'dr_calls',ret:'dr_ret3'};
 const loadST=()=>{for(const k in STK)ST[k]=obj(ls.get(STK[k],{}));ST.taste=obj(ls.get('dr_taste3',{}));if(!isObj(ST.taste.w))ST.taste={w:{},s:{},n:0};if(!isObj(ST.taste.s))ST.taste.s={};ST.days=obj(ls.get('dr_day3',{}))};loadST();
@@ -633,7 +640,7 @@ const LIVE=new Set();
 const vis=new IntersectionObserver(E=>{for(const e of E)e.isIntersecting?LIVE.add(e.target):LIVE.delete(e.target);if(!SDA||RM.matches)step()},{rootMargin:'20% 0px 20% 0px'});
 function watch(a){near.observe(a);vis.observe(a);if(a._p){eye.observe(a);const f=$('.acts',a);if(f)foot.observe(f)}}
 /* browsers without scroll-tied styles: the same keyframes, stepped from where the post stands. With reduced motion: open or shut, nothing between */
-let stT=0;const step=()=>{if(stT)return;stT=requestAnimationFrame(()=>{stT=0;const H=innerHeight,W=[];for(const a of LIVE){const m=$('.mk',a),s=$('.stage',a);if(!m||!s)continue;const y=m.getBoundingClientRect().top,sh=s.offsetHeight,y0=H-H*.10,y1=Math.min(sh+90,H*.72);let p=(y0-y)/Math.max(60,y0-y1);p=p<0?0:p>1?1:p;if(RM.matches)p=p>.5?1:0;W.push([s,p])}for(const[s,p]of W)if(s._v!==p){s._v=p;s.style.setProperty('--p',p.toFixed(3))}})};
+const WIDE=()=>document.documentElement.classList.contains('wide');let stT=0;const step=()=>{if(stT)return;stT=requestAnimationFrame(()=>{stT=0;const H=innerHeight,W=[];for(const a of LIVE){const m=$('.mk',a),s=$('.stage',a);if(!m||!s)continue;const y=m.getBoundingClientRect().top,sh=s.offsetHeight,w=WIDE(),y0=w?H*.63:H-Math.max(H*.1,H*.72-sh-64),y1=w?H*.34:Math.min(sh+90,H*.72);let p=(y0-y)/Math.max(60,y0-y1);p=p<0?0:p>1?1:p;if(RM.matches)p=p>.5?1:0;W.push([s,p])}for(const[s,p]of W)if(s._v!==p){s._v=p;s.style.setProperty('--p',p.toFixed(3))}})};
 if(!SDA||RM.matches){addEventListener('scroll',step,{passive:true});addEventListener('resize',step,{passive:true})}
 RM.addEventListener&&RM.addEventListener('change',()=>location.reload());
 /* ---- the page of the day ---- */
@@ -653,7 +660,7 @@ function paint(){for(const o of[near,eye,foot,vis])o.disconnect();LIVE.clear();C
 const onPost=i=>{if(i>=2)tally('r3');if(i>=5)tally('r6');if(i>=8)tally('r9')};
 let SENT=null;
 /* where an opened post stands: its scene at the top, the turn just under it */
-const openY=a=>{const m=$('.mk',a),s=$('.stage',a);return scrollY+m.getBoundingClientRect().top-Math.min(s.offsetHeight+44,innerHeight*.66)};
+const openY=a=>{const m=$('.mk',a),s=$('.stage',a);return scrollY+m.getBoundingClientRect().top-(WIDE()?innerHeight*.32:Math.min(s.offsetHeight+44,innerHeight*.66))};
 const goTop=a=>scrollY+a.getBoundingClientRect().top-(a._i===0?200:0);
 let glideT=0;/* a slow, even glide (the browser's own smooth scroll is too quick for the turn); a touch ends it */
 function glide(y,ms=1100){cancelAnimationFrame(glideT);y=Math.max(0,y);if(RM.matches){scrollTo(0,y);return}const y0=scrollY,d=y-y0,t0=performance.now();if(Math.abs(d)>innerHeight*3){scrollTo(0,y);return}const f=t=>{const k=Math.min(1,(t-t0)/ms),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;scrollTo(0,y0+d*e);if(k<1)glideT=requestAnimationFrame(f)};glideT=requestAnimationFrame(f)}
@@ -697,7 +704,7 @@ nav.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(!b)re
  const open=k=='look'?exploreOpen:bookOpen;if(LAY.length){popTo(0,1);history.replaceState({l:0},'');open()}else open()});
 /* ---- a sheet from below: a note, not for me ---- */
 const sheet=$('#sheet');const sheetOn=()=>!sheet.hidden;
-function sheetUp(html,fn){sheet.innerHTML=`<div class="sbk"></div><div class="sbx" role="dialog" aria-modal="true">${html}</div>`;sheet.hidden=false;history.pushState({l:LAY.length,s:1},'');const b=$('.sbx',sheet);if(!RM.matches){b.animate([{transform:'translate3d(0,100%,0)'},{transform:'none'}],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'});$('.sbk',sheet).animate([{opacity:0},{opacity:1}],{duration:200})}fn&&fn(b)}
+function sheetUp(html,fn){$('#toast').classList.remove('on');sheet.innerHTML=`<div class="sbk"></div><div class="sbx" role="dialog" aria-modal="true">${html}</div>`;sheet.hidden=false;history.pushState({l:LAY.length,s:1},'');const b=$('.sbx',sheet);if(!RM.matches){b.animate([{transform:'translate3d(0,100%,0)'},{transform:'none'}],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'});$('.sbk',sheet).animate([{opacity:0},{opacity:1}],{duration:200})}fn&&fn(b)}
 const sheetOff=()=>{if(sheetOn())history.back()};
 function sheetClose(fast){if(sheet.hidden)return;const b=$('.sbx',sheet),f=()=>{sheet.hidden=true;sheet.innerHTML=''};if(fast||RM.matches||!b)return f();const a=b.animate([{transform:'none'},{transform:'translate3d(0,100%,0)'}],{duration:190,easing:'ease-in',fill:'both'});$('.sbk',sheet).animate([{opacity:1},{opacity:0}],{duration:190,fill:'both'});a.onfinish=f;setTimeout(()=>{if(b.isConnected)f()},320)}
 sheet.addEventListener('click',e=>{if(e.target.classList.contains('sbk'))sheetOff()});
@@ -777,6 +784,12 @@ async function cardFor(p){const W=1080,H=1350,c=document.createElement('canvas')
   let y=H-150-(B.length-1)*s*1.26;x.fillStyle=ink;B.forEach((l,i)=>x.fillText(l,80,y+i*s*1.26));y-=s+20+(L.length-1)*46;x.fillStyle=mut;x.font=`400 34px DI,Inter,sans-serif`;L.forEach((l,i)=>x.fillText(l,80,y+i*46))}
  x.fillStyle=mut;x.font='500 30px DI,Inter,sans-serif';x.fillText('Sutras',80,H-62);x.textAlign='right';x.font='400 30px DI,Inter,sans-serif';x.fillText(location.host.replace(/^www\./,''),W-80,H-62);
  return new Promise(ok=>c.toBlob(ok,'image/jpeg',.9))}
+/* the picture a chat shows for a sent link: the ordinary side only, wide (tools/share_pictures.mjs draws these when the app is published) */
+async function sideFor(p){const W=1200,H=630,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,W,H);await document.fonts.load('40px NS');
+ const o=sceneOf(p.ph?{...p,ph:null}:p),w=721;try{const st=await SCN.draw(o);st.classList.add('fix','shut');COL(st,o);await flatScene(st,x,W-w,0,w)}catch(e){}
+ const g=x.createLinearGradient(W-w,0,W-w+260,0);g.addColorStop(0,'#000');g.addColorStop(1,'#0000');x.fillStyle=g;x.fillRect(W-w,0,260,H);x.fillStyle='#F3EFE8';let s=62,L;for(;s>34;s-=2){x.font=`400 ${s}px "NS",Georgia,serif`;L=wrap(x,p.top,540);if(L.length*s*1.3<400)break}
+ x.textBaseline='middle';const y=H/2-(L.length-1)*s*.65;x.shadowColor='#000';x.shadowBlur=18;L.forEach((l,i)=>x.fillText(l,64,y+i*s*1.3));x.shadowBlur=0;x.fillStyle='#9A948A';x.font='500 26px DI,Inter,sans-serif';x.fillText('Sutras',64,H-52);return c.toDataURL('image/jpeg',.86)}
+if(navigator.webdriver)window.SUTRAS={side:async(id,d)=>{const p=await byId(id,d);return p?sideFor(p):null},card:async(id,d)=>{const p=await byId(id,d);if(!p)return null;const b=await cardFor(p);return new Promise(y=>{const r=new FileReader;r.onload=()=>y(r.result);r.readAsDataURL(b)})},post:id=>byId(id),sceneFor:async p=>{const o=sceneOf({...p,ph:null}),st=await SCN.draw(o);COL(st,o);return st},list:()=>LIST.map(p=>p.id)};
 /* the link shows the ordinary side in WhatsApp, and opens on the post, about to turn (tools/publish.mjs makes the page s/…) */
 const APPURL=location.origin+location.pathname.replace(/index\.html$/,'');
 const linkFor=p=>p.id.startsWith('p:')&&/^\d{4}-/.test(p.d)?APPURL+'s/'+p.d+'.'+p.key:APPURL+'?p='+encodeURIComponent((/^\d{4}-/.test(p.d)?p.d:'')+'~'+p.id);
@@ -1028,7 +1041,7 @@ async function open1(F){const t=today();DAYF[F.date]=F;DAY=F;learnPosts(F.posts)
  if(isSunday()&&!SENT&&!Q.has('plain')){await sundayPaint(F);return}
  /* nothing new by ten: twelve they haven't seen. Before ten, yesterday's page stays as it was */
  if(F.date<t&&hourNow()>=10&&!FAKE||Q.has('late')){const L=await dayWithout(F,t).catch(()=>null);if(L&&L.length>5){LIST=L;DAY={...F,show:t,tomorrow:''};paint();return}}
- LIST=dayFor(F).filter(p=>!SENT||p.id!=SENT.id);paint()}
+ LIST=(Q.has('all')?F.posts:dayFor(F)).filter(p=>!SENT||p.id!=SENT.id);paint()}/* ?all shows every post of the day (the checks look at all of them) */
 const atRest=()=>scrollY<120&&!LAY.length&&!PL.on&&!sheetOn();
 async function take(F){if(!F)return;if(later(F,DAY&&{date:DAY.date,updated:DAYF[DAY.date]?DAYF[DAY.date].updated:''})){if(!DAY||atRest())await open1(F);else{PEND=F;if(F.date!=DAY.date)toast('Today’s posts are in.','Open',()=>{const P=PEND;PEND=null;if(!P)return;popTo(0,1);history.replaceState({l:0},'');scrollTo(0,0);open1(P)})}}}
 (async()=>{history.scrollRestoration='manual';if(history.state&&history.state.l)history.replaceState({l:0},'');else history.replaceState({l:0},'');
@@ -1048,7 +1061,7 @@ async function take(F){if(!F)return;if(later(F,DAY&&{date:DAY.date,updated:DAYF[
 })();
 /* back after a while: a new day, or a newer copy */
 document.addEventListener('visibilitychange',()=>{if(document.hidden||FAKE)return;if(!DAY||DAY.date<today())getJ('data/latest.json?t='+Date.now(),{cache:'no-store'}).then(j=>{const F=norm(j);if(j&&F){try{localStorage.setItem(LK,JSON.stringify(j))}catch(e){}take(F)}})});
-if('serviceWorker' in navigator&&location.protocol=='https:'){const reg=()=>setTimeout(()=>navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>{
+if('serviceWorker' in navigator&&(location.protocol=='https:'||Q.has('sw'))){const reg=()=>setTimeout(()=>navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>{
   /* what the next offline open needs: the days, the library, and the pictures of today's scenes */
   idle(async()=>{const d=(await index()).slice(0,7),U=new Set(['data/latest.json','data/index.json','lib/timeless.json','lib/starter.json','lib/reserve.json',...d.map(x=>'data/day-'+x+'.json')]);const R=await reserve().catch(()=>[]);for(const p of [...LIST,...R]){const o=sceneOf(p.ph?{...p,ph:null}:p);for(const x of[o.a,o.b])if(x)U.add('art/p/'+x+'.webp');U.add('art/bk-'+o.place+'.webp');U.add('art/fr-'+o.place+'.webp')}for(const x of['window','sun'])U.add('art/p/'+x+'.webp');U.add('art/bk-night.webp');U.add('art/bk-table.webp');r.active&&r.active.postMessage({warm:[...U]})})}).catch(()=>{}),2500);document.readyState=='complete'?reg():addEventListener('load',reg)}
 }

@@ -4,7 +4,7 @@ async function open1(F){const t=today();DAYF[F.date]=F;DAY=F;learnPosts(F.posts)
  if(isSunday()&&!SENT&&!Q.has('plain')){await sundayPaint(F);return}
  /* nothing new by ten: twelve they haven't seen. Before ten, yesterday's page stays as it was */
  if(F.date<t&&hourNow()>=10&&!FAKE||Q.has('late')){const L=await dayWithout(F,t).catch(()=>null);if(L&&L.length>5){LIST=L;DAY={...F,show:t,tomorrow:''};paint();return}}
- LIST=dayFor(F).filter(p=>!SENT||p.id!=SENT.id);paint()}
+ LIST=(Q.has('all')?F.posts:dayFor(F)).filter(p=>!SENT||p.id!=SENT.id);paint()}/* ?all shows every post of the day (the checks look at all of them) */
 const atRest=()=>scrollY<120&&!LAY.length&&!PL.on&&!sheetOn();
 async function take(F){if(!F)return;if(later(F,DAY&&{date:DAY.date,updated:DAYF[DAY.date]?DAYF[DAY.date].updated:''})){if(!DAY||atRest())await open1(F);else{PEND=F;if(F.date!=DAY.date)toast('Today’s posts are in.','Open',()=>{const P=PEND;PEND=null;if(!P)return;popTo(0,1);history.replaceState({l:0},'');scrollTo(0,0);open1(P)})}}}
 (async()=>{history.scrollRestoration='manual';if(history.state&&history.state.l)history.replaceState({l:0},'');else history.replaceState({l:0},'');
@@ -24,7 +24,7 @@ async function take(F){if(!F)return;if(later(F,DAY&&{date:DAY.date,updated:DAYF[
 })();
 /* back after a while: a new day, or a newer copy */
 document.addEventListener('visibilitychange',()=>{if(document.hidden||FAKE)return;if(!DAY||DAY.date<today())getJ('data/latest.json?t='+Date.now(),{cache:'no-store'}).then(j=>{const F=norm(j);if(j&&F){try{localStorage.setItem(LK,JSON.stringify(j))}catch(e){}take(F)}})});
-if('serviceWorker' in navigator&&location.protocol=='https:'){const reg=()=>setTimeout(()=>navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>{
+if('serviceWorker' in navigator&&(location.protocol=='https:'||Q.has('sw'))){const reg=()=>setTimeout(()=>navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>{
   /* what the next offline open needs: the days, the library, and the pictures of today's scenes */
   idle(async()=>{const d=(await index()).slice(0,7),U=new Set(['data/latest.json','data/index.json','lib/timeless.json','lib/starter.json','lib/reserve.json',...d.map(x=>'data/day-'+x+'.json')]);const R=await reserve().catch(()=>[]);for(const p of [...LIST,...R]){const o=sceneOf(p.ph?{...p,ph:null}:p);for(const x of[o.a,o.b])if(x)U.add('art/p/'+x+'.webp');U.add('art/bk-'+o.place+'.webp');U.add('art/fr-'+o.place+'.webp')}for(const x of['window','sun'])U.add('art/p/'+x+'.webp');U.add('art/bk-night.webp');U.add('art/bk-table.webp');r.active&&r.active.postMessage({warm:[...U]})})}).catch(()=>{}),2500);document.readyState=='complete'?reg():addEventListener('load',reg)}
 }

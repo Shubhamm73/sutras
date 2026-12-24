@@ -23,6 +23,12 @@ async function cardFor(p){const W=1080,H=1350,c=document.createElement('canvas')
   let y=H-150-(B.length-1)*s*1.26;x.fillStyle=ink;B.forEach((l,i)=>x.fillText(l,80,y+i*s*1.26));y-=s+20+(L.length-1)*46;x.fillStyle=mut;x.font=`400 34px DI,Inter,sans-serif`;L.forEach((l,i)=>x.fillText(l,80,y+i*46))}
  x.fillStyle=mut;x.font='500 30px DI,Inter,sans-serif';x.fillText('Sutras',80,H-62);x.textAlign='right';x.font='400 30px DI,Inter,sans-serif';x.fillText(location.host.replace(/^www\./,''),W-80,H-62);
  return new Promise(ok=>c.toBlob(ok,'image/jpeg',.9))}
+/* the picture a chat shows for a sent link: the ordinary side only, wide (tools/share_pictures.mjs draws these when the app is published) */
+async function sideFor(p){const W=1200,H=630,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,W,H);await document.fonts.load('40px NS');
+ const o=sceneOf(p.ph?{...p,ph:null}:p),w=721;try{const st=await SCN.draw(o);st.classList.add('fix','shut');COL(st,o);await flatScene(st,x,W-w,0,w)}catch(e){}
+ const g=x.createLinearGradient(W-w,0,W-w+260,0);g.addColorStop(0,'#000');g.addColorStop(1,'#0000');x.fillStyle=g;x.fillRect(W-w,0,260,H);x.fillStyle='#F3EFE8';let s=62,L;for(;s>34;s-=2){x.font=`400 ${s}px "NS",Georgia,serif`;L=wrap(x,p.top,540);if(L.length*s*1.3<400)break}
+ x.textBaseline='middle';const y=H/2-(L.length-1)*s*.65;x.shadowColor='#000';x.shadowBlur=18;L.forEach((l,i)=>x.fillText(l,64,y+i*s*1.3));x.shadowBlur=0;x.fillStyle='#9A948A';x.font='500 26px DI,Inter,sans-serif';x.fillText('Sutras',64,H-52);return c.toDataURL('image/jpeg',.86)}
+if(navigator.webdriver)window.SUTRAS={side:async(id,d)=>{const p=await byId(id,d);return p?sideFor(p):null},card:async(id,d)=>{const p=await byId(id,d);if(!p)return null;const b=await cardFor(p);return new Promise(y=>{const r=new FileReader;r.onload=()=>y(r.result);r.readAsDataURL(b)})},post:id=>byId(id),sceneFor:async p=>{const o=sceneOf({...p,ph:null}),st=await SCN.draw(o);COL(st,o);return st},list:()=>LIST.map(p=>p.id)};
 /* the link shows the ordinary side in WhatsApp, and opens on the post, about to turn (tools/publish.mjs makes the page s/…) */
 const APPURL=location.origin+location.pathname.replace(/index\.html$/,'');
 const linkFor=p=>p.id.startsWith('p:')&&/^\d{4}-/.test(p.d)?APPURL+'s/'+p.d+'.'+p.key:APPURL+'?p='+encodeURIComponent((/^\d{4}-/.test(p.d)?p.d:'')+'~'+p.id);

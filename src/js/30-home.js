@@ -21,7 +21,7 @@ const LIVE=new Set();
 const vis=new IntersectionObserver(E=>{for(const e of E)e.isIntersecting?LIVE.add(e.target):LIVE.delete(e.target);if(!SDA||RM.matches)step()},{rootMargin:'20% 0px 20% 0px'});
 function watch(a){near.observe(a);vis.observe(a);if(a._p){eye.observe(a);const f=$('.acts',a);if(f)foot.observe(f)}}
 /* browsers without scroll-tied styles: the same keyframes, stepped from where the post stands. With reduced motion: open or shut, nothing between */
-let stT=0;const step=()=>{if(stT)return;stT=requestAnimationFrame(()=>{stT=0;const H=innerHeight,W=[];for(const a of LIVE){const m=$('.mk',a),s=$('.stage',a);if(!m||!s)continue;const y=m.getBoundingClientRect().top,sh=s.offsetHeight,y0=H-H*.10,y1=Math.min(sh+90,H*.72);let p=(y0-y)/Math.max(60,y0-y1);p=p<0?0:p>1?1:p;if(RM.matches)p=p>.5?1:0;W.push([s,p])}for(const[s,p]of W)if(s._v!==p){s._v=p;s.style.setProperty('--p',p.toFixed(3))}})};
+const WIDE=()=>document.documentElement.classList.contains('wide');let stT=0;const step=()=>{if(stT)return;stT=requestAnimationFrame(()=>{stT=0;const H=innerHeight,W=[];for(const a of LIVE){const m=$('.mk',a),s=$('.stage',a);if(!m||!s)continue;const y=m.getBoundingClientRect().top,sh=s.offsetHeight,w=WIDE(),y0=w?H*.63:H-Math.max(H*.1,H*.72-sh-64),y1=w?H*.34:Math.min(sh+90,H*.72);let p=(y0-y)/Math.max(60,y0-y1);p=p<0?0:p>1?1:p;if(RM.matches)p=p>.5?1:0;W.push([s,p])}for(const[s,p]of W)if(s._v!==p){s._v=p;s.style.setProperty('--p',p.toFixed(3))}})};
 if(!SDA||RM.matches){addEventListener('scroll',step,{passive:true});addEventListener('resize',step,{passive:true})}
 RM.addEventListener&&RM.addEventListener('change',()=>location.reload());
 /* ---- the page of the day ---- */
@@ -41,7 +41,7 @@ function paint(){for(const o of[near,eye,foot,vis])o.disconnect();LIVE.clear();C
 const onPost=i=>{if(i>=2)tally('r3');if(i>=5)tally('r6');if(i>=8)tally('r9')};
 let SENT=null;
 /* where an opened post stands: its scene at the top, the turn just under it */
-const openY=a=>{const m=$('.mk',a),s=$('.stage',a);return scrollY+m.getBoundingClientRect().top-Math.min(s.offsetHeight+44,innerHeight*.66)};
+const openY=a=>{const m=$('.mk',a),s=$('.stage',a);return scrollY+m.getBoundingClientRect().top-(WIDE()?innerHeight*.32:Math.min(s.offsetHeight+44,innerHeight*.66))};
 const goTop=a=>scrollY+a.getBoundingClientRect().top-(a._i===0?200:0);
 let glideT=0;/* a slow, even glide (the browser's own smooth scroll is too quick for the turn); a touch ends it */
 function glide(y,ms=1100){cancelAnimationFrame(glideT);y=Math.max(0,y);if(RM.matches){scrollTo(0,y);return}const y0=scrollY,d=y-y0,t0=performance.now();if(Math.abs(d)>innerHeight*3){scrollTo(0,y);return}const f=t=>{const k=Math.min(1,(t-t0)/ms),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;scrollTo(0,y0+d*e);if(k<1)glideT=requestAnimationFrame(f)};glideT=requestAnimationFrame(f)}

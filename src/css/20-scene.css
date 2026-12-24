@@ -13,9 +13,9 @@
 .b1{animation-name:out}@keyframes out{0%,40%{opacity:1}100%{opacity:.25}}
 /* over */
 .wd,.fc{position:absolute;inset:0;transform-origin:50% 60%}.w-over{perspective:calc(1100*var(--k));perspective-origin:50% 60%}.wd{transform-style:preserve-3d;animation-name:wd}.fc{backface-visibility:hidden}.f2{transform:rotateX(180deg)}
-@keyframes wd{0%,8%{transform:rotateX(0)}50%{transform:rotateX(-90deg)}92%,100%{transform:rotateX(-180deg)}}
-.f1{animation-name:f1}.f2{animation-name:f2}@keyframes f1{0%,10%{opacity:1}27%,100%{opacity:0}}@keyframes f2{0%,73%{opacity:0;transform:rotateX(180deg)}90%,100%{opacity:1;transform:rotateX(180deg)}}
-.w-over .ln{animation-name:lnv}@keyframes lnv{0%,8%{opacity:0;transform:scaleX(.1)}26%,74%{opacity:1;transform:none}92%,100%{opacity:0;transform:none}}
+@keyframes wd{0%,8%{transform:rotateX(0)}36%{transform:rotateX(-13deg)}50%{transform:rotateX(-90deg)}64%{transform:rotateX(-167deg)}92%,100%{transform:rotateX(-180deg)}}
+.f1{animation-name:f1}.f2{animation-name:f2}@keyframes f1{0%,30%{opacity:1}44%,100%{opacity:0}}@keyframes f2{0%,56%{opacity:0;transform:rotateX(180deg)}70%,100%{opacity:1;transform:rotateX(180deg)}}
+.w-over .ln{animation-name:lnv}@keyframes lnv{0%,8%{opacity:0;transform:scaleX(.1)}42%,58%{opacity:1;transform:none}84%,100%{opacity:0;transform:none}}
 /* shadow */
 .w-shadow .s1{opacity:.7;transform-origin:50% 96%;animation-name:s1}@keyframes s1{0%{opacity:.66;transform:skewX(-6deg)}60%,100%{opacity:0;transform:skewX(-6deg) scale(1.5)}}
 .w-shadow .s2{transform-origin:40% 96%;animation-name:s2}@keyframes s2{0%,28%{opacity:0;transform:scale(.62)}90%,100%{opacity:.86;transform:none}}
@@ -62,9 +62,9 @@
 
 /* ---- tied to the scroll: the turn begins as the words of the underside come into sight, and is complete when they are where the eye reads ---- */
 .sda .post{timeline-scope:--t}.sda .mk{view-timeline:--t block}
-@media(prefers-reduced-motion:no-preference){.sda .post .st *{animation-timeline:--t;animation-duration:auto;animation-range:cover 10svh cover calc(100svh - var(--sh) - 76px)}}
+@media(prefers-reduced-motion:no-preference){.sda .post .st *{animation-timeline:--t;animation-duration:auto;animation-range:cover max(10svh,calc(72svh - var(--sh) - 64px)) cover calc(100svh - var(--sh) - 76px)}}
 .nosda .post .st *{animation-play-state:paused;animation-delay:calc(var(--p,0)*-1s)}
 @media(prefers-reduced-motion:reduce){.post .st *{animation-play-state:paused;animation-delay:calc(var(--p,0)*-1s);transition:none}.post .st{transition:opacity .2s}}
 /* already open: in the fuller story, on Sunday, in the card we send */
-.story .st *,.sk .st *,.st.fix *,.st.fix{animation-timeline:auto!important;animation-play-state:paused!important;animation-delay:-1s!important;animation-duration:1s!important}
+.story .st *,.sk .st *,.st.fix *,.st.fix{animation-timeline:auto!important;animation-play-state:paused!important;animation-delay:-1s!important;animation-duration:1s!important}.st.fix.shut *,.st.fix.shut{animation-delay:0s!important}
 .flat{position:fixed;left:-3000px;top:0;container-type:inline-size;pointer-events:none}

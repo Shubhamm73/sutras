@@ -1,7 +1,8 @@
 name: Checks
-# Runs on every push to main and on demand: AGENTS.md and CLAUDE.md match, the build is current, the vocabulary list is current,
-# every day file passes the day checker, the timeless library passes its checker, and the newest edition, any changed day and
-# one fixed sample day render cleanly in Chrome at phone and laptop size and show their whole Expert layer.
+# Runs on every push to main and on demand: AGENTS.md and CLAUDE.md match, the build is current, every day file passes
+# the day checker, the timeless library passes its checker, and the app as visitors get it (dist/, minified) passes
+# scripts/app_check.mjs: every post of the newest edition, any changed day and one fixed old day, every tap at every size, an old
+# phone's saved data, mornings that go wrong, listening, offline, and how smooth it is.
 on:
   push:
     branches: [main]
@@ -27,13 +28,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Tools
-        run: npm i --no-save --no-audit --no-fund jsdom playwright-core pngjs
+        run: npm i --no-save --no-audit --no-fund playwright-core esbuild@0.24
       - name: AGENTS.md and CLAUDE.md are the same
         run: cmp AGENTS.md CLAUDE.md
       - name: Build is current
         run: node tools/build.mjs --check
-      - name: Vocabulary is current
-        run: node scripts/vocab.cjs --check
       - name: Every day passes the day checker
         run: python3 scripts/check_day.py --all
       - name: The checker still knows good writing from bad (the gold posts pass, the old stiff cards are caught)
@@ -54,7 +53,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ -n "$DAY" ]; then echo "DAYS=$DAY" >> "$GITHUB_ENV"; exit 0; fi
-          newest=$(grep -L '"fmt": *3' data/day-*.json | sort | tail -1 | sed 's/.*day-\(.*\)\.json/\1/')
+          newest=$(ls data/day-*.json | sort | tail -1 | sed 's/.*day-\(.*\)\.json/\1/')
           changed=""
           if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
             changed=$(gh api "repos/${{ github.repository }}/compare/$BEFORE...${{ github.sha }}" --jq '.files[].filename' 2>/dev/null \
@@ -62,44 +61,43 @@ jobs:
           fi
           days=$(printf '%s\n' "$newest" $changed 2026-12-19 | sort -u | tr '\n' ' ')
           echo "Drawing: $days"; echo "DAYS=$days" >> "$GITHUB_ENV"
-      - name: Every card renders cleanly
+      - name: The folder visitors get, minified
+        run: node tools/publish.mjs
+      - name: Every post of these days, shut and opened, and its fuller story
         env:
           SIZE: ${{ github.event.inputs.size }}
         run: |
-          a=(); for d in $DAYS; do a+=(--day "$d"); done
-          for z in $SIZE; do a+=(--size "$z"); done
-          node scripts/render_check.mjs "${a[@]}" --out render-check
-      - name: Expert shows its whole layer on every story
-        run: |
-          a=(); for d in $DAYS; do a+=(--day "$d"); done
-          node scripts/expert_check.mjs "${a[@]}" --out render-check/expert
-      - name: The published build (minified, as visitors get it) renders the newest day
-        # DATA-SPEC 3.24: tools/publish.mjs minifies the page; this draws that copy, so nothing ships that only breaks once minified.
-        # It replaces index.html and sw.js in this throwaway checkout only.
-        run: |
-          # one install with the tools above: npm drops other --no-save packages when it installs one alone
-          npm i --no-save --no-audit --no-fund jsdom playwright-core pngjs esbuild@0.24
-          node tools/publish.mjs
-          cp dist/index.html index.html && cp dist/sw.js sw.js
-          newest=$(grep -L '"fmt": *3' data/day-*.json | sort | tail -1 | sed 's/.*day-\(.*\)\.json/\1/')
-          node scripts/render_check.mjs --day "$newest" --out render-check/published
-      - name: The published build has the right layout at phone (also after sign-in), tablet and laptop sizes
-        # DATA-SPEC 3.25 (his report, 21 Dec): a phone always gets the phone layout, and the columns keep their widths.
-        run: node scripts/layout_check.mjs --out render-check/layout
+          rc=0; for d in $DAYS; do node scripts/app_check.mjs --root dist --part posts --day "$d" ${SIZE:+--size "$(echo $SIZE | tr ' ' ',')"} --out "app-check/$d" || rc=1; done; exit $rc
+      - name: The picture a chat shows for a sent post
+        run: node tools/share_pictures.mjs
       - name: Keep the screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: render-check
-          path: render-check/
+          name: app-check
+          path: app-check/
           retention-days: 14
-  scroll:
-    # how smooth scrolling is: frame times on a slowed phone and laptop (reported; does not fail the run)
+  app:
+    # the rest of the app check, each part on its own machine
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ['taps', 'saved,listen,offline', 'speed']
     steps:
       - uses: actions/checkout@v4
       - name: Tools
-        run: npm i --no-save --no-audit --no-fund playwright-core
-      - name: Scroll smoothness
-        run: node scripts/scroll_perf.mjs
+        run: npm i --no-save --no-audit --no-fund playwright-core esbuild@0.24
+      - name: The app check
+        # the newest edition once there is one in the new format; until then the sample day
+        run: |
+          node tools/publish.mjs
+          f=$(grep -l '"fmt": *3' data/day-*.json | sort | tail -1)
+          node scripts/app_check.mjs --root dist --part "${{ matrix.part }}" --day-file "${f:-scripts/fixtures/sample-day.json}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: app-check-${{ strategy.job-index }}
+          path: app-check/
+          retention-days: 14

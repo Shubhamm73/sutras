@@ -36,7 +36,7 @@ Never use the same way more than 3 times in a day, or the same pair twice in a m
 | behind | Someone or something bigger is behind it | we step back, a turns small, and b stands huge behind it | pawn, king |
 | inside | This is what he or it carries within | a goes dark, and b lights up in its chest | person-stand, birdcage. Best with a person, robot, phone, house, clay-pot |
 | reaches | Something far away touches your home | a line of light runs along the ground from a to b, and b lights up | tanker, cooker: oil and your gas bill |
-| counts | It is so many out of so many | a row of the same thing, and n of them light up | person-stand, 3 of 10. `of` is 100 at most |
+| counts | It is so many out of so many | a row of the same thing, and n of them light up | person-stand, 3 of 10. `of` is 20 at most: more would be too small to see. For a big number, use 1 of 10 |
 | still | There is nothing to turn. Stand here a moment | only the light rises, slowly. **Every grim post uses this** with light grey | mine-tower |
 
 ## A post with a real photo (`ph`)

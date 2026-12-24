@@ -37,7 +37,7 @@ nav.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(!b)re
  const open=k=='look'?exploreOpen:bookOpen;if(LAY.length){popTo(0,1);history.replaceState({l:0},'');open()}else open()});
 /* ---- a sheet from below: a note, not for me ---- */
 const sheet=$('#sheet');const sheetOn=()=>!sheet.hidden;
-function sheetUp(html,fn){sheet.innerHTML=`<div class="sbk"></div><div class="sbx" role="dialog" aria-modal="true">${html}</div>`;sheet.hidden=false;history.pushState({l:LAY.length,s:1},'');const b=$('.sbx',sheet);if(!RM.matches){b.animate([{transform:'translate3d(0,100%,0)'},{transform:'none'}],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'});$('.sbk',sheet).animate([{opacity:0},{opacity:1}],{duration:200})}fn&&fn(b)}
+function sheetUp(html,fn){$('#toast').classList.remove('on');sheet.innerHTML=`<div class="sbk"></div><div class="sbx" role="dialog" aria-modal="true">${html}</div>`;sheet.hidden=false;history.pushState({l:LAY.length,s:1},'');const b=$('.sbx',sheet);if(!RM.matches){b.animate([{transform:'translate3d(0,100%,0)'},{transform:'none'}],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'});$('.sbk',sheet).animate([{opacity:0},{opacity:1}],{duration:200})}fn&&fn(b)}
 const sheetOff=()=>{if(sheetOn())history.back()};
 function sheetClose(fast){if(sheet.hidden)return;const b=$('.sbx',sheet),f=()=>{sheet.hidden=true;sheet.innerHTML=''};if(fast||RM.matches||!b)return f();const a=b.animate([{transform:'none'},{transform:'translate3d(0,100%,0)'}],{duration:190,easing:'ease-in',fill:'both'});$('.sbk',sheet).animate([{opacity:1},{opacity:0}],{duration:190,fill:'both'});a.onfinish=f;setTimeout(()=>{if(b.isConnected)f()},320)}
 sheet.addEventListener('click',e=>{if(e.target.classList.contains('sbk'))sheetOff()});

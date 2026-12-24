@@ -79,4 +79,7 @@ async function byId(id,d){if(KNOW.has(id))return KNOW.get(id);const m=/^(?:n|m|w
  if(d){const x=await loadDay(d);if(x)learnPosts(x.posts);if(KNOW.has(id))return KNOW.get(id)}
  if(/^(t:|l\d|p\d)/.test(id)){learnPosts(await library());if(KNOW.has(id))return KNOW.get(id)}
  if(id.startsWith('p:')){learnPosts(await reserve());if(KNOW.has(id))return KNOW.get(id)}
- const S=ST.saved[id]||ST.notes[id]||ST.liked[id]||ST.hl[id];if(isObj(S)){const n=S.v3?norm3({...S,turn:S.turn||[]},S.d):norm2(S,S.d||'',S.lines?'poem':'lesson');if(n){n.id=id;return n}}return null}
+ const S=ST.saved[id]||ST.notes[id]||ST.liked[id]||ST.hl[id];if(isObj(S)){const n=S.v3?norm3({...S,turn:S.turn||[]},S.d):norm2(S,S.d||'',S.lines?'poem':'lesson');if(n){n.id=id;return n}}
+ /* an old link names no day: look back through the days for it */
+ if(/^[pxt]:/.test(id))for(const q of (await index()).slice(0,120)){const x=await loadDay(q);if(x){learnPosts(x.posts);if(KNOW.has(id))return KNOW.get(id)}}
+ return null}
