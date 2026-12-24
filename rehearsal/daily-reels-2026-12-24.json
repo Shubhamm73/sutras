@@ -148,12 +148,12 @@
    ],
    "s": [
     [
-     "Nature News",
-     "https://www.nature.com/articles/nature.2013.12175"
+     "Smithsonian Magazine",
+     "https://www.smithsonianmag.com/smithsonian-institution/ask-smithsonian-why-do-we-get-prune-fingers-180956024/"
     ],
     [
-     "Newcastle University",
-     "https://www.ncl.ac.uk/press/articles/archive/2013/01/getagrip-whywegetwrinklyfingersandtoes.html"
+     "The Conversation",
+     "https://theconversation.com/how-finger-wrinkles-help-us-handle-slippery-stuff-11495"
     ],
     [
      "PubMed",
@@ -163,15 +163,19 @@
    "proof": [
     [
      1,
-     "researchers have known since the 1930s that the effect does not occur when there is nerve damage in the fingers."
+     "starting in the 1930s and going through the 2000s"
     ],
     [
      1,
-     "the distinctive wrinkling is caused by blood vessels constricting below the skin."
+     "if the nerves that fed the hands had been damaged, fingers would not wrinkle after being soaked in water"
+    ],
+    [
+     1,
+     "the constriction of multiple blood vessels beneath the skin"
     ],
     [
      2,
-     "They were 12% faster with the wet marbles if their fingers were wrinkled."
+     "wrinkled fingers transferred the submerged objects 12% faster than unwrinkled fingers"
     ],
     [
      3,
@@ -472,10 +476,6 @@
      "The strikes on the Ukrainian capital left more than 330,000 people without power"
     ],
     [
-     1,
-     "a US-brokered ceasefire was due to begin at 21:01 GMT on Wednesday"
-    ],
-    [
      2,
      "Russia's Defense Ministry confirmed the plan on Dec. 14."
     ],
@@ -486,6 +486,10 @@
     [
      2,
      "on Dec. 23 and last for 48 hours"
+    ],
+    [
+     2,
+     "Christmas ceasefire to begin at 11:01 p.m. Kyiv time as Russia's mass attack continues"
     ]
    ],
    "scene": {
