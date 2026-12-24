@@ -15,7 +15,7 @@ async function take(F){if(!F)return;if(later(F,DAY&&{date:DAY.date,updated:DAYF[
  let F=LOCAL&&LOCAL.date==today()?LOCAL:null;if(!F){const n=await Promise.race([NET,new Promise(r=>setTimeout(()=>r(undefined),LOCAL?2500:9000))]);F=norm(n)||LOCAL||norm(await NET)}
  if(!F){const L=await reserve().catch(()=>[]);if(L.length>5){learnPosts(L);LIST=choose(L,today(),12,{...COUNT,news:0});DAY={date:today(),fmt:3,posts:L,tomorrow:'',mkt:null};paint()}else paint()}
  else await open1(F);
- document.documentElement.classList.add('ready');NET.then(j=>take(norm(j))).catch(()=>{});
+ document.documentElement.classList.add('ready');if(document.fonts)document.fonts.ready.then(()=>THR.lay());NET.then(j=>take(norm(j))).catch(()=>{});
  if(SENT){const a=$('.post.sent',home);if(a)setTimeout(()=>{if(scrollY<20)glide(openY(a),2600)},1500)}
  const go=Q.get('go');if(go){history.replaceState({l:0},'',location.pathname);if(go=='saved')bookOpen();else if(go=='search'){const e=exploreOpen();setTimeout(()=>$('input',e).focus(),300)}else if(go=='listen')toast('Tap to hear today.','Listen',listen)}
  /* once the first scene stands, the pictures of the whole day come in behind it, so a quick thumb never meets an empty stage */
@@ -28,5 +28,7 @@ async function take(F){if(!F)return;if(later(F,DAY&&{date:DAY.date,updated:DAYF[
 document.addEventListener('visibilitychange',()=>{if(document.hidden||FAKE)return;if(!DAY||DAY.date<today())getJ('data/latest.json?t='+Date.now(),{cache:'no-store'}).then(j=>{const F=norm(j);if(j&&F){try{localStorage.setItem(LK,JSON.stringify(j))}catch(e){}take(F)}})});
 if('serviceWorker' in navigator&&(location.protocol=='https:'||Q.has('sw'))){const reg=()=>setTimeout(()=>navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>{
   /* what the next offline open needs: the days, the library, and the pictures of today's scenes */
-  idle(async()=>{const d=(await index()).slice(0,7),U=new Set(['data/latest.json','data/index.json','lib/timeless.json','lib/starter.json','lib/reserve.json',...d.map(x=>'data/day-'+x+'.json')]);const R=await reserve().catch(()=>[]);for(const p of [...LIST,...R]){const o=sceneOf(p.ph?{...p,ph:null}:p);for(const x of[o.a,o.b])if(x)U.add('art/p/'+x+'.webp');const w=o.how=='counts'?'space':o.place;U.add('art/bk-'+w+'.webp');U.add('art/fr-'+w+'.webp')}for(const x of['window','sun'])U.add('art/p/'+x+'.webp');U.add('art/bk-night.webp');U.add('art/bk-table.webp');r.active&&r.active.postMessage({warm:[...U]})})}).catch(()=>{}),2500);document.readyState=='complete'?reg():addEventListener('load',reg)}
+  idle(async()=>{const d=(await index()).slice(0,7),U=new Set(['data/latest.json','data/index.json','lib/timeless.json','lib/starter.json','lib/reserve.json','art/lines.json',...d.map(x=>'data/day-'+x+'.json')]);const R=await reserve().catch(()=>[]);for(const p of [...LIST,...R]){const o=sceneOf(p.ph?{...p,ph:null}:p);for(const x of[o.a,o.b])if(x)U.add('art/p/'+x+'.webp');const w=o.how=='counts'?'space':o.place;U.add('art/bk-'+w+'.webp');U.add('art/fr-'+w+'.webp')}for(const x of['window','sun'])U.add('art/p/'+x+'.webp');U.add('art/bk-night.webp');U.add('art/bk-table.webp');r.active&&r.active.postMessage({warm:[...U]})})}).catch(()=>{}),2500);document.readyState=='complete'?reg():addEventListener('load',reg)}
+/* ?t lets a check ask for the thread of any day */
+if(Q.has('t'))window.SUTRA_T={THR,norm:x=>norm(x),reserve};
 }
