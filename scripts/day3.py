@@ -259,7 +259,7 @@ def say_faults(p):
         return ['say is two spoken parts: [the ordinary side, the underside with the line]']
     out, tx = [], ' '.join(s)
     hi, n, _ = C._brief_mix(tx)
-    if not 22 <= n <= 62:
+    if not 22 <= n <= (62 if p.get('sub') == 'shayari' else 52):
         out.append(f'say is {n} words; about 40 is right (each word is paid for, and the listener is making chai)')
     if re.search(r'\d', tx):
         out.append('say has digits; write numbers as they are spoken (seventeen percent, दस रुपये)')
@@ -371,6 +371,8 @@ def order_faults(P):
             out.append(f'{b.get("key")} is heavy right after a grim post; put something light or calm between them')
     if head and head[0].get('mood') in ('grim', 'tense'):
         out.append('the first post is heavy; open the day with the one a sleepy person would smile or stop at')
+    if len(P) > 13 and all(p.get('mood') == 'grim' for p in P[-2:]):
+        out.append('the day ends on two sad posts; put a lighter one last')
     if sum(p.get('mood') == 'grim' for p in head) > 2:
         out.append('more than two grim posts among the first 12')
     return out
@@ -661,7 +663,7 @@ def live_faults(d, fetch=None):
         if f:
             by[p.get('key')] = f
     ok = sum(1 for s, _ in res.values() if s == 'ok')
-    if ok < len(urls) * .6:
+    if len(urls) > 10 and ok < len(urls) * .6:
         print('  This machine can’t open most of the pages, so a PASS here says nothing about them. Compare every proof with its page by hand; the publishing run opens them all again.')
     if thin:
         print(f'  {len(thin)} proofs stand on pages that show their story only in a browser ({", ".join(sorted(set(thin)))}): not checked here, never held against a post')

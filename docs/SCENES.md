@@ -59,7 +59,7 @@ The photo is the ordinary side, so there is no `a`. Either name what it opens to
 
 A few that need a word: person-low is someone sitting on the floor with their head on their knees. raindrops is rain falling on cracked earth. germs is bacteria seen close. tug is two people pulling a rope. empty-plinth is where a statue would stand. mine-tower is the wheel above a coal mine. sun is a plain bright disc, also a full moon. With a lid that comes off in “opens”: cooker, pot, clay-pot, tiffin, kettle, gift, ballot-box.
 
-Need a thing that isn’t here? Use the nearest, and add the wish to REQUESTS.md (after the launch: a line in the repo’s CHECKLIST.md). Never invent a name.
+Need a thing that isn’t here? Use the nearest. Never invent a name.
 
 ## Lights
 **sun** (midday gold), **dawn** (soft peach), **dusk** (warm orange), **ember** (hot orange), **flame** (candle orange), **lamp** (yellow room light), **gold** (deep gold), **copper** (copper brown), **river** (teal), **sea** (deep blue), **ice** (pale blue), **rain** (grey blue), **steel** (cold white), **moon** (moonlight), **leaf** (green), **moss** (dull green), **glass** (sea green), **rose** (pink), **plum** (mauve), **brick** (brick red), **red** (alarm red), **violet** (violet), **paper** (old paper), **grey** (no colour, for grief).

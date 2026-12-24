@@ -1430,6 +1430,796 @@
     "light2": "dusk",
     "place": "desert"
    }
+  },
+  {
+   "key": "steel-dabba-heals",
+   "sub": "science",
+   "side": "made",
+   "idea": "stainless steel seals its own scratches with a chromium skin",
+   "mood": "warm",
+   "top": "Your mother’s steel dabba has been washed every day for years, and there still isn’t a spot of rust on it.",
+   "turn": [
+    "There’s plenty of iron in it, and iron rusts. But this steel has some chromium in it too, and when the chromium meets the air it makes a skin over the whole dabba, far too thin for you to see.",
+    "The air can’t get past that skin to the iron. And if you scrub it, or scratch it, or drop it on the kitchen floor, the skin grows back by itself."
+   ],
+   "line": "Every scratch you ever gave it closed up before you could say sorry.",
+   "more": [
+    "The skin is a few nanometres thick, which means a few millionths of a millimetre. You’ve eaten off it all your life and never once seen it.",
+    "The man who gets the credit is Harry Brearley, in England, in 1912. He was trying to make better steel for gun barrels. One lump was no good for guns, so he threw it out in his backyard. Later he noticed that it was the one that hadn’t rusted.",
+    "It has a weak spot, and that’s heat. Heat the steel enough and it can pull the chromium out of the metal nearby, and where there’s too little chromium the skin can’t form properly.",
+    "So the oldest dabba in your kitchen isn’t old on the outside. That part is always new."
+   ],
+   "s": [
+    [
+     "Live Science",
+     "https://livescience.com/chemistry/why-doesn-t-stainless-steel-rust"
+    ],
+    [
+     "University of Cambridge, Phase Transformations group",
+     "https://www.phase-trans.msm.cam.ac.uk/2025/stainless.html"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "Chromium reacts with oxygen in the environment"
+    ],
+    [
+     1,
+     "The layer of chromium oxide can also self-heal if it is damaged"
+    ],
+    [
+     1,
+     "only a few nanometers thick and thus invisible"
+    ],
+    [
+     1,
+     "But it wasn't suitable for a gun barrel, so he threw it in his backyard"
+    ],
+    [
+     2,
+     "This process effectively pulls chromium out of the surrounding areas"
+    ],
+    [
+     2,
+     "it's a dynamic shield that constantly regenerates wherever it is broken"
+    ]
+   ],
+   "scene": {
+    "how": "under",
+    "a": "tiffin",
+    "b": "umbrella",
+    "light": "steel",
+    "light2": "lamp",
+    "place": "table"
+   }
+  },
+  {
+   "key": "what-is-your-package",
+   "sub": "people",
+   "idea": "Norway let anyone see salaries, and people looked until they could be seen looking",
+   "mood": "light",
+   "top": "At every family wedding some uncle leans over and asks, in a very low voice, what your package is.",
+   "turn": [
+    "In Norway he wouldn’t have had to ask. From 2001 everybody’s income was online, and people used it mostly to look up their friends and relatives.",
+    "Then in 2014 one small thing changed. Now you could see who had looked you up. The searches fell by 88%."
+   ],
+   "line": "We all want to know. We just don’t want to be caught wanting to.",
+   "more": [
+    "It was never a few nosy people. In 2007, four in ten Norwegian adults said they’d used the lists.",
+    "And looking did something to them. An economist, Ricardo Perez-Truglia, went through years of surveys and found that once the lists were online, how happy people were depended about 29% more on how much they earned. The ones who came out ahead felt it, and so did the ones who didn’t.",
+    {
+     "q": "So is it better not to know?",
+     "a": "Better for whom? If a colleague doing your work earns twice as much, you’d want to know that. If it’s your cousin in another city, all you get is a bad evening."
+    },
+    "Next time the uncle leans over, try asking him his. In the same low voice."
+   ],
+   "s": [
+    [
+     "CEPR VoxEU (Ricardo Perez-Truglia)",
+     "https://cepr.org/voxeu/columns/mirror-mirror-wall-who-richest-them-all"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "Every Norwegian could find out the incomes of anyone else in the country in a matter of seconds."
+    ],
+    [
+     1,
+     "most visitors used the online tax lists to snoop on friends, relatives, and other social contacts"
+    ],
+    [
+     1,
+     "For example, the Norwegian government made searches of tax records non-anonymous in 2014."
+    ],
+    [
+     1,
+     "the number of searches on the tax website dropped by 88% after the removal of anonymity"
+    ],
+    [
+     1,
+     "the 2001 income transparency change led to a 29% increase in the happiness-income relationship"
+    ]
+   ],
+   "scene": {
+    "how": "over",
+    "a": "envelope",
+    "b": "eye",
+    "light": "gold",
+    "light2": "plum",
+    "place": "hall"
+   }
+  },
+  {
+   "key": "so-tired-big-project",
+   "sub": "people",
+   "idea": "a boast dressed as a complaint is liked least of all",
+   "mood": "light",
+   "top": "“Yaar, I’m so tired. They’ve given the biggest project to me again.”",
+   "turn": [
+    "You heard what he told you. He’s doing very well, and he’d like you to feel sorry for him about it.",
+    "Most of us have done this, because plain boasting feels rude. But when three business-school researchers tried it out on people, the one who just complained was liked best. The one who dressed up his boast as a complaint was liked least, below even the plain show-off."
+   ],
+   "line": "If you got the big project, just say so. We’ll order the samosas.",
+   "more": [
+    "It shows up in job interviews too. Asked about a weakness, 77% of the people in one test came out with something like “I’m such a perfectionist”. The ones judging the answers were much keener to hire somebody who’d named a real fault.",
+    "So the trick fails at the one thing it’s for. We can forgive a man who’s pleased with himself. It’s being asked to clap and console him together that wears us out.",
+    "One thing you should know. Of the three researchers, Francesca Gino has since lost her tenure at Harvard over misconduct in other studies, which she denies. We found nobody questioning this one, but hold it a little loosely.",
+    "You can run your own test. “I got it, and I’m really happy.” Say that to somebody who loves you, and watch their face."
+   ],
+   "s": [
+    [
+     "Harvard Business School Working Knowledge",
+     "https://www.library.hbs.edu/working-knowledge/humblebragging-is-a-bad-strategy-especially-in-a-job-interview"
+    ],
+    [
+     "TIME",
+     "https://time.com/5095144/humblebrag-bragging/"
+    ],
+    [
+     "Yahoo News",
+     "https://www.yahoo.com/news/harvard-revokes-professor-tenure-first-023020141.html"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "The results showed that the complaint received the highest likability scores, while the humblebrag received the lowest."
+    ],
+    [
+     1,
+     "77 percent of participants had chosen to humblebrag rather than disclose an obvious weakness"
+    ],
+    [
+     3,
+     "committed research misconduct intentionally, knowingly, or recklessly"
+    ],
+    [
+     2,
+     "Even complainers were more likable and seemed more competent than humblebraggers of any type."
+    ]
+   ],
+   "scene": {
+    "how": "shadow",
+    "a": "person-low",
+    "b": "trophy",
+    "light": "rain",
+    "light2": "gold",
+    "place": "room"
+   }
+  },
+  {
+   "key": "street-dog-three-pats",
+   "sub": "science",
+   "side": "nature",
+   "idea": "street dogs learn to trust people by petting, not by food",
+   "mood": "warm",
+   "top": "There’s a dog near your gate, and it waits for you every morning because of the biscuit.",
+   "turn": [
+    "That may be only half of it. Scientists at IISER Kolkata kept going back to the same street dogs for fifteen days. They gave some of them extra food each time, and they gave others three pats on the head.",
+    "It was the pats that made a dog friendlier. The extra food didn’t."
+   ],
+   "line": "It’ll take a biscuit from anyone, but it remembers who touched it gently.",
+   "more": [
+    "It wasn’t a tiny test: 103 grown dogs, out on real streets. And they were careful to begin with. Most would rather pick food off the ground than take it from a stranger’s hand.",
+    "You can see why. A street dog meets hundreds of hands, and it has no way to know which one is holding a stone. So it watches, and one kind day isn’t enough. The first pats changed nothing. It was the coming back that did it.",
+    "Please don’t go out and pat every dog on the road tomorrow. These were people who knew what they were doing, and the dogs got to choose. But the one that already knows you may be waiting for more than breakfast."
+   ],
+   "s": [
+    [
+     "Dryad, data of the study",
+     "https://datadryad.org/dataset/doi:10.5061/dryad.p63q0"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "We tested a total of 103 adult free-ranging dogs"
+    ],
+    [
+     1,
+     "Our results revealed that these dogs tend to build trust based on affection, and not food rewards."
+    ],
+    [
+     1,
+     "While immediate social reward was not effective in changing this response,"
+    ]
+   ],
+   "scene": {
+    "how": "inside",
+    "a": "dog",
+    "b": "hand",
+    "light": "dawn",
+    "light2": "flame",
+    "place": "street"
+   }
+  },
+  {
+   "key": "franklin-speckled-axe",
+   "sub": "thinkers",
+   "idea": "Franklin never fixed his untidiness and settled for a speckled axe",
+   "mood": "light",
+   "who": "Benjamin Franklin",
+   "work": "The Autobiography",
+   "top": "Somewhere in your house there’s a notebook with four days of a new habit in it, and then nothing.",
+   "turn": [
+    "Benjamin Franklin had a notebook too. He gave thirteen virtues a page each, and put a little black spot for every time he slipped. The page for keeping things in order beat him completely.",
+    "So he tells a story. A man wants his axe polished till the whole blade shines, and the smith says fine, you turn the wheel. He turns, and he gets tired, and he looks at the spots that are left. “I think I like a speckled ax best,” he says."
+   ],
+   "line": "A speckled axe still cuts wood.",
+   "more": [
+    "Franklin knew it was an excuse. He was teasing himself. He says he’d nearly given up in the same way, and that when he was old, with a bad memory, he missed the order he’d never learned.",
+    "Humility went no better. A friend had told him he was proud, so he added it to the list. He couldn’t boast of much success in really having it, he writes, but he got quite good at looking as if he did.",
+    "And still he was glad he’d tried. He never got near perfect, and he says he was a better and a happier man for the attempt.",
+    "One page will do. Leave some room for spots."
+   ],
+   "s": [
+    [
+     "ushistory.org",
+     "https://ushistory.org/franklin/autobiography/page41.htm"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "My scheme of Order gave me the most trouble"
+    ],
+    [
+     1,
+     "I was, by the endeavor, a better and a happier man than I otherwise should have been"
+    ]
+   ],
+   "scene": {
+    "how": "opens",
+    "a": "book-open",
+    "b": "sword",
+    "light": "paper",
+    "light2": "copper",
+    "place": "table"
+   }
+  },
+  {
+   "key": "your-tv-looks-back",
+   "sub": "power",
+   "idea": "smart TVs record what is on screen and sell the viewing data",
+   "mood": "calm",
+   "top": "The TV’s on in the drawing room, and the whole family is watching it.",
+   "turn": [
+    "It may be watching back. When researchers tested Samsung and LG smart TVs in Britain and America, the sets were taking snapshots of whatever was on the screen, even from a laptop plugged in at the side.",
+    "That tells somebody what your home likes, and there’s good money in it. In one three-month stretch an American TV maker, Vizio, made 57 million dollars from ads and data. The TVs themselves brought in 26 million."
+   ],
+   "line": "You paid for the TV once, and your evenings have been paying ever since.",
+   "more": [
+    "Be fair to it: it isn’t a camera pointed at your sofa. It’s looking at its own screen, a bit like an app that hears a song and tells you the name. And in Britain, Netflix and other streaming apps weren’t being recorded.",
+    "The test was done there and not here, so we can’t tell you what your set in India sends. And Vizio’s figures are from 2021.",
+    "It’s also something you’re allowed to stop. It was on from the start, and it did stop when the researchers switched it off. They just found that you need a lot of patience and several menus to get there.",
+    "Tonight, before the serial starts, take the remote into settings and look under privacy, and then under ads. Whatever offers to study what you watch, say no to it."
+   ],
+   "s": [
+    [
+     "University College London",
+     "https://www.ucl.ac.uk/news/2024/nov/smart-tv-tracking-raises-privacy-concerns/"
+    ],
+    [
+     "UC Davis",
+     "https://www.ucdavis.edu/news/your-smart-tv-watching-what-you-watch"
+    ],
+    [
+     "How-To Geek",
+     "https://www.howtogeek.com/767919/tv-manufacturers-make-more-from-ads-than-selling-tvs/"
+    ],
+    [
+     "Gizmodo",
+     "https://gizmodo.com/welp-vizio-now-makes-twice-as-much-from-advertising-as-1848034943"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "connected Samsung and LG smart TVs to a dedicated internet hub, in both the UK and the US"
+    ],
+    [
+     1,
+     "does the same when content is being played through an external device such as a laptop"
+    ],
+    [
+     1,
+     "ACR information can be sold to third-parties such as advertising agencies or streaming services"
+    ],
+    [
+     3,
+     "it generated a whopping $57.3 million in gross profit"
+    ],
+    [
+     4,
+     "$25.6 million in gross profit it brought in from actual device sales"
+    ],
+    [
+     1,
+     "stopped when the user opted out"
+    ]
+   ],
+   "scene": {
+    "how": "over",
+    "a": "tv",
+    "b": "eye",
+    "light": "ice",
+    "light2": "red",
+    "place": "room"
+   }
+  },
+  {
+   "key": "rahim-keep-it-inside",
+   "sub": "shayari",
+   "idea": "Rahim says hide your pain, in a verse everybody has read",
+   "mood": "calm",
+   "top": "“Sab theek hai,” you tell them, and you ask about their children.",
+   "turn": [
+    "Keep your trouble in your own mind, he says, and hide it there. People will hear it and have their laugh. Nobody’s going to take a share of it.",
+    "It’s hard advice, and on some days it’s true. But look at what he did with his own. He put it in two lines, and four hundred years later it’s in the Class 9 Hindi book."
+   ],
+   "line": "He told us to hide it, and then he told everyone.",
+   "more": [
+    "“Bitha” is pain, the kind that sits in you. “Goy” is hidden. And “athilaihain” is that small unkind smile people get when it’s happened to somebody else.",
+    "He knew it doesn’t stay in, too. In another doha he says a tear that rolls out of your eye gives the whole thing away. Of course it does, he says. Throw anyone out of the house and they’ll tell its secrets.",
+    "So maybe hear him this way. Don’t give it to the whole room, because the room will only pass it around. Keep it for the one person who’ll go quiet when you say it."
+   ],
+   "s": [
+    [
+     "Hindwi",
+     "https://hindwi.org/dohe/dohe-en-si-ii-aar-tee-rahim-dohe-9"
+    ],
+    [
+     "SuccessCDs, CBSE Class 9 Hindi",
+     "https://www.successcds.net/class9/hindi/dohe.html"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "रहिमन निज मन की बिथा, मन ही राखो गोय।"
+    ],
+    [
+     1,
+     "सुनि अठिलैहैं लोग सब, बाँटि न लैहैं कोय"
+    ]
+   ],
+   "verse": {
+    "by": "Rahim",
+    "years": "1556–1627",
+    "year": 1627,
+    "lines": [
+     "रहिमन निज मन की बिथा, मन ही राखो गोय।",
+     "सुनि अठिलैहैं लोग सब, बाँटि न लैहैं कोय॥"
+    ],
+    "roman": [
+     "Rahiman nij man ki bitha, man hi raakho goy",
+     "Suni athilaihain log sab, baanti na laihain koy"
+    ],
+    "en": "Keep your own heart’s pain hidden in your heart. People will hear it and be amused, and none will share it."
+   },
+   "scene": {
+    "how": "inside",
+    "a": "person-stand",
+    "b": "lock",
+    "light": "moon",
+    "light2": "rose",
+    "place": "night"
+   }
+  },
+  {
+   "key": "she-earns-a-little-more",
+   "sub": "people",
+   "idea": "when a wife earns more, both spouses’ pay is misreported towards him",
+   "mood": "light",
+   "top": "A woman with a government form is at the door, and she’d like to know what each of you earns.",
+   "turn": [
+    "In America there’s a second copy of that answer, because employers send the real figure to the tax office. So one day researchers at the Census Bureau put the two side by side.",
+    "They found something small in the homes where the wife earned more. Her number came out a little too low on the form, and his came out a little too high."
+   ],
+   "line": "The form got the numbers they could live with.",
+   "more": [
+    "It was a very little: his went up by 2.9 percentage points and hers came down by 1.5. On a salary of ₹50,000 that’s about ₹1,450 added and ₹750 taken off. Nobody gains a rupee from it.",
+    "You may be blaming the husbands. A later study, with researchers from the Minneapolis Fed, found that wives do it as well as husbands. She shaves a bit off her own.",
+    "This is America, and we didn’t find anyone who’s been able to check it here.",
+    "If she earns more in your home, say both numbers out loud once, at dinner, exactly as they are. It takes four seconds. See if anyone reaches for the water."
+   ],
+   "s": [
+    [
+     "US Census Bureau working paper",
+     "https://www.census.gov/library/working-papers/2018/demo/SEHSD-WP2018-20.html"
+    ],
+    [
+     "Federal Reserve Bank of Minneapolis",
+     "https://www.minneapolisfed.org/research/institute-working-papers/manning-up-and-womaning-down-how-husbands-and-wives-report-earnings-when-she-earns-more"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "survey and administrative earnings is 2.9 percentage points higher if his wife earns more than he does"
+    ],
+    [
+     1,
+     "1.5 percentage points lower if she earns more than her husband does"
+    ],
+    [
+     2,
+     "This pattern reflects the reporting behavior of both husbands and wives"
+    ]
+   ],
+   "scene": {
+    "how": "shadow",
+    "a": "couple",
+    "b": "seesaw",
+    "light": "lamp",
+    "light2": "violet",
+    "place": "doors"
+   }
+  },
+  {
+   "key": "gas-has-no-smell",
+   "sub": "science",
+   "side": "made",
+   "idea": "cooking gas has no smell, so a stink is added as a warning",
+   "mood": "calm",
+   "top": "The kitchen smells of gas, and your hand’s on the regulator before you’ve even thought about it.",
+   "turn": [
+    "The gas in that cylinder has no smell at all. What you caught is a chemical called ethyl mercaptan, and the company puts it in on purpose, so that a leak can’t stay quiet.",
+    "It’s also part of the smell of dead animals. When an American company put it into its gas pipelines, vultures began to gather over the leaks."
+   ],
+   "line": "Somebody made it stink so that you’d run.",
+   "more": [
+    "People learned this the hard way. In 1937 a school in New London, Texas, was heated with natural gas that nobody could smell. It leaked, and it exploded, and about three hundred people died, most of them children. Soon after that Texas made the smell a rule, and other places followed.",
+    "Your nose is very good at this one. Hindustan Petroleum says even a tiny amount of gas can be picked up by it. A turkey vulture is better still, and can find a few parts in a trillion.",
+    "If a cylinder does leak, the same company says to get it out into the open straight away.",
+    "It may be the only bad smell in the house that’s on your side."
+   ],
+   "s": [
+    [
+     "Hindustan Petroleum",
+     "https://hindustanpetroleum.com/pages/domestic-lpg"
+    ],
+    [
+     "Science ABC",
+     "https://www.scienceabc.com/eyeopeners/lpg-chemical-ethyl-mercaptan-gas-leakage-detect-smell-agent.html"
+    ],
+    [
+     "BirdNote",
+     "https://birdnote.org/podcasts/birdnote-daily/turkey-vultures-and-gas-pipelines"
+    ],
+    [
+     "Practical Engineering",
+     "https://practical.engineering/blog/2024/7/15/when-natural-gas-had-no-smell"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "Ethyl mercaptan (a chemical compound) is added to it so as to give the now-familiar foul smell"
+    ],
+    [
+     1,
+     "Even very small quantities of gas can be detected by this smell."
+    ],
+    [
+     2,
+     "LPG gas is basically propane and butane, and it is odorless in its natural state."
+    ],
+    [
+     3,
+     "vultures congregating at the spots along pipelines where gas leaks were occurring"
+    ],
+    [
+     4,
+     "In the end, the explosion killed 270 students and 24 adults."
+    ],
+    [
+     3,
+     "Because a key ingredient in the odor of carrion is ethyl mercaptan."
+    ]
+   ],
+   "scene": {
+    "how": "reaches",
+    "a": "flame",
+    "b": "bell",
+    "light": "ember",
+    "light2": "moss",
+    "place": "room"
+   }
+  },
+  {
+   "key": "viswanath-called-him-back",
+   "sub": "cricket",
+   "idea": "Viswanath called Bob Taylor back in 1980 and lost the Test",
+   "mood": "warm",
+   "top": "Bombay, February 1980. The umpire’s finger was up, Bob Taylor was out, and England were in deep trouble.",
+   "turn": [
+    "Gundappa Viswanath was at slip, and he was India’s captain. He didn’t think the bat had touched that ball. So he went over to the umpire and talked him into changing his mind.",
+    "Taylor stayed. He and Ian Botham put on 171 between them, and England won by ten wickets."
+   ],
+   "line": "He captained India in two Tests. This is the one people remember, and he lost it.",
+   "more": [
+    "England would have been 85 for 6. India had made 242, so the match was right there. Taylor didn’t hurt them with big shots, either. He made 43, and took more than four and a half hours over it.",
+    "Botham might have won it for England anyway, because he made 114 in that innings. Nobody can say what the one wicket was worth.",
+    "Many years later, when India called back an English batter in another Test, somebody asked Viswanath about it. He said the spirit of the game mattered more to him than winning or losing a Test match. Lots of people say that. He’s one of the few who’s been sent the bill."
+   ],
+   "s": [
+    [
+     "Cricmash",
+     "https://cricmash.com/rivalries/jubilee-test-magnanimous-vishy-and-devastating-beefy"
+    ],
+    [
+     "ESPNcricinfo",
+     "https://www.espncricinfo.com/story/botham-steals-the-golden-jubilee-limelight-97700"
+    ],
+    [
+     "Wikipedia",
+     "https://en.wikipedia.org/wiki/Gundappa_Viswanath"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "As a bemused crowd looked on, he persuaded the umpire to change his decision."
+    ],
+    [
+     1,
+     "England won by 10 wickets"
+    ],
+    [
+     2,
+     "171 runs for the sixth wicket"
+    ],
+    [
+     3,
+     "In this match he recalled Bob Taylor to the crease after the umpire had already given him out"
+    ],
+    [
+     2,
+     "to play a Test match at the Wankhede stadium in Bombay in February 1980"
+    ],
+    [
+     2,
+     "was finally out for 114; he batted 206 minutes and hit 17 fours"
+    ]
+   ],
+   "ph": {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Wankhede_Stadium_%28239030782%29.jpg/960px-Wankhede_Stadium_%28239030782%29.jpg",
+    "w": 960,
+    "h": 720,
+    "by": "Rakesh from Bangalore",
+    "lic": "CC BY-SA 2.0",
+    "pg": "https://commons.wikimedia.org/wiki/File:Wankhede_Stadium_(239030782).jpg",
+    "alt": "The old Wankhede Stadium in Mumbai, seen across the railway tracks with a local train in front, in 2006"
+   },
+   "scene": {
+    "b": "scales",
+    "light2": "leaf"
+   }
+  },
+  {
+   "key": "one-clock-two-suns",
+   "sub": "power",
+   "idea": "one Indian time zone costs children in the west their sleep",
+   "mood": "calm",
+   "top": "“School starts at eight.” They say it in Arunachal, and they say it in Kutch.",
+   "turn": [
+    "On the first of January the sun rises over the first village in Arunachal at about 5:53. At the far end of Kutch it doesn’t show up till 7:38. The clock on the wall says the same thing in both.",
+    "A child’s body goes by the sun, though. An economist who compared places across India found that where the sun sets an hour later, children sleep about half an hour less."
+   ],
+   "line": "The clock was settled in an office. The children still go by the sun.",
+   "more": [
+    "Maulik Jagnani is the economist, and he followed it into the classroom. In his numbers, each extra hour of evening light goes with about 0.8 fewer years of school. That’s a pattern over many places. It isn’t a sentence on any one child.",
+    "Up in Assam they worked out a fix long ago. The tea gardens have kept their own time since the British days, an hour ahead of everybody else, so that people can pick leaves while there’s light.",
+    "In 2018 the laboratory that keeps India’s official time suggested two zones, with the north-east an hour ahead. It hasn’t happened.",
+    "If your child is wide awake at ten on a summer night, it may not be naughtiness. Try the curtains before you try the scolding."
+   ],
+   "s": [
+    [
+     "Business Today",
+     "https://www.businesstoday.in/latest/trends/photo/one-country-one-clock-two-skies-why-arunachal-sees-the-new-years-sun-1-hour-45-minutes-before-gujarat-570041-2026-11-28"
+    ],
+    [
+     "VoxDev (Maulik Jagnani)",
+     "https://voxdev.org/topic/education/overlooked-role-sleep-childrens-education-india"
+    ],
+    [
+     "Quartz",
+     "https://qz.com/india/1542969/indias-single-time-zone-may-effect-education-and-poverty"
+    ],
+    [
+     "Al Jazeera",
+     "https://www.aljazeera.com/features/2014/1/8/indian-state-pushes-to-set-clock-right"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "On New Year's Day 2027, the first sunlight in India will reach Dong, a village in Arunachal Pradesh, at about 5:53 am."
+    ],
+    [
+     1,
+     "the sun won't rise until about 7:38 am"
+    ],
+    [
+     2,
+     "an hour delay in sunset time reduces children's sleep by approximately 30 minutes."
+    ],
+    [
+     3,
+     "Every additional hour of balmy afternoon sunlight is correlated with around 0.8 years less time spent in school"
+    ],
+    [
+     4,
+     "the working hours start at 8am IST and that has been the way since the days of the British."
+    ]
+   ],
+   "scene": {
+    "how": "behind",
+    "a": "clock",
+    "b": "sun",
+    "light": "steel",
+    "light2": "dawn",
+    "place": "hills"
+   }
+  },
+  {
+   "key": "ambedkar-no-peon-no-water",
+   "sub": "thinkers",
+   "idea": "Ambedkar’s school tap: no peon, no water",
+   "mood": "calm",
+   "who": "B. R. Ambedkar",
+   "work": "Waiting for a Visa",
+   "top": "When the other children in the class got thirsty, they went out to the tap, opened it and drank.",
+   "turn": [
+    "One boy had to wait. He could drink only if somebody else opened the tap, because his family was counted as untouchable, and the only person the teacher could ask to do it was the school peon.",
+    "If the peon was away that day, he went thirsty. Years later, when he was Dr Ambedkar, he put it in four words: “no peon, no water”."
+   ],
+   "line": "The tap was for everyone. He was the one who found out what everyone meant.",
+   "more": [
+    "It’s in a short piece he wrote about his own life, called Waiting for a Visa. He hardly raises his voice in it. He tells you what happened, and he gives you the furniture.",
+    "There was a piece of gunny cloth, for instance. It was his, and he had to sit on it in the classroom. The servant who cleaned the school wouldn’t touch it.",
+    "At home his elder sister cut the boys’ hair. She’d got very good at it. It wasn’t to save money: no barber would agree to do it.",
+    "He was a small boy when all this happened, and he remembered every bit of it. Think of that the next time somebody says children don’t notice."
+   ],
+   "s": [
+    [
+     "Frances Pritchett, Columbia University: Waiting for a Visa",
+     "https://franpritchett.com/00ambedkar/txt_ambedkar_waiting.html"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "could go out to the water tap, open it, and quench their thirst"
+    ],
+    [
+     1,
+     "I could not touch the tap; and unless it was opened for it by a touchable person,"
+    ],
+    [
+     1,
+     "If the peon was not available, I had to go without water."
+    ],
+    [
+     1,
+     "no peon, no water"
+    ],
+    [
+     1,
+     "the servant employed to clean the school would not touch the gunny cloth used by me"
+    ],
+    [
+     1,
+     "and no barber would consent to shave an untouchable"
+    ]
+   ],
+   "scene": {
+    "how": "still",
+    "a": "tap",
+    "light": "rain",
+    "light2": "copper",
+    "place": "hall"
+   }
+  },
+  {
+   "key": "issa-and-still",
+   "sub": "shayari",
+   "idea": "Issa: knowing everything passes does not end grief",
+   "mood": "calm",
+   "top": "“Everything passes,” people say when you’ve lost someone. They mean it kindly.",
+   "turn": [
+    "Issa wrote this after his little daughter died of smallpox. She was about one.",
+    "He’d been taught that life is dew, here in the morning and gone by noon. He doesn’t argue with it. He says it, and then he says it again. And then there’s a third line."
+   ],
+   "line": "All his learning is in the first two lines. She’s in the third.",
+   "more": [
+    "He knew what losing was. His mother had died when he was two. His first son lived about a month, and later another baby boy went just as fast.",
+    "He wrote about Sato’s last days as well. He knew that what’s gone doesn’t come back, he said, and still he couldn’t cut the cord of human love.",
+    "He went on writing for years, often about small things, and over a hundred of his poems are about fleas.",
+    "The English here is ours, from his Japanese. If somebody you know is in that third line today, you don’t need to bring them the first two."
+   ],
+   "s": [
+    [
+     "Lion’s Roar (Pico Iyer)",
+     "https://lionsroar.com/about-a-poem/"
+    ],
+    [
+     "The Dewdrop",
+     "https://thedewdrop.org/2021/03/24/issa-this-dewdrop-world"
+    ],
+    [
+     "First Known When Lost",
+     "https://firstknownwhenlost.blogspot.com/2013/05/dew.html"
+    ],
+    [
+     "Wikipedia",
+     "https://en.wikipedia.org/wiki/Kobayashi_Issa"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "Then, at one, she contracted smallpox and died."
+    ],
+    [
+     2,
+     "was composed following the death of his young daughter"
+    ],
+    [
+     3,
+     "Yet try as I would, I could not, simply could not, cut the binding cord of human love."
+    ],
+    [
+     4,
+     "Tsuyu no yo wa tsuyu no yo nagara sari nagara"
+    ],
+    [
+     1,
+     "he had seen his mother die when he was two"
+    ]
+   ],
+   "verse": {
+    "by": "Kobayashi Issa",
+    "years": "1763–1828",
+    "year": 1828,
+    "tr": "Sutras",
+    "lines": [
+     "This world is a drop of dew,",
+     "only a drop of dew.",
+     "And still. And still."
+    ],
+    "en": "Life is as brief as dew, and he knows it. Knowing it does not finish the matter."
+   },
+   "scene": {
+    "how": "still",
+    "a": "leaf",
+    "light": "dawn",
+    "light2": "moon",
+    "place": "water"
+   }
   }
  ]
 }

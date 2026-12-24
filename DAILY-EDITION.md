@@ -67,7 +67,7 @@ Make 20 posts. The app gives each reader 12 of them.
 | news | 3 | 2 | Only what a thoughtful friend would tell you. If a year from now nobody would care, leave it out |
 
 - If a subject has nothing real today, make one more of another. Eighteen good posts beat twenty.
-- Put the posts in reading order. The first 12 are the day for someone new: never two of one subject side by side, something light after something heavy, the first one easy to love and never grim, the last one quiet.
+- Put the posts in reading order. The first 12 are the day for someone new: never two of one subject side by side, something light after something heavy, the first one easy to love and never grim, the twelfth one quiet. Posts 13 to 20 take turns the same way, and never end on two sad ones.
 - No two posts share an idea, a figure or a picture. No post mentions another, because every reader gets a different 12.
 - Nothing is told twice, ever. A story that has moved on may continue: `after` names the earlier post, and you tell only what changed.
 - `tomorrow` is one line about one post you'd love to write tomorrow. The next day keeps it (`--brief` shows it).
@@ -81,7 +81,7 @@ Make 20 posts. The app gives each reader 12 of them.
 
 **4. Throw away half.** For each one finish this sentence in a scratch file: "You think it's ___, and really ___." If the second half is dull, known, or a guess, it goes. Keep about 25.
 
-**5. Open the pages.** For every one you keep, open the real pages, not the search snippet, and copy out the exact words your underside rests on. News needs two different sites. If a page won't open, use another publisher, never a cached or archive copy. If your tool gives you a summary of a page, ask it for the exact sentence.
+**5. Open the pages.** For every one you keep, open the real pages, not the search snippet, and copy out the exact words your underside rests on. News needs two different sites and a page from the last four days. If a page won't open, use another publisher, never a cached or archive copy. If your tool gives you a summary of a page, ask it for the exact words; part of a sentence is enough.
 
 **6. Write the faces.** Read docs/GOLD.md again just before you begin. Write top, turn and line for all 25: say it aloud, write it as you said it, then cut. Nothing else yet.
 
@@ -128,7 +128,7 @@ When it is live and nothing was left out, say nothing. Otherwise tell one short 
 
 ## Rehearsal
 For practice, or to try a new tool. It is the whole job for DATE, honestly done, and it publishes nothing.
-- Work as if it were the morning of DATE: `--brief DATE`, `"date": "DATE"`, and only news and pages that were out by that morning (add the day before to your searches, and look at each page's date).
+- Work as if it were the morning of DATE: `--brief DATE`, `"date": "DATE"`, and only news and pages dated the day before or earlier.
 - Do steps 2 to 9. A day already published for DATE doesn't matter, and don't open it.
 - Save the finished file as rehearsal/daily-reels-DATE.json in your copy of the repository, never in inbox/. Don't push. Then say in one line where the file is and anything in these rules that was unclear.
 
