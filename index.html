@@ -113,7 +113,9 @@ a{color:var(--sf);text-decoration:none}img{display:block;-webkit-user-drag:none}
 /* a real photo: the light closes in on what everyone missed, or it melts into the light and the other thing rises in front of it */
 .ph{inset:0;overflow:hidden;animation-name:ph;transform-origin:var(--fx) var(--fy)}.ph img{width:100%;height:100%;object-fit:cover;display:block}@keyframes ph{0%{transform:scale(1.02)}100%{transform:scale(1.42)}}
 .hush{inset:-2px;background:radial-gradient(38% 34% at 50% 46%,#0000 40%,#000000d9 100%);animation-name:in}
-.m-grim .ph{animation-name:phg}@keyframes phg{0%{transform:none}100%{transform:scale(1.04)}}.m-grim .hush{animation-name:none;opacity:0}.w-look .hush{animation-name:hu}@keyframes hu{0%,30%{opacity:0}100%{opacity:1}}
+.w-look .hush{animation-name:hu}@keyframes hu{0%,30%{opacity:0}100%{opacity:.78}}
+/* grief: nothing closes in and nothing moves much. The photo is found in the dark and the light comes up on it, slowly */
+.m-grim .ph{animation-name:phg}@keyframes phg{0%,6%{opacity:.5;transform:none}100%{opacity:1;transform:scale(1.03)}}.m-grim .hush{display:none}
 .w-lift .ph{animation-name:pl,pf}@keyframes pl{0%,8%{transform:none}90%,100%{transform:translateY(-10%) scale(1.03)}}@keyframes pf{0%,14%{opacity:1}64%,100%{opacity:0}}
 .w-lift .ph2{animation-name:pl;-webkit-mask:linear-gradient(#000 38%,#0000 74%);mask:linear-gradient(#000 38%,#0000 74%)}
 .w-lift .hush{display:none}.w-lift .b2{animation-name:lg}@keyframes lg{0%,6%{opacity:0}40%,100%{opacity:1}}.w-lift .B{animation-name:lfb}@keyframes lfb{0%,18%{opacity:0;transform:translateY(34%)}52%{opacity:1}90%,100%{opacity:1;transform:none}}
