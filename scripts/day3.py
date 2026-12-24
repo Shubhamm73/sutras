@@ -4,7 +4,7 @@ scripts/check_day.py calls it by itself for a file whose "fmt" is 3; days before
 What it can see: that a post is whole, that its figures and quotes are on its source pages (--live), that nothing was
 told before, that a photo or a verse may be used, that the day has its mix, and that the writing passes the tripwires in
 scripts/voice.py. What it can't see: whether the underside is true, new to the reader and worth telling. That is the
-writer's second read (DAILY-EDITION.md, step 5).
+writer's second read (DAILY-EDITION.md, step 7).
 
 Faults belong to one post (`post[key]`) or to the day. The writer fixes both. The publishing workflow leaves out a post
 that still fails and publishes the rest, as long as MIN_LIVE posts are left (import_day.py), so one bad post never costs
@@ -830,6 +830,9 @@ def brief(day=None):
     sv = {v for k, v in ctx['printed'].items() if C.DEVA.search(k)}
     if sv:
         print('\nSHLOKAS already shown: ' + '; '.join(sorted(sv)))
+    pic = [f'{s.get("a")}+{s.get("b")}' for d in past_days3(ds) if d['date'] >= ctx['month'] for s in (p.get('scene') or {} for p in posts_of(d)) if s.get('a')]
+    if pic:
+        print('\nPICTURES of the last month, not again as the same pair: ' + ', '.join(pic))
     print('\nTAKEN. These ideas were told already; the checker refuses them in any words.')
     g = {}
     for e in ctx['past']:
@@ -880,6 +883,14 @@ def main(argv):
         for x in out:
             print('  ' + x)
         return 1 if out else 0
+    if argv[:1] == ['--posts'] and len(argv) == 2:   # a few posts by themselves, before the day is whole
+        P, bad = json.load(open(argv[1], encoding='utf-8'))['posts'], 0
+        ctx = context(str(datetime.now(IST).date()))
+        for p in P:
+            f = post_faults(p, ctx)
+            bad += bool(f)
+            print(f'{p.get("key")}: ' + ('ok' if not f else ''.join('\n  ' + x for x in f)))
+        return 1 if bad else 0
     if argv[:1] == ['--pages'] and len(argv) == 2:   # needs the internet: GitHub runs it ("Library sources")
         P = json.load(open(argv[1], encoding='utf-8'))['posts']
         P = [{**p, 'sub': 'power' if p['sub'] == 'news' else p['sub']} for p in P]   # these don't have to be fresh

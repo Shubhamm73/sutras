@@ -176,7 +176,7 @@ Why it works: Who said it, what he really wrote, and one odd true detail. Nobody
 Why it works: The line keeps its beauty, and the reader gets a use for it.
 
 **Weak:** “‘Blood is thicker than water’ reminds us that family bonds are the strongest.”  
-Why it fails: It only agrees with the poster. And check the correction too: the “full quote” people post about this one has no old book behind it.
+Why it fails: It only agrees with the poster. Who said it first, and about whom?
 
 ## People
 

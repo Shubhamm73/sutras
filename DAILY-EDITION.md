@@ -45,7 +45,7 @@ The reader is one person in India with a phone and a cup of chai, twelve minutes
 - **The same proof.** Not every underside is a study. Use a price, a letter, a law, a score, a diary, a map, how a thing is built.
 
 ### The underside must be true
-- It comes from a page you opened today, and you copy that page's own words into `proof`. No page, no post. The same goes for every fact in more: nothing from memory, however sure you are.
+- It comes from a page you opened today, and you copy that page's own words into `proof`. No page, no post. Every fact in more comes from those same pages (four at most): nothing from memory, however sure you are.
 - **What people intend needs a source.** Say what a company, a government or a person did. Say why only if they said so, a court or a document shows it, or someone who would know says it, and then say who. Otherwise: "Nobody has said why."
 - A finding is as strong as it was. One small study is "one small study", with who and how many, in the post or in more. "Science says" is never said.
 - When the famous story is doubtful, that is often the better post. Say who doubts it.
@@ -87,7 +87,7 @@ Make 20 posts. The first 15 are the day for a new reader: **one of every kind, a
 
 **4. Throw away half.** For each one finish this sentence in a scratch file: "You think it's ___, and really ___." If the second half is dull, known, or a guess, it goes. Keep about 25.
 
-**5. Open the pages.** For every one you keep, open the real pages and copy out the exact words your underside rests on. News needs two different sites and a page from the last four days. If a page won't open, use another publisher, never a cached or archive copy. If your tool sums a page up, ask it for the exact words; part of a sentence is enough.
+**5. Open the pages.** For every one you keep, open the real pages and copy out the exact words your underside rests on. News needs two different sites and a page from the last four days. If a page won't open, use another publisher, never a cached or archive copy. If your tool sums a page up, ask it for a few short exact quotes; part of a sentence is enough.
 
 **6. Write the faces.** Read docs/GOLD.md again just before you begin. Write top, turn and line for all 25: say it aloud, write it as you said it, then cut. Nothing else yet.
 

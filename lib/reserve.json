@@ -2792,6 +2792,432 @@
     "light2": "lamp",
     "place": "room"
    }
+  },
+  {
+   "key": "gita-shoes-in-the-cart",
+   "sub": "shloka",
+   "mood": "light",
+   "idea": "staring at what you want is meditation too, and it ends in anger",
+   "top": "You say you can’t meditate. And since Tuesday you’ve opened the page with those same shoes nine times.",
+   "verse": {
+    "by": "Bhagavad Gita",
+    "at": "2.62",
+    "lines": [
+     "ध्यायतो विषयान्पुंसः सङ्गस्तेषूपजायते।",
+     "सङ्गात्सञ्जायते कामः कामात्क्रोधोऽभिजायते॥"
+    ],
+    "roman": [
+     "dhyayato vishayan pumsah sangas teshupajayate",
+     "sangat sanjayate kamah kamat krodho ’bhijayate"
+    ],
+    "en": "Keep dwelling on a thing and you get attached to it. Out of the attachment comes wanting, and out of the wanting comes anger."
+   },
+   "turn": [
+    "Look at the first word, dhyayatah. It has the same root as dhyan, the word we use for sitting with your eyes closed. Here it’s for somebody who keeps going back in his mind to a thing he likes.",
+    "Then the verse counts the steps. You keep looking, so you get attached. Now you want them. And the step after wanting is anger, which is you on Friday, when your size is sold out and your brother has only asked where the charger is."
+   ],
+   "line": "Friday’s temper began on Tuesday, with one more look.",
+   "do": "Find the one page you keep going back to, and close it before dinner.",
+   "more": [
+    "The next verse goes on down the stairs. From anger the judgement clouds, and then you forget what you knew, and by the end the person is ruined. It’s a long way to fall from a pair of shoes, but you’ve probably said something on a Friday that you’d never have said on the Tuesday.",
+    "The shoes don’t get blamed anywhere in this. What starts it is the going back, again and again, and that’s the one step that is still small. Nobody can order himself to stop being angry. You can close a page.",
+    "It needn’t be shoes. It works the same way with a flat you can’t afford, or somebody’s wedding photos, or a job that went to the other fellow. And if you do buy the shoes, buy them. The verse is about the nine visits."
+   ],
+   "s": [
+    [
+     "Bhagavad Gita 2.62, Swami Mukundananda",
+     "https://www.holy-bhagavad-gita.org/chapter/2/verse/62"
+    ],
+    [
+     "Enjoy Learning Sanskrit",
+     "https://enjoylearningsanskrit.com/scriptures/bhagavad-gita/chapter-2/verse-62"
+    ],
+    [
+     "Wisdom Library",
+     "https://www.wisdomlib.org/hinduism/book/shrimad-bhagavad-gita/d/doc419800.html"
+    ],
+    [
+     "Bhagavad Gita 2.63, Swami Mukundananda",
+     "https://www.holy-bhagavad-gita.org/chapter/2/verse/63"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "While contemplating on the objects of the senses, one develops attachment to them."
+    ],
+    [
+     1,
+     "Attachment leads to desire, and from desire arises anger."
+    ],
+    [
+     2,
+     "Refers to a person who is thinking deeply or meditating on something."
+    ],
+    [
+     3,
+     "By continuously meditating on the objects of the senses, a person develops attachment to them."
+    ],
+    [
+     4,
+     "Anger leads to clouding of judgment, which results in bewilderment of memory."
+    ]
+   ],
+   "scene": {
+    "how": "opens",
+    "a": "shoe",
+    "b": "flame",
+    "light": "lamp",
+    "light2": "ember",
+    "place": "table"
+   }
+  },
+  {
+   "key": "nachiketa-first-wish",
+   "sub": "shastra",
+   "mood": "warm",
+   "idea": "Nachiketa’s first wish from Death was that his father stop being angry",
+   "work": "Katha Upanishad",
+   "at": "1.1.10",
+   "top": "The shouting was on Sunday. Since then you and your father have let the TV do all the talking.",
+   "turn": [
+    "In the Katha Upanishad a boy called Nachiketa keeps asking his father the same question, until his father loses patience and says, I’ll give you to Death. So the boy goes. Death isn’t at home, and he waits at the house for three nights without eating.",
+    "When Death gets back he’s sorry about his guest, and he offers him three wishes to make up for it. You’d think the first would be to stay alive. The boy asks that his father shouldn’t be worried, or angry with him any more."
+   ],
+   "line": "Three wishes from Death himself, and the first one went to Papa.",
+   "do": "Sit down tonight next to the one you’ve been avoiding at home, and ask what they’re watching.",
+   "more": [
+    "It’s the third wish that everybody quotes, because that’s where he asks what happens after we die. Death tries to buy him off with elephants, horses, gold and a long life, and the boy won’t take any of it. But he had seen to things at home first.",
+    "The quarrel was the usual kind. His father was giving away everything he owned, to earn a place in heaven, and the boy saw that the cows were past giving milk. So he asked, and who will you give me to? He asked it once too often.",
+    "Look at what Death promises him. Your father will know you, he says, and be to you as he was before. And he’ll sleep in peace at night. The boy hadn’t said a word about his father’s sleep. It’s Death who brings that up.",
+    "This is for the ordinary sulk between two people who’d both like it to end. If you’re afraid of someone at home, that’s different, and you don’t owe them the first word."
+   ],
+   "s": [
+    [
+     "Katha Upanishad, tr. Max Müller, 1884",
+     "https://sacred-texts.com/hin/sbe15/sbe15010.htm"
+    ],
+    [
+     "Katha Upanishad, tr. Swami Paramananda, 1919",
+     "https://hinduwebsite.com/sacredscripts/hinduism/parama/katha.asp"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "I shall give thee unto Death."
+    ],
+    [
+     1,
+     "hast dwelt in my house three nights without eating"
+    ],
+    [
+     1,
+     "as the first of the three boons I choose that Gautama, my father, be pacified, kind, and free from anger"
+    ],
+    [
+     2,
+     "May he lose all anger (towards me) and be pacified in heart."
+    ],
+    [
+     2,
+     "He will sleep in peace at night."
+    ],
+    [
+     2,
+     "irritated by his persistence, he at last impatiently made answer"
+    ]
+   ],
+   "scene": {
+    "how": "shadow",
+    "a": "tv",
+    "b": "parent-child",
+    "light": "ice",
+    "light2": "dawn",
+    "place": "room"
+   }
+  },
+  {
+   "key": "scared-before-the-operation",
+   "sub": "man",
+   "mood": "warm",
+   "idea": "soldiers who had been in battle said fear should be talked about beforehand",
+   "top": "“Tension kis baat ki?” he says, the night before his operation. Then he worries aloud for an hour about the parking.",
+   "turn": [
+    "In the war years an American professor put the question of fear to 300 men who had fought in Spain. Three out of four told him they’d been afraid the first time they went in.",
+    "New men, he found, were more afraid of being a coward than of being crippled. The ones who had been through it hardly minded who saw. And 84% of them said fear ought to be talked about openly, before the fighting starts."
+   ],
+   "line": "The men who’d been shot at would have told him to say it tonight.",
+   "do": "Ask one man today what he’s worried about, and tell him yours first.",
+   "more": [
+    "The professor was John Dollard, and each of his forms took about five hours to fill in. The men were Americans who had gone to Spain as volunteers. They wrote about pounding hearts, dry mouths and sinking stomachs, and a few had wet themselves.",
+    "They weren’t in favour of falling apart, though. Seven out of ten said you shouldn’t show it once the battle is on. So it’s a question of when. You say it the evening before, to someone who’s going in with you, and then you go in.",
+    "It’s one survey, of men who’d chosen to go and were looking back on it afterwards. A hospital isn’t a battlefield. But I don’t know of a better group to ask whether brave men get scared.",
+    "If the fear is there on ordinary days, or it wakes you up, or you’ve stopped doing things because of it, tell a doctor or a counsellor. They hear it from men every day."
+   ],
+   "s": [
+    [
+     "TIME, on John Dollard’s “Fear in Battle”",
+     "https://content.time.com/time/subscriber/article/0,33009,851900,00.html"
+    ],
+    [
+     "The Spanish Journal of Psychology",
+     "https://cambridge.org/core/journals/spanish-journal-of-psychology/article/yale-universitys-institute-of-human-relations-and-the-spanish-civil-war-dollard-and-millers-study-of-fear-and-courage-under-battle-conditions/4DAFFD0FA01BF05185C2AFBD74773CD8"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "Most (84%) thought fear should be openly discussed before battle."
+    ],
+    [
+     1,
+     "Three-quarters of the veterans reported that they were afraid in first action"
+    ],
+    [
+     1,
+     "Untried soldiers were more afraid of “being a coward” (36%) than of being crippled and disfigured (25%)."
+    ],
+    [
+     1,
+     "But seven out of ten veterans believed signs of fear should be suppressed in battle."
+    ],
+    [
+     2,
+     "Dollard devised a questionnaire to which 300 former Lincoln brigaders responded."
+    ]
+   ],
+   "scene": {
+    "how": "inside",
+    "a": "person-sit",
+    "b": "heart",
+    "light": "steel",
+    "light2": "ember",
+    "place": "hall"
+   }
+  },
+  {
+   "key": "whitman-dog-in-the-lane",
+   "sub": "poem",
+   "mood": "light",
+   "idea": "Whitman put respectable and unhappy side by side and envied the animals",
+   "top": "There’s a dog asleep in the middle of the lane. A car has been hooting at him for a while now, and he has moved one ear.",
+   "verse": {
+    "by": "Walt Whitman",
+    "years": "1819–1892",
+    "year": 1892,
+    "lines": [
+     "Not one is dissatisfied, not one is demented with the mania of owning things,",
+     "Not one kneels to another, nor to his kind that lived thousands of years ago,",
+     "Not one is respectable or unhappy over the whole earth."
+    ],
+    "en": "He is looking at the animals, and he sees none of them discontented, bowing to anyone, respectable or unhappy."
+   },
+   "turn": [
+    "He’s been looking at animals, long and long, he says, and he thinks he could go and live with them. Then read the last line again. Respectable or unhappy. He has put the two words together as if one came free with the other.",
+    "They weren’t together at first. When the poem came out in 1855 the animals weren’t respectable or industrious, and twelve years later they still weren’t. Some time after that he took out industrious and wrote unhappy."
+   ],
+   "line": "That dog has never once asked what the lane thinks of him.",
+   "more": [
+    "He never did leave the poem alone. In the first printing he would live with the animals “awhile”, and he looked at them “sometimes half the day long”. By the last one he looks at them long and long, and nobody is counting the hours.",
+    "I couldn’t find him saying why he changed the word. But try the two lines aloud. With industrious in it, it’s a joke about hard work. With unhappy in it, it’s about everybody you know who is keeping up a good face.",
+    "Notice that he only thinks he could. A few lines later he’s up on a stallion and racing about, and then he gets off and sends it on its way, and goes back to being a person. It isn’t all peace on their side, either. Ask any street dog about Diwali night."
+   ],
+   "s": [
+    [
+     "Representative Poetry Online, University of Toronto",
+     "https://rpo.library.utoronto.ca/poems/song-myself"
+    ],
+    [
+     "The Walt Whitman Archive, 1855 edition",
+     "https://whitmanarchive.org/published-writings/leaves-of-grass/1855-variorum/main.html"
+    ],
+    [
+     "The Walt Whitman Archive, 1867 edition",
+     "https://whitmanarchive.org/published/LG/1867/whole.html"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "Not one is respectable or unhappy over the whole earth."
+    ],
+    [
+     1,
+     "I stand and look at them long and long."
+    ],
+    [
+     2,
+     "Not one is respectable or industrious over the whole earth."
+    ],
+    [
+     2,
+     "I stand and look at them sometimes half the day long."
+    ],
+    [
+     3,
+     "Not one is respectable or industrious over the whole earth."
+    ]
+   ],
+   "scene": {
+    "how": "over",
+    "a": "dog",
+    "b": "person-suit",
+    "light": "dusk",
+    "light2": "steel",
+    "place": "street"
+   }
+  },
+  {
+   "key": "crusoe-takes-the-money",
+   "sub": "book",
+   "mood": "light",
+   "idea": "Robinson Crusoe calls the money useless and carries it home anyway",
+   "who": "Daniel Defoe",
+   "work": "Robinson Crusoe",
+   "shelf": "novel",
+   "top": "In a drawer at home there are some foreign coins, two dead phones, and a charger that fits neither of them.",
+   "turn": [
+    "Robinson Crusoe is alone on his island when he finds about thirty-six pounds in a locker on the wrecked ship. He smiles at it. What are you good for, he asks it, out loud. One of these knives is worth the whole heap. Stay where you are, and go to the bottom.",
+    "Then he thinks about it a bit more, and he wraps it up in canvas and takes it along. The wind has got up by now, and it’s a hard swim back, partly because of the weight he’s carrying."
+   ],
+   "line": "Your drawer has heard that speech too.",
+   "more": [
+    "Defoe doesn’t explain him. He gives it half a sentence: “However, upon second thoughts I took it away.” It’s three hundred years old, and it’s exactly how a carton of old wires gets through its fourth house move.",
+    "The money does him no good at all. Later in the book it’s lying in his cave going mouldy with the damp, and he says he’d give a handful of it for a gross of tobacco pipes. He’d been right about the knives, though.",
+    "To be fair to him, he may have been thinking that a ship would come one day. He doesn’t say so when he takes it. We’re the same. We say “kabhi kaam aayega”, and we shut the drawer."
+   ],
+   "s": [
+    [
+     "Robinson Crusoe, Project Gutenberg",
+     "https://gutenberg.org/cache/epub/521/pg521-images.html"
+    ],
+    [
+     "Robinson Crusoe, Stanford reading",
+     "https://web.stanford.edu/class/history34q/readings/crusoe/robin4.html"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "about thirty-six pounds value in money"
+    ],
+    [
+     1,
+     "what art thou good for?"
+    ],
+    [
+     1,
+     "one of those knives is worth all this heap"
+    ],
+    [
+     1,
+     "e’en remain where thou art, and go to the bottom"
+    ],
+    [
+     1,
+     "However, upon second thoughts I took it away; and wrapping all this in a piece of canvas"
+    ],
+    [
+     1,
+     "partly with the weight of the things I had about me"
+    ],
+    [
+     2,
+     "there it lay in a Drawer, and grew mouldy with the Damp of the Cave"
+    ],
+    [
+     2,
+     "I would have given a Handful of it for a Gross of Tobacco-Pipes"
+    ]
+   ],
+   "scene": {
+    "how": "behind",
+    "a": "coins",
+    "b": "palm",
+    "light": "copper",
+    "light2": "sea",
+    "place": "water"
+   }
+  },
+  {
+   "key": "well-behaved-women-mug",
+   "sub": "saying",
+   "mood": "warm",
+   "idea": "“Well-behaved women seldom make history” was written in defence of the well-behaved ones",
+   "who": "Laurel Thatcher Ulrich",
+   "work": "“Vertuous Women Found”, American Quarterly, 1976",
+   "top": "“Well-behaved women seldom make history.” It’s on the mug, the tote bag, and at least one friend’s bio.",
+   "turn": [
+    "A historian called Laurel Thatcher Ulrich wrote it in 1976. She’d been reading old funeral sermons about pious women in New England. They had never preached or voted. They had behaved.",
+    "She wasn’t telling anyone to be bad. She was looking for these women, and she could hardly find them, because nobody had thought them worth writing down. They never asked to be remembered on earth, she says, and they haven’t been."
+   ],
+   "line": "Ask your nani what she was like at twenty. It isn’t written down anywhere.",
+   "more": [
+    "For years it stayed where she’d put it, at the start of a paper that only other historians would read. Then a journalist, Kay Mills, used it at the front of her own book on American women, and from there it got out on to T-shirts.",
+    "Ulrich found it funny, and then she used it. She gave the title to a book of her own, and that one does have the rebels in it, Rosa Parks and Harriet Tubman among them. So nobody is wrong to like the mug. It’s only that the mug is cheering for the other team.",
+    "She went on looking for the quiet ones as well. Her best-known book is built on a midwife’s diary from Maine, about ordinary days, more than two hundred years ago. It won a Pulitzer. All the midwife had done was write things down.",
+    {
+     "q": "Didn’t Marilyn Monroe say it?",
+     "a": "One book in 2002 said she did, a good quarter of a century after Ulrich had printed it. There’s nothing behind it."
+    }
+   ],
+   "s": [
+    [
+     "Quote Investigator",
+     "https://quoteinvestigator.com/2012/11/03/well-behaved-women/"
+    ],
+    [
+     "History News Network",
+     "https://hnn.us/article/42467"
+    ],
+    [
+     "Wikipedia, Laurel Thatcher Ulrich",
+     "https://en.wikipedia.org/wiki/Laurel_Thatcher_Ulrich"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "never asked to be remembered on earth"
+    ],
+    [
+     1,
+     "And they haven’t been."
+    ],
+    [
+     1,
+     "They never preached or sat in a deacon’s bench. Nor did they vote or attend Harvard."
+    ],
+    [
+     2,
+     "mined Puritan funeral sermons for evidence about women whose lives had otherwise gone unrecorded"
+    ],
+    [
+     2,
+     "journalist Kay Mills used it as an epigraph in her survey of American women’s history"
+    ],
+    [
+     3,
+     "In a 1976 article on Puritan funeral services"
+    ],
+    [
+     3,
+     "well-behaved women were not studied by historians"
+    ],
+    [
+     3,
+     "is obviously limited in terms of time (1785–1812) and place (rural Maine)"
+    ]
+   ],
+   "scene": {
+    "how": "opens",
+    "a": "cup",
+    "b": "person-old",
+    "light": "rose",
+    "light2": "lamp",
+    "place": "table"
+   }
   }
  ]
 }

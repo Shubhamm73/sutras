@@ -47,9 +47,9 @@ One JSON file: UTF-8, plain text only, curly quotes “ ” ’, no HTML, no * o
  "en": "The day of death is fixed. Then why does sleep not come all night?"}
 ```
 For a shloka: {"by": "Bhagavad Gita", "at": "6.35", "lines", "roman", "en"} and no years; `en` is our own plain words.
-Readers see top, the verse, turn, line, do. Hindi and Urdu lines are in Devanagari with `roman` beside them. English poems have `lines` only. `year` is when the lines were first published, or the poet's last year, and must be before 1929. A translated verse has `tr`: "Edward FitzGerald, 1859" (also before 1929) or "Sutras" for our own.
+Readers see top, the verse, turn, line, do. Hindi and Urdu lines are in Devanagari with `roman` beside them. English poems have `lines` and `en`, no `roman`. `year` is when the lines were first published, or the poet's last year, and must be before 1929. A translated verse has `tr`: "Edward FitzGerald, 1859" (also before 1929) or "Sutras" for our own.
 Find the lines on two different sites under this name and follow the better page letter by letter. For a poet marked NO LINES, write lines of our own on their idea, set `own`: true, and say in more that the lines are ours.
-In `say`, the verse is spoken word for word.
+In `say`, a Hindi, Urdu or Sanskrit verse is spoken word for word. Of an English poem, speak at least the line the post rests on.
 
 ## A photo
 Look on Wikimedia Commons for the thing itself (the person, the ground, the street), never a stand-in.
