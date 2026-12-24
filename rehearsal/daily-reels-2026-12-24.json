@@ -1,0 +1,1267 @@
+{
+ "fmt": 3,
+ "date": "2026-12-24",
+ "updated": "2026-12-24T07:40:00+05:30",
+ "posts": [
+  {
+   "key": "liked-more-than-you-think",
+   "sub": "people",
+   "idea": "after a first talk people like you more than you guess",
+   "mood": "light",
+   "top": "On the auto home from the party, you go back over everything you said.",
+   "turn": [
+    "That joke. Why did you have to tell that joke?",
+    "Meanwhile the person you told it to is also on the way home, thinking you were rather nice. Psychologists have sat people down to talk for five minutes and then asked each of them how much they’d liked the other, and how much they thought they’d been liked. The second guess kept coming out too low, and it was too low on both sides."
+   ],
+   "line": "Two people went home worried that night, and both of them had been liked.",
+   "more": [
+    "It isn’t only parties. They tried it with students, with people at workshops and with first-year students at Yale who’d been put in the same rooms. Those room-mates went on guessing too low from September almost until the end of the year.",
+    "The first group was small, just 34 students. But the same thing turned up five times over, with short talks and long ones, and with men as much as women.",
+    "One reason is that you’re marking your own performance, and you know how you’d meant to say it. They don’t. All they got was the joke.",
+    "So the next time you’re lying there at midnight, editing, remember that the other person may be doing the same. You could just send a line: it was good to meet you."
+   ],
+   "say": [
+    "Party से लौटते हुए, you go back over everything you said.",
+    "वो joke क्यों सुनाया? पर सामने वाला भी घर जा रहा है, thinking you were nice. Two people went home worried, और दोनों पसंद किए गए थे।"
+   ],
+   "s": [
+    [
+     "Yale News",
+     "https://news.yale.edu/2018/09/04/first-meeting-people-you-more-you-think"
+    ],
+    [
+     "BPS Research Digest",
+     "https://www.bps.org.uk/research-digest/liking-gap"
+    ]
+   ],
+   "proof": [
+    [
+     2,
+     "The researchers found that the participants significantly under-estimated how much their partner liked them."
+    ],
+    [
+     2,
+     "they under-estimated how much their suite-mates liked them at all of the time-points except for the final one."
+    ],
+    [
+     1,
+     "five separate studies"
+    ]
+   ],
+   "scene": {
+    "how": "over",
+    "a": "person-walk",
+    "b": "flower",
+    "light": "moon",
+    "light2": "rose",
+    "place": "street"
+   }
+  },
+  {
+   "key": "small-upi-buzz-stops",
+   "sub": "news",
+   "idea": "banks may stop texting you about payments of ₹500 or less",
+   "mood": "calm",
+   "top": "You pay for a chai, and before the glass reaches you the phone buzzes to say the money’s gone.",
+   "turn": [
+    "From 1 January a lot of that buzzing stops. Under the Reserve Bank’s new rules your bank must text you only when more than ₹500 moves. Below that it can choose, and HDFC and ICICI have already chosen to stop.",
+    "There’s a reason it’s happening now. Banks used to recover the price of those texts from you, about ₹15 a quarter. They’ve been told they can’t any more, so they’re cutting down."
+   ],
+   "line": "Nobody had asked who was paying for the buzz. It was you.",
+   "more": [
+    "The money part comes from Business Standard, which reports that banks are looking to bring down what they spend on messages. The Reserve Bank’s own rule only says what must be sent.",
+    "It isn’t the same everywhere. ICICI starts on 7 January, and Canara Bank will still text you when more than ₹200 goes out. Emails must go on for every amount, but only if the bank has your address.",
+    "The small ones matter more than they look. Mastercard says a thief with a stolen card often tries a tiny payment first, to see if the card still works, because nobody bothers about a few rupees.",
+    "So give it two minutes today. Open your bank’s app, see that your email is right, and turn on its own alerts if it has them."
+   ],
+   "say": [
+    "चाय के पैसे दिए, and the phone buzzes before the glass comes.",
+    "एक January से छोटी payments पर ये buzz कम हो जाएगी। बैंक पहले उसका पैसा आपसे लेता था, अब नहीं ले सकता। Nobody asked who was paying for the buzz. It was you."
+   ],
+   "s": [
+    [
+     "Outlook Money",
+     "https://www.outlookmoney.com/banking/bank-sms-alerts-to-change-from-january-2027-what-customers-need-to-know"
+    ],
+    [
+     "Business Standard",
+     "https://www.business-standard.com/finance/news/banks-stop-sms-alerts-transactions-500-or-less-january-2027-rbi-notice-126120900222_1.html"
+    ],
+    [
+     "Mastercard",
+     "https://www.mastercard.com/us/en/news-and-trends/stories/2024/testing-1-2-3-cents-why-you-shouldn-t-shrug-off-those-tiny-charges.html"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "Under the new rules, banks must send SMS alerts for electronic banking transactions above Rs 500."
+    ],
+    [
+     1,
+     "For payments of Rs 500 or less, each lender can decide whether to send a text message."
+    ],
+    [
+     2,
+     "Before the directive, banks recovered these expenses from customers by charging around ₹15-18 per quarter."
+    ],
+    [
+     2,
+     "looking to reduce their messaging expenses"
+    ],
+    [
+     3,
+     "These small transactions are a precursor to larger fraud."
+    ]
+   ],
+   "scene": {
+    "how": "opens",
+    "a": "phone",
+    "b": "receipt",
+    "light": "steel",
+    "light2": "gold"
+   }
+  },
+  {
+   "key": "dishwater-fingers",
+   "sub": "science",
+   "idea": "wet fingertips wrinkle because nerves tell them to",
+   "mood": "light",
+   "top": "Ten minutes of washing dishes, and your fingertips look ninety years old.",
+   "turn": [
+    "Most of us think the water gets into the skin and puffs it up. But it’s been known since the 1930s that a finger with a damaged nerve goes into the same water and comes out smooth.",
+    "So it’s your own body doing it. The nerves tell the little blood vessels under the skin to tighten, and the skin folds. It seems to be for grip: in one test, people picked up wet marbles faster once their fingers had wrinkled."
+   ],
+   "line": "It started raining, and your hands changed their tyres.",
+   "more": [
+    "The test was at Newcastle University. People soaked their hands in warm water for half an hour and then moved marbles about. With wet marbles, wrinkled fingers were 12% faster. With dry ones they made no difference.",
+    "Hold the tyre part lightly, though. A year later another team tried something like it, and found the wrinkles didn’t help at all. The nerves are settled. What it’s all for isn’t.",
+    {
+     "q": "Then why aren’t they wrinkled all the time?",
+     "a": "Nobody’s sure. The researchers wondered if folded skin feels less, or catches on things and tears more easily."
+    },
+    "The same nerves run your heartbeat and your breathing without asking you. This is one of the few times you can sit and watch them at work."
+   ],
+   "say": [
+    "दस मिनट बर्तन धोए, and your fingertips look ninety years old.",
+    "पानी अंदर नहीं घुसा। Your own nerves are doing it, शायद पकड़ के लिए। It started raining, और आपके हाथों ने अपने tyres बदल लिए।"
+   ],
+   "s": [
+    [
+     "Nature News",
+     "https://www.nature.com/articles/nature.2013.12175"
+    ],
+    [
+     "Newcastle University",
+     "https://www.ncl.ac.uk/press/articles/archive/2013/01/getagrip-whywegetwrinklyfingersandtoes.html"
+    ],
+    [
+     "PubMed",
+     "https://pubmed.ncbi.nlm.nih.gov/24416318/"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "researchers have known since the 1930s that the effect does not occur when there is nerve damage in the fingers."
+    ],
+    [
+     1,
+     "the distinctive wrinkling is caused by blood vessels constricting below the skin."
+    ],
+    [
+     2,
+     "They were 12% faster with the wet marbles if their fingers were wrinkled."
+    ],
+    [
+     3,
+     "skin wrinkling did not improve dexterity in handling wet objects"
+    ]
+   ],
+   "scene": {
+    "how": "opens",
+    "a": "hand",
+    "b": "neuron",
+    "light": "ice",
+    "light2": "copper"
+   },
+   "side": "nature"
+  },
+  {
+   "key": "axar-stuck-to-it",
+   "sub": "cricket",
+   "idea": "Axar Patel’s four wickets came from repeating one length",
+   "mood": "warm",
+   "top": "On Tuesday in Rajkot, Abhishek Sharma hit his first four balls for six. That’s the clip everybody sent you.",
+   "turn": [
+    "The man of the match was Axar Patel, and nobody’s going to forward what he did. He found one good length and kept bowling it. “I identified that length and stuck to it,” he said afterwards.",
+    "It got him four wickets for 26, and two of those came in a single over. He has played 346 T20 matches in his life. This was only the second time he’d taken four in one."
+   ],
+   "line": "Most of a good career is the other 344 evenings.",
+   "more": [
+    "He first bowled a T20 for India in July 2015. It took him eleven years to have a night like this in that shirt.",
+    "The pitch helped him, and he says so. The ball was skidding and the bounce wasn’t even, so a batter who was guessing had a bad time. When the ball got older he slowed down and went a little wider.",
+    "None of it takes anything away from Abhishek. He made 48, and India got the 169 they needed with 21 balls to spare. We’ll all remember that part.",
+    "But if you’ve been doing the same decent thing for years and nobody’s made a clip of it, you know which of the two you’d have to be friends with."
+   ],
+   "say": [
+    "Abhishek Sharma के चार sixes, that’s the clip everybody sent you.",
+    "पर man of the match थे Axar Patel। He found one good length, और वही डालते रहे। तीन सौ छियालीस matches, and only twice four wickets. Most of a career is the other evenings."
+   ],
+   "s": [
+    [
+     "ESPNcricinfo",
+     "https://africa.espn.com/cricket/series/24286/report/1529238/india-vs-sri-lanka-1st-t20i-24286"
+    ],
+    [
+     "Sangri Today",
+     "https://www.sangritoday.com/sports/axar-patel-reveals-how-he-took-4-wickets-on-the-same-pitch-where-abhishek-vaibhav-smashed-sri-lanka"
+    ],
+    [
+     "Wikipedia",
+     "https://en.wikipedia.org/wiki/Axar_Patel"
+    ],
+    [
+     "UNI",
+     "https://www.uniindia.com/sports/sports-first-t20i-india-beat-sri-lanka/286468"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "Axar picked up 4-0-26-4, his first four-wicket haul in T20Is and only his second in 346 T20s"
+    ],
+    [
+     1,
+     "started his innings with four sixes off four balls"
+    ],
+    [
+     2,
+     "I identified that length and stuck to it"
+    ],
+    [
+     1,
+     "began his day picking up two wickets in an over"
+    ],
+    [
+     3,
+     "made his Twenty20 International debut for India against Zimbabwe on 17 July 2015"
+    ]
+   ],
+   "scene": {
+    "b": "cricket-ball",
+    "light2": "brick"
+   },
+   "ph": {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Axar.Patel.jpg/960px-Axar.Patel.jpg",
+    "w": 960,
+    "h": 780,
+    "by": "Anand Anil",
+    "lic": "CC BY-SA 4.0",
+    "pg": "https://commons.wikimedia.org/wiki/File:Axar.Patel.jpg",
+    "alt": "Axar Patel in a blue India cap and shirt, sitting among people and looking to one side, in 2017"
+   }
+  },
+  {
+   "key": "tatkal-queue",
+   "sub": "power",
+   "idea": "bots crowd the railway ticket site at Tatkal time",
+   "mood": "light",
+   "top": "It’s two minutes to ten. The train’s chosen, the names are saved, and your thumb is over the Tatkal button.",
+   "turn": [
+    "Then the clock turns, the wheel spins, and by the time it stops there’s only a waiting list. You think of all the other families who were quicker.",
+    "Some were. But the railways also counted who else was at the door. In June the ticket site got 19 billion requests, and about two in every three came from bots. Those are little programs that never blink, and they don’t need to get home for a wedding. The railways say they turned them away."
+   ],
+   "line": "Most of what was pushing at that window wasn’t a person at all.",
+   "more": [
+    "They can’t say every bot is caught. On average, they say, their system stops about 64% of the bad traffic. They’ve also shut more than 6.68 crore accounts since the start of 2024.",
+    "And they’ve said when it’s worst. It’s the first five minutes of Tatkal, when up to half of all the attempts to log in were bots. That was counted last year.",
+    "So now you need an account that’s checked against Aadhaar to book Tatkal online, and on some trains a code comes to your phone as well. It’s one more thing to type at the worst moment. But a bot has no phone in its pocket.",
+    "The part you can do is the boring part. Get the Aadhaar check done on a quiet day, not at two minutes to ten."
+   ],
+   "say": [
+    "दस बजने में दो मिनट, and your thumb is over the Tatkal button.",
+    "घड़ी पलटी, and there’s only a waiting list. June में site पर तीन में से दो requests bots की थीं। Most of what was pushing at that window इंसान था ही नहीं।"
+   ],
+   "s": [
+    [
+     "Press Information Bureau, July 2026",
+     "https://pib.gov.in/PressReleasePage.aspx?PRID=2287719"
+    ],
+    [
+     "Press Information Bureau, June 2025",
+     "https://pib.gov.in/PressReleasePage.aspx?PRID=2133796"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "Out of 19.12 billion requests, 12.61 billion were bots. (65.95%)"
+    ],
+    [
+     1,
+     "During the period 01.01.2024 to 30.06.2026, more than 6.68 crore user accounts were deactivated"
+    ],
+    [
+     1,
+     "which on an average is mitigated to the extent of 64%"
+    ],
+    [
+     2,
+     "Bot traffic accounts for up to 50% of overall login attempts during this period."
+    ],
+    [
+     1,
+     "The details of spurious attempts denied to access the e-ticketing system during the last six months"
+    ]
+   ],
+   "scene": {
+    "how": "counts",
+    "a": "person-phone",
+    "n": 1,
+    "of": 3,
+    "light": "steel",
+    "place": "city"
+   }
+  },
+  {
+   "key": "its-just-gas",
+   "sub": "people",
+   "idea": "married men reach hospital sooner with chest pain, married women don’t",
+   "mood": "calm",
+   "top": "“It’s just gas,” he says, with one hand on his chest, and he asks for the ajwain.",
+   "turn": [
+    "She’s already looking for the car keys.",
+    "In Ontario, doctors went back over the records of 4,403 people who’d had a heart attack. Men with a wife or a partner had got to hospital sooner than men who were single, divorced or widowed. Then they looked at the women. Being married hadn’t brought them in any sooner at all."
+   ],
+   "line": "There’s someone to tell him “chalo, abhi”. Who’s telling her?",
+   "more": [
+    "For the people whose first pain could be timed, being married was worth about half an hour. Dr Clare Atzema, one of the doctors who did the study, called that remarkable.",
+    "Why it works only one way is a guess, and the doctors say it’s a guess. They think women more often take on the job of looking after everyone, and that includes telling a grown man to get in the car.",
+    "It was one part of Canada, and it’s some years old. You can check it against your own house, though. Think of the last time your mother was unwell. Who found out, and how many days later?",
+    "Pain in the chest isn’t something to settle over the phone or with ajwain. Whoever says it, him or her, go and get it looked at."
+   ],
+   "say": [
+    "“अरे, gas है बस,” he says, with one hand on his chest.",
+    "Canada में doctors ने देखा, married men got to hospital sooner. Married women नहीं। उसको “चलो, अभी” बोलने वाला कोई है। Who’s telling her?"
+   ],
+   "s": [
+    [
+     "EurekAlert (CMAJ)",
+     "https://www.eurekalert.org/news-releases/706316"
+    ],
+    [
+     "CMAJ",
+     "https://www.cmaj.ca/content/183/13/1482"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "Researchers looked at data on 4403 patients in Ontario, Canada, who had heart attacks"
+    ],
+    [
+     1,
+     "Men who are married or in common-law relationships seek medical care sooner for heart attacks"
+    ],
+    [
+     1,
+     "women who were married or in common-law relationships did not see the same benefit"
+    ],
+    [
+     2,
+     "among women the effect of marital status was not significant"
+    ]
+   ],
+   "scene": {
+    "how": "shadow",
+    "a": "person-sit",
+    "b": "heart",
+    "light": "lamp",
+    "light2": "red",
+    "place": "room"
+   }
+  },
+  {
+   "key": "ask-me-first",
+   "sub": "ai",
+   "idea": "tell an AI to ask you questions before it answers",
+   "mood": "light",
+   "top": "You ask an AI to plan a trip for your parents, and it gives you five lovely days with a great many stairs.",
+   "turn": [
+    "You never told it about your mother’s knees. The odd thing is that it may have noticed something was missing. Two researchers tested this in May: ask an AI whether a question is unclear, and it can often tell you. Just ask it the question, and it goes ahead and answers.",
+    "So make asking its job. Type this before anything else: “Don’t plan yet. Ask me five questions first, one at a time.”"
+   ],
+   "line": "By the third question, it’ll get to the knees.",
+   "more": [
+    "Jinyan Su and Claire Cardie, who ran the test, found something else that’s useful to know. When they gave the AI extra pages to read, it became even less likely to stop and ask. More to go on made it surer of itself.",
+    "The line works for nearly anything that depends on you: a letter to the school, a menu for twelve guests, a speech for your sister’s wedding, a budget.",
+    "“One at a time” matters. If you leave it out you’ll get a form with fifteen blanks, and you’ll fill in two and give up.",
+    "When it has finished asking, add one more line: “Now tell me what you’re still guessing about.” That’s where the stairs usually are."
+   ],
+   "say": [
+    "AI ने मम्मी-पापा की trip plan की, and it’s five days of stairs.",
+    "घुटनों की बात आपने बताई नहीं, and it didn’t ask. तो पहले ये लिखो: ask me five questions first, एक-एक करके। By the third, it’ll get to the knees."
+   ],
+   "s": [
+    [
+     "arXiv",
+     "https://arxiv.org/abs/2605.25284"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "models often identify ambiguity when explicitly asked to judge it"
+    ],
+    [
+     1,
+     "they overwhelmingly default to direct answers"
+    ],
+    [
+     1,
+     "making models even less likely to ask clarifying questions"
+    ]
+   ],
+   "scene": {
+    "how": "opens",
+    "a": "suitcase",
+    "b": "stairs",
+    "light": "gold",
+    "light2": "rain"
+   }
+  },
+  {
+   "key": "ukraine-one-minute-past",
+   "sub": "news",
+   "idea": "strikes went on until the Christmas ceasefire in Ukraine",
+   "mood": "grim",
+   "top": "The Christmas ceasefire in Ukraine was due to begin at one minute past eleven on Wednesday night.",
+   "turn": [
+    "So people there had a time to wait for. But the strikes went on through the day before it, and they killed at least 19 people. In Kyiv they left more than 330,000 without power, when it was close to freezing outside.",
+    "It’s meant to hold for 48 hours."
+   ],
+   "line": "They knew the time, and they were nearly there.",
+   "more": [
+    "This is the first of three. The others are planned for New Year and for the days around 7 January, when Russia keeps Christmas. The United States brokered them, and Russia’s defence ministry confirmed the plan on 14 December.",
+    "President Zelensky said the strikes showed a desire to destroy lives. He also said Ukraine would respond if the ceasefire was broken.",
+    "Kyiv and Zaporizhzhia were among the places hit hardest. In Kyiv the water and the heating failed in places too, along with the power.",
+    "The next one is due to start on the night of 30 December, for two days again."
+   ],
+   "say": [
+    "Ukraine में ceasefire was due at one minute past eleven, Wednesday रात।",
+    "लोगों के पास इंतज़ार करने को एक वक़्त था। But the strikes went on, और कम से कम उन्नीस लोग मारे गए। They knew the time, and they were nearly there."
+   ],
+   "s": [
+    [
+     "Euronews",
+     "https://www.euronews.com/2026/12/23/canada-summons-russian-ambassador-after-kyiv-strike-damages-diplomatic-building"
+    ],
+    [
+     "The Kyiv Independent",
+     "https://kyivindependent.com/christmas-ceasefire-to-begin-at-11-01-p-m-kyiv-time-as-russias-mass-attack-continues/"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "The latest wave of strikes across Ukraine has killed at least 19 people and injured dozens more."
+    ],
+    [
+     1,
+     "The strikes on the Ukrainian capital left more than 330,000 people without power"
+    ],
+    [
+     1,
+     "a US-brokered ceasefire was due to begin at 21:01 GMT on Wednesday"
+    ],
+    [
+     2,
+     "Russia's Defense Ministry confirmed the plan on Dec. 14."
+    ],
+    [
+     2,
+     "triggering power, water, and heating outages across Kyiv"
+    ],
+    [
+     2,
+     "on Dec. 23 and last for 48 hours"
+    ]
+   ],
+   "scene": {
+    "how": "still",
+    "light": "grey"
+   },
+   "after": "ukr-truces-set",
+   "new": "The first of the three agreed truces was due to start on Wednesday night, after a day of heavy strikes.",
+   "ph": {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Kyiv_during_the_blackout_caused_by_Russian_missile_attacks%2C_November_2022.jpg/960px-Kyiv_during_the_blackout_caused_by_Russian_missile_attacks%2C_November_2022.jpg",
+    "w": 960,
+    "h": 720,
+    "by": "Bektour",
+    "lic": "CC BY 4.0",
+    "pg": "https://commons.wikimedia.org/wiki/File:Kyiv_during_the_blackout_caused_by_Russian_missile_attacks,_November_2022.jpg",
+    "alt": "A dark street in Kyiv with no lights in the buildings and one person crossing, during a blackout in November 2022"
+   }
+  },
+  {
+   "key": "matchstick-half",
+   "sub": "science",
+   "idea": "a safety match keeps its phosphorus on the box",
+   "mood": "calm",
+   "top": "The matchbox got wet, so you try the dry matchstick on the wall. Nothing happens.",
+   "turn": [
+    "It never will. The dark strip on the side of the box is red phosphorus, and there’s none of it on the stick. When you strike, a few grains of the strip turn for a moment into white phosphorus, which catches fire, and that lights the head.",
+    "Early matches had the white kind right there in the head. But the people who made them breathed it for years, and they got a disease of the jaw that was so well known it had a name, phossy jaw."
+   ],
+   "line": "A matchstick is safe because somebody took half the fire out of it and put it on the box.",
+   "more": [
+    "There’s powdered glass in that dark strip too, for the friction. The head has the part that feeds a flame, usually {potassium chlorate|A salt that gives off oxygen when it gets hot, so things near it burn fast.}, and some glue to hold it on.",
+    "Even the wood has been thought about. It’s soaked in a chemical that stops it glowing after you blow it out, so it doesn’t set fire to the dustbin. A little paraffin helps the flame climb down the stick.",
+    "There are matches that will light on a wall. They don’t need the strip, because everything’s in the head again.",
+    "So look after the box. You can have forty good sticks in your hand and no way to light any of them."
+   ],
+   "say": [
+    "Matchbox गीली हो गई, so you try the stick on the wall. कुछ नहीं होता।",
+    "आधी आग डिब्बी पर है। पहले सब तीली में था, and the people who made them fell ill. So somebody took half the fire out, और डिब्बी पर रख दिया।"
+   ],
+   "s": [
+    [
+     "Compound Interest",
+     "https://www.compoundchem.com/2014/11/20/matches/"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "it’s located on the striking surface on the side of the box"
+    ],
+    [
+     1,
+     "a small amount of the red phosphorus on the striking surface is converted into white phosphorus"
+    ],
+    [
+     1,
+     "The long term exposure to white phosphorus of those making the matches led to ‘phossy jaw’"
+    ]
+   ],
+   "scene": {
+    "how": "behind",
+    "a": "match",
+    "b": "worker",
+    "light": "flame",
+    "light2": "paper"
+   },
+   "side": "made"
+  },
+  {
+   "key": "gandhi-first-case",
+   "sub": "thinkers",
+   "idea": "Gandhi went blank in his first court case",
+   "mood": "warm",
+   "top": "You practised it in the lift. Then the meeting began, everyone turned to you, and it was gone.",
+   "turn": [
+    "In Bombay, a young lawyer stood up in his first small case to question a witness. His head was reeling, and it felt as if the whole court was reeling with it. He couldn’t think of one question. So he sat down, gave up his fee of thirty rupees and hurried out, without even finding out who won.",
+    "He was so ashamed that he didn’t go into a court again until he reached South Africa. His name was Mohandas Gandhi."
+   ],
+   "line": "The man who couldn’t ask one question ended up questioning an empire.",
+   "more": [
+    "He tells it himself in his autobiography, and he doesn’t spare himself. His heart, he says, sank into his boots. Another lawyer was hired to finish the case for fifty-one rupees.",
+    "What’s lovely is what he says about it later. He was always shy, and he came to be glad of it. It had taught him to use fewer words, and to look at each one before he let it go.",
+    "“My hesitancy in speech, which was once an annoyance, is now a pleasure,” he wrote. He called his shyness a shield.",
+    "So if you went blank this week, you’re in fair company. Write down the one sentence you’d meant to say, and send it to them tonight."
+   ],
+   "say": [
+    "Lift में practice की थी। Then everyone turned to you, और सब ग़ायब।",
+    "Bombay में एक young lawyer से भी एक सवाल नहीं निकला। He gave up his fee and hurried out. वो Gandhi थे। He ended up questioning an empire."
+   ],
+   "s": [
+    [
+     "The Story of My Experiments with Truth, Part II, chapter 3",
+     "https://franpritchett.com/00litlinks/gandhi/part2/203chapter.html"
+    ],
+    [
+     "The Story of My Experiments with Truth, Part I, chapter 18",
+     "https://franpritchett.com/00litlinks/gandhi/part1/118chapter.html"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "My head was reeling, and I felt as though the whole court was doing likewise."
+    ],
+    [
+     1,
+     "I hastened from the Court, not knowing whether my client won or lost her case"
+    ],
+    [
+     1,
+     "I did not go to Court again until I went to South Africa."
+    ],
+    [
+     2,
+     "My hesitancy in speech, which was once an annoyance, is now a pleasure."
+    ]
+   ],
+   "scene": {
+    "how": "over",
+    "a": "gavel",
+    "b": "person-low",
+    "light": "steel",
+    "light2": "lamp",
+    "place": "hall"
+   },
+   "who": "Mahatma Gandhi",
+   "work": "The Story of My Experiments with Truth"
+  },
+  {
+   "key": "roti-sack-of-urea",
+   "sub": "power",
+   "idea": "a farmer’s sack of urea costs ten times what he pays",
+   "mood": "calm",
+   "top": "Before you ate the roti, the roti ate. Somebody had to feed the wheat.",
+   "turn": [
+    "A lot of that food is urea. The farmer pays around ₹300 for a sack of it. This October the finance minister said the same sack had been costing up to ₹3,000, and that the government was paying the rest.",
+    "Roughly half the urea we import comes through the Strait of Hormuz, a thin strip of sea beside Iran. When that closed this spring, the price at our ports kept climbing. On the sack in the village shop, it didn’t move at all."
+   ],
+   "line": "You paid for that roti twice, and the shop only told you about one.",
+   "more": [
+    "In May one estimate put a sack at about ₹3,600 when it reached an Indian port. The price printed on it, before tax, was ₹242, and it has been that since 2018.",
+    "You can see why nobody wants to touch it. One writer says a dearer sack in the sowing season is the kind of thing that loses governments. The money has to come from somewhere, though, and it comes from the budget, which is your tax and mine.",
+    "There’s another cost that’s slower. When urea is this cheap, fields get far too much of it. The government’s own economic survey this year asked for a higher price, with the money given straight to farmers, because the soil is in serious trouble.",
+    "None of that is on the packet of atta. But it’s in there."
+   ],
+   "say": [
+    "रोटी आपने खाई, but before that, गेहूँ ने भी कुछ खाया था।",
+    "Urea की बोरी farmer को तीन सौ की पड़ती है। It was costing up to three thousand, बाक़ी सरकार देती है। You paid for that roti twice, दुकान ने एक ही बार बताया।"
+   ],
+   "s": [
+    [
+     "Devdiscourse",
+     "https://www.devdiscourse.com/article/business/3985682-govt-absorbing-up-to-rs-2700-per-urea-bag-as-global-costs-rise-to-rs-3000-sitharaman"
+    ],
+    [
+     "Swarajya",
+     "https://swarajyamag.com/amp/story/commentary%2Fhow-india-beat-the-2026-fertiliser-crisis-and-what-it-will-cost-us"
+    ],
+    [
+     "Down To Earth",
+     "https://www.downtoearth.org.in/amp/story/agriculture/economic-survey-2026-raise-urea-price-provide-direct-transfers-to-farmers-to-curb-overuse"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "global costs have risen as high as Rs 3,000, keeping the price paid by farmers"
+    ],
+    [
+     1,
+     "keeping the price paid by farmers at around Rs 300"
+    ],
+    [
+     2,
+     "the Strait of Hormuz, which carries roughly half of India’s urea"
+    ],
+    [
+     3,
+     "remained unchanged at Rs 242 per 45 kg bag since 2018"
+    ],
+    [
+     3,
+     "a serious soil health crisis"
+    ]
+   ],
+   "scene": {
+    "how": "reaches",
+    "a": "empty-plate",
+    "b": "cargo-ship",
+    "light": "lamp",
+    "light2": "sea"
+   }
+  },
+  {
+   "key": "whitman-very-well",
+   "sub": "shayari",
+   "idea": "Whitman is not embarrassed at having changed his mind",
+   "mood": "calm",
+   "top": "“You’ve changed,” somebody says, and you can hear that it isn’t a compliment.",
+   "turn": [
+    "Most of us start explaining. Whitman doesn’t. Very well, he says, and then he adds in brackets that he’s large, and there’s a whole crowd in there.",
+    "It’s that “very well” that’s worth borrowing. He isn’t sorry for the old one, and he doesn’t hide the new one. He just makes room on the bench."
+   ],
+   "line": "You’re allowed to be more people than the one they got used to.",
+   "more": [
+    "The brackets are the best part. He could have shouted it. He says it on the side, the way you’d mention your shoe size.",
+    "It’s from the last pages of Song of Myself, in his book Leaves of Grass. He printed that book again and again for the rest of his life, and he kept changing it. So he took his own advice.",
+    "There’s an old meaning in the word, too. To contradict is to speak against. The people who teach this poem at the University of Iowa say you have to stay open enough to speak against the person you were.",
+    "Maybe you used to be the strict one, or the one who never cried, or the one who was going to be an engineer. That person can stay. They don’t have to do all the talking."
+   ],
+   "say": [
+    "“तुम बदल गए हो,” कोई कहता है, और सुनाई देता है कि ये तारीफ़ नहीं है।",
+    "Whitman लिखते हैं: Do I contradict myself? Very well then I contradict myself. यानी, अच्छा, तो बदल गया। वो न पुराने वाले पर शर्मिंदा हैं, न नए वाले को छुपाते हैं। एक आदमी के अंदर कई लोग रह सकते हैं।"
+   ],
+   "s": [
+    [
+     "WhitmanWeb, University of Iowa",
+     "https://whitmanweb.iwp.uiowa.edu/song-myself/languages/english/section-51"
+    ],
+    [
+     "Academy of American Poets",
+     "https://poets.org/poem/song-myself-51"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "Very well then I contradict myself,"
+    ],
+    [
+     2,
+     "(I am large, I contain multitudes.)"
+    ]
+   ],
+   "scene": {
+    "how": "inside",
+    "a": "person-stand",
+    "b": "crowd",
+    "light": "dusk",
+    "light2": "gold"
+   },
+   "verse": {
+    "by": "Walt Whitman",
+    "years": "1819–1892",
+    "year": 1892,
+    "lines": [
+     "Do I contradict myself?",
+     "Very well then I contradict myself,"
+    ],
+    "en": "So I don’t match what I said before. All right, then I don’t."
+   }
+  },
+  {
+   "key": "whatever-you-like-dowry",
+   "sub": "people",
+   "idea": "dowry is asked for by saying nothing is wanted",
+   "mood": "tense",
+   "top": "“We don’t want anything,” says the boy’s side. “What you give your daughter, that’s up to you.”",
+   "turn": [
+    "Everybody at the table can hear what that sentence weighs, and nobody says so.",
+    "It has been illegal to take dowry since 1961. But when World Bank economists went through about 40,000 weddings in Indian villages, going up to 2008, they found it had been paid in 95 out of every hundred. The groom’s family had spent about ₹5,000 on gifts, and the bride’s had spent about ₹32,000."
+   ],
+   "line": "The law can stop a man from asking. It was never written for the pause after “that’s up to you”.",
+   "more": [
+    "Those are averages, in the rupees of that time. For many families the gap came to several years of what the whole house earned.",
+    "The figures are for villages, and they stop in 2008. As a share of what families earn it had been falling slowly by then. It hadn’t gone.",
+    "What makes the sentence so clever is that nobody can be blamed for it. If you give little, you were free to. If you give a car, that was your happiness. The asking is done by the silence, and by what the neighbours will count.",
+    "You could try believing them, out loud and with a smile: “Then we’re so glad. We won’t give anything.” You’ll learn a lot in the next ten seconds."
+   ],
+   "say": [
+    "“हमें कुछ नहीं चाहिए,” लड़के वाले बोले। “आपकी मर्ज़ी।”",
+    "Everybody hears what that weighs. Dowry illegal है, and it was still paid in ninety-five weddings out of a hundred. क़ानून माँगने को रोक सकता है, not the pause after “आपकी मर्ज़ी”."
+   ],
+   "s": [
+    [
+     "World Bank Blogs",
+     "https://blogs.worldbank.org/developmenttalk/evolution-dowry-rural-india-1960-2008"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "dowry remains a widespread phenomenon despite being illegal since 1961"
+    ],
+    [
+     1,
+     "using data on roughly 40,000 marriages that took place during 1960-2008"
+    ],
+    [
+     1,
+     "dowry was paid in 95 percent of marriages during 1960-2008"
+    ],
+    [
+     1,
+     "a groom's family spends about Rs. 5,000 (in real terms) on gifts to the bride's family"
+    ],
+    [
+     1,
+     "gifts from the bride's family cost seven times more, that is, about Rs. 32,000"
+    ]
+   ],
+   "scene": {
+    "how": "under",
+    "a": "ring",
+    "b": "coins",
+    "light": "rose",
+    "light2": "brick",
+    "place": "room"
+   }
+  },
+  {
+   "key": "kasuri-methi-nagaur",
+   "sub": "news",
+   "idea": "Nagaur’s methi gets its own name after decades as Kasuri",
+   "mood": "light",
+   "top": "The dal’s nearly done, so you rub some Kasuri methi between your palms and let it fall in.",
+   "turn": [
+    "Kasuri means from Kasur, and Kasur has been in Pakistan since 1947. The leaf in your hand may never have been there. Farmers around Nagaur, in Rajasthan, dry about 30,000 tonnes of it a year, and for decades it went out under the other town’s name.",
+    "On Monday that changed. It was registered as Nagauri paan methi, a name that belongs to their district."
+   ],
+   "line": "It’s been in your dal all these years, on somebody else’s passport.",
+   "more": [
+    "The story goes that this kind of methi was first grown around Kasur, and that after Partition it settled in two new homes, Malerkotla in Punjab and Nagaur in Rajasthan. The leaf crossed over, and it kept the old town’s name.",
+    "It’s good business. Nagaur’s crop is worth about ₹450 crore a year, and a farmer can cut it every ten days or so. The local market committee had asked for the tag back in 2023.",
+    "A new name won’t pay anyone by itself. Bhagirath Choudhary, who started a farm-science centre, says the test is how much extra it brings to small farmers.",
+    "Turn your packet over tonight. See if it tells you where the leaf grew. Most of us have never looked."
+   ],
+   "say": [
+    "दाल बनने वाली है, so you rub some कसूरी मेथी between your palms.",
+    "Kasur is in Pakistan. पर ये पत्ती शायद Rajasthan की है, and on Monday it got its own name. इतने साल आपकी दाल में रही, on somebody else’s passport."
+   ],
+   "s": [
+    [
+     "Business Standard",
+     "https://www.business-standard.com/industry/agriculture/rajasthan-s-nagauri-methi-gets-gi-tag-strengthening-its-market-identity-126122101457_1.html"
+    ],
+    [
+     "Adda247 Current Affairs",
+     "https://currentaffairs.adda247.com/nagauri-paan-methi-gets-gi-tag-rajasthans-famous-spice-gains-recognition/"
+    ],
+    [
+     "Slurrp",
+     "https://slurrp.com/article/heres-how-the-much-loved-kasuri-methi-made-it-to-your-kitchen-1709807740262"
+    ],
+    [
+     "First India News",
+     "https://firstindianews.com/news/nagaur-nagori-paan-methi-gets-gi-tag-global-recognition-farmers-expect-better-prices-1797869783"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "around 30,000 tonnes of dried leaves"
+    ],
+    [
+     2,
+     "For years, the produce was sold under the generic term Kasuri Methi."
+    ],
+    [
+     3,
+     "Post the partition of India in 1947, this prized variety found its way to Malerkotla in Punjab and Nagaur in Rajasthan."
+    ],
+    [
+     1,
+     "the additional income it generates for smallholder farmers"
+    ]
+   ],
+   "scene": {
+    "b": "map-pin",
+    "light2": "sun"
+   },
+   "ph": {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Dried_leaves_of_Fenugreek-Kasuri_Methi.jpg/960px-Dried_leaves_of_Fenugreek-Kasuri_Methi.jpg",
+    "w": 960,
+    "h": 540,
+    "by": "Thamizhpparithi Maari",
+    "lic": "CC BY-SA 4.0",
+    "pg": "https://commons.wikimedia.org/wiki/File:Dried_leaves_of_Fenugreek-Kasuri_Methi.jpg",
+    "alt": "A heap of dried Kasuri methi leaves and thin stalks on a green banana leaf, photographed in 2015"
+   }
+  },
+  {
+   "key": "blair-walks-out",
+   "sub": "cricket",
+   "idea": "Bob Blair batted two days after his fiancée died at Tangiwai",
+   "mood": "calm",
+   "top": "Johannesburg, 26 December 1953. New Zealand’s ninth wicket fell, and the last man was supposed to be at the hotel.",
+   "turn": [
+    "Two nights before, on Christmas Eve, a train at home had gone into a river at Tangiwai. A hundred and fifty-one people died, and one of them was Nerissa Love, who was going to marry Bob Blair. Nobody expected him to play.",
+    "Then he came out of the tunnel with his bat. The whole ground stood up, and there wasn’t a sound. Bert Sutcliffe, with his own head in bandages, went to meet him and put an arm around his shoulder. They batted."
+   ],
+   "line": "The scorecard has the 33 runs they made. It hasn’t got the silence.",
+   "more": [
+    "Sutcliffe had been hit by a bouncer himself and gone off hurt, and then come back. When he reached Blair he said, “C’mon son, this is no place for you. Let’s swing the bat at the ball and get out of here.”",
+    "They did that. They took 25 off a single over, with three sixes from Sutcliffe and one from Blair. A reporter called Brittenden had seen Blair pass his glove across his eyes before he faced his first ball.",
+    "When it was over Sutcliffe stood aside at the gate so that Blair could go in first. They went into the tunnel with their arms about each other.",
+    "New Zealand lost the match. Bob Blair died this June, on his 94th birthday. When the two countries play a Test series now, it’s for a shield named after Tangiwai."
+   ],
+   "say": [
+    "Johannesburg, nineteen fifty-three. The last man was supposed to be at the hotel.",
+    "दो रात पहले एक train हादसे में उनकी मंगेतर नहीं रहीं। Then Bob Blair came out to bat, और पूरा ground चुपचाप खड़ा हो गया। The scorecard hasn’t got the silence."
+   ],
+   "s": [
+    [
+     "NZ History",
+     "https://nzhistory.govt.nz/media/photo/tangiwai-cricket-test-boxing-day-1953"
+    ],
+    [
+     "The Star (Reuters)",
+     "https://www.thestar.com.my/sport/cricket/2026/06/24/cricket-new-zealand039s-ellis-park-hero-blair-dies-aged-94"
+    ],
+    [
+     "ESPNcricinfo, Dick Brittenden’s report",
+     "https://www.espncricinfo.com/story/brittenden-s-tale-of-kiwi-cricketing-heroism-117741"
+    ],
+    [
+     "ESPNcricinfo",
+     "https://www.espncricinfo.com/story/kiwi-courage-at-its-best-617354"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "who learned that his fiancée, Nerissa Love, was among the 151 victims."
+    ],
+    [
+     1,
+     "a distraught Blair remained at the team hotel and was not expected to play."
+    ],
+    [
+     1,
+     "Suddenly the crowd stood in silence as Blair emerged from the tunnel and was greeted by Sutcliffe"
+    ],
+    [
+     3,
+     "Before he faced his first ball Blair passed his glove across his eyes"
+    ],
+    [
+     4,
+     "C'mon son, this is no place for you. Let's swing the bat at the ball and get out of here."
+    ],
+    [
+     2,
+     "The pair added 33 runs for the 10th wicket before Blair was dismissed for six."
+    ],
+    [
+     1,
+     "occurred on 26 December 1953, just two days after the Tangiwai rail"
+    ],
+    [
+     1,
+     "off a single over"
+    ]
+   ],
+   "scene": {
+    "how": "still",
+    "a": "stadium",
+    "light": "grey"
+   }
+  },
+  {
+   "key": "photo-remembers",
+   "sub": "ai",
+   "idea": "Google’s photo edits carry an invisible mark you can check",
+   "mood": "light",
+   "top": "It’s the only photo with the whole family in it, and your cousin’s eyes are shut.",
+   "turn": [
+    "This month Google’s Gemini learnt to change one thing in a picture and leave the rest alone. So you can pick out his face, ask for open eyes, and send the family group a moment that never quite happened.",
+    "It leaves a mark, though. Google puts one inside the picture where no eye can see it, and anyone who’s been sent that photo can give it to Gemini and ask whether Google’s AI has touched it."
+   ],
+   "line": "The family looks perfect, and the photo knows.",
+   "more": [
+    "It’s worth knowing for the other photos too, the ones that come with “forwarded many times”. Save the picture, open Gemini, add it, and type: “Was this image created or edited by Google AI?” That’s one of the questions Google itself suggests.",
+    "Be careful with the answer, though. It only knows Google’s own mark. If it finds nothing, the picture may still have come from somebody else’s AI, and a very small change can be too small to catch.",
+    {
+     "q": "Does the mark go away if I crop it or take a screenshot?",
+     "a": "Usually not. Google says it mostly survives resizing and changes of colour, though enough changes can wear it out."
+    },
+    "So yes tells you something, and no tells you nothing. That’s a good rule for uncles as well."
+   ],
+   "say": [
+    "पूरी family एक ही photo में है, and your cousin’s eyes are shut.",
+    "अब Gemini सिर्फ़ आँखें खोल सकता है। But it leaves a mark that you can’t see, और कोई भी पूछ सकता है। The family looks perfect, और photo को सब पता है।"
+   ],
+   "s": [
+    [
+     "Google",
+     "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/"
+    ],
+    [
+     "Gemini Apps Help",
+     "https://support.google.com/gemini/answer/16722517"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "so you can select and edit specific elements while keeping the rest of your vision intact"
+    ],
+    [
+     1,
+     "an imperceptible SynthID watermark alongside C2PA Content Credentials"
+    ],
+    [
+     2,
+     "Gemini can currently only recognize content created by Google AI tools."
+    ],
+    [
+     2,
+     "Likely too small an edit"
+    ]
+   ],
+   "scene": {
+    "how": "inside",
+    "a": "camera",
+    "b": "eye",
+    "light": "ice",
+    "light2": "violet"
+   }
+  },
+  {
+   "key": "papas-temper",
+   "sub": "people",
+   "idea": "low men often show it as anger",
+   "mood": "warm",
+   "top": "Papa’s been shouting at the TV, at the traffic, and at whoever moved his charger.",
+   "turn": [
+    "Everyone calls it his temper, and maybe it is. But when researchers in Michigan went back through a big American survey, they counted anger, drinking and taking risks, along with the usual signs like sadness and poor sleep.",
+    "On the usual count, depression looks like something that mostly happens to women. On theirs it was nearly level: about 31 men in every hundred, and 33 women."
+   ],
+   "line": "Some men never say “I’m not okay”. They say “who moved my charger?”",
+   "more": [
+    "It was a survey of people in the United States, and it doesn’t tell you what’s going on in one man’s head. A bad mood is often only a bad mood, and some men are just loud.",
+    "But Lisa Martin, who led the work, wrote that depressed men may have signs that aren’t in the list doctors use. If nobody asks about them, nobody finds them.",
+    "You probably can’t ask him if he’s depressed. He’ll say “kya bakwaas hai” and turn the volume up. You can sit next to him, though, and ask about something small, like how he’s sleeping, or who he’s still in touch with from the office.",
+    "If it’s been going on for weeks and he isn’t himself, that’s worth a doctor. You can go along with him."
+   ],
+   "say": [
+    "पापा चिल्ला रहे हैं, at the TV, and at whoever moved the charger.",
+    "सब कहते हैं, ग़ुस्सा ही ऐसा है। Researchers counted anger too, और men लगभग women जितने ही low निकले। Some men never say “I’m not okay”. वो पूछते हैं, “charger किसने हटाया?”"
+   ],
+   "s": [
+    [
+     "University of Michigan-Dearborn",
+     "https://umdearborn.edu/news/study-finds-men-likely-women-be-depressed"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "Men reported higher rates of anger attacks/aggression, substance abuse, and risk taking compared with women."
+    ],
+    [
+     1,
+     "found that men and women met criteria for depression in equal proportions, 30.6 percent of men and 33.3 percent of women"
+    ]
+   ],
+   "scene": {
+    "how": "shadow",
+    "a": "person-point",
+    "b": "bare-tree",
+    "light": "brick",
+    "light2": "rain",
+    "place": "room"
+   }
+  },
+  {
+   "key": "first-night-guard",
+   "sub": "science",
+   "idea": "half the brain stays on guard the first night in a new place",
+   "mood": "light",
+   "top": "First night at a relative’s house, and you sleep badly. In the morning you blame the pillow.",
+   "turn": [
+    "Half of your brain had stayed on duty. At Brown University they recorded 35 people sleeping somewhere new. On the first night, part of the left side stayed livelier than the right, and a small beep in the right ear, which reports to that side, was more likely to wake them.",
+    "They came back a week later and slept there again. By then the place wasn’t new, and neither side was keeping watch."
+   ],
+   "line": "Somebody in you sat up all night by the door, so that the rest of you could sleep.",
+   "more": [
+    "Some sea animals do something like it all their lives. Half of the brain rests while the other half remembers to come up for air. Ours is a much smaller version, and it seems to be for new rooms.",
+    "They only measured the first deep stretch of sleep, so nobody knows if the two sides swap over later, like guards at a gate. Yuka Sasaki, one of the scientists, thinks they might.",
+    "She also quotes a Japanese saying: if you change your pillow, you can’t sleep. So the pillow does get some of the blame.",
+    "If there’s an exam or an interview in another city, go a night early if you can. Let the guard do his shift before the day that matters."
+   ],
+   "say": [
+    "रिश्तेदार के घर पहली रात, you sleep badly, और तकिये को दोष देते हो।",
+    "नई जगह पर half your brain stays on duty. एक हफ़्ते बाद वहीं दोनों हिस्से सो जाते हैं। Somebody in you sat up all night by the door."
+   ],
+   "s": [
+    [
+     "Brown University",
+     "https://www.brown.edu/news/2016-04-21/sleep"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "two nights of slumber, a week apart, among a total of 35 volunteers"
+    ],
+    [
+     1,
+     "a particular network in the left hemisphere remained more active than in the right hemisphere"
+    ],
+    [
+     1,
+     "On the second night of sleep there was no significant difference between left and right hemispheres"
+    ]
+   ],
+   "scene": {
+    "how": "behind",
+    "a": "bed",
+    "b": "lighthouse",
+    "light": "moon",
+    "light2": "lamp",
+    "place": "room"
+   },
+   "side": "nature"
+  },
+  {
+   "key": "beethoven-couldnt-say",
+   "sub": "thinkers",
+   "idea": "Beethoven hid his deafness and was called rude",
+   "mood": "calm",
+   "top": "There’s a new man in the office who won’t talk to anyone. “Bahut attitude hai,” somebody says.",
+   "turn": [
+    "People said it about Beethoven too, that he was stubborn and didn’t like anybody. In 1802 he wrote down the real reason, in a letter to his brothers. He was going deaf. He couldn’t make himself say “speak louder, shout, for I am deaf”, because hearing was the one thing a musician was supposed to have.",
+    "He put the letter away among his papers. It was found in 1827, after he’d died."
+   ],
+   "line": "He let them think he was rude, because that was easier to say.",
+   "more": [
+    "The part that stays with you is very small. Someone standing beside him hears a flute, far off. Beethoven hears nothing. He calls it a humiliation, and he’d had six years of them by then.",
+    "What held on to him, he writes, was his art. There was still music in him that hadn’t come out.",
+    "The letter is from Heiligenstadt, a village outside Vienna, and it probably never reached the brothers. He seems not to have shown it to anyone at all.",
+    "You may never read the new man’s letter. But you could sit where he can see your face, and say it a little slower."
+   ],
+   "say": [
+    "Office का नया आदमी won’t talk to anyone. “बहुत attitude है।”",
+    "Beethoven के बारे में भी यही कहते थे। He was going deaf, और ये बात वो बोल नहीं पाए। He let them think he was rude, क्योंकि वो आसान था।"
+   ],
+   "s": [
+    [
+     "National Arts Centre, the full letter",
+     "https://nac-cna.ca/en/stories/story/beethovens-complete-heiligenstadt-testament"
+    ],
+    [
+     "Wikipedia",
+     "https://en.wikipedia.org/wiki/Heiligenstadt_Testament"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "O you men who think or say that I am malevolent, stubborn or misanthropic, how greatly do you wrong me"
+    ],
+    [
+     1,
+     "it was impossible for me to say to men speak louder, shout, for I am deaf."
+    ],
+    [
+     1,
+     "what a humiliation when one stood beside me and heard a flute in the distance and I heard nothing"
+    ],
+    [
+     2,
+     "It was discovered in March 1827, after Beethoven's death, by Anton Schindler and Stephan von Breuning"
+    ]
+   ],
+   "scene": {
+    "how": "inside",
+    "a": "person-suit",
+    "b": "lock",
+    "light": "steel",
+    "light2": "plum",
+    "place": "hall"
+   },
+   "who": "Ludwig van Beethoven",
+   "work": "The Heiligenstadt letter to his brothers"
+  },
+  {
+   "key": "akbar-charcha",
+   "sub": "shayari",
+   "idea": "Akbar Allahabadi: the powerful are not even talked about",
+   "mood": "light",
+   "top": "The boss’s favourite misses the whole deadline, and it’s “arre, he’s got so much on”. You came in ten minutes late.",
+   "turn": [
+    "We only have to sigh, he says, and our name is mud. They can commit murder, and there’s no talk of it.",
+    "Look at the word he picks, charcha. Talk. He doesn’t say they get away with it, or that nobody saw. He says nobody brings it up. And at tea it’s still your ten minutes that they’re discussing."
+   ],
+   "line": "You can live with being scolded. It’s the quiet around him that stings.",
+   "more": [
+    "Akbar Allahabadi wasn’t shouting this from the road. He had started as a clerk in the railways, passed his law exams along the way, and ended up a sessions court judge under the British.",
+    "So the man who wrote about murder that nobody mentions was paid to sit and hear about murder.",
+    "He’s known for being funny, and this is his kind of funny. The first half is so small, one “aah”. The second half is so big. He puts them side by side, adds nothing, and lets you do the sum.",
+    "People still pull this couplet out for politics. It works just as well for a joint family, or a class with one topper in it."
+   ],
+   "say": [
+    "Boss का चहेता पूरी deadline भूल गया, और किसी ने कुछ नहीं कहा। आप दस मिनट देर से आए।",
+    "“हम आह भी करते हैं तो हो जाते हैं बदनाम, वो क़त्ल भी करते हैं तो चर्चा नहीं होता।” डाँट तो सह लेते हैं। उसके आसपास की चुप्पी चुभती है।"
+   ],
+   "s": [
+    [
+     "Rekhta",
+     "https://rekhta.org/poets/akbar-allahabadi/couplets?lang=hi"
+    ],
+    [
+     "ThePrint",
+     "https://theprint.in/theprint-profile/akbar-allahabadi-the-satirist-known-for-adding-humorous-touch-to-themes-of-love-politics/321134"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "हम आह भी करते हैं तो हो जाते हैं बदनाम"
+    ],
+    [
+     1,
+     "वो क़त्ल भी करते हैं तो चर्चा नहीं होता"
+    ],
+    [
+     2,
+     "worked his way up to becoming a sessions court judge"
+    ]
+   ],
+   "scene": {
+    "how": "under",
+    "a": "cup",
+    "b": "sword",
+    "light": "lamp",
+    "light2": "brick",
+    "place": "table"
+   },
+   "verse": {
+    "by": "Akbar Allahabadi",
+    "years": "1846–1921",
+    "year": 1921,
+    "lines": [
+     "हम आह भी करते हैं तो हो जाते हैं बदनाम",
+     "वो क़त्ल भी करते हैं तो चर्चा नहीं होता"
+    ],
+    "roman": [
+     "Hum aah bhi karte hain to ho jaate hain badnaam",
+     "Wo qatl bhi karte hain to charcha nahin hota"
+    ],
+    "en": "We so much as sigh and we get a bad name. They commit murder, and it isn’t even talked about."
+   }
+  }
+ ],
+ "tomorrow": {
+  "t": "Tomorrow: why sixty students look down when the teacher says “any doubts?”",
+  "idea": "a silent class where everyone is lost and thinks they are the only one"
+ },
+ "hello": "Good morning, चाय लेकर आराम से बैठ जाइए।",
+ "bye": "बस इतना ही। Have a gentle day, और अपना ख़याल रखिए।",
+ "cut": [
+  [
+   "“Any doubts?” and sixty silent students: everyone thinks they are the only one lost",
+   "a third people post resting on a psychology test today; promised for tomorrow instead"
+  ],
+  [
+   "The one fight a couple never finishes, from Gottman’s 69 percent",
+   "the number is on every relationship page already, and the source sells the cure"
+  ],
+  [
+   "The Gujarat farmers PepsiCo took to court over a potato",
+   "a good story, but the third post of the day about a farm, after the urea and the methi"
+  ],
+  [
+   "Why milk boils over when you look away",
+   "the pages I could open explained it loosely, and a loose reason is a guess"
+  ],
+  [
+   "Vaibhav Sooryavanshi, fifteen, opening for India at home",
+   "the scorecard again: a record and an age, and nothing turned over"
+  ],
+  [
+   "Google’s live translation in 70 languages",
+   "an announcement; nobody I could read had used it in a real shop"
+  ]
+ ]
+}
