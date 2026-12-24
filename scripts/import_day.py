@@ -44,14 +44,36 @@ def compact(d):
     return json.dumps(d, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
 
 
+def without_pages(p, gone):
+    """the same post without some of its source pages and the proofs that stood on them"""
+    keep = [i for i, (_, u) in enumerate(p['s'], 1) if u not in gone]
+    return {**p, 's': [p['s'][i - 1] for i in keep], 'proof': [[keep.index(n) + 1, q] for n, q in p['proof'] if n in keep]}
+
+
 def clean3(d, live):
     """(the day without the posts that fail, the lines to report)"""
     import day3
     left_out, note = [], 'sources not opened'
     by, _ = day3.faults(d)
     if live:
-        lb, note = day3.live_faults(d)
+        pages = {}
+        def fetch(u):
+            if u not in pages:
+                pages[u] = day3.C.fetch_page(u)
+            return pages[u]
+        lb, note = day3.live_faults(d, fetch)
         print('Sources: ' + note)
+        for p in day3.posts_of(d):   # a page that is gone goes; the post stays when its other pages carry it
+            f = lb.get(p.get('key')) or []
+            gone = [u for _, u in p.get('s') or [] if pages.get(u, ('',))[0] == 'gone']
+            if not gone or p['key'] in by:
+                continue
+            q = without_pages(p, gone)
+            one = {'date': d['date'], 'posts': [q]}
+            if q['s'] and q['proof'] and p['key'] not in day3.faults(one)[0] and not day3.live_faults(one, fetch)[0]:
+                print(f'::warning title={p["key"]}: a source was left out::{", ".join(gone)} does not open; its other pages carry the post')
+                p.update(q)
+                lb.pop(p['key'])
         for k, f in lb.items():
             by.setdefault(k, []).extend(f)
     # a photo or a scene that fails costs the post only its photo or its scene: the app draws a fitting one
