@@ -181,7 +181,8 @@ if (PARTS.includes('offline')) jobs.push(['offline', async () => { const S = awa
   await c.setOffline(true); await p.reload(); await p.waitForSelector('html.ready', {timeout: 15000}).catch(() => P(w, 'does not open offline')); await wait(900); const n = await p.locator('#home article.post').count(); if (n < 8) P(w, `${n} posts offline`); let k = 0; for (let i = 0; i < Math.min(n, 12); i++) { await stand(p, i, 0); await wait(250); if (await drawn(p, i)) k++; } if (k < Math.min(n, 12)) P(w, `only ${k} of ${n} posts have their picture offline`);
   await p.evaluate(() => scrollTo(0, 0)); await wait(400); await p.locator('[data-nav=look]').click(); await wait(600); await p.locator('.subs button').first().click(); await wait(2000); if (!(await p.locator('.layer:last-child article.post').count())) P(w, 'older posts do not open offline'); for (const e of new Set(p.errs)) P(w, 'error ' + e); note.push(`offline: opens with ${n} posts, ${k} pictures; kept ${JSON.stringify(have)}`); await c.close(); S.close(); }]);
 
-await run(jobs, +opt('--at-once', 4));
+/* taps are timed, so no more than two pages share the machine while they run */
+await run(jobs, +opt('--at-once', PARTS.includes('taps') ? 2 : 4));
 
 /* ---------------------------------------------------------------- speed: alone, one size after another */
 if (PARTS.includes('speed')) { await B.close(); for (const [W, H, rate, name] of [[412, 915, 6, 'phone'], [1024, 768, 4, 'tablet'], [1300, 800, 2, 'laptop']].filter(x => !SIZES || SIZES.includes(x[0] + 'x'))) { const b = await launch(), S = await site(), p = await page(W, H, {b, dpr: W < 700 ? 2.6 : 2}); await open(p, S.url); await wait(2500); const c = await p.context().newCDPSession(p); await c.send('Emulation.setCPUThrottlingRate', {rate});
