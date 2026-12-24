@@ -15,7 +15,7 @@ What it is: Sutras turns ordinary things over and shows you the underside. The s
 - [x] The writing rules made again, short: DAILY-EDITION.md, docs/GOLD.md, docs/FORMAT.md (the old 55,000 words are in docs/old/, for the old days).
 - [x] The checker for the new day, with proof (scripts/test_day3.py): the 20 gold posts pass, the old cards of 20 to 24 Dec are caught.
 - [x] Two rehearsals in a row (22 and 23 December), by an AI that had seen only the repository, that read well to a tired person at 7 AM.
-- [ ] 24 December's edition made again from the rules alone.
+- [x] 24 December's edition made again from the rules alone: 20 posts, every readable source checked, not live yet.
 - [ ] The app changed over, checked for smoothness at the three sizes.
 - [ ] Main switched, once, with everything together.
 
