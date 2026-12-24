@@ -3,7 +3,7 @@ name: Library sources
 # A page that is not found fails the run; fix the card or its source in a new commit.
 on:
   push:
-    paths: ['lib/**', 'scripts/check_library.py']
+    paths: ['lib/**', 'docs/gold.json', 'scripts/check_library.py', '.github/workflows/library-sources.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,3 +20,16 @@ jobs:
         run: python3 scripts/check_library.py
       - name: Every source page opens
         run: python3 scripts/check_library.py --live
+  posts:
+    # the example posts and the reserve (docs/gold.json, lib/reserve.json): every proof is found on its page
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: The checker knows good from bad, and the reserve passes it
+        run: python3 scripts/test_day3.py && python3 scripts/day3.py --reserve
+      - name: The example posts
+        run: python3 scripts/day3.py --pages docs/gold.json
+      - name: The reserve
+        if: always()
+        run: python3 scripts/day3.py --pages lib/reserve.json

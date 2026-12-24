@@ -1,7 +1,8 @@
 # Publishes the day's feed and adds it to data/. Two ways in (DATA-SPEC section 10):
-# 1. A push of inbox/daily-reels-YYYY-MM-DD.json to any branch publishes that day at once, after the checker,
-#    a render check of every card of the day in Chrome and the quality gate (every source page opens, QUALITY-RULES
-#    12). No AI key is used here: the AI Studio key is only for the spoken briefing (briefing.yml).
+# 1. A push of inbox/daily-reels-YYYY-MM-DD.json to main, or to a branch named day/ANYTHING when a tool can't push to main,
+#    publishes that day at once after the checker (scripts/check_day.py) and its sources are opened. From no other branch:
+#    a work branch or a rehearsal never publishes. A post that fails is left out and the rest goes live, as long as 14 are
+#    left (scripts/import_day.py, day3.MIN_LIVE). No AI key is used here: the AI Studio key is only for the spoken briefing (briefing.yml).
 # 2. The Drive inbox (DAILY-EDITION way 3e, used by the Gemini app's daily task): the schedule fetches the day from
 #    the shared Drive folder "Daily reels inbox", from 7:05 AM IST with retries until 9:49 AM, then the checker
 #    and the source check.
@@ -14,6 +15,7 @@ name: Import today's feed
 
 on:
   push:
+    branches: [main, 'day/**']
     paths:
       # exactly inbox/daily-reels-YYYY-MM-DD.json: a name like daily-reels-2026-12-17-test.json never publishes
       - 'inbox/daily-reels-[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].json'
@@ -114,7 +116,10 @@ jobs:
 
       - name: Check and add the day
         if: steps.go.outputs.go == 'yes'
-        run: python3 scripts/import_day.py /tmp/incoming.json ${{ steps.day.outputs.redo == 'yes' && '--redo' || '' }}
+        id: imp
+        run: |
+          python3 -c "import json;print('fmt=%s'%json.load(open('/tmp/incoming.json')).get('fmt'))" >> "$GITHUB_OUTPUT"
+          python3 scripts/import_day.py /tmp/incoming.json --live ${{ steps.day.outputs.redo == 'yes' && '--redo' || '' }}
 
       - name: Draw the picture a shared link shows
         # DATA-SPEC 3.22: data/og.png carries the day's idea for WhatsApp and other link previews. No AI, no key.
@@ -128,7 +133,7 @@ jobs:
       - name: Every card of the day renders cleanly
         # pushed days only: whoever pushed can fix the file and push again. The Drive backup keeps checker-only.
         # A push whose message has [inbox dry run] runs this on that day even if it is already published, and publishes nothing.
-        if: github.event_name == 'push' && (steps.go.outputs.go == 'yes' || contains(github.event.head_commit.message, '[inbox dry run]'))
+        if: steps.imp.outputs.fmt == '2' && github.event_name == 'push' && (steps.go.outputs.go == 'yes' || contains(github.event.head_commit.message, '[inbox dry run]'))
         env:
           D: ${{ steps.day.outputs.date }}
         run: |
@@ -137,14 +142,14 @@ jobs:
 
       - name: Expert shows its whole layer on every story
         # 19 Dec, Shubham: "check for all the experts now for all the posts". Opens each story at Standard and Expert.
-        if: github.event_name == 'push' && (steps.go.outputs.go == 'yes' || contains(github.event.head_commit.message, '[inbox dry run]'))
+        if: steps.imp.outputs.fmt == '2' && github.event_name == 'push' && (steps.go.outputs.go == 'yes' || contains(github.event.head_commit.message, '[inbox dry run]'))
         env:
           D: ${{ steps.day.outputs.date }}
         run: node scripts/expert_check.mjs --day "$D" --out /tmp/render-check/expert
 
       - name: "Quality gate: every source page opens"
         # QUALITY-RULES 12: a page that is gone refuses the day; a blocked or slow page is never held against it
-        if: steps.go.outputs.go == 'yes'
+        if: steps.go.outputs.go == 'yes' && steps.imp.outputs.fmt == '2'
         run: python3 scripts/check_day.py --live-only /tmp/incoming.json
 
       - name: Keep the render check screenshots

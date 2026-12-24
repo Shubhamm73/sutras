@@ -10,6 +10,9 @@ The script comes from the day's "listen" field (DATA-SPEC section 12), written b
 A day without it gets a plainer script built from its cards. The shloka itself is always read from the verse card,
 slowly, so its words are never retyped.
 
+Format 3 (from 25 Dec, docs/FORMAT.md): the script is every post's `say`, in two halves with a beat between them. All 20 are
+recorded once; the app plays each reader their own 12. Each part carries t0, tt (where the turn starts) and t1.
+
 Voice: Gemini text-to-speech (Google's Gemini API), Shubham's choice on 15 Dec. The key comes only from the
 environment variable GEMINI_API_KEY (a GitHub repository secret); it is sent in a request header, never printed,
 never written to a file. Without the key the script says so and exits 0, so the day still publishes.
@@ -98,6 +101,15 @@ def auto_script(d):
 
 
 def script(d):
+    if d.get('fmt') == 3:
+        # every post of the day, in file order: each reader hears their own 12 of them, so no part leans on another.
+        # say[0] is the ordinary side, say[1] the turn: the beat of silence between them is found again as tt
+        P = [{'ch': 'hello', 'say': plain(d.get('hello'))}]
+        for p in d.get('posts') or []:
+            a, b = (p.get('say') or ['', ''])[:2]
+            P.append({'ch': 'post', 'to': p['key'], 'half': 0, 'verse': p.get('sub') == 'shayari', 'say': plain(a)})
+            P.append({'ch': 'post', 'to': p['key'], 'half': 1, 'verse': p.get('sub') == 'shayari', 'say': plain(b)})
+        return [p for p in P + [{'ch': 'bye', 'say': plain(d.get('bye'))}] if p['say']]
     L = d.get('listen')
     parts = (L or {}).get('parts') if isinstance(L, dict) else None
     return [dict(p) for p in parts] if parts else auto_script(d)
@@ -123,6 +135,8 @@ def estimate(P, d, speed=1.0):  # seconds
 
 
 STYLE = 'warm, calm and clear, like a friend telling you the morning news; natural and unhurried'   # one, for every word, every day
+GAP_TURN = 0.85   # format 3: the breath before the turn (gaps between posts are GAP_CH)
+MAX_SEC3 = 480    # format 3 holds all 20 posts; a reader hears 12, about 4 minutes
 BLOCKS = (('open', 'news'), ('markets', 'world', 'lessons'), ('poems', 'verse', 'close'))   # only if the one call fails
 PAUSE = ' <long pause> '
 
@@ -378,6 +392,7 @@ def pitch(pcm, sr):
     lo, hi = int(sr / 420), int(sr / 95)
     r = ac[:, lo:hi] / (ac[:, :1] + 1e-6) / (win[lo:hi] / win[0])
     best = r.max(1)
+    r, best = r[best > 0], best[best > 0]
     first = np.array([np.flatnonzero(row >= .92 * m)[0] for row, m in zip(r, best)]) if len(r) else np.array([])
     ok = best > .55
     return float(np.median(sr / (first[ok] + lo))) if ok.sum() > 10 else 0.0
@@ -394,7 +409,80 @@ def check_voice(parts, sr):
     return {'hz': round(mid), 'sd': round((sum(x * x for x in st) / len(st)) ** .5, 2), 'worst': round(max(map(abs, st)), 1)}
 
 
+def halves(pcm, sr, a, b):
+    """(end of the ordinary side, start of the turn) in seconds inside one post's reading: the pause that fits the words best"""
+    sil, x, z = pauses(pcm, sr, .18)
+    if not sil:
+        return None
+    want = likely_sec(a) / (likely_sec(a) + likely_sec(b))
+    def score(p):
+        before = (p[0] - x) / max(.1, z - x)
+        return abs(before - want) - .35 * min(p[1] - p[0], 1.2)
+    p = min(sil, key=score)
+    return p
+
+
+def render3(d, P, voice=VOICE):
+    """A format 3 day: one reading of everything, cut into hello, the posts (each with its turn) and bye. The cut is tried on
+    the same reading twice, by half posts and by whole posts, before anything is paid for again."""
+    V = Voice(voice)
+    texts = [p['say'] for p in P]
+    chs = ['poems' if p.get('verse') and p.get('half') else 'talk' for p in P]
+    pcm = V.say(PAUSE.join(texts), STYLE)
+    calls, how, pad = 1, 'halves', .06
+    n = len(pcm) // 2 / V.sr
+    grab = lambda x, y, src=None: (src or pcm)[2 * int(max(0, x - pad) * V.sr):2 * int(min(len(src or pcm) // 2 / V.sr, y + pad) * V.sr)]
+    cut = split_parts(pcm, V.sr, texts, chs)
+    if cut:
+        parts = [grab(x, y) for x, y in cut]
+    else:
+        units = [[i] for i, p in enumerate(P) if p['ch'] != 'post']
+        for i, p in enumerate(P):
+            if p['ch'] == 'post' and p['half'] == 0:
+                units.append([i, i + 1] if i + 1 < len(P) and P[i + 1].get('to') == p['to'] else [i])
+        units.sort()
+        T = [PAUSE.join(texts[i] for i in u) for u in units]
+        K = ['poems' if any(P[i].get('verse') for i in u) else 'talk' for u in units]
+        whole = split_parts(pcm, V.sr, [t.replace(PAUSE, ' ') for t in T], K)
+        how = 'whole posts'
+        if whole:
+            whole = [grab(x, y) for x, y in whole]
+        else:
+            how, whole = 'three readings', []
+            k = -(-len(units) // 3)
+            for j in range(0, len(units), k):
+                got = read_block(V, [t.replace(PAUSE, ' <short pause> ') for t in T[j:j + k]], K[j:j + k])
+                calls += 1
+                if got is None:
+                    raise RuntimeError('the reading could not be cut into its posts; the day stays without a recording')
+                whole += got
+        parts = [b''] * len(P)
+        for u, w in zip(units, whole):
+            if len(u) == 1:
+                parts[u[0]] = w
+                continue
+            h = halves(w, V.sr, texts[u[0]], texts[u[1]])
+            e = len(w) // 2 / V.sr
+            a, b = (h if h else (e * likely_sec(texts[u[0]]) / (likely_sec(texts[u[0]]) + likely_sec(texts[u[1]])),) * 2)
+            parts[u[0]], parts[u[1]] = grab(0, a, w), grab(b, e, w)
+    out, meta, t = [], [], 0.0
+    for p, a in zip(P, parts):
+        gap = .3 if not meta else GAP_TURN if p.get('half') else GAP_CH
+        out += [silence(V.sr, gap), a]
+        t0 = t + gap
+        t = t0 + len(a) // 2 / V.sr
+        if p.get('half') and meta and meta[-1].get('to') == p['to']:
+            meta[-1].update(tt=round(t0, 2), t1=round(t, 2), say=meta[-1]['say'] + ' ' + p['say'])
+        else:
+            meta.append({**{k: p[k] for k in ('ch', 'to') if p.get(k)}, 't0': round(t0, 2), 't1': round(t, 2), 'say': p['say']})
+    out.append(silence(V.sr, 0.6))
+    info = {'calls': calls, 'cut': how, **check_voice(parts, V.sr)}
+    return b''.join(out), V.sr, meta, round(t + 0.6, 2), V.sent, info
+
+
 def render(d, P, voice=VOICE):
+    if d.get('fmt') == 3:
+        return render3(d, P, voice)
     V = Voice(voice)
     texts = [spoken(d, p) for p in P]
     parts, calls = read_block(V, texts, [p['ch'] for p in P]), 1
@@ -426,7 +514,7 @@ def render(d, P, voice=VOICE):
 
 def fit(d, P):
     """Drop the last news items until the planned length fits in MAX_SEC (before any audio is paid for)."""
-    while estimate(P, d) > MAX_SEC * 1.1:  # to_mp3 plays up to 1.1x
+    while d.get('fmt') != 3 and estimate(P, d) > MAX_SEC * 1.1:  # to_mp3 plays up to 1.1x
         news = [i for i, p in enumerate(P) if p['ch'] == 'news']
         if len(news) <= 3:
             break
@@ -487,15 +575,18 @@ def main(argv):
         print('No GEMINI_API_KEY set: skipping the spoken briefing. The day is published without one.')
         return 0
     tempo = 1.0
-    if dur > MAX_SEC:  # the voice ran long: play a little faster, never more than 1.1x
-        tempo = round(min(1.1, dur / MAX_SEC), 3)
+    top = MAX_SEC3 if d.get('fmt') == 3 else MAX_SEC
+    if dur > top:  # the voice ran long: play a little faster, never more than 1.1x
+        tempo = round(min(1.1, dur / top), 3)
         for m in meta:
-            m['t0'], m['t1'] = round(m['t0'] / tempo, 2), round(m['t1'] / tempo, 2)
+            for k in ('t0', 'tt', 't1'):
+                if k in m:
+                    m[k] = round(m[k] / tempo, 2)
         dur = round(dur / tempo, 2)
     os.makedirs(OUT, exist_ok=True)
     mp3 = os.path.join(OUT, f'brief-{ds}.mp3')
     to_mp3(pcm, sr, mp3, f'Sutras briefing, {ds}', tempo)
-    info = {'date': ds, 'dur': dur, 'voice': VOICE, 'model': MODEL, 'speed': tempo, 'src': 'listen' if d.get('listen') else 'auto',
+    info = {'date': ds, 'dur': dur, 'voice': VOICE, 'model': MODEL, 'speed': tempo, 'src': 'posts' if d.get('fmt') == 3 else 'listen' if d.get('listen') else 'auto',
             'size': os.path.getsize(mp3), 'check': same, 'parts': meta}
     with open(os.path.join(OUT, f'brief-{ds}.json'), 'w', encoding='utf-8') as f:
         f.write(json.dumps(info, ensure_ascii=False, separators=(',', ':')))
