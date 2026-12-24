@@ -15,7 +15,7 @@ from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W, H = 1200, 630
-PROMISE = '10 minutes a day that leave you sharper about the world, then it stops.'
+PROMISE = 'An ordinary thing, turned over. Ten minutes a day.'
 
 
 def static_font(name, axes, size):
@@ -60,6 +60,9 @@ def plain(s):
 
 
 def day_idea(day):
+    if day.get('fmt') == 3:   # the first post: the ordinary side, never the turn (the link opens it)
+        p = (day.get('posts') or [{}])[0]
+        return 'Today', plain(p.get('top'))
     one = day.get('one') or {}
     if one.get('t'):
         return "Today's idea", plain(one['t'])
@@ -100,7 +103,7 @@ def draw(day, out):
     if dt:
         d.text((178, 122), dt, font=sans_m, fill=(139, 152, 165))
 
-    y = 200
+    y = 210
     for line in wrap(d, PROMISE, serif, W - 144, 2):
         d.text((72, y), line, font=serif, fill=(238, 242, 248))
         y += 66

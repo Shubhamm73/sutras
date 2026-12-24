@@ -35,15 +35,22 @@ jobs:
           python3 -c "import json,sys;d=json.load(open('/tmp/incoming.json'));sys.exit(0 if d.get('date')=='$D' else 'The file is named for $D but its date field says '+str(d.get('date')))"
           echo "date=$D" >> "$GITHUB_OUTPUT"
           echo "Rehearsing $F from ${GITHUB_REF#refs/heads/}: nothing will be published."
-          # rehearse against main as it is now, so the no-repeat checks see every published day
-          # detached: a local branch named "rehearse" cannot exist beside the pushed branch rehearse/DATE
-          git fetch -q --depth=1 origin main && git checkout -q --detach FETCH_HEAD
+          python3 -c "import json;print('fmt=%s'%json.load(open('/tmp/incoming.json')).get('fmt'))" >> "$GITHUB_OUTPUT"
+          # a rehearse/ branch is judged by main as it is now, so the no-repeat checks see every published day (detached: a
+          # local branch named "rehearse" cannot exist beside rehearse/DATE); a work branch is judged by its own rules
+          case "$GITHUB_REF" in refs/heads/rehearse/*) git fetch -q --depth=1 origin main && git checkout -q --detach FETCH_HEAD;; esac
+
+      - name: The checker, and every source page opened (format 3)
+        if: steps.f.outputs.fmt == '3'
+        run: python3 scripts/check_day.py --incoming /tmp/incoming.json --live
 
       - name: The checker with every dated rule (a rehearsal meets tomorrow's rules too)
+        if: steps.f.outputs.fmt == '2'
         run: python3 scripts/check_day.py --all-rules --incoming /tmp/incoming.json
 
       - name: The checker, and the day added in this run's own copy only
         id: imp
+        if: steps.f.outputs.fmt == '2'
         env:
           D: ${{ steps.f.outputs.date }}
         run: |
@@ -51,6 +58,7 @@ jobs:
           else python3 scripts/import_day.py /tmp/incoming.json --today "$D"; fi
 
       - name: Every card of the day renders cleanly
+        if: steps.f.outputs.fmt == '2'
         env:
           D: ${{ steps.f.outputs.date }}
         run: |
@@ -59,7 +67,7 @@ jobs:
 
       - name: "Quality gate: every source page opens"
         # QUALITY-RULES 12: a page that is gone refuses the day; a blocked or slow page is never held against it
-        if: success()
+        if: success() && steps.f.outputs.fmt == '2'
         run: python3 scripts/check_day.py --live-only /tmp/incoming.json
 
       - name: Pictures of For you with this day, on the rehearse branch (never main) for a person to judge by eye

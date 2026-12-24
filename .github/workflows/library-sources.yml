@@ -3,7 +3,7 @@ name: Library sources
 # A page that is not found fails the run; fix the card or its source in a new commit.
 on:
   push:
-    paths: ['lib/**', 'scripts/check_library.py']
+    paths: ['lib/**', 'docs/gold.json', 'scripts/check_library.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,3 +20,9 @@ jobs:
         run: python3 scripts/check_library.py
       - name: Every source page opens
         run: python3 scripts/check_library.py --live
+      - name: The gold posts and the reserve, every page opened and every proof found on it
+        if: always()
+        run: |
+          python3 scripts/test_day3.py
+          python3 scripts/day3.py --pages docs/gold.json
+          if [ -f lib/reserve.json ]; then python3 scripts/day3.py --reserve; python3 scripts/day3.py --pages lib/reserve.json; fi

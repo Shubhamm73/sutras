@@ -4,6 +4,21 @@
 "Always make sure polished, refined, and smooth like butter experience across all app is a must have and non-negotiable."
 Nothing goes live that misses this: every tap, swipe, screen and transition, including older parts that a change touches, is checked on screen at phone, tablet landscape and laptop sizes and timed for smoothness (scripts/feel_check.mjs and scripts/scroll_perf.mjs) before it is pushed.
 
+## 24 Dec 2026: Sutras, made again (his go, 11:55 AM IST: "let's start implementing each and everything")
+What it is: Sutras turns ordinary things over and shows you the underside. The six things he agreed that morning:
+1. What it is about: "what's really going on under ordinary life".
+2. What a day holds: 18 to 20 short posts, 12 on Today, ten minutes, an end, and a door to more.
+3. How a post is told: a person talking, never a card with parts. English, some Hindi.
+4. How you move through it: one post a screen; only Keep and Send.
+5. Why return: no streak, no reminders. Tomorrow's question, and what he kept.
+6. Look: colour and light; real photos for news and cricket.
+- [x] The writing rules made again, short: DAILY-EDITION.md, docs/GOLD.md, docs/FORMAT.md (the old 55,000 words are in docs/old/, for the old days).
+- [x] The checker for the new day, with proof (scripts/test_day3.py): the 20 gold posts pass, the old cards of 20 to 24 Dec are caught.
+- [ ] Two rehearsals in a row, by an AI that has seen only the repository, that read well to a tired person at 7 AM.
+- [ ] 24 December's edition made again from the rules alone.
+- [ ] The app changed over, checked for smoothness at the three sizes.
+- [ ] Main switched, once, with everything together.
+
 Agreed with Shubham on 15 Dec 2026 (all defaults). Worked one item at a time, in this order.
 Each item is checked on screen at phone, tablet and laptop sizes before it is ticked.
 Testing limits: cloud Chrome only, 60 Hz. Real Samsung S23 Ultra, real Safari and 120 Hz are checked by Shubham.

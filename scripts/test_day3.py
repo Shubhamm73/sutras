@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Proves the format 3 checker on real writing: every gold post passes, the stiff cards of 20 to 24 December are caught, and
+broken posts are refused for the right reason. Run it after any change to scripts/day3.py, scripts/voice.py or docs/gold.json:
+  python3 scripts/test_day3.py
+"""
+import copy, glob, json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import check_day as C
+import day3 as D
+import voice as V
+
+bad = 0
+
+
+def ok(cond, what):
+    global bad
+    if not cond:
+        bad += 1
+        print('  WRONG ' + what)
+
+
+G = json.load(open(os.path.join(C.ROOT, 'docs', 'gold.json'), encoding='utf-8'))['posts']
+W = C.roster()
+# a world where nothing ran before, so only the writing is judged
+CTX = {'past': [], 'keys': {'chinakuri-mine-toll'}, 'W': W['writers'], 'no': W['no'], 'printed': {}, 'works': {}, 'authors': {}, 'photos': {}, 'promise': None, 'month': ''}
+
+# 1. the gold posts pass, one by one and as a day's writing
+for p in G:
+    f = D.post_faults(p, CTX)
+    ok(not f, f'gold post {p["key"]} is refused: {f[:2]}')
+fl = [p['key'] for p in G if V.flips(' '.join(p['turn'] + [p['line']]))]
+ok(len(fl) <= D.FLIPS, f'gold posts turn the same way too often: {fl}')
+print(f'gold: {len(G)} posts judged, {len(fl)} use the “it isn’t, it’s” turn')
+
+# 2. the old voice is caught
+n = caught = 0
+missed = []
+for f in sorted(glob.glob(os.path.join(C.DATA, 'day-2026-12-2[0-4].json'))):
+    d = json.load(open(f, encoding='utf-8'))
+    if d.get('fmt') != 2:
+        continue
+    for s in ('news', 'markets', 'lessons', 'timeless'):
+        for c in d.get(s) or []:
+            p = {'top': c.get('hook') or c.get('t'), 'turn': [c.get('b', '').replace('*', '')], 'line': c.get('take') or c.get('see') or '', 'sub': 'x',
+                 'mood': 'grim' if c.get('tone') == 'grim' else 'light'}
+            n += 1
+            if V.face_faults(p):
+                caught += 1
+            else:
+                missed.append(c['key'])
+if n:
+    ok(caught >= .93 * n, f'only {caught} of {n} old cards are caught; slipped through: {missed}')
+    print(f'old cards of 20 to 24 December: {caught} of {n} caught')
+
+# 3. the lines that made him stop
+for t in ('Clashing thoughts itch so sharply that minds bend excuses instead of habits.', 'Mixed shipping claims rattle oil prices until ship tracks settle facts.',
+          'Machines map meaning as directions, turning word analogies into simple space jumps.', 'Fixed monthly investing scoops double units on dips, lowering average unit cost.',
+          'One lying machine splits small groups in half, stopping agreement cold.', 'Self-deceit blunts your inner truth gauge long before outsiders notice anything wrong.',
+          'Crushing pressure unlocks air nitrogen, turning sky gas into modern crop harvests.', 'Steep taxes erase mutual trades that neither buyer, seller, nor state ever keeps.',
+          'Switching off random neurons during practice stops giant AI nets from memorizing.', 'Warm Pacific currents off Peru shift clouds and weaken distant monsoon rains.'):
+    p = copy.deepcopy(G[0])
+    p['line'] = t
+    ok(V.face_faults(p), f'the old line passes as a sutra: {t}')
+
+# 4. broken posts are refused for the right reason
+def broken(why, change, src=0):
+    p = copy.deepcopy(G[src])
+    change(p)
+    f = ' | '.join(D.post_faults(p, CTX))
+    ok(why in f, f'expected “{why}”, got: {f[:160] or "PASS"}')
+
+
+gh = next(i for i, p in enumerate(G) if p['key'] == 'ghalib-neend-kyun')
+nw = next(i for i, p in enumerate(G) if p['key'] == 'un-woman-two-months')
+gr = next(i for i, p in enumerate(G) if p['mood'] == 'grim')
+broken('proof is missing', lambda p: p.pop('proof'))
+broken('is in no proof', lambda p: p['turn'].append('It cost them ₹48,300, and they paid.'))
+broken('two different sites', lambda p: p.update(s=p['s'][:1], proof=[[1, x[1]] for x in p['proof']]), nw)
+broken('straight quotes', lambda p: p.update(top='You said "tired" to him.'))
+broken('from the textbook', lambda p: p.update(turn=['It’s called the sunk cost fallacy, and you do it because you hate to lose what you paid.', 'So you stay in the film, and you eat the popcorn, and you’re angry at it.']))
+broken('hides who found it', lambda p: p['more'].append('And studies show that this is how most of us do it, all the time, with everything we own.'))
+broken('machine says', lambda p: p.update(line='Here’s the thing about an excuse: it is for you.'))
+broken('nobody is in it', lambda p: p.update(top='The gym was empty on Monday.', turn=['It was the rain, and then it was the traffic, and then the lift broke, so the evening went by with the lights on and the fan running.'], line='The machines had a quiet night.'))
+broken('before 1929', lambda p: p['verse'].update(year=1975), gh)
+broken('not on the roster', lambda p: p['verse'].update(by='Anonymous Uncle'), gh)
+broken('at most one question', lambda p: p['more'].append({'q': 'Who did it?', 'a': 'Nobody has said who did it, and the police are still asking.'}), gr)
+broken('its mood is calm', lambda p: p.update(mood='light'), gr)
+broken('a dash', lambda p: p.update(line='The excuse is for you — not for them.'))
+broken('digits', lambda p: p.update(say=[p['say'][0], p['say'][1] + ' That was 6 o’clock.']))
+broken('the app has no', lambda p: p['scene'].update(a='unicorn'))
+print('broken posts: 15 tried')
+for s, want in (('It isn’t a price. It’s a bet.', 1), ('The price didn’t go up. The biscuit went down.', 1), ('Men don’t run out of love. They run out of reasons.', 1), ('It was not a loan but a gift.', 1),
+                ('He wasn’t late, he was scared.', 1), ('You didn’t fight. The cricket stopped.', 0), ('They could all say yes to her, because it was only for a while.', 0), ('She doesn’t call. She waits for you to.', 1)):
+    ok(bool(V.flips(s)) == bool(want), f'flip or not: {s}')
+print('ALL GOOD' if not bad else f'{bad} WRONG')
+sys.exit(1 if bad else 0)

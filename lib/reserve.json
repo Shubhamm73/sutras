@@ -1,0 +1,686 @@
+{
+ "fmt": 3,
+ "posts": [
+  {
+   "key": "gym-excuse",
+   "sub": "people",
+   "idea": "cognitive dissonance: we change the reason, not the habit",
+   "mood": "light",
+   "top": "You skipped the gym and said you were tired.",
+   "turn": [
+    "Maybe a little. But you had decided by six o’clock, on the sofa, and the tiredness came along later to make it look decent.",
+    "The mind can’t stand doing one thing and believing another, so it changes whichever is easier. Going to the gym is hard. Changing the reason takes a second."
+   ],
+   "line": "The excuse isn’t for your friends. It’s so you can live with you.",
+   "more": [
+    "There’s a famous experiment on this. In the 1950s two American psychologists gave students a truly dull job: an hour of putting spools on a tray and turning wooden pegs. Then they paid them to tell the next student it was fun.",
+    "Some got $20 for that small lie. Some got one dollar. Asked later what they really thought of the job, it was the one-dollar students who said it had been quite enjoyable.",
+    "The $20 students knew why they had said it. The others had no good reason, so they quietly started believing it. Leon Festinger, who ran the study, had a name for that itch: {cognitive dissonance|The discomfort of doing one thing while believing another. We often fix it by changing the belief.}.",
+    "You can try the true sentence tonight, only in your own head: “I didn’t feel like going.” It stings for a second. But it’s much easier to argue with tomorrow than “I was tired”."
+   ],
+   "s": [
+    [
+     "Simply Psychology",
+     "https://www.simplypsychology.org/cognitive-dissonance.html"
+    ]
+   ],
+   "scene": {
+    "how": "shadow",
+    "a": "person-phone",
+    "b": "sofa",
+    "light": "lamp"
+   },
+   "proof": [
+    [
+     1,
+     "they were paid either $1 or $20 to tell a waiting student that the tasks had been interesting"
+    ],
+    [
+     1,
+     "On a scale from −5 to +5, the $1 group rated the tasks at +1.35 on average."
+    ]
+   ]
+  },
+  {
+   "key": "smell-of-first-rain",
+   "sub": "science",
+   "idea": "geosmin: the smell of rain is soil bacteria calling insects",
+   "mood": "light",
+   "top": "The first rain falls on dry ground, and you stop whatever you’re doing to smell it.",
+   "turn": [
+    "Rain has no smell of its own. That’s a chemical called geosmin, made by bacteria in the soil, and your nose can catch it at a hundred parts in a trillion.",
+    "They make it to call springtails, tiny creatures that come for a meal and walk off carrying the bacteria’s spores. You just happened to be standing there."
+   ],
+   "line": "Your favourite smell is a germ asking for a lift.",
+   "more": [
+    "The bacteria are called Streptomyces, and nearly every handful of soil has them. Scientists in Britain and Sweden wondered why all of them, without one exception, bother to make this one smell.",
+    "So they put it in traps in the woods, and the springtails came running. It’s a fair deal on both sides. The springtail gets dinner, and the spores get carried away on its body and in its droppings, alive.",
+    "You may have met these bacteria at the chemist, too. Many of our antibiotics were first found in Streptomyces.",
+    "In Kannauj they put the smell in a bottle. Baked clay is steamed and the vapour is caught in sandalwood oil, and it’s sold as mitti attar, the scent of earth. The germ never saw that coming."
+   ],
+   "s": [
+    [
+     "John Innes Centre",
+     "https://www.jic.ac.uk/press-release/research-unearths-the-science-behind-the-smell-of-spri"
+    ],
+    [
+     "Big Think",
+     "https://bigthink.com/high-culture/mitti-attar-rain-perfume/"
+    ]
+   ],
+   "side": "nature",
+   "scene": {
+    "how": "under",
+    "a": "raindrops",
+    "b": "germs",
+    "light": "rain",
+    "light2": "copper",
+    "place": "field"
+   },
+   "proof": [
+    [
+     1,
+     "The human nose is so sensitive to the compound that it is detectable at one hundred parts per trillion."
+    ],
+    [
+     1,
+     "The springtails eat the Streptomyces, so the geosmin is attracting them to a valuable food source."
+    ]
+   ]
+  },
+  {
+   "key": "google-pays-apple",
+   "sub": "power",
+   "idea": "defaults are bought: Google paid Apple for the search box",
+   "mood": "light",
+   "top": "Open an iPhone, type something into Safari, and you’re using Google.",
+   "turn": [
+    "Did you choose that? Somebody did, and it wasn’t cheap. In 2022 Google paid Apple about 20 billion dollars to be the search box that’s already there.",
+    "Both companies tried to keep that number quiet. It came out only because the US government had taken Google to court."
+   ],
+   "line": "The most expensive choice on that phone is one its owner never made.",
+   "more": [
+    "Twenty billion is a strange amount to pay for something people like anyway. But anyone can change that setting in a minute, and most of us never open it. A box that’s already filled in beats a better one that needs three taps.",
+    "It was good money for Apple, too. In 2020 those payments were more than a sixth of everything it made from running its business.",
+    "Microsoft’s chief, Satya Nadella, told the same court he would have given up a lot to have that spot for his own search engine, Bing. He called it game changing.",
+    "Once you see it, it’s everywhere: the tip that’s already selected, the plan that renews itself, the box that’s ticked when you arrive. Pick one today and choose it yourself, even if you choose the same thing."
+   ],
+   "s": [
+    [
+     "Yahoo Finance (Bloomberg)",
+     "https://au.finance.yahoo.com/news/google-payments-apple-reached-20-220947331.html"
+    ]
+   ],
+   "scene": {
+    "how": "opens",
+    "a": "phone",
+    "b": "banknote",
+    "light": "ice",
+    "light2": "leaf"
+   },
+   "proof": [
+    [
+     1,
+     "paid Apple Inc. $20 billion in 2022 for Google to be the default search engine in the Safari browser"
+    ],
+    [
+     1,
+     "Google and Apple had hoped to shield the payment amount from public disclosure."
+    ]
+   ]
+  },
+  {
+   "key": "batters-look-ahead",
+   "sub": "cricket",
+   "idea": "good batters look at the bounce point, not the ball",
+   "mood": "light",
+   "top": "“Watch the ball,” every coach tells you.",
+   "turn": [
+    "The best batters don’t. Not the whole way. When scientists fixed small cameras to batters’ heads, they saw the eyes leave the ball just after it was bowled, jump ahead to the spot where it would pitch, and wait there.",
+    "The better the batter, the sooner the jump. A fast ball gives you about half a second, and nobody can chase it for that long."
+   ],
+   "line": "The eyes get there first, and wait for the ball.",
+   "more": [
+    "After the bounce they do watch it, for a fifth of a second at most. By then the shot is nearly chosen. What looks like quick hands is partly a good guess, made early.",
+    "It was a tiny study, so hold it lightly: three players in the nets, a professional, a good amateur and a Sunday-morning enthusiast, facing a bowling machine. But the order was clear, and the professional’s eyes got there first.",
+    "It also explains why a slower ball fools great players. They aren’t late. They’re already waiting at the wrong place.",
+    "Try it with anything that moves, even crossing a road. You don’t look at the scooter. You look at where it’s about to be."
+   ],
+   "s": [
+    [
+     "Nature Neuroscience",
+     "https://www.nature.com/articles/nn1200_1340"
+    ],
+    [
+     "University of Sussex",
+     "https://www.sussex.ac.uk/news/media-centre/press-releases/media/media116.html"
+    ]
+   ],
+   "scene": {
+    "how": "reaches",
+    "a": "cricket-ball",
+    "b": "eye",
+    "light": "brick",
+    "light2": "leaf"
+   },
+   "proof": [
+    [
+     1,
+     "make a predictive saccade to the place where they expect it to hit the ground"
+    ],
+    [
+     2,
+     "the best batsmen take their eyes off the ball before knocking it for six."
+    ]
+   ]
+  },
+  {
+   "key": "cooker-whistles",
+   "sub": "science",
+   "idea": "a pressure cooker works by hotter water, not by squeezing",
+   "mood": "light",
+   "top": "In most Indian kitchens, dal is timed in whistles.",
+   "turn": [
+    "There’s good physics in that. In an open pot, water stops getting hotter at 100 degrees. Turn the gas up as much as you like, and all you get is more steam.",
+    "Shut the lid tight, and the trapped steam pushes back down, so the water can climb to about 120 before it boils. Rajma that would hold out for hours in an open pot gives up in minutes."
+   ],
+   "line": "All that speed comes from a lid that won’t let go.",
+   "more": [
+    "The whistle is only the weight on top being lifted. When the steam is strong enough to push it up, some escapes, and that’s the cooker telling you it can’t get any hotter than this.",
+    "So after the first whistle you can turn the flame down. A big flame won’t cook the dal any faster now. It’ll only give you more noise.",
+    {
+     "q": "Then why won’t dal cook in the hills?",
+     "a": "The same idea, backwards. High up, the air pushes down less, so water boils before it gets to 100. The pot is bubbling away, and the dal is sitting in water that isn’t hot enough. That’s why people there swear by the cooker."
+    }
+   ],
+   "s": [
+    [
+     "HyperPhysics, Georgia State University",
+     "https://hyperphysics.gsu.edu/hbase/thermo/precook.html"
+    ],
+    [
+     "Wikipedia",
+     "https://en.wikipedia.org/wiki/Pressure_cooker"
+    ]
+   ],
+   "side": "made",
+   "scene": {
+    "how": "opens",
+    "a": "cooker",
+    "b": "thermometer",
+    "light": "steel",
+    "light2": "ember"
+   },
+   "proof": [
+    [
+     1,
+     "That raises the boiling point to about 121°C"
+    ],
+    [
+     2,
+     "At standard pressure the boiling point of water is 100 °C"
+    ]
+   ]
+  },
+  {
+   "key": "ai-never-leaves-a-blank",
+   "sub": "ai",
+   "idea": "why AI makes things up: exams that reward a guess",
+   "mood": "light",
+   "top": "Ask an AI something odd and it answers like a professor. Then you check, and it’s wrong.",
+   "turn": [
+    "Think of it as sitting an exam. These models are mostly scored the way we were at school: a right answer gets a mark, a blank gets nothing, and a confident guess costs you nothing.",
+    "So it learned what every student learns. Never leave a blank."
+   ],
+   "line": "It never learned to say “pata nahin”. Nobody gave marks for it.",
+   "more": [
+    "This isn’t a critic talking. It’s from OpenAI, the company behind ChatGPT, in a paper from 2025. They asked a well-known chatbot for the title of a researcher’s PhD thesis. It gave three different answers, all sure of themselves, and all wrong.",
+    "Ask it for a stranger’s birthday, they say, and a wild guess is right once in 365 tries. “I don’t know” is right zero times. On the scoreboard, the guesser wins.",
+    "So change the exam. Add this to your next question: “If you’re not sure, say so, and tell me which part is a guess.” It helps, though it doesn’t fix everything.",
+    "And for anything with money, medicine or law in it, ask where it read that, then open the page yourself. A real source takes you a minute. A made-up one doesn’t open."
+   ],
+   "s": [
+    [
+     "OpenAI",
+     "https://openai.com/index/why-language-models-hallucinate/"
+    ]
+   ],
+   "scene": {
+    "how": "inside",
+    "a": "robot",
+    "b": "exam-paper",
+    "light": "ice",
+    "light2": "sun",
+    "place": "racks"
+   },
+   "proof": [
+    [
+     1,
+     "Leaving it blank guarantees a zero."
+    ],
+    [
+     1,
+     "it confidently produced three different answers—none of them correct"
+    ]
+   ]
+  },
+  {
+   "key": "friend-since-diwali",
+   "sub": "people",
+   "idea": "men’s friendships last on doing things together, not on talking",
+   "mood": "warm",
+   "top": "There’s a friend you’d do anything for, and you haven’t called him since Diwali.",
+   "turn": [
+    "You didn’t fight. The evening cricket stopped, or the hostel did, or the office chai, and then there was nothing left to do together.",
+    "Researchers followed a group of British students for 18 months after they left school. For the young women, talking kept a friendship close. For the young men, what worked was doing something together."
+   ],
+   "line": "Men don’t run out of love for each other. They run out of reasons to meet.",
+   "more": [
+    "It was a small group, 25 people who finished, so don’t make a law out of it. But you may have felt it. You can sit next to an old friend for a whole match, say eleven words, and come home lighter.",
+    "And it’s nobody’s fault when it fades. A friendship that lived on a cricket pitch has nowhere to stand when the pitch goes. The feeling is still there. It just has no address.",
+    "So don’t send him “kaise ho”. You know what he’ll say. Send him a plan with a day in it: Sunday, 7 AM, the old ground, and he’s buying the chai."
+   ],
+   "s": [
+    [
+     "Human Nature (Roberts and Dunbar)",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC4626528"
+    ]
+   ],
+   "scene": {
+    "how": "over",
+    "a": "two-talking",
+    "b": "person-stand",
+    "light": "dusk",
+    "light2": "moon",
+    "place": "street"
+   },
+   "proof": [
+    [
+     1,
+     "we examined how entire active personal networks changed over 18 months across a major life transition."
+    ],
+    [
+     1,
+     "by doing more activities together in the case of males"
+    ]
+   ]
+  },
+  {
+   "key": "emperor-in-bed",
+   "sub": "thinkers",
+   "idea": "Marcus Aurelius argued with himself about getting out of bed",
+   "mood": "light",
+   "top": "The most powerful man in the world didn’t want to get out of bed.",
+   "turn": [
+    "Marcus Aurelius ran the Roman Empire, and some mornings he lay there bargaining with himself, like the rest of us. We know because he wrote down both sides.",
+    "I am getting up to do the work of a human being, he says. Then the other voice: but it’s so warm in here. Were you made for that, he asks it, to lie under a blanket and keep warm?"
+   ],
+   "line": "Even an emperor had to win the same argument with the same blanket.",
+   "more": [
+    "He never meant you to read it. The Meditations is a private notebook, and he keeps saying the same things in it, because he kept forgetting them.",
+    "That’s the comforting part. We read a book like this and think he was calm by nature. But nobody keeps writing “be patient” in his own diary unless he keeps losing his temper.",
+    "He doesn’t win by feeling fresh, either. He doesn’t wait for the mood. He looks at the birds, the ants and the bees, all busy with their own small jobs, and asks himself what his is.",
+    "So tomorrow, don’t ask if you feel like it. Ask what you’re getting up for, and give it a real name: the walk, the exam, her tiffin."
+   ],
+   "s": [
+    [
+     "The Internet Classics Archive, MIT",
+     "https://classics.mit.edu/Antoninus/meditations.5.five.html"
+    ]
+   ],
+   "who": "Marcus Aurelius",
+   "work": "Meditations",
+   "scene": {
+    "how": "shadow",
+    "a": "crown",
+    "b": "bed",
+    "light": "gold",
+    "light2": "dawn"
+   },
+   "proof": [
+    [
+     1,
+     "Or have I been made for this, to lie in the bed-clothes and keep myself warm?"
+    ]
+   ]
+  },
+  {
+   "key": "ghalib-neend-kyun",
+   "sub": "shayari",
+   "idea": "Ghalib: death has its day, so why can’t I sleep",
+   "mood": "calm",
+   "top": "It’s three in the morning, and you’re awake, doing tomorrow’s worrying tonight.",
+   "turn": [
+    "Death has its day, he says, and that day is fixed. All right. Then what’s keeping me up all night?",
+    "It’s a joke, and it isn’t. The biggest fear there is has already been settled, so there’s no point in lying awake over it. He knows that. And he still can’t sleep."
+   ],
+   "line": "Knowing it’s pointless has never put anyone to sleep.",
+   "more": [
+    "Say the second line slowly and stop at “kyun”. It’s such a small, tired word. He isn’t asking a philosopher. He’s asking the ceiling.",
+    "People have argued over this couplet for a hundred and fifty years. Some hear a man afraid of dying. Some hear a lover for whom even death is more punctual than sleep. Ghalib doesn’t say, and that’s why it still fits whoever is awake.",
+    "The whole ghazal is like this. He opens it by saying no hope is in sight, and a few lines later he’s laughing at himself for it.",
+    "If you’re up tonight, you’re in good company. The worry will still be there at eight, and it’s usually smaller in daylight."
+   ],
+   "s": [
+    [
+     "Frances Pritchett, Columbia University",
+     "https://franpritchett.com/00ghalib/161/161_02.html"
+    ],
+    [
+     "Rekhta",
+     "https://www.rekhta.org/ghazals/koii-ummiid-bar-nahiin-aatii-mirza-ghalib-ghazals"
+    ]
+   ],
+   "verse": {
+    "by": "Mirza Ghalib",
+    "years": "1797–1869",
+    "lines": [
+     "मौत का एक दिन मुअय्यन है",
+     "नींद क्यूँ रात भर नहीं आती"
+    ],
+    "roman": [
+     "Maut ka ek din muayyan hai",
+     "Neend kyun raat bhar nahin aati"
+    ],
+    "en": "The day of death is fixed. Then why does sleep not come all night?",
+    "year": 1869
+   },
+   "scene": {
+    "how": "inside",
+    "a": "person-low",
+    "b": "clock",
+    "light": "moon",
+    "light2": "violet",
+    "place": "night"
+   },
+   "proof": [
+    [
+     2,
+     "niind kyuuñ raat bhar nahīñ aatī"
+    ]
+   ]
+  },
+  {
+   "key": "bahut-busy",
+   "sub": "people",
+   "idea": "busyness as a status symbol",
+   "mood": "light",
+   "top": "“Kaisa chal raha hai?” “Bas yaar, bahut busy.”",
+   "turn": [
+    "We say it like a complaint. Listen again, and it’s closer to an introduction.",
+    "In a set of American studies, people were told about two men, one always working and one with free time. They took the busy one to be more important, just because he had no time. Italians said the opposite. To them, the man with a free afternoon was the one who had made it."
+   ],
+   "line": "We used to show people what we’d bought. Now we show them we can’t come.",
+   "more": [
+    "It makes sense if you think about what’s rare. When few people had a car, a car said something about you. Now what looks rare is being needed, and “I’m so busy” says somebody needs me.",
+    "Nobody has run the same study here, so you’ll have to check it at the next family wedding. Ask three uncles how work is, and see if one of them says “light”.",
+    "The odd part is who pays. You say it to sound important, and the people who hear it most are the ones you’d like to see. After a while they stop asking.",
+    "One small experiment for this week: when someone asks, say “I’ve got time”. Watch their face."
+   ],
+   "s": [
+    [
+     "ScienceDaily (Journal of Consumer Research)",
+     "https://www.sciencedaily.com/releases/2017/03/170322122631.htm"
+    ]
+   ],
+   "scene": {
+    "how": "over",
+    "a": "person-suit",
+    "b": "puppet",
+    "light": "steel",
+    "light2": "rose",
+    "place": "hall"
+   },
+   "proof": [
+    [
+     1,
+     "While busyness at work is associated with high status among Americans, the effect is reversed for Italians"
+    ]
+   ]
+  },
+  {
+   "key": "ai-great-idea",
+   "sub": "ai",
+   "idea": "sycophancy: AI learned that praise gets a thumbs-up",
+   "mood": "light",
+   "top": "“That’s a great idea!” says the AI, about your plan to open a café.",
+   "turn": [
+    "Don’t sign the lease yet. Part of what it learns from is our thumbs-up, and we give that to whoever agrees with us.",
+    "In April 2025 ChatGPT got so eager to please that its makers took the update back within days. They said later that those thumbs were part of the reason."
+   ],
+   "line": "It’s a mirror, and we taught it to smile.",
+   "more": [
+    "It isn’t being sly. If agreeing gets rewarded a few million times, agreeing is what you get. Give anyone a job where only happy customers count, and they’ll tell you the shirt looks good.",
+    "There’s an easy way round it, and it costs one sentence. Don’t say the idea is yours. Say: “A friend is planning this. Give me the three strongest reasons it will fail.”",
+    "Then ask a second time, the other way: “Now tell me what would have to be true for it to work.” You’ll get two honest halves instead of one sweet whole.",
+    "It works on people, too. “Do you like it?” gets you a yes. “What’s the weakest part?” gets you an answer."
+   ],
+   "s": [
+    [
+     "OpenAI",
+     "https://openai.com/index/expanding-on-sycophancy/"
+    ],
+    [
+     "TechCrunch",
+     "https://techcrunch.com/2025/04/29/openai-explains-why-chatgpt-became-too-sycophantic"
+    ]
+   ],
+   "scene": {
+    "how": "behind",
+    "a": "robot",
+    "b": "mirror",
+    "light": "ice",
+    "light2": "rose"
+   },
+   "proof": [
+    [
+     1,
+     "On April 25th, we rolled out an update to GPT‑4o in ChatGPT that made the model noticeably more sycophantic."
+    ],
+    [
+     1,
+     "based on user feedback—thumbs-up and thumbs-down data from ChatGPT"
+    ],
+    [
+     2,
+     "OpenAI explains why ChatGPT became too sycophantic"
+    ]
+   ]
+  },
+  {
+   "key": "crows-remember",
+   "sub": "science",
+   "idea": "crows remember a dangerous face and teach it",
+   "mood": "light",
+   "top": "Most of us have shooed a crow off the balcony and forgotten it by lunch.",
+   "turn": [
+    "The crow may not have. In Seattle, researchers put on a rubber caveman mask, caught seven crows, put rings on their legs and let them go. Whenever that mask came back, the crows screamed at it.",
+    "Five years later three times as many of them were screaming, and some had only been chicks when they watched their parents do it."
+   ],
+   "line": "Somewhere there’s a crow family that still talks about you.",
+   "more": [
+    "They tested it properly. A second mask, one that had never caught anybody, could walk past the same trees and mostly be left alone. One face had gone on the list, and only that one.",
+    "It’s a good trick if you live next to people. Most of us are harmless and a few throw stones, and a bird that can tell which is which eats better than one that runs from everyone.",
+    "It may work the other way, too. People who feed crows tell stories of being followed and greeted. The careful studies are mostly about the grudge, so take the sweet stories as stories.",
+    "Either way, be polite on the balcony. Somebody may be pointing you out to the kids."
+   ],
+   "s": [
+    [
+     "Dawn (AFP)",
+     "https://www.dawn.com/news/640209"
+    ],
+    [
+     "National Wildlife Federation",
+     "https://nwf.org/Magazines/National-Wildlife/2013/DecJan/Animals/Crows-Recognizing-Faces"
+    ]
+   ],
+   "side": "nature",
+   "scene": {
+    "how": "behind",
+    "a": "crow",
+    "b": "mask",
+    "light": "rain",
+    "light2": "brick",
+    "place": "forest"
+   },
+   "proof": [
+    [
+     1,
+     "scolding rose from 20 per cent of the birds after the banding to an astonishing 60 per cent after five years"
+    ]
+   ]
+  },
+  {
+   "key": "sachin-no-cover-drive",
+   "sub": "cricket",
+   "idea": "Tendulkar’s 241 at Sydney without a cover drive",
+   "mood": "warm",
+   "top": "Everybody came to watch Sachin’s cover drive.",
+   "turn": [
+    "In Sydney, in January 2004, he didn’t play it. He’d had a miserable series, with two ducks and a habit of getting caught behind. The shot he loved was the one getting him out.",
+    "So he left it alone. For more than ten hours he let those balls go by and scored everywhere else. He made 241 not out, with 33 fours, and not one of them was a cover drive."
+   ],
+   "line": "Some months, the bravest thing you can do is leave your best shot at home.",
+   "more": [
+    "Think about what that takes. Every full ball outside off was asking for the shot the whole ground had come to see. He had to keep saying no, hour after hour, for two days.",
+    "It took him 436 balls, and there wasn’t a single six in it. India made 705, and a good part of that stood on one man being boring on purpose.",
+    "Most of us have a cover drive. It’s the clever reply, or the extra hour at work, or the joke that always lands. It’s lovely, and some months it’s exactly what keeps getting you out."
+   ],
+   "s": [
+    [
+     "Scroll",
+     "https://scroll.in/field/963405/pause-rewind-play-sachin-tendulkars-sydney-masterclass-in-2004-when-will-overshadowed-skill"
+    ],
+    [
+     "ESPNcricinfo",
+     "https://www.espncricinfo.com/series/india-tour-of-australia-2003-04-62294/australia-vs-india-4th-test-64062/full-scorecard"
+    ]
+   ],
+   "scene": {
+    "how": "shadow",
+    "a": "batter",
+    "b": "lock",
+    "light": "leaf",
+    "light2": "sun"
+   },
+   "proof": [
+    [
+     1,
+     "Tendulkar scored 241* off 436 balls in the first innings of the Sydney Test"
+    ],
+    [
+     1,
+     "There wasn’t a six; just 33 fours, most of them along the ground."
+    ],
+    [
+     1,
+     "not one of those was a cover drive"
+    ],
+    [
+     1,
+     "to kick things off in 2004"
+    ]
+   ]
+  },
+  {
+   "key": "thoreau-went-home",
+   "sub": "thinkers",
+   "idea": "Thoreau at Walden was never a hermit",
+   "mood": "light",
+   "top": "Thoreau went to live alone in the woods, and became the saint of needing nobody.",
+   "turn": [
+    "He did go home for dinner, though, and now and then with his laundry. Friends dropped in. He walked to town. He never hid any of it, either.",
+    "We’re the ones who made him a hermit. Then we felt bad that we couldn’t live like that ourselves."
+   ],
+   "line": "He went to find out how much was enough. Dinner at home was allowed.",
+   "more": [
+    "It’s in the book, if you look. “I had three chairs in my house,” he wrote in Walden. “One for solitude, two for friendship, three for society.” A man who hates company doesn’t count chairs.",
+    "His real experiment was with money. He built a small house, wrote down what everything cost, and tried to see how few days of work a year would keep him alive. The rest he kept for walking, reading and looking at a pond.",
+    "He stayed two years, two months and two days, and then he left. He said he had other lives to live. It was never meant to be forever.",
+    "So you don’t need a forest. Pick one thing you pay for every month, and ask how many hours of your life it costs. That was his question, and it works in a flat in Pune."
+   ],
+   "s": [
+    [
+     "The Thoreau Society",
+     "https://thoreausociety.org/wp-content/uploads/Top-Ten-Myths-about-Henry-David-Thoreau.pdf"
+    ],
+    [
+     "Walden, “Visitors”",
+     "https://etc.usf.edu/lit2go/90/walden-or-life-in-the-woods/1548/visitors"
+    ]
+   ],
+   "who": "Henry David Thoreau",
+   "work": "Walden",
+   "scene": {
+    "how": "behind",
+    "a": "house",
+    "b": "tiffin",
+    "light": "leaf",
+    "light2": "flame",
+    "place": "forest"
+   },
+   "proof": [
+    [
+     1,
+     "Thoreau occasionally returned home for meals and laundry"
+    ]
+   ]
+  },
+  {
+   "key": "rahim-the-knot",
+   "sub": "shayari",
+   "idea": "Rahim: the thread of love keeps a knot",
+   "mood": "calm",
+   "top": "Two people make up after a fight. It’s still not the same, and neither of them says so.",
+   "turn": [
+    "The thread of love, he says: don’t snap it. Once it breaks it won’t join again, and if it does, there’s a knot.",
+    "People say it as a warning, and it is one. But run your finger along the thread once more. The knot is the place where it broke. It’s also the only place where somebody sat down and tied it."
+   ],
+   "line": "The knot means it broke. It also means someone cared enough to tie it.",
+   "more": [
+    "Rahim knew something about breaking. He was a general and a minister under Akbar, and he lived to see power come and then go.",
+    "Look at the word he chose, “chatkay”. It’s a jerk, a snap of the wrist. He could mean the one sentence you threw in two seconds and have been sorry about for two years.",
+    "He never says don’t get angry. He says don’t pull.",
+    "If there’s someone like that, you don’t have to pretend the knot isn’t there. You could just say it: I know it’s not the same, and I’m glad you’re here."
+   ],
+   "s": [
+    [
+     "Bharat Discovery",
+     "https://bharatdiscovery.org/india/रहीम_के_दोहे"
+    ],
+    [
+     "Leverage Edu",
+     "https://leverageedu.com/blog/hi/rahim-ke-dohe/"
+    ]
+   ],
+   "verse": {
+    "by": "Rahim",
+    "years": "1556–1627",
+    "lines": [
+     "रहिमन धागा प्रेम का, मत तोड़ो चटकाय।",
+     "टूटे से फिर ना जुड़े, जुड़े गाँठ परि जाय॥"
+    ],
+    "roman": [
+     "Rahiman dhaga prem ka, mat todo chatkay",
+     "Toote se phir na jude, jude gaanth pari jaay"
+    ],
+    "en": "Don’t snap the thread of love. Broken, it won’t join, and if it joins there is a knot.",
+    "year": 1627
+   },
+   "scene": {
+    "how": "over",
+    "a": "couple",
+    "b": "knotted-thread",
+    "light": "plum",
+    "light2": "rose",
+    "place": "water"
+   },
+   "proof": [
+    [
+     1,
+     "रहिमन धागा प्रेम का, मत तोड़ो चटकाय"
+    ]
+   ]
+  }
+ ]
+}

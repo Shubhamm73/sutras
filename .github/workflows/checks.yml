@@ -36,6 +36,10 @@ jobs:
         run: node scripts/vocab.cjs --check
       - name: Every day passes the day checker
         run: python3 scripts/check_day.py --all
+      - name: The checker still knows good writing from bad (the gold posts pass, the old stiff cards are caught)
+        run: python3 scripts/test_day3.py
+      - name: The reserve passes its checker
+        run: python3 scripts/day3.py --reserve
       - name: The timeless library passes its checker
         run: python3 scripts/check_library.py
       - name: The one dictionary of terms is up to date (scripts/terms.py, DATA-SPEC 3.26)
@@ -50,7 +54,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ -n "$DAY" ]; then echo "DAYS=$DAY" >> "$GITHUB_ENV"; exit 0; fi
-          newest=$(ls data/day-*.json | sort | tail -1 | sed 's/.*day-\(.*\)\.json/\1/')
+          newest=$(grep -L '"fmt": *3' data/day-*.json | sort | tail -1 | sed 's/.*day-\(.*\)\.json/\1/')
           changed=""
           if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
             changed=$(gh api "repos/${{ github.repository }}/compare/$BEFORE...${{ github.sha }}" --jq '.files[].filename' 2>/dev/null \
@@ -77,7 +81,7 @@ jobs:
           npm i --no-save --no-audit --no-fund jsdom playwright-core pngjs esbuild@0.24
           node tools/publish.mjs
           cp dist/index.html index.html && cp dist/sw.js sw.js
-          newest=$(ls data/day-*.json | sort | tail -1 | sed 's/.*day-\(.*\)\.json/\1/')
+          newest=$(grep -L '"fmt": *3' data/day-*.json | sort | tail -1 | sed 's/.*day-\(.*\)\.json/\1/')
           node scripts/render_check.mjs --day "$newest" --out render-check/published
       - name: The published build has the right layout at phone (also after sign-in), tablet and laptop sizes
         # DATA-SPEC 3.25 (his report, 21 Dec): a phone always gets the phone layout, and the columns keep their widths.
