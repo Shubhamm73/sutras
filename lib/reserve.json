@@ -681,6 +681,755 @@
      "रहिमन धागा प्रेम का, मत तोड़ो चटकाय"
     ]
    ]
+  },
+  {
+   "key": "chores-past-hundred",
+   "sub": "people",
+   "idea": "husband and wife’s shares of the housework add up to more than the whole",
+   "mood": "light",
+   "top": "Ask a husband how much of the housework he does. Then ask his wife, in the next room. Now add the two up.",
+   "turn": [
+    "Two researchers in Canada did this with couples, and on average the total went far past 100%.",
+    "Nobody has to be lying for that to happen. You were there for every plate you washed, with your sleeves wet. You weren’t in the kitchen for most of theirs."
+   ],
+   "line": "You remember the washing you did. Theirs just looks like a clean shelf.",
+   "more": [
+    "The two were Michael Ross and Fiore Sicoly, at the University of Waterloo, back in the 1970s. It has been found again since, and with more than dishes. People who work on something together tend to remember their own part best.",
+    "Here’s the part that makes me trust it. In a later study each partner claimed more than their share of the cleaning, and also more of the blame for starting the fights. So it isn’t simple vanity. Your own side of a marriage is just the side you have the best view of.",
+    "It doesn’t say the work is shared fairly in your house. In plenty of homes it isn’t, and one of the two is quite right.",
+    "Try it at dinner. Each of you writes down what the other one did this week. It’s a much harder list, and a nicer one to be handed."
+   ],
+   "s": [
+    [
+     "Program on Negotiation, Harvard Law School",
+     "https://www.pon.harvard.edu/daily/business-negotiations/are-you-taking-too-much-credit"
+    ],
+    [
+     "Wikipedia, “Egocentric bias”",
+     "https://en.wikipedia.org/wiki/Egocentric_bias"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "On average, the total amount of work claimed by each couple far exceeded 100%."
+    ],
+    [
+     2,
+     "each spouse rated themselves as more responsible for helpful (cleaning) and detractive activities (causing arguments)"
+    ]
+   ],
+   "scene": {
+    "how": "inside",
+    "a": "couple",
+    "b": "weighing-scale",
+    "light": "lamp",
+    "light2": "rose",
+    "place": "room"
+   }
+  },
+  {
+   "key": "no-cost-emi",
+   "sub": "power",
+   "idea": "no-cost EMI still has interest inside, and you pay GST on it",
+   "mood": "light",
+   "top": "“No-cost EMI,” says the sticker on the fridge you’ve come to see twice.",
+   "turn": [
+    "The bank doesn’t lend for free. It charges interest as usual, and the shop takes the same amount off the price, so on the bill the two cancel out.",
+    "Except that the government still wants its GST on that interest, at 18%, and there may be a processing fee too. The RBI wrote to the banks about this years ago. Zero percent interest, it said, does not exist."
+   ],
+   "line": "You’re paying tax on the interest that you’re not paying.",
+   "more": [
+    "Take a ₹1.2 lakh laptop with ₹20,000 of interest tucked inside the price. The GST on that comes to ₹3,600, and with a small fee it’s a little over ₹3,700. It isn’t robbery. It just isn’t nothing, and nothing is what the sticker said.",
+    "The RBI’s own words, in 2013, were sharper. It wrote that the interest is “often camouflaged” and passed on to the customer as a processing fee. That was about card schemes, and the shops have changed the arithmetic since.",
+    "It can still be a fair deal, if you were going to buy the thing anyway and you’d rather keep the cash for a month when you need it.",
+    "Ask two questions at the counter. What’s the price if I pay it all today? And what will my card statement show in the first month? If the two don’t match, the difference is the cost of the no-cost."
+   ],
+   "s": [
+    [
+     "Reserve Bank of India",
+     "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=8461"
+    ],
+    [
+     "Business Today",
+     "https://www.businesstoday.in/personal-finance/banking/story/festive-shopping-is-no-cost-emi-really-cost-free-heres-hidden-math-behind-free-money-deals-496769-2025-10-03"
+    ],
+    [
+     "Zerodha Varsity",
+     "https://zerodhavarsity.substack.com/p/the-actual-cost-of-no-cost-emi"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "Since the very concept of zero percent interest is non-existent"
+    ],
+    [
+     2,
+     "Interest, typically 15–20%, was charged but offset with a matching discount."
+    ],
+    [
+     2,
+     "GST is charged on interest, even if discounted (18%)"
+    ]
+   ],
+   "scene": {
+    "how": "under",
+    "a": "price-tag",
+    "b": "receipt",
+    "light": "steel",
+    "light2": "brick"
+   }
+  },
+  {
+   "key": "srinath-bowls-to-miss",
+   "sub": "cricket",
+   "idea": "Srinath bowled wide so that Kumble could take all ten",
+   "mood": "warm",
+   "top": "Everyone remembers that Anil Kumble took all ten against Pakistan in Delhi. The over before the tenth wasn’t his.",
+   "turn": [
+    "It belonged to Javagal Srinath. Pakistan had one wicket left, and Kumble had taken the other nine. If Srinath bowled the way he’d bowled all his life, he might get the last man out and spoil it.",
+    "So a fast bowler ran in, in a Test match, and tried not to take a wicket. He sent it wide. “He had to unlearn all his skills,” Kumble said later. He also swore he’d never asked."
+   ],
+   "line": "It’s the best over Srinath ever bowled for nothing.",
+   "more": [
+    "There’s a small argument about who did ask. ESPNcricinfo’s report says the captain, Azharuddin, had a private word with him. Kumble only says it wasn’t him.",
+    "It’s harder than it sounds. The ball has to be wide enough to be useless and still look like bowling. And there’s a batter at the other end who would quite like to spoil the party.",
+    "Kumble finished with 10 for 74, only the second man ever to do it in a Test, and India won by 212 runs. On the scorecard Srinath’s over is just one more over.",
+    "You’ve probably had a Srinath. Somebody at work who let you present it, or a brother who said he wasn’t hungry. They don’t bring it up. You could."
+   ],
+   "s": [
+    [
+     "Wisden",
+     "https://wisden.com/cricket-news/he-had-to-unlearn-all-his-skills-the-pressure-on-srinath-during-kumbles-ten-for"
+    ],
+    [
+     "ESPNcricinfo",
+     "https://www.espncricinfo.com/print/story/153418"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "He had to unlearn all his skills and bowl wide."
+    ],
+    [
+     2,
+     "Azharuddin privately instructed Srinath to bowl a wayward line in his next over."
+    ]
+   ],
+   "ph": {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Feroz_Shah_Kotla_Cricket_Stadium%2C_Delhi.jpg/960px-Feroz_Shah_Kotla_Cricket_Stadium%2C_Delhi.jpg",
+    "w": 960,
+    "h": 535,
+    "by": "Vineetmbbs",
+    "lic": "CC BY-SA 3.0",
+    "pg": "https://commons.wikimedia.org/wiki/File:Feroz_Shah_Kotla_Cricket_Stadium,_Delhi.jpg",
+    "alt": "A Test match at Delhi’s Feroz Shah Kotla ground in 2011, the ground where Kumble took his ten."
+   },
+   "scene": {
+    "b": "stumps",
+    "light2": "gold"
+   }
+  },
+  {
+   "key": "how-much-does-it-hurt",
+   "sub": "people",
+   "idea": "men report less pain when a woman is asking",
+   "mood": "warm",
+   "top": "He stubs his toe on the bed, goes quiet for a moment, and says, “Kuch nahi hua.”",
+   "turn": [
+    "It depends a little on who is in the room. In 1991, in a psychology lab, people kept a hand in icy water and said how much it hurt.",
+    "When the person asking was a woman, the men said it hurt less than when a man was asking. It was the same water. The women gave about the same answer to both."
+   ],
+   "line": "He told her about himself. He forgot to mention the hand.",
+   "more": [
+    "The askers had been picked for their good looks and told to dress for it, so don’t make a law of this. When other people ran it without dressing anybody up, they didn’t see the difference.",
+    "Still, you know the scene. “Mard ko dard nahi hota” is a film line, and a boy hears some version of it long before he sees the film. I sometimes think that by thirty he isn’t even hiding it. He has just stopped checking.",
+    "It gets expensive later, when the person asking is a doctor.",
+    "So if he says it’s nothing, ask him something he can answer without losing: “Out of ten?” Then wait. And if it’s you, try giving the honest number once, to one person."
+   ],
+   "s": [
+    [
+     "Pain (Levine and De Simone), abstract",
+     "https://scilit.com/publications/14a6ff52730ae30e7e9c9fe452d7aeb5"
+    ],
+    [
+     "A later review of the same question",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC2535906"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "males reported significantly less pain in front of a female experimenter than a male experimenter"
+    ],
+    [
+     1,
+     "The difference in female subjects was not significant"
+    ],
+    [
+     2,
+     "Levine and De Simone, 1991"
+    ]
+   ],
+   "scene": {
+    "how": "shadow",
+    "a": "person-stand",
+    "b": "person-low",
+    "light": "steel",
+    "light2": "dusk",
+    "place": "room"
+   }
+  },
+  {
+   "key": "ai-in-your-voice",
+   "sub": "ai",
+   "idea": "show an AI your own old messages and it writes like you",
+   "mood": "light",
+   "top": "You ask an AI to write to your landlord, and it comes back with “I hope this message finds you well.”",
+   "turn": [
+    "You have never hoped that about your landlord.",
+    "It has read more than any human being ever will, and not one line of it was yours. So it gives you everybody’s average. Before you ask, paste in three or four messages you’ve really sent, and then say: write it like these."
+   ],
+   "line": "It isn’t a bad writer. Nobody had introduced you.",
+   "more": [
+    "The people who build these tools say so themselves. Anthropic’s guide for its own model calls examples one of the most reliable ways to steer the tone, and says three to five work best.",
+    "Type this: “Here are four messages I’ve sent. Notice how I start, how long my sentences are, and where I use Hindi. Now write to my landlord about the leaking tap, as me. Keep it under 60 words. If you don’t know something, ask me. Don’t make it up.”",
+    "Pick messages of the same kind. If you feed it four wedding invitations, the landlord will be cordially invited to fix the tap. And take out names, numbers and anything private before you paste.",
+    "Then read what comes back aloud. If your sister would say “ye tumne nahi likha”, tell it which line gave you away and ask again. The second try is usually the one."
+   ],
+   "s": [
+    [
+     "Anthropic, Claude docs",
+     "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/multishot-prompting"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "Examples are one of the most reliable ways to steer Claude’s output format, tone, and structure."
+    ],
+    [
+     1,
+     "Include 3–5 examples for best results."
+    ]
+   ],
+   "scene": {
+    "how": "inside",
+    "a": "robot",
+    "b": "quill",
+    "light": "ice",
+    "light2": "lamp",
+    "place": "table"
+   }
+  },
+  {
+   "key": "mosquito-picked-you",
+   "sub": "science",
+   "side": "nature",
+   "idea": "mosquitoes choose people by skin smell, not sweet blood",
+   "mood": "light",
+   "top": "Four people in a room, one mosquito, and it’s your ankle again. “Tumhara khoon meetha hai,” says your aunt.",
+   "turn": [
+    "It hadn’t tasted your blood when it chose you. Scientists in New York had people wear nylon stockings on their arms for six hours a day, and then let mosquitoes pick between the stockings.",
+    "The most popular arm did about 100 times better than the least. What the favourites had was more of certain acids on the skin. And whoever was a favourite one year was still a favourite the next."
+   ],
+   "line": "You’d been chosen from across the room.",
+   "more": [
+    "The acids come out of the oil on everybody’s skin, and the small creatures living there help turn them into your smell. Everyone has some. Some of us simply have a lot, and mosquitoes find it from a distance.",
+    "The study used 64 people, and followed some of them for years. It was one kind of mosquito, Aedes aegypti, which is also the one that carries dengue. The team is careful about it, too. They’ve found that the acids and the bites go together, and they haven’t shown that one causes the other.",
+    "And the blood group story, that they love type O? There is little good evidence for it, one way or the other.",
+    "So your aunt was right that it’s you, and wrong about why. Keep the repellent. And sit next to the cousin they like even more."
+   ],
+   "s": [
+    [
+     "The Rockefeller University",
+     "https://www.rockefeller.edu/news/33019-why-mosquitoes-bite-some-people-more/"
+    ],
+    [
+     "Cell (De Obaldia and others)",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC10069481"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "wear nylon stockings over their forearms for six hours a day"
+    ],
+    [
+     1,
+     "100 times more appealing than the least attractive"
+    ],
+    [
+     1,
+     "produced carboxylic acids at much higher levels"
+    ],
+    [
+     2,
+     "These differences were stable over several years."
+    ]
+   ],
+   "scene": {
+    "how": "reaches",
+    "a": "person-sit",
+    "b": "hand",
+    "light": "dusk",
+    "light2": "leaf",
+    "place": "room"
+   }
+  },
+  {
+   "key": "ship-flag-monrovia",
+   "sub": "power",
+   "idea": "a ship’s flag is a rented address, and sailors pay for it",
+   "mood": "tense",
+   "top": "On the back of every big ship there’s the name of its home port. Very often it’s Monrovia, in Liberia.",
+   "turn": [
+    "The owner may be Greek and the crew from Ratnagiri, and Liberia’s ship register isn’t even run from Liberia. A private company does it, from an office in Virginia, in America.",
+    "An owner picks a flag like that for the lower fees and the gentler rules. Then one day the wages stop, and the sailor finds out whose rules he’s under. In 2025, 1,125 Indians were left stranded on ships, more than from any other country."
+   ],
+   "line": "There’s a flag up there. Try finding somebody behind it.",
+   "more": [
+    "The word for it is a flag of convenience. Of all the ships abandoned with their crews in 2025, 82% were flying one, by the count of the sailors’ own union, the ITF. The union has a side in this, so keep that in mind.",
+    "By weight, no country’s flag covers more of the world’s ships than Liberia’s. It began as a way out of American rules. The Liberian register was set up in 1948, mostly so that shipowners in the US could skip American taxes and labour laws.",
+    "It isn’t all bad. Liberia’s ships do well in American safety checks, and the register sends part of what it makes home to a poor country.",
+    "If somebody in your family is going to sea, look at the flag before the salary. The ITF puts its list of these flags on its website."
+   ],
+   "s": [
+    [
+     "allAfrica",
+     "https://allafrica.com/stories/202609280739.html"
+    ],
+    [
+     "PBS Frontline World",
+     "https://www.pbs.org/frontlineworld/stories/spain/liberia.html"
+    ],
+    [
+     "PTI, in Business Standard",
+     "https://www.business-standard.com/industry/news/indian-crew-world-s-most-abandoned-seafarers-in-2025-figures-show-126012400528_1.html"
+    ],
+    [
+     "Context",
+     "https://www.context.news/money-power-people/how-shippings-flags-of-convenience-endanger-seafarers"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "The Liberian fleet stood at 317.4 million gross tons as of Sept. 1, according to Clarksons Research data."
+    ],
+    [
+     2,
+     "a private business based in Vienna, Virginia"
+    ],
+    [
+     3,
+     "1,125 cases of abandonment were logged at the end of 2025"
+    ],
+    [
+     3,
+     "Indians are the most abandoned nationality of seafarers for the second consecutive year"
+    ],
+    [
+     4,
+     "lower fees, minimal or no taxes and lenient enforcement of rules"
+    ]
+   ],
+   "scene": {
+    "how": "over",
+    "a": "cargo-ship",
+    "b": "mask",
+    "light": "sea",
+    "light2": "steel",
+    "place": "water"
+   }
+  },
+  {
+   "key": "kafka-letter-stopped",
+   "sub": "thinkers",
+   "idea": "Kafka’s letter to his father never got past his mother",
+   "mood": "calm",
+   "who": "Franz Kafka",
+   "work": "Letter to His Father",
+   "top": "At thirty-six, Franz Kafka wrote his father a letter. It was forty-five pages long.",
+   "turn": [
+    "His father had asked why he was afraid of him, and he couldn’t say it to the man’s face. So he put down everything, back to the night when he was small and kept crying for water, and his father carried him out to the balcony in his nightshirt and shut the door.",
+    "He gave the letter to his mother to pass on. She gave it back to him."
+   ],
+   "line": "The answer was ready. It couldn’t get from one room to the next.",
+   "more": [
+    "We have this from his friend Max Brod, who kept Kafka’s papers. We don’t know what she said when she handed it back. Perhaps she thought it would make things worse. She had to live with both of them.",
+    "It isn’t a hate letter, which is what makes it hard to read. He isn’t asking for a new life, he says in it, only for some peace between them. What he’d wanted as a boy was “a little encouragement, a little friendliness”.",
+    "The world read it long after both of them were dead. The one man it was written to never did.",
+    "In a lot of our houses, too, the post goes through the mother. “Papa se bol dena.” You needn’t write forty-five pages. One line, sent straight to him, would already be further than Kafka got."
+   ],
+   "s": [
+    [
+     "Wikipedia, “Letter to His Father”",
+     "https://en.wikipedia.org/wiki/Letter_to_His_Father"
+    ],
+    [
+     "The Marginalian",
+     "https://www.themarginalian.org/2015/03/05/franz-kafka-letter-father/"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "The original letter, 45 pages long, was typewritten by Kafka and corrected by hand."
+    ],
+    [
+     1,
+     "According to Max Brod, Kafka gave the letter to his mother to deliver to his father but she never did."
+    ],
+    [
+     1,
+     "You asked me recently why I maintain that I am afraid of you."
+    ],
+    [
+     2,
+     "instead, she returned it to her son."
+    ]
+   ],
+   "scene": {
+    "how": "over",
+    "a": "envelope",
+    "b": "door",
+    "light": "lamp",
+    "light2": "moon",
+    "place": "room"
+   }
+  },
+  {
+   "key": "ghalib-not-a-brick",
+   "sub": "shayari",
+   "idea": "Ghalib: it is a heart, not a brick, so it fills with pain",
+   "mood": "warm",
+   "top": "Somebody has told you, again, that you’re too sensitive.",
+   "verse": {
+    "by": "Mirza Ghalib",
+    "years": "1797–1869",
+    "year": 1869,
+    "lines": [
+     "दिल ही तो है न संग-ओ-ख़िश्त दर्द से भर न आए क्यूँ",
+     "रोएँगे हम हज़ार बार कोई हमें सताए क्यूँ"
+    ],
+    "roman": [
+     "Dil hi to hai na sang-o-khisht, dard se bhar na aaye kyun",
+     "Royenge hum hazaar baar, koi humein sataaye kyun"
+    ],
+    "en": "It’s only a heart, not stone or brick. Why shouldn’t it fill with pain? We’ll cry a thousand times. Why should anyone torment us?"
+   },
+   "turn": [
+    "It’s only a heart, he says. It isn’t a stone or a brick, so why wouldn’t it fill up?",
+    "Look at the two small words at the start, “dil hi”. He isn’t boasting about a great poet’s heart. He’s saying it the way you’d say “bachcha hi to hai” about a child who has spilt the milk. What did you expect from it?"
+   ],
+   "line": "The brick stays dry. That’s the only thing it’s better at.",
+   "more": [
+    "The second line gets up off the floor. We’ll cry a thousand times, he says, and why should anyone bother us about it? You can hear it as a complaint to the one who’s hurting him. You can also hear a man telling the whole room to leave him alone and let him finish.",
+    "“Sang” is stone and “khisht” is brick, the things you build walls with. He could have said iron, or ice. He chose what a house is made of, and what lives in it is something else.",
+    "Shamsur Rahman Faruqi, who gave a good part of his life to reading Ghalib, counted every single verse of this ghazal among his favourites. So if this one has got to you, you’re in good company.",
+    "If someone near you is crying today, you don’t have to fix it. Sit down. Dil hi to hai."
+   ],
+   "s": [
+    [
+     "Frances Pritchett, Columbia University",
+     "https://franpritchett.com/00ghalib/115/115_01.html"
+    ],
+    [
+     "Rekhta",
+     "https://rekhta.org/couplets/dil-hii-to-hai-na-sang-o-khisht-dard-se-bhar-na-aae-kyuun-mirza-ghalib-ghazals"
+    ]
+   ],
+   "proof": [
+    [
+     2,
+     "dil hī to hai na sang-o-ḳhisht dard se bhar na aa.e kyuuñ"
+    ]
+   ],
+   "scene": {
+    "how": "inside",
+    "a": "brick-wall",
+    "b": "heart",
+    "light": "rain",
+    "light2": "lamp",
+    "place": "night"
+   }
+  },
+  {
+   "key": "shagun-notebook",
+   "sub": "people",
+   "idea": "the shagun envelope is an entry in a ledger that gets returned",
+   "mood": "light",
+   "top": "You put some notes and a one-rupee coin in an envelope, write your name on it, smile for the photo and go straight to the paneer.",
+   "turn": [
+    "Before the tent is down, somebody’s chacha is at the dining table with a notebook. Your name goes on the left and what you gave goes on the right.",
+    "It’s there so that when the next wedding is in your house, they can open the page, find you, and give back the same or a bit more. People give many reasons for the extra one rupee. In one of them it’s a tiny loan, so the account never closes."
+   ],
+   "line": "It’s a gift with a very long memory.",
+   "more": [
+    "The book has a name in many places: vyavahar, nyota, neota. Think about what it does. A wedding costs more than most families have lying around. So everyone puts in a little on your day, and you put in a little on theirs. It’s a loan from the whole colony, and there’s no bank in it.",
+    "It can turn sour. Somebody gives less than they got, and it’s remembered longer than the food. You’ve heard that conversation in the car going home.",
+    "But I like the one rupee. A round figure looks like a payment, finished and square. The extra coin says we’re not done with each other.",
+    {
+     "q": "So how much should I give?",
+     "a": "Ask your mother what they gave at yours. She knows. She may not even need the notebook."
+    }
+   ],
+   "s": [
+    [
+     "The Quint",
+     "https://www.thequint.com/news/india/curious-case-of-the-one-rupee-why-its-in-your-shagun-envelope"
+    ],
+    [
+     "Nyota, on the vyavahar book",
+     "https://nyota-web.pages.dev/blog/what-is-a-vyavahar-book/"
+    ]
+   ],
+   "proof": [
+    [
+     2,
+     "to create a permanent record of who gave what, so the family can reciprocate correctly in the future."
+    ],
+    [
+     2,
+     "a comparable or greater amount at your own family’s future events."
+    ],
+    [
+     1,
+     "the additional rupee connotes continuity and the hope of future exchanges"
+    ]
+   ],
+   "scene": {
+    "how": "opens",
+    "a": "envelope",
+    "b": "book-open",
+    "light": "gold",
+    "light2": "paper",
+    "place": "table"
+   }
+  },
+  {
+   "key": "hing-from-far-away",
+   "sub": "power",
+   "idea": "India’s hing is nearly all imported from Afghanistan and its neighbours",
+   "mood": "warm",
+   "top": "A pinch of hing in hot ghee, and the whole building knows whose dal is ready.",
+   "turn": [
+    "Ask anyone for the smell of an Indian kitchen and they’ll say that one. Yet India didn’t grow it. The plant wants a cold, dry mountain, and in 2020 we were buying about 1,200 tonnes a year from Afghanistan, Iran and Uzbekistan.",
+    "So the most desi thing in your masala dabba has crossed at least one border to get there."
+   ],
+   "line": "The smell of home comes to us from somebody else’s mountain.",
+   "more": [
+    "Hing is the dried milk of a root. Raw, it’s so strong that nobody could cook with it, so it’s cut with flour: usually rice flour in the south and wheat flour in the north. What’s in your dabba is some hing and some atta.",
+    "The bill is about 100 million dollars a year. In October 2020 government scientists planted a first seedling in a farmer’s field in Lahaul, in Himachal, to see if we could grow our own. It took about five years to see a flower.",
+    "I find it a comforting fact. We argue a lot about what is ours. And all this time the one thing we’d never call foreign was arriving in sacks from abroad.",
+    "Look at the small print on your dabba tonight. You’ll find the flour there too."
+   ],
+   "s": [
+    [
+     "Press Information Bureau, Government of India",
+     "https://pib.gov.in/PressReleasePage.aspx?PRID=1665796"
+    ],
+    [
+     "Yahoo Finance",
+     "https://uk.finance.yahoo.com/news/story-of-hing-the-spice-delicious-dals-are-tempered-with-065004005.html"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "India imports about 1200 tonnes of raw asafoetida annually"
+    ],
+    [
+     1,
+     "from Afghanistan, Iran and Uzbekistan"
+    ],
+    [
+     1,
+     "The first seedling of asafoetida was planted by Dr. Sanjay Kumar"
+    ],
+    [
+     1,
+     "on 15th October, 2020 at farmer’s field in village Kwaring of Lahaul valley"
+    ],
+    [
+     1,
+     "In India, we do not have Ferula assa-foetida"
+    ]
+   ],
+   "scene": {
+    "how": "reaches",
+    "a": "pot",
+    "b": "roots",
+    "light": "ember",
+    "light2": "dawn",
+    "place": "hills"
+   }
+  },
+  {
+   "key": "paracetamol-mystery",
+   "sub": "science",
+   "side": "made",
+   "idea": "how paracetamol stops pain is still not settled",
+   "mood": "calm",
+   "top": "There’s a strip of paracetamol in your house right now. Fridge door, bedside drawer or your mother’s purse.",
+   "turn": [
+    "Doctors have been giving it to people for more than a hundred years. So you’d think somebody could tell you how it kills pain.",
+    "They’re still arguing. The explanation that was taught for years has been picked apart, and the newer ones point to the brain, and not to the place that hurts. One review by people who study it for a living simply calls it a mystery."
+   ],
+   "line": "It’s the most ordinary thing in the house, and we’re still working out what it does.",
+   "more": [
+    "The old story was that it works like its cousins, aspirin and ibuprofen, by stopping a chemical at the sore spot. It doesn’t fit well. Paracetamol does very little for swelling, and swelling is what the cousins are good at.",
+    "The story now goes like this. Your liver breaks the tablet down, a piece of it travels to the brain, and there it’s turned into something else that turns the pain down. There’s good evidence for parts of it. The people writing the reviews still say it isn’t fully understood.",
+    "That isn’t a reason to be afraid of it, or to be casual. The safe amount is known well, and it’s the number printed on the strip. Too much of it harms the liver.",
+    "I like knowing this. A great deal of medicine works that way: first we find out that it helps, and then we spend a century on why."
+   ],
+   "s": [
+    [
+     "A review of paracetamol, PubMed Central",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC8654482"
+    ],
+    [
+     "A review of how it works, PubMed Central",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC10066900/"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "Despite being in clinical use for over a century, the precise mechanism of action of this familiar drug remains a mystery."
+    ],
+    [
+     2,
+     "the paracetamol MoA remained complex and not yet fully understood"
+    ]
+   ],
+   "scene": {
+    "how": "opens",
+    "a": "pills",
+    "b": "brain",
+    "light": "steel",
+    "light2": "violet",
+    "place": "table"
+   }
+  },
+  {
+   "key": "darwin-marry-list",
+   "sub": "thinkers",
+   "idea": "Darwin’s two-column list on whether to marry",
+   "mood": "light",
+   "who": "Charles Darwin",
+   "work": "“This is the Question” (notes on marriage, 1838)",
+   "top": "One summer, Charles Darwin took a sheet of paper, drew two columns and tried to work out whether to get married.",
+   "turn": [
+    "On one side he put less money for books, and being forced to visit relatives. On the other he put a friend in old age, who would be “better than a dog anyhow”.",
+    "The case against was strong. He even wrote down that a wife was a terrible loss of time. Then, at the bottom of the other column, he wrote: Marry, Marry, Marry."
+   ],
+   "line": "Some sums get done after the answer.",
+   "more": [
+    "Under it he put Q.E.D., the way you finish a proof in school. Then he turned the page over and began on the next question. When? Soon or late?",
+    "What had tipped it wasn’t in either column as an argument. It was a picture. He imagined his whole life spent working like a neuter bee, and nothing after all, and then a soft wife on a sofa by a good fire. You can hear him stop counting.",
+    "That November he asked his cousin Emma Wedgwood. She said yes, and he wrote in his journal, “The day of days!” They married in January.",
+    "Make a list like that the next time you’re stuck. Don’t add up the columns. Look at which one you’re enjoying."
+   ],
+   "s": [
+    [
+     "Darwin Correspondence Project, Cambridge",
+     "https://www.darwinproject.ac.uk/tags/about-darwin/family-life/darwin-marriage"
+    ],
+    [
+     "Darwin Online, the manuscript",
+     "https://darwin-online.org.uk/converted/manuscripts/Darwin_C_R_CUL-DAR210.8.2.html"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "better than a dog anyhow"
+    ],
+    [
+     2,
+     "terrible loss of time"
+    ],
+    [
+     2,
+     "Forced to visit & receive relations"
+    ],
+    [
+     2,
+     "less money for books &c"
+    ]
+   ],
+   "scene": {
+    "how": "shadow",
+    "a": "person-think",
+    "b": "ring",
+    "light": "paper",
+    "light2": "rose",
+    "place": "room"
+   }
+  },
+  {
+   "key": "nazeer-banjara",
+   "sub": "shayari",
+   "idea": "Nazeer: all the show stays behind when the banjara loads up",
+   "mood": "calm",
+   "top": "The cupboard won’t shut any more, and there’s one more parcel out for delivery.",
+   "verse": {
+    "by": "Nazeer Akbarabadi",
+    "years": "1735–1830",
+    "year": 1830,
+    "lines": [
+     "सब ठाठ पड़ा रह जावेगा",
+     "जब लाद चलेगा बंजारा"
+    ],
+    "roman": [
+     "Sab thaath pada reh jaavega",
+     "Jab laad chalega banjara"
+    ],
+    "en": "All the show will be left lying here when the banjara loads up and goes."
+   },
+   "turn": [
+    "All this show will be left lying where it is, he says, when the banjara loads up and goes.",
+    "Banjaras were the traders who crossed the country with bullocks, carrying salt and grain. He’s talking to a rich one, and he has just gone through the man’s whole load with him: sugar, raisins, ginger, saffron, cloves. He’s enjoying it. Then he puts all of it down on the road."
+   ],
+   "line": "He made the list with love, and he still left it there.",
+   "more": [
+    "Nazeer lived in Agra and wrote in the language of its bazaar, about kites, melons, bread and fairs. The critics of his time didn’t think that was poetry. People sang him anyway, and beggars and schoolchildren knew this one by heart more than a hundred years later.",
+    "Every verse of the poem ends on these same words. He keeps filling the cart, and the refrain keeps emptying it. After a while you begin to wait for it, almost cheerfully.",
+    "Who is the banjara? Some say he’s death. Some say he’s you, and that one day you set off and the cart doesn’t. The poem lets you have both.",
+    "You don’t have to throw anything away tonight. You could just take out the good plates and use them on a Tuesday."
+   ],
+   "s": [
+    [
+     "Rekhta",
+     "https://rekhta.org/nazms/banjaara-naama-tuk-hirs-o-havaa-ko-chhod-miyaan-mat-des-bides-phire-maaraa-nazeer-akbarabadi-nazms?lang=hi"
+    ],
+    [
+     "Wikipedia, “Banjaranama”",
+     "https://en.wikipedia.org/wiki/Banjaranama"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "सब ठाठ पड़ा रह जावेगा जब लाद चलेगा बंजारा"
+    ],
+    [
+     2,
+     "सब ठाठ पड़ा रह जावेगा जब लाद चलेगा बंजारा"
+    ]
+   ],
+   "scene": {
+    "how": "behind",
+    "a": "cart",
+    "b": "skyline",
+    "light": "gold",
+    "light2": "dusk",
+    "place": "desert"
+   }
   }
  ]
 }
