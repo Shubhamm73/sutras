@@ -1,0 +1,24 @@
+The light of 2026-12-24: 51 posts
+ok   phone: 51 of 51 scenes open
+ok   phone: every figure scene has its words
+ok   phone: nothing sticks out sideways
+ok   phone: the column kept its height (nothing jumped)
+ok   phone: every scene moves with the scroll
+ok   phone: scrolling, processor 4 times slower: 290 frames, middle 16.7 ms, 95% under 16.8 ms, late 2.8%, longest 50 ms
+ok   phone: no script error
+ok   tablet: 51 of 51 scenes open
+ok   tablet: every figure scene has its words
+ok   tablet: nothing sticks out sideways
+ok   tablet: the column kept its height (nothing jumped)
+ok   tablet: every scene moves with the scroll
+ok   tablet: scrolling, processor 2 times slower: 301 frames, middle 16.7 ms, 95% under 16.7 ms, late 0.0%, longest 17 ms
+ok   tablet: no script error
+ok   laptop: 51 of 51 scenes open
+ok   laptop: every figure scene has its words
+ok   laptop: nothing sticks out sideways
+ok   laptop: the column kept its height (nothing jumped)
+ok   laptop: every scene moves with the scroll
+ok   laptop: scrolling, processor 2 times slower: 299 frames, middle 16.7 ms, 95% under 16.7 ms, late 0.7%, longest 33 ms
+ok   laptop: no script error
+ok   phone, reduced motion: scenes stand still under reduced motion
+all good
