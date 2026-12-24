@@ -12,19 +12,20 @@
 .kn{height:86px;margin:18px 0 -6px}.tK{display:block;overflow:visible}
 @keyframes tu{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes tv{from{stroke-dashoffset:0}to{stroke-dashoffset:-1}}
 @keyframes tt{0%{stroke-dashoffset:0;opacity:0}6%,92%{opacity:1}100%{stroke-dashoffset:-1;opacity:0}}
-@keyframes tw{from{transform:scaleY(0)}to{transform:none}}@keyframes tz{from{transform:scale(0)}60%{transform:scale(1.35)}to{transform:none}}
+@keyframes tx{0%{stroke-opacity:1}12%,100%{stroke-opacity:0}}@keyframes tw{from{transform:scaleY(0)}to{transform:none}}@keyframes tz{from{transform:scale(0)}60%{transform:scale(1.35)}to{transform:none}}
 @media(prefers-reduced-motion:no-preference){
 .sda .post{timeline-scope:--t,--u}.sda .tk{view-timeline:--u block}
 .sda .tG:not(.hdl){view-timeline:--g block}.sda .tG:not(.hdl) :is(.tl,.tip){animation:tu 1s linear both;animation-timeline:--g;animation-range:cover 28svh cover calc(28svh + var(--h))}.sda .tG:not(.hdl) .tip{animation-name:tt}
 .sda .tS .tl{animation:tu 1s linear both,tv 1s linear forwards;animation-timeline:--u,--t;animation-range:cover 28svh cover calc(28svh + var(--sh1)),cover calc(100svh - var(--sh) - var(--gap) - 70px) cover calc(100svh - var(--sh) - 60px)}
-.sda .tS .tip{animation:tt 1s linear both;animation-timeline:--u;animation-range:cover 28svh cover calc(28svh + var(--sh1))}
-.wide.sda .tS .tl{animation-range:cover 28svh cover calc(28svh + var(--sh1)),cover 49svh cover 66svh}
+/* the bright tip goes out as soon as its thread is pulled through */
+.sda .tS .tip{animation:tt 1s linear both,tx 1s linear forwards;animation-timeline:--u,--t;animation-range:cover 28svh cover calc(28svh + var(--sh1)),cover calc(100svh - var(--sh) - var(--gap) - 70px) cover calc(100svh - var(--sh) - 60px)}
+.wide.sda .tS :is(.tl,.tip){animation-range:cover 28svh cover calc(28svh + var(--sh1)),cover 49svh cover 66svh}
 .sda .tW{view-timeline:--w block}.sda .tW i{animation:tw 1s linear both;animation-timeline:--w;animation-range:cover 28svh cover calc(28svh + var(--h))}
 .sda .tb{view-timeline:--b block}.sda .tb i{animation:tz 1s linear both;animation-timeline:--b;animation-range:cover 28svh cover 34svh}
 .sda .tK{view-timeline:--k block}.sda .tK .tl{animation:tu 1s linear both;animation-timeline:--k;animation-range:cover 12svh cover 34svh}.sda .tK .bd{animation:tz 1s linear both;animation-timeline:--k;animation-range:cover calc(13svh + var(--i)*1svh) cover calc(17svh + var(--i)*1svh)}
 /* the first of the day draws itself: out of the word, down, and over the first thing */
 .hdl .tl{animation:tu 1.1s .35s cubic-bezier(.5,.1,.5,1) both}.hdl .tip{animation:tt 1.1s .35s cubic-bezier(.5,.1,.5,1) both}
-.sda .tS.first .tl{animation:tu 1.7s 1.4s cubic-bezier(.35,.1,.3,1) both,tv 1s linear forwards;animation-timeline:auto,--t;animation-range:normal,cover calc(100svh - var(--sh) - var(--gap) - 70px) cover calc(100svh - var(--sh) - 60px)}.wide.sda .tS.first .tl{animation-range:normal,cover 49svh cover 66svh}.sda .tS.first .tip{animation:tt 1.7s 1.4s cubic-bezier(.35,.1,.3,1) both;animation-timeline:auto}
+.sda .tS.first .tl{animation:tu 1.7s 1.4s cubic-bezier(.35,.1,.3,1) both,tv 1s linear forwards;animation-timeline:auto,--t;animation-range:normal,cover calc(100svh - var(--sh) - var(--gap) - 70px) cover calc(100svh - var(--sh) - 60px)}.wide.sda .tS.first .tl{animation-range:normal,cover 49svh cover 66svh}.sda .tS.first .tip{animation:tt 1.7s 1.4s cubic-bezier(.35,.1,.3,1) both,tx 1s linear forwards;animation-timeline:auto,--t;animation-range:normal,cover calc(100svh - var(--sh) - var(--gap) - 70px) cover calc(100svh - var(--sh) - 60px)}.wide.sda .tS.first .tip{animation-range:normal,cover 49svh cover 66svh}
 }
 /* the word it comes from: the letters hang from the thread, as they do from their own top line */
 .hd{position:relative;padding:4px var(--side) 0}.hd .day{padding:0;display:block}.hd .mean{display:flex;align-items:flex-start;gap:16px;margin-top:8px}.su{flex:none;font:500 46px/66px var(--deva);height:66px;color:var(--ink);letter-spacing:0}.mean p{color:color-mix(in oklab,var(--ink) 74%,var(--bg));font:400 18px/1.42 var(--serif);letter-spacing:-.004em;padding-top:27px;text-wrap:balance}
