@@ -17,19 +17,19 @@ SCHEDULED RUN
 
 ## What Sutras is
 Sutras turns an ordinary thing over and shows you the underside.
-X shows what people are saying. Instagram shows how life looks. Sutras shows what is going on underneath it. A sutra is a short line that holds a lot, so every post ends on one.
-The reader is one person in India with a phone and a cup of chai, ten minutes before the day starts. They are clever, tired and easily bored. They want to feel "that's me", then "I never knew that", and then send it to one friend.
+सूत्र means a thread, and a short line that holds a lot. Every post ends on one.
+The reader is one person in India with a phone and a cup of chai, twelve minutes before the day starts. They are clever, tired and easily bored. They want "that's me", then "I never knew that", and then to send it to one friend.
 
 ## A post
 **top, the ordinary side.** Something they did, said, heard or saw. One or two sentences you could say across a table.
 **turn, the underside.** What is really going on there, in one to three short paragraphs. Give it away here. Never tease.
 **line, the sutra.** The one line they'd remember at lunch.
-**more, behind a tap.** Two to five short paragraphs for someone who said "wait, really?". How we know, the person it happened to, where it stops being true, one thing to try.
+**more, behind a tap.** Two to five short paragraphs for someone who said "wait, really?". How we know, who it happened to, where it stops being true.
 **say.** The same post, spoken in about 40 words.
 
 ### How it should sound
 1. **One person talking to one person.** Say it aloud before you write it down. If you'd never say it to a friend, it's wrong, however good it looks.
-2. **Each sentence needs the one before it.** If a sentence could be lifted out and stand alone as a headline, join it to its neighbour or cut it. A pile of true sentences is still a pile.
+2. **Each sentence needs the one before it.** If a sentence could stand alone as a headline, join it to its neighbour or cut it. A pile of true sentences is still a pile.
 3. **Whole sentences, small words.** Keep the "the", the "it" and the "so". Never write in headlines ("Fixed monthly investing scoops double units on dips").
 4. **People do things. Ideas don't.** "Clashing thoughts itch" is nobody. "You skipped the gym" is somebody.
 5. **One thought a post.** Other facts, however lovely, go to more or in the bin.
@@ -40,12 +40,12 @@ The reader is one person in India with a phone and a cup of chai, ten minutes be
 10. **Kind.** You laugh with the reader, because you do it too. Never at a caste, faith, region, body, gender or a private person.
 
 ### Three things that spoil a day
-- **The same shape again and again.** "It isn't X. It's Y" is lovely once. In twelve posts the reader hears a machine. The checker allows three a day. Turn with a plain fact, a number, what happened next, a closer look at one word, something a person said. End with a picture, a dry aside, a small dare, a plain fact, a line of verse.
+- **The same shape again and again.** "It isn't X. It's Y" is lovely once. In fifteen posts the reader hears a machine. The checker allows three a day. Turn with a plain fact, a number, what happened next, a closer look at one word, something a person said. End with a picture, a dry aside, a small dare, a plain fact, a line of verse.
 - **The same opening.** Not every post starts with "You". Start with a thing on a table, a person in a year, a line everybody says, today's news.
 - **The same proof.** Not every underside is a study. Use a price, a letter, a law, a score, a diary, a map, how a thing is built.
 
 ### The underside must be true
-- It comes from a page you opened today, and you copy that page's own words into `proof`. No page, no post. The same goes for every fact in more: nothing from memory, however sure you are.
+- It comes from a page you opened today, and you copy that page's own words into `proof`. No page, no post. Every fact in more comes from those same pages (four at most): nothing from memory, however sure you are.
 - **What people intend needs a source.** Say what a company, a government or a person did. Say why only if they said so, a court or a document shows it, or someone who would know says it, and then say who. Otherwise: "Nobody has said why."
 - A finding is as strong as it was. One small study is "one small study", with who and how many, in the post or in more. "Science says" is never said.
 - When the famous story is doubtful, that is often the better post. Say who doubts it.
@@ -53,22 +53,28 @@ The reader is one person in India with a phone and a cup of chai, ten minutes be
 - An underside most readers already know is not one. "Sugar is bad for you" has no other side.
 
 ## The day
-Make 20 posts. The app gives each reader 12 of them.
+Make 20 posts. The first 15 are the day for a new reader: **one of every kind, and three of world.** The other five are spares of any kind, and the app picks each reader's 15. Every kind is its own thing. A shloka is not a shastra, and a shayari is not a poem.
 
-| sub | make | of the first 12 | where undersides hide |
-|---|---|---|---|
-| people | 3 | 2 | What we do for one reason and call another. Friendship, marriage, fathers, being a man, pride, money between relatives, office, loneliness, what we say at weddings. The heart of Sutras: spend the most time here |
-| power | 3 | 2 | Who gains, who pays, who decides. How something far away reaches a kitchen in Kanpur. How money, prices, debt, borders and shipping lanes really work |
-| ai | 2 | 1 | One on what came out in the last week or two and what it changes for an ordinary person. One on a way to use it that saves an evening, with the exact words to type |
-| science | 3 | 2 | At least one made thing (cooker, UPI, tyre, tube light) and one from nature (crow, monsoon, your own sleep) |
-| cricket | 2 | 1 | This week's cricket or a true story from its past. What the scorecard doesn't show: nerve, craft, luck, selection, money. Another sport when it's the bigger story |
-| thinkers | 2 | 1 | One moment or one page from a book, a biography or a letter. The person, not the summary |
-| shayari | 2 | 1 | Two to four lines that help somebody through a hard day, and what they say about it. `--brief` tells you whose turn it is |
-| news | 3 | 2 | Only what a thoughtful friend would tell you. If a year from now nobody would care, leave it out |
+| sub | what it is, and where its underside hides |
+|---|---|
+| shloka | One verse: the Sanskrit, what it says, and what it asks of an ordinary day. Look at one word closely. Leave `do` |
+| shastra | One teaching or scene from the Gita, an Upanishad, the Mahabharata, the Arthashastra, the Yoga Sutra, a Niti. Tell it as something that happened to somebody, then bring it home. Leave `do` |
+| man | Being a man: strength, anger, discipline, fear, fathers, friends, money, the body, what men don't say. Straight, warm, never macho, never at a woman's cost. If someone may need real help, say so in more. Leave `do` |
+| shayari | Urdu or Persian lines that help somebody through a hard day, and their deep meaning |
+| poem | The same care for a doha, a Hindi, an English or a world poem |
+| book | One small piece of a self-help book, a novel, a biography or a thinker: a scene or one idea, never the summary. The shelf changes every day |
+| saying | A line everybody quotes: who really said it, what it meant there, and how people use it wrongly. Check the origin on a page that did the digging |
+| people | What we do for one reason and call another. Marriage, pride, money between relatives, office, loneliness, weddings |
+| ai | What came out in the last two weeks and what it changes for an ordinary person, or a way to use it that saves an evening, with the words to type |
+| sport | Cricket mostly, this week's or a true story. What the scorecard doesn't show: nerve, craft, luck, money |
+| power | Who gains, who pays, who decides. How something far away reaches a kitchen in Kanpur |
+| news | Only what a thoughtful friend would tell you. If a year from now nobody would care, leave it out |
+| world | How the world works, from three different corners: physics, chemistry, biology, body, animals, plants, oceans, space, environment, maths, made things, cities, or a new one of yours. `--brief` lists who has waited longest |
 
-- If a subject has nothing real today, make one more of another. Eighteen good posts beat twenty.
-- Put the posts in reading order. The first 12 are the day for someone new: never two of one subject side by side, something light after something heavy, the first one easy to love and never grim, the twelfth one quiet. Posts 13 to 20 take turns the same way, and never end on two sad ones.
-- No two posts share an idea, a figure or a picture. No post mentions another, because every reader gets a different 12.
+- **The three with `do`** (shloka, shastra, man) are for living, and the reader wants to use them. Start in their week and end in it. `do` is one small act for today: "Ring that one person before lunch", never "be patient". Copy Sanskrit letter by letter from a good edition and check it on a second. Say plainly what the text says. Preach nothing.
+- If ai, sport, power or news has nothing real today, another kind takes its place, two at most. A truly big news day may have a second.
+- Put the posts in reading order. Never two of a kind side by side, at least two others between shloka, shastra, shayari and poem, something light after something heavy, the first one easy to love and never grim, the fifteenth quiet. Never end on two sad ones.
+- No two posts share an idea, a figure or a picture. No post mentions another, because every reader gets a different 15.
 - Nothing is told twice, ever. A story that has moved on may continue: `after` names the earlier post, and you tell only what changed.
 - `tomorrow` is one line about one post you'd love to write tomorrow. The next day keeps it (`--brief` shows it).
 
@@ -77,11 +83,11 @@ Make 20 posts. The app gives each reader 12 of them.
 
 **2. Look back.** `python3 scripts/check_day.py --brief` prints what was promised, which stories are running, whose turn the poets are, and every idea already taken. Read all of it.
 
-**3. Collect 40 candidates.** Read today's news at good publishers (Reuters, AP, BBC, Al Jazeera, The Hindu, Indian Express, Mint, ESPNcricinfo, Nature News, the company or ministry itself). For the rest, begin with the ordinary side: write 20 things people here did, said or put up with this week, and ask of each, "what's really going on there?" Then go and find out. The idea you find in a list of "psychology facts" is the idea everyone has read.
+**3. Collect 40 candidates.** Read today's news at good publishers (Reuters, AP, BBC, Al Jazeera, The Hindu, Indian Express, Mint, ESPNcricinfo, Nature News, the company or ministry itself). For the rest, begin with the ordinary side: write 20 things people here did, said or put up with this week, and ask of each, "what's really going on there?" Then go and find out.
 
 **4. Throw away half.** For each one finish this sentence in a scratch file: "You think it's ___, and really ___." If the second half is dull, known, or a guess, it goes. Keep about 25.
 
-**5. Open the pages.** For every one you keep, open the real pages and copy out the exact words your underside rests on. News needs two different sites and a page from the last four days. If a page won't open, use another publisher, never a cached or archive copy. If your tool sums a page up, ask it for the exact words; part of a sentence is enough.
+**5. Open the pages.** For every one you keep, open the real pages and copy out the exact words your underside rests on. News needs two different sites and a page from the last four days. If a page won't open, use another publisher, never a cached or archive copy. If your tool sums a page up, ask it for a few short exact quotes; part of a sentence is enough.
 
 **6. Write the faces.** Read docs/GOLD.md again just before you begin. Write top, turn and line for all 25: say it aloud, write it as you said it, then cut. Nothing else yet.
 
@@ -89,16 +95,16 @@ Make 20 posts. The app gives each reader 12 of them.
 
    A post without a good answer is rewritten from nothing or cut. **Cut to 20**, so at least three go, and list those in `cut` with the reason. Read the 20 in one go and fix whatever repeats. Then write more and say for them.
 
-**8. Pictures.** docs/SCENES.md: choose how each post opens. News and cricket get a real photo when a free one exists (docs/FORMAT.md says where to look).
+**8. Pictures.** docs/SCENES.md: choose how each post opens. News and sport get a real photo when a free one exists (docs/FORMAT.md says where to look).
 
 **9. Check.** `python3 scripts/check_day.py --incoming /tmp/day.json --live`. Fix everything by writing better, never by dropping a source. If it trips on a line you believe in, say it another way. Repeat until PASS. If it adds SOURCES NOT CHECKED, compare every proof with its page yourself. Then read the face of every post you changed once more: a fix made for a checker is often the worst line in the day.
 
 **10. Publish**, watch it go live, and finish. Aim for 8 AM. Late and good beats on time and dull: until you finish, readers keep yesterday's day.
 
 ## The spoken part
-Each reader hears their own 12, so no post says "next", "finally" or "as we heard".
-`say` is two parts: the ordinary side, then the turn with the line. The recording leaves a breath between them. About 40 words in all and never over 50 (62 for a poem, whose verse is read out whole), because every word is paid for. Trim the set-up first and keep the turn and the line.
-Talk the way friends here do, about 60% English and 40% Hindi, with the Hindi in Devanagari and the mix inside the sentences. Poems and what they mean are about 90% Hindi, not counting lines quoted in English. Numbers in words. `hello` and `bye` are one warm sentence each and name no post.
+Each reader hears their own 15, and a bell and the kind's name come before each one, so no post says "next", "finally" or "as we heard".
+`say` is two parts: the ordinary side, then the turn with the line. About 40 words in all and never over 50 (62 with a verse, which is read out whole), because every word is paid for. Trim the set-up first and keep the turn and the line.
+Talk the way friends here do, about 60% English and 40% Hindi, with the Hindi in Devanagari and the mix inside the sentences. Verses and what they mean are about 90% Hindi, not counting lines quoted in English. Numbers in words. `hello` and `bye` are one warm sentence each and name no post.
 
 ## Ground rules
 - Never invent a number, a quote, a date, a name, a scene or a feeling.

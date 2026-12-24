@@ -19,23 +19,25 @@ One JSON file: UTF-8, plain text only, curly quotes “ ” ’, no HTML, no * o
 | field | what goes in |
 |---|---|
 | key | short name: small letters, digits, hyphens. Never used before |
-| sub | people, power, ai, science, cricket, thinkers, shayari or news |
-| side | science only: "made" or "nature" |
+| sub | shloka, shastra, man, shayari, poem, book, saying, people, ai, sport, power, news or world |
+| do | shloka, shastra and man: one small act for today, one sentence, up to 140 characters |
+| corner | world: physics, chemistry, body, made things ... in small letters |
 | idea | the point in a few plain words, as you'd file it ("men’s friendships last on doing things together"). Readers don't see it. It keeps us from telling a thing twice |
 | mood | light, warm, calm, tense or grim. A death in the news is never light |
 | top | the ordinary side, up to 150 characters |
 | turn | a list of 1 to 3 paragraphs, about 40 to 90 words together |
 | line | the sutra, up to 115 characters |
-| more | a list of 2 to 5 paragraphs, about 90 to 180 words together. One may be a question the reader taps: {"q": "...", "a": "..."}, never on grim or shayari. At most two hard words, explained like this: {fiscal deficit\|What the government spends beyond what it earns.} |
-| say | ["the ordinary side", "the turn and the line"], spoken, about 40 words together, 50 at most (62 for a poem) |
+| more | a list of 2 to 5 paragraphs, about 90 to 180 words together. One may be a question the reader taps: {"q": "...", "a": "..."}, never on a grim post or one with a verse. At most two hard words, explained like this: {fiscal deficit\|What the government spends beyond what it earns.} |
+| say | ["the ordinary side", "the turn and the line"], spoken, about 40 words together, 50 at most (62 with a verse) |
 | s | 1 to 4 pages you opened: ["Publisher", "https://the exact page"]. News: two different sites |
 | proof | [[1, "the page's own words"], ...] where 1 means the first page in s. Copy exactly, 3 to 60 words. Enough of them to carry the turn, and every figure on the face must be in one (or be a year in the page's address). Write an everyday number in words: "a one-rupee coin", "at thirty-six" |
 | scene | how the post opens: docs/SCENES.md |
-| ph | a real photo, for news and cricket whenever a free one exists |
+| ph | a real photo, for news and sport whenever a free one exists |
 | after, new | only when a story continues: the earlier post's key, and one short line on what changed |
 | kept | true, on the one post that keeps yesterday's promise |
-| who, work | thinkers: the person, and the book, letter or speech |
-| verse | shayari, below |
+| who, work | book: the author and the title, with `shelf`: "self-help", "novel", "biography" or "ideas". saying: who can be shown to have said it first, or "Nobody knows", and where it stands |
+| work, at | shastra: the text, and where in it: "Arthashastra", "2.9" |
+| verse | shloka, shayari and poem, and a shastra if you like. Below |
 
 ## A verse
 ```json
@@ -44,9 +46,10 @@ One JSON file: UTF-8, plain text only, curly quotes “ ” ’, no HTML, no * o
  "roman": ["Maut ka ek din muayyan hai", "Neend kyun raat bhar nahin aati"],
  "en": "The day of death is fixed. Then why does sleep not come all night?"}
 ```
-Readers see top, the verse, turn, line. Hindi and Urdu lines are in Devanagari with `roman` beside them. English poems have `lines` only. `year` is when the lines were first published, or the poet's last year, and must be before 1929. A translated verse has `tr`: "Edward FitzGerald, 1859" (also before 1929) or "Sutras" for our own.
-Find the lines on two different sites under this poet's name and follow the better page letter by letter. For a poet marked NO LINES, write lines of our own on their idea, set `own`: true, and say in more that the lines are ours.
-In `say`, the verse is spoken word for word.
+For a shloka: {"by": "Bhagavad Gita", "at": "6.35", "lines", "roman", "en"} and no years; `en` is our own plain words.
+Readers see top, the verse, turn, line, do. Hindi and Urdu lines are in Devanagari with `roman` beside them. English poems have `lines` and `en`, no `roman`. `year` is when the lines were first published, or the poet's last year, and must be before 1929. A translated verse has `tr`: "Edward FitzGerald, 1859" (also before 1929) or "Sutras" for our own.
+Find the lines on two different sites under this name and follow the better page letter by letter. For a poet marked NO LINES, write lines of our own on their idea, set `own`: true, and say in more that the lines are ours.
+In `say`, a Hindi, Urdu or Sanskrit verse is spoken word for word. Of an English poem, speak at least the line the post rests on.
 
 ## A photo
 Look on Wikimedia Commons for the thing itself (the person, the ground, the street), never a stand-in.
