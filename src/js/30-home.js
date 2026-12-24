@@ -26,7 +26,7 @@ const WIDE=()=>document.documentElement.classList.contains('wide');let stT=0;con
 if(!SDA||RM.matches){addEventListener('scroll',step,{passive:true});addEventListener('resize',step,{passive:true})}
 RM.addEventListener&&RM.addEventListener('change',()=>location.reload());
 /* ---- the page of the day ---- */
-const greet=d=>`<p class="day">${wday(d)}, ${dlong(d)}</p><div class="mean"><span class="su" lang="sa">सूत्र</span><p>a thread. Also, a short line that holds a lot.</p></div>`;
+const greet=d=>`<p class="day">${wday(d)}, ${dlong(d)}</p><div class="mean"><span class="su" lang="sa">सूत्र<i></i></span><p>a thread. Also, a short line that holds a lot.</p></div>`;
 function retPick(){/* a line kept weeks ago comes back once, in the middle of a day: after two weeks, then two months, then half a year */
  const t=today(),r=ST.ret;if(r._d==t)return r._id&&ST.saved[r._id]?r._id:null;const W=[14,60,180],c=Object.entries(ST.saved).filter(([id,s])=>isObj(s)&&(s.line||s.take)&&(s._at||s._sv)&&!LIST.some(p=>p.id==id)).map(([id,s])=>{const n=(r[id]||0),age=(Date.now()-(s._at||s._sv))/864e5;return[id,n<3&&age>=W[n]?age-W[n]:-1]}).filter(x=>x[1]>=0).sort((a,b)=>b[1]-a[1]);
  const id=c.length?c[0][0]:null;r._d=t;r._id=id;if(id)r[id]=(r[id]||0)+1;saveST('ret');return id}
