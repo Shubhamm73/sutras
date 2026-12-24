@@ -148,12 +148,12 @@
    ],
    "s": [
     [
-     "Nature News",
-     "https://www.nature.com/articles/nature.2013.12175"
+     "Smithsonian Magazine",
+     "https://www.smithsonianmag.com/smithsonian-institution/ask-smithsonian-why-do-we-get-prune-fingers-180956024/"
     ],
     [
-     "Newcastle University",
-     "https://www.ncl.ac.uk/press/articles/archive/2013/01/getagrip-whywegetwrinklyfingersandtoes.html"
+     "The Conversation",
+     "https://theconversation.com/how-finger-wrinkles-help-us-handle-slippery-stuff-11495"
     ],
     [
      "PubMed",
@@ -163,15 +163,19 @@
    "proof": [
     [
      1,
-     "researchers have known since the 1930s that the effect does not occur when there is nerve damage in the fingers."
+     "starting in the 1930s and going through the 2000s"
     ],
     [
      1,
-     "the distinctive wrinkling is caused by blood vessels constricting below the skin."
+     "if the nerves that fed the hands had been damaged, fingers would not wrinkle after being soaked in water"
+    ],
+    [
+     1,
+     "the constriction of multiple blood vessels beneath the skin"
     ],
     [
      2,
-     "They were 12% faster with the wet marbles if their fingers were wrinkled."
+     "wrinkled fingers transferred the submerged objects 12% faster than unwrinkled fingers"
     ],
     [
      3,
@@ -474,10 +478,6 @@
      "The strikes on the Ukrainian capital left more than 330,000 people without power"
     ],
     [
-     1,
-     "a US-brokered ceasefire was due to begin at 21:01 GMT on Wednesday"
-    ],
-    [
      2,
      "Russia's Defense Ministry confirmed the plan on Dec. 14."
     ],
@@ -488,6 +488,10 @@
     [
      2,
      "on Dec. 23 and last for 48 hours"
+    ],
+    [
+     2,
+     "Christmas ceasefire to begin at 11:01 p.m. Kyiv time as Russia's mass attack continues"
     ]
    ],
    "scene": {
@@ -1264,6 +1268,108 @@
   [
    "Google’s live translation in 70 languages",
    "an announcement; nobody I could read had used it in a real shop"
+  ]
+ ],
+ "read": [
+  [
+   "liked-more-than-you-think",
+   "the person I talked to was underrating how much I liked them too",
+   "the friend who replays every conversation"
+  ],
+  [
+   "small-upi-buzz-stops",
+   "banks may stop texting for payments under five hundred rupees from January",
+   "my father, who trusts only the SMS"
+  ],
+  [
+   "dishwater-fingers",
+   "wrinkled fingers are the nerves pulling the skin in, not water puffing it up",
+   "anyone doing the dishes tonight"
+  ],
+  [
+   "axar-stuck-to-it",
+   "Axar has taken four in an innings only twice in 346 T20 matches",
+   "the cricket group that shared only the sixes"
+  ],
+  [
+   "tatkal-queue",
+   "two in three requests on the ticket site in June came from bots",
+   "my cousin who never gets a Tatkal ticket"
+  ],
+  [
+   "its-just-gas",
+   "marriage got men to hospital sooner after a heart attack, but not women",
+   "a friend whose mother says she is fine"
+  ],
+  [
+   "ask-me-first",
+   "an AI can tell a question is unclear and answer it anyway without saying so",
+   "a colleague planning a trip with one prompt"
+  ],
+  [
+   "ukraine-one-minute-past",
+   "at least nineteen people were killed in the day before the truce was due",
+   "nobody; I would only sit with it"
+  ],
+  [
+   "matchstick-half",
+   "the red phosphorus is on the box and never on the matchstick",
+   "my niece who has a chemistry exam"
+  ],
+  [
+   "gandhi-first-case",
+   "Gandhi gave back his thirty rupee fee and ran from his first case",
+   "the new joiner who froze in the meeting"
+  ],
+  [
+   "roti-sack-of-urea",
+   "a sack the farmer gets for three hundred was costing the government thousands",
+   "an uncle who thinks only petrol comes from the Gulf"
+  ],
+  [
+   "whitman-very-well",
+   "the famous line is followed by a calm very well then",
+   "a friend who was told they have changed"
+  ],
+  [
+   "whatever-you-like-dowry",
+   "dowry was paid in 95 of 100 village weddings in that survey",
+   "a cousin sitting through rishta meetings"
+  ],
+  [
+   "kasuri-methi-nagaur",
+   "Kasuri methi is mostly from Nagaur in Rajasthan and now has its own name",
+   "my mother, who has a packet open right now"
+  ],
+  [
+   "blair-walks-out",
+   "Bob Blair batted days after his fiancée died in the Tangiwai train",
+   "the friend who loves Test cricket most"
+  ],
+  [
+   "photo-remembers",
+   "Google hides a mark in an edited photo that Gemini can read back",
+   "whoever runs the family WhatsApp group"
+  ],
+  [
+   "papas-temper",
+   "count anger and risk-taking, and depression is nearly level between men and women",
+   "my brother, about our father"
+  ],
+  [
+   "first-night-guard",
+   "half the brain keeps a lighter sleep on the first night in a new place",
+   "a friend who travels for work every week"
+  ],
+  [
+   "beethoven-couldnt-say",
+   "Beethoven wrote down why he avoided people and then hid the letter",
+   "someone who has judged the quiet new colleague"
+  ],
+  [
+   "akbar-charcha",
+   "the word he picks is charcha, so the complaint is about the silence",
+   "the teammate who got scolded for ten minutes"
   ]
  ]
 }

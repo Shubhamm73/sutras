@@ -60,7 +60,7 @@ const DAYF={};/* date -> {date, fmt, posts, tomorrow, mkt, updated} */
 function norm(j){if(!isObj(j)||!/^\d{4}-\d\d-\d\d$/.test(j.date||''))return null;
  if(+j.fmt>=3||Array.isArray(j.posts)){const seen=new Set(),P=(j.posts||[]).map(p=>norm3(p,j.date)).filter(p=>p&&!seen.has(p.id)&&seen.add(p.id));if(!P.length)return null;
   return{date:j.date,fmt:3,updated:str(j.updated,40),posts:P,tomorrow:isObj(j.tomorrow)?str(j.tomorrow.t,240):'',mkt:isObj(j.mkt)&&Array.isArray(j.mkt.rows)?{when:str(j.mkt.when,60),rows:j.mkt.rows.filter(isObj).slice(0,10),s:src(j.mkt.s)}:null}}
- const P=posts2(j);if(!P.length)return null;return{date:j.date,fmt:2,updated:str(j.updated,40),posts:P,tomorrow:'',mkt:Array.isArray(j.mkt)?{when:'',rows:j.mkt.filter(isObj).slice(0,10),s:[]}:null}}
+ const P=posts2(j);if(!P.length)return null;return{date:j.date,fmt:2,updated:str(j.updated,40),posts:P,tomorrow:'',mkt:Array.isArray(j.mkt)?{when:'From the edition of '+dshort(j.date),rows:j.mkt.filter(isObj).slice(0,10),s:[]}:null}}
 const getJ=(u,o)=>fetch(u,o||{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
 const LK='dailyreels-latest';
 /* today's file: the saved copy opens at once, the network copy takes its place when it is newer */
