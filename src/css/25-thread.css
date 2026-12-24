@@ -7,6 +7,8 @@
 /* the loose end rides the line */
 .fr{stroke-linecap:round}.wt{position:absolute;left:0;top:0;stroke:color-mix(in oklab,var(--tc) 62%,#fff)}
 .gr{opacity:.42}.hdl{--u:1}
+/* a piece far from the screen costs nothing */
+.tG,.tS,.w1{content-visibility:auto;overflow-clip-margin:20px}
 /* beside the words: a still length of it, uncovered from the top */
 .tW{position:absolute;width:16px;margin-left:-8px}.w1,.w2{position:absolute;inset:0;transform:translate3d(0,calc((var(--u,0) - 1)*100%),0)}.w1{overflow:hidden}.w2{transform:translate3d(0,calc((1 - var(--u,0))*100%),0)}
 .tb{position:absolute;width:0;height:30px}.tb i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;background:color-mix(in oklab,var(--tc) 62%,#fff);-webkit-mask:var(--bd1);mask:var(--bd1);rotate:90deg;transform:scale(var(--u,0))}
