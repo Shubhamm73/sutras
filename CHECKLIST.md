@@ -10,7 +10,9 @@ Nothing goes live that misses this: every tap, swipe, screen and transition, inc
 - [x] The picture on a turning page holds still, and Markets shows each row with its own close.
 - [x] "All four": the day woven into a gold cloth at the end, first light on the first picture, light along a kept line, and the picture carried into its story and back.
 - [x] Tomorrow's path: five test days (whole, with gaps, sad first, sad on top of the file, only 14 posts) came out whole with no step by hand. What is left out never costs the morning (scripts/test_day3.py, 7).
-- [ ] Seen by him on the S23 Ultra, a real trackpad and Safari.
+- [x] His phone, 9:55 PM: swipes in the book went the wrong way and flickered. A page still in the air was pulled back under the next finger; now every swipe turns one page, the finger's way, with its picture ready.
+- [x] The line beside सूत्र, his choice: "Every ordinary thing has a loose end. Pull it."
+- [ ] Seen by him on a real trackpad and Safari.
 
 ## 24 Dec 2026, round two (his "Yes, build it all", 2:42 PM IST)
 - [x] The thread: सूत्र, one thread through the whole day, never the same twice.

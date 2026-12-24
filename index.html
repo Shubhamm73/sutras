@@ -174,7 +174,7 @@ html:not(.wide) .end .stage{position:relative}html:not(.wide) .end .words{paddin
 .dawn{position:absolute;inset:-1px 0;z-index:2;overflow:hidden;pointer-events:none}.dawn i{position:absolute;display:block}.dawn .sh{inset:0;background:var(--bg)}.dawn .ir{background:radial-gradient(closest-side,transparent 1%,var(--bg) 7.5%);will-change:transform,opacity}.dawn .gl{opacity:0;border-radius:50%;background:radial-gradient(closest-side,#FFE7C0,#F4C98A66 30%,#F4A34000);will-change:transform,opacity}.lt .dawn .gl{background:radial-gradient(closest-side,#F4B25A99,#F4C98A55 35%,#F4A34000)}
 .dawning .hdl .tl{animation-duration:.75s;animation-delay:.1s}.sda .dawning .wf{animation-delay:2.3s}.sda .dawning .tS.first .tl{animation-duration:1.5s,1s;animation-delay:.8s,0s;animation-timing-function:cubic-bezier(.3,.2,.35,1),linear}
 /* the word it comes from: the letters hang from the thread, as they do from their own top line */
-.hd{position:relative;padding:4px var(--side) 0}.hd .day{padding:0;display:block}.hd .mean{display:flex;align-items:flex-start;gap:16px;margin-top:8px}.su i{display:inline-block;width:0;height:0}.su{flex:none;margin-top:-.065em;font:500 46px/66px NS,DV,serif;height:66px;color:var(--ink);letter-spacing:0}.mean p{color:color-mix(in oklab,var(--ink) 74%,var(--bg));font:400 18px/1.42 var(--serif);letter-spacing:-.004em;padding-top:27px;text-wrap:balance}
+.hd{position:relative;padding:4px var(--side) 0}.hd .day{padding:0;display:block}.hd .mean{display:flex;align-items:flex-start;gap:16px;margin-top:8px}.su i{display:inline-block;width:0;height:0}.su{flex:none;margin-top:-.065em;font:500 46px/66px NS,DV,serif;height:66px;color:var(--ink);letter-spacing:0}.mean p{color:color-mix(in oklab,var(--ink) 74%,var(--bg));font:400 18px/1.42 var(--serif);letter-spacing:-.004em;padding-top:27px;text-wrap:balance}.mean .nb{white-space:nowrap}@media(min-width:1000px) and (max-width:1119px){.mean p{max-width:16em}}/* there the thread turns down just past one line of it */
 @media(min-width:700px){.hd .day,.hd .mean{max-width:620px;margin-left:auto;margin-right:auto}}
 .wide .hd{padding:0}.wide .hd .day{max-width:1460px;padding-left:calc(var(--sw) + 44px)}.wide .hd .mean{position:absolute;left:0;right:0;top:-8px;max-width:1460px;margin:0 auto}
 /* light mode: ink on paper */
@@ -1066,7 +1066,7 @@ const WIDE=()=>document.documentElement.classList.contains('wide');let stT=0;con
 if(!SDA||RM.matches){addEventListener('scroll',step,{passive:true});addEventListener('resize',step,{passive:true})}
 RM.addEventListener&&RM.addEventListener('change',()=>location.reload());
 /* ---- the page of the day ---- */
-const greet=d=>`<p class="day">${wday(d)}, ${dlong(d)}</p><div class="mean"><span class="su" lang="sa">सूत्र<i></i></span><p>a thread. Also, a short line that holds a lot.</p></div>`;
+const greet=d=>`<p class="day">${wday(d)}, ${dlong(d)}</p><div class="mean"><span class="su" lang="sa">सूत्र<i></i></span><p>Every ordinary thing has a loose end. <span class="nb">Pull it.</span></p></div>`;
 function retPick(){/* a line kept weeks ago comes back once, in the middle of a day: after two weeks, then two months, then half a year */
  const t=today(),r=ST.ret;if(r._d==t)return r._id&&ST.saved[r._id]?r._id:null;const W=[14,60,180],c=Object.entries(ST.saved).filter(([id,s])=>isObj(s)&&(s.line||s.take)&&(s._at||s._sv)&&!LIST.some(p=>p.id==id)).map(([id,s])=>{const n=(r[id]||0),age=(Date.now()-(s._at||s._sv))/864e5;return[id,n<3&&age>=W[n]?age-W[n]:-1]}).filter(x=>x[1]>=0).sort((a,b)=>b[1]-a[1]);
  const id=c.length?c[0][0]:null;r._d=t;r._id=id;if(id)r[id]=(r[id]||0)+1;saveST('ret');return id}
@@ -1436,7 +1436,7 @@ function flip(L,at=0){const w=el('bkw'),N=L.length;w.innerHTML=`<div class="bka"
  let W=0,H=0,S=0,TW=0,Q=1,/* how far a trackpad goes for one page */wide=WIDE(),pos=at,cur=-1,scrub=0,idleT=0,q=0,own=0,mute=0;
  const clamp=(x,a,b)=>x<a?a:x>b?b:x,smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
  /* a cut: the outer box turns with the line, the inner one is the page's own frame */
- const cut=(c,inner)=>{const e=el('bkcut '+c,null,c=='bkp'?'article':'div'),n=el('bkf');n.innerHTML=c=='bkp'?inner:'<i class="bksd"></i><div class="bkq">'+inner+'<i class="bkveil"></i><i class="bkcurl"></i></div>';e.append(n);e._n=n;if(c!='bkp'){e._c=$('.bkcurl',e);e._l=$('.bkveil',e);e._s=$('.bksd',e)}v.append(e);return e};
+ const cut=(c,inner)=>{const e=el('bkcut '+c,null,c=='bkp'?'article':'div'),n=el('bkf');n.innerHTML=c=='bkp'?inner:'<i class="bksd"></i><div class="bkq">'+inner+'<i class="bkveil"></i><i class="bkcurl"></i></div>';e.append(n);e._n=n;e.style.visibility='hidden';e._on=0;if(c!='bkp'){e._c=$('.bkcurl',e);e._l=$('.bkveil',e);e._s=$('.bksd',e)}v.append(e);return e};
  const size=e=>{if(e.matches('.bkp')){e._u=e._t='';return}e.style.cssText+=`;left:${-S}px;top:${-S}px;width:${S}px;height:${2*S}px;transform-origin:${S}px ${S}px`;e._n.style.cssText=`left:${S}px;top:${S}px;width:${W}px;height:${H}px`;e._t=''};
  const make=i=>{const k=L[i],o=sceneKept(k),t=k.s.top||k.s.t||'',ln=lineOf(k.s),pic='<div class="bkl"><div class="box"></div></div>',
    words=`<div class="bkr"><button class="bkt" data-openid="${esc(k.id)}" data-d="${esc(k.s.d||'')}"><b class="line${ln.length<=84?' b':''}">${esc(ln)}</b>${t&&t!=ln?`<span>${esc(t)}</span>`:''}</button>${doHTML(k.s)}<p class="bkd">${k.at?'Kept in '+monthOf(k.at):''}</p></div>`;
@@ -1454,9 +1454,12 @@ function flip(L,at=0){const w=el('bkw'),N=L.length;w.innerHTML=`<div class="bka"
  const flat=async pg=>{const b=pg.box,st=b.firstElementChild;if(own||!st||st===pg.fl||st.classList.contains('w-none')||!P.has(pg.i))return;const w=b.clientWidth,h=b.clientHeight,k=Math.min(2.5,devicePixelRatio||1);if(!w)return;const c=document.createElement('canvas');c.className='bkfl';c.width=Math.round(w*k);c.height=Math.round(h*k);const x=c.getContext('2d'),cs=getComputedStyle(st),op=+cs.opacity;x.imageSmoothingQuality='high';for(const q of['--c1','--c2'])st.style.setProperty(q,cs.getPropertyValue(q));st.getAnimations().forEach(a=>a.cancel());st.classList.add('fix');try{await flatScene(st,x,0,0,c.width)}catch(e){return}
   x.globalCompositeOperation='destination-in';for(const[X,Y,A]of[[0,c.height,[[.008,0],[.09,1],[.9,1],[.992,0]]],[c.width,0,[[0,0],[.09,1],[.91,1],[1,0]]]]){const g=x.createLinearGradient(0,0,X,Y);A.forEach(q=>g.addColorStop(q[0],q[1]?'#000':'#0000'));x.fillStyle=g;x.fillRect(0,0,c.width,c.height)}pg.fl=c;b.replaceChildren(c);/* it takes the scene's place as it is: a scene still coming up goes on coming up, and nothing blinks */if(op<.99&&!RM.matches)c.animate([{opacity:op},{opacity:1}],{duration:320*(1-op),easing:'ease-out'})};
  /* the pages round the one in hand, made and drawn in a quiet moment, so the next turn finds them ready */
- const ready=()=>{clearTimeout(idleT);idleT=setTimeout(()=>{if(own||!W)return;for(const j of[cur,cur+1,cur-1,cur+2])if(j>=0&&j<N&&!P.has(j))make(j);draw(++dn);for(const pg of[...P.values()])if(Math.abs(pg.i-cur)>2)kill(pg);place(pos)},scrub?140:30)};
+ const ready=()=>{clearTimeout(idleT);idleT=setTimeout(()=>{if(own||!W)return;for(const j of near())if(j>=0&&j<N&&!P.has(j))make(j);draw(++dn);for(const pg of[...P.values()])if(Math.abs(pg.i-cur)>3)kill(pg);place(pos)},scrub?140:30)};
  /* one picture after another, each in a quiet moment, so no two of them ever fall into the same frame */
- let dn=0;const draw=async n=>{for(const j of[cur,cur+1,cur-1,cur+2]){const pg=P.get(j);if(!pg)continue;if(j!=cur)await new Promise(r=>idle(r));if(n!=dn||own)return;await fill(pg.box,pg.o);if(Math.abs(j-cur)>1)continue;if(j!=cur)await new Promise(r=>idle(r));if(n!=dn||own)return;await flat(pg)}};
+ let ld=1;/* the way the reader is leafing */const near=()=>[cur,cur+1,cur-1,cur+2*ld,cur+3*ld];
+ /* leafing quickly: the next pages are asked for while this one is still in the air, so none of them comes up without its picture */
+ let an=0;const ahead=async(c,d)=>{const n=++an;ld=d;for(let k=1;k<4;k++){const j=c+d*k;if(j<0||j>=N)return;await new Promise(r=>idle(r));if(n!=an||!W||!w.isConnected)return;const pg=P.get(j)||make(j);fill(pg.box,pg.o)}};
+ let dn=0;const draw=async n=>{for(const j of near()){const pg=P.get(j);if(!pg)continue;if(j!=cur)await new Promise(r=>idle(r));if(n!=dn||own)return;await fill(pg.box,pg.o);if(Math.abs(j-cur)>1)continue;if(j!=cur)await new Promise(r=>idle(r));if(n!=dn||own)return;await flat(pg)}};
  const set=(e,M,T,z,on)=>{const a=MS(M);if(e._t!==a){e._t=a;e.style.transform=a}const b=MS(M2(MI(M),T));if(e._u!==b){e._u=b;e._n.style.transform=b}if(e._z!==z){e._z=z;e.style.zIndex=z}if(e._on!==on){e._on=on;e.style.visibility=on?'visible':'hidden'}};
  /* the page in hand lies still, and is cut where it lies. It must never be turned and turned back: every edge in its picture would shimmer */
  const cutK=(e,l,z,on)=>{const k=l?l.sx/l.cx:0,a=l?`polygon(-9px -9px,${(l.f+.4-k*(l.y+9)).toFixed(2)}px -9px,${(l.f+.4+k*(H+9-l.y)).toFixed(2)}px ${H+9}px,-9px ${H+9}px)`:'none';if(e._t!==a){e._t=a;e.style.clipPath=a}if(e._z!==z){e._z=z;e.style.zIndex=z}if(e._on!==on){e._on=on;e.style.visibility=on?'visible':'hidden'}};
@@ -1485,38 +1488,50 @@ function flip(L,at=0){const w=el('bkw'),N=L.length;w.innerHTML=`<div class="bka"
  let tug=0;/* the last page lifts a little and settles */
  const kick=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;place(want)})};let want=at;
  /* ---- let go, or an arrow: the page goes on by itself, with the speed it had ---- */
- let aT=0;const rest=x=>{own=0;pos=x;tug=0;mute=1;s.scrollLeft=x*Q;place(x);setTimeout(()=>mute=0,60);ready()};
+ let aT=0,air=0;const rest=x=>{own=0;pos=x;tug=0;air=0;aT=0;if(!wT){wB=x;dr=0}mute=1;s.scrollLeft=x*Q;place(x);setTimeout(()=>mute=0,60);ready()};
  const stopRun=()=>{cancelAnimationFrame(aT);aT=0};
- const run=(from,to,v,om=.0118)=>{stopRun();own=1;const A=from-to,B=v+om*A;let t0=0;const g0=G,f=t=>{if(!t0)t0=t-8;const d=t-t0;let x=to+(A+B*d)*Math.exp(-om*d);const over=A>0?x<=to:x>=to;if(d>1200||over&&d>16||Math.abs(x-to)<.0012){G=0;rest(to);return}place(x);aT=requestAnimationFrame(f)};aT=requestAnimationFrame(f)};
- const turn=(d,n=0)=>{const base=own?Math.round(goal):Math.round(pos),to=clamp(base+d,0,N-1);if(RM.matches){goal=to;const f=pos;let t0=0;own=1;stopRun();const go=t=>{if(!t0)t0=t;const k=Math.min(1,(t-t0)/200);place(f+(to-f)*k);if(k<1)aT=requestAnimationFrame(go);else rest(to)};aT=requestAnimationFrame(go);return}
+ const run=(from,to,v,om=.0118,near=.0012)=>{stopRun();own=1;air=Math.sign(to-from);const A=from-to,B=v+om*A;let t0=0;const g0=G,f=t=>{if(!t0)t0=t-8;const d=t-t0;let x=to+(A+B*d)*Math.exp(-om*d);const over=A>0?x<=to:x>=to;if(d>1200||over&&d>16||Math.abs(x-to)<near){G=0;rest(to);next();return}place(x);aT=requestAnimationFrame(f)};aT=requestAnimationFrame(f)};
+ const turn=(d,n=0)=>{wT=0;pend=0;const base=own?Math.round(goal):Math.round(pos),to=clamp(base+d,0,N-1);if(RM.matches){goal=to;const f=pos;let t0=0;own=1;stopRun();const go=t=>{if(!t0)t0=t;const k=Math.min(1,(t-t0)/200);place(f+(to-f)*k);if(k<1)aT=requestAnimationFrame(go);else rest(to)};aT=requestAnimationFrame(go);return}
   if(to==base&&!own){/* nothing further: it lifts and settles */if(d>0){lift();buzz(3)}return}
   if(own&&aT&&Math.abs(goal-pos)>1e-3&&to!=goal){/* pressed again before the page was down: it lands, and the next one goes */stopRun();rest(goal)}
-  goal=to;buzz(4);G=.8;Y=H*.8;auto(to)};let goal=at;
+  goal=to;buzz(4);G=.8;Y=H*.8;auto(to);ahead(to,d)};let goal=at;
  /* an arrow's turn: slow to lift, then over */
- const auto=to=>{stopRun();own=1;const x0=pos,D=wide?720:620;let t0=0;const f=t=>{if(!t0)t0=t-8;const k=Math.min(1,(t-t0)/D),e=k<.5?4*k*k*k*.9+k*k*.2:1-Math.pow(-2*k+2,3)/2;place(x0+(to-x0)*clamp(e,0,1));if(k<1)aT=requestAnimationFrame(f);else{G=0;rest(to)}};aT=requestAnimationFrame(f)};
- const lift=()=>{stopRun();own=1;G=.9;Y=H*.86;let t0=0;const f=t=>{if(!t0)t0=t;const k=(t-t0)/460;tug=.09*Math.sin(Math.PI*clamp(k,0,1));if(k<1){place(N-1);aT=requestAnimationFrame(f)}else{G=0;rest(N-1)}};aT=requestAnimationFrame(f)};
- const settle=()=>{const f=tug;stopRun();own=1;let t0=0;const g=t=>{if(!t0)t0=t;const k=Math.min(1,(t-t0)/260);tug=f*(1-smooth(k));if(k<1){place(N-1);aT=requestAnimationFrame(g)}else{G=0;rest(N-1)}};aT=requestAnimationFrame(g)};
- /* ---- a finger or a pen holds the paper: the fold comes to it at once, stays under it, and waits when it waits ---- */
- let bx=null,id=null,x0=0,y0=0,on=0,base=0,off=0,tr=[],moved=0,mx=0,my=0,g1=0,late=0;
+ const auto=to=>{stopRun();own=1;air=Math.sign(to-pos);const x0=pos,D=wide?720:620;let t0=0;const f=t=>{if(!t0)t0=t-8;const k=Math.min(1,(t-t0)/D),e=k<.5?4*k*k*k*.9+k*k*.2:1-Math.pow(-2*k+2,3)/2;place(x0+(to-x0)*clamp(e,0,1));if(k<1)aT=requestAnimationFrame(f);else{G=0;rest(to);next()}};aT=requestAnimationFrame(f)};
+ const lift=()=>{stopRun();own=1;air=0;G=.9;Y=H*.86;let t0=0;const f=t=>{if(!t0)t0=t;const k=(t-t0)/460;tug=.09*Math.sin(Math.PI*clamp(k,0,1));if(k<1){place(N-1);aT=requestAnimationFrame(f)}else{G=0;rest(N-1)}};aT=requestAnimationFrame(f)};
+ const settle=()=>{const f=tug;stopRun();own=1;air=0;let t0=0;const g=t=>{if(!t0)t0=t;const k=Math.min(1,(t-t0)/260);tug=f*(1-smooth(k));if(k<1){place(N-1);aT=requestAnimationFrame(g)}else{G=0;rest(N-1)}};aT=requestAnimationFrame(g)};
+ /* ---- a finger or a pen holds the paper: the fold comes to it at once, stays under it, and waits when it waits. While the last page is
+    still falling, a swipe the same way is for the next page: the one in the air lands quickly and the next one starts. A swipe the other way
+    takes the page in the air back, from exactly where it is. A finger that only rests on it stops it there. The paper never moves against
+    the finger, and one swipe is one page ---- */
+ let bx=null,id=null,x0=0,y0=0,on=0,base=0,org=0,got=0,far=0,tr=[],moved=0,mx=0,my=0,g1=0,off0=0,sx=0,ht=0,pend=0,pv=0;
  const fx=x=>wide?(W+x)/2:x;/* the free edge of a leaf is under the finger on an open book; on one page the fold itself */
- const tOf=f=>{const sp=wide?W/2:0;return(W-f)/(W-sp)};
- s.addEventListener('pointerdown',e=>{if(e.pointerType=='mouse'){x0=e.clientX;y0=e.clientY;moved=0;return}if(id!=null&&on||e.button>0)return;moved=0;const r=s.getBoundingClientRect();id=e.pointerId;x0=mx=e.clientX-r.left;y0=my=e.clientY-r.top;tr=[[performance.now(),x0]];on=0;bx=r;
-  if(own&&aT){/* caught in the air */stopRun();late=1;moved=1;begin(Math.floor(Math.min(pos,N-1-1e-6)),1);try{s.setPointerCapture(id)}catch(q){}}else late=0},{passive:true});
- const begin=(b,caught)=>{on=1;own=1;base=b;w.classList.add('held');if(!caught)G=clamp((y0/H-.5)*2.3,-1,1);g1=G;Y=clamp(my,0,H);
-  const t=clamp(pos-base,0,1),f=wide?W-t*W/2:W-t*W;off=(wide?2*f-W:f)-mx;off0=off;sx=mx;track()};let off0=0,sx=0;
+ const tOf=f=>{const sp=wide?W/2:0;return(W-f)/(W-sp)},hold1=()=>{try{s.setPointerCapture(id)}catch(q){}},lean=()=>clamp((y0/H-.5)*2.3,-1,1);
+ s.addEventListener('pointerdown',e=>{if(e.pointerType=='mouse'){x0=e.clientX;y0=e.clientY;moved=0;return}if(!e.isPrimary||e.button>0)return;if(on)up({pointerId:id,type:'pointercancel',timeStamp:e.timeStamp});
+  const r=bx=s.getBoundingClientRect();id=e.pointerId;x0=mx=e.clientX-r.left;y0=my=e.clientY-r.top;tr=[[e.timeStamp,x0]];wT=0;clearTimeout(ht);moved=own&&aT&&air&&Math.abs(goal-pos)>.1?1:0;
+  if(moved)ht=setTimeout(()=>{if(id==null||on||pend||!air||!aT||Math.abs(goal-pos)<.06)return;const g=goal;stopRun();begin(Math.min(g,g-air),1,g);hold1()},90)},{passive:true});
+ /* b: the leaf that moves. caught: it was already in the air, and goes on from there. n: the page to come back to */
+ const begin=(b,caught,n)=>{on=1;own=1;air=0;base=b;org=n;got=caught;far=0;tug=0;v.style.transform='';w.classList.add('held');if(!caught)G=lean();g1=G;Y=clamp(my,0,H);
+  const t=clamp(pos-base,0,1),f=wide?W-t*W/2:W-t*W;off0=(wide?2*f-W:f)-mx;sx=mx;track();if(!caught)ahead(n,b<n?-1:1)};
  let hold=0;const track=()=>{if(!hold)hold=requestAnimationFrame(()=>{hold=0;if(!on)return;
-   /* the paper is taken where the finger is not: over the first stretch the fold catches up with it */
-   const d=Math.abs(mx-sx),o=off0*(1-smooth(d/(W*.26))),f=fx(mx+o),t=clamp(tOf(f),0,1);Y=clamp(my,0,H);G=clamp(g1-(my-y0)/H*-.9,-1.2,1.2);
+   /* the paper is taken where the finger is not: over the first stretch the fold catches up with it. Never with a page that was caught: it would jump */
+   const d=Math.abs(mx-sx),o=got?off0:off0*(1-smooth(d/(W*.26))),f=fx(mx+o),t=clamp(tOf(f),0,1);Y=clamp(my,0,H);G=clamp(g1-(my-y0)/H*-.9,-1.2,1.2);
    if(base>=N-1){tug=Math.min(.16,.16*(1-Math.exp(-t*2.2)));place(N-1)}else if(base<0){place(0);v.style.transform=`translate3d(${(26*(1-Math.exp(-Math.max(0,mx-sx)/160))).toFixed(1)}px,0,0)`}else place(base+Math.min(t,.9996))})};
- s.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const r=box0();mx=e.clientX-r.left;my=e.clientY-r.top;const now=performance.now();tr.push([now,mx]);while(tr.length>2&&now-tr[0][0]>90)tr.shift();
-  if(!on){const dx=mx-x0,dy=my-y0;if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)*1.1){id=null;moved=1;return}if(Math.abs(dx)<9||Math.abs(dx)<Math.abs(dy)*1.2)return;moved=1;try{s.setPointerCapture(id)}catch(q){}
-   const n=Math.round(pos);begin(dx<0?n:n-1)}else track()},{passive:true});
- const box0=()=>bx||(bx=s.getBoundingClientRect());
- const up=e=>{if(e.pointerId!==id)return;id=null;bx=null;if(!on){return}on=0;cancelAnimationFrame(hold);hold=0;w.classList.remove('held');
-  const a=tr[0],b=tr[tr.length-1],dt=Math.max(8,performance.now()-a[0]),vx=performance.now()-b[0]>70?0:(b[1]-a[1])/dt,vt=-vx/W;
+ /* the page in the air is down: the swipe that waited for it goes on, under the finger or, when that has left, by itself */
+ const next=()=>{if(!pend)return;const d=pend,n=Math.round(pos),here=!pr&&id!=null;pend=pr=0;if(here){begin(d>0?n:n-1,0,n);return}const to=clamp(n+d,0,N-1);if(to==n){if(d>0&&!RM.matches)lift();return}goal=to;G=lean();Y=clamp(my,0,H);buzz(4);run(pos,to,pv);ahead(to,d)};
+ s.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const r=box0();mx=e.clientX-r.left;my=e.clientY-r.top;tr.push([e.timeStamp,mx]);while(tr.length>2&&e.timeStamp-tr[0][0]>90)tr.shift();
+  const dx=mx-x0,dy=my-y0,X=Math.abs(dx),dir=dx<0?1:-1;
+  if(on){far=Math.max(far,X);/* a first touch that slipped a little the wrong way: the page has hardly moved, so the other one is taken */if(!got&&far<W*.1&&X>9&&base!=(dir>0?org:org-1)){pos=org;begin(dir>0?org:org-1,0,org)}else track();return}
+  if(pend&&!pr)return;if(Math.abs(dy)>24&&Math.abs(dy)>X*1.6){id=null;moved=1;clearTimeout(ht);return}if(X<9||X<Math.abs(dy)*1.2)return;moved=1;clearTimeout(ht);hold1();
+  if(air&&aT&&dir!=air){const g=goal;stopRun();pend=pr=0;begin(Math.min(g,g-air),1,g);return}
+  if(air&&aT){if(pend){/* a third one already: the second is let go at once */stopRun();rest(goal);next()}if(air&&aT){pend=dir;pr=0;run(pos,goal,air*.004,.03,.03);return}}
+  if(own&&aT){stopRun();rest(goal)}const n=Math.round(pos);begin(dir>0?n:n-1,0,n)},{passive:true});
+ const box0=()=>bx||(bx=s.getBoundingClientRect());let pr=0;/* the swipe that waits has already left the glass */
+ const up=e=>{if(e.pointerId!==id)return;id=null;bx=null;clearTimeout(ht);
+  const a=tr[0],b=tr[tr.length-1],T=e.timeStamp,vx=T-b[0]>70?0:(b[1]-a[1])/Math.max(8,T-a[0]),vt=clamp(-vx/W,-.006,.006),off=e.type=='pointercancel',fast=!off&&Math.abs(vx)>.32;
+  if(!on){if(pend&&!pr){if(!off&&(fast?vx<0==pend>0:Math.abs(mx-x0)>W*.4)){pr=1;pv=vt}else pend=0}return}on=0;cancelAnimationFrame(hold);hold=0;w.classList.remove('held');
   if(base>=N-1){settle();return}if(base<0){v.style.transition='transform .28s cubic-bezier(.2,.8,.2,1)';v.style.transform='';setTimeout(()=>v.style.transition='',300);rest(0);return}
-  const t=pos-base,go=Math.abs(vx)>.32&&e.type!='pointercancel'?vx<0:t>.5;goal=base+(go?1:0);if(go!==(Math.round(cur)==base+1)||go)buzz(4);
-  if(RM.matches){turnTo(goal);return}run(pos,goal,clamp(vt,-.006,.006))};
+  const go=off?org==base+1:fast?vx<0:pos-base>.5;goal=base+(go?1:0);if(goal!=org)buzz(4);
+  if(RM.matches){turnTo(goal);return}run(pos,goal,vt)};
  const turnTo=n=>{own=0;rest(n)};
  s.addEventListener('pointerup',up);s.addEventListener('pointercancel',up);
  s.addEventListener('dragstart',e=>e.preventDefault());
@@ -1533,7 +1548,7 @@ function flip(L,at=0){const w=el('bkw'),N=L.length;w.innerHTML=`<div class="bka"
   /* a swipe that starts where there is no page further is ours, so it never becomes the browser's Back; at the end the last page lifts, once */
   if(wE&&wE*e.deltaX>0){if(e.cancelable)e.preventDefault();wS+=d;if(wE>0&&wS>24&&wS<1e6&&!own){wS=1e6;if(!RM.matches)lift()}}},{passive:false});
  const fall=to=>{goal=clamp(to,Math.max(0,wB-1),Math.min(N-1,wB+1));dr=0;if(Math.abs(pos-goal)<.004||RM.matches){rest(goal);return}buzz(4);run(pos,goal,clamp(vv,-.006,.006))};
- s.addEventListener('scroll',()=>{if(own||mute||!W)return;const now=performance.now(),n=s.scrollLeft/Q;let x=clamp(n,Math.max(0,wB-1),Math.min(N-1,wB+1));
+ s.addEventListener('scroll',()=>{if(own||mute||!W||!wT)return;const now=performance.now(),n=s.scrollLeft/Q;let x=clamp(n,Math.max(0,wB-1),Math.min(N-1,wB+1));
   if(dr){const k=clamp((now-dT)/220,0,1);x=clamp(x+dr*(1-smooth(k)),0,N-1);if(k==1)dr=0}
   if(now-vT>4){const u=(n-vX)/(now-vT);vv=now-vT>80?u:vv*.4+u*.6;vT=now;vX=n}
   if(now-wT>60&&Math.abs(pos-Math.round(pos))>.004){fall(vv>0?Math.floor(pos)+1:Math.floor(pos));return}
@@ -1547,8 +1562,8 @@ function flip(L,at=0){const w=el('bkw'),N=L.length;w.innerHTML=`<div class="bka"
  const ro=new ResizeObserver(fit);ro.observe(s);
  w.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)turn(+b.dataset.t)});
  s.addEventListener('keydown',e=>{if(e.key=='Enter'){const pg=P.get(cur);if(pg)$('.bkt',pg.K).click()}});
- if(rg){rg.addEventListener('input',()=>{stopRun();scrub=1;own=1;G=.5;Y=H*.7;want=+rg.value;kick();clearTimeout(rg._t);rg._t=setTimeout(rg._e,500)});rg._e=()=>{clearTimeout(rg._t);if(!scrub)return;scrub=0;goal=Math.round(rg.value);run(pos,goal,0)};rg.addEventListener('change',rg._e)}
- w._go=n=>{stopRun();goal=n;rest(n)};w._n=()=>Math.max(0,cur);w._turn=turn;w._p=()=>({pos,own,tug,cur,W,H});return w}
+ if(rg){rg.addEventListener('input',()=>{wT=0;pend=0;stopRun();scrub=1;own=1;G=.5;Y=H*.7;want=+rg.value;kick();clearTimeout(rg._t);rg._t=setTimeout(rg._e,500)});rg._e=()=>{clearTimeout(rg._t);if(!scrub)return;scrub=0;goal=Math.round(rg.value);run(pos,goal,0)};rg.addEventListener('change',rg._e)}
+ w._go=n=>{wT=0;pend=0;stopRun();goal=n;rest(n)};w._n=()=>Math.max(0,cur);w._turn=turn;w._p=()=>({pos,own,tug,cur,W,H});return w}
 /* ---- the whole book ---- */
 const plural=(n,a,b)=>n==1?'1 '+a:n+' '+b;
 function yoursHTML(){const N=notesList(),H=marksList(),L=likedList(),W=wordsList(),lim=(A,f)=>A.slice(0,400).map(f).join('');
