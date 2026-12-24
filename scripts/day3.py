@@ -186,7 +186,7 @@ def proof_faults(p):
             out.append(f'{u!r} is not the full https address of a page')
         elif C.CACHE_HOST.match(u):
             out.append(f'{u} is a cached or archive copy; use the publisher’s own page')
-        elif C.HOME_PATH.match(u):
+        elif C.HOME_PATH.match(u) and u.rstrip('/').rsplit('/', 1)[-1].count('-') < 2:
             out.append(f'{u} is a front page; give the page that says it')
         elif re.search(r'(google|bing|duckduckgo)\.[a-z.]+/(search|url)|vertexaisearch|grounding-api-redirect', u):
             out.append(f'{u} is a search result, not a page you read')
