@@ -68,26 +68,4 @@ Warm (lamp, dusk, dawn, flame) for people and home. Cold (steel, ice, rain, moon
 ## Places
 **table** (a plain dark surface (safe for any object)), **room** (a room with a window), **street** (a street at night), **city** (a city skyline), **hall** (a pillared hall, power and offices), **stage** (a stage with one spotlight), **racks** (rows of servers), **hills** (hills), **field** (open field), **forest** (trees), **desert** (desert), **water** (sea or river), **deep** (under the sea), **night** (night with a moon), **space** (stars, nothing to stand on), **aurora** (northern lights), **doors** (a lift or doorway).
 
-## The sample day, done this way
-| post | scene |
-|---|---|
-| gym-excuse | `{"how": "shadow", "a": "person-phone", "b": "sofa", "light": "lamp"}` |
-| un-woman-two-months | `{"b": "hourglass", "light2": "sun"}` |
-| smell-of-first-rain | `{"how": "under", "a": "raindrops", "b": "germs", "light": "rain", "light2": "copper", "place": "field"}` |
-| google-pays-apple | `{"how": "opens", "a": "phone", "b": "banknote", "light": "ice", "light2": "leaf"}` |
-| batters-look-ahead | `{"how": "reaches", "a": "cricket-ball", "b": "eye", "light": "brick", "light2": "leaf"}` |
-| chinakuri-divers-stop | `{"how": "still", "a": "mine-tower", "light": "grey", "place": "hills"}` |
-| cooker-whistles | `{"how": "opens", "a": "cooker", "b": "thermometer", "light": "steel", "light2": "ember"}` |
-| ai-never-leaves-a-blank | `{"how": "inside", "a": "robot", "b": "exam-paper", "light": "ice", "light2": "sun", "place": "racks"}` |
-| friend-since-diwali | `{"how": "over", "a": "two-talking", "b": "person-stand", "light": "dusk", "light2": "moon", "place": "street"}` |
-| tankers-hit-oil-falls | `{"b": "dominoes", "light2": "sea"}` |
-| emperor-in-bed | `{"how": "shadow", "a": "crown", "b": "bed", "light": "gold", "light2": "dawn"}` |
-| ghalib-neend-kyun | `{"how": "inside", "a": "person-low", "b": "clock", "light": "moon", "light2": "violet", "place": "night"}` |
-| bahut-busy | `{"how": "over", "a": "person-suit", "b": "puppet", "light": "steel", "light2": "rose", "place": "hall"}` |
-| ten-rupee-biscuit | `{"how": "opens", "a": "packet", "b": "biscuits", "light": "gold", "light2": "brick"}` |
-| ai-great-idea | `{"how": "over", "a": "robot", "b": "mirror", "light": "ice", "light2": "rose"}` |
-| crows-remember | `{"how": "behind", "a": "crow", "b": "mask", "light": "rain", "light2": "brick", "place": "forest"}` |
-| sachin-no-cover-drive | `{"how": "shadow", "a": "batter", "b": "lock", "light": "leaf", "light2": "sun"}` |
-| thoreau-went-home | `{"how": "behind", "a": "house", "b": "tiffin", "light": "leaf", "light2": "flame", "place": "forest"}` |
-| rahim-the-knot | `{"how": "over", "a": "couple", "b": "knotted-thread", "light": "plum", "light2": "rose", "place": "water"}` |
-| kenya-ebola-nothing-happened | `{"how": "opens", "a": "globe", "b": "empty-plinth", "light": "sea", "light2": "paper"}` |
+docs/gold.json shows twenty of them, done this way.

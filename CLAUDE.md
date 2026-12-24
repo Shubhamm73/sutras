@@ -18,6 +18,7 @@ Sutras turns an ordinary thing over and shows you the underside. Every post, pic
 | scripts/make_briefing.py | the recording: one voice (Kore), one style, one paid call a day |
 | lib/writers.json, lib/reserve.json | the poets; the posts for a morning that never comes |
 | docs/APP.md | where things live in the app |
+| scripts/app_check.mjs | opens the app at every size and taps through it: `node scripts/app_check.mjs --part NAMES` |
 | docs/old/ | the rules for days before 25 December 2026. Those days stay as they are, checked by the old part of check_day.py |
 
 ## Before you change anything
@@ -43,7 +44,7 @@ Sutras turns an ordinary thing over and shows you the underside. Every post, pic
 
 ## Before you push
 1. Run: `node tools/build.mjs --check`, `python3 scripts/check_day.py --all`, `python3 scripts/test_day3.py`, `python3 scripts/check_library.py`, `python3 scripts/terms.py --check`, `cmp AGENTS.md CLAUDE.md`. The app's code is in src/: after a change run `node tools/build.mjs` and commit index.html with it.
-2. Test the part, then the whole. While you fix one thing, put `[part: NAMES]` in the commit message (feel, scroll, render, layout, tap, theme, or none) and only those checks run on a `claude/` branch. Before main, one push with no tag so that everything runs, and Checks started by hand. Only the full run counts.
+2. Test the part, then the whole. While you fix one thing, put `[part: NAMES]` in the commit message (posts, taps, saved, listen, offline, speed, or none) and only those checks run on a `claude/` branch. Before main, one push with no tag so that everything runs, and Checks started by hand. Only the full run counts.
 3. Push app changes to a `claude/` branch first and look at the screenshots of the run yourself. To main only when all is green. Never force-push main, never rewrite history.
 4. inbox/daily-reels-DATE.json on main or on a `day/` branch publishes a day. Never put one there to try something: rehearse.
 5. After pushing to main, see that Checks and Deploy to Cloudflare pass: https://api.github.com/repos/Shubhamm73/sutras/actions/runs?per_page=10
