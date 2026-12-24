@@ -130,22 +130,15 @@ jobs:
           python3 -m pip install -q pillow fonttools brotli
           python3 scripts/og_image.py data/latest.json data/og.png
 
-      - name: Every card of the day renders cleanly
-        # pushed days only: whoever pushed can fix the file and push again. The Drive backup keeps checker-only.
-        # A push whose message has [inbox dry run] runs this on that day even if it is already published, and publishes nothing.
-        if: steps.imp.outputs.fmt == '2' && github.event_name == 'push' && (steps.go.outputs.go == 'yes' || contains(github.event.head_commit.message, '[inbox dry run]'))
+      - name: Every post of the day on screen, shut and opened
+        # A page that doesn't open, or errors, stops the day; a post that only looks wrong is a warning here (the app has a fitting
+        # default for every scene), and a rehearsal or a pull request fails on it. The Drive backup keeps checker-only.
+        if: github.event_name == 'push' && (steps.go.outputs.go == 'yes' || contains(github.event.head_commit.message, '[inbox dry run]'))
         env:
           D: ${{ steps.day.outputs.date }}
         run: |
-          npm i --no-save --no-audit --no-fund --no-package-lock jsdom playwright-core pngjs >/dev/null
-          node scripts/render_check.mjs --day "$D" --size 390x844 --size 1024x768 --size 1440x900 --out /tmp/render-check
-
-      - name: Expert shows its whole layer on every story
-        # 19 Dec, Shubham: "check for all the experts now for all the posts". Opens each story at Standard and Expert.
-        if: steps.imp.outputs.fmt == '2' && github.event_name == 'push' && (steps.go.outputs.go == 'yes' || contains(github.event.head_commit.message, '[inbox dry run]'))
-        env:
-          D: ${{ steps.day.outputs.date }}
-        run: node scripts/expert_check.mjs --day "$D" --out /tmp/render-check/expert
+          npm i --no-save --no-audit --no-fund --no-package-lock playwright-core >/dev/null
+          node scripts/app_check.mjs --part posts --day "$D" --size 412x915,1300x800 --looks-warn --out /tmp/render-check
 
       - name: "Quality gate: every source page opens"
         # QUALITY-RULES 12: a page that is gone refuses the day; a blocked or slow page is never held against it

@@ -36,11 +36,11 @@ Never use the same way more than 3 times in a day, or the same pair twice in a m
 | behind | Someone or something bigger is behind it | we step back, a turns small, and b stands huge behind it | pawn, king |
 | inside | This is what he or it carries within | a goes dark, and b lights up in its chest | person-stand, birdcage. Best with a person, robot, phone, house, clay-pot |
 | reaches | Something far away touches your home | a line of light runs along the ground from a to b, and b lights up | tanker, cooker: oil and your gas bill |
-| counts | It is so many out of so many | a row of the same thing, and n of them light up | person-stand, 3 of 10. `of` is 100 at most |
+| counts | It is so many out of so many | a row of the same thing, and n of them light up | person-stand, 3 of 10. `of` is 20 at most: more would be too small to see. For a big number, use 1 of 10 |
 | still | There is nothing to turn. Stand here a moment | only the light rises, slowly. **Every grim post uses this** with light grey | mine-tower |
 
 ## A post with a real photo (`ph`)
-The photo is the ordinary side, so there is no `a`. Either name what it opens to: `"scene": {"b": "hourglass", "light2": "sun"}`, and the photo lifts to show it. Or point at the detail everyone missed: `"scene": {"focus": [30, 45]}` (percent from the left, percent from the top), and the light closes in on it. Do that only if you have looked at the picture. With neither, or on a grim post, the light simply settles on the photo.
+The photo is the ordinary side, so there is no `a`. Either name what it opens to: `"scene": {"b": "hourglass", "light2": "sun"}`, and the photo’s lower half melts into the light while that thing rises in front of it. Or point at the detail everyone missed: `"scene": {"focus": [30, 45]}` (percent from the left, percent from the top), and the light closes in on it. Do that only if you have looked at the picture. With neither, or on a grim post, the light simply settles on the photo.
 
 ## Things (a and b)
 **People:** person-stand, person-walk, person-run, person-sit, person-think, person-low, person-phone, person-suit, person-kurta, person-old, person-read, person-point, person-push, person-climb, worker, couple, parent-child, family-table, two-talking, tug, puppet, rope-walker, queue, crowd, people-walking.
@@ -53,7 +53,7 @@ The photo is the ordinary side, so there is no `a`. Either name what it opens to
 
 **Signs of what is really meant:** heart, brain, eye, tooth, hand, speech-bubble, search-box, map-pin, signpost, flag, anchor, hook, mousetrap, spider-web, dominoes, scales, weighing-scale, gears, gavel, ballot-box, podium, empty-plinth, globe, cubes, crates, mosaic, pigeonholes, bolt, flame, sun, raindrop, cloud.
 
-**Machines, places and power:** car, bus, truck, banana-truck, rickshaw, scooter, cycle, train, plane, drone, satellite, spaceship, missile, launchpad, cargo-ship, tanker, steamer, sailboat, rowboat, submarine, tank, cart, factory, pumpjack, barrel, pipes, pylon, turbine, windmill, radio-mast, crane, mine-tower, servers, chip, robot, network, decision-tree, skyline, village, market, bank, parliament, temple, gate, ruins, lighthouse, howrah-bridge, mri.
+**Machines, places and power:** car, bus, truck, banana-truck, rickshaw, scooter, cycle, train, plane, drone, satellite, spaceship, missile, launchpad, cargo-ship, tanker, steamer, sailboat, rowboat, submarine, tank, cart, factory, pumpjack, barrel, pipes, pylon, turbine, windmill, radio-mast, crane, mine-tower, servers, chip, robot, network, decision-tree, skyline, village, market, bank, parliament, temple, mosque, gate, ruins, lighthouse, howrah-bridge, mri.
 
 **Nature and science:** tree, bare-tree, banyan, palm, pines, roots, sprout, leaf, flower, reeds, mushrooms, nest, egg, birds, crow, bat, bee, butterfly, butterflies, ant, snake, turtle, fish, whale, octopus, reef, cat, dog, cow, sheep, elephant, iceberg, volcano, wave, raindrops, balloon, party-balloon, germs, virus, dna, neuron, molecule, atom, planet.
 

@@ -1,0 +1,56 @@
+name: App check
+# The app on screen, on Claude's work branches and by hand: scripts/app_check.mjs on the folder visitors get (dist/, minified).
+# A commit message with [part: posts,taps] runs only those parts, [part: none] runs none; no tag runs all (the full run before main).
+on:
+  push:
+    branches: ['claude/**']
+  workflow_dispatch:
+    inputs:
+      part:
+        description: 'Only these parts: posts, taps, saved, listen, offline, speed (comma-separated); empty means all'
+        required: false
+        default: ''
+      day:
+        description: 'The day to open (YYYY-MM-DD); empty means the newest in the new format, else the sample day'
+        required: false
+        default: ''
+permissions:
+  contents: read
+concurrency:
+  group: app-check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ['posts', 'taps', 'saved,listen,offline', 'speed']
+    steps:
+      - name: Does this part run
+        id: go
+        env:
+          MSG: ${{ github.event.head_commit.message }}
+          PICK: ${{ github.event.inputs.part }}
+        run: |
+          t=$(printf '%s' "$MSG" | grep -oiE '\[part: *[a-z, ]+\]' | head -1 | sed -E 's/\[[Pp][Aa][Rr][Tt]: *//; s/\]//'); p=",$(printf '%s' "${PICK:-${t:-all}}" | tr -d ' ' | tr 'A-Z' 'a-z'),"
+          run=""; for x in $(echo "${{ matrix.part }}" | tr ',' ' '); do case "$p" in *",$x,"*|",all,") run="$run,$x";; esac; done
+          echo "run=${run#,}" >> "$GITHUB_OUTPUT"; echo "Runs here: ${run#,}"
+      - uses: actions/checkout@v4
+        if: steps.go.outputs.run != ''
+      - name: The app check
+        if: steps.go.outputs.run != ''
+        env:
+          DAY: ${{ github.event.inputs.day }}
+        run: |
+          npm i --no-save --no-audit --no-fund playwright-core esbuild@0.24
+          node tools/build.mjs --check && node tools/publish.mjs
+          f=$(grep -l '"fmt": *3' data/day-*.json | sort | tail -1); [ -n "$DAY" ] && f="data/day-$DAY.json"
+          node scripts/app_check.mjs --root dist --part "${{ steps.go.outputs.run }}" --day-file "${f:-scripts/fixtures/sample-day.json}"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.go.outputs.run != ''
+        with:
+          name: app-check-${{ strategy.job-index }}
+          path: app-check/
+          retention-days: 7

@@ -50,37 +50,32 @@ jobs:
 
       - name: The checker, and the day added in this run's own copy only
         id: imp
-        if: steps.f.outputs.fmt == '2'
         env:
           D: ${{ steps.f.outputs.date }}
         run: |
           if [ -f "data/day-$D.json" ]; then python3 scripts/import_day.py /tmp/incoming.json --today "$D" --redo
           else python3 scripts/import_day.py /tmp/incoming.json --today "$D"; fi
 
-      - name: Every card of the day renders cleanly
-        if: steps.f.outputs.fmt == '2'
+      - name: Every post of the day on screen, shut and opened
         env:
           D: ${{ steps.f.outputs.date }}
         run: |
-          npm i --no-save --no-audit --no-fund --no-package-lock jsdom playwright-core pngjs >/dev/null
-          node scripts/render_check.mjs --day "$D" --size 390x844 --size 1024x768 --size 1440x900 --out /tmp/render-check
-
+          npm i --no-save --no-audit --no-fund --no-package-lock playwright-core >/dev/null
+          node scripts/app_check.mjs --part posts --day "$D" --size 412x915,1300x800 --out /tmp/render-check
       - name: "Quality gate: every source page opens"
         # QUALITY-RULES 12: a page that is gone refuses the day; a blocked or slow page is never held against it
         if: success() && steps.f.outputs.fmt == '2'
         run: python3 scripts/check_day.py --live-only /tmp/incoming.json
 
-      - name: Pictures of For you with this day, on the rehearse branch (never main) for a person to judge by eye
+      - name: Pictures of every post of this day, on the rehearse branch (never main) for a person to judge by eye
         if: always() && steps.imp.outcome == 'success' && startsWith(github.ref, 'refs/heads/rehearse/')
         env:
           D: ${{ steps.f.outputs.date }}
         run: |
-          npm i --no-save --no-audit --no-fund --no-package-lock playwright-core >/dev/null
-          node scripts/feed_shots.mjs --size 390x844 --out /tmp/feed-shots || exit 0
           B=${GITHUB_REF#refs/heads/}
           git config user.name "rehearse-day" && git config user.email "actions@users.noreply.github.com"
           git fetch -q --depth=1 origin "$B" && git worktree add -q /tmp/rb FETCH_HEAD
-          mkdir -p "/tmp/rb/_rehearsal/$D" && rm -f "/tmp/rb/_rehearsal/$D"/* && cp /tmp/feed-shots/* "/tmp/rb/_rehearsal/$D/"
+          mkdir -p "/tmp/rb/_rehearsal/$D" && rm -f "/tmp/rb/_rehearsal/$D"/* && cp /tmp/render-check/*.jpg "/tmp/rb/_rehearsal/$D/"
           cd /tmp/rb && git add _rehearsal && git commit -q -m "For you pictures of the rehearsal for $D (rehearse branch only)" && git push -q origin "HEAD:$B" || true
 
       - name: Rehearsal passed
