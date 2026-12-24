@@ -27,7 +27,7 @@
 .sda .tS.first .tl{animation:tu 1.7s 1.4s cubic-bezier(.35,.1,.3,1) both,tv 1s linear forwards;animation-timeline:auto,--t}.sda .tS.first .tip{animation:tt 1.7s 1.4s cubic-bezier(.35,.1,.3,1) both;animation-timeline:auto}
 }
 /* the word it comes from: the letters hang from the thread, as they do from their own top line */
-.hd{position:relative;padding:4px var(--side) 0}.hd .day{padding:0;display:block}.hd .mean{display:flex;align-items:flex-start;gap:16px;margin-top:8px}.su{font:500 46px/66px var(--deva);height:66px;color:var(--ink);letter-spacing:0}.mean p{color:color-mix(in oklab,var(--ink) 74%,var(--bg));font:400 18px/1.42 var(--serif);letter-spacing:-.004em;padding-top:27px;text-wrap:balance}
+.hd{position:relative;padding:4px var(--side) 0}.hd .day{padding:0;display:block}.hd .mean{display:flex;align-items:flex-start;gap:16px;margin-top:8px}.su{flex:none;font:500 46px/66px var(--deva);height:66px;color:var(--ink);letter-spacing:0}.mean p{color:color-mix(in oklab,var(--ink) 74%,var(--bg));font:400 18px/1.42 var(--serif);letter-spacing:-.004em;padding-top:27px;text-wrap:balance}
 @media(min-width:700px){.hd .day,.hd .mean{max-width:620px;margin-left:auto;margin-right:auto}}
 .wide .hd{padding:0}.wide .hd .day{max-width:1460px;padding-left:calc(var(--sw) + 44px)}.wide .hd .mean{position:absolute;left:0;right:0;top:-8px;max-width:1460px;margin:0 auto}
 /* light mode: ink on paper */

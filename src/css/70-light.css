@@ -1,5 +1,5 @@
 /* ===== light mode: paper instead of black. The scenes are drawn for paper too (10-scene-worker.js), so nothing stays dark ===== */
 .lt{color-scheme:light;--bg:#fff;--ink:#17130E;--mut:#6B645A;--sf:#A85C00;--box:#F4F1EB;--box2:#E7E2D9;--ln:#E6E1D8;--g:#0B7A50;--r:#C2303A;scrollbar-color:#c9c2b6 transparent}
-.lt .words .line,.lt .txt .line,.lt .ret .line,.lt .sk .line,.lt .kl b{color:color-mix(in oklab,var(--c2) 42%,#17130E)}
+.lt .words .line,.lt .txt .line,.lt .ret .line,.lt .kl b{color:color-mix(in oklab,var(--c2) 42%,#17130E)}
 .lt .ln{background:linear-gradient(90deg,#0000,var(--c2) 30% 70%,#0000);box-shadow:none}.lt .gw{mix-blend-mode:multiply;opacity:.0}.lt .hush{background:radial-gradient(38% 34% at 50% 46%,#fff0 40%,#ffffffe0 100%)}.lt .hint{opacity:.3}
 .lt .sr .go{color:#fff}.lt .sbk{background:#17130e66}.lt .sw input:not(:checked){background:#c9c2b6}.lt .sbx textarea{background:#fff}.lt .dim{background:#17130e}

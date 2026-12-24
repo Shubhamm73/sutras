@@ -70,5 +70,5 @@
 .nosda .post .st *{animation-play-state:paused;animation-delay:calc(var(--p,0)*-1s)}
 @media(prefers-reduced-motion:reduce){.post .st *{animation-play-state:paused;animation-delay:calc(var(--p,0)*-1s);transition:none}.post .st{transition:opacity .2s}}
 /* already open: in the fuller story, on Sunday, in the card we send */
-.story .st *,.sk .st *,.bkp .st *,.st.fix *,.st.fix{animation-timeline:auto!important;animation-play-state:paused!important;animation-delay:-1s!important;animation-duration:1s!important}.st.fix.shut *,.st.fix.shut{animation-delay:0s!important}
+.story .st *,.bkp .st *,.st.fix *,.st.fix{animation-timeline:auto!important;animation-play-state:paused!important;animation-delay:-1s!important;animation-duration:1s!important}.st.fix.shut *,.st.fix.shut{animation-delay:0s!important}
 .flat{position:fixed;left:-3000px;top:0;container-type:inline-size;pointer-events:none}
