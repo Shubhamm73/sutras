@@ -18574,5 +18574,407 @@
 "chunk": "051-r1-name",
 "fail": []
 }
+},
+"e-kb-single-arm-overhead-press": {
+"e-kb-single-arm-overhead-press.1": {
+"heard": "Kettlebell Single Arm Overhead Press",
+"match": 1.0,
+"misses": 0,
+"sec": 4.07,
+"speech_sec": 3.86,
+"wpm": 78,
+"wpm_no_pauses": 78,
+"pauses": [],
+"pitch": 214,
+"peak_db": -4.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "052-r1-name",
+"fail": []
+}
+},
+"e-assisted-pull-up": {
+"e-assisted-pull-up.1": {
+"heard": "Assisted Pull Up",
+"match": 1.0,
+"misses": 0,
+"sec": 3.67,
+"speech_sec": 2.6,
+"wpm": 69,
+"wpm_no_pauses": 87,
+"pauses": [
+0.54
+],
+"pitch": 185,
+"peak_db": -4.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "052-r1-name",
+"fail": []
+}
+},
+"e-db-lateral-raise": {
+"e-db-lateral-raise.1": {
+"heard": "Dumbbell Lateral Raise",
+"match": 1.0,
+"misses": 0,
+"sec": 2.67,
+"speech_sec": 2.18,
+"wpm": 83,
+"wpm_no_pauses": 83,
+"pauses": [],
+"pitch": 177,
+"peak_db": -5.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "052-r1-name",
+"fail": []
+}
+},
+"e-kb-hammer-curl": {
+"e-kb-hammer-curl.1": {
+"heard": "Kettlebell Hammer Curl",
+"match": 1.0,
+"misses": 0,
+"sec": 4.24,
+"speech_sec": 3.74,
+"wpm": 48,
+"wpm_no_pauses": 57,
+"pauses": [
+0.56
+],
+"pitch": 185,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "052-r1-name",
+"fail": []
+}
+},
+"e-rope-pushdown": {
+"e-rope-pushdown.1": {
+"heard": "Rope Push Down",
+"match": 0.4,
+"misses": 3,
+"sec": 2.7,
+"speech_sec": 2.32,
+"wpm": 52,
+"wpm_no_pauses": 69,
+"pauses": [
+0.58
+],
+"pitch": 184,
+"peak_db": -5.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "052-r1-name",
+"fail": [
+"words"
+]
+}
+},
+"e-smith-seated-calf-raise": {
+"e-smith-seated-calf-raise.1": {
+"heard": "Smith Seated Calf Raise",
+"match": 1.0,
+"misses": 0,
+"sec": 3.84,
+"speech_sec": 2.38,
+"wpm": 101,
+"wpm_no_pauses": 101,
+"pauses": [],
+"pitch": 178,
+"peak_db": -1.899999976158142,
+"clicks": 0,
+"cut_off": false,
+"chunk": "052-r1-name",
+"fail": []
+}
+},
+"e-kb-suitcase-carry": {
+"e-kb-suitcase-carry.1": {
+"heard": "Kettlebell Suitcase Carry",
+"match": 1.0,
+"misses": 0,
+"sec": 3.43,
+"speech_sec": 2.3,
+"wpm": 78,
+"wpm_no_pauses": 78,
+"pauses": [],
+"pitch": 192,
+"peak_db": -4.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "052-r1-name",
+"fail": []
+}
+},
+"e-kb-goblet-reverse-lunge": {
+"e-kb-goblet-reverse-lunge.1": {
+"heard": "Kettlebell Goblet Reverse Lunge",
+"match": 1.0,
+"misses": 0,
+"sec": 4.93,
+"speech_sec": 3.2,
+"wpm": 75,
+"wpm_no_pauses": 84,
+"pauses": [
+0.34
+],
+"pitch": 197,
+"peak_db": -3.5999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "052-r1-name",
+"fail": []
+}
+},
+"e-kb-clean-press": {
+"e-kb-clean-press.1": {
+"heard": "Kettlebell Clean and Press",
+"match": 1.0,
+"misses": 0,
+"sec": 3.67,
+"speech_sec": 2.84,
+"wpm": 85,
+"wpm_no_pauses": 103,
+"pauses": [
+0.5
+],
+"pitch": 205,
+"peak_db": -5.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "052-r1-name",
+"fail": []
+}
+},
+"e-kb-single-arm-incline-press": {
+"e-kb-single-arm-incline-press.1": {
+"heard": "Kettlebell Single Arm Incline Press",
+"match": 1.0,
+"misses": 0,
+"sec": 4.71,
+"speech_sec": 3.42,
+"wpm": 88,
+"wpm_no_pauses": 98,
+"pauses": [
+0.36
+],
+"pitch": 189,
+"peak_db": -4.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "052-r1-name",
+"fail": []
+}
+},
+"e-single-arm-cable-pulldown": {
+"e-single-arm-cable-pulldown.1": {
+"heard": "Single Arm Cable Pull Down",
+"match": 0.667,
+"misses": 3,
+"sec": 2.77,
+"speech_sec": 2.04,
+"wpm": 118,
+"wpm_no_pauses": 118,
+"pauses": [],
+"pitch": 189,
+"peak_db": -3.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "052-r1-name",
+"fail": [
+"words"
+]
+}
+},
+"e-single-arm-cable-row": {
+"e-single-arm-cable-row.1": {
+"heard": "Single Arm Cable Row",
+"match": 1.0,
+"misses": 0,
+"sec": 2.91,
+"speech_sec": 2.0,
+"wpm": 120,
+"wpm_no_pauses": 120,
+"pauses": [],
+"pitch": 180,
+"peak_db": -5.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "052-r1-name",
+"fail": []
+}
+},
+"e-smith-flat-press": {
+"e-smith-flat-press.1": {
+"heard": "Smith Flat Press",
+"match": 1.0,
+"misses": 0,
+"sec": 4.1,
+"speech_sec": 2.9,
+"wpm": 62,
+"wpm_no_pauses": 90,
+"pauses": [
+0.9
+],
+"pitch": 186,
+"peak_db": -8.100000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "052-r1-name",
+"fail": []
+}
+},
+"e-kb-single-arm-floor-press": {
+"e-kb-single-arm-floor-press.1": {
+"heard": "Kettlebell Single Arm Floor Press",
+"match": 1.0,
+"misses": 0,
+"sec": 4.34,
+"speech_sec": 3.78,
+"wpm": 79,
+"wpm_no_pauses": 87,
+"pauses": [
+0.32
+],
+"pitch": 192,
+"peak_db": -5.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "052-r1-name",
+"fail": []
+}
+},
+"e-cable-straight-arm-pulldown": {
+"e-cable-straight-arm-pulldown.1": {
+"heard": "Cable Straight Arm Pull Down",
+"match": 0.667,
+"misses": 3,
+"sec": 2.8,
+"speech_sec": 1.98,
+"wpm": 121,
+"wpm_no_pauses": 121,
+"pauses": [],
+"pitch": 183,
+"peak_db": -7.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "052-r1-name",
+"fail": [
+"words"
+]
+}
+},
+"e-lean-away-cable-raise": {
+"e-lean-away-cable-raise.1": {
+"heard": "Lean Away Cable Raise",
+"match": 1.0,
+"misses": 0,
+"sec": 3.62,
+"speech_sec": 1.78,
+"wpm": 135,
+"wpm_no_pauses": 135,
+"pauses": [],
+"pitch": 183,
+"peak_db": -6.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "052-r1-name",
+"fail": []
+}
+},
+"e-kb-single-arm-shrug": {
+"e-kb-single-arm-shrug.1": {
+"heard": "Kettlebell Single Arm Shrug",
+"match": 1.0,
+"misses": 0,
+"sec": 3.05,
+"speech_sec": 2.54,
+"wpm": 94,
+"wpm_no_pauses": 94,
+"pauses": [],
+"pitch": 198,
+"peak_db": -6.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "052-r1-name",
+"fail": []
+}
+},
+"e-bayesian-cable-curl": {
+"e-bayesian-cable-curl.1": {
+"heard": "Bajan Cable Curl",
+"match": 0.667,
+"misses": 2,
+"sec": 3.87,
+"speech_sec": 1.48,
+"wpm": 122,
+"wpm_no_pauses": 122,
+"pauses": [],
+"pitch": 194,
+"peak_db": -6.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "052-r1-name",
+"fail": [
+"words"
+]
+}
+},
+"e-kb-curl": {
+"e-kb-curl.1": {
+"heard": "Kettlebell Curl",
+"match": 1.0,
+"misses": 0,
+"sec": 2.29,
+"speech_sec": 1.16,
+"wpm": 103,
+"wpm_no_pauses": 103,
+"pauses": [],
+"pitch": 183,
+"peak_db": -5.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "052-r1-name",
+"fail": []
+}
+},
+"e-overhead-cable-extension": {
+"e-overhead-cable-extension.1": {
+"heard": "Overhead Cable Extension",
+"match": 1.0,
+"misses": 0,
+"sec": 2.91,
+"speech_sec": 1.9,
+"wpm": 95,
+"wpm_no_pauses": 95,
+"pauses": [],
+"pitch": 200,
+"peak_db": -6.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "052-r1-name",
+"fail": []
+}
+},
+"e-smith-squat": {
+"e-smith-squat.1": {
+"heard": "Smith Squat",
+"match": 1.0,
+"misses": 0,
+"sec": 2.34,
+"speech_sec": 1.36,
+"wpm": 88,
+"wpm_no_pauses": 88,
+"pauses": [],
+"pitch": 183,
+"peak_db": -3.0999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "052-r1-name",
+"fail": []
+}
 }
 }
