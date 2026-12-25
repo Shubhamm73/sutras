@@ -21030,6 +21030,22 @@
 "fail": [
 "pace"
 ]
+},
+"r2-water-1.2": {
+"heard": "A few sips of water might feel nice about now.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.39,
+"speech_sec": 4.38,
+"wpm": 137,
+"wpm_no_pauses": 137,
+"pauses": [],
+"pitch": 188,
+"peak_db": -3.700000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "067-r2-reminder",
+"fail": []
 }
 },
 "r2-water-2": {
@@ -21052,6 +21068,22 @@
 "fail": [
 "pace"
 ]
+},
+"r2-water-2.2": {
+"heard": "This could be a good moment for a glass of water.",
+"match": 1.0,
+"misses": 0,
+"sec": 7.05,
+"speech_sec": 5.08,
+"wpm": 130,
+"wpm_no_pauses": 130,
+"pauses": [],
+"pitch": 181,
+"peak_db": -6.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "067-r2-reminder",
+"fail": []
 }
 },
 "r2-walk-1": {
@@ -21146,6 +21178,28 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "064-r1-reminder",
+"fail": [
+"pace"
+]
+},
+"r2-stand-1.2": {
+"heard": "A minute on your feet whenever it suits you.",
+"match": 1.0,
+"misses": 0,
+"sec": 7.75,
+"speech_sec": 6.62,
+"wpm": 82,
+"wpm_no_pauses": 203,
+"pauses": [
+1.18,
+0.78,
+2.0
+],
+"pitch": 188,
+"peak_db": -6.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "067-r2-reminder",
 "fail": [
 "pace"
 ]
@@ -21524,6 +21578,24 @@
 "fail": [
 "pace"
 ]
+},
+"r2-kegel-3.2": {
+"heard": "A few calm minutes for your own practice.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.83,
+"speech_sec": 4.18,
+"wpm": 115,
+"wpm_no_pauses": 126,
+"pauses": [
+0.36
+],
+"pitch": 166,
+"peak_db": -6.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "067-r2-reminder",
+"fail": []
 }
 },
 "r2-own-2": {
