@@ -16834,5 +16834,268 @@
 "chunk": "046-r1-move",
 "fail": []
 }
+},
+"s0825": {
+"s0825.1": {
+"heard": "and out.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.2,
+"speech_sec": 1.76,
+"wpm": 68,
+"wpm_no_pauses": 68,
+"pauses": [],
+"pitch": 229,
+"peak_db": -5.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "047-r1-count",
+"fail": []
+}
+},
+"s0826": {
+"s0826.1": {
+"heard": "Halfway.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.24,
+"speech_sec": 0.76,
+"wpm": 79,
+"wpm_no_pauses": 79,
+"pauses": [],
+"pitch": 224,
+"peak_db": -3.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "047-r1-count",
+"fail": []
+}
+},
+"s0827": {
+"s0827.1": {
+"heard": "Rest.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.19,
+"speech_sec": 2.26,
+"wpm": 27,
+"wpm_no_pauses": 38,
+"pauses": [
+0.7
+],
+"pitch": 179,
+"peak_db": -6.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "047-r1-count",
+"fail": []
+}
+},
+"s0828": {
+"s0828.1": {
+"heard": "Second round.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.78,
+"speech_sec": 1.54,
+"wpm": 78,
+"wpm_no_pauses": 130,
+"pauses": [
+0.62
+],
+"pitch": 168,
+"peak_db": -1.7999999523162842,
+"clicks": 0,
+"cut_off": false,
+"chunk": "047-r1-count",
+"fail": []
+}
+},
+"s0829": {
+"s0829.1": {
+"heard": "Last round.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.97,
+"speech_sec": 1.46,
+"wpm": 82,
+"wpm_no_pauses": 82,
+"pauses": [],
+"pitch": 163,
+"peak_db": -4.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "047-r1-count",
+"fail": []
+}
+},
+"s0830": {
+"s0830.1": {
+"heard": "Switch sides.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.87,
+"speech_sec": 1.08,
+"wpm": 111,
+"wpm_no_pauses": 111,
+"pauses": [],
+"pitch": 250,
+"peak_db": -2.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "047-r1-count",
+"fail": []
+}
+},
+"s0831": {
+"s0831.1": {
+"heard": "Keep breathing.",
+"match": 1.0,
+"misses": 0,
+"sec": 7.17,
+"speech_sec": 6.0,
+"wpm": 20,
+"wpm_no_pauses": 40,
+"pauses": [
+1.48,
+1.52
+],
+"pitch": 194,
+"peak_db": -6.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "047-r1-count",
+"fail": []
+}
+},
+"s0832": {
+"s0832.1": {
+"heard": "Squeeze.",
+"match": 1.0,
+"misses": 0,
+"sec": 7.48,
+"speech_sec": 6.94,
+"wpm": 9,
+"wpm_no_pauses": 19,
+"pauses": [
+1.0,
+1.38,
+1.42
+],
+"pitch": 198,
+"peak_db": -3.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "047-r1-count",
+"fail": []
+}
+},
+"s0833": {
+"s0833.1": {
+"error": "not found in the reading",
+"chunk": "047-r1-count",
+"fail": [
+"not found"
+]
+}
+},
+"s0834": {
+"s0834.1": {
+"error": "not found in the reading",
+"chunk": "047-r1-count",
+"fail": [
+"not found"
+]
+}
+},
+"s0835": {
+"s0835.1": {
+"error": "not found in the reading",
+"chunk": "047-r1-count",
+"fail": [
+"not found"
+]
+}
+},
+"s0836": {
+"s0836.1": {
+"error": "not found in the reading",
+"chunk": "047-r1-count",
+"fail": [
+"not found"
+]
+}
+},
+"s0837": {
+"s0837.1": {
+"heard": "One floor down.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.5,
+"speech_sec": 1.26,
+"wpm": 143,
+"wpm_no_pauses": 143,
+"pauses": [],
+"pitch": 182,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "047-r1-count",
+"fail": []
+}
+},
+"s0838": {
+"s0838.1": {
+"heard": "One floor up.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.24,
+"speech_sec": 1.16,
+"wpm": 155,
+"wpm_no_pauses": 155,
+"pauses": [],
+"pitch": 250,
+"peak_db": -0.800000011920929,
+"clicks": 0,
+"cut_off": false,
+"chunk": "047-r1-count",
+"fail": []
+}
+},
+"s0839": {
+"s0839.1": {
+"heard": "To the top.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.0,
+"speech_sec": 0.72,
+"wpm": 250,
+"wpm_no_pauses": 250,
+"pauses": [],
+"pitch": 246,
+"peak_db": -2.0999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "047-r1-count",
+"fail": []
+}
+},
+"s0840": {
+"s0840.1": {
+"heard": "All the way loose.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.16,
+"speech_sec": 1.98,
+"wpm": 121,
+"wpm_no_pauses": 121,
+"pauses": [],
+"pitch": 194,
+"peak_db": -5.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "047-r1-count",
+"fail": []
+}
 }
 }
