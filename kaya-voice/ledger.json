@@ -1,7 +1,7 @@
 {
- "spent_usd": 0.42994,
- "calls": 101,
- "audio_tokens": 47456,
+ "spent_usd": 0.44581,
+ "calls": 102,
+ "audio_tokens": 49208,
  "done": {
   "s2-Sulafat-A-med1.1": 0.00033,
   "s2-Sulafat-A-med1.2": 0.00044,
@@ -37,7 +37,8 @@
   "020-r1-move": 0.01438,
   "021-r1-move": 0.01666,
   "022-r1-move": 0.01446,
-  "023-r1-move": 0.01307
+  "023-r1-move": 0.01307,
+  "024-r1-move": 0.01587
  },
  "lost": {
   "usd": 0.04855,
@@ -2203,12 +2204,108 @@
    "takes": 1,
    "ok": true,
    "best": "s0403.1"
+  },
+  "s0404": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0404.1"
+  },
+  "s0405": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0405.1"
+  },
+  "s0406": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0406.1"
+  },
+  "s0407": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0407.1"
+  },
+  "s0408": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0408.1"
+  },
+  "s0409": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0409.1"
+  },
+  "s0410": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0410.1"
+  },
+  "s0411": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0411.1"
+  },
+  "s0412": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0412.1"
+  },
+  "s0413": {
+   "takes": 1,
+   "ok": false
+  },
+  "s0414": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0414.1"
+  },
+  "s0415": {
+   "takes": 1,
+   "ok": false
+  },
+  "s0416": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0416.1"
+  },
+  "s0417": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0417.1"
+  },
+  "s0418": {
+   "takes": 1,
+   "ok": false
+  },
+  "s0419": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0419.1"
+  },
+  "s0420": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0420.1"
+  },
+  "s0421": {
+   "takes": 1,
+   "ok": false
+  },
+  "s0422": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0422.1"
+  },
+  "s0423": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0423.1"
   }
  },
  "day_calls": {
-  "2026-12-25": 23
+  "2026-12-25": 24
  },
- "seq": 23,
+ "seq": 24,
  "probe": {
   "pitch": 172.5,
   "wpm": 188.0,

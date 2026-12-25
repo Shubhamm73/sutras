@@ -9007,5 +9007,397 @@
 "chunk": "023-r1-move",
 "fail": []
 }
+},
+"s0404": {
+"s0404.1": {
+"heard": "let them fall each time",
+"match": 1.0,
+"misses": 0,
+"sec": 2.81,
+"speech_sec": 2.62,
+"wpm": 115,
+"wpm_no_pauses": 115,
+"pauses": [],
+"pitch": 170,
+"peak_db": -1.7000000476837158,
+"clicks": 0,
+"cut_off": false,
+"chunk": "024-r1-move",
+"fail": []
+}
+},
+"s0405": {
+"s0405.1": {
+"heard": "now reverse",
+"match": 1.0,
+"misses": 0,
+"sec": 2.06,
+"speech_sec": 1.98,
+"wpm": 61,
+"wpm_no_pauses": 61,
+"pauses": [],
+"pitch": 168,
+"peak_db": -5.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "024-r1-move",
+"fail": []
+}
+},
+"s0406": {
+"s0406.1": {
+"heard": "roll them forward",
+"match": 1.0,
+"misses": 0,
+"sec": 9.6,
+"speech_sec": 9.54,
+"wpm": 19,
+"wpm_no_pauses": 19,
+"pauses": [],
+"pitch": 185,
+"peak_db": -5.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "024-r1-move",
+"fail": []
+}
+},
+"s0407": {
+"s0407.1": {
+"heard": "wall angels",
+"match": 1.0,
+"misses": 0,
+"sec": 2.24,
+"speech_sec": 2.1,
+"wpm": 57,
+"wpm_no_pauses": 57,
+"pauses": [],
+"pitch": 162,
+"peak_db": -7.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "024-r1-move",
+"fail": []
+}
+},
+"s0408": {
+"s0408.1": {
+"heard": "back against the wall arms bent like a w",
+"match": 1.0,
+"misses": 0,
+"sec": 4.55,
+"speech_sec": 4.34,
+"wpm": 124,
+"wpm_no_pauses": 167,
+"pauses": [
+0.4,
+0.32,
+0.38
+],
+"pitch": 170,
+"peak_db": -2.5999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "024-r1-move",
+"fail": []
+}
+},
+"s0409": {
+"s0409.1": {
+"heard": "slide your arms up then back down",
+"match": 1.0,
+"misses": 0,
+"sec": 5.24,
+"speech_sec": 4.32,
+"wpm": 97,
+"wpm_no_pauses": 167,
+"pauses": [
+0.34,
+0.56,
+0.9
+],
+"pitch": 174,
+"peak_db": -2.9000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "024-r1-move",
+"fail": []
+}
+},
+"s0410": {
+"s0410.1": {
+"heard": "keep your lower back and wrists near the wall",
+"match": 1.0,
+"misses": 0,
+"sec": 6.32,
+"speech_sec": 6.16,
+"wpm": 88,
+"wpm_no_pauses": 94,
+"pauses": [
+0.42
+],
+"pitch": 168,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "024-r1-move",
+"fail": []
+}
+},
+"s0411": {
+"s0411.1": {
+"heard": "cross body stretch",
+"match": 1.0,
+"misses": 0,
+"sec": 1.76,
+"speech_sec": 1.44,
+"wpm": 125,
+"wpm_no_pauses": 125,
+"pauses": [],
+"pitch": 173,
+"peak_db": -4.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "024-r1-move",
+"fail": []
+}
+},
+"s0412": {
+"s0412.1": {
+"heard": "left arm straight across your chest",
+"match": 1.0,
+"misses": 0,
+"sec": 3.76,
+"speech_sec": 3.5,
+"wpm": 103,
+"wpm_no_pauses": 115,
+"pauses": [
+0.38
+],
+"pitch": 190,
+"peak_db": -4.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "024-r1-move",
+"fail": []
+}
+},
+"s0413": {
+"s0413.1": {
+"heard": "draw it in with your right",
+"match": 1.0,
+"misses": 0,
+"sec": 2.54,
+"speech_sec": 1.74,
+"wpm": 207,
+"wpm_no_pauses": 257,
+"pauses": [
+0.34
+],
+"pitch": 185,
+"peak_db": -4.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "024-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0414": {
+"s0414.1": {
+"heard": "right arm across",
+"match": 1.0,
+"misses": 0,
+"sec": 1.91,
+"speech_sec": 1.3,
+"wpm": 138,
+"wpm_no_pauses": 138,
+"pauses": [],
+"pitch": 190,
+"peak_db": -4.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "024-r1-move",
+"fail": []
+}
+},
+"s0415": {
+"s0415.1": {
+"heard": "hold above the elbow",
+"match": 1.0,
+"misses": 0,
+"sec": 2.42,
+"speech_sec": 1.32,
+"wpm": 182,
+"wpm_no_pauses": 182,
+"pauses": [],
+"pitch": 175,
+"peak_db": -1.899999976158142,
+"clicks": 0,
+"cut_off": false,
+"chunk": "024-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0416": {
+"s0416.1": {
+"heard": "shoulder stays down",
+"match": 1.0,
+"misses": 0,
+"sec": 2.5,
+"speech_sec": 1.88,
+"wpm": 96,
+"wpm_no_pauses": 118,
+"pauses": [
+0.36
+],
+"pitch": 173,
+"peak_db": -5.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "024-r1-move",
+"fail": []
+}
+},
+"s0417": {
+"s0417.1": {
+"heard": "breathe into the back of your shoulder",
+"match": 1.0,
+"misses": 0,
+"sec": 4.01,
+"speech_sec": 2.7,
+"wpm": 156,
+"wpm_no_pauses": 156,
+"pauses": [],
+"pitch": 179,
+"peak_db": -4.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "024-r1-move",
+"fail": []
+}
+},
+"s0418": {
+"s0418.1": {
+"heard": "overhead tricep stretch",
+"match": 0.667,
+"misses": 2,
+"sec": 3.04,
+"speech_sec": 1.58,
+"wpm": 114,
+"wpm_no_pauses": 114,
+"pauses": [],
+"pitch": 189,
+"peak_db": -3.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "024-r1-move",
+"fail": [
+"words"
+]
+}
+},
+"s0419": {
+"s0419.1": {
+"heard": "left hand behind your head",
+"match": 1.0,
+"misses": 0,
+"sec": 3.31,
+"speech_sec": 2.38,
+"wpm": 126,
+"wpm_no_pauses": 147,
+"pauses": [
+0.34
+],
+"pitch": 180,
+"peak_db": -4.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "024-r1-move",
+"fail": []
+}
+},
+"s0420": {
+"s0420.1": {
+"heard": "your right hand guides the elbow back",
+"match": 1.0,
+"misses": 0,
+"sec": 4.28,
+"speech_sec": 2.94,
+"wpm": 143,
+"wpm_no_pauses": 164,
+"pauses": [
+0.38
+],
+"pitch": 186,
+"peak_db": -5.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "024-r1-move",
+"fail": []
+}
+},
+"s0421": {
+"s0421.1": {
+"heard": "right hand behind your head",
+"match": 1.0,
+"misses": 0,
+"sec": 2.68,
+"speech_sec": 1.92,
+"wpm": 156,
+"wpm_no_pauses": 188,
+"pauses": [
+0.32
+],
+"pitch": 160,
+"peak_db": -8.100000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "024-r1-move",
+"fail": [
+"pitch"
+]
+}
+},
+"s0422": {
+"s0422.1": {
+"heard": "ribs down head lifted",
+"match": 1.0,
+"misses": 0,
+"sec": 3.18,
+"speech_sec": 2.32,
+"wpm": 103,
+"wpm_no_pauses": 138,
+"pauses": [
+0.58
+],
+"pitch": 174,
+"peak_db": -4.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "024-r1-move",
+"fail": []
+}
+},
+"s0423": {
+"s0423.1": {
+"heard": "gentle pressure",
+"match": 1.0,
+"misses": 0,
+"sec": 1.84,
+"speech_sec": 1.14,
+"wpm": 105,
+"wpm_no_pauses": 105,
+"pauses": [],
+"pitch": 198,
+"peak_db": -6.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "024-r1-move",
+"fail": []
+}
 }
 }
