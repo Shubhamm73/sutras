@@ -969,5 +969,199 @@
 "chunk": "001-probe",
 "fail": []
 }
+},
+"r-bike-1": {
+"r-bike-1.1": {
+"heard": "Hey you, no bike ride yet today? 20 easy minutes would feel so good. I'll be right here.",
+"match": 1.0,
+"misses": 0,
+"sec": 9.22,
+"speech_sec": 9.08,
+"wpm": 126,
+"wpm_no_pauses": 138,
+"pauses": [
+0.84
+],
+"pitch": 211,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "002-r1-reminder",
+"fail": []
+}
+},
+"r-bike-2": {
+"r-bike-2.1": {
+"heard": "It's almost the end of the day, love. How about a gentle ride on the bike?",
+"match": 1.0,
+"misses": 0,
+"sec": 8.93,
+"speech_sec": 8.38,
+"wpm": 122,
+"wpm_no_pauses": 172,
+"pauses": [
+0.3,
+0.72,
+0.74,
+0.7
+],
+"pitch": 192,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "002-r1-reminder",
+"fail": []
+}
+},
+"r-bike-3": {
+"r-bike-3.1": {
+"heard": "Just a soft reminder. Your bike is waiting, and so am I. Easy and slow is perfect.",
+"match": 1.0,
+"misses": 0,
+"sec": 10.12,
+"speech_sec": 9.44,
+"wpm": 108,
+"wpm_no_pauses": 137,
+"pauses": [
+0.5,
+0.76,
+0.74
+],
+"pitch": 186,
+"peak_db": -4.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "002-r1-reminder",
+"fail": []
+}
+},
+"r-water-1": {
+"r-water-1.1": {
+"heard": "Hey, take a little break and have a glass of water for me.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.78,
+"speech_sec": 6.4,
+"wpm": 122,
+"wpm_no_pauses": 148,
+"pauses": [
+0.46,
+0.68
+],
+"pitch": 205,
+"peak_db": -7.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "002-r1-reminder",
+"fail": []
+}
+},
+"r-water-2": {
+"r-water-2.1": {
+"heard": "Sip some water, okay? Your body will thank you.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.89,
+"speech_sec": 3.74,
+"wpm": 144,
+"wpm_no_pauses": 144,
+"pauses": [],
+"pitch": 182,
+"peak_db": -8.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "002-r1-reminder",
+"fail": []
+}
+},
+"r-water-3": {
+"r-water-3.1": {
+"heard": "A glass of water whenever you're ready. Slowly is fine.",
+"match": 1.0,
+"misses": 0,
+"sec": 8.3,
+"speech_sec": 7.5,
+"wpm": 88,
+"wpm_no_pauses": 143,
+"pauses": [
+0.94,
+0.62,
+0.86,
+0.46
+],
+"pitch": 192,
+"peak_db": -3.799999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "002-r1-reminder",
+"fail": []
+}
+},
+"r-walk-1": {
+"r-walk-1.1": {
+"heard": "You've been sitting for a while, love. Come, get up and move with me for two or three minutes.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.72,
+"speech_sec": 6.52,
+"wpm": 184,
+"wpm_no_pauses": 208,
+"pauses": [
+0.76
+],
+"pitch": 189,
+"peak_db": -8.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "002-r1-reminder",
+"fail": [
+"pace"
+]
+}
+},
+"r-walk-2": {
+"r-walk-2.1": {
+"heard": "Time to stand up and stretch your legs. Just two or three easy minutes.",
+"match": 1.0,
+"misses": 0,
+"sec": 7.25,
+"speech_sec": 7.04,
+"wpm": 119,
+"wpm_no_pauses": 156,
+"pauses": [
+0.48,
+0.78,
+0.4
+],
+"pitch": 189,
+"peak_db": -5.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "002-r1-reminder",
+"fail": []
+}
+},
+"r-walk-3": {
+"r-walk-3.1": {
+"heard": "A little walk would feel so good right now. Two or three minutes, nothing more.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.69,
+"speech_sec": 6.08,
+"wpm": 148,
+"wpm_no_pauses": 206,
+"pauses": [
+0.52,
+0.32,
+0.58,
+0.3
+],
+"pitch": 201,
+"peak_db": -3.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "002-r1-reminder",
+"fail": []
+}
 }
 }

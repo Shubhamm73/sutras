@@ -1,7 +1,7 @@
 {
- "spent_usd": 0.08672,
- "calls": 79,
- "audio_tokens": 9570,
+ "spent_usd": 0.1021,
+ "calls": 80,
+ "audio_tokens": 11268,
  "done": {
   "s2-Sulafat-A-med1.1": 0.00033,
   "s2-Sulafat-A-med1.2": 0.00044,
@@ -15,7 +15,8 @@
   "s2-Sulafat-A-yoga1.2": 0.00043,
   "s2-Sulafat-A-yoga2.1": 0.0009,
   "s2-Sulafat-A-yoga2.2": 0.00099,
-  "001-probe": 0.02819
+  "001-probe": 0.02819,
+  "002-r1-reminder": 0.01538
  },
  "lost": {
   "usd": 0.04855,
@@ -245,12 +246,56 @@
    "takes": 1,
    "ok": true,
    "best": "s0047.1"
+  },
+  "r-bike-1": {
+   "takes": 1,
+   "ok": true,
+   "best": "r-bike-1.1"
+  },
+  "r-bike-2": {
+   "takes": 1,
+   "ok": true,
+   "best": "r-bike-2.1"
+  },
+  "r-bike-3": {
+   "takes": 1,
+   "ok": true,
+   "best": "r-bike-3.1"
+  },
+  "r-water-1": {
+   "takes": 1,
+   "ok": true,
+   "best": "r-water-1.1"
+  },
+  "r-water-2": {
+   "takes": 1,
+   "ok": true,
+   "best": "r-water-2.1"
+  },
+  "r-water-3": {
+   "takes": 1,
+   "ok": true,
+   "best": "r-water-3.1"
+  },
+  "r-walk-1": {
+   "takes": 1,
+   "ok": false
+  },
+  "r-walk-2": {
+   "takes": 1,
+   "ok": true,
+   "best": "r-walk-2.1"
+  },
+  "r-walk-3": {
+   "takes": 1,
+   "ok": true,
+   "best": "r-walk-3.1"
   }
  },
  "day_calls": {
-  "2026-12-25": 1
+  "2026-12-25": 2
  },
- "seq": 1,
+ "seq": 2,
  "probe": {
   "pitch": 172.5,
   "wpm": 188.0,
