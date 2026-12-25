@@ -378,17 +378,19 @@ if probe_ids and not led.get('probe_done'):
             led['batch_chars'] = size = int(JOB.get('fallback_chars', 350))
             print(f'probe differs from the clip (pitch {pm:.0f}, wpm {wm:.0f}); using shorter batches of {size} characters', flush=True)
         led['probe_done'] = True; save_ledger(); push('Kaya voice probe')
-for rnd in range(1, MAXT + 1):
-    if stopped: break
-    todo = [u for u in units if not st_.get(u['id'], {}).get('ok') and st_.get(u['id'], {}).get('takes', 0) < rnd]
-    if not todo: continue
-    sz = size if rnd == 1 else int(JOB.get('retake_chars', 300))
-    for i, b in enumerate(batches(todo, sz)):
-        if time.time() - T0 > TIME_LIMIT: stopped = 'time'; break
-        read_batch(b, f'r{rnd}-{b[0]["group"]}')
+LATE = set(JOB.get('late_groups', []))   # read only after every other line, retakes included, is done
+for phase in ([u for u in units if u['group'] not in LATE], [u for u in units if u['group'] in LATE]):
+    for rnd in range(1, MAXT + 1):
         if stopped: break
-        if JOB.get('test') and i + 1 >= JOB.get('test_batches', 4): break
-    if JOB.get('test'): break
+        todo = [u for u in phase if not st_.get(u['id'], {}).get('ok') and st_.get(u['id'], {}).get('takes', 0) < rnd]
+        if not todo: continue
+        sz = size if rnd == 1 else int(JOB.get('retake_chars', 300))
+        for i, b in enumerate(batches(todo, sz)):
+            if time.time() - T0 > TIME_LIMIT: stopped = 'time'; break
+            read_batch(b, f'r{rnd}-{b[0]["group"]}')
+            if stopped: break
+            if JOB.get('test') and i + 1 >= JOB.get('test_batches', 4): break
+        if JOB.get('test'): break
 
 ok = sum(1 for u in UNITS if st_.get(u['id'], {}).get('ok'))
 led['last_stop'] = stopped or 'finished'

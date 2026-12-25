@@ -1,5 +1,5 @@
 {
- "about": "Kaya's whole voice in Sulafat, the voice Shubham picked on Dec 25 (the early clip: Sulafat, style A, gemini-3.8-flash-tts). One voice and one style for every line. Probe first, then reminders, sessions and meditations, counts, workout places, exercise names; failures read again in small batches.",
+ "about": "Kaya's whole voice in Sulafat, the voice Shubham picked on Dec 25 (the early clip: Sulafat, style A, gemini-3.8-flash-tts). One voice and one style for every line. Probe first, then reminders, sessions and meditations, counts, workout places, exercise names; failures read again in small batches. The older session player's 209 lines (group old) come last, after every retake.",
  "run": 3,
  "model": "gemini-3.8-flash-tts",
  "voice": "Sulafat",
@@ -12,14 +12,15 @@
   "move",
   "count",
   "extra",
-  "name"
+  "name",
+  "old"
  ],
  "probe": [
   "s0000",
   "s0015",
   "s0034",
-  "s0602",
-  "s0603"
+  "s0592",
+  "s0593"
  ],
  "probe_extra": 45,
  "ref": {
@@ -47,10 +48,13 @@
  },
  "min_match": 0.92,
  "pitch_tol": 0.15,
- "day_calls_max": 40,
+ "day_calls_max": 45,
  "gap_s": 8,
  "cap_usd": 1.9,
- "minutes": 135,
+ "minutes": 150,
  "recogniser": "small.en",
- "not_before": "2026-12-25T08:03:00Z"
+ "not_before": "2026-12-25T08:03:00Z",
+ "late_groups": [
+  "old"
+ ]
 }
