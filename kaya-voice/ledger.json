@@ -1,7 +1,7 @@
 {
- "spent_usd": 0.38575,
- "calls": 98,
- "audio_tokens": 42580,
+ "spent_usd": 0.41687,
+ "calls": 100,
+ "audio_tokens": 46016,
  "done": {
   "s2-Sulafat-A-med1.1": 0.00033,
   "s2-Sulafat-A-med1.2": 0.00044,
@@ -34,7 +34,9 @@
   "017-r1-calm": 0.01398,
   "018-r1-calm": 0.01747,
   "019-r1-move": 0.01707,
-  "020-r1-move": 0.01438
+  "020-r1-move": 0.01438,
+  "021-r1-move": 0.01666,
+  "022-r1-move": 0.01446
  },
  "lost": {
   "usd": 0.04855,
@@ -1933,12 +1935,181 @@
    "takes": 1,
    "ok": true,
    "best": "s0347.1"
+  },
+  "s0348": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0348.1"
+  },
+  "s0349": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0349.1"
+  },
+  "s0350": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0350.1"
+  },
+  "s0351": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0351.1"
+  },
+  "s0352": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0352.1"
+  },
+  "s0353": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0353.1"
+  },
+  "s0354": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0354.1"
+  },
+  "s0355": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0355.1"
+  },
+  "s0356": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0356.1"
+  },
+  "s0357": {
+   "takes": 1,
+   "ok": false
+  },
+  "s0358": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0358.1"
+  },
+  "s0359": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0359.1"
+  },
+  "s0360": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0360.1"
+  },
+  "s0361": {
+   "takes": 1,
+   "ok": false
+  },
+  "s0362": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0362.1"
+  },
+  "s0363": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0363.1"
+  },
+  "s0364": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0364.1"
+  },
+  "s0365": {
+   "takes": 1,
+   "ok": false
+  },
+  "s0366": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0366.1"
+  },
+  "s0367": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0367.1"
+  },
+  "s0368": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0368.1"
+  },
+  "s0369": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0369.1"
+  },
+  "s0370": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0370.1"
+  },
+  "s0371": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0371.1"
+  },
+  "s0372": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0372.1"
+  },
+  "s0373": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0373.1"
+  },
+  "s0374": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0374.1"
+  },
+  "s0375": {
+   "takes": 1,
+   "ok": false
+  },
+  "s0376": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0376.1"
+  },
+  "s0377": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0377.1"
+  },
+  "s0378": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0378.1"
+  },
+  "s0379": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0379.1"
+  },
+  "s0380": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0380.1"
+  },
+  "s0381": {
+   "takes": 1,
+   "ok": false
+  },
+  "s0382": {
+   "takes": 1,
+   "ok": false
   }
  },
  "day_calls": {
-  "2026-12-25": 20
+  "2026-12-25": 22
  },
- "seq": 20,
+ "seq": 22,
  "probe": {
   "pitch": 172.5,
   "wpm": 188.0,

@@ -7898,5 +7898,697 @@
 "chunk": "020-r1-move",
 "fail": []
 }
+},
+"s0348": {
+"s0348.1": {
+"heard": "big, slow circles. Up and back.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.64,
+"speech_sec": 4.5,
+"wpm": 80,
+"wpm_no_pauses": 92,
+"pauses": [
+0.6
+],
+"pitch": 167,
+"peak_db": -4.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-move",
+"fail": []
+}
+},
+"s0349": {
+"s0349.1": {
+"heard": "Now squeeze your shoulder blades back and down.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.0,
+"speech_sec": 5.18,
+"wpm": 93,
+"wpm_no_pauses": 100,
+"pauses": [
+0.36
+],
+"pitch": 178,
+"peak_db": -3.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-move",
+"fail": []
+}
+},
+"s0350": {
+"s0350.1": {
+"heard": "Hold for three.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.71,
+"speech_sec": 2.28,
+"wpm": 79,
+"wpm_no_pauses": 110,
+"pauses": [
+0.64
+],
+"pitch": 175,
+"peak_db": -8.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-move",
+"fail": []
+}
+},
+"s0351": {
+"s0351.1": {
+"heard": "Chest open. Neck long.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.14,
+"speech_sec": 2.92,
+"wpm": 82,
+"wpm_no_pauses": 103,
+"pauses": [
+0.58
+],
+"pitch": 182,
+"peak_db": -4.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-move",
+"fail": []
+}
+},
+"s0352": {
+"s0352.1": {
+"heard": "Wrist stretch.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.12,
+"speech_sec": 2.66,
+"wpm": 45,
+"wpm_no_pauses": 55,
+"pauses": [
+0.48
+],
+"pitch": 184,
+"peak_db": -6.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-move",
+"fail": []
+}
+},
+"s0353": {
+"s0353.1": {
+"heard": "Left arm straight, palm up.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.65,
+"speech_sec": 2.68,
+"wpm": 112,
+"wpm_no_pauses": 112,
+"pauses": [],
+"pitch": 169,
+"peak_db": -5.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-move",
+"fail": []
+}
+},
+"s0354": {
+"s0354.1": {
+"heard": "Gently draw the fingers back.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.08,
+"speech_sec": 2.36,
+"wpm": 127,
+"wpm_no_pauses": 127,
+"pauses": [],
+"pitch": 180,
+"peak_db": -7.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-move",
+"fail": []
+}
+},
+"s0355": {
+"s0355.1": {
+"heard": "Now the right arm, palm up.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.58,
+"speech_sec": 2.54,
+"wpm": 142,
+"wpm_no_pauses": 175,
+"pauses": [
+0.48
+],
+"pitch": 174,
+"peak_db": -6.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-move",
+"fail": []
+}
+},
+"s0356": {
+"s0356.1": {
+"heard": "Turn the palm down and draw the hand toward you.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.59,
+"speech_sec": 3.86,
+"wpm": 155,
+"wpm_no_pauses": 191,
+"pauses": [
+0.72
+],
+"pitch": 186,
+"peak_db": -3.5999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-move",
+"fail": []
+}
+},
+"s0357": {
+"s0357.1": {
+"heard": "Elbow straight, shoulder relaxed.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.6,
+"speech_sec": 4.6,
+"wpm": 52,
+"wpm_no_pauses": 72,
+"pauses": [
+0.44,
+0.82
+],
+"pitch": 169,
+"peak_db": -6.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0358": {
+"s0358.1": {
+"heard": "Doorway chest stretch.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.32,
+"speech_sec": 1.82,
+"wpm": 99,
+"wpm_no_pauses": 99,
+"pauses": [],
+"pitch": 189,
+"peak_db": -4.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-move",
+"fail": []
+}
+},
+"s0359": {
+"s0359.1": {
+"heard": "Forearms on the frame and step one foot through.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.89,
+"speech_sec": 4.0,
+"wpm": 135,
+"wpm_no_pauses": 159,
+"pauses": [
+0.6
+],
+"pitch": 190,
+"peak_db": -6.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-move",
+"fail": []
+}
+},
+"s0360": {
+"s0360.1": {
+"heard": "Let your chest move through the door.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.0,
+"speech_sec": 2.8,
+"wpm": 150,
+"wpm_no_pauses": 150,
+"pauses": [],
+"pitch": 191,
+"peak_db": -8.100000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-move",
+"fail": []
+}
+},
+"s0361": {
+"s0361.1": {
+"heard": "Breathe out slowly and soften your ribs.",
+"match": 1.0,
+"misses": 0,
+"sec": 7.05,
+"speech_sec": 5.84,
+"wpm": 72,
+"wpm_no_pauses": 95,
+"pauses": [
+0.44,
+1.0
+],
+"pitch": 175,
+"peak_db": -9.100000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0362": {
+"s0362.1": {
+"heard": "Upper back rotation.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.22,
+"speech_sec": 1.66,
+"wpm": 108,
+"wpm_no_pauses": 108,
+"pauses": [],
+"pitch": 181,
+"peak_db": -5.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-move",
+"fail": []
+}
+},
+"s0363": {
+"s0363.1": {
+"heard": "Hands behind your head, feet hip -width apart.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.48,
+"speech_sec": 3.7,
+"wpm": 130,
+"wpm_no_pauses": 156,
+"pauses": [
+0.62
+],
+"pitch": 190,
+"peak_db": -4.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-move",
+"fail": []
+}
+},
+"s0364": {
+"s0364.1": {
+"heard": "Turn to one side, then the other.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.44,
+"speech_sec": 3.74,
+"wpm": 112,
+"wpm_no_pauses": 160,
+"pauses": [
+0.56,
+0.56
+],
+"pitch": 176,
+"peak_db": -5.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-move",
+"fail": []
+}
+},
+"s0365": {
+"s0365.1": {
+"heard": "Hips stay still.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.06,
+"speech_sec": 1.4,
+"wpm": 129,
+"wpm_no_pauses": 129,
+"pauses": [],
+"pitch": 157,
+"peak_db": -6.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-move",
+"fail": [
+"pitch"
+]
+}
+},
+"s0366": {
+"s0366.1": {
+"heard": "Just lead with your chest, not your elbows.",
+"match": 0.933,
+"misses": 1,
+"sec": 3.93,
+"speech_sec": 3.38,
+"wpm": 124,
+"wpm_no_pauses": 143,
+"pauses": [
+0.44
+],
+"pitch": 204,
+"peak_db": -2.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "022-r1-move",
+"fail": []
+}
+},
+"s0367": {
+"s0367.1": {
+"heard": "Standing hip stretch.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.41,
+"speech_sec": 1.82,
+"wpm": 99,
+"wpm_no_pauses": 99,
+"pauses": [],
+"pitch": 207,
+"peak_db": -1.600000023841858,
+"clicks": 0,
+"cut_off": false,
+"chunk": "022-r1-move",
+"fail": []
+}
+},
+"s0368": {
+"s0368.1": {
+"heard": "Left foot forward, right leg long behind you.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.58,
+"speech_sec": 3.58,
+"wpm": 134,
+"wpm_no_pauses": 152,
+"pauses": [
+0.42
+],
+"pitch": 185,
+"peak_db": -2.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "022-r1-move",
+"fail": []
+}
+},
+"s0369": {
+"s0369.1": {
+"heard": "Right foot forward, left leg back.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.87,
+"speech_sec": 3.92,
+"wpm": 92,
+"wpm_no_pauses": 157,
+"pauses": [
+0.4,
+0.44,
+0.78
+],
+"pitch": 192,
+"peak_db": -4.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "022-r1-move",
+"fail": []
+}
+},
+"s0370": {
+"s0370.1": {
+"heard": "Squeeze the back glute and tuck your pelvis under.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.99,
+"speech_sec": 3.7,
+"wpm": 146,
+"wpm_no_pauses": 161,
+"pauses": [
+0.34
+],
+"pitch": 197,
+"peak_db": -2.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "022-r1-move",
+"fail": []
+}
+},
+"s0371": {
+"s0371.1": {
+"heard": "Feel it open the front of your hip.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.46,
+"speech_sec": 3.22,
+"wpm": 149,
+"wpm_no_pauses": 169,
+"pauses": [
+0.38
+],
+"pitch": 192,
+"peak_db": -7.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "022-r1-move",
+"fail": []
+}
+},
+"s0372": {
+"s0372.1": {
+"heard": "Standing figure four.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.72,
+"speech_sec": 3.02,
+"wpm": 60,
+"wpm_no_pauses": 75,
+"pauses": [
+0.62
+],
+"pitch": 196,
+"peak_db": -1.899999976158142,
+"clicks": 0,
+"cut_off": false,
+"chunk": "022-r1-move",
+"fail": []
+}
+},
+"s0373": {
+"s0373.1": {
+"heard": "Hold the desk.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.79,
+"speech_sec": 0.9,
+"wpm": 200,
+"wpm_no_pauses": 200,
+"pauses": [],
+"pitch": 189,
+"peak_db": -3.700000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "022-r1-move",
+"fail": []
+}
+},
+"s0374": {
+"s0374.1": {
+"heard": "Left ankle over your right knee and sit back.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.17,
+"speech_sec": 3.32,
+"wpm": 163,
+"wpm_no_pauses": 189,
+"pauses": [
+0.46
+],
+"pitch": 190,
+"peak_db": -5.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "022-r1-move",
+"fail": []
+}
+},
+"s0375": {
+"s0375.1": {
+"heard": "Right ankle over your left knee.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.31,
+"speech_sec": 2.16,
+"wpm": 167,
+"wpm_no_pauses": 167,
+"pauses": [],
+"pitch": 193,
+"peak_db": -5.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "022-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0376": {
+"s0376.1": {
+"heard": "Back long, hips back.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.06,
+"speech_sec": 2.58,
+"wpm": 93,
+"wpm_no_pauses": 121,
+"pauses": [
+0.6
+],
+"pitch": 189,
+"peak_db": -6.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "022-r1-move",
+"fail": []
+}
+},
+"s0377": {
+"s0377.1": {
+"heard": "Feel it in the outer hip.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.02,
+"speech_sec": 2.4,
+"wpm": 150,
+"wpm_no_pauses": 198,
+"pauses": [
+0.58
+],
+"pitch": 216,
+"peak_db": -7.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "022-r1-move",
+"fail": []
+}
+},
+"s0378": {
+"s0378.1": {
+"heard": "Hamstring hinge.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.79,
+"speech_sec": 1.14,
+"wpm": 105,
+"wpm_no_pauses": 105,
+"pauses": [],
+"pitch": 207,
+"peak_db": -1.899999976158142,
+"clicks": 0,
+"cut_off": false,
+"chunk": "022-r1-move",
+"fail": []
+}
+},
+"s0379": {
+"s0379.1": {
+"heard": "Left heel forward, toes up, hands on your hips.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.68,
+"speech_sec": 4.28,
+"wpm": 126,
+"wpm_no_pauses": 178,
+"pauses": [
+0.64,
+0.6
+],
+"pitch": 198,
+"peak_db": -1.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "022-r1-move",
+"fail": []
+}
+},
+"s0380": {
+"s0380.1": {
+"heard": "Right heel forward.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.64,
+"speech_sec": 1.42,
+"wpm": 127,
+"wpm_no_pauses": 127,
+"pauses": [],
+"pitch": 187,
+"peak_db": -4.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "022-r1-move",
+"fail": []
+}
+},
+"s0381": {
+"s0381.1": {
+"heard": "Push your hips back and keep your back flat.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.61,
+"speech_sec": 2.72,
+"wpm": 199,
+"wpm_no_pauses": 199,
+"pauses": [],
+"pitch": 208,
+"peak_db": -3.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "022-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0382": {
+"s0382.1": {
+"heard": "Only as far as the back of your leg allows.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.8,
+"speech_sec": 3.1,
+"wpm": 194,
+"wpm_no_pauses": 194,
+"pauses": [],
+"pitch": 195,
+"peak_db": -2.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "022-r1-move",
+"fail": [
+"pace"
+]
+}
 }
 }
