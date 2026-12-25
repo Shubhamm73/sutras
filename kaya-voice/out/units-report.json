@@ -16754,5 +16754,85 @@
 "chunk": "045-r1-move",
 "fail": []
 }
+},
+"s0821": {
+"s0821.1": {
+"heard": "Lift fully. Ease down to half. Then let go.",
+"match": 1.0,
+"misses": 0,
+"sec": 7.23,
+"speech_sec": 6.66,
+"wpm": 81,
+"wpm_no_pauses": 111,
+"pauses": [
+1.08,
+0.7
+],
+"pitch": 190,
+"peak_db": -3.700000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "046-r1-move",
+"fail": []
+}
+},
+"s0822": {
+"s0822.1": {
+"heard": "Soft landing.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.1,
+"speech_sec": 1.68,
+"wpm": 71,
+"wpm_no_pauses": 71,
+"pauses": [],
+"pitch": 157,
+"peak_db": -9.899999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "046-r1-move",
+"fail": []
+}
+},
+"s0823": {
+"s0823.1": {
+"heard": "Loose jaw. Soft belly.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.13,
+"speech_sec": 3.4,
+"wpm": 71,
+"wpm_no_pauses": 125,
+"pauses": [
+0.48,
+1.0
+],
+"pitch": 171,
+"peak_db": -7.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "046-r1-move",
+"fail": []
+}
+},
+"s0824": {
+"s0824.1": {
+"heard": "Breathe thin low. And let it all sink.",
+"match": 0.875,
+"misses": 2,
+"sec": 5.56,
+"speech_sec": 5.42,
+"wpm": 89,
+"wpm_no_pauses": 99,
+"pauses": [
+0.56
+],
+"pitch": 182,
+"peak_db": -7.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "046-r1-move",
+"fail": []
+}
 }
 }
