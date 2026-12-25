@@ -21206,5 +21206,244 @@
 "chunk": "064-r1-reminder",
 "fail": []
 }
+},
+"r2-eyes-3": {
+"r2-eyes-3.1": {
+"heard": "A little break from the screen might be nice.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.07,
+"speech_sec": 3.4,
+"wpm": 159,
+"wpm_no_pauses": 159,
+"pauses": [],
+"pitch": 207,
+"peak_db": -1.7999999523162842,
+"clicks": 0,
+"cut_off": false,
+"chunk": "065-r1-reminder",
+"fail": []
+}
+},
+"r2-supplements-1": {
+"r2-supplements-1.1": {
+"heard": "Your usual with a glass of water whenever you're ready.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.19,
+"speech_sec": 3.64,
+"wpm": 181,
+"wpm_no_pauses": 234,
+"pauses": [
+0.52,
+0.3
+],
+"pitch": 192,
+"peak_db": -3.799999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "065-r1-reminder",
+"fail": []
+}
+},
+"r2-supplements-2": {
+"r2-supplements-2.1": {
+"heard": "Just a small reminder for your daily usual.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.04,
+"speech_sec": 3.06,
+"wpm": 157,
+"wpm_no_pauses": 157,
+"pauses": [],
+"pitch": 176,
+"peak_db": -2.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "065-r1-reminder",
+"fail": []
+}
+},
+"r2-supplements-3": {
+"r2-supplements-3.1": {
+"heard": "This could be a nice moment for your usual with a little water.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.7,
+"speech_sec": 4.76,
+"wpm": 164,
+"wpm_no_pauses": 203,
+"pauses": [
+0.48,
+0.44
+],
+"pitch": 207,
+"peak_db": -1.7999999523162842,
+"clicks": 0,
+"cut_off": false,
+"chunk": "065-r1-reminder",
+"fail": []
+}
+},
+"r2-protein-1": {
+"r2-protein-1.1": {
+"heard": "Something with protein might be nice whenever you next eat.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.84,
+"speech_sec": 4.3,
+"wpm": 140,
+"wpm_no_pauses": 151,
+"pauses": [
+0.32
+],
+"pitch": 194,
+"peak_db": -3.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "065-r1-reminder",
+"fail": []
+}
+},
+"r2-protein-3": {
+"r2-protein-3.1": {
+"heard": "Perhaps something with protein with your next bite.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.32,
+"speech_sec": 3.9,
+"wpm": 123,
+"wpm_no_pauses": 134,
+"pauses": [
+0.32
+],
+"pitch": 214,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "065-r1-reminder",
+"fail": []
+}
+},
+"r2-sunlight-1": {
+"r2-sunlight-1.1": {
+"heard": "It might be a lovely moment for a little sunlight.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.01,
+"speech_sec": 3.3,
+"wpm": 182,
+"wpm_no_pauses": 201,
+"pauses": [
+0.32
+],
+"pitch": 192,
+"peak_db": -2.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "065-r1-reminder",
+"fail": []
+}
+},
+"r2-mobility-2": {
+"r2-mobility-2.1": {
+"heard": "A gentle session could be lovely today.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.47,
+"speech_sec": 3.04,
+"wpm": 138,
+"wpm_no_pauses": 157,
+"pauses": [
+0.36
+],
+"pitch": 203,
+"peak_db": -3.0999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "065-r1-reminder",
+"fail": []
+}
+},
+"r2-meditate-2": {
+"r2-meditate-2.1": {
+"heard": "Whenever you're ready, a little time to sit and be still.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.88,
+"speech_sec": 4.74,
+"wpm": 152,
+"wpm_no_pauses": 199,
+"pauses": [
+0.34,
+0.36,
+0.42
+],
+"pitch": 200,
+"peak_db": -3.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "065-r1-reminder",
+"fail": []
+}
+},
+"r2-sleep-1": {
+"r2-sleep-1.1": {
+"heard": "The day is nearly done, a slow, quiet evening from here.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.44,
+"speech_sec": 5.12,
+"wpm": 129,
+"wpm_no_pauses": 167,
+"pauses": [
+0.82,
+0.34
+],
+"pitch": 202,
+"peak_db": -2.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "065-r1-reminder",
+"fail": []
+}
+},
+"r2-weigh-1": {
+"r2-weigh-1.1": {
+"heard": "Good morning, your morning check whenever you're ready.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.76,
+"speech_sec": 4.32,
+"wpm": 125,
+"wpm_no_pauses": 142,
+"pauses": [
+0.52
+],
+"pitch": 205,
+"peak_db": -8.899999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "065-r1-reminder",
+"fail": []
+}
+},
+"r2-weigh-2": {
+"r2-weigh-2.1": {
+"heard": "A quick morning check before breakfast.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.18,
+"speech_sec": 2.68,
+"wpm": 134,
+"wpm_no_pauses": 134,
+"pauses": [],
+"pitch": 212,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "065-r1-reminder",
+"fail": []
+}
 }
 }
