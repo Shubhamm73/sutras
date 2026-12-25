@@ -1872,5 +1872,171 @@
 "pitch"
 ]
 }
+},
+"r-kegel-2": {
+"r-kegel-2.1": {
+"heard": "Just a quiet reminder for your Kegel practice.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.27,
+"speech_sec": 5.36,
+"wpm": 90,
+"wpm_no_pauses": 117,
+"pauses": [
+0.56,
+0.68
+],
+"pitch": 189,
+"peak_db": -3.299999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "006-r1-reminder",
+"fail": []
+}
+},
+"r-kegel-3": {
+"r-kegel-3.1": {
+"heard": "A few calm minutes for your Kegel exercises.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.44,
+"speech_sec": 4.16,
+"wpm": 115,
+"wpm_no_pauses": 126,
+"pauses": [
+0.34
+],
+"pitch": 195,
+"peak_db": -4.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "006-r1-reminder",
+"fail": []
+}
+},
+"r-read-1": {
+"r-read-1.1": {
+"heard": "A few pages before the day ends would be lovely.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.63,
+"speech_sec": 3.42,
+"wpm": 175,
+"wpm_no_pauses": 175,
+"pauses": [],
+"pitch": 192,
+"peak_db": -7.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "006-r1-reminder",
+"fail": [
+"pace"
+]
+}
+},
+"r-read-2": {
+"r-read-2.1": {
+"heard": "Find a cozy spot and read for a little while.",
+"match": 0.9,
+"misses": 2,
+"sec": 5.64,
+"speech_sec": 4.02,
+"wpm": 149,
+"wpm_no_pauses": 167,
+"pauses": [
+0.42
+],
+"pitch": 205,
+"peak_db": -6.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "006-r1-reminder",
+"fail": []
+}
+},
+"r-read-3": {
+"r-read-3.1": {
+"heard": "Let's slow down with a book for a few minutes.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.22,
+"speech_sec": 3.24,
+"wpm": 204,
+"wpm_no_pauses": 226,
+"pauses": [
+0.32
+],
+"pitch": 180,
+"peak_db": -5.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "006-r1-reminder",
+"fail": [
+"pace"
+]
+}
+},
+"r-own-1": {
+"r-own-1.1": {
+"heard": "Hey, a little reminder from me. You've got this.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.29,
+"speech_sec": 4.04,
+"wpm": 149,
+"wpm_no_pauses": 236,
+"pauses": [
+0.58,
+0.92
+],
+"pitch": 190,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "006-r1-reminder",
+"fail": []
+}
+},
+"r-own-2": {
+"r-own-2.1": {
+"heard": "Just a gentle nudge because I care about you.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.47,
+"speech_sec": 3.5,
+"wpm": 154,
+"wpm_no_pauses": 175,
+"pauses": [
+0.42
+],
+"pitch": 204,
+"peak_db": -6.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "006-r1-reminder",
+"fail": []
+}
+},
+"r-own-3": {
+"r-own-3.1": {
+"heard": "Here's the reminder you asked me for. Take your time.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.69,
+"speech_sec": 3.28,
+"wpm": 201,
+"wpm_no_pauses": 264,
+"pauses": [
+0.78
+],
+"pitch": 173,
+"peak_db": -3.799999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "006-r1-reminder",
+"fail": [
+"pace"
+]
+}
 }
 }
