@@ -200,27 +200,31 @@ def cut(x, sr, parts):
     for i, p in enumerate(parts):
         for w in words(p['text']): exp.append(w); owner.append(i)
     sm = difflib.SequenceMatcher(None, exp, gw, autojunk=False)
-    first, last, hits = {}, {}, {}
+    first, last, hits, first_end = {}, {}, {}, {}
     for a_, b_, n in sm.get_matching_blocks():
         for k in range(n):
             i = owner[a_ + k]; t0, t1 = got[b_ + k][1], got[b_ + k][2]
-            first.setdefault(i, (t0, b_ + k)); last[i] = (t1, b_ + k); hits[i] = hits.get(i, 0) + 1
+            first.setdefault(i, (t0, b_ + k)); first_end.setdefault(i, t1); last[i] = (t1, b_ + k); hits[i] = hits.get(i, 0) + 1
     need = {i: len(words(p['text'])) for i, p in enumerate(parts)}
     found = [i for i in range(len(parts)) if hits.get(i, 0) >= max(1, need[i] // 2)]
     fr = int(sr * .01); e = np.array([np.sqrt((x[j:j + fr] ** 2).mean()) for j in range(0, max(1, len(x) - fr), fr)])
     T = len(x) / sr
-    def quiet(t0, t1):
-        a_, b_ = int(t0 * 100), int(t1 * 100)
-        return (a_ + int(np.argmin(e[a_:b_]))) / 100 if b_ > a_ + 1 else (t0 + t1) / 2
+    es = np.convolve(e, np.ones(10) / 10, 'same')   # 100 ms windows, so one quiet frame inside a word doesn't count
+    def quiet(t0, t1, t2=None):
+        # the recogniser's word times are often a little early, so look a bit past both edges for the real silence,
+        # but never past the middle of the next sentence's first word
+        lo = max(0, t0 - .15); hi = min(t1 + .35, t2 if t2 else t1 + .35)
+        a_, b_ = int(lo * 100), int(hi * 100)
+        return (a_ + int(np.argmin(es[a_:b_]))) / 100 if b_ > a_ + 1 else (t0 + t1) / 2
     out = [None] * len(parts); heard = [''] * len(parts)
     for n_, i in enumerate(found):
         p_ = found[n_ - 1] if n_ else None; q_ = found[n_ + 1] if n_ + 1 < len(found) else None
         s0 = first[i][0]; s1 = last[i][0]
         if p_ is None: st = max(0, s0 - .4) if i else 0
-        elif p_ == i - 1: st = quiet(last[p_][0], s0) if s0 > last[p_][0] else s0
+        elif p_ == i - 1: st = quiet(last[p_][0], s0, (s0 + first_end[i]) / 2)
         else: st = max(last[p_][0], s0 - .25)
         if q_ is None: en = min(T, s1 + .6) if i < len(parts) - 1 else T
-        elif q_ == i + 1: en = quiet(s1, first[q_][0]) if first[q_][0] > s1 else s1
+        elif q_ == i + 1: en = quiet(s1, first[q_][0], (first[q_][0] + first_end[q_]) / 2)
         else: en = min(first[q_][0], s1 + .35)
         out[i] = x[int(st * sr):int(en * sr)]
         heard[i] = ' '.join(g[0].strip() for g in raw if g[1] >= st - .05 and g[2] <= en + .05)

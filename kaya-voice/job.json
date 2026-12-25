@@ -1,8 +1,8 @@
 {
- "about": "Cut test 2 with a free robot voice, no Gemini key used.",
+ "about": "Cut test 3 with a free robot voice, no Gemini key used.",
  "test": true,
  "test_batches": 4,
- "test_gap_ms": 450,
+ "test_gap_ms": 350,
  "units": "units.json",
  "model": "gemini-3.8-flash-tts",
  "voice": "Sulafat",
