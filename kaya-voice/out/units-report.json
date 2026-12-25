@@ -4212,5 +4212,363 @@
 "pace"
 ]
 }
+},
+"s0159": {
+"s0159.1": {
+"heard": "Feelings are weather too,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.77,
+"speech_sec": 2.52,
+"wpm": 95,
+"wpm_no_pauses": 95,
+"pauses": [],
+"pitch": 188,
+"peak_db": -4.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"s0160": {
+"s0160.1": {
+"heard": "they come and they go.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.41,
+"speech_sec": 4.26,
+"wpm": 70,
+"wpm_no_pauses": 86,
+"pauses": [
+0.34,
+0.44
+],
+"pitch": 180,
+"peak_db": -4.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0161": {
+"s0161.1": {
+"heard": "Between one thought and the next, there is a gap.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.69,
+"speech_sec": 4.52,
+"wpm": 133,
+"wpm_no_pauses": 133,
+"pauses": [],
+"pitch": 189,
+"peak_db": -5.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"s0162": {
+"s0162.1": {
+"heard": "Notice who is watching.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.18,
+"speech_sec": 2.8,
+"wpm": 86,
+"wpm_no_pauses": 86,
+"pauses": [],
+"pitch": 201,
+"peak_db": -4.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"s0163": {
+"s0163.1": {
+"heard": "That part of you is calm.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.11,
+"speech_sec": 3.9,
+"wpm": 92,
+"wpm_no_pauses": 92,
+"pauses": [],
+"pitch": 175,
+"peak_db": -4.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"s0164": {
+"s0164.1": {
+"heard": "You are not the clouds,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.92,
+"speech_sec": 2.7,
+"wpm": 111,
+"wpm_no_pauses": 111,
+"pauses": [],
+"pitch": 197,
+"peak_db": -7.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"s0165": {
+"s0165.1": {
+"heard": "you are the sky.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.37,
+"speech_sec": 2.1,
+"wpm": 114,
+"wpm_no_pauses": 114,
+"pauses": [],
+"pitch": 202,
+"peak_db": -6.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"s0166": {
+"s0166.1": {
+"heard": "Wide,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.24,
+"speech_sec": 2.14,
+"wpm": 28,
+"wpm_no_pauses": 28,
+"pauses": [],
+"pitch": 173,
+"peak_db": -7.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"s0167": {
+"s0167.1": {
+"heard": "clear,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.16,
+"speech_sec": 1.08,
+"wpm": 56,
+"wpm_no_pauses": 56,
+"pauses": [],
+"pitch": 207,
+"peak_db": -6.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"s0168": {
+"s0168.1": {
+"heard": "nothing to hold onto.",
+"match": 0.667,
+"misses": 3,
+"sec": 3.5,
+"speech_sec": 3.28,
+"wpm": 91,
+"wpm_no_pauses": 91,
+"pauses": [],
+"pitch": 220,
+"peak_db": -5.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": [
+"words",
+"pitch"
+]
+}
+},
+"s0169": {
+"s0169.1": {
+"heard": "Let each breath out be a little longer than the breath in.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.89,
+"speech_sec": 5.76,
+"wpm": 125,
+"wpm_no_pauses": 125,
+"pauses": [],
+"pitch": 202,
+"peak_db": -4.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"s0170": {
+"s0170.1": {
+"heard": "Breathe in and a wave rises.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.76,
+"speech_sec": 4.66,
+"wpm": 77,
+"wpm_no_pauses": 77,
+"pauses": [],
+"pitch": 180,
+"peak_db": -4.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"s0171": {
+"s0171.1": {
+"heard": "Breathe out and it rolls away.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.93,
+"speech_sec": 3.78,
+"wpm": 95,
+"wpm_no_pauses": 95,
+"pauses": [],
+"pitch": 185,
+"peak_db": -10.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"s0172": {
+"s0172.1": {
+"heard": "In through your nose,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.39,
+"speech_sec": 3.14,
+"wpm": 76,
+"wpm_no_pauses": 76,
+"pauses": [],
+"pitch": 190,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"s0173": {
+"s0173.1": {
+"heard": "out, slow and smooth.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.13,
+"speech_sec": 4.02,
+"wpm": 60,
+"wpm_no_pauses": 60,
+"pauses": [],
+"pitch": 175,
+"peak_db": -6.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0174": {
+"s0174.1": {
+"heard": "Find your own rhythm,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.78,
+"speech_sec": 2.64,
+"wpm": 91,
+"wpm_no_pauses": 91,
+"pauses": [],
+"pitch": 183,
+"peak_db": -10.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"s0175": {
+"s0175.1": {
+"heard": "never strain.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.26,
+"speech_sec": 2.98,
+"wpm": 40,
+"wpm_no_pauses": 47,
+"pauses": [
+0.42
+],
+"pitch": 183,
+"peak_db": -5.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"s0176": {
+"s0176.1": {
+"heard": "Let your shoulders drop on every breath out.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.38,
+"speech_sec": 3.9,
+"wpm": 123,
+"wpm_no_pauses": 134,
+"pauses": [
+0.32
+],
+"pitch": 198,
+"peak_db": -7.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"s0177": {
+"s0177.1": {
+"heard": "Hear your breath like the sea from far away.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.66,
+"speech_sec": 4.16,
+"wpm": 130,
+"wpm_no_pauses": 140,
+"pauses": [
+0.3
+],
+"pitch": 183,
+"peak_db": -8.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
 }
 }
