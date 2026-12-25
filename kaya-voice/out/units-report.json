@@ -21445,5 +21445,106 @@
 "chunk": "065-r1-reminder",
 "fail": []
 }
+},
+"r2-weigh-3": {
+"r2-weigh-3.1": {
+"heard": "Just a small reminder for today's check,",
+"match": 1.0,
+"misses": 0,
+"sec": 4.76,
+"speech_sec": 4.44,
+"wpm": 95,
+"wpm_no_pauses": 95,
+"pauses": [],
+"pitch": 197,
+"peak_db": -3.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "066-r1-reminder",
+"fail": []
+}
+},
+"r2-kegel-1": {
+"r2-kegel-1.1": {
+"heard": "your quiet practice, whenever it suits you.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.9,
+"speech_sec": 4.68,
+"wpm": 90,
+"wpm_no_pauses": 109,
+"pauses": [
+0.48,
+0.34
+],
+"pitch": 213,
+"peak_db": -3.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "066-r1-reminder",
+"fail": []
+}
+},
+"r2-kegel-2": {
+"r2-kegel-2.1": {
+"heard": "Just a small reminder for your daily practice.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.86,
+"speech_sec": 4.48,
+"wpm": 107,
+"wpm_no_pauses": 107,
+"pauses": [],
+"pitch": 179,
+"peak_db": -3.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "066-r1-reminder",
+"fail": []
+}
+},
+"r2-kegel-3": {
+"r2-kegel-3.1": {
+"heard": "A few calm minutes for your own practice.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.16,
+"speech_sec": 5.74,
+"wpm": 84,
+"wpm_no_pauses": 94,
+"pauses": [
+0.3,
+0.34
+],
+"pitch": 203,
+"peak_db": -5.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "066-r1-reminder",
+"fail": [
+"pace"
+]
+}
+},
+"r2-own-2": {
+"r2-own-2.1": {
+"heard": "Just a gentle nudge whenever you have a moment.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.18,
+"speech_sec": 6.04,
+"wpm": 89,
+"wpm_no_pauses": 108,
+"pauses": [
+0.34,
+0.72
+],
+"pitch": 198,
+"peak_db": -6.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "066-r1-reminder",
+"fail": []
+}
 }
 }
