@@ -4092,6 +4092,13 @@ def writer_runs(before, W):
                 x = writer_of((c.get('wk') or {}).get('a'), W)
                 if x:
                     last[x['id']] = ds
+    f = os.path.join(DATA, 'history-told.json')   # posts that were live and then changed for others the same day
+    for e in json.load(open(f, encoding='utf-8'))['entries'] if os.path.exists(f) else []:
+        x = writer_of(e.get('by'), W) if e.get('by') and e['d'] < before else None
+        if x:
+            last[x['id']] = max(last.get(x['id'], ''), e['d'])
+            for ln in e.get('vl') or []:
+                lines.setdefault(_wn(ln), f'{e["k"]} on {e["d"]}')
     return last, lines
 
 
@@ -4977,6 +4984,9 @@ def main(argv):
     if argv[0] == '--brief':
         import day3
         return day3.brief(argv[1] if len(argv) > 1 else None)
+    if argv[0] == '--taken':
+        import day3
+        return day3.taken(argv[1:])
     if argv[0] == '--shelf':
         import day3
         return day3.print_shelf(argv[1] if len(argv) > 1 else None)

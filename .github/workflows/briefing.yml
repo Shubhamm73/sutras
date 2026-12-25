@@ -112,6 +112,7 @@ jobs:
         run: python3 scripts/make_cues.py
 
       - name: Read the day aloud
+        id: read
         if: steps.may.outputs.go == 'yes'
         continue-on-error: true
         env:
@@ -146,7 +147,22 @@ jobs:
           if git diff --cached --name-only | grep -qv '^data/audio/'; then echo "::error::Refusing to commit anything outside data/audio/."; exit 1; fi
           git diff --cached --quiet && { echo "Nothing new."; exit 0; }
           git commit -q -m "Spoken briefing for $D"
-          git push origin "HEAD:$BR" || { git pull --rebase origin "$BR" && git push origin "HEAD:$BR"; }
+          for i in 1 2 3 4; do
+            git pull -q --rebase origin "$BR"
+            if [ -f "data/day-$D.json" ]; then   # posts changed while the voice was reading: their parts leave the list
+              python3 scripts/import_day.py --fit "$D"
+              git diff --quiet -- data/audio || git commit -q -m "Spoken briefing for $D: only what the posts still say" -- data/audio
+            fi
+            git push -q origin "HEAD:$BR" && break
+            [ "$i" = 4 ] && { echo "::error::The recording could not be put on $BR. It is kept with this run: start this by hand with recut."; exit 1; }
+            sleep 5
+          done
           [ "$BR" = main ] || exit 0
           # a push made by this workflow starts no other workflow by itself: put the briefing on the live site
           gh workflow run deploy.yml --ref main
+
+      - name: Say so when a paid reading gave no recording
+        if: steps.read.outcome == 'failure'
+        run: |
+          echo "::error::This reading was started and gave no recording. It won't be paid for again by itself. If this run kept a raw-reading, better the cutting and start this by hand with recut = $GITHUB_RUN_ID, which is free."
+          exit 1

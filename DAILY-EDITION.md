@@ -4,32 +4,32 @@ START HERE
 One line starts everything, in any AI tool on any account:
 - "Make today's edition of the Sutras app: clone https://github.com/Shubhamm73/sutras and follow DAILY-EDITION.md at the repo root exactly, from start to finish."
 - By a timer, the same line with "(scheduled run)" after "app". See SCHEDULED RUN.
-- A practice run that publishes nothing: "Rehearse the Sutras edition for DATE: clone https://github.com/Shubhamm73/sutras and follow REHEARSAL in DAILY-EDITION.md, from start to finish."
+- A practice run: "Rehearse the Sutras edition for DATE: clone https://github.com/Shubhamm73/sutras and follow REHEARSAL in DAILY-EDITION.md, from start to finish."
 
-You need web search, a way to open web pages, Python 3, and a way to add one file to the repository (PUBLISH). No other key, account or app. A tool with no git reads files at https://raw.githubusercontent.com/Shubhamm73/sutras/main/PATH. TODAY means the date in India.
-Read this file, docs/GOLD.md, docs/FORMAT.md and docs/SCENES.md in full. docs/old/ is about days before 25 December 2026: don't read it or copy that voice.
+You need web search, a way to open web pages, Python 3, and a way to add one file to the repository. A tool with no git reads files at https://raw.githubusercontent.com/Shubhamm73/sutras/main/PATH. TODAY means the date in India.
+Read this file, docs/GOLD.md, docs/FORMAT.md and docs/SCENES.md in full. Don't open docs/old/.
 
 SCHEDULED RUN
 1. Before 6 AM in India, stop. Say nothing.
-2. If data/day-TODAY.json or inbox/daily-reels-TODAY.json is already on main, stop. Say nothing.
+2. If data/day-TODAY.json is already on main, stop. Say nothing. If only inbox/daily-reels-TODAY.json is there, look at its import run: still going, stop; failed, fix that file and push it (Publish).
 3. If the folder you were started in holds .sutras-running-TODAY written less than 4 hours ago, another run is working: stop. Otherwise write that file, and delete it when you finish, pass or fail.
-4. Never ask a question. Anything this file says to tell the person goes, in one line, into sutras-last-run.txt in that folder.
+4. Never ask a question. What this file says to tell the person goes into sutras-last-run.txt in that folder.
 
 ## What Sutras is
 Sutras turns an ordinary thing over and shows you the underside.
 सूत्र means a thread, and a short line that holds a lot. Every post ends on one.
-The reader is one person in India with a phone and a cup of chai, twelve minutes before the day starts. They are clever and tired. They want "that's me", then "I never knew that", and then to send it to one friend.
+The reader is one person in India with a phone and a cup of chai, twelve minutes before the day starts. They are clever and tired, and want "that's me", then "I never knew that", and then to send it to one friend.
 
 ## A post
 **top, the ordinary side.** Something they did, said, heard or saw. One or two sentences you could say across a table.
 **turn, the underside.** What is really going on there, in one to three short paragraphs. Give it away here. Never tease.
 **line, the sutra.** The one line they'd remember at lunch.
-**more, behind a tap.** Two to five short paragraphs for someone who said "wait, really?". How we know, who it happened to, where it stops being true.
+**more, behind a tap.** Two to five short paragraphs for someone who said "wait, really?". How we know, and where it stops being true.
 **say.** The same post, spoken in about 40 words.
 
 ### How it should sound
 1. **One person talking to one person.** Say it aloud before you write it. If you'd never say it to a friend, it's wrong.
-2. **Each sentence needs the one before it.** If a sentence could stand alone as a headline, join it to its neighbour or cut it. A pile of true sentences is still a pile.
+2. **Each sentence needs the one before it.** If it could stand alone as a headline, join it to its neighbour or cut it.
 3. **Whole sentences, small words.** Keep the "the", the "it" and the "so". Never headlines ("Fixed monthly investing scoops double units").
 4. **People do things. Ideas don't.** "Clashing thoughts itch" is nobody. "You skipped the gym" is somebody.
 5. **One thought a post.** Other facts, however lovely, go to more or in the bin.
@@ -37,20 +37,20 @@ The reader is one person in India with a phone and a cup of chai, twelve minutes
 7. **The name of the idea can wait.** Tell what happens. "Cognitive dissonance" belongs in more.
 8. **Hindi where feeling needs it.** A word or a line, as people here talk: "pata nahin", "Bas yaar, bahut busy." In English letters on the screen. Not decoration.
 9. **Dry, never cute.** One small smile is plenty. With grief, none: short, plain, and what is being done.
-10. **Kind.** You laugh with the reader, because you do it too. Never at a caste, faith, region, body, gender or a private person.
+10. **Kind.** Never laugh at a caste, faith, region, body, gender or a private person.
 
 ### Three things that spoil a day
 - **The same shape again and again.** "It isn't X. It's Y" is lovely once; fifteen times is a machine. The checker allows three a day. Turn with a plain fact, what happened next, a closer look at one word, something a person said. End with a picture, a dry aside, a small dare, a plain fact, a line of verse.
-- **The same opening.** Not every post starts with "You". Start with a thing on a table, a person in a year, a line everybody says, today's news.
+- **The same opening.** Start with a thing on a table, a person in a year, a line everybody says, today's news.
 - **The same proof.** Not every underside is a study. Use a price, a letter, a law, a score, a diary, a map, how a thing is built.
 
 ### The underside must be true
-- It comes from a page you opened today, and you copy that page's own words into `proof`. No page, no post. Every fact in more comes from those same pages (four at most): nothing from memory, however sure you are.
+- It comes from a page you opened today, and you copy that page's own words into `proof`. No page, no post. Every fact in more comes from those same pages (four at most), nothing from memory.
 - **What people intend needs a source.** Say what a company, a government or a person did. Say why only if they said so, a court or a document shows it, or someone who would know says it, and then say who. Otherwise: "Nobody has said why."
 - **Your words, never the page's.** A clever sentence on a page is somebody's. Say it your own way, or put it in quote marks and name them. Never as your line.
 - **The small words are facts too**: which state a company sits in, what a flute is made of, a cell's wall or its skin. If no page says it, leave it out.
-- A shop's or an app's blog is no proof. Find the study or a newsroom.
-- A finding is as strong as it was. One small study is "one small study", with who and how many. "In some tests" stays, in say as well. "Science says" is never said.
+- A shop's or an app's blog is no proof.
+- One small study is "one small study", with who and how many. "In some tests" stays, in say as well. "Science says" is never said.
 - When the famous story is doubtful, that is often the better post. Say who doubts it.
 - No conspiracy and no cheap cynic ("they're all liars"). The boring reason is often true.
 
@@ -79,40 +79,37 @@ Make 20 posts. The first 15 are the day for a new reader: **one of every kind, a
 - The reader lives in India. Look here first: a fare from Kanpur beats a study in Chicago.
 - No two posts share an idea, a figure or a picture. No post mentions another, because every reader gets a different 15.
 - Nothing is told twice, ever. A story that has moved on may continue: `after` names the earlier post, and you tell only what changed.
-- `tomorrow` is one line about one post you'd love to write tomorrow. The next day keeps it (`--brief` shows it).
+- `tomorrow` is one line about a post you have half found: its page is open in front of you (`s`), and its card is full (step 3). No such post, no line. The next day keeps it, tells what turned out untrue, or lets it go when it can't be strong.
 
 ## Step by step
 **1. Start clean.** Fresh copy of main. If today is already published, stop.
 
-**2. Look back.** `python3 scripts/check_day.py --brief` prints what was promised, which stories are running, whose turn the poets are, and every idea already taken.
+**2. Look back.** `python3 scripts/check_day.py --brief` prints what was promised, whose turn it is, and what was told lately. For older days, `--taken "your idea" "another"` finds the nearest. The checker sees a repeat only in nearly the same words, so this is yours to do, before you open a page.
 
-**3. Collect 40 candidates.** Read today's news at good publishers (Reuters, AP, BBC, Al Jazeera, The Hindu, Indian Express, Mint, ESPNcricinfo, Nature News, the company or ministry itself). For the rest, begin with the ordinary side: write 20 things people here did, said or put up with this week, and ask of each, "what's really going on there?" Then go and find out.
+**3. Choose before you write.** This is where a day becomes good. Nice sentences can't save an idea that only explains something.
+   Begin with somebody who wants something. What did people here do, say, hide or put up with this week? Who in the old story did what nobody expected? In today's news (Reuters, AP, BBC, The Hindu, Indian Express, Mint, ESPNcricinfo, Nature News, the ministry or company itself), who did what, and what did it cost them? List about 40 ideas, a line each. Then give the best ones a card in a scratch file:
+   - **who:** one person, and what they want and do. In nature it can be a plant, a germ or a pot on the shelf. "Scientists", "airlines" and "your brain" are nobody.
+   - **you:** when the reader was in the same spot. An everyday moment anyone here knows, never a made-up fact. History and grief can do without it.
+   - **really?** what a friend who reads a lot wouldn't know. If you knew it before you opened a page, so do they.
+   - **last:** one more true thing, kept back for the line: what he did next, what she said, what it cost. You mostly find it on the page, so read to the end.
 
-**4. Throw away half.** For each one finish this sentence in a scratch file: "You think it's ___, and really ___." If the second half is dull, known, or a guess, it goes. Keep about 25.
+   If nobody stands in **who**, it's an article: look for another moment in the same story, or drop it. Go on with the best 25 or so.
 
-**5. Open the pages.** For every one you keep, open the real pages and copy out the exact words your underside rests on. News needs two different sites and a page from the last four days. If a page won't open, use another publisher, never a cached or archive copy. If your tool sums a page up, ask it for a few short exact quotes.
+**4. Open the pages.** Finish each card from real pages, and copy out the exact words it rests on. If **who**, **really?** or **last** is still empty, it goes. Stop when 20 are full, one for each place in the day. News needs two different sites and a page from the last four days. If a page won't open, use another publisher, never a cached or archive copy. If your tool sums pages up, ask it for short exact quotes.
 
-**6. Write the faces.** Read docs/GOLD.md again just before you begin. Write top, turn and line for all 25: say it aloud, write it as you said it, then cut.
+**5. Write the faces.** Look at the pairs at the end of docs/GOLD.md again. Then write straight from the cards: `top` is **who** or **you** (six at most open on "you"), `turn` is **really?**, `line` is **last**. Keep **last** out of the turn, or the line has nothing left to give. Say it aloud, write it as you said it, then cut.
 
-**7. Read it as somebody else.** This is where a day becomes good. Leave the file, then read every face in order, as the tired person with the chai. Where did you stop? **Cut to 20**: at least three go, and `cut` says why.
+**6. Read it once as somebody else**, all 20 in a row, as the tired person with the chai. Where did you stop? Cover each line: if nothing is lost, it only said the turn again. Don't polish a weak post. Go back to its story for another moment, or take a finished one that nobody has seen: `python3 scripts/check_day.py --shelf KIND` (two a day at most; copy it whole, with its key). When the faces stand, write more and say.
 
-   What's left is mostly fine, and fine isn't enough. Pick your three strongest and hold each of the others up against them. A strong post passes all three of these:
-   - **New.** A friend who reads a lot says "really?" If they've seen the reel, it's out.
-   - **Somebody.** In the turn, a person does or says something. If it only explains or reports, it's an article.
-   - **More.** Cover the line. If nothing is lost, it only said the turn again. A strong line gives one thing more: what he did next, what she said, one last fact.
+**7. Pictures and markets.** docs/SCENES.md: choose how each post opens. News and sport get a real photo when a free one exists. Then `mkt`, five last closes, every day: leave out only a figure you can’t confirm, never the table.
 
-   In `read`, write for all 20 what's new in it, and what its line adds. Then take the **five weakest**, however good the day feels, and write each one again from another moment in its story. If the idea itself is tired, change the post: `python3 scripts/check_day.py --shelf KIND` lists reserve posts nobody has seen (whole in lib/reserve.json; copy one with its key and add `say`; five a day at most). `raised` keeps the old line and why it was only fine. Hold the new ones up against your three again.
-   The checker sees that you did this; only you can see whether it's true. Then read the 20 in one go, fix whatever repeats, and write more and say.
+**8. Check.** `python3 scripts/check_day.py --incoming /tmp/day.json` until it passes, then once with `--live`, which opens every page. Fix by writing better, never by dropping a source. If it trips on a line you believe in, say it another way. If it adds SOURCES NOT CHECKED, compare every proof with its page yourself. Then read every post you changed once more: a fix made for a checker is often the day's worst line.
 
-**8. Pictures and markets.** docs/SCENES.md: choose how each post opens. News and sport get a real photo when a free one exists. Then `mkt`, five last closes, every day: leave out only a figure you can’t confirm, never the table. docs/FORMAT.md has both.
-
-**9. Check.** `python3 scripts/check_day.py --incoming /tmp/day.json --live`. Fix everything by writing better, never by dropping a source. If it trips on a line you believe in, say it another way. Repeat until PASS. If it adds SOURCES NOT CHECKED, compare every proof with its page yourself. Then read every post you changed once more: a fix made for a checker is often the worst line in the day.
-
-**10. Publish**, watch it go live, and finish by 8 AM if you can. Late and good beats dull.
+**9. Publish**, watch it go live, by 8 AM if you can. Late beats dull.
 
 ## The spoken part
 Each reader hears their own 15, and a bell and the kind's name come before each one, so no post says "next", "finally" or "as we heard".
-`say` is two parts: the ordinary side, then the turn with the line. About 40 words in all and never over 50 (62 with a verse, which is read out whole), because every word is paid for. Trim the set-up first and keep the turn and the line. Never finish or mend a poet's line.
+`say` is two parts: the ordinary side, then the turn with the line. About 40 words in all and never over 50 (62 with a verse, which is read out whole), because every word is paid for. Trim the set-up first. Never finish or mend a poet's line.
 Talk the way friends here do, about 60% English and 40% Hindi, with the Hindi in Devanagari and the mix inside the sentences. Verses and what they mean are about 90% Hindi, not counting lines quoted in English. Numbers in words. `hello` and `bye` are one warm sentence each and name no post.
 
 ## Ground rules
@@ -122,25 +119,26 @@ Talk the way friends here do, about 60% English and 40% Hindi, with the Hindi in
 - Sad news: what happened, who is helping, no pictures in words, names only when the family or officials gave them.
 - Health, money and law: say what is known, never what to buy, take or do about an illness.
 - You add one file: inbox/daily-reels-TODAY.json. You change nothing else, never a past day, never the rules, and you never force-push.
-- No password, token or key in any file or message.
+- No password or key in any file or message.
 
 ## Publish
-Save the day as inbox/daily-reels-TODAY.json and put it on main, the first way that works:
+Put the day on main as inbox/daily-reels-TODAY.json:
 1. git: commit only that file ("Day file for TODAY") and `git push origin HEAD:main`. If main refuses, push the same commit to a branch named `day/TODAY`.
 2. GitHub's REST API with a token kept in your tool's secrets: PUT repos/Shubhamm73/sutras/contents/inbox/daily-reels-TODAY.json on main.
 3. A fork and a pull request with only that file, titled "Day file for TODAY".
 4. Google Drive, for a tool signed in to the owner's account that can't reach GitHub: save it in the folder "Daily reels inbox" (https://drive.google.com/drive/folders/1P26X1FVUrgY979Cxv_HeG7wsgtW0L2Z5) as daily-reels-TODAY.json before 6:55 AM, touch nothing else there, and stop.
 5. None of these: hand the file to the person, to upload at https://github.com/Shubhamm73/sutras/upload/main/inbox.
 
-The workflow "Import today's feed" checks the day again, opens every source, and puts it live. If a post fails there, it is left out and the rest goes live, as long as 14 are left. Then "Make the spoken briefing" records it, once: every reading is paid for. A day whose `cut`, `read` or `raised` isn't whole goes live but isn't recorded.
-Watch it: https://api.github.com/repos/Shubhamm73/sutras/actions/runs?head_sha=YOUR_COMMIT_SHA (no sign-in needed). If it fails, its job page lists the reasons at .../check-runs/JOB_ID/annotations. Fix the file and push again, three times at most. If posts were left out, that's fine for today: say which in your one line.
-When it is live and nothing was left out, say nothing. Otherwise tell one short line: what failed, in plain words.
+The workflow "Import today's feed" checks the day again, opens every source, and puts it live. A post that fails is left out, as long as 14 are left. Then "Make the spoken briefing" records the day, once: every reading is paid for.
+Watch it: https://api.github.com/repos/Shubhamm73/sutras/actions/runs?head_sha=YOUR_COMMIT_SHA (no sign-in needed). If it fails, .../check-runs/JOB_ID/annotations lists the reasons. Fix the file and push again, three times at most.
+**When it is live, open data/day-TODAY.json on main and read `made.bar`.** "passed" means it will be recorded. Anything else is a list of what's missing: the day has no recording until you put that right and push the whole file again, the same way, today.
+All well: say nothing. Otherwise one short line: what was left out or failed, and whether there is a recording.
 
 ## Rehearsal
 The whole job for DATE, publishing nothing.
 - Work as if it were the morning of DATE: `--brief DATE`, `"date": "DATE"`, and only news and pages dated the day before or earlier.
-- Do steps 2 to 9. A day already published for DATE doesn't matter, and don't open it.
-- Save the finished file as rehearsal/daily-reels-DATE.json in your copy of the repository, never in inbox/. Don't push. Then say in one line where the file is and anything in these rules that was unclear.
+- Do steps 2 to 8. If DATE is already published, don't open it.
+- Save the finished file as rehearsal/daily-reels-DATE.json in your copy of the repository, never in inbox/. Don't push. Then say in one line where the file is and what in these rules was unclear.
 
 ## Redo of today
 Only when the person asks for it in their own words, and only for today. Make the day as above, and commit it with "Redo day file for TODAY [redo]". It replaces today's posts. The recording stays, without the posts whose words changed, and is never made again by itself.

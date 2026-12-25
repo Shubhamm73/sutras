@@ -17,7 +17,7 @@ Sutras turns an ordinary thing over and shows you the underside. Every post, pic
 | scripts/import_day.py | publishes a day; leaves out a post that fails |
 | scripts/make_briefing.py, data/audio/paid.json | the recording: one voice (Kore), one style, one paid call, once a day; and the list of every paid run |
 | scripts/make_cues.py, data/audio/cues/ | the bell and the few words before each post in the briefing. Recorded once and kept; a new kind of post needs its words there |
-| lib/writers.json, lib/reserve.json | the poets; the posts for a morning that never comes. The 13 kinds of post are SUBS in scripts/day3.py |
+| lib/writers.json, lib/reserve.json, data/bank.json | the poets; the posts for a morning that never comes, or in place of a weak one (`fine` lists those that don't take a weak one's place); extra posts the writer handed in, put there by the import. The 13 kinds of post are SUBS in scripts/day3.py |
 | docs/APP.md | where things live in the app |
 | scripts/app_check.mjs | opens the app at every size and taps through it: `node scripts/app_check.mjs --part NAMES` |
 | docs/old/ | the rules for days before 25 December 2026. Those days stay as they are, checked by the old part of check_day.py |
@@ -37,7 +37,8 @@ Sutras turns an ordinary thing over and shows you the underside. Every post, pic
 ## Standing rules from the owner
 - Any AI on any account can make the day and upgrade the app from this repository alone. Nothing may need one provider's account, app, scheduler or key. What runs by itself runs in GitHub Actions; a secret lives only in the repository's secrets.
 - The secret GEMINI_API_KEY is only for the spoken briefing. No workflow uses an AI key to write, check or publish.
-- **A day is paid for once.** "I don't want to spend once by Gemini and then one to you to fix it." Only a published day starts the recording, after the checks at the top of .github/workflows/briefing.yml, and the run is written into paid.json before the key is used. A text corrected later never remakes it. A second reading needs his own word for that day, then `again`; never fill that in on your own judgement, and never take a check away to get a recording.
+- **No paid second reader, by any route.** He turned it down on 25 December: "This solution will increase cost." The rules must let the writer do its best in one go.
+- **A recording is paid for once.** "I don't want to spend once by Gemini and then one to you to fix it." Only a published day starts the recording, after the checks at the top of .github/workflows/briefing.yml, and the run is written into paid.json before the key is used. A text corrected later never remakes it. A second reading needs his own word for that day, then `again`; never fill that in on your own judgement, and never take a check away to get a recording.
 - Smooth on every tap at phone, tablet landscape and laptop, or it doesn't ship. "Polished, refined, and smooth like butter."
 - Only Keep and Send on a post. No streak, no notifications, reminders or badges, ever. No reading aloud of single cards; the briefing is the only audio.
 - His poets are never dropped from lib/writers.json; adding lesser-known writers is welcome.
@@ -52,11 +53,11 @@ Sutras turns an ordinary thing over and shows you the underside. Every post, pic
 5. After pushing to main, see that Checks and Deploy to Cloudflare pass: https://api.github.com/repos/Shubhamm73/sutras/actions/runs?per_page=10
 
 ## If something breaks
-- **No edition this morning.** Readers see yesterday's day, then the reserve, so nothing is empty. Run the START HERE line any time the same day. A run that failed for the network: `gh api -X POST repos/Shubhamm73/sutras/actions/runs/RUN_ID/rerun-failed-jobs`.
+- **No edition this morning.** Readers see yesterday's day, then the reserve, so nothing is empty. A refused file waits in inbox/ and the scheduled runs try it again; its run says why. Or run the START HERE line any time the same day. A run that failed for the network: `gh api -X POST repos/Shubhamm73/sutras/actions/runs/RUN_ID/rerun-failed-jobs`.
 - **The app broke after a change.** `git revert --no-edit SHA` on fresh main, run the checks, push. If the change touched icons, fonts or other files the offline copy keeps, raise V in sw.js by one.
 - **A live day has a wrong fact.** Only on the owner's ask: fix a copy (keep every key), `python3 scripts/import_day.py /tmp/day.json --correct`, `python3 scripts/check_day.py --all`, commit data/ as "Correct day DATE: what changed", push. The recording stays and passes over the posts whose words changed.
 - **Only the market table is wrong or old.** On the owner's ask: `python3 scripts/import_day.py table.json --markets DATE` changes nothing else, and the recording stays.
-- **No recording this morning.** The day shows without it. Its run says why. Not started, or held by a check: put that right, then run "Make the spoken briefing" by hand with the date. Read but not cut: better the cutting and run it with `recut` = that run's number, which is free. Paid for and lost: ask him.
+- **No recording this morning.** The day shows without it. Read `made.bar` in the day file and the run's own words. Never recorded: push the whole file again, put right, the same day; it is read once. Held by something else: put that right, then run "Make the spoken briefing" by hand with the date. Read but not cut: better the cutting and run it with `recut` = that run's number, which is free. Paid for and lost: ask him.
 - **Undo a redo.** `git show SHA:data/day-DATE.json > /tmp/day.json` from before it, and import it again the same way. A published day can be replaced, never removed.
 
 A chat AI that can't read files by itself: start your ask with "Follow AGENTS.md in https://github.com/Shubhamm73/sutras first."

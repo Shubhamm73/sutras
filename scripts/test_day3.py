@@ -152,6 +152,9 @@ FIVE = [row('Sensex', '82,179.20', '2026-12-24'), row('Nifty 50', '25,280.40', '
 AT = datetime(2026, 12, 25, 6, 0, tzinfo=D.IST)
 mf = lambda rows, at=AT, day='2026-12-25': D.mkt_faults({'rows': rows}, day, at)
 ok(mf(FIVE) == {}, f'a good table fails: {mf(FIVE)}')
+for x in ('2026-12-25', '2026-12-26', '2026-12-27'):   # Christmas, and a weekend
+    ok(set(mf([{**r, 'd': x} for r in FIVE], datetime(2026, 12, 28, 6, 0, tzinfo=D.IST), '2026-12-28')) == set(D.MKT), f'a close from {x}, when all were shut, passes')
+ok(set(mf([{**r, 'd': '2027-01-01'} for r in FIVE], datetime(2027, 1, 2, 6, 0, tzinfo=D.IST), '2027-01-02')) == {'Gold', 'Brent'}, 'New Year: Mumbai is open, New York and London are shut')
 ok(mf([]) == {} and mf([FIVE[0], FIVE[4]]) == {}, 'a table with rows missing fails')
 ok('' in mf(FIVE[::-1]) and '' in D.mkt_faults({'when': 'Close'}, '2026-12-25', AT), 'a table out of order passes')
 ok(set(mf(FIVE, datetime(2026, 12, 24, 17, 0, tzinfo=D.IST), '2026-12-24')) == {'Gold', 'Brent'}, 'a price from a market still open passes')
@@ -176,29 +179,22 @@ import contextlib, io
 was, whole, lost = D.faults, pick + [p for p in G if p not in pick], []
 day = {'fmt': 3, 'date': '2026-12-25', 'updated': '2026-12-25T07:00:00+05:30', 'hello': 'सुप्रभात, आज की बातें शुरू करते हैं।', 'bye': 'बस, आज के लिए इतना ही, कल मिलते हैं।', 'mkt': {'rows': []}}
 clean = D.day_faults
-D.day_faults = lambda d, live=False: [x for x in clean(d, live) if d.get('posts') is not whole]   # the file as handed in had none
+D.day_faults = lambda d, live=False: [x for x in clean(d, live) if len(d.get('posts')) != len(whole)]   # the file as handed in had none
 for k in range(80):
     out = set(random.Random(k).sample([p['key'] for p in whole], len(whole) - 14 if k % 2 else 3))
     D.faults = lambda d, *a, **b: ({x: ['a source is gone'] for x in out}, [])
     try:
         with contextlib.redirect_stdout(io.StringIO()):
             got = I.clean3({**day, 'posts': whole}, False)
-        ok(len(got['posts']) == len(whole) - len(out), f'morning {k}: posts went missing')
+        ok(len(got['posts']) == min(20, len(whole) - len(out)), f'morning {k}: posts went missing')
     except SystemExit:
         lost.append(k)
 D.faults, D.day_faults = was, clean
 ok(not lost, f'{len(lost)} of 80 mornings refused because of what was left out')
-# 8. fine is not enough: the weakest posts of the day are written again, and the writer's own record of it is checked
+# 8. the writer chooses before it writes; the file carries no claims about itself
 fresh = [{**p, 'key': 'new-' + p['key']} for p in pick]
-rows = lambda x: [[p['key'], f'a thing about {p["key"]} that nobody had told me', f'one more thing in {p["key"]} after the turn'] for p in x]
-base = {'date': '2026-12-26', 'posts': fresh, 'cut': [['a dull post', 'nobody was in it']] * 3, 'read': rows(fresh),
-        'raised': [[p['key'], f'The old last line of number {i} said the turn over again.', f'number {i} only said it twice'] for i, p in enumerate(fresh[:5])]}
-ok(D.bar_faults(base) == [], f'an honest second read fails: {D.bar_faults(base)[:2]}')
-for why, ch in (('0 of 5 count', {'raised': []}), ('4 of 5 count', {'raised': base['raised'][:4]}), ('nearly the same', {'raised': [[p['key'], p['line'].replace('.', ','), f'number {i} was too plain'] for i, p in enumerate(fresh[:5])]}),
-                ('says nothing', {'raised': [[k, a, 'weak'] for k, a, _ in base['raised']]}), ('read is', {'read': rows(fresh)[1:]}), ('read is', {'read': [[k, a, next(p['line'] for p in fresh if p['key'] == k)] for k, a, _ in rows(fresh)]}),
-                ('cut is missing', {'cut': []}), ('from the reserve', {'posts': pick})):
-    ok(any(why in x for x in D.bar_faults({**base, **ch})), f'step 7 skipped and nobody said so: {why}')
-ok(not any('raised' in x or 'read is' in x for x in D.day_faults({'date': '2026-12-26', 'posts': pick}, live=True)), 'a hard second read holds back a morning')
+ok(D.bar_faults({'posts': fresh}) == [], 'a day without the old claims is held back')
+ok(any('from the reserve' in x for x in D.bar_faults({'posts': pick})), 'the reserve can be emptied in a morning')
 # 9. a day is paid for once. No key, no network: only the gate in front of them
 import make_briefing as M
 said = copy.deepcopy(next(p for p in G if p['key'] == 'sachin-no-cover-drive'))
@@ -222,7 +218,7 @@ def held(why, again=''):
 was_run = os.environ.get('GITHUB_RUN_ID')
 run(1)
 held('no day file')
-put(bar=['raised is missing']); held('second read not whole')
+put(bar=['hello is missing']); held('hello is missing')
 put(text='another'); held('not the ones that passed')
 json.dump({**one, 'made': {'rules': '3.3'}}, open(f'{tmp}/day-{ds}.json', 'w')); held('before a recording needed its checks')
 put()
@@ -259,11 +255,109 @@ with contextlib.redirect_stdout(io.StringIO()):
     I.keep_recording(new, ds); b = [p.get('to') for p in json.load(open(f'{M.OUT}/brief-{ds}.json'))['parts']]
 ok(a == len(parts) and len(b) == a - 1 and pick[2]['key'] not in b, 'a correction loses the recording, or keeps a part that no longer fits')
 M.render = real
+# 10. what tomorrow's path was tried with on 25 December: a whole morning in a folder of its own. Only the voice and the terms are left out
+import shutil, subprocess
+real_run, subprocess.run = subprocess.run, lambda *a, **b: None
+D.faults, M.script_faults = keep[4], keep[5]
+home, C_DATA = tempfile.mkdtemp(), C.DATA
+TOLD = [p for p in G if p['key'] in {q['key'] for q in pick}]
+was_shelf, was_wait, was_ctx = D.shelf, D.waiting_corners, D.context
+D.shelf = lambda: []
+morning = {'fmt': 3, 'date': ds, 'updated': '2026-12-26T06:40:00+05:30', 'hello': 'सुप्रभात, आज की बातें शुरू करते हैं।', 'bye': 'बस, आज के लिए इतना ही, कल मिलते हैं।', 'mkt': {'rows': []},
+           'posts': [{**copy.deepcopy(p)} for p in pick]}
+def fresh_home():
+    shutil.rmtree(home)
+    os.makedirs(home + '/audio')
+    for f, x in (('index.json', {'days': []}), ('history-2026-12.json', {'month': '2026-12', 'entries': []})):
+        json.dump(x, open(f'{home}/{f}', 'w'))
+    C.DATA = I.DATA = M.DATA = home
+    M.OUT, M.LEDGER = home + '/audio', home + '/audio/paid.json'
+def send(d, *how):
+    json.dump(d, open(tmp + '/in.json', 'w'))
+    with contextlib.redirect_stdout(io.StringIO()):
+        try:
+            I.main([tmp + '/in.json', '--today', ds, *how])
+            return json.load(open(f'{home}/day-{ds}.json'))
+        except SystemExit:
+            return None
+def try_one(why, change, posts=len(pick), waits=False):
+    fresh_home()
+    d = copy.deepcopy(morning)
+    change(d)
+    x = send(d)
+    if not x:
+        return ok(False, f'{why}: the whole morning is refused')
+    ok(len(x['posts']) == posts, f'{why}: {len(x["posts"])} posts live, expected {posts}')
+    ok(bool(M.held(ds)) == waits, f'{why}: the recording {"goes ahead" if waits else "is held back"}: {M.held(ds)[:2]}')
+    by, day = D.faults(x, live=True, published=True)
+    ok(not by and not day, f'{why}: what went live turns the daily checks red: {by or day}')
+P0 = lambda d, i=4: d['posts'][i]
+ph = {'u': 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/X.jpg/960px-X.jpg', 'w': 960, 'h': 640, 'by': 'A. Person', 'lic': 'GODL-India', 'pg': 'https://commons.wikimedia.org/wiki/File:X.jpg', 'alt': 'a ground in the evening, seen from the road'}
+n = len(pick)
+try_one('a whole day', lambda d: None)
+try_one('a photo that may not be used', lambda d: P0(d).update(ph=ph))
+try_one('a scene the app has not got', lambda d: P0(d)['scene'].update(a='unicorn'))
+try_one('no scene', lambda d: P0(d).pop('scene'))
+for f, x in (('notes', 'mine'), ('updated', '2026-12-26T01:10:00Z'), ('updated', None), ('tomorrow', {'t': 'x' * 140, 'idea': 'y'}), ('tomorrow', 'later')):
+    try_one(f'the day field {f} is wrong', lambda d: d.update({f: x}))
+for f, x in (('turn', 'one text'), ('more', [[1]]), ('after', {'a': 1}), ('verse', 5), ('line', None)):
+    try_one(f'a post whose {f} is {x!r}', lambda d: P0(d).update({f: x}), n - 1)
+try_one('a key that is a list', lambda d: P0(d, 6).update(key=['x']), n - 1)
+try_one('the same post twice', lambda d: d['posts'].append({**copy.deepcopy(P0(d)), 'key': 'told-again'}))
+try_one('the old claims are still in the file', lambda d: d.update(cut=[['a', 'b']], read=[], raised='x', dropped='nothing in it for anybody'))
+try_one('hello with a digit', lambda d: d.update(hello='सुप्रभात, आज 26 तारीख की बातें शुरू करते हैं।'), waits=True)
+def wordy(d):
+    for p in d['posts'][:6]:
+        p['more'][0] = 'Actually, ' + p['more'][0] if isinstance(p['more'][0], str) else p['more'][0]
+try_one('“actually” six times', wordy, waits=True)
+# the day that waits gets its recording from a second push, once, and never a second one
+os.environ['GITHUB_RUN_ID'] = '100'
+ok(I.way(ds, True, False) == 'finish' and I.way(ds, False, False) == 'done', 'a day that was never recorded can’t be put right')
+ok(send({**copy.deepcopy(morning), 'hello': 'सुप्रभात, आज 26 तारीख है और हम शुरू करते हैं।'}, '--finish') is None, 'a second push that is no better replaces the live day')
+swapped = copy.deepcopy(morning)
+swapped['posts'][4]['key'] = 'another-post'
+ok(send(swapped, '--finish') is not None and M.held(ds) == [], f'the second push is whole, and still no recording: {M.held(ds)[:2]}')
+ok([e['k'] for e in json.load(open(home + '/history-told.json'))['entries']] == [pick[4]['key']], 'a post that was live this morning is forgotten')
+ok(any(e['k'] == pick[4]['key'] for e in D.past('2026-12-27')), 'a post that was live and then changed can be told again')
+paid.clear()
+M.render = lambda *a, **b: paid.append(1) or (_ for _ in ()).throw(RuntimeError('no money in a test'))
+ok(M.claim(ds) == [], 'the finished day is not written down as paid')
+record()
+for how in ('', '--finish', '--redo'):   # whatever is pushed after that, and however often its runs start
+    for r in ('100', '101'):
+        os.environ['GITHUB_RUN_ID'] = r
+        send(morning, *([how] if how else []))
+        ok(M.claim(ds) != [], f'a second paid run after a push ({how or "plain"})')
+        ok(I.way(ds, True, False) == 'done', 'a day that was paid for can be finished again')
+    os.environ['GITHUB_RUN_ID'] = '102'
+    record()
+ok(len(paid) == 1, f'{len(paid)} paid readings of one day')
+M.render = real
+# what is made over and above the day waits in the bank, and only what never ages
+fresh_home()
+more_ = [{**copy.deepcopy(p), 'key': 'extra-' + p['key']} for p in G if p['key'] not in {q['key'] for q in pick} and p['sub'] not in ('news', 'sport', 'ai') and not p.get('after')][:20 - n + 2]
+x = send({**copy.deepcopy(morning), 'posts': copy.deepcopy(pick) + more_})
+b = json.load(open(home + '/bank.json'))['posts'] if os.path.exists(home + '/bank.json') else []
+ok(x and len(x['posts']) == 20 and [p['key'] for p in x['posts']][:n] == [p['key'] for p in pick], 'an extra post pushes out one of the day’s')
+ok(0 < len(b) <= 2 and not {p['key'] for p in b} & {p['key'] for p in x['posts']}, f'{len(b)} extra posts wait in the bank')
+ok({p['key'] for p in b} <= {p['key'] for p in D.waiting('2026-12-27')}, 'a post in the bank is not offered')
+C.DATA, D.shelf, subprocess.run = C_DATA, was_shelf, real_run
+# 11. a proof about something else, a sentence of the page's own, a promise
+p = copy.deepcopy(next(p for p in G if p['key'] == 'sachin-no-cover-drive'))
+p['proof'] = [[1, 'Assam tea leaves are rolled and dried before noon in most gardens']]
+ok(any('something else' in x for x in D.proof_faults(p)), 'a proof about tea carries a post about cricket')
+ok(all(not any('something else' in x for x in D.proof_faults(q)) for q in G), 'a gold post’s own proof counts as something else')
+bit = ' '.join(p['turn'][0].split()[:14])
+ok(D.borrowed_faults(p, ['He said this. ' + bit + ' and so on.']) and not D.borrowed_faults(p, ['Nothing alike on this page at all.']), 'a sentence of the page’s own passes')
+t = {'t': 'Tomorrow: why nobody takes the last samosa.', 'idea': 'the last piece'}
+ok(any('has s' in x for x in D.day_faults({'date': ds, 'posts': pick, 'tomorrow': t})) and not any('tomorrow' in x for x in D.day_faults({'date': ds, 'posts': pick, 'tomorrow': {**t, 's': [['X', 'https://x.example.com/a']]}})), 'a promise nobody has checked passes')
+near = D.nearest({'idea': 'a dog in the lane is content and owns nothing'}, [{'k': 'a', 'i': 'Whitman: the content dog in the lane owns nothing', 't': '', 'l': ''}, {'k': 'b', 'i': 'rain has a smell of soil', 't': '', 'l': ''}])
+ok(near and near[1]['k'] == 'a' and not D.nearest({'idea': 'why the bus queue bends'}, [near[1]]), 'a retold idea is not shown to the writer')
 M.DATA, M.OUT, M.LEDGER, I.DATA, D.faults, M.script_faults = keep
 os.environ.pop('GITHUB_RUN_ID') if was_run is None else os.environ.update(GITHUB_RUN_ID=was_run)
 y = open(os.path.join(C.ROOT, '.github', 'workflows', 'briefing.yml'), encoding='utf-8').read()
 ok('push:' not in y.split('permissions:')[0], 'a push can start the recording')
 ok(y.index('--claim') < y.index('GEMINI_API_KEY: ${{ secrets') and y.count('GEMINI_API_KEY: ${{ secrets') == 2, 'the key is in reach before the run is written down')
-print('second read and recording: the gate holds')
+print('the recording: the gate holds')
 print('ALL GOOD' if not bad else f'{bad} WRONG')
 sys.exit(1 if bad else 0)
