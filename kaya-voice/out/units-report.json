@@ -13935,5 +13935,377 @@
 "chunk": "036-r1-move",
 "fail": []
 }
+},
+"s0661": {
+"s0661.1": {
+"heard": "tailbone heavy on the mat,",
+"match": 1.0,
+"misses": 0,
+"sec": 5.07,
+"speech_sec": 5.0,
+"wpm": 60,
+"wpm_no_pauses": 60,
+"pauses": [],
+"pitch": 188,
+"peak_db": -6.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "037-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0662": {
+"s0662.1": {
+"heard": "child's pose,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.36,
+"speech_sec": 2.26,
+"wpm": 53,
+"wpm_no_pauses": 53,
+"pauses": [],
+"pitch": 170,
+"peak_db": -5.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "037-r1-move",
+"fail": []
+}
+},
+"s0663": {
+"s0663.1": {
+"heard": "knees wide, hips back to your heels, arms long.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.54,
+"speech_sec": 5.22,
+"wpm": 103,
+"wpm_no_pauses": 110,
+"pauses": [
+0.32
+],
+"pitch": 181,
+"peak_db": -2.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "037-r1-move",
+"fail": []
+}
+},
+"s0664": {
+"s0664.1": {
+"heard": "Breathe into the back of your ribs.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.05,
+"speech_sec": 4.94,
+"wpm": 85,
+"wpm_no_pauses": 85,
+"pauses": [],
+"pitch": 197,
+"peak_db": -8.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "037-r1-move",
+"fail": []
+}
+},
+"s0665": {
+"s0665.1": {
+"heard": "Let your forehead rest.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.44,
+"speech_sec": 1.36,
+"wpm": 176,
+"wpm_no_pauses": 176,
+"pauses": [],
+"pitch": 179,
+"peak_db": -9.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "037-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0666": {
+"s0666.1": {
+"heard": "Nothing to do here.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.76,
+"speech_sec": 2.7,
+"wpm": 89,
+"wpm_no_pauses": 89,
+"pauses": [],
+"pitch": 188,
+"peak_db": -10.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "037-r1-move",
+"fail": []
+}
+},
+"s0667": {
+"s0667.1": {
+"heard": "Final rest.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.35,
+"speech_sec": 3.22,
+"wpm": 37,
+"wpm_no_pauses": 37,
+"pauses": [],
+"pitch": 185,
+"peak_db": -10.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "037-r1-move",
+"fail": []
+}
+},
+"s0668": {
+"s0668.1": {
+"heard": "Lie flat, arms a little away from your body, palms up.",
+"match": 1.0,
+"misses": 0,
+"sec": 7.03,
+"speech_sec": 6.68,
+"wpm": 99,
+"wpm_no_pauses": 123,
+"pauses": [
+0.44,
+0.46,
+0.42
+],
+"pitch": 194,
+"peak_db": -1.399999976158142,
+"clicks": 0,
+"cut_off": false,
+"chunk": "037-r1-move",
+"fail": []
+}
+},
+"s0669": {
+"s0669.1": {
+"heard": "Let your whole body go heavy.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.04,
+"speech_sec": 2.88,
+"wpm": 125,
+"wpm_no_pauses": 125,
+"pauses": [],
+"pitch": 189,
+"peak_db": -9.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "037-r1-move",
+"fail": []
+}
+},
+"s0670": {
+"s0670.1": {
+"heard": "Ragdoll.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.17,
+"speech_sec": 2.88,
+"wpm": 21,
+"wpm_no_pauses": 21,
+"pauses": [],
+"pitch": 190,
+"peak_db": -7.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "037-r1-move",
+"fail": []
+}
+},
+"s0671": {
+"s0671.1": {
+"heard": "Fold forward, knees soft, and hold your elbows.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.98,
+"speech_sec": 4.76,
+"wpm": 101,
+"wpm_no_pauses": 101,
+"pauses": [],
+"pitch": 188,
+"peak_db": -6.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "037-r1-move",
+"fail": []
+}
+},
+"s0672": {
+"s0672.1": {
+"heard": "Let your head hang.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.67,
+"speech_sec": 2.52,
+"wpm": 95,
+"wpm_no_pauses": 95,
+"pauses": [],
+"pitch": 185,
+"peak_db": -11.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "037-r1-move",
+"fail": []
+}
+},
+"s0673": {
+"s0673.1": {
+"heard": "Sway a little, side to side.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.47,
+"speech_sec": 4.34,
+"wpm": 83,
+"wpm_no_pauses": 83,
+"pauses": [],
+"pitch": 188,
+"peak_db": -8.399999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "037-r1-move",
+"fail": []
+}
+},
+"s0674": {
+"s0674.1": {
+"heard": "Wide -legged fold,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.11,
+"speech_sec": 1.82,
+"wpm": 99,
+"wpm_no_pauses": 99,
+"pauses": [],
+"pitch": 180,
+"peak_db": -6.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "037-r1-move",
+"fail": []
+}
+},
+"s0675": {
+"s0675.1": {
+"heard": "feet wide.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.53,
+"speech_sec": 1.36,
+"wpm": 88,
+"wpm_no_pauses": 88,
+"pauses": [],
+"pitch": 185,
+"peak_db": -6.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "037-r1-move",
+"fail": []
+}
+},
+"s0676": {
+"s0676.1": {
+"heard": "Hold the band behind your back.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.12,
+"speech_sec": 2.88,
+"wpm": 125,
+"wpm_no_pauses": 125,
+"pauses": [],
+"pitch": 203,
+"peak_db": -6.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "037-r1-move",
+"fail": []
+}
+},
+"s0677": {
+"s0677.1": {
+"heard": "Hinge forward from your hips.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.26,
+"speech_sec": 2.22,
+"wpm": 135,
+"wpm_no_pauses": 135,
+"pauses": [],
+"pitch": 183,
+"peak_db": -8.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "037-r1-move",
+"fail": []
+}
+},
+"s0678": {
+"s0678.1": {
+"heard": "Let your arms float over.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.73,
+"speech_sec": 2.56,
+"wpm": 117,
+"wpm_no_pauses": 117,
+"pauses": [],
+"pitch": 185,
+"peak_db": -8.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "037-r1-move",
+"fail": []
+}
+},
+"s0679": {
+"s0679.1": {
+"heard": "Pyramid.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.04,
+"speech_sec": 1.86,
+"wpm": 32,
+"wpm_no_pauses": 32,
+"pauses": [],
+"pitch": 176,
+"peak_db": -9.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "037-r1-move",
+"fail": []
+}
+},
+"s0680": {
+"s0680.1": {
+"heard": "Left foot forward, hips square, hands behind your back.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.97,
+"speech_sec": 5.64,
+"wpm": 96,
+"wpm_no_pauses": 109,
+"pauses": [
+0.68
+],
+"pitch": 188,
+"peak_db": -6.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "037-r1-move",
+"fail": []
+}
 }
 }

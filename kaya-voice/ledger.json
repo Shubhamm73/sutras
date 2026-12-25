@@ -1,7 +1,7 @@
 {
- "spent_usd": 0.62314,
- "calls": 114,
- "audio_tokens": 68773,
+ "spent_usd": 0.63916,
+ "calls": 115,
+ "audio_tokens": 70541,
  "done": {
   "s2-Sulafat-A-med1.1": 0.00033,
   "s2-Sulafat-A-med1.2": 0.00044,
@@ -50,7 +50,8 @@
   "033-r1-move": 0.01499,
   "034-r1-move": 0.01445,
   "035-r1-move": 0.01388,
-  "036-r1-move": 0.01617
+  "036-r1-move": 0.01617,
+  "037-r1-move": 0.01602
  },
  "lost": {
   "usd": 0.04855,
@@ -3450,12 +3451,110 @@
    "takes": 1,
    "ok": true,
    "best": "s0660.1"
+  },
+  "s0661": {
+   "takes": 1,
+   "ok": false
+  },
+  "s0662": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0662.1"
+  },
+  "s0663": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0663.1"
+  },
+  "s0664": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0664.1"
+  },
+  "s0665": {
+   "takes": 1,
+   "ok": false
+  },
+  "s0666": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0666.1"
+  },
+  "s0667": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0667.1"
+  },
+  "s0668": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0668.1"
+  },
+  "s0669": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0669.1"
+  },
+  "s0670": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0670.1"
+  },
+  "s0671": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0671.1"
+  },
+  "s0672": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0672.1"
+  },
+  "s0673": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0673.1"
+  },
+  "s0674": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0674.1"
+  },
+  "s0675": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0675.1"
+  },
+  "s0676": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0676.1"
+  },
+  "s0677": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0677.1"
+  },
+  "s0678": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0678.1"
+  },
+  "s0679": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0679.1"
+  },
+  "s0680": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0680.1"
   }
  },
  "day_calls": {
-  "2026-12-25": 36
+  "2026-12-25": 37
  },
- "seq": 36,
+ "seq": 37,
  "probe": {
   "pitch": 172.5,
   "wpm": 188.0,
