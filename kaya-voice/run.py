@@ -126,12 +126,83 @@ def resample16(x, sr):
     return np.frombuffer(r.stdout, 'float32')
 
 
+# ---------- one request, many sentences ----------
+JOIN = JOB.get('join', ' <short pause> ')
+
+
+def cut(x, sr, parts):
+    """Finds each sentence again in one long reading by the recogniser's word times, and cuts in the quietest spot between."""
+    y = x if sr == 16000 else resample16(x, sr)
+    segs, _ = recogniser().transcribe(y, language='en', beam_size=5, word_timestamps=True)
+    got = [(w.word, w.start, w.end) for s_ in segs for w in (s_.words or [])]
+    gw = [words(g[0])[0] if words(g[0]) else '' for g in got]
+    exp, owner = [], []
+    for i, p in enumerate(parts):
+        for w in words(p['text']): exp.append(w); owner.append(i)
+    sm = difflib.SequenceMatcher(None, exp, gw, autojunk=False)
+    first, last = {}, {}
+    for a, b, n in sm.get_matching_blocks():
+        for k in range(n):
+            i = owner[a + k]; t0, t1 = got[b + k][1], got[b + k][2]
+            first.setdefault(i, t0); last[i] = t1
+    if len(first) < len(parts): return None
+    fr = int(sr * .01); e = np.array([np.sqrt((x[j:j + fr] ** 2).mean()) for j in range(0, len(x) - fr, fr)])
+    bounds = [0]
+    for i in range(len(parts) - 1):
+        a, b = int(last[i] * 100), int(first[i + 1] * 100)
+        if b <= a: return None
+        j = a + int(np.argmin(e[a:b])) if b > a else a
+        bounds.append(j * fr)
+    bounds.append(len(x))
+    return [x[bounds[i]:bounds[i + 1]] for i in range(len(parts))]
+
+
 # ---------- run ----------
 work = tempfile.mkdtemp(); made = []; report = {}
 style_all = JOB.get('style', '')
 stopped = ''
+def keep(tid, x, sr, text, voice, cost):
+    f = os.path.join(work, tid + '.flac')
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-', f], input=x.astype('float32').tobytes(), check=True)
+    made.append(f)
+    try: m = check(x, sr, text)
+    except Exception as e: m = {'check_error': str(e)[:200]}
+    m.update({'voice': voice, 'text': text, 'usd': round(cost, 5)})
+    report[tid] = m; led['done'][tid] = round(cost, 5)
+    print(f"{tid} ${led['spent_usd']:.4f} match {m.get('match')} wpm {m.get('wpm')} pitch {m.get('pitch')}", flush=True)
+
+
 for it in JOB['items']:
     takes = int(it.get('takes', JOB.get('takes', 1)))
+    if 'parts' in it:   # many sentences in one request
+        for t in range(1, takes + 1):
+            todo = [p for p in it['parts'] if f"{p['id']}.{t}" not in led['done']]
+            if not todo: continue
+            if time.time() - T0 > TIME_LIMIT: stopped = 'time'; break
+            text = JOIN.join(p['text'] for p in todo)
+            est = len(text) / 14 * 25 * 1.3 * PRICE_OUT
+            if led['spent_usd'] + est > CAP: stopped = 'budget'; break
+            voice = it.get('voice') or JOB['voice']
+            try:
+                x, sr, tin, tout = ask(text, voice, it.get('style', style_all))
+            except Exception as e:
+                print(f"{it['id']}: {e}", flush=True); report[it['id'] + f'.{t}'] = {'error': str(e)[:200]}
+                if 'quota' in str(e).lower() or ' 40' in str(e): stopped = 'error'; break
+                continue
+            cost = tin * PRICE_IN + tout * PRICE_OUT
+            led['spent_usd'] = round(led['spent_usd'] + cost, 5); led['calls'] += 1; led['audio_tokens'] += tout
+            raw = os.path.join(work, f"raw-{it['id']}.{t}.flac")
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-', raw], input=x.astype('float32').tobytes(), check=True)
+            made.append(raw)   # the whole reading is kept too, so a cut can be redone without paying again
+            pieces = cut(x, sr, todo)
+            if pieces is None:
+                print(f"{it['id']}.{t}: could not find every sentence again; kept the whole reading", flush=True)
+                report[f"raw-{it['id']}.{t}"] = {'error': 'cut failed', 'usd': round(cost, 5)}; save_ledger(); continue
+            share = cost / len(todo)
+            for p, y in zip(todo, pieces): keep(f"{p['id']}.{t}", y, sr, p['text'], voice, share)
+            save_ledger()
+        if stopped: break
+        continue
     for t in range(1, takes + 1):
         tid = f"{it['id']}.{t}"
         if tid in led['done']: continue
