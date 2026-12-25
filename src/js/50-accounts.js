@@ -17,7 +17,15 @@ async function acUser(){const c=acCfg();const r=await fetch(c.url+'/auth/v1/user
 async function acFresh(){if(!AC.s)return false;if(AC.s.exp>Date.now())return true;if(!AC.s.rt)return false;const c=acCfg();
  const r=await fetch(c.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:acHdr(false),body:JSON.stringify({refresh_token:AC.s.rt})});
  if(r.status==400||r.status==401){AC.s=null;acSave();AC.err='Your sign-in ended. Sign in again to keep syncing.';return false}if(!r.ok)throw new Error('refresh '+r.status);return acTake(await acJSON(r))}
-function acSignIn(){const c=acCfg();if(!c)return;location.href=c.url+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.origin+location.pathname)}
+/* in the Android app Google refuses to sign in inside the page, so it opens in a browser tab. No token travels in a link: the tab brings back a code, and
+   only this app holds the other half that makes it worth anything (PKCE). signed-in.html hands it over */
+const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+async function acSignInApp(c){const v=b64u(crypto.getRandomValues(new Uint8Array(48)));ls.set('dr_pkce',{v,t:Date.now()});const h=b64u(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
+ APP.say('tab',{u:c.url+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.origin+'/signed-in')+'&code_challenge='+h+'&code_challenge_method=s256'})}
+async function acBackApp(m){const k=obj(ls.get('dr_pkce',{})),c=acCfg(),bad=()=>toast('Sign-in didn’t finish. Try again from your book, Settings.');if(!k.v||!c)return;ls.set('dr_pkce',null);if(m.error||!m.code){if(!/cancel|denied/i.test(m.error||''))bad();return}if(Date.now()-k.t>36e5)return bad();
+ try{const r=await fetch(c.url+'/auth/v1/token?grant_type=pkce',{method:'POST',headers:{apikey:c.key,'Content-Type':'application/json'},body:JSON.stringify({auth_code:m.code,code_verifier:k.v})});if(!r.ok||!acTake(await acJSON(r)))throw 0;await acUser();AC.err='';acPaint();toast('Signed in. Your Sutras now syncs.');await acSync(true);acPaint()}catch(e){if(AC.s&&!AC.s.id){AC.s=null;acSave()}bad()}}
+if(APP.on)APP.when('signin',acBackApp);
+function acSignIn(){const c=acCfg();if(!c)return;if(APP.on){acSignInApp(c);return}location.href=c.url+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.origin+location.pathname)}
 async function acSignOut(){const c=acCfg(),s=AC.s;AC.s=null;acSave();AC.err='';try{if(c&&s)fetch(c.url+'/auth/v1/logout',{method:'POST',headers:{apikey:c.key,Authorization:'Bearer '+s.at}}).catch(()=>{})}catch(e){}}
 
 /* ---- what travels, and how two devices' copies are put together ----

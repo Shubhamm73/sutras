@@ -1,5 +1,5 @@
 /* ===== a post: the ordinary side, the picture, the turn, the line that stays, Keep and Send. Space between posts, no lines or boxes ===== */
-#home{display:block;max-width:100vw;padding:calc(14px + env(safe-area-inset-top)) 0 calc(var(--nav) + 40px)}
+#home{display:block;max-width:100vw;padding:calc(14px + var(--sat)) 0 calc(var(--nav) + 40px)}
 .day{padding:6px var(--side) 0;color:var(--mut);font-size:var(--t2)}
 .post,.ret,.sun,.none{position:relative;padding:0 0 15svh}
 /* the picture stands until Keep and Send have passed, and then goes up with the page: the figure the thread draws after them never slips under it */
@@ -26,7 +26,7 @@ html:not(.wide) .post:not(.end)>.stage{margin-bottom:calc(15svh - 20px)}html:not
 /* Sunday */
 .sun{padding:5svh 0 9svh}.sun p{padding:12px var(--side) 0;color:var(--mut)}
 /* ===== the bar below: four small lights, gone while you read ===== */
-#nav{position:fixed;z-index:20;left:0;right:0;bottom:0;height:var(--nav);padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(transparent,var(--bg) 34%);transition:transform .28s var(--e),opacity .2s}#nav.off{transform:translate3d(0,100%,0)}#nav.gone{transform:translate3d(0,100%,0);visibility:hidden;transition:transform .28s var(--e),visibility 0s .28s}
+#nav{position:fixed;z-index:20;left:0;right:0;bottom:0;height:var(--nav);padding-bottom:var(--sab);display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(transparent,var(--bg) 34%);transition:transform .28s var(--e),opacity .2s}#nav.off{transform:translate3d(0,100%,0)}#nav.gone{transform:translate3d(0,100%,0);visibility:hidden;transition:transform .28s var(--e),visibility 0s .28s}
 #nav button{display:grid;place-items:center;color:var(--mut)}#nav .ic{width:25px;height:25px}#nav span{position:absolute;opacity:0;pointer-events:none}#nav .on{color:var(--ink)}#nav .on .ic{stroke-width:2.1}
 /* the voice: its thread runs along the top of the bar, one bead a post, and trembles where the voice is */
 #player{position:fixed;z-index:19;left:0;right:0;bottom:0;padding:14px 6px calc(var(--nav) - 6px);height:calc(var(--nav) + 70px);display:grid;grid-template-columns:50px minmax(0,1fr) 40px 40px 44px;align-items:center;background:linear-gradient(transparent,var(--bg) 26%);transform:translate3d(0,100%,0);transition:transform .34s cubic-bezier(.22,.82,.24,1)}#player.up{transform:none}#nav.off~#player.up{transform:translate3d(0,42px,0)}

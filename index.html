@@ -39,10 +39,10 @@ if(!lt)return;document.documentElement.classList.add('lt');var t=document.queryS
 @font-face{font-family:NS;src:url(fonts/noto-serif-latin.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:NS;src:url(fonts/noto-serif-latin-ext.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0}
 @font-face{font-family:DV;src:url(fonts/noto-serif-devanagari.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF}
-:root{color-scheme:dark;--bg:#000;--ink:#F3EFE8;--mut:#9A948A;--sf:#F4A340;--box:#131210;--box2:#1d1b18;--ln:#211F1C;--g:#2FC48D;--r:#FF6B70;
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);color-scheme:dark;--bg:#000;--ink:#F3EFE8;--mut:#9A948A;--sf:#F4A340;--box:#131210;--box2:#1d1b18;--ln:#211F1C;--g:#2FC48D;--r:#FF6B70;
  --serif:NS,DV,Georgia,'Noto Serif',serif;--sans:DI,DV,Inter,system-ui,sans-serif;--deva:DV,'Noto Serif Devanagari',serif;
  --t1:13px;--t2:15px;--t3:17px;--t4:22px;--t5:26px;--t6:34px;--side:20px;--e:cubic-bezier(.2,.8,.2,1);
- --vh:100svh;--sw:min(100vw,calc(var(--vh)*.52));--sh:calc(var(--sw)*360/412);--nav:calc(56px + env(safe-area-inset-bottom))}
+ --vh:100svh;--sw:min(100vw,calc(var(--vh)*.52));--sh:calc(var(--sw)*360/412);--nav:calc(56px + var(--sab))}
 /* a phone's picture goes edge to edge, also with the browser's bars showing */
 @media(max-width:699px) and (orientation:portrait){:root{--sw:min(100vw,calc(var(--vh)*.62))}}
 [data-tsz=s]{--t2:14px;--t3:16px;--t4:20px;--t5:24px}[data-tsz=l]{--t1:14px;--t2:16.5px;--t3:19px;--t4:24px;--t5:28.5px}[data-tsz=x]{--t1:15px;--t2:18px;--t3:21px;--t4:26.5px;--t5:31px;--t6:36px}
@@ -150,7 +150,7 @@ a{color:var(--sf);text-decoration:none}img{display:block;-webkit-user-drag:none}
 .bd{transform-box:fill-box;transform-origin:center}
 .kn{position:relative;display:flow-root;min-height:86px;margin:18px 0 -6px}.tK{display:block;overflow:visible;position:absolute;left:0;top:0;z-index:1}
 /* where there is one column the last picture goes up with the page, so the last words and the whole cloth fit under it */
-html:not(.wide) .end .stage{position:relative}html:not(.wide) .end .words{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+html:not(.wide) .end .stage{position:relative}html:not(.wide) .end .words{padding-bottom:calc(76px + var(--sab))}
 /* the day's cloth, hung from the string of beads (24-cloth.js) */
 .cloth{position:relative;perspective:700px}.cw{position:relative;transform-origin:50% 0;opacity:0;transition:opacity .7s}.hung .cw{opacity:1}.cq,.cv{display:block;position:absolute;left:0;width:100%}.cq{top:0;height:calc(var(--ch) + 32px)}.cv{top:12px;height:var(--ch)}.cs{position:absolute;left:0;top:12px;opacity:0}.cs svg{display:block;overflow:visible;stroke:#FFE2B4;fill:none}.on .cw{will-change:transform}
 @keyframes tu{from{stroke-dashoffset:calc(1px - var(--v,0)*1px)}to{stroke-dashoffset:calc(0px - var(--v,0)*1px)}}
@@ -181,7 +181,7 @@ html:not(.wide) .end .stage{position:relative}html:not(.wide) .end .words{paddin
 /* light mode: ink on paper */
 .lt :is(.thr,.tS) stop,.lt .tK linearGradient stop{stop-color:color-mix(in oklab,var(--tc) 62%,#2a1a08)}.lt .wt,.lt :is(.ty,.bd){stroke:color-mix(in oklab,var(--tc,#F4C98A) 62%,#2a1a08)}.lt .tb i{background:color-mix(in oklab,var(--tc) 62%,#2a1a08)}
 /* ===== a post: the ordinary side, the picture, the turn, the line that stays, Keep and Send. Space between posts, no lines or boxes ===== */
-#home{display:block;max-width:100vw;padding:calc(14px + env(safe-area-inset-top)) 0 calc(var(--nav) + 40px)}
+#home{display:block;max-width:100vw;padding:calc(14px + var(--sat)) 0 calc(var(--nav) + 40px)}
 .day{padding:6px var(--side) 0;color:var(--mut);font-size:var(--t2)}
 .post,.ret,.sun,.none{position:relative;padding:0 0 15svh}
 /* the picture stands until Keep and Send have passed, and then goes up with the page: the figure the thread draws after them never slips under it */
@@ -208,7 +208,7 @@ html:not(.wide) .post:not(.end)>.stage{margin-bottom:calc(15svh - 20px)}html:not
 /* Sunday */
 .sun{padding:5svh 0 9svh}.sun p{padding:12px var(--side) 0;color:var(--mut)}
 /* ===== the bar below: four small lights, gone while you read ===== */
-#nav{position:fixed;z-index:20;left:0;right:0;bottom:0;height:var(--nav);padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(transparent,var(--bg) 34%);transition:transform .28s var(--e),opacity .2s}#nav.off{transform:translate3d(0,100%,0)}#nav.gone{transform:translate3d(0,100%,0);visibility:hidden;transition:transform .28s var(--e),visibility 0s .28s}
+#nav{position:fixed;z-index:20;left:0;right:0;bottom:0;height:var(--nav);padding-bottom:var(--sab);display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(transparent,var(--bg) 34%);transition:transform .28s var(--e),opacity .2s}#nav.off{transform:translate3d(0,100%,0)}#nav.gone{transform:translate3d(0,100%,0);visibility:hidden;transition:transform .28s var(--e),visibility 0s .28s}
 #nav button{display:grid;place-items:center;color:var(--mut)}#nav .ic{width:25px;height:25px}#nav span{position:absolute;opacity:0;pointer-events:none}#nav .on{color:var(--ink)}#nav .on .ic{stroke-width:2.1}
 /* the voice: its thread runs along the top of the bar, one bead a post, and trembles where the voice is */
 #player{position:fixed;z-index:19;left:0;right:0;bottom:0;padding:14px 6px calc(var(--nav) - 6px);height:calc(var(--nav) + 70px);display:grid;grid-template-columns:50px minmax(0,1fr) 40px 40px 44px;align-items:center;background:linear-gradient(transparent,var(--bg) 26%);transform:translate3d(0,100%,0);transition:transform .34s cubic-bezier(.22,.82,.24,1)}#player.up{transform:none}#nav.off~#player.up{transform:translate3d(0,42px,0)}
@@ -230,8 +230,8 @@ html:not(.wide) .post:not(.end)>.stage{margin-bottom:calc(15svh - 20px)}html:not
 .layer{position:fixed;inset:0;z-index:10;background:var(--bg);will-change:transform;touch-action:pan-y}.layer.st0,.layer.older{z-index:30}.dim{position:fixed;inset:0;z-index:30;background:#000;opacity:0;pointer-events:none}
 /* a post opened from its own picture (32-story.js): Home stays under it until the words have changed */
 .layer.step,.step .stage{background:none}.bgk{position:absolute;inset:0;background:var(--bg)}
-.scr{position:absolute;inset:0;overflow-y:auto;overflow-x:clip;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:env(safe-area-inset-top) 0 calc(var(--nav) + 30px)}.scr>*{position:relative}
-.bk{position:absolute;z-index:4;left:6px;top:calc(6px + env(safe-area-inset-top));width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--ink);background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.scr{position:absolute;inset:0;overflow-y:auto;overflow-x:clip;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:var(--sat) 0 calc(var(--nav) + 30px)}.scr>*{position:relative}
+.bk{position:absolute;z-index:4;left:6px;top:calc(6px + var(--sat));width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--ink);background:color-mix(in srgb,var(--bg) 55%,transparent)}
 .story .stage{position:relative}.story .stage::after{display:none}.bk{transition:transform .24s var(--e),opacity .2s}.bk.off{opacity:0;transform:translate3d(0,-56px,0);pointer-events:none}.bk:active{transform:scale(.9)}.txt{padding:0 var(--side) 12svh;max-width:660px;margin:0 auto}.txt .top{padding:6px 0 0}.txt .turn{margin-top:16px}.txt .verse{margin-top:18px}
 .rom{margin-top:18px;color:var(--mut);font:italic 400 var(--t3)/1.6 var(--serif)}.en{margin-top:14px}.en span{color:var(--mut)}
 .more{margin-top:.72em}.more>p+p,.more>.qa,.more>p{margin-top:.8em}.more>p:first-child{margin-top:0}.more .lead{font:400 var(--t4)/1.4 var(--serif);margin:.6em 0}.more .pre{white-space:pre-line;font:400 var(--t4)/1.7 var(--deva)}
@@ -257,7 +257,7 @@ table{width:100%;border-collapse:collapse;margin-top:.7em;font-size:var(--t2);fo
 .sets{max-width:660px;margin:0 auto}.set{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;padding:16px var(--side);flex-wrap:wrap}.set b{display:block;font-weight:400}.set div{flex:1 1 200px}.set span,.set em{display:block;color:var(--mut);font-size:var(--t2);line-height:1.4;font-style:normal}.set em{color:var(--r)}.acb button,.acr button{color:var(--sf);min-height:44px;font-size:var(--t2)}.acr{display:flex;gap:22px;width:100%;flex-wrap:wrap}.seg{display:flex;gap:4px;flex-wrap:wrap}.seg button{min-height:40px;padding:0 12px;border-radius:20px;color:var(--sf);font-size:var(--t2)}.seg .on{background:var(--box2);color:var(--ink)}
 .sw input{appearance:none;-webkit-appearance:none;width:50px;height:30px;border-radius:15px;background:#38332d;position:relative;flex:none;cursor:pointer;transition:background-color .2s}.sw input::after{content:'';position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .22s var(--e)}.sw input:checked{background:var(--sf)}.sw input:checked::after{transform:translateX(20px)}.tip{padding:14px var(--side) 0;color:var(--mut);font-size:var(--t2)}
 /* a sheet from below */
-#sheet{position:fixed;inset:0;z-index:50}.sbk{position:absolute;inset:0;background:#000a}.sbx{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;padding:22px var(--side) calc(18px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:var(--box);max-height:92svh;overflow:auto;will-change:transform}
+#sheet{position:fixed;inset:0;z-index:50}.sbk{position:absolute;inset:0;background:#000a}.sbx{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;padding:22px var(--side) calc(18px + var(--sab));border-radius:24px 24px 0 0;background:var(--box);max-height:92svh;overflow:auto;will-change:transform}
 .sq{font:400 var(--t3)/1.45 var(--serif);color:var(--mut);padding-bottom:10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.so{display:flex;width:100%;align-items:center;gap:14px;min-height:54px;color:var(--sf)}.sr{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}.sr button{min-height:46px;padding:0 18px;color:var(--sf);display:flex;align-items:center;gap:8px;font-size:var(--t2)}.sr .go{background:var(--sf);color:#1a1208;border-radius:23px;font-weight:550}.sr.three{justify-content:space-between}
 .sbx textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:0;border-radius:14px;padding:14px;resize:none;outline:0;line-height:1.5}.card{aspect-ratio:4/5;width:min(100%,46svh);margin:0 auto;border-radius:14px;overflow:hidden;background:var(--bg)}.card img{width:100%;height:100%}.cwait{height:100%}
 
@@ -344,6 +344,17 @@ table{width:100%;border-collapse:collapse;margin-top:.7em;font-size:var(--t2);fo
 .lt .words .line,.lt .txt .line,.lt .ret .line,.lt .kl b{color:color-mix(in oklab,var(--c2) 42%,#17130E)}
 .lt .ln{background:linear-gradient(90deg,#0000,var(--c2) 30% 70%,#0000);box-shadow:none}.lt .gw{mix-blend-mode:multiply;opacity:.0}.lt .hush{background:radial-gradient(38% 34% at 50% 46%,#fff0 40%,#ffffffe0 100%)}.lt .hint{opacity:.3}
 .lt .sr .go{color:#fff}.lt .sbk{background:#17130e66}.lt .sw input:not(:checked){background:#c9c2b6}.lt .sbx textarea{background:#fff}.lt .dim{background:#17130e}
+/* ===== the Android app: the page runs behind the clock and the gesture line, and its words fade out before they reach the clock ===== */
+.app body::before{content:'';position:fixed;z-index:45;left:0;right:0;top:0;height:calc(var(--sat)*1.25);background:linear-gradient(var(--bg) 35%,color-mix(in srgb,var(--bg) 70%,transparent) 68%,transparent);pointer-events:none}
+.app .sbx{translate:0 calc(max(0px,var(--kb,0px) - var(--sab))*-1);transition:translate .28s cubic-bezier(.2,.8,.2,1);max-height:calc(94svh - var(--sat) - var(--kb,0px));box-shadow:0 60vh 0 var(--box)}
+.app #toast{translate:0 calc(max(0px,var(--kb,0px) - var(--nav))*-1)}.app.kbd .scr{padding-bottom:calc(var(--kb) + 30px)}
+.app body{-webkit-user-select:none;user-select:none}.app :is(.txt,.words,.line,input,textarea){-webkit-user-select:text;user-select:text}
+/* the sheets of the app, and the one that offers it */
+.ah{font:400 var(--t4)/1.3 var(--serif)}.ap{color:var(--mut);font-size:var(--t2);line-height:1.5;margin-top:8px}.am{color:var(--mut);font-size:var(--t1);line-height:1.5;margin-top:10px}.sr a.go{min-height:46px;padding:0 22px;display:flex;align-items:center;font-size:var(--t2)}.sr button:disabled{opacity:.35}
+.upd .ap:empty,.upd .aw{display:none}.upd.slow .aw{display:block;color:var(--mut);font-size:var(--t1);margin-top:8px}.upd .upt{display:none}.upd:is(.run,.allow,.open) .upt{display:block}
+.upt{position:relative;height:30px;margin:16px 52px 0 6px}.upt i,.upf{position:absolute;left:0;right:0;top:8px;height:14px}.upf{overflow:hidden}.upf i{top:0}.upt i{background:#F6D3A0;-webkit-mask:var(--yarn) 0 0/320px 14px repeat-x;mask:var(--yarn) 0 0/320px 14px repeat-x}.upt .up0{opacity:.2}.lt .upt i{background:#8A5418}
+.upt b{position:absolute;left:-6px;top:9px;width:12px;height:12px;background:#F4C98A;-webkit-mask:var(--bd0);mask:var(--bd0);-webkit-mask-size:100% 100%;mask-size:100% 100%}.lt .upt b{background:#8A5418}.upt span{position:absolute;right:-52px;top:5px;width:44px;text-align:right;font-size:var(--t2);font-variant-numeric:tabular-nums;color:var(--mut)}
+.thv{position:fixed;inset:0;z-index:95;pointer-events:none}
 </style></head>
 <body>
 <noscript><p style="padding:24px;color:#f3efe8">Sutras needs JavaScript turned on.</p></noscript>
@@ -470,6 +481,23 @@ const VWF=(()=>{
 /* html.wide: two columns and the side menu, from 1000 px (a phone never gets it, however Chrome lays the page out) */
 const wideCheck=()=>document.documentElement.classList.toggle('wide',VWF.width()>=1000);
 wideCheck();addEventListener('resize',wideCheck,{passive:true});
+/* ---------- the Android app (android/, docs/ANDROID.md). It shows this same page and hands it two things, which it gives to no other address:
+   window.SutrasApp, what is known before the first line runs, and window.SutrasNative, a way to talk. In a browser neither exists, APP.on is
+   false and nothing below or in 35 and 52 does anything ---------- */
+const APP=(()=>{const n=window.SutrasNative,i=window.SutrasApp;if(!n||!i||typeof n.postMessage!='function')return{on:false,go:''};
+ const H={},late={},W=new Map();let k=0;
+ const o={on:true,build:+i.build||0,version:String(i.version||''),go:String(i.go||''),kb:0,say:(t,x)=>{try{n.postMessage(JSON.stringify({...x,t}))}catch(e){}},
+  /* a question that gets an answer */
+  ask:(t,x)=>new Promise(y=>{const id=++k;W.set(id,y);o.say(t,{...x,id})}),
+  when:(t,f)=>{H[t]=f;(late[t]||[]).forEach(f);delete late[t]}};
+ n.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}if(m.t=='re'){const f=W.get(m.id);W.delete(m.id);if(f)f(m)}else if(H[m.t])H[m.t](m);else(late[m.t]||(late[m.t]=[])).push(m)};
+ const S=document.documentElement;S.classList.add('app');
+ o.when('bars',m=>{S.style.setProperty('--sat',m.top+'px');S.style.setProperty('--sab',m.bot+'px')});
+ /* the page keeps its size when the keyboard comes; what stands at the foot moves up by itself, once, as the keyboard starts */
+ o.when('keys',m=>{o.kb=m.h;S.style.setProperty('--kb',m.h+'px');S.classList.toggle('kbd',m.h>0)});
+ o.bars=lt=>o.say('bars',{light:!!lt});o.bars(S.classList.contains('lt'));
+ return o})();
+const dataUrl=b=>new Promise((y,n)=>{const r=new FileReader;r.onload=()=>y(r.result);r.onerror=n;r.readAsDataURL(b)});
 /* every thing in art/p: width, height, left edge and foot in its own units. Made by tools/things.mjs; names in lib/scenes.json */
 const THINGS={"person-stand":[0.694,1.89,-0.347,0.001],"person-walk":[0.963,1.825,-0.451,-0.001],"person-run":[1.393,1.624,-0.62,0.0],"person-sit":[1.264,1.512,-0.536,-0.0],"person-think":[3.095,2.575,-1.708,-1.0],"person-low":[1.142,1.232,-0.609,-0.006],"person-phone":[1.08,2.303,-0.408,0.0],"person-suit":[0.778,1.89,-0.389,0.0],"person-kurta":[0.77,1.891,-0.385,0.001],"person-old":[0.953,1.692,-0.204,-0.003],"person-read":[1.097,1.889,-0.181,-0.001],"person-point":[0.987,1.89,-0.237,-0.001],"person-push":[1.572,1.667,-0.535,-0.002],"person-climb":[1.256,1.947,-0.42,-0.004],"worker":[0.815,1.936,-0.407,0.0],"couple":[1.507,1.901,-0.746,0.001],"parent-child":[1.364,1.923,-0.386,0.001],"family-table":[3.392,1.531,-1.696,-0.012],"two-talking":[2.01,1.889,-0.234,-0.001],"tug":[4.246,1.821,-2.123,-0.001],"puppet":[1.69,2.903,-0.855,0.001],"rope-walker":[7.072,1.877,-3.486,0.001],"queue":[4.927,1.947,-0.334,-0.001],"crowd":[8.246,2.315,-0.441,-0.803],"people-walking":[3.933,1.875,-0.526,-0.004],"batter":[1.511,1.903,-0.39,-0.003],"bowler":[1.39,2.694,-0.612,-0.0],"bat-and-ball":[1.997,3.605,-0.367,-0.101],"cricket-ball":[2.12,2.062,-1.06,-0.001],"stumps":[1.03,2.733,-0.515,0.0],"helmet":[2.719,2.057,-1.227,-0.05],"floodlight":[2.12,6.54,-1.06,0.0],"stadium":[11.872,8.291,-5.936,-2.067],"trophy":[2.228,2.06,-1.114,0.0],"medal":[1.779,2.986,-0.889,0.111],"pawn":[1.187,1.658,-0.594,0.0],"pawns":[6.614,1.658,-0.747,0.0],"king":[1.399,2.946,-0.7,0.0],"seesaw":[4.191,2.037,0,0],"spinning-top":[1.997,1.957,-0.866,-0.131],"kite":[1.617,3.631,-0.809,-1.611],"dumbbell":[2.875,1.414,-1.438,-0.073],"cooker":[3.254,1.959,-1.262,-0.052],"pot":[2.544,1.75,-1.272,-0.045],"clay-pot":[2.014,2.05,-1.007,0.0],"tiffin":[2.173,2.976,-1.086,-0.061],"chai":[1.272,2.615,-0.636,-0.061],"cup":[1.897,0.896,-0.914,0.08],"kettle":[2.564,2.143,-0.996,-0.043],"rice":[2.029,1.531,-1.015,-0.054],"roti":[4.634,2.477,-2.317,-1.043],"samosa":[4.664,1.933,-2.332,-0.599],"empty-plate":[3.456,2.147,-1.728,-0.822],"packet":[3.436,1.27,-2.286,0.047],"biscuits":[2.764,1.823,-1.034,-0.115],"basket":[1.962,1.605,-0.961,-0.112],"banana":[2.097,1.729,-1.013,-0.748],"melon":[1.95,1.648,-0.975,0.0],"fridge":[1.692,2.709,-0.616,0.002],"sofa":[3.727,1.689,-1.864,-0.103],"bed":[3.951,2.01,-1.741,-0.237],"chair":[1.373,2.487,-0.916,-0.1],"tv":[3.279,2.308,-1.639,-0.02],"window":[2.756,2.802,-1.378,-0.12],"door":[1.785,2.958,-0.787,-0.066],"lamp-post":[1.23,4.11,-0.195,0.0],"lantern":[0.933,1.906,-0.466,0.0],"diya":[1.95,1.339,-0.975,0.0],"candle":[2.086,3.049,-1.043,0.0],"match":[0.456,3.348,-0.228,0.0],"matchbox":[3.914,2.88,-1.957,-1.361],"tap":[2.334,2.41,-1.466,0.25],"umbrella":[4.876,3.626,-2.438,-0.02],"birdcage":[1.827,2.479,-0.913,-0.046],"stairs":[4.926,3.116,-0.214,-0.26],"ladder":[0.784,4.327,-0.392,-0.001],"house":[3.896,3.03,-2.04,-0.133],"brick-wall":[6.375,2.321,-0.598,-0.199],"fence":[5.824,2.636,-2.962,-0.031],"phone":[0.936,2.039,-0.468,-0.02],"laptop":[2.955,1.928,-1.477,-0.198],"camera":[2.043,1.545,-0.96,-0.077],"headphones":[2.716,1.877,-1.358,0.518],"wallet":[2.379,1.989,-0.589,-0.036],"briefcase":[2.494,2.019,-1.247,-0.054],"suitcase":[1.624,2.934,-0.812,-0.036],"shoe":[3.219,1.771,-1.68,-0.375],"shirt":[2.494,2.724,-1.247,0.06],"ring":[2.228,2.586,-1.114,-0.001],"gift":[2.599,2.296,-1.299,-0.149],"crown":[3.157,1.958,-1.578,-0.075],"mirror":[1.818,2.726,-0.909,-0.015],"mask":[2.31,2.596,-1.154,-0.1],"two-masks":[3.118,1.807,-0.809,-0.05],"key":[0.901,2.23,-0.451,-0.065],"lock":[1.364,1.949,-0.682,-0.022],"clock":[2.055,2.116,0,0],"hourglass":[1.569,2.204,-0.784,0.0],"bell":[1.866,3.121,-0.933,-0.03],"calculator":[1.71,2.631,-0.855,-0.034],"receipt":[1.497,3.311,-0.748,-0.009],"price-tag":[3.842,2.247,-1.667,0.007],"banknote":[3.309,1.741,-1.725,-0.148],"coin":[2.12,2.06,-1.06,-0.0],"coins":[3.073,2.005,-1.522,-0.047],"newspaper":[2.578,3.114,-1.11,-0.066],"envelope":[2.329,1.614,-1.164,-0.038],"book-open":[3.032,1.118,-1.516,-0.423],"books":[2.148,1.872,-0.983,-0.134],"quill":[3.839,3.159,-2.459,0.0],"exam-paper":[2.911,2.576,-1.48,-0.054],"magnifier":[2.697,3.046,-1.118,0.084],"microscope":[1.77,2.748,-0.8,-0.067],"telescope":[2.699,3.138,-1.181,-0.021],"compass":[2.47,2.755,-1.235,0.085],"needle":[3.276,3.066,-0.745,0.239],"spool-of-thread":[3.018,1.783,-0.731,-0.011],"knotted-thread":[5.093,0.922,-2.546,0.093],"knot":[3.32,3.02,-1.66,-0.1],"chain":[3.947,0.917,-0.623,0.055],"loom":[3.363,2.663,-1.679,-0.047],"drum":[2.12,1.412,-1.06,0.0],"tabla":[3.439,1.773,-1.005,-0.065],"sitar":[2.637,4.307,-0.511,0.266],"mic":[1.102,2.725,-0.551,0.0],"pills":[2.604,1.908,-0.702,-0.101],"thermometer":[0.89,3.523,-0.445,0.0],"battery":[1.399,2.634,-0.7,-0.043],"bulb":[1.336,2.039,-0.668,0.0],"magnet":[1.632,2.206,-0.816,-0.351],"flask":[3.869,1.875,-2.11,0.0],"prism":[2.35,1.974,-1.175,-0.102],"sword":[2.064,3.594,-1.542,0.226],"heart":[2.977,2.581,-1.488,-0.241],"brain":[2.635,2.283,-1.379,-0.362],"eye":[3.782,1.828,-1.891,0.08],"tooth":[2.087,2.576,-1.043,-0.14],"hand":[1.69,3.205,-0.618,-0.0],"speech-bubble":[2.87,2.436,-1.443,0.053],"search-box":[4.332,1.051,-3.712,-0.036],"map-pin":[1.539,2.63,-0.769,-0.0],"signpost":[3.082,2.781,-1.527,0.0],"flag":[3.041,4.223,-0.345,0.0],"anchor":[3.134,3.286,-1.567,-0.03],"hook":[0.947,4.547,-0.147,-0.015],"mousetrap":[3.441,1.85,-1.908,-0.263],"spider-web":[3.805,3.698,-1.903,0.005],"dominoes":[4.257,1.486,0.044,-0.305],"scales":[3.589,3.463,0,0],"weighing-scale":[2.665,1.221,-1.333,-0.199],"gears":[3.336,2.254,0,0],"gavel":[2.775,1.409,-2.217,-0.03],"ballot-box":[2.817,2.704,-1.409,-0.14],"podium":[1.459,2.053,-0.729,-0.058],"empty-plinth":[2.606,2.151,-1.303,-0.153],"globe":[2.182,2.715,-1.03,-0.054],"cubes":[1.633,1.055,-0.265,-0.143],"crates":[3.455,3.194,-0.672,-0.234],"mosaic":[4.239,1.626,-0.17,-0.317],"pigeonholes":[3.302,2.682,-1.859,-0.103],"bolt":[1.627,3.364,-0.783,-0.056],"flame":[1.016,2.215,-0.508,0.0],"sun":[2.12,2.06,-1.06,-0.0],"raindrop":[1.711,2.781,-0.856,0.0],"cloud":[4.336,2.31,-2.021,-0.149],"car":[4.458,1.681,-1.776,-0.077],"bus":[8.917,4.744,-3.05,-0.133],"truck":[7.129,2.688,-4.577,-0.091],"banana-truck":[6.752,3.402,0,0],"rickshaw":[4.42,3.708,-2.175,-0.68],"scooter":[3.257,1.982,-1.635,-0.06],"cycle":[3.403,1.777,-1.701,-0.015],"train":[13.794,2.555,-10.531,-0.052],"plane":[9.308,4.347,-4.863,-0.807],"drone":[3.71,0.829,-1.855,-0.36],"satellite":[4.977,2.446,-2.488,-0.187],"spaceship":[3.604,7.519,-1.802,0.0],"missile":[1.337,4.594,-0.669,-0.56],"launchpad":[2.984,9.238,0,0],"cargo-ship":[12.019,4.479,-6.109,-0.017],"tanker":[9.383,2.616,-4.516,-0.14],"steamer":[4.08,1.789,-2.195,-0.024],"sailboat":[5.406,5.923,-2.553,-1.0],"rowboat":[5.565,2.802,-2.707,-1.0],"submarine":[7.401,2.409,-3.786,-0.29],"tank":[5.782,1.989,-2.866,-0.086],"cart":[2.484,2.056,-1.241,0.034],"factory":[6.38,4.137,-2.977,-0.196],"pumpjack":[4.081,3.008,0,0],"barrel":[2.12,2.923,-1.06,-0.096],"pipes":[6.406,2.384,-3.203,-0.054],"pylon":[4.314,6.52,-2.157,-0.02],"turbine":[4.468,6.608,0,0],"windmill":[4.218,5.062,0,0],"radio-mast":[1.356,6.611,-0.678,-0.019],"crane":[5.671,6.615,-1.511,-0.01],"mine-tower":[10.833,8.099,-3.917,-0.038],"servers":[6.89,3.025,-0.673,-0.285],"chip":[2.672,2.855,-1.336,-0.049],"robot":[2.06,3.522,-1.03,-0.014],"network":[5.512,3.193,-2.756,-1.55],"decision-tree":[6.296,3.44,-3.148,-3.17],"skyline":[13.888,4.314,-0.393,0.0],"village":[8.027,1.809,-4.138,-0.085],"market":[6.929,2.379,-1.121,-0.156],"bank":[5.54,4.066,-2.77,-0.145],"parliament":[6.96,4.846,-3.48,-0.12],"temple":[4.902,4.939,-2.451,-0.087],"mosque":[4.774,5.06,-2.387,-0.064],"gate":[4.431,3.08,-2.215,0.0],"ruins":[7.441,5.511,-1.631,-0.3],"lighthouse":[5.644,5.809,-2.933,-0.37],"howrah-bridge":[9.349,3.255,-0.875,-1.01],"mri":[4.652,3.866,-2.326,-0.493],"tree":[3.437,4.456,-1.536,-0.003],"bare-tree":[2.534,3.948,-1.318,-0.003],"banyan":[4.401,3.837,-2.163,-0.003],"palm":[3.538,4.365,-0.905,-0.012],"pines":[7.352,4.088,-0.88,0.0],"roots":[6.726,2.099,-3.431,-2.021],"sprout":[2.325,2.373,-1.12,-0.217],"leaf":[2.002,3.306,-1.001,-0.6],"flower":[1.91,3.482,-0.829,-0.006],"reeds":[4.742,3.184,-0.132,-0.103],"mushrooms":[3.685,2.076,-1.499,-0.1],"nest":[3.16,1.156,-1.579,-0.146],"egg":[1.729,2.215,-0.865,0.0],"birds":[7.179,2.018,-4.321,-0.081],"crow":[5.185,3.004,-2.603,-0.08],"bat":[6.217,1.415,-3.109,-0.513],"bee":[3.081,2.688,-1.268,0.338],"butterfly":[3.067,1.932,-1.534,0.089],"butterflies":[7.226,2.234,-2.121,-0.457],"ant":[3.485,1.757,-1.749,-0.01],"snake":[4.605,2.233,-2.345,-0.008],"turtle":[3.801,1.78,-1.561,-0.414],"fish":[5.543,2.22,-2.922,-0.731],"whale":[8.043,2.965,-4.473,-1.564],"octopus":[5.301,2.381,-2.65,-0.049],"reef":[6.06,2.753,-2.94,-0.36],"cat":[2.163,2.669,-1.491,-0.06],"dog":[3.158,2.138,-1.558,-0.004],"cow":[4.146,2.502,-1.921,-0.0],"sheep":[6.2,1.513,-2.9,-0.002],"elephant":[4.691,2.577,-2.118,0.0],"iceberg":[5.251,5.092,0,0],"volcano":[6.554,2.516,-3.228,-0.01],"wave":[6.895,4.304,-3.649,-1.613],"raindrops":[5.616,2.822,-2.808,-0.04],"balloon":[2.078,3.523,-1.039,0.3],"party-balloon":[1.314,3.227,-0.657,-0.002],"germs":[5.944,3.631,-3.226,-0.442],"virus":[2.708,2.614,-1.38,0.131],"dna":[1.346,5.208,-0.673,-0.064],"neuron":[5.549,3.311,-1.786,-1.599],"molecule":[3.696,3.306,-1.848,-1.99],"atom":[3.227,2.788,-1.613,-1.353],"planet":[4.377,2.207,-2.188,-1.072]};
 /* ---------- SCENES: an ordinary thing and its underside, drawn on the phone from small grey pictures (art/) and one colour.
@@ -1051,7 +1079,7 @@ const CLOTH=(()=>{const S=t=>t.split(' '),
    flies up into the word and begins to draw. A swipe up brings the light at once. Two small canvases: the dark is drawn at a fifth of the
    size, since it is only soft edges, and the thread is one short chain of points ---------- */
 const DAWN=(()=>{let V=null;const S2=Math.sin,DPR=()=>Math.min(2,devicePixelRatio||1),Z=5;
- const can=a=>a&&!RM.matches&&!SENT&&!(FAKE&&!Q.has('dawn'))&&!(a._p&&a._p.mood=='grim')&&ls.get('dr_lit','')!==today()&&scrollY<=40;
+ const can=a=>a&&!RM.matches&&!SENT&&!APP.go&&!(FAKE&&!Q.has('dawn'))&&!(a._p&&a._p.mood=='grim')&&ls.get('dr_lit','')!==today()&&scrollY<=40;
  const stop=()=>{if(V){cancelAnimationFrame(V.q);clearTimeout(V.T);V.e.remove();V=null}home.classList.remove('waits')};
  const veil=(a,force)=>{stop();home.classList.remove('dawning');if(!force&&!can(a))return;const s=$('.stage',a);if(!s)return;
   const e=el('dawn','<canvas></canvas><canvas></canvas>');e.setAttribute('aria-hidden','true');document.body.append(e);home.classList.add('dawning','waits');const W=innerWidth,H=innerHeight,[d,r]=e.children,k=DPR();d.width=Math.ceil(W/Z);d.height=Math.ceil(H/Z);r.width=Math.round(W*k);r.height=Math.round(H*k);
@@ -1088,7 +1116,7 @@ const DAWN=(()=>{let V=null;const S2=Math.sin,DPR=()=>Math.min(2,devicePixelRati
   if(v.lit&&v.M.length){const u=(t-v.lit)/1000;for(const m of v.M){const k=1-Math.exp(-u*2.1),a=Math.max(0,1-u/1.55)*(.5+.5*S2(u*9+m[4]*9));if(a<=0)continue;x.globalAlpha=a;x.fillStyle='#FFD79A';x.beginPath();x.arc(m[0]+m[2]*k+S2(u*3+m[4]*6)*5,m[1]+m[3]*k-u*16,m[5],0,7);x.fill()}x.globalAlpha=1}
   if(v.done&&(!v.M.length||t-v.lit>1550)){stop();return}if(v.done&&v.e.style.pointerEvents!='none')v.e.style.pointerEvents='none';v.q=requestAnimationFrame(frame)};
  /* a reader who goes on reading sees the dark go at once, and nothing more is drawn for it */addEventListener('scroll',()=>{const v=V;if(!v||scrollY<=24)return;if(!v.lit)light(1.7);if(v.z)return;v.z=1;v.e.style.pointerEvents='none';const a=v.e.animate([{opacity:1},{opacity:0}],{duration:260,easing:'ease-out',fill:'forwards'});v.zT=setTimeout(()=>{if(V===v)cancelAnimationFrame(v.q)},60);a.onfinish=()=>{if(V===v)stop()}},{passive:true});addEventListener('keydown',()=>{if(V&&!V.lit)light(1.7)});/* a phone that is turned round doesn't wait */addEventListener('resize',()=>{if(V&&!V.lit&&innerWidth!=V.W)light(1.7)});
- return{veil,go}})();
+ return{veil,go,off:stop}})();
 /* ---------- Home: the first post, told in full, then the next. Nothing else on the page ---------- */
 const home=$('#home');let DAY=null,LIST=[],PEND=null;
 const paras=t=>t.map(x=>`<p>${esc(x)}</p>`).join('');
@@ -1386,10 +1414,11 @@ async function sendTap(p,b){if(sheetOn())return;if(b)sentLine(b);if(!SL)buzz(8);
  sheetUp(`<div class="card"><div class="cwait"></div></div><div class="sr three"><button data-k="i">${ic('down')}<span>Save</span></button><button data-k="l">${ic('link')}<span>Copy link</span></button><button data-k="s" class="go">${ic('send')}<span>Send</span></button></div>`,b=>{let blob=null;
   Promise.resolve(card||cardFor(p)).then(x=>{blob=x;if(!x||!b.isConnected)return;CARDS.set(p.id,x);if(CARDS.size>6)CARDS.delete(CARDS.keys().next().value);const m=new Image;m.alt='The card you are sending';m.src=URL.createObjectURL(x);m.onload=()=>{URL.revokeObjectURL(m.src);const c=$('.card',b);if(c){c.replaceChildren(m);if(!RM.matches)m.animate([{opacity:0},{opacity:1}],{duration:260})}}}).catch(()=>{const c=$('.card',b);if(c)c.remove()});
   b.onclick=async e=>{const k=e.target.closest('[data-k]');if(!k)return;const w=k.dataset.k;
-   if(w=='s'){const f=blob&&new File([blob],'sutras.jpg',{type:'image/jpeg'}),d=f&&navigator.canShare&&navigator.canShare({files:[f]})?{files:[f],text:text+'\n'+url}:{text,url};
+   if(w=='s'&&APP.on){const r=await APP.ask('share',{text:text+'\n'+url,jpg:blob?await dataUrl(blob):''});if(r.ok){act3.send(p);tally('challenge');sheetOff()}}
+   else if(w=='s'){const f=blob&&new File([blob],'sutras.jpg',{type:'image/jpeg'}),d=f&&navigator.canShare&&navigator.canShare({files:[f]})?{files:[f],text:text+'\n'+url}:{text,url};
     if(navigator.share){try{await navigator.share(d);act3.send(p);tally('challenge');sheetOff()}catch(x){if(x&&x.name!='AbortError')copy(text+'\n'+url)}}else copy(text+'\n'+url)}
-   else if(w=='l')copy(url);else if(w=='i'&&blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sutras-'+(p.key||'card')+'.jpg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);act3.send(p);toast('Picture saved.')}}})
- async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copied. Paste it to someone.')}catch(e){prompt('Copy this',t)}act3.send(p);sheetOff()}}
+   else if(w=='l')copy(url);else if(w=='i'&&blob&&APP.on){const jpg=await dataUrl(blob),r=await APP.ask('picture',{name:'sutras-'+(p.key||'card')+'.jpg',jpg});if(r.ok){act3.send(p);toast('Picture saved.')}else APP.ask('share',{text:'',jpg})}else if(w=='i'&&blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sutras-'+(p.key||'card')+'.jpg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);act3.send(p);toast('Picture saved.')}}})
+ async function copy(t){try{if(APP.on)await APP.ask('copy',{text:t});else await navigator.clipboard.writeText(t);toast('Copied. Paste it to someone.')}catch(e){prompt('Copy this',t)}act3.send(p);sheetOff()}}
 /* ---------- Listen: one voice reads the reader's own posts, in their order, and the page follows. The scene opens on the pause.
    Between two posts: quiet, then a soft bell and a few words that name what comes ("अब एक श्लोक"), and the next bead on the thread lights.
    data/audio/brief-DATE.json: parts {ch, to, t0, t1, tt, say}. tt is the second the underside starts.
@@ -1416,18 +1445,20 @@ function nextPart(i){const n=PL.seg[i];if(!n){stop();return}clearTimeout(PL.w);c
 const rateOf=()=>[.88,1,1.15][{s:0,f:2}[SET.rate]??1];
 /* the bead lights: on the player's thread, and on the page */
 function ring(i){const b=$$('.pb',player)[i];if(b){b.classList.add('on');if(!RM.matches)b.animate([{transform:'scale(.4)'},{transform:'scale(2.3)',offset:.3},{transform:'none'}],{duration:900,easing:'ease-out'})}const s=PL.seg[i],a=s&&s.n>=0&&artOf(s.n);if(a&&!RM.matches){const t=$('.top',a);t.animate([{opacity:.45},{opacity:1}],{duration:900,easing:'ease-out'})}buzz(5)}
-const toggle=()=>{if(PL.gap){if(PL.held){PL.held=0;PL.play=true;PL.go()}else{PL.held=1;PL.play=false;PL.gap=++gapN;clearTimeout(PL.w);if(PL.c)PL.c.pause()}pp();return}PL.play?PL.a.pause():PL.a.play().catch(()=>{})};
+const toggle=()=>{if(PL.nat){PL.play=!PL.play;PL.play?PL.a.play():PL.a.pause();pp();return}if(PL.gap){if(PL.held){PL.held=0;PL.play=true;PL.go()}else{PL.held=1;PL.play=false;PL.gap=++gapN;clearTimeout(PL.w);if(PL.c)PL.c.pause()}pp();return}PL.play?PL.a.pause():PL.a.play().catch(()=>{})};
 const HUSH='data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACA'+'gICA'.repeat(267);
+/* the parts of a reading, in the reader's own order; null when there are too few */
+function segsOf(J){const at=new Map(J.parts.filter(x=>x.to).map(x=>[x.to,x])),S=[],hi=J.parts.find(x=>/^(hello|open)$/.test(x.ch)),by=J.parts.find(x=>/^(bye|close|end)$/.test(x.ch));
+ if(hi)S.push({...hi,n:-1});LIST.forEach((p,i)=>{const x=at.get(p.key);if(x)S.push({...x,n:i})});if(by)S.push({...by,n:LIST.length});return S.filter(x=>x.n>=0&&x.n<LIST.length).length<3?null:S}
 async function listen(){if(PL.on){toggle();return}
- const d=DAY&&DAY.date;if(!d)return;if(LAY.length)history.go(-LAY.length);
+ const d=DAY&&DAY.date;if(!d)return;if(LAY.length)history.go(-LAY.length);if(APP.on){appListen(d);return}
  /* the sound must start inside the tap, or phones refuse it: a breath of silence starts there, and the recording takes its place as soon
     as the parts list says which one it is. Its size stands in its address, so new times never meet an older sound */
  const a=PL.a||(PL.a=new Audio);a.preload='auto';a.src=HUSH;a.loop=true;PL.on=true;PL.gap=0;PL.used={};PL.C=null;PL.cue=null;
  /* the bell's own player is woken inside the same tap */
  if(!PL.c){PL.c=new Audio(CUEDIR+'bell.mp3');PL.c.preload='auto'}PL.c.muted=true;PL.c.onended=PL.c.onerror=null;{const q=PL.c.play();if(q)q.then(()=>{if(!PL.gap){PL.c.pause();PL.c.currentTime=0}}).catch(()=>{})}PL.d=d;PL.i=0;PL.seg=[];PL.open=-1;PL.wait=true;bar();navPaint();const pr=a.play();a.muted=true;if(pr)pr.catch(()=>{});
  const J=await briefOf(d);if(!PL.on)return;if(!J){stop();toast('There’s no recording for this one yet.');return}
- const at=new Map(J.parts.filter(x=>x.to).map(x=>[x.to,x])),S=[],hi=J.parts.find(x=>/^(hello|open)$/.test(x.ch)),by=J.parts.find(x=>/^(bye|close|end)$/.test(x.ch));
- if(hi)S.push({...hi,n:-1});LIST.forEach((p,i)=>{const x=at.get(p.key);if(x)S.push({...x,n:i})});if(by)S.push({...by,n:LIST.length});if(S.filter(x=>x.n>=0&&x.n<LIST.length).length<3){stop();toast('There’s no recording for this one yet.');return}
+ const S=segsOf(J);if(!S){stop();toast('There’s no recording for this one yet.');return}
  PL.seg=S;const base='data/audio/brief-'+d+'.mp3',url=base+(+J.size||+J.dur?'?v='+(+J.size||+J.dur):'');a.loop=false;a.src=url;{const q=a.play();if(q)q.catch(()=>{})}cuesOf().then(cuesReady).catch(()=>{});
  const go=()=>{a.muted=false;seg(0)};
  /* a server that can't serve parts of a file: take the whole recording first (it is kept for offline too) */
@@ -1440,23 +1471,48 @@ const artOf=n=>home.querySelectorAll('article.post:not(.sent)')[n];
 function follow(s,open){if(LAY.length||document.hidden)return;if(s.n<0){glide(0,600);return}const a=artOf(s.n);if(!a){const e=$('.end',home);if(e)glide(open?openY(e):goTop(e),1200);return}$$('.now',home).forEach(x=>x.classList.remove('now'));a.classList.add('now');fill($('.box',a),a._o);glide(open?openY(a):goTop(a),open?1700:1100)}
 document.addEventListener('visibilitychange',()=>{if(PL.on&&!document.hidden&&PL.seg[PL.i])follow(PL.seg[PL.i],PL.open==PL.i)});
 function endPart(){const s=PL.seg[PL.i],p=s.n>=0&&LIST[s.n];if(p)markRead(p);nextPart(PL.i+1)}
-function tick(){const a=PL.a;if(!PL.on||PL.wait||!PL.seg.length)return;const s=PL.seg[PL.i],t=a.currentTime,tt=s.tt||s.t0+(s.t1-s.t0)*.38;
+function tick(){const a=PL.a;if(!PL.on||PL.wait||!PL.seg.length)return;if(PL.nat)natTick();const s=PL.seg[PL.i],t=a.currentTime,tt=s.tt||s.t0+(s.t1-s.t0)*.38;
  if(!PL.gap){if(PL.open!=PL.i&&s.n>=0&&t>=tt-.7){PL.open=PL.i;follow(s,1)}
   /* the last quarter second is timed, so not a sound of the next part is heard before its bell */
-  const left=(s.t1-.03-t)/a.playbackRate;if(left<=0){endPart();return}if(left<.3&&!PL.z&&PL.play){const i=PL.i;PL.z=setTimeout(()=>{PL.z=0;if(PL.on&&!PL.gap&&PL.i==i&&PL.play)endPart()},left*1000)}}
+  const left=PL.nat?1:(s.t1-.03-t)/a.playbackRate;if(left<=0){endPart();return}if(left<.3&&!PL.z&&PL.play){const i=PL.i;PL.z=setTimeout(()=>{PL.z=0;if(PL.on&&!PL.gap&&PL.i==i&&PL.play)endPart()},left*1000)}}
  const f=$('.pf',player);if(f){const D=PL.D||(PL.D=PL.seg.reduce((x,q)=>x+q.t1-q.t0,0)),g=PL.seg.slice(0,PL.i).reduce((x,q)=>x+q.t1-q.t0,0)+(PL.gap?0:Math.min(s.t1-s.t0,Math.max(0,t-s.t0)));const k=Math.min(1,g/D);f.style.transform=`translate3d(${((k-1)*100).toFixed(2)}%,0,0)`;f.firstChild.style.transform=`translate3d(${((1-k)*100).toFixed(2)}%,0,0)`;const w=$('.pw',player);if(w)w.style.transform=`translate3d(${(k*player.clientWidth).toFixed(1)}px,0,0)`}}
-function stop(){PL.on=false;PL.play=false;PL.gap=0;PL.D=0;clearTimeout(PL.w);clearTimeout(PL.z);PL.z=0;clearInterval(PL.t);if(PL.c)PL.c.pause();if(PL.a){PL.a.pause();PL.a.muted=false}if(PL.blob){URL.revokeObjectURL(PL.blob);PL.blob=null}$$('.now',home).forEach(x=>x.classList.remove('now'));player.classList.remove('up');setTimeout(()=>{if(!PL.on){player.hidden=true;player.innerHTML=''}},240);document.documentElement.classList.remove('pl');navPaint();try{navigator.mediaSession.playbackState='none'}catch(e){}}
+function stop(told){if(PL.nat){PL.nat=false;NAT.no++;PL.a=null;if(told!==1)APP.say('ear',{do:'stop'})}PL.on=false;PL.play=false;PL.gap=0;PL.D=0;clearTimeout(PL.w);clearTimeout(PL.z);PL.z=0;clearInterval(PL.t);if(PL.c)PL.c.pause();if(PL.a){PL.a.pause();PL.a.muted=false}if(PL.blob){URL.revokeObjectURL(PL.blob);PL.blob=null}$$('.now',home).forEach(x=>x.classList.remove('now'));player.classList.remove('up');setTimeout(()=>{if(!PL.on){player.hidden=true;player.innerHTML=''}},240);document.documentElement.classList.remove('pl');navPaint();try{navigator.mediaSession.playbackState='none'}catch(e){}}
 function bar(){const s=PL.seg[PL.i],p=s&&s.n>=0&&LIST[s.n],t=p?p.top:s&&s.n>=LIST.length?'Until tomorrow':PL.wait?'One moment':'Good morning';
  if(player.hidden||!player.firstChild){player.hidden=false;player.innerHTML=`<div class="pl0"></div><div class="pf"><i></i></div><div class="pbs"></div><svg class="pw" viewBox="0 0 34 14" aria-hidden="true"><path d="M1 7c3 0 3-5 6-5s3 10 6 10 3-10 6-10 3 8 6 8 3-3 8-3"/></svg><button data-p="t" aria-label="Pause">${ic('pause')}</button><button class="pt" data-p="g"><small></small><span></span></button><button data-p="b" aria-label="The post before">${ic('back')}</button><button data-p="n" aria-label="The next post">${ic('next')}</button><button data-p="x" aria-label="Stop">${ic('x')}</button>`;requestAnimationFrame(()=>player.classList.add('up'));document.documentElement.classList.add('pl');clearInterval(PL.t);PL.t=setInterval(tick,120);
-  PL.a.onplay=()=>{PL.play=true;pp()};PL.a.onpause=()=>{if(PL.gap)return;PL.play=false;pp()};PL.a.onended=()=>{if(PL.on&&!PL.gap)endPart()}}
+  if(!PL.nat){PL.a.onplay=()=>{PL.play=true;pp()};PL.a.onpause=()=>{if(PL.gap)return;PL.play=false;pp()};PL.a.onended=()=>{if(PL.on&&!PL.gap)endPart()}}}
  const bs=$('.pbs',player);if(PL.seg.length&&!bs.firstChild){const D=PL.D=PL.seg.reduce((x,q)=>x+q.t1-q.t0,0);let g=0;bs.innerHTML=PL.seg.map((q,i)=>{const x=g/D*100;g+=q.t1-q.t0;const z=q.n>=0&&LIST[q.n];return `<i class="pb${i<=PL.i&&!PL.gap?' on':''}" style="left:${x.toFixed(2)}%"${z?'':' hidden'}></i>`}).join('')}
  const w=$('.pt span',player);if(w.textContent!=t){w.textContent=t;$('.pt small',player).textContent=p?kindName(p):'Today’s briefing';if(!RM.matches)w.parentNode.animate([{opacity:0},{opacity:1}],{duration:320})}}
 const pp=()=>{const b=$('[data-p=t]',player);if(b){b.innerHTML=ic(PL.play?'pause':'play');b.setAttribute('aria-label',PL.play?'Pause':'Play')}player.classList.toggle('run',PL.play&&!PL.gap);try{navigator.mediaSession.playbackState=PL.play?'playing':'paused'}catch(e){}};
-const jump=d=>{if(PL.wait)return;const s=PL.seg[PL.i];if(d<0)seg(!PL.gap&&s&&PL.a.currentTime-s.t0>4?PL.i:Math.max(0,PL.i-1));else seg(PL.i+1);if(PL.on&&!PL.play)PL.a.play().catch(()=>{})};
+const jump=d=>{if(PL.wait)return;if(PL.nat){APP.say('ear',{do:d<0?'back':'next'});return}const s=PL.seg[PL.i];if(d<0)seg(!PL.gap&&s&&PL.a.currentTime-s.t0>4?PL.i:Math.max(0,PL.i-1));else seg(PL.i+1);if(PL.on&&!PL.play)PL.a.play().catch(()=>{})};
 player.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;buzz(5);const k=b.dataset.p;if(k=='t')toggle();else if(k=='n')jump(1);else if(k=='b')jump(-1);else if(k=='x')stop();else{const s=PL.seg[PL.i];if(LAY.length)history.go(-LAY.length);setTimeout(()=>s&&follow(s,PL.open==PL.i),60)}});
-function media(){if(!('mediaSession' in navigator))return;const s=PL.seg[PL.i],p=s&&s.n>=0&&LIST[s.n];try{navigator.mediaSession.metadata=new MediaMetadata({title:p?p.top:'Sutras',artist:p?kindName(p):'Today’s briefing',album:'Sutras',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});const H=(k,f)=>navigator.mediaSession.setActionHandler(k,f);H('play',()=>PL.gap||!PL.play?toggle():0);H('pause',()=>PL.play?toggle():0);H('nexttrack',()=>jump(1));H('previoustrack',()=>jump(-1));H('stop',stop)}catch(e){}}
+function media(){if(PL.nat||!('mediaSession' in navigator))return;const s=PL.seg[PL.i],p=s&&s.n>=0&&LIST[s.n];try{navigator.mediaSession.metadata=new MediaMetadata({title:p?p.top:'Sutras',artist:p?kindName(p):'Today’s briefing',album:'Sutras',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});const H=(k,f)=>navigator.mediaSession.setActionHandler(k,f);H('play',()=>PL.gap||!PL.play?toggle():0);H('pause',()=>PL.play?toggle():0);H('nexttrack',()=>jump(1));H('previoustrack',()=>jump(-1));H('stop',stop)}catch(e){}}
 /* the screen stays awake while it reads to you */
-let wake=null;const wakeOn=async()=>{try{if(PL.play&&!wake&&!document.hidden&&navigator.wakeLock){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>wake=null)}else if(!PL.play&&wake){wake.release();wake=null}}catch(e){}};setInterval(wakeOn,3000);
+let wake=null;const wakeOn=async()=>{if(APP.on)return;/* the app does this itself */try{if(PL.play&&!wake&&!document.hidden&&navigator.wakeLock){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>wake=null)}else if(!PL.play&&wake){wake.release();wake=null}}catch(e){}};setInterval(wakeOn,3000);
+/* ---------- Listen, in the Android app: the phone plays the whole reading itself (android/.../Ear.kt), so it runs on with the screen off, and the
+   page only shows where it is. The same parts, the same quiet, bell and words as in 34, laid out beforehand as one list ---------- */
+const NAT={pos:0,at:0,play:false,rate:1,parts:[],rung:-1};
+const natPos=()=>NAT.pos+(NAT.play?(performance.now()-NAT.at)*NAT.rate:0);
+/* what 34 asks of its own player, answered by the phone's */
+const NATA={get currentTime(){const s=PL.seg[PL.i],q=NAT.parts[PL.i];return s&&q?s.t0+Math.max(0,natPos()-q.gap)/1000:0},set currentTime(v){},get playbackRate(){return NAT.rate},set playbackRate(v){NAT.pos=natPos();NAT.at=performance.now();NAT.rate=v;APP.say('ear',{do:'rate',rate:v})},play(){APP.say('ear',{do:'play'});return Promise.resolve()},pause(){APP.say('ear',{do:'pause'})}};
+function natParts(S,C){PL.used={};return S.map((s,i)=>{const p=s.n>=0&&s.n<LIST.length?LIST[s.n]:null,first=!S.slice(0,i).some(x=>x.n>=0),o={key:p?p.key:'',title:p?p.top:s.n<0?'Good morning':'Until tomorrow',kind:p?kindName(p):'Today’s briefing',t0:s.t0,t1:s.t1,cue:'',cueDur:0,before:0,after:0};
+  if(!i)return{...o,gap:0};if(SET.bell===false||!p){o.before=p?1200:900}else{const x=first?{f:'bell.mp3',dur:2.2}:cueFor(C,p,s.n);if(!x||!C)o.before=1500;else{o.before=600;o.after=350;o.cue=CUEDIR+x.f;o.cueDur=+x.dur||3}}
+  return{...o,gap:o.before+o.after+o.cueDur*1000}})}
+const natUrl=(d,J)=>'data/audio/brief-'+d+'.mp3'+(+J.size||+J.dur?'?v='+(+J.size||+J.dur):'');
+const natOn=d=>{PL.nat=true;PL.on=true;PL.play=true;PL.gap=0;PL.d=d;PL.D=0;PL.i=0;PL.seg=[];PL.open=-1;PL.wait=true;PL.a=NATA;NAT.rung=-1;NAT.play=false;NAT.pos=0;NAT.rate=rateOf()};
+async function appListen(d){natOn(d);bar();navPaint();pp();const no=NAT.no=(NAT.no||0)+1,J=await briefOf(d);if(!PL.on||no!=NAT.no)return;const S=J&&segsOf(J);if(!S){stop();toast('There’s no recording for this one yet.');return}
+ const C=await cuesOf().catch(()=>null);if(!PL.on||no!=NAT.no)return;PL.seg=S;NAT.parts=natParts(S,C);APP.say('ear',{do:'start',audio:natUrl(d,J),rate:rateOf(),parts:NAT.parts})}
+/* where the reading is, told by the phone at every change */
+function natHeard(m){if(m.done)for(const k of m.done){const p=LIST.find(x=>x.key===k);if(p)markRead(p)}
+ if(m.err){if(PL.on){stop(1);toast('The recording needs the internet the first time.')}return}if(m.end){if(PL.on)stop(1);return}
+ if(!PL.on){if(m.again)natAgain(m);return}if(!PL.seg.length)return;
+ const was=PL.i,wait=PL.wait;NAT.pos=m.pos;NAT.at=performance.now();NAT.play=m.play;PL.play=m.play;PL.wait=false;
+ if(m.i!=was||wait){PL.i=m.i;PL.open=-1;NAT.rung=-1;const s=PL.seg[m.i];if(s)follow(s,0);bar()}
+ natTick();$$('.pb',player).forEach((b,k)=>b.classList.toggle('on',k<m.i||k==m.i&&!PL.gap));pp()}
+/* the page was opened again while the reading ran on */
+async function natAgain(m){const d=(/brief-(\d{4}-\d\d-\d\d)/.exec(m.audio)||[])[1];if(!DAY||DAY.date!=d){APP.say('ear',{do:'stop'});return}natOn(d);const J=await briefOf(d),S=J&&segsOf(J),C=await cuesOf().catch(()=>null),P=S?natParts(S,C):[];
+ if(!S||P.map(x=>x.key).join()!=m.keys.join()){stop();return}PL.seg=S;NAT.parts=P;navPaint();natHeard({...m,again:0})}
+function natTick(){const q=NAT.parts[PL.i];if(!q||PL.wait)return;const t=natPos(),g=t<q.gap?1:0;if(g!=PL.gap){PL.gap=g;player.classList.toggle('run',PL.play&&!g)}if(q.key&&NAT.rung!=PL.i&&t>=q.before){NAT.rung=PL.i;if(g)ring(PL.i)}}
+if(APP.on)APP.when('ear',natHeard);
 /* ---------- behind the door and Explore: older posts, the subjects, the whole library, quizzes, the market table, search ---------- */
 /* a run of posts that grows as it is read, in its own scroller */
 function run(e,next){const s=e._s,h=el('feed');const foot=el('more-end');s.append(h,foot);let busy=false,done=false;const obsN=new IntersectionObserver(E=>{for(const x of E){const b=x.target.querySelector('.box');if(x.isIntersecting)fill(b,x.target._o);else empty(b)}},{root:s,rootMargin:'90% 0px 120% 0px'});
@@ -1741,9 +1797,12 @@ async function sundayPaint(F){const K=weekKeeps();let P=[];if(K.length<5){const 
  f.append(endEl({top:'New posts come on Monday morning.',say:'Nothing to catch up on.',door:'Older posts'+(F.date==today()?', and today’s':'')}));home.replaceChildren(f);step();THR.lay()}
 /* ---------- settings: light mode, text size, sign-in, install, a copy of the book, a fresh install ---------- */
 const SET=Object.assign({lt:false},obj(ls.get('dr_set',{})));
-function themeSet(on){SET.lt=!!on;ls.set('dr_set',{...obj(ls.get('dr_set',{})),lt:SET.lt});const f=()=>{document.documentElement.classList.toggle('lt',SET.lt);const m=$('meta[name=theme-color]');if(m)m.content=SET.lt?'#ffffff':'#000000'};
+function themeSet(on){SET.lt=!!on;ls.set('dr_set',{...obj(ls.get('dr_set',{})),lt:SET.lt});const f=()=>{document.documentElement.classList.toggle('lt',SET.lt);const m=$('meta[name=theme-color]');if(m)m.content=SET.lt?'#ffffff':'#000000';if(APP.on)APP.bars(SET.lt)};
  /* the pictures are drawn for the page they stand on: near ones are drawn again */
- const again=()=>$$('.box').forEach(b=>{const h=b.closest('.post,.sk,.story');if(b._on&&b._o){const o=b._o;b._o=null;fill(b,o)}});const re=()=>{again();CLOTH.redo()};if(document.startViewTransition&&!RM.matches)document.startViewTransition(f).finished.then(re,re);else{f();re()}}
+ const again=()=>$$('.box').forEach(b=>{const h=b.closest('.post,.sk,.story');if(b._on&&b._o){const o=b._o;b._o=null;fill(b,o)}});const re=()=>{again();CLOTH.redo()};
+ /* in the Android app the browser's own way holds the old picture still for seconds, so the page goes through its new colour instead */
+ if(APP.on&&!RM.matches){const v=el('thv');v.style.background=SET.lt?'#fff':'#000';document.body.append(v);const a=v.animate([{opacity:0},{opacity:1}],{duration:130,easing:'ease-out',fill:'both'});a.onfinish=()=>{f();re();requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=v.animate([{opacity:1},{opacity:0}],{duration:240,easing:'ease-out',fill:'both'});b.onfinish=()=>v.remove()}))}}
+ else if(document.startViewTransition&&!RM.matches)document.startViewTransition(f).finished.then(re,re);else{f();re()}}
 const TSZ={s:'Smaller',m:'Standard',l:'Larger',x:'Largest'};const tszOf=()=>{const v=ls.get('dr_tsz','m');return TSZ[v]?v:'m'};const tszApply=()=>{document.documentElement.dataset.tsz=tszOf()};tszApply();
 const standalone=()=>['standalone','fullscreen','minimal-ui'].some(m=>matchMedia('(display-mode: '+m+')').matches)||navigator.standalone===true;
 let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e});addEventListener('appinstalled',()=>{bip=null;ls.set('dr_inst',1);tally('install');toast('Installed. Open Sutras from your apps.')});
@@ -1755,6 +1814,7 @@ async function freshInstall(){try{ls.set('dr_fresh',Date.now());if('serviceWorke
 function exportBook(){const K=keptList(),o=['# My Sutras','','## Kept',''];for(const k of K)o.push('> '+lineOf(k.s),'',(k.s.top||k.s.t||'')+(k.s.d?' ('+k.s.d+')':''),'');const N=Object.values(ST.notes).filter(n=>n&&n._note);if(N.length){o.push('## Written','');for(const n of N)o.push('- '+n._note+' ('+(n.top||n.t||'')+')')}
  const H=Object.values(ST.hl).filter(s=>isObj(s)&&Array.isArray(s._hl));if(H.length){o.push('','## Marked','');for(const s of H)for(const h of s._hl)o.push('- '+(typeof h=='string'?h:h&&(h.t||h.x)||'')+' ('+(s.t||s.top||'')+')')}
  const W=Object.entries(ST.words).filter(([,v])=>v&&v.m);if(W.length){o.push('','## Words','');for(const[w,v]of W)o.push('- '+(v.t||w)+': '+v.m)}
+ if(APP.on){APP.ask('text',{name:'my-sutras.md',text:o.join('\n')}).then(r=>{if(r.ok)toast('Your book is saved.');else if(!r.left)toast('It couldn’t be saved there.')});return}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([o.join('\n')],{type:'text/markdown'}));a.download='my-sutras.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 /* a small sample of a post stands at the top, and every choice shows on it at once */
 const RATES={s:'Slower',m:'Normal',f:'Faster'};
@@ -1766,7 +1826,8 @@ function setOpen(){const e=layer('older setv',null,{label:'Settings'}),p=LIST.fi
  ${grp('Reading',`<div class="set"><div><b>Text size</b></div><p class="tzs">${Object.entries(TSZ).map(([k,n],i)=>`<button data-tsz="${k}" class="${k==tszOf()?'on':''}" aria-pressed="${k==tszOf()}" aria-label="${n}"><span style="font-size:${[16,20,25,31][i]}px">A</span></button>`).join('')}</p></div>`)}
  ${grp('Listening',sw('bell','A bell between posts','And a few words on what comes next.',SET.bell!==false)+`<div class="set"><div><b>Voice</b></div><p class="seg">${Object.entries(RATES).map(([k,n])=>`<button data-rate="${k}" class="${k==(SET.rate||'m')?'on':''}" aria-pressed="${k==(SET.rate||'m')}">${n}</button>`).join('')}</p></div>`)}
  ${acBox()?grp('Your account',acBox()):''}
- ${grp('The app',(standalone()?'':row('inst','Install Sutras','Opens full screen, like any other app.'))+row('exp','Save a copy of your book','One text file.')+row('fresh','Fresh install','The newest version. Everything you saved stays.')+`<a class="set" href="privacy.html"><div><b>Privacy</b></div></a>`)}
+ ${noteGroup()}
+ ${grp('The app',appRow()+row('exp','Save a copy of your book','One text file.')+row('fresh','Fresh install','The newest version. Everything you saved stays.')+`<a class="set" href="privacy.html"><div><b>Privacy</b></div></a>`)}
  <p class="tip">Press and hold any post to write a note, or to see fewer like it.</p></div>`;
  {const b=$('.ssm .box',e);b._p=p;COL(b.parentNode,o);setTimeout(()=>fill(b,o),RM.matches?0:380)}
  e.append(el('bk',ic('back'),'button'));$('.bk',e).setAttribute('aria-label','Back');$('.bk',e).onclick=back;let arm=0;
@@ -1791,7 +1852,15 @@ async function acUser(){const c=acCfg();const r=await fetch(c.url+'/auth/v1/user
 async function acFresh(){if(!AC.s)return false;if(AC.s.exp>Date.now())return true;if(!AC.s.rt)return false;const c=acCfg();
  const r=await fetch(c.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:acHdr(false),body:JSON.stringify({refresh_token:AC.s.rt})});
  if(r.status==400||r.status==401){AC.s=null;acSave();AC.err='Your sign-in ended. Sign in again to keep syncing.';return false}if(!r.ok)throw new Error('refresh '+r.status);return acTake(await acJSON(r))}
-function acSignIn(){const c=acCfg();if(!c)return;location.href=c.url+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.origin+location.pathname)}
+/* in the Android app Google refuses to sign in inside the page, so it opens in a browser tab. No token travels in a link: the tab brings back a code, and
+   only this app holds the other half that makes it worth anything (PKCE). signed-in.html hands it over */
+const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+async function acSignInApp(c){const v=b64u(crypto.getRandomValues(new Uint8Array(48)));ls.set('dr_pkce',{v,t:Date.now()});const h=b64u(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
+ APP.say('tab',{u:c.url+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.origin+'/signed-in')+'&code_challenge='+h+'&code_challenge_method=s256'})}
+async function acBackApp(m){const k=obj(ls.get('dr_pkce',{})),c=acCfg(),bad=()=>toast('Sign-in didn’t finish. Try again from your book, Settings.');if(!k.v||!c)return;ls.set('dr_pkce',null);if(m.error||!m.code){if(!/cancel|denied/i.test(m.error||''))bad();return}if(Date.now()-k.t>36e5)return bad();
+ try{const r=await fetch(c.url+'/auth/v1/token?grant_type=pkce',{method:'POST',headers:{apikey:c.key,'Content-Type':'application/json'},body:JSON.stringify({auth_code:m.code,code_verifier:k.v})});if(!r.ok||!acTake(await acJSON(r)))throw 0;await acUser();AC.err='';acPaint();toast('Signed in. Your Sutras now syncs.');await acSync(true);acPaint()}catch(e){if(AC.s&&!AC.s.id){AC.s=null;acSave()}bad()}}
+if(APP.on)APP.when('signin',acBackApp);
+function acSignIn(){const c=acCfg();if(!c)return;if(APP.on){acSignInApp(c);return}location.href=c.url+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.origin+location.pathname)}
 async function acSignOut(){const c=acCfg(),s=AC.s;AC.s=null;acSave();AC.err='';try{if(c&&s)fetch(c.url+'/auth/v1/logout',{method:'POST',headers:{apikey:c.key,Authorization:'Bearer '+s.at}}).catch(()=>{})}catch(e){}}
 
 /* ---- what travels, and how two devices' copies are put together ----
@@ -1872,17 +1941,85 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ac]');if(!
  else if(k=='out'){acSignOut();acPaint();toast('Signed out. Everything stays on this device.')}
  else if(k=='del'){if(b.dataset.sure){b.textContent='Deleting';acDelete().then(ok=>{toast(ok?'The online copy is deleted. This device keeps everything.':'Couldn’t delete it just now.');if(ok)acSignOut();acPaint()}).catch(()=>{toast('Couldn’t delete it just now.');acPaint()})}
   else{b.dataset.sure='1';b.textContent='Tap again to delete it';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Delete the online copy'}},4000)}}});
+/* ---------- the Android app: Back, a tapped notification, its two notifications, a newer app. And, in a browser on Android, the way to get it ---------- */
+const ANDR=!APP.on&&/Android/.test(navigator.userAgent);
+/* when the sheet that is up goes away, however it goes */
+const sheetGone=f=>addEventListener('popstate',f,{once:true});
+if(APP.on){
+ /* true: something closed. false: Home with nothing open, and Android takes it from there */
+ let P=0,T=0;addEventListener('popstate',()=>{P=Math.max(0,P-1)});
+ window.__sutrasBack=()=>{const n=LAY.length+(sheetOn()?1:0);if(P>=n)return P>0;P++;clearTimeout(T);T=setTimeout(()=>P=0,700);history.back();return true};
+ APP.when('go',m=>appGo(m.to));
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){appSeen();upLook()}})}
+/* this day's edition is in front of the reader: no notification is needed for it */
+function appSeen(){if(!document.hidden&&DAY&&DAYF[DAY.date])APP.say('seen',{d:DAY.date})}
+/* DATE: Home, on that day's edition. DATE.KEY: that post, over Home, so Back goes to Home. Nothing is loaded again */
+async function appGo(to){const d=to.slice(0,10),key=to.slice(11),n=LAY.length+(sheetOn()?1:0);
+ if(n){SWIPED=true;const w=new Promise(r=>addEventListener('popstate',()=>setTimeout(r,30),{once:true}));history.go(-n);await Promise.race([w,new Promise(r=>setTimeout(r,700))])}
+ if(DAWN.off)DAWN.off();
+ if(!DAY||DAY.date<d){const F=norm(await Promise.race([getJ('data/latest.json?full=1&t='+Date.now(),{cache:'no-store'}),new Promise(r=>setTimeout(r,6000))]));if(F&&(!DAY||F.date>DAY.date)){PEND=null;scrollTo(0,0);await open1(F)}}
+ if(!key){scrollTo(0,0);navShow(true);return}
+ const p=await Promise.race([byId('p:'+key,d),new Promise(r=>setTimeout(r,6000))]);if(!p){toast('That story needs the internet.');return}
+ opening=-1e4;storyOpen(p)}
+/* the page stands: what was tapped is opened first, then the app takes its cover away */
+async function appReady(){APP.say('hi',{go:APP.go});appSeen();const g=APP.go;if(g)try{await appGo(g)}catch(e){}APP.go='';requestAnimationFrame(()=>requestAnimationFrame(()=>APP.say('ready')));
+ const a=obj(ls.get('dr_app',{}));ls.set('dr_app',{...a,n:(+a.n||0)+1});setTimeout(()=>{upLook();whenCalm(()=>!NT.s||NT.s.asked||!(+obj(ls.get('dr_app',{})).n>1||Object.keys(ST.read).length)?'later':UP.shown?'no':'yes',noteAsk)},g?9000:3500)}
+/* a question waits for a quiet moment on Home: never over a story, the first light or the briefing, nor under a moving finger */
+let touchAt=0;for(const t of['pointerdown','pointermove','scroll'])addEventListener(t,()=>touchAt=performance.now(),{passive:true,capture:true});
+const calm=()=>!document.hidden&&!LAY.length&&!sheetOn()&&!PL.on&&!$('.dawn')&&!APP.kb&&!$('#toast').classList.contains('on')&&performance.now()-touchAt>1400;
+function whenCalm(want,f){const t=setInterval(()=>{const w=want();if(w=='no')return clearInterval(t);if(w=='yes'&&calm()){clearInterval(t);f()}},500)}
+
+/* ---- the two notifications: one line that says why, once ---- */
+const NT={s:null};
+if(APP.on)APP.when('notes',m=>{NT.s=m;const b=$('.ntg');if(b){const t=document.createElement('template');t.innerHTML=noteRows();b.replaceChildren(t.content)}});
+function noteAsk(){let yes=false;NT.s.asked=true;sheetUp(`<h2 class="ah">Shall Sutras tell you when it’s in?</h2><p class="ap">Once in the morning, when the day’s Sutras is ready. On a day you haven’t opened it, a quick story or two.</p><div class="sr"><button data-k="n">Not now</button><button data-k="y" class="go">Yes, tell me</button></div>`,b=>{sheetGone(()=>APP.say('notes',{do:'ask',yes}));b.onclick=e=>{const k=e.target.closest('[data-k]');if(!k)return;buzz(6);yes=k.dataset.k=='y';sheetOff()}})}
+const swRow=(k,t,d,on)=>`<label class="set sw"><div><b>${t}</b><span>${d}</span></div><input type="checkbox" role="switch" data-s="${k}" ${on?'checked':''}></label>`,btnRow=(k,t,d)=>`<button class="set" data-s="${k}"><div><b>${t}</b><span>${d}</span></div></button>`;
+function noteRows(){const s=NT.s;if(!s)return '';const e=s.edition&&s.allowed&&s.editionOpen,q=s.story&&s.allowed&&s.storyOpen,shut=s.asked&&!s.allowed&&(s.edition||s.story)||s.allowed&&(s.edition&&!s.editionOpen||s.story&&!s.storyOpen);
+ return swRow('nt_edition','Today’s edition','Once, when the day’s Sutras is in.',e)+swRow('nt_story','A quick story','On a day you haven’t opened Sutras.',q)+(shut?btnRow('ntphone','Your phone is holding them back','Open the phone’s own setting.'):'')}
+const noteGroup=()=>APP.on?`<section class="sg"><h2>Notifications</h2><div class="ntg">${noteRows()}</div></section>`:'';
+/* the first row of "The app" in Settings: what it says depends on where Sutras is open */
+const appRow=()=>APP.on?btnRow('upd','Check for updates','Version '+esc(APP.version)+'.'):ANDR?btnRow('apk','Get the Android app','Full screen, and the briefing plays on with the screen off.'):standalone()?'':btnRow('inst','Install Sutras','Opens full screen, like any other app.');
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const k=b.dataset.s;if(k=='upd')upLook(1);else if(k=='apk')apkSheet();else if(k=='ntphone')APP.say('notes',{do:'phone'})});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.s;if(k&&k.startsWith('nt_'))APP.say('notes',{do:'set',k:k.slice(3),on:e.target.checked})});
+
+/* ---- a newer app. The number and the thread don't jump with the reports of the download: they follow the last one with a soft spring that takes its
+   pace from how often reports come. It is never ahead of what has arrived, never goes back, and says 100 only when the whole file is here ---- */
+const UP={j:null,at:'ready',say:'',x:0,v:0,to:0,gap:300,k:.2,seen:0,live:false,last:0,el:null,f:0,t:0,end:null,slow:false,shown:false},mbOf=j=>+j.size?(Math.max(1,Math.round(j.size/1e5))/10).toFixed(1)+' MB':'';
+const appJson=async()=>{const r=await fetch('downloads/sutras-android.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(!(+j.build>0))throw 0;return j};
+async function upLook(by){if(!APP.on)return;if(by&&UP.live){upSheet();return}if(!by&&(performance.now()-UP.last<20000&&UP.last||navigator.onLine===false))return;UP.last=performance.now();let j;try{j=await appJson()}catch(e){if(by)toast('Couldn’t look just now. Try again with the internet on.');return}
+ if(!(+j.build>APP.build)){if(by)toast('You have the newest Sutras.');return}UP.j=j;if(!UP.live)UP.at='ready';if(by){if(!sheetOn())upSheet();return}
+ const l=obj(ls.get('dr_uplater',{}));if(l.b==j.build&&Date.now()-l.t<864e5||UP.wait||UP.shown)return;UP.wait=1;whenCalm(()=>'yes',()=>{UP.wait=0;UP.shown=true;upSheet()})}
+function upSheet(){ls.set('dr_uplater',{b:UP.j.build,t:Date.now()});sheetUp('<div class="upd"></div>',b=>{UP.el=$('.upd',b);sheetGone(()=>{UP.el=null;cancelAnimationFrame(UP.f);UP.f=0});UP.el.onclick=e=>{const k=e.target.closest('[data-k]');if(!k)return;buzz(6);k.dataset.k=='go'?upGo():sheetOff()};upDraw()})}
+function upDraw(){const e=UP.el;if(!e)return;const a=UP.at,j=UP.j,run=a=='run';e.className='upd '+a;
+ const T={ready:'A new Sutras is ready',run:'Bringing it in',allow:'Let Sutras install it',open:'Tap Update on Android’s screen',bad:UP.say}[a],D={ready:j.new||'',run:'',allow:'Turn on “Allow from this source”, then come back. It carries on by itself.',open:'It goes in over this one.',bad:''}[a];
+ e.innerHTML=`<h2 class="ah">${esc(T)}</h2><p class="ap">${esc(D)}</p><p class="am"><span>Version ${esc(j.version)}${mbOf(j)?', '+mbOf(j):''}. Everything you kept, and your sign-in, stay.</span></p><div class="upt" aria-hidden="true"><i class="up0"></i><div class="upf"><i></i></div><b></b><span></span></div><p class="aw">The internet is slow just now. Sutras keeps trying.</p><div class="sr"><button data-k="later">${run?'Hide':'Later'}</button><button data-k="go" class="go"${run?' disabled':''}>${{ready:'Install',run:'Install',allow:'Carry on',open:'Open it again',bad:'Try again'}[a]}</button></div>`;upPut();if(run)upRun()}
+function upPut(){const e=UP.el;if(!e)return;const x=Math.max(0,Math.min(100,UP.x)),w=$('.upt',e).clientWidth,f=$('.upf',e);f.style.transform=`translate3d(${(x-100).toFixed(3)}%,0,0)`;f.firstChild.style.transform=`translate3d(${(100-x).toFixed(3)}%,0,0)`;$('.upt b',e).style.transform=`translate3d(${(w*x/100).toFixed(2)}px,0,0)`;const n=Math.floor(x+.001)+'%',s=$('.upt span',e);if(s.textContent!=n)s.textContent=n}
+function upStep(t){UP.f=0;if(!UP.el||UP.at!='run')return;const n=performance.now(),d=Math.min(.1,Math.max(0,(t-(UP.t||t))/1000));UP.t=t;const full=UP.to>=100,aim=full?.09:Math.max(.2,Math.min(4,UP.gap*.00055));UP.k=full?aim:UP.k+(aim-UP.k)*Math.min(1,d*3);
+ const w=1/UP.k,e=UP.x-UP.to,c=Math.min(0,UP.v+w*e),q=Math.exp(-w*d);UP.x=Math.min(UP.to,UP.to+(e+c*d)*q);UP.v=Math.max(0,(c-w*(e+c*d))*q);if(full&&UP.x>99.7)UP.x=100;if(RM.matches)UP.x=UP.to;upPut();
+ const slow=!full&&n-UP.seen>Math.max(8000,3*UP.gap);if(slow!=UP.slow){UP.slow=slow;UP.el.classList.toggle('slow',slow)}if(UP.x>=100&&UP.end){setTimeout(UP.end,90);return}UP.f=requestAnimationFrame(upStep)}
+const upRun=()=>{if(!UP.f&&UP.at=='run'&&UP.el){UP.t=0;UP.f=requestAnimationFrame(upStep)}};
+function upGo(){if(UP.live)return;UP.live=true;UP.end=null;UP.seen=performance.now();UP.gap=300;UP.k=.2;UP.slow=false;if(UP.at=='ready'||UP.at=='bad'){UP.x=UP.v=UP.to=0;UP.at='run';upDraw()}APP.say('update',{sha256:String(UP.j.sha256||''),build:+UP.j.build})}
+function upStage(a,say){cancelAnimationFrame(UP.f);UP.f=0;UP.at=a;UP.say=say||'';upDraw()}
+if(APP.on)APP.when('update',o=>{const n=performance.now();if(!UP.j)return;
+ if(o.pct!=null){if(UP.at!='run'){UP.x=UP.v=UP.to=0;UP.at='run';upDraw()}if(o.pct>UP.to){UP.gap=UP.gap*.6+Math.min(n-UP.seen,UP.gap*2.5+300)*.4;UP.to=Math.min(100,o.pct)}UP.seen=n;upRun()}
+ if(o.error){UP.live=false;upStage('bad',{download:'The download stopped. Check the internet and try again.',damaged:'The file didn’t arrive whole, so it wasn’t opened.',other:'That file isn’t a newer Sutras, so it was left alone.'}[o.error]||'That didn’t work.')}
+ if(o.allow||o.opened){UP.live=false;const end=()=>{if(UP.end!==end)return;UP.end=null;UP.x=100;upStage(o.allow?'allow':'open')};UP.end=end;if(UP.at!='run'||!UP.el||document.hidden)return end();UP.to=100;upRun();setTimeout(end,1600)}});
+
+/* ---- in a browser on Android: the app, in three steps. Add to Home screen stays as the smaller choice ---- */
+async function apkSheet(){let j;try{j=await appJson()}catch(e){if(standalone())toast('Couldn’t reach it just now.');else install();return}if(sheetOn())return;
+ sheetUp(`<h2 class="ah">Sutras for Android</h2><p class="ap">${mbOf(j)}. It opens full screen, and the briefing plays on with the screen off.</p><ol class="steps">${['Tap Download, then open the file.','If Android asks, allow this browser.','Tap Install, and open Sutras.'].map(x=>`<li>${x}</li>`).join('')}</ol>
+ <p class="am">${acIn()?'Sign in there too, and your kept posts and notes come along.':'The app starts empty. Sign in here first, then there, and your kept posts and notes come along.'}</p><div class="sr">${standalone()?'':'<button data-k="home">Add to Home screen</button>'}<a class="go" href="downloads/sutras-android.apk" download="sutras.apk">Download</a></div>`,b=>{b.onclick=e=>{if(e.target.closest('a.go')){buzz(6);toast('It’s on its way. Open it from your downloads.')}else if(e.target.closest('[data-k=home]')){buzz(6);sheetGone(()=>setTimeout(install,60));sheetOff()}}})}
 /* ---------- counts with no names (supabase/counts.sql, privacy.html): one number per day and event, nothing about the reader ---------- */
 let tlOff=false;function tally(ev){if(navigator.webdriver||FAKE||tlOff||!ACC_CFG.url)return;const td=today();if(ls.get('dr_tlyoff','')==td)return;const st=obj(ls.get('dr_tly',{})),S=st.d===td&&Array.isArray(st.s)?st.s:[],k='app|'+ev;if(S.includes(k))return;S.push(k);ls.set('dr_tly',{d:td,s:S.slice(-200)});
  fetch(ACC_CFG.url+'/rest/v1/rpc/sutras_bump',{method:'POST',headers:{apikey:ACC_CFG.key,'Content-Type':'application/json'},body:JSON.stringify({p_day:td,p_card:'app',p_ev:ev}),keepalive:true}).then(r=>{if(r.status==404){tlOff=true;ls.set('dr_tlyoff',td)}}).catch(()=>{})}
 const tallyRead=()=>{if(LIST.length&&LIST.every(p=>ST.read[p.id]))tally('all')};
 /* ---------- start: the saved copy of today at once, the network's copy behind it ---------- */
 const later=(a,b)=>!a||!b?!!a:a.date>b.date||(a.date==b.date&&(a.updated||'')>(b.updated||''));
-async function open1(F){const t=today();DAYF[F.date]=F;DAY=F;learnPosts(F.posts);
+async function open1(F){const t=today();DAYF[F.date]=F;DAY=F;if(APP.on)appSeen();learnPosts(F.posts);
  if(isSunday()&&!SENT&&!Q.has('plain')){await sundayPaint(F);return}
  /* nothing new by ten: twelve they haven't seen. Before ten, yesterday's page stays as it was */
  if(F.date<t&&hourNow()>=10&&!FAKE||Q.has('late')){const L=await dayWithout(F,t).catch(()=>null);if(L&&L.length>5){LIST=L;DAY={...F,show:t,tomorrow:''};paint();return}}
- LIST=(Q.has('all')?F.posts:dayFor(F)).filter(p=>!SENT||p.id!=SENT.id);paint()}/* ?all shows every post of the day (the checks look at all of them) */
+ LIST=(Q.has('all')?F.posts:dayFor(F)).filter(p=>!SENT||p.id!=SENT.id);paint();if(APP.on)appSeen()}/* ?all shows every post of the day (the checks look at all of them) */
 const atRest=()=>scrollY<120&&!LAY.length&&!PL.on&&!sheetOn();
 async function take(F){if(!F)return;if(later(F,DAY&&{date:DAY.date,updated:DAYF[DAY.date]?DAYF[DAY.date].updated:''})){if(!DAY||atRest())await open1(F);else{PEND=F;if(F.date!=DAY.date)toast('Today’s posts are in.','Open',()=>{const P=PEND;PEND=null;if(!P)return;popTo(0,1);history.replaceState({l:0},'');scrollTo(0,0);open1(P)})}}}
 (async()=>{history.scrollRestoration='manual';if(history.state&&history.state.l)history.replaceState({l:0},'');else history.replaceState({l:0},'');
@@ -1893,7 +2030,7 @@ async function take(F){if(!F)return;if(later(F,DAY&&{date:DAY.date,updated:DAYF[
  let F=LOCAL&&LOCAL.date==today()?LOCAL:null;if(!F){const n=await Promise.race([NET,new Promise(r=>setTimeout(()=>r(undefined),LOCAL?2500:9000))]);F=norm(n)||LOCAL||norm(await NET)}
  if(!F){const L=await reserve().catch(()=>[]);if(L.length>5){learnPosts(L);LIST=choose(L,today(),wantOf(L),{...cntOf(L),news:0});DAY={date:today(),fmt:3,posts:L,tomorrow:'',mkt:null};paint()}else paint()}
  else await open1(F);
- document.documentElement.classList.add('ready');if(document.fonts)document.fonts.ready.then(()=>THR.lay());NET.then(j=>take(norm(j))).catch(()=>{});
+ document.documentElement.classList.add('ready');if(APP.on)appReady();if(document.fonts)document.fonts.ready.then(()=>THR.lay());NET.then(j=>take(norm(j))).catch(()=>{});
  if(SENT){const a=$('.post.sent',home);if(a)setTimeout(()=>{if(scrollY<20)glide(openY(a),2600)},1500)}
  const go=Q.get('go');if(go){history.replaceState({l:0},'',location.pathname);if(go=='saved')bookOpen();else if(go=='search'){const e=exploreOpen();setTimeout(()=>$('input',e).focus(),300)}else if(go=='listen')toast('Tap to hear today.','Listen',listen)}
  /* once the first scene stands, the pictures of the whole day come in behind it, so a quick thumb never meets an empty stage */

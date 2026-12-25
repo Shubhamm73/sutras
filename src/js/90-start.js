@@ -1,10 +1,10 @@
 /* ---------- start: the saved copy of today at once, the network's copy behind it ---------- */
 const later=(a,b)=>!a||!b?!!a:a.date>b.date||(a.date==b.date&&(a.updated||'')>(b.updated||''));
-async function open1(F){const t=today();DAYF[F.date]=F;DAY=F;learnPosts(F.posts);
+async function open1(F){const t=today();DAYF[F.date]=F;DAY=F;if(APP.on)appSeen();learnPosts(F.posts);
  if(isSunday()&&!SENT&&!Q.has('plain')){await sundayPaint(F);return}
  /* nothing new by ten: twelve they haven't seen. Before ten, yesterday's page stays as it was */
  if(F.date<t&&hourNow()>=10&&!FAKE||Q.has('late')){const L=await dayWithout(F,t).catch(()=>null);if(L&&L.length>5){LIST=L;DAY={...F,show:t,tomorrow:''};paint();return}}
- LIST=(Q.has('all')?F.posts:dayFor(F)).filter(p=>!SENT||p.id!=SENT.id);paint()}/* ?all shows every post of the day (the checks look at all of them) */
+ LIST=(Q.has('all')?F.posts:dayFor(F)).filter(p=>!SENT||p.id!=SENT.id);paint();if(APP.on)appSeen()}/* ?all shows every post of the day (the checks look at all of them) */
 const atRest=()=>scrollY<120&&!LAY.length&&!PL.on&&!sheetOn();
 async function take(F){if(!F)return;if(later(F,DAY&&{date:DAY.date,updated:DAYF[DAY.date]?DAYF[DAY.date].updated:''})){if(!DAY||atRest())await open1(F);else{PEND=F;if(F.date!=DAY.date)toast('Today’s posts are in.','Open',()=>{const P=PEND;PEND=null;if(!P)return;popTo(0,1);history.replaceState({l:0},'');scrollTo(0,0);open1(P)})}}}
 (async()=>{history.scrollRestoration='manual';if(history.state&&history.state.l)history.replaceState({l:0},'');else history.replaceState({l:0},'');
@@ -15,7 +15,7 @@ async function take(F){if(!F)return;if(later(F,DAY&&{date:DAY.date,updated:DAYF[
  let F=LOCAL&&LOCAL.date==today()?LOCAL:null;if(!F){const n=await Promise.race([NET,new Promise(r=>setTimeout(()=>r(undefined),LOCAL?2500:9000))]);F=norm(n)||LOCAL||norm(await NET)}
  if(!F){const L=await reserve().catch(()=>[]);if(L.length>5){learnPosts(L);LIST=choose(L,today(),wantOf(L),{...cntOf(L),news:0});DAY={date:today(),fmt:3,posts:L,tomorrow:'',mkt:null};paint()}else paint()}
  else await open1(F);
- document.documentElement.classList.add('ready');if(document.fonts)document.fonts.ready.then(()=>THR.lay());NET.then(j=>take(norm(j))).catch(()=>{});
+ document.documentElement.classList.add('ready');if(APP.on)appReady();if(document.fonts)document.fonts.ready.then(()=>THR.lay());NET.then(j=>take(norm(j))).catch(()=>{});
  if(SENT){const a=$('.post.sent',home);if(a)setTimeout(()=>{if(scrollY<20)glide(openY(a),2600)},1500)}
  const go=Q.get('go');if(go){history.replaceState({l:0},'',location.pathname);if(go=='saved')bookOpen();else if(go=='search'){const e=exploreOpen();setTimeout(()=>$('input',e).focus(),300)}else if(go=='listen')toast('Tap to hear today.','Listen',listen)}
  /* once the first scene stands, the pictures of the whole day come in behind it, so a quick thumb never meets an empty stage */

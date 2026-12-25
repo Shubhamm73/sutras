@@ -1,5 +1,5 @@
 /* Sutras service worker: the app opens offline, and each day's news is always fetched fresh first. */
-const V='dr-v18',SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon.svg','./fonts/inter-latin.woff2','./fonts/noto-serif-latin.woff2'];
+const V='dr-v19',SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon.svg','./fonts/inter-latin.woff2','./fonts/noto-serif-latin.woff2'];
 /* a host that answers ./index.html with a redirect to ./ (Cloudflare does) gives a "redirected" copy, which a browser refuses
    to open as a page; clean() keeps the same page without that mark, so the offline copy always opens */
 const clean=res=>res&&res.redirected?res.blob().then(b=>new Response(b,{status:res.status,statusText:res.statusText,headers:res.headers})):Promise.resolve(res);
@@ -10,6 +10,8 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
  if(u.origin!==location.origin)return;
  /* the spoken briefing keeps its own offline copy (the app saves it in the sutras-audio cache) */
  if(u.pathname.includes('/data/audio/'))return;
+ /* the Android app's file, its version and its address check: always from the network, never a kept copy, or a phone would never see a newer one */
+ if(/^\/(downloads|\.well-known)\//.test(u.pathname))return;
  /* only the app's own page counts as the app: other pages on the site (the mockup, the lab) go straight to the network and are never saved as the app */
  const base=new URL(self.registration.scope).pathname,app=u.pathname===base||u.pathname===base+'index.html';
  if(r.mode==='navigate'&&!app)return;

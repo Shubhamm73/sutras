@@ -21,7 +21,7 @@
 .bd{transform-box:fill-box;transform-origin:center}
 .kn{position:relative;display:flow-root;min-height:86px;margin:18px 0 -6px}.tK{display:block;overflow:visible;position:absolute;left:0;top:0;z-index:1}
 /* where there is one column the last picture goes up with the page, so the last words and the whole cloth fit under it */
-html:not(.wide) .end .stage{position:relative}html:not(.wide) .end .words{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+html:not(.wide) .end .stage{position:relative}html:not(.wide) .end .words{padding-bottom:calc(76px + var(--sab))}
 /* the day's cloth, hung from the string of beads (24-cloth.js) */
 .cloth{position:relative;perspective:700px}.cw{position:relative;transform-origin:50% 0;opacity:0;transition:opacity .7s}.hung .cw{opacity:1}.cq,.cv{display:block;position:absolute;left:0;width:100%}.cq{top:0;height:calc(var(--ch) + 32px)}.cv{top:12px;height:var(--ch)}.cs{position:absolute;left:0;top:12px;opacity:0}.cs svg{display:block;overflow:visible;stroke:#FFE2B4;fill:none}.on .cw{will-change:transform}
 @keyframes tu{from{stroke-dashoffset:calc(1px - var(--v,0)*1px)}to{stroke-dashoffset:calc(0px - var(--v,0)*1px)}}

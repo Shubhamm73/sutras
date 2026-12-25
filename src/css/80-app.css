@@ -1,0 +1,11 @@
+/* ===== the Android app: the page runs behind the clock and the gesture line, and its words fade out before they reach the clock ===== */
+.app body::before{content:'';position:fixed;z-index:45;left:0;right:0;top:0;height:calc(var(--sat)*1.25);background:linear-gradient(var(--bg) 35%,color-mix(in srgb,var(--bg) 70%,transparent) 68%,transparent);pointer-events:none}
+.app .sbx{translate:0 calc(max(0px,var(--kb,0px) - var(--sab))*-1);transition:translate .28s cubic-bezier(.2,.8,.2,1);max-height:calc(94svh - var(--sat) - var(--kb,0px));box-shadow:0 60vh 0 var(--box)}
+.app #toast{translate:0 calc(max(0px,var(--kb,0px) - var(--nav))*-1)}.app.kbd .scr{padding-bottom:calc(var(--kb) + 30px)}
+.app body{-webkit-user-select:none;user-select:none}.app :is(.txt,.words,.line,input,textarea){-webkit-user-select:text;user-select:text}
+/* the sheets of the app, and the one that offers it */
+.ah{font:400 var(--t4)/1.3 var(--serif)}.ap{color:var(--mut);font-size:var(--t2);line-height:1.5;margin-top:8px}.am{color:var(--mut);font-size:var(--t1);line-height:1.5;margin-top:10px}.sr a.go{min-height:46px;padding:0 22px;display:flex;align-items:center;font-size:var(--t2)}.sr button:disabled{opacity:.35}
+.upd .ap:empty,.upd .aw{display:none}.upd.slow .aw{display:block;color:var(--mut);font-size:var(--t1);margin-top:8px}.upd .upt{display:none}.upd:is(.run,.allow,.open) .upt{display:block}
+.upt{position:relative;height:30px;margin:16px 52px 0 6px}.upt i,.upf{position:absolute;left:0;right:0;top:8px;height:14px}.upf{overflow:hidden}.upf i{top:0}.upt i{background:#F6D3A0;-webkit-mask:var(--yarn) 0 0/320px 14px repeat-x;mask:var(--yarn) 0 0/320px 14px repeat-x}.upt .up0{opacity:.2}.lt .upt i{background:#8A5418}
+.upt b{position:absolute;left:-6px;top:9px;width:12px;height:12px;background:#F4C98A;-webkit-mask:var(--bd0);mask:var(--bd0);-webkit-mask-size:100% 100%;mask-size:100% 100%}.lt .upt b{background:#8A5418}.upt span{position:absolute;right:-52px;top:5px;width:44px;text-align:right;font-size:var(--t2);font-variant-numeric:tabular-nums;color:var(--mut)}
+.thv{position:fixed;inset:0;z-index:95;pointer-events:none}
