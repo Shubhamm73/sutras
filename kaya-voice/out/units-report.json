@@ -13037,6 +13037,24 @@
 "fail": [
 "pace"
 ]
+},
+"s0586.2": {
+"heard": "Bend your knees as much as you like.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.83,
+"speech_sec": 4.7,
+"wpm": 102,
+"wpm_no_pauses": 112,
+"pauses": [
+0.42
+],
+"pitch": 190,
+"peak_db": -9.399999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "058-r2-move",
+"fail": []
 }
 },
 "s0587": {
@@ -13572,6 +13590,24 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "034-r1-move",
+"fail": [
+"words"
+]
+},
+"s0616.2": {
+"heard": "90 -90 switches.",
+"match": 0.333,
+"misses": 4,
+"sec": 2.72,
+"speech_sec": 2.5,
+"wpm": 72,
+"wpm_no_pauses": 72,
+"pauses": [],
+"pitch": 190,
+"peak_db": -7.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "058-r2-move",
 "fail": [
 "words"
 ]
@@ -14997,6 +15033,24 @@
 "fail": [
 "pace"
 ]
+},
+"s0692.2": {
+"heard": "The other leg stays long on the mat.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.95,
+"speech_sec": 4.34,
+"wpm": 111,
+"wpm_no_pauses": 132,
+"pauses": [
+0.7
+],
+"pitch": 176,
+"peak_db": -9.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "058-r2-move",
+"fail": []
 }
 },
 "s0693": {
@@ -15936,6 +15990,24 @@
 "fail": [
 "words"
 ]
+},
+"s0741.2": {
+"heard": "Warrior II.",
+"match": 0.5,
+"misses": 2,
+"sec": 2.04,
+"speech_sec": 1.06,
+"wpm": 113,
+"wpm_no_pauses": 113,
+"pauses": [],
+"pitch": 211,
+"peak_db": -7.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "058-r2-move",
+"fail": [
+"words"
+]
 }
 },
 "s0742": {
@@ -15976,6 +16048,25 @@
 "fail": [
 "words"
 ]
+},
+"s0743.2": {
+"heard": "Back leg straight.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.2,
+"speech_sec": 2.68,
+"wpm": 67,
+"wpm_no_pauses": 88,
+"pauses": [
+0.3,
+0.34
+],
+"pitch": 207,
+"peak_db": -7.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "058-r2-move",
+"fail": []
 }
 },
 "s0744": {
@@ -16598,6 +16689,22 @@
 "fail": [
 "words"
 ]
+},
+"s0775.2": {
+"heard": "Then back down.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.34,
+"speech_sec": 2.0,
+"wpm": 90,
+"wpm_no_pauses": 90,
+"pauses": [],
+"pitch": 189,
+"peak_db": -13.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "058-r2-move",
+"fail": []
 }
 },
 "s0776": {
