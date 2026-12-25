@@ -20971,5 +20971,240 @@
 "chunk": "054-r1-name",
 "fail": []
 }
+},
+"r2-bike-1": {
+"r2-bike-1.1": {
+"heard": "If you feel like it, there's still time for an easy ride today.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.19,
+"speech_sec": 4.98,
+"wpm": 169,
+"wpm_no_pauses": 189,
+"pauses": [
+0.54
+],
+"pitch": 190,
+"peak_db": -3.9000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "064-r1-reminder",
+"fail": []
+}
+},
+"r2-bike-3": {
+"r2-bike-3.1": {
+"heard": "The bike is there whenever you're ready. Easy and slow is perfect.",
+"match": 1.0,
+"misses": 0,
+"sec": 8.28,
+"speech_sec": 6.48,
+"wpm": 120,
+"wpm_no_pauses": 134,
+"pauses": [
+0.68
+],
+"pitch": 183,
+"peak_db": -3.5999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "064-r1-reminder",
+"fail": []
+}
+},
+"r2-water-1": {
+"r2-water-1.1": {
+"heard": "A few sips of water might feel nice about now.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.46,
+"speech_sec": 2.96,
+"wpm": 203,
+"wpm_no_pauses": 203,
+"pauses": [],
+"pitch": 198,
+"peak_db": -4.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "064-r1-reminder",
+"fail": [
+"pace"
+]
+}
+},
+"r2-water-2": {
+"r2-water-2.1": {
+"heard": "This could be a good moment for a glass of water.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.17,
+"speech_sec": 3.42,
+"wpm": 193,
+"wpm_no_pauses": 254,
+"pauses": [
+0.82
+],
+"pitch": 172,
+"peak_db": -2.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "064-r1-reminder",
+"fail": [
+"pace"
+]
+}
+},
+"r2-walk-1": {
+"r2-walk-1.1": {
+"heard": "How about two or three easy minutes on your feet?",
+"match": 1.0,
+"misses": 0,
+"sec": 5.29,
+"speech_sec": 4.02,
+"wpm": 149,
+"wpm_no_pauses": 149,
+"pauses": [],
+"pitch": 184,
+"peak_db": -3.5999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "064-r1-reminder",
+"fail": []
+}
+},
+"r2-walk-2": {
+"r2-walk-2.1": {
+"heard": "Whenever you reach a pause, a two -minute stroll could be lovely.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.69,
+"speech_sec": 4.26,
+"wpm": 169,
+"wpm_no_pauses": 186,
+"pauses": [
+0.38
+],
+"pitch": 188,
+"peak_db": -2.0999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "064-r1-reminder",
+"fail": []
+}
+},
+"r2-stretch-1": {
+"r2-stretch-1.1": {
+"heard": "A slow, easy stretch might feel good about now.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.06,
+"speech_sec": 3.74,
+"wpm": 144,
+"wpm_no_pauses": 144,
+"pauses": [],
+"pitch": 190,
+"peak_db": -3.0999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "064-r1-reminder",
+"fail": []
+}
+},
+"r2-stretch-3": {
+"r2-stretch-3.1": {
+"heard": "Whenever you like, a little stretch, slow and easy.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.52,
+"speech_sec": 4.92,
+"wpm": 110,
+"wpm_no_pauses": 132,
+"pauses": [
+0.32,
+0.52
+],
+"pitch": 182,
+"peak_db": -4.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "064-r1-reminder",
+"fail": []
+}
+},
+"r2-stand-1": {
+"r2-stand-1.1": {
+"heard": "A minute on your feet whenever it suits you.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.96,
+"speech_sec": 2.66,
+"wpm": 203,
+"wpm_no_pauses": 203,
+"pauses": [],
+"pitch": 182,
+"peak_db": -3.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "064-r1-reminder",
+"fail": [
+"pace"
+]
+}
+},
+"r2-stand-2": {
+"r2-stand-2.1": {
+"heard": "How about a short pause away from the chair?",
+"match": 1.0,
+"misses": 0,
+"sec": 3.93,
+"speech_sec": 3.14,
+"wpm": 172,
+"wpm_no_pauses": 172,
+"pauses": [],
+"pitch": 174,
+"peak_db": -4.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "064-r1-reminder",
+"fail": []
+}
+},
+"r2-stand-3": {
+"r2-stand-3.1": {
+"heard": "A small standing break whenever you're ready.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.61,
+"speech_sec": 2.84,
+"wpm": 169,
+"wpm_no_pauses": 192,
+"pauses": [
+0.34
+],
+"pitch": 171,
+"peak_db": -4.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "064-r1-reminder",
+"fail": []
+}
+},
+"r2-breathe-1": {
+"r2-breathe-1.1": {
+"heard": "A slow breath or two whenever you like.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.71,
+"speech_sec": 2.94,
+"wpm": 163,
+"wpm_no_pauses": 163,
+"pauses": [],
+"pitch": 182,
+"peak_db": -3.0999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "064-r1-reminder",
+"fail": []
+}
 }
 }

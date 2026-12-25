@@ -1,7 +1,7 @@
 {
- "spent_usd": 0.92053,
- "calls": 141,
- "audio_tokens": 101599,
+ "spent_usd": 0.9341,
+ "calls": 142,
+ "audio_tokens": 103096,
  "done": {
   "s2-Sulafat-A-med1.1": 0.00033,
   "s2-Sulafat-A-med1.2": 0.00044,
@@ -77,7 +77,8 @@
   "060-r2-name": 0.00879,
   "061-r3-calm": 0.00809,
   "062-r3-move": 0.00333,
-  "063-r3-name": 0.00553
+  "063-r3-name": 0.00553,
+  "064-r1-reminder": 0.01357
  },
  "lost": {
   "usd": 0.04855,
@@ -5176,12 +5177,69 @@
    "takes": 1,
    "ok": true,
    "best": "e-band-neck-lateral-flexion.1"
+  },
+  "r2-bike-1": {
+   "takes": 1,
+   "ok": true,
+   "best": "r2-bike-1.1"
+  },
+  "r2-bike-3": {
+   "takes": 1,
+   "ok": true,
+   "best": "r2-bike-3.1"
+  },
+  "r2-water-1": {
+   "takes": 1,
+   "ok": false
+  },
+  "r2-water-2": {
+   "takes": 1,
+   "ok": false
+  },
+  "r2-walk-1": {
+   "takes": 1,
+   "ok": true,
+   "best": "r2-walk-1.1"
+  },
+  "r2-walk-2": {
+   "takes": 1,
+   "ok": true,
+   "best": "r2-walk-2.1"
+  },
+  "r2-stretch-1": {
+   "takes": 1,
+   "ok": true,
+   "best": "r2-stretch-1.1"
+  },
+  "r2-stretch-3": {
+   "takes": 1,
+   "ok": true,
+   "best": "r2-stretch-3.1"
+  },
+  "r2-stand-1": {
+   "takes": 1,
+   "ok": false
+  },
+  "r2-stand-2": {
+   "takes": 1,
+   "ok": true,
+   "best": "r2-stand-2.1"
+  },
+  "r2-stand-3": {
+   "takes": 1,
+   "ok": true,
+   "best": "r2-stand-3.1"
+  },
+  "r2-breathe-1": {
+   "takes": 1,
+   "ok": true,
+   "best": "r2-breathe-1.1"
   }
  },
  "day_calls": {
-  "2026-12-25": 63
+  "2026-12-25": 64
  },
- "seq": 63,
+ "seq": 64,
  "probe": {
   "pitch": 172.5,
   "wpm": 188.0,
