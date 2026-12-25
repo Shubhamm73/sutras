@@ -5853,5 +5853,413 @@
 "chunk": "015-r1-calm",
 "fail": []
 }
+},
+"s0243": {
+"s0243.1": {
+"heard": "You don't need to name it.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.0,
+"speech_sec": 1.96,
+"wpm": 214,
+"wpm_no_pauses": 214,
+"pauses": [],
+"pitch": 171,
+"peak_db": -9.899999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "016-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0244": {
+"s0244.1": {
+"heard": "Let it arrive.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.72,
+"speech_sec": 2.62,
+"wpm": 69,
+"wpm_no_pauses": 69,
+"pauses": [],
+"pitch": 185,
+"peak_db": -8.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "016-r1-calm",
+"fail": []
+}
+},
+"s0245": {
+"s0245.1": {
+"heard": "Now, come closer.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.91,
+"speech_sec": 2.66,
+"wpm": 68,
+"wpm_no_pauses": 68,
+"pauses": [],
+"pitch": 167,
+"peak_db": -5.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "016-r1-calm",
+"fail": []
+}
+},
+"s0246": {
+"s0246.1": {
+"heard": "Listen to this room.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.02,
+"speech_sec": 2.78,
+"wpm": 86,
+"wpm_no_pauses": 86,
+"pauses": [],
+"pitch": 180,
+"peak_db": -4.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "016-r1-calm",
+"fail": []
+}
+},
+"s0247": {
+"s0247.1": {
+"heard": "Each sound comes and is gone,",
+"match": 1.0,
+"misses": 0,
+"sec": 4.16,
+"speech_sec": 3.84,
+"wpm": 94,
+"wpm_no_pauses": 94,
+"pauses": [],
+"pitch": 178,
+"peak_db": -3.0999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "016-r1-calm",
+"fail": []
+}
+},
+"s0248": {
+"s0248.1": {
+"heard": "like rings on water.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.51,
+"speech_sec": 2.42,
+"wpm": 99,
+"wpm_no_pauses": 99,
+"pauses": [],
+"pitch": 167,
+"peak_db": -7.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "016-r1-calm",
+"fail": []
+}
+},
+"s0249": {
+"s0249.1": {
+"heard": "If a sound bothers you, let it be there.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.0,
+"speech_sec": 4.52,
+"wpm": 119,
+"wpm_no_pauses": 159,
+"pauses": [
+0.5,
+0.62
+],
+"pitch": 174,
+"peak_db": -1.899999976158142,
+"clicks": 0,
+"cut_off": false,
+"chunk": "016-r1-calm",
+"fail": []
+}
+},
+"s0250": {
+"s0250.1": {
+"heard": "It will pass.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.88,
+"speech_sec": 1.84,
+"wpm": 98,
+"wpm_no_pauses": 98,
+"pauses": [],
+"pitch": 227,
+"peak_db": -9.100000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "016-r1-calm",
+"fail": [
+"pitch"
+]
+}
+},
+"s0251": {
+"s0251.1": {
+"heard": "Come closer still.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.52,
+"speech_sec": 2.4,
+"wpm": 75,
+"wpm_no_pauses": 75,
+"pauses": [],
+"pitch": 188,
+"peak_db": -4.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "016-r1-calm",
+"fail": []
+}
+},
+"s0252": {
+"s0252.1": {
+"heard": "Your own breath.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.09,
+"speech_sec": 3.0,
+"wpm": 60,
+"wpm_no_pauses": 60,
+"pauses": [],
+"pitch": 170,
+"peak_db": -8.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "016-r1-calm",
+"fail": []
+}
+},
+"s0253": {
+"s0253.1": {
+"heard": "Your own quiet.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.16,
+"speech_sec": 2.02,
+"wpm": 89,
+"wpm_no_pauses": 89,
+"pauses": [],
+"pitch": 174,
+"peak_db": -6.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "016-r1-calm",
+"fail": []
+}
+},
+"s0254": {
+"s0254.1": {
+"heard": "Under the sounds, there is silence.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.17,
+"speech_sec": 5.08,
+"wpm": 71,
+"wpm_no_pauses": 71,
+"pauses": [],
+"pitch": 170,
+"peak_db": -4.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "016-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0255": {
+"s0255.1": {
+"heard": "Rest in that silence.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.53,
+"speech_sec": 2.26,
+"wpm": 106,
+"wpm_no_pauses": 106,
+"pauses": [],
+"pitch": 183,
+"peak_db": -5.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "016-r1-calm",
+"fail": []
+}
+},
+"s0256": {
+"s0256.1": {
+"heard": "It always returns.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.22,
+"speech_sec": 2.04,
+"wpm": 88,
+"wpm_no_pauses": 105,
+"pauses": [
+0.32
+],
+"pitch": 161,
+"peak_db": -4.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "016-r1-calm",
+"fail": [
+"pitch"
+]
+}
+},
+"s0257": {
+"s0257.1": {
+"heard": "When your mind starts talking, hear it as one more sound.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.84,
+"speech_sec": 5.7,
+"wpm": 116,
+"wpm_no_pauses": 116,
+"pauses": [],
+"pitch": 174,
+"peak_db": -5.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "016-r1-calm",
+"fail": []
+}
+},
+"s0258": {
+"s0258.1": {
+"heard": "Near and far, all at once.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.18,
+"speech_sec": 4.58,
+"wpm": 79,
+"wpm_no_pauses": 95,
+"pauses": [
+0.32,
+0.48
+],
+"pitch": 166,
+"peak_db": -3.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "016-r1-calm",
+"fail": []
+}
+},
+"s0259": {
+"s0259.1": {
+"heard": "Listen with your whole body.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.2,
+"speech_sec": 2.36,
+"wpm": 127,
+"wpm_no_pauses": 158,
+"pauses": [
+0.46
+],
+"pitch": 180,
+"peak_db": -2.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "016-r1-calm",
+"fail": []
+}
+},
+"s0260": {
+"s0260.1": {
+"heard": "Breathe in and grow tall.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.76,
+"speech_sec": 2.24,
+"wpm": 134,
+"wpm_no_pauses": 160,
+"pauses": [
+0.36
+],
+"pitch": 170,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "016-r1-calm",
+"fail": []
+}
+},
+"s0261": {
+"s0261.1": {
+"heard": "Breathe out and settle.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.19,
+"speech_sec": 2.7,
+"wpm": 89,
+"wpm_no_pauses": 145,
+"pauses": [
+0.4,
+0.32,
+0.32
+],
+"pitch": 154,
+"peak_db": -1.899999976158142,
+"clicks": 0,
+"cut_off": false,
+"chunk": "016-r1-calm",
+"fail": [
+"pitch"
+]
+}
+},
+"s0262": {
+"s0262.1": {
+"heard": "Picture a mountain,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.52,
+"speech_sec": 3.08,
+"wpm": 58,
+"wpm_no_pauses": 58,
+"pauses": [],
+"pitch": 159,
+"peak_db": -2.0999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "016-r1-calm",
+"fail": [
+"pitch"
+]
+}
+},
+"s0263": {
+"s0263.1": {
+"heard": "its wide base.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.88,
+"speech_sec": 1.26,
+"wpm": 143,
+"wpm_no_pauses": 143,
+"pauses": [],
+"pitch": 152,
+"peak_db": -5.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "016-r1-calm",
+"fail": [
+"pitch"
+]
+}
 }
 }
