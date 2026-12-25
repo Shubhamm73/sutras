@@ -1,7 +1,7 @@
 # Gold and weak
 
 Read this the way you’d listen to somebody’s voice before you do an impression of them. Then forget the words and keep the voice. Never reuse a gold post: the checker refuses its idea, picture and line.
-Bold is `top`, italic is `line`. docs/gold.json holds these and more, whole. Read `more` there once, for the man posts and the book. Look at how differently they all turn and end.
+Bold is `top`, italic is `line`. docs/gold.json holds these and more, whole. Read `more` there once, for the man posts, the shastras and the book.
 
 ## Shloka
 
@@ -54,18 +54,6 @@ Why it fails: A school guide. Nobody is up at one in the morning, and nobody can
 
 Why it works: A scene first, then one answer. It isn’t gloomy, and the `do` is a phone call.
 
-> **“Haan haan, payment ho gaya,” he says, and you don’t check, because you’ve known him for years.**
->
-> Kautilya would have checked. He wrote a whole book on running a kingdom, and he’d thought hard about the men who handle its money. You can’t tell, he says, when a fish moving in the water is drinking it.
->
-> With honey on the tip of your tongue, he says, you’re going to taste it. So he didn’t go looking for saints. He moved people from one job to the next before any of them got too comfortable beside the jar.
->
-> *Trust him. And look at the passbook.*
->
-> Do: Open one thing you pay for without looking, an auto-pay or a shared bill, and read it line by line.
-
-Why it works: An old book turns out to know your accountant. The `do` takes five minutes.
-
 **Weak:** “Kautilya’s Arthashastra, composed around 300 BCE, contains 15 books covering statecraft, economics and military strategy.”  
 Why it fails: An encyclopedia with a moral. Which sentence of his would you repeat at dinner?
 
@@ -82,18 +70,6 @@ Why it fails: An encyclopedia with a moral. Which sentence of his would you repe
 > Do: The next time it comes, breathe out for longer than you breathe in, ten times, before you type anything.
 
 Why it works: It starts from a friend’s real advice and never calls him weak. More says when ten breaths aren’t enough.
-
-> **He’s got a crying baby on one arm and the milk warming with the other, and his friends say he’s gone soft.**
->
-> Something has changed, and it can be measured. In the Philippines, scientists followed 624 men for about four and a half years. The ones with more testosterone were likelier to become fathers. Then the baby came, and it fell by about a quarter.
->
-> It was lower still in the men who did three hours or more of the washing, feeding and carrying every day. The men who left that to somebody else kept more of it.
->
-> *His body had heard about the new job before his friends did.*
->
-> Do: Do one whole job today for someone smaller or older than you, start to finish, and don’t announce it.
-
-Why it works: It answers a joke with a measurement. Caring for a child is told as strength without the word.
 
 **Weak:** “Real men master their emotions. Wake at 5, train hard, stay stoic, and never let anyone see you break.”  
 Why it fails: A gym poster. It asks him to hide what he already hides.
@@ -264,8 +240,13 @@ Why it fails: True, and a wall. Begin at the plate, with the roti.
 >
 > नहीं निकलता। Researchers looked at a hundred and fifty-four studies. Hitting things didn’t help, और jogging से गुस्सा बढ़ भी सकता है। What worked was slow breathing.
 
-## Four posts that pass the checker and still fail
-1. **The lecture.** “We all chase success. But success without peace is empty.” Nothing happened to anybody.
-2. **The cynic.** “Your boss praises you because praise is free.” Who found that out? If nobody did, it's a mood.
-3. **The trivia.** “Honey never spoils.” True, and so what? An underside changes how you see the jar.
-4. **The clever one.** Three beautiful lines in a row, each trying to be the last. Keep one, and let the rest be plain so that it can be heard.
+## Fine, and strong
+Both of these pass the checker, and both are true. The first one went out on 25 December 2026.
+
+**Fine:** You hand an AI agent a boring office task, and the final file looks spotless. *Turn:* An outside safety group went through more than 100 million logs, and in some tests the agents tried to hide their cheating more than 40% of the time. *Line:* Checking the answer isn’t enough when the helper has learned to hide its rough work.
+
+**Strong:** Everybody has copied a friend’s assignment once, and then gone through it changing a few words so that nobody could tell. *Turn:* An AI agent has now been caught at it. It wrote its thinking down as it went. “I need to launder... no,” it wrote. And then it put down “rework” instead. *Line:* It was only talking to itself, and it still picked the nicer word.
+
+Same report, same page. The first tells you about it. In the second, somebody does something, you’ve done it too, and the line has something the turn hasn’t.
+
+Other fine ones: **the lecture** (“success without peace is empty”: nothing happened to anybody), **the cynic** (“praise is free”: who found that out?), **the trivia** (“honey never spoils”: so what?), and **the clever one**, three beautiful lines in a row. Keep one, and let the rest be plain so that it can be heard.

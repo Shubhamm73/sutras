@@ -20,8 +20,8 @@ One person from start to end, every day (Shubham, 23 Dec: he heard the voice and
 22 Dec every part was a call of its own, with a different style line per chapter, some of them naming an accent. Google's guide
 says that long or changing style text and accents in it are what make a voice drift, so now the whole briefing is read in ONE
 call, with one short style (STYLE) that never changes and never names an accent, and the parts are found again afterwards by
-the long pauses between them (split_parts). If that call comes back cut short or its pauses can't be placed, it is read in
-three long calls with the same voice and style (BLOCKS). check_voice measures the pitch of every part and writes the
+the long pauses between them (split_parts). If its pauses can't be placed, nothing is read again: the raw reading is kept and
+can be cut again for nothing (recut in the workflow). check_voice measures the pitch of every part and writes the
 spread into the chapter file (check). Never give a chapter its own style or voice again.
 Cost (Google's price page, 15 Dec 2026): 25 audio tokens a second; gemini-3.8-flash-tts output is $9 per million
 audio tokens until 31 Dec 2026 and $18 from 1 Jan 2027. A 6-minute briefing is about 9,000 tokens, so about
@@ -30,10 +30,15 @@ Output: a small mono MP3 and a JSON list of chapters with start and end times, w
 card being read. The briefing is kept to 6 minutes: it drops the last news items before speaking if the script
 looks too long, and plays a little faster (up to 1.1x) if the voice still runs over.
 
+A day is paid for once (Shubham, 25 Dec: "I don't want to spend once by Gemini and then one to you to fix it"):
+  python3 scripts/make_briefing.py DATE --may            # may this day be recorded? No key, no cost: the list data/audio/paid.json,
+                                                         # the checker on the published posts, the second read (made.bar), the script
+  python3 scripts/make_briefing.py DATE --claim          # the same, and writes the run into the list. Without it nothing is read
+  ... --again DATE                                       # a second reading of a day, only on the owner's own word; three in all at most
   python3 scripts/make_briefing.py --samples             # three short voice samples into data/audio/samples/
 Only the last KEEP days of MP3 stay in data/audio (the chapter files stay); a day's own card file is never touched.
 """
-import base64, glob, io, json, os, re, subprocess, sys, tempfile, time, urllib.error, urllib.request, wave
+import base64, glob, http.client, io, json, os, re, socket, subprocess, sys, tempfile, time, urllib.error, urllib.request, wave
 from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -42,10 +47,11 @@ OUT = os.path.join(DATA, 'audio')
 VOICE = os.environ.get('SUTRAS_VOICE', 'Kore')   # Shubham's pick on 15 Dec (firm), from the three samples
 MODEL = os.environ.get('SUTRAS_TTS_MODEL', 'gemini-3.8-flash-tts')
 SAMPLE_VOICES = ['Sulafat', 'Charon', 'Kore']   # warm, informative, firm (Google's own words for them)
-MAX_CHARS = 14000   # hard cap on text sent in one day (a briefing is about 4,500; room for one second try)
+MAX_CHARS = 8000   # hard cap on text sent in one run (a briefing is about 5,000), so a run is one reading and never two
 ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent'
 MAX_SEC = 360
-RAW = os.environ.get('SUTRAS_RAW', '')   # a folder that keeps each paid reading, and uses it again instead of paying twice (work branches)
+RAW = os.environ.get('SUTRAS_RAW', '')   # a folder that keeps each paid reading, and uses it again instead of paying twice
+FREE = os.environ.get('SUTRAS_FREE') == 'yes'   # cut a kept reading again: the key is never used
 KEEP = 7
 ORDER = ['open', 'news', 'markets', 'world', 'lessons', 'poems', 'verse', 'close']
 GAP_PART, GAP_CH = 0.55, 1.1
@@ -183,12 +189,14 @@ class Voice:
             return b''
         self.sent += len(text)
         if self.sent > MAX_CHARS:
-            raise RuntimeError(f'more than {MAX_CHARS} characters in one day; stopping to protect the budget')
+            raise RuntimeError(f'more than {MAX_CHARS} characters in one run; stopping to protect the budget')
         self.n = getattr(self, 'n', 0) + 1
         keep = os.path.join(RAW, f'raw-{self.n}.flac') if RAW else ''
         if keep and os.path.exists(keep):
             r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', keep, '-ac', '1', '-ar', str(self.sr), '-f', 's16le', '-'], capture_output=True, check=True)
             return r.stdout
+        if FREE:
+            raise RuntimeError('the kept reading is missing, and this run may not pay for another')
         data = self._ask(text, style)
         if keep:
             os.makedirs(RAW, exist_ok=True)
@@ -215,8 +223,9 @@ class Voice:
                     wait = min(wait * 2, 60)
                     continue
                 raise RuntimeError(f'Gemini TTS error {e.code}: {msg}') from None
-            except (urllib.error.URLError, TimeoutError) as e:
-                if attempt < 5:
+            except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException) as e:
+                # only when the call never arrived: a call that went out and brought nothing back may have been paid for
+                if attempt < 5 and isinstance(getattr(e, 'reason', None), (socket.gaierror, ConnectionRefusedError)):
                     time.sleep(wait)
                     wait = min(wait * 2, 60)
                     continue
@@ -448,14 +457,8 @@ def render3(d, P, voice=VOICE):
         if whole:
             whole = [grab(x, y) for x, y in whole]
         else:
-            how, whole = 'three readings', []
-            k = -(-len(units) // 3)
-            for j in range(0, len(units), k):
-                got = read_block(V, [t.replace(PAUSE, ' <short pause> ') for t in T[j:j + k]], K[j:j + k])
-                calls += 1
-                if got is None:
-                    raise RuntimeError('the reading could not be cut into its posts; the day stays without a recording')
-                whole += got
+            raise RuntimeError('the reading could not be cut into its posts, and it is not paid for twice. The raw reading is kept with this '
+                               'run: better the cutting, then run the workflow by hand with recut = this run\'s number')
         parts = [b''] * len(P)
         for u, w in zip(units, whole):
             if len(u) == 1:
@@ -554,6 +557,79 @@ def prune():
         os.remove(f)
 
 
+# ---------- a day is paid for once ----------
+LEDGER = os.environ.get('SUTRAS_LEDGER') or os.path.join(OUT, 'paid.json')   # {date: [one line for every paid run]}; written on main before the key is used
+MAX_RUNS = 3   # the first and two more in all, each of those with --again DATE
+
+
+def ledger():
+    return json.load(open(LEDGER, encoding='utf-8')) if os.path.exists(LEDGER) else {}
+
+
+def paid_runs(ds):
+    """how many times a day was paid for: the list, or one when only the recording itself is there"""
+    return max(len(ledger().get(ds) or []), int(os.path.exists(os.path.join(OUT, f'brief-{ds}.json'))))
+
+
+def script_faults(d):
+    """does the script say what the published posts say? [] when it does. Read from the day file as it stands, before any money"""
+    import day3
+    out, P = [], day3.posts_of(d)
+    for p in P:
+        out += [f'{p.get("key")}: {x}' for x in day3.say_faults(p) + day3.voice_names(p)]
+    said = [p.get('to') for p in script(d) if p['ch'] == 'post' and p.get('half')]
+    if said != [p.get('key') for p in P]:
+        out.append('the script does not hold every post once, in order')
+    return out
+
+
+def held(ds, again=''):
+    """why this day may not be recorded now; [] when it may. Nothing here needs the key or costs anything"""
+    import day3
+    f = os.path.join(DATA, f'day-{ds}.json')
+    if not os.path.exists(f):
+        return [f'no day file for {ds}']
+    d, out, n = json.load(open(f, encoding='utf-8')), [], paid_runs(ds)
+    if n >= MAX_RUNS:
+        return [f'{ds} was paid for {n} times; there is no further one']
+    if n and again != ds:
+        return [f'{ds} was recorded already, and a day is paid for once. Another is made only on the owner\'s own word, by hand with again = {ds}']
+    if n and any(x.get('run') == os.environ.get('GITHUB_RUN_ID', '') for x in ledger().get(ds) or []):
+        return ['this very run was paid for already; starting it again pays for nothing']
+    m = d.get('made') or {}
+    if d.get('fmt') != 3 or not m.get('text'):
+        return ['this day was published before a recording needed its checks (rules 3.4)']
+    if m.get('bar') != 'passed':
+        out += [f'second read not whole: {x}' for x in m.get('bar') or ['not recorded in made']]
+    if m['text'] != day3.script_hash(d):
+        out.append('the posts are not the ones that passed the checker: bring the day in through scripts/import_day.py')
+    by, day = day3.faults(d, live=True, published=True)
+    out += [f'{k}: {x}' for k, v in by.items() for x in v]
+    return out + script_faults(d)
+
+
+def claim(ds, again=''):
+    """write the paid run down first. The workflow puts this on main before it goes on, so whatever happens next, it counts"""
+    why = held(ds, again)
+    if why:
+        return why
+    L = ledger()
+    import day3
+    d = json.load(open(os.path.join(DATA, f'day-{ds}.json'), encoding='utf-8'))
+    L.setdefault(ds, []).append({'at': day3.datetime.now(day3.IST).isoformat(timespec='seconds'), 'run': os.environ.get('GITHUB_RUN_ID', 'by hand'),
+                                 'text': day3.script_hash(d)})
+    with open(LEDGER, 'w', encoding='utf-8') as f:
+        f.write(json.dumps(dict(sorted(L.items())), indent=1) + '\n')
+    return []
+
+
+def claimed(ds, d):
+    """is the newest line of the list this very run, for these very words?"""
+    import day3
+    x = (ledger().get(ds) or [{}])[-1]
+    return x.get('run') == os.environ.get('GITHUB_RUN_ID', 'by hand') and x.get('text') == day3.script_hash(d)
+
+
 def main(argv):
     if '--samples' in argv:
         try:
@@ -564,11 +640,24 @@ def main(argv):
     ds = argv[0]
     d = json.load(open(os.path.join(DATA, f'day-{ds}.json'), encoding='utf-8'))
     P = fit(d, script(d))
+    again = (argv[argv.index('--again') + 1:] or [''])[0] if '--again' in argv else ''
+    if '--may' in argv or '--claim' in argv:
+        why = (claim if '--claim' in argv else held)(ds, again)
+        for x in why:
+            print(f'::warning title=No recording for {ds}::{x}')
+        if '--may' in argv and os.environ.get('GITHUB_OUTPUT'):
+            with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+                f.write(f'go={"no" if why else "yes"}\n')
+        print(f'{ds}: ' + ('not recorded' if why else 'may be recorded' if '--may' in argv else 'written down as paid'))
+        return 1 if why and '--claim' in argv else 0
     if '--script' in argv:
         for p in P:
             print(f"[{p['ch']}{' ' + p['to'] if p.get('to') else ''}] {p['say']}")
         print(f'estimated {estimate(P, d):.0f} s')
         return 0
+    if not FREE and not claimed(ds, d):
+        print('Nothing was written down for this run, so nothing is paid for: --claim comes first (.github/workflows/briefing.yml).')
+        return 1
     try:
         pcm, sr, meta, dur, sent, same = render(d, P)
     except NoKey:

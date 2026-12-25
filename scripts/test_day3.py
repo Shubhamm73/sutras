@@ -188,5 +188,82 @@ for k in range(80):
         lost.append(k)
 D.faults, D.day_faults = was, clean
 ok(not lost, f'{len(lost)} of 80 mornings refused because of what was left out')
+# 8. fine is not enough: the weakest posts of the day are written again, and the writer's own record of it is checked
+fresh = [{**p, 'key': 'new-' + p['key']} for p in pick]
+rows = lambda x: [[p['key'], f'a thing about {p["key"]} that nobody had told me', f'one more thing in {p["key"]} after the turn'] for p in x]
+base = {'date': '2026-12-26', 'posts': fresh, 'cut': [['a dull post', 'nobody was in it']] * 3, 'read': rows(fresh),
+        'raised': [[p['key'], f'The old last line of number {i} said the turn over again.', f'number {i} only said it twice'] for i, p in enumerate(fresh[:5])]}
+ok(D.bar_faults(base) == [], f'an honest second read fails: {D.bar_faults(base)[:2]}')
+for why, ch in (('0 of 5 count', {'raised': []}), ('4 of 5 count', {'raised': base['raised'][:4]}), ('nearly the same', {'raised': [[p['key'], p['line'].replace('.', ','), f'number {i} was too plain'] for i, p in enumerate(fresh[:5])]}),
+                ('says nothing', {'raised': [[k, a, 'weak'] for k, a, _ in base['raised']]}), ('read is', {'read': rows(fresh)[1:]}), ('read is', {'read': [[k, a, next(p['line'] for p in fresh if p['key'] == k)] for k, a, _ in rows(fresh)]}),
+                ('cut is missing', {'cut': []}), ('from the reserve', {'posts': pick})):
+    ok(any(why in x for x in D.bar_faults({**base, **ch})), f'step 7 skipped and nobody said so: {why}')
+ok(not any('raised' in x or 'read is' in x for x in D.day_faults({'date': '2026-12-26', 'posts': pick}, live=True)), 'a hard second read holds back a morning')
+# 9. a day is paid for once. No key, no network: only the gate in front of them
+import make_briefing as M
+said = copy.deepcopy(next(p for p in G if p['key'] == 'sachin-no-cover-drive'))
+ok(D.voice_names(said) == [], f'a true name is refused: {D.voice_names(said)}')
+said['say'] = ['सब लोग Sachin को देखने आए थे।', 'उस दिन Kapil Dev ने कमाल किया।']
+ok(any('Kapil' in x for x in D.voice_names(said)), 'the voice says a name the post does not have')
+tmp = tempfile.mkdtemp()
+keep = (M.DATA, M.OUT, M.LEDGER, I.DATA, D.faults, M.script_faults)
+M.DATA, M.OUT, M.LEDGER, I.DATA = tmp, tmp + '/audio', tmp + '/audio/paid.json', tmp
+os.makedirs(M.OUT)
+D.faults = lambda *a, **b: ({}, [])
+M.script_faults = lambda d: []
+ds, one = '2026-12-26', {'fmt': 3, 'date': '2026-12-26', 'hello': 'सुप्रभात।', 'bye': 'बस इतना ही।', 'posts': pick}
+def put(**m):
+    json.dump({**one, 'made': {'bar': 'passed', 'text': D.script_hash(one), **m}}, open(f'{tmp}/day-{ds}.json', 'w'))
+def run(n):
+    os.environ['GITHUB_RUN_ID'] = str(n)
+def held(why, again=''):
+    x = M.held(ds, again)
+    ok(any(why in y for y in x) if why else x == [], f'the gate says {x or "yes"}, expected {why or "yes"}')
+was_run = os.environ.get('GITHUB_RUN_ID')
+run(1)
+held('no day file')
+put(bar=['raised is missing']); held('second read not whole')
+put(text='another'); held('not the ones that passed')
+json.dump({**one, 'made': {'rules': '3.3'}}, open(f'{tmp}/day-{ds}.json', 'w')); held('before a recording needed its checks')
+put()
+D.faults = lambda *a, **b: ({'x': ['a proof is missing']}, []); held('a proof is missing'); D.faults = lambda *a, **b: ({}, [])
+M.script_faults = lambda d: ['the voice says “Kapil”']; held('Kapil'); M.script_faults = lambda d: []
+held('')
+quiet = contextlib.redirect_stdout(io.StringIO())
+real, paid = M.render, []
+M.render = lambda *a, **b: paid.append(1) or (_ for _ in ()).throw(RuntimeError('no money in a test'))
+def record():
+    with contextlib.redirect_stdout(io.StringIO()):
+        try:
+            return M.main([ds])
+        except RuntimeError:
+            return 0
+record(); ok(not paid, 'a run that nobody wrote down reaches the voice')
+ok(M.claim(ds) == [] and M.paid_runs(ds) == 1, 'the first run is not written down')
+record(); ok(len(paid) == 1, 'a run that is written down does not record')
+ok(M.claim(ds) != [], 'the same run pays twice')
+held('recorded already')                      # the same run, started again
+run(2); held('recorded already'); held('recorded already', '2026-12-25'); record()
+ok(len(paid) == 1, 'a second run reaches the voice without the word')
+held('', ds); ok(M.claim(ds, ds) == [], 'the word does not open it'); held('this very run', ds)
+run(3); ok(M.claim(ds, ds) == [], 'a third is refused'); run(4); held('no further one', ds)
+os.remove(M.LEDGER); json.dump({}, open(f'{M.OUT}/brief-{ds}.json', 'w')); held('recorded already')   # the list is lost, the recording is there
+# a correction keeps the recording, without the parts whose words changed
+P = M.script(one)
+parts = [{'ch': 'hello', 'say': P[0]['say']}] + [{'ch': 'post', 'to': p['key'], 'say': ' '.join(M.plain(x) for x in p['say'])} for p in pick] + [{'ch': 'bye', 'say': 'बस इतना ही।'}]
+json.dump({'parts': parts}, open(f'{M.OUT}/brief-{ds}.json', 'w'))
+new = copy.deepcopy(one)
+new['posts'][2]['say'][1] += ' और एक बात।'
+with contextlib.redirect_stdout(io.StringIO()):
+    I.keep_recording(one, ds); a = len(json.load(open(f'{M.OUT}/brief-{ds}.json'))['parts'])
+    I.keep_recording(new, ds); b = [p.get('to') for p in json.load(open(f'{M.OUT}/brief-{ds}.json'))['parts']]
+ok(a == len(parts) and len(b) == a - 1 and pick[2]['key'] not in b, 'a correction loses the recording, or keeps a part that no longer fits')
+M.render = real
+M.DATA, M.OUT, M.LEDGER, I.DATA, D.faults, M.script_faults = keep
+os.environ.pop('GITHUB_RUN_ID') if was_run is None else os.environ.update(GITHUB_RUN_ID=was_run)
+y = open(os.path.join(C.ROOT, '.github', 'workflows', 'briefing.yml'), encoding='utf-8').read()
+ok('push:' not in y.split('permissions:')[0], 'a push can start the recording')
+ok(y.index('--claim') < y.index('GEMINI_API_KEY: ${{ secrets') and y.count('GEMINI_API_KEY: ${{ secrets') == 2, 'the key is in reach before the run is written down')
+print('second read and recording: the gate holds')
 print('ALL GOOD' if not bad else f'{bad} WRONG')
 sys.exit(1 if bad else 0)

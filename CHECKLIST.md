@@ -8,7 +8,10 @@ Nothing goes live that misses this: every tap, swipe, screen and transition, inc
 - [x] All 20 posts read against the rules and their sources. Strong. Corrected: a line copied whole from its source page, two of Rumi's lines in a later wording than 1926, "failure" for "death" in Gita 3.35, SpaceX's state, a cell's "wall", a bamboo flute, and four claims a little too strong.
 - [x] Rules 3.3 from it: your words and never the page's (checked), the small words are facts too, no shop's blog as proof, no picture twice in a day (checked), one of the two poets is lesser known every day (checked), `do` is one act, India first.
 - [x] The Mine story of 23 Dec: the year 1995 drawn as a bar is gone, and its big figure now says what it counts.
-- [ ] His word: remake the 25 Dec recording? Four of its lines were corrected in the file (among them a mended line of Shakespeare and a missing "in some tests"). It costs about 9 cents.
+- [x] His word, 12:04 PM: remake the 25 Dec recording, "just be 1 or 2 times", once every post is final.
+- [x] The 8 fine and 2 weak posts made strong (his ask, 12:03 PM): six written again, four changed for another (Issa, the steel dabba, the train at the outer, the next lane).
+- [x] "From tomorrow it should not happen again": rules 3.4. Three tests tell strong from fine, and the five weakest posts of every day are written again or swapped from the reserve. The checker sees that it was done and that the lines changed; whether a post is strong stays the writer's judgement.
+- [x] "I don't want to spend once by Gemini and then one to you to fix it": a day is paid for once. The list of paid runs, the checks in front of the key and the kept raw reading are described at the top of .github/workflows/briefing.yml, and scripts/test_day3.py proves the gate (9).
 
 ## 25 Dec 2026: the app (his asks of 24 Dec, 10:48 PM, to 25 Dec, 12:03 PM IST)
 - [x] Home flickered on his phone and was jerky on laptop and tablet. A picture's whole turn was tied to about 150 dots of scroll, so a quick swipe ran it in 50 ms, and Chrome's address bar moved it again. Now a turn takes two thirds of a second at least, and the bar moves nothing.

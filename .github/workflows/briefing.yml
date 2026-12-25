@@ -1,29 +1,35 @@
-# Makes the day's spoken briefing for listen mode, after the day's feed is published.
-# It reads the day's "listen" script aloud with Gemini text-to-speech and commits data/audio/brief-DATE.mp3
-# and its chapter file. The key comes only from the repository secret GEMINI_API_KEY; it is never printed.
-# No key, or any failure: the day stays published and the app just shows no briefing card that day.
-# Voice samples: made once (data/audio/samples/) whenever the key is there and they are missing.
-# Started by hand on a work branch (claude/...), it reads that branch's day and commits only there, with the raw reading kept in
-# data/audio/_raw/ so the cutting can be tried again without paying twice (delete that folder before the branch goes to main).
-# A push that changes this file or the script makes only the samples, unless its commit message has [make briefing].
+# Records the day's spoken briefing after the day is published: data/audio/brief-DATE.mp3 and its list of parts.
+# It costs the owner money (Gemini text-to-speech, the repository secret GEMINI_API_KEY, never printed), so a day is paid for once:
+#   1. By itself it starts only when "Import today's feed" has put a day live. No push starts it.
+#   2. "May this day be recorded?" uses no key: the day is not in data/audio/paid.json, the published posts pass the checker and are
+#      the very ones that passed at import, the writer's second read was whole (made.bar), and the script says what the posts say.
+#   3. The run is written into paid.json on main before the key is used. If that can't be pushed, nothing is recorded.
+#   4. One reading, one call. If it can't be cut into its posts it is kept with this run (artifact "raw-reading") and not paid for
+#      again: start this by hand with recut = that run's number, which never uses the key.
+# A second reading of a day: by hand with `again` = the same date, only on the owner's own word, three in all at most.
+# Started by hand on a claude/ branch it reads that branch's day and commits the sound there; the list on main still counts it.
+# No recording for any reason: the day is live all the same, and the app shows no briefing for it.
 name: Make the spoken briefing
 
 on:
   workflow_run:
     workflows: ["Import today's feed"]
     types: [completed]
-  push:
-    branches: [main]
-    paths:
-      - 'scripts/make_briefing.py'
-      - '.github/workflows/briefing.yml'
   workflow_dispatch:
     inputs:
       date:
-        description: 'Day to (re)make (YYYY-MM-DD). Empty means the newest published day.'
+        description: 'Day to record (YYYY-MM-DD). Empty means the newest published day.'
         required: false
+      again:
+        description: 'PAID. The same date once more, to record a day that has a recording. Only on the owner''s word.'
+        required: false
+        default: ''
+      recut:
+        description: 'The number of a run whose raw reading is kept: cut it again, for nothing.'
+        required: false
+        default: ''
       cues:
-        description: 'yes: make the missing clips of the bell and words between posts (scripts/make_cues.py), and no briefing'
+        description: 'PAID. yes: make the missing clips of the bell and words between posts (scripts/make_cues.py), and no briefing'
         required: false
         default: ''
 
@@ -41,9 +47,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       BR: ${{ github.event_name == 'workflow_dispatch' && github.ref_name || 'main' }}
-      SUTRAS_RAW: ${{ github.event_name == 'workflow_dispatch' && github.ref_name != 'main' && 'data/audio/_raw' || '' }}
+      AGAIN: ${{ github.event.inputs.again }}
+      RECUT: ${{ github.event.inputs.recut }}
+      SUTRAS_RAW: /tmp/raw
+      SUTRAS_LEDGER: /tmp/main/data/audio/paid.json
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -52,59 +61,92 @@ jobs:
       - name: Pick the day
         id: day
         env:
-          MSG: ${{ github.event.head_commit.message }}
+          WANT: ${{ github.event.inputs.date }}
         run: |
-          if [ -z "$GEMINI_API_KEY" ]; then echo "::notice::No GEMINI_API_KEY secret, so no spoken briefing."; echo "go=no" >> "$GITHUB_OUTPUT"; echo "samples=no" >> "$GITHUB_OUTPUT"; exit 0; fi
-          echo "The GEMINI_API_KEY secret is set (${#GEMINI_API_KEY} characters)."
-          [ -f data/audio/samples/voice-Sulafat.mp3 ] && [ -f data/audio/samples/voice-Charon.mp3 ] && [ -f data/audio/samples/voice-Kore.mp3 ] && echo "samples=no" >> "$GITHUB_OUTPUT" || echo "samples=yes" >> "$GITHUB_OUTPUT"
-          D="${{ github.event.inputs.date }}"
+          D="$WANT"
           [ -z "$D" ] && D=$(python3 -c "import json;print(json.load(open('data/latest.json'))['date'])")
+          [[ "$D" =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}$ ]] || { echo "::error::$D is not a date"; exit 1; }
           echo "date=$D" >> "$GITHUB_OUTPUT"
-          if [ "${{ github.event.inputs.cues }}" = yes ]; then echo "cues=yes" >> "$GITHUB_OUTPUT"; echo "go=no" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event_name }}" = push ] && [[ "$MSG" != *"[make briefing]"* ]]; then echo "Push: samples only."; echo "go=no" >> "$GITHUB_OUTPUT"
-          elif [ ! -f "data/day-$D.json" ]; then echo "No day file for $D."; echo "go=no" >> "$GITHUB_OUTPUT"
-          elif [ -f "data/audio/brief-$D.mp3" ] && [ "${{ github.event_name }}" = workflow_run ]; then echo "Briefing for $D already made."; echo "go=no" >> "$GITHUB_OUTPUT"
-          else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+          git config --global user.name "daily-reels-bot"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch -q origin main && git worktree add -q --detach /tmp/main FETCH_HEAD   # the list of paid runs lives on main, whatever the branch
+
+      - name: May this day be recorded?
+        id: may
+        if: github.event.inputs.cues != 'yes'
+        env:
+          D: ${{ steps.day.outputs.date }}
+          HAS_KEY: ${{ secrets.GEMINI_API_KEY != '' && 'yes' || 'no' }}
+        run: |
+          if [ -n "$RECUT" ]; then echo "Cutting run $RECUT again, for nothing."; echo "go=recut" >> "$GITHUB_OUTPUT"
+          elif [ "$HAS_KEY" = no ]; then echo "::notice::No GEMINI_API_KEY secret, so no spoken briefing."; echo "go=no" >> "$GITHUB_OUTPUT"
+          else python3 scripts/make_briefing.py "$D" --may --again "$AGAIN"; fi
 
       - name: Set up the encoder
-        if: steps.day.outputs.go == 'yes' || steps.day.outputs.samples == 'yes' || steps.day.outputs.cues == 'yes'
+        if: steps.may.outputs.go == 'yes' || steps.may.outputs.go == 'recut' || github.event.inputs.cues == 'yes'
         run: |
           command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
           ffmpeg -hide_banner -version | head -1
           python3 -c "import numpy" 2>/dev/null || python3 -m pip install -q --break-system-packages numpy   # finds the parts in one long reading
 
-      - name: Make voice samples
-        if: steps.day.outputs.samples == 'yes'
-        continue-on-error: true
-        run: python3 scripts/make_briefing.py --samples
+      - name: Write the paid run down, on main, first
+        if: steps.may.outputs.go == 'yes'
+        env:
+          D: ${{ steps.day.outputs.date }}
+        run: |
+          for i in 1 2 3; do
+            git -C /tmp/main fetch -q origin main && git -C /tmp/main reset -q --hard FETCH_HEAD
+            python3 scripts/make_briefing.py "$D" --claim --again "$AGAIN" || exit 1
+            git -C /tmp/main add data/audio/paid.json && git -C /tmp/main commit -q -m "Recording of $D: one paid run written down"
+            git -C /tmp/main push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          echo "::error::The paid run could not be written down, so nothing was recorded."; exit 1
 
       - name: The bell and the words between posts
-        if: steps.day.outputs.cues == 'yes'
+        if: github.event.inputs.cues == 'yes'
         continue-on-error: true
-        run: |
-          [ -n "$SUTRAS_RAW" ] && export SUTRAS_RAW="$SUTRAS_RAW/cues"
-          python3 scripts/make_cues.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SUTRAS_RAW: /tmp/raw/cues
+        run: python3 scripts/make_cues.py
 
       - name: Read the day aloud
-        if: steps.day.outputs.go == 'yes'
+        if: steps.may.outputs.go == 'yes'
         continue-on-error: true
         env:
           D: ${{ steps.day.outputs.date }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python3 scripts/make_briefing.py "$D"
 
-      - name: Commit and push
-        if: steps.day.outputs.go == 'yes' || steps.day.outputs.samples == 'yes' || steps.day.outputs.cues == 'yes'
+      - name: Cut a kept reading again
+        if: steps.may.outputs.go == 'recut'
         env:
           D: ${{ steps.day.outputs.date }}
-          GH_TOKEN: ${{ github.token }}
+          SUTRAS_FREE: 'yes'
         run: |
-          git config user.name "daily-reels-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          gh run download "$RECUT" -n raw-reading -D /tmp/raw
+          python3 scripts/make_briefing.py "$D"
+
+      - name: Keep the raw reading
+        if: always() && steps.may.outputs.go == 'yes'
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw-reading
+          path: /tmp/raw/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Commit and push
+        if: steps.may.outputs.go == 'yes' || steps.may.outputs.go == 'recut' || github.event.inputs.cues == 'yes'
+        env:
+          D: ${{ steps.day.outputs.date }}
+        run: |
           git add -A data/audio/
           if git diff --cached --name-only | grep -qv '^data/audio/'; then echo "::error::Refusing to commit anything outside data/audio/."; exit 1; fi
           git diff --cached --quiet && { echo "Nothing new."; exit 0; }
-          git commit -m "Spoken briefing for $D"
+          git commit -q -m "Spoken briefing for $D"
           git push origin "HEAD:$BR" || { git pull --rebase origin "$BR" && git push origin "HEAD:$BR"; }
           [ "$BR" = main ] || exit 0
-          # a push made by this workflow starts no other workflow by itself: put the briefing on the live site (DATA-SPEC 3.24)
+          # a push made by this workflow starts no other workflow by itself: put the briefing on the live site
           gh workflow run deploy.yml --ref main

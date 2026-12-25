@@ -2351,7 +2351,8 @@ def check(path, raw=None):
         return D
     if d.get('fmt') == 3:
         import day3
-        return day3.check(D, published=isinstance(d.get('made'), dict))
+        # only a day the import wrote into data/ is a published one; a handed-in file can't call itself that
+        return day3.check(D, published=isinstance(d.get('made'), dict) and os.path.dirname(os.path.abspath(path)) == os.path.abspath(DATA))
     if d.get('fmt') == 2 and str(d.get('date', '')) >= FMT3_FROM:
         D.bad('file', f'from {FMT3_FROM} a day is written in format 3: 20 short posts (DAILY-EDITION.md, docs/FORMAT.md)')
         return D
@@ -3481,6 +3482,7 @@ PHOTO_FROM = '2026-12-20'
 PH_U = re.compile(r'^https://((upload|thumb)\.wikimedia\.org/wikipedia/commons/thumb/[0-9a-f]/[0-9a-f]{2}/[^/?#]+/(lossy-page1-)?(\d+)px-[^/?#]+|'
                   r'images\.unsplash\.com/photo-[\w-]+\?[^#]*\bw=(\d+)[^#]*|images\.pexels\.com/photos/\d+/[^?#]+\?[^#]*\bw=(\d+)[^#]*|'
                   r'images-assets\.nasa\.gov/image/[\w.-]+/[\w.-]+~(medium|small)\.jpg)$')
+PH_WHOLE = re.compile(r'^https://upload\.wikimedia\.org/wikipedia/commons/[0-9a-f]/[0-9a-f]{2}/[^/?#]+\.(?:jpe?g|png|webp)$', re.I)   # a file that is itself small has no bigger thumb
 PH_PG = re.compile(r'^https://(commons\.wikimedia\.org/wiki/File:[^?#]+|unsplash\.com/photos/[\w-]+|www\.pexels\.com/photo/[\w-]+/?|'
                    r'images\.nasa\.gov/details/[\w.-]+)$')
 PH_LIC = {'CC0', 'Public domain', 'CC BY 2.0', 'CC BY 2.5', 'CC BY 3.0', 'CC BY 4.0', 'CC BY-SA 2.0', 'CC BY-SA 2.5',
@@ -3492,7 +3494,8 @@ PH_TP = {'phys', 'chem', 'envs', 'mnat', 'anim', 'grit'}
 def _ph_id(u):
     """one id per photo, whatever size or query a later day asks for"""
     u = str(u or '')
-    m = re.search(r'/commons/thumb/[0-9a-f]/[0-9a-f]{2}/([^/?#]+)/', u) or re.search(r'commons\.wikimedia\.org/wiki/File:([^?#]+)', u)
+    m = re.search(r'/commons/thumb/[0-9a-f]/[0-9a-f]{2}/([^/?#]+)/', u) or re.search(r'commons\.wikimedia\.org/wiki/File:([^?#]+)', u) \
+        or re.search(r'wikimedia\.org/wikipedia/commons/[0-9a-f]/[0-9a-f]{2}/([^/?#]+)$', u)
     if m:
         return 'commons:' + urllib.parse.unquote(m.group(1)).replace(' ', '_').lower()
     m = re.search(r'images\.unsplash\.com/(photo-[\w-]+)', u) or re.search(r'unsplash\.com/photos/(?:[\w-]*-)?([\w]+)$', u)
@@ -3511,7 +3514,11 @@ def photo_problems(ph):
     out = []
     u, pg = str(ph.get('u', '')), str(ph.get('pg', ''))
     m = PH_U.match(u)
-    if not m:
+    if not m and PH_WHOLE.match(u):
+        if not (isinstance(ph.get('w'), int) and ph['w'] <= 1280):
+            out.append('ph.u is a whole file on Commons; take its 960px thumb, or say its real width in w when the file itself is 1280 or less')
+        m = True
+    elif not m:
         out.append('ph.u is the photo file itself on Wikimedia Commons (a /thumb/ size), Unsplash, Pexels or NASA images; never a news site\'s photo')
     else:
         px = next((g for g in (m.group(4), m.group(5), m.group(6)) if g), None)
@@ -4970,6 +4977,9 @@ def main(argv):
     if argv[0] == '--brief':
         import day3
         return day3.brief(argv[1] if len(argv) > 1 else None)
+    if argv[0] == '--shelf':
+        import day3
+        return day3.print_shelf(argv[1] if len(argv) > 1 else None)
     if argv[0] == '--writers':
         return list_writers(argv[1] if len(argv) > 1 else None)
     if argv[0] == '--ideas':

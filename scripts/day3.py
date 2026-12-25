@@ -11,13 +11,13 @@ that still fails and publishes the rest, as long as MIN_LIVE posts are left (imp
 a morning.
 Standard library only.
 """
-import glob, html, json, os, re, sys
+import difflib, glob, hashlib, html, json, os, re, sys
 from datetime import date, datetime, timedelta, timezone
 
 import check_day as C
 import voice as V
 
-RULES = '3.3'               # goes up with every change to the writing rules or this file; written into the day as `made`
+RULES = '3.4'               # goes up with every change to the writing rules or this file; written into the day as `made`
 SUBS = ('shloka', 'shastra', 'man', 'shayari', 'poem', 'book', 'saying', 'people', 'ai', 'sport', 'power', 'news', 'world')
 OLD_SUBS = {'thinkers': 'book', 'science': 'world', 'cricket': 'sport'}   # 24 December 2026 only
 SHOWN = {**{s: 1 for s in SUBS}, 'world': 3}      # the first 15: the day for someone new
@@ -32,11 +32,12 @@ CORNERS = ('physics', 'chemistry', 'biology', 'body', 'animals', 'plants', 'ocea
 MOODS = ('light', 'warm', 'calm', 'tense', 'grim')
 FIELDS = {'key', 'sub', 'side', 'idea', 'mood', 'top', 'turn', 'line', 'more', 'say', 's', 'proof', 'ph', 'scene', 'after', 'new',
           'kept', 'verse', 'who', 'work', 'at', 'do', 'corner', 'shelf'}
-DAY_FIELDS = {'fmt', 'date', 'updated', 'posts', 'tomorrow', 'hello', 'bye', 'mkt', 'made', 'cut', 'read'}
+DAY_FIELDS = {'fmt', 'date', 'updated', 'posts', 'tomorrow', 'hello', 'bye', 'mkt', 'made', 'cut', 'read', 'raised'}
 N_POSTS, MIN_LIVE = (18, 20), 14
 SAY_POST, SAY_POEM = 50, 62   # spoken words: a shloka, a shayari or a poem has more, because its verse is read out whole
 OPENED = {}                  # what the last look at the sources could open: {'ok': n, 'of': n}
 FLIPS, YOU_OPEN, SAME_OPEN, ASK_OPEN, NO_TURNS, STUDIES = 3, 6, 3, 2, 7, 7
+CUT, RAISED, FROM_SHELF = 3, 5, 5   # step 7: thrown away, written again or swapped, and at most this many from the reserve
 FIRST_TOP = 95                 # characters: the first screen of a small phone holds this, the picture and the first words of the turn
 SAY_DAY = (560, 950)        # spoken words in the whole day: about 4 to 6 minutes and what a morning's recording costs today
 KEY = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
@@ -371,6 +372,26 @@ def _has_line(line, tx):
     return sum(x in b for x in a) >= .8 * len(a)
 
 
+SAME_NAME = {'america': 'us', 'american': 'us', 'britain': 'uk', 'england': 'english'}
+NUMBER = set('one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty '
+             'seventy eighty ninety hundred thousand lakh crore million half since later even now today yesterday tomorrow ok'.split())
+
+
+def voice_names(p):
+    """a name the voice says is a name the post has: the spoken words are written apart, and the posts change after them"""
+    text = V.norm(' '.join(t for _, t in C.walk_strings({k: v for k, v in p.items() if k not in ('say', 's', 'proof', 'ph', 'scene')}))).lower()
+    out = []
+    for t in p.get('say') or []:
+        for w in dict.fromkeys(re.findall(r"\b[A-Z][A-Za-z\u00C0-\u024F-]+", re.sub(r"[’'](?:s|re|ve|ll|d|m)\b", '', V.norm(t)))):
+            x = w.lower()
+            if x in V.SMALL or x in V.LINK or x in NUMBER or x in text or re.search(rf"\b{SAME_NAME.get(x, x)}\b", text):
+                continue
+            if re.search(rf"(?:^|[.?!।:“]\s*){w}\b", V.norm(t)) and not re.search(rf"[^.?!।:“\s]\s+{w}\b", V.norm(t)):
+                continue   # it only begins a sentence
+            out.append(f'the voice says “{w}”, and the post never does: the spoken words are from an older version, or the post left it out')
+    return out
+
+
 def science_faults(p):
     """how sure we may sound"""
     out, t = [], text_of(p)
@@ -533,6 +554,50 @@ def mkt_faults(m, date, now=None):
     return out
 
 
+def _pairs(x, n):
+    return [[V.norm(y).strip() for y in r] for r in x if isinstance(r, list) and len(r) == n and all(isinstance(y, str) for y in r)] if isinstance(x, list) else []
+
+
+def bar_faults(d):
+    """the writer's own record of step 7: what was cut, what each post gives, and the weakest posts that were written again.
+    This sees that the work was done and that the lines really changed. Whether a post is strong is the writer's judgement."""
+    out, P = [], {p.get('key'): p for p in posts_of(d)}
+    if len([x for x in _pairs(d.get('cut'), 2) if all(len(y) > 5 for y in x)]) < CUT:
+        out.append(f'cut is missing: write at least {CUT} posts more than you need, throw the weakest away, and list them as [["what it was", "why it was weaker"], ...]')
+    rd = _pairs(d.get('read'), 3)
+    face = {k: {V.norm(p.get(f)).strip().lower() for f in ('top', 'line', 'idea')} for k, p in P.items()}
+    good = {k for k, a, b in rd if len(a.split()) >= 4 and len(b.split()) >= 4 and not {a.lower(), b.lower()} & face.get(k, set())}
+    miss = set(P) - good
+    if miss or len({a.lower() for _, a, _ in rd}) < len(rd) or len({b.lower() for _, _, b in rd}) < len(rd):
+        out.append('read is your second read (DAILY-EDITION.md, step 7): [["key", "what a well-read friend would not have known", "what the line gives that the turn has not said"], ...] '
+                   'for every post, no two alike, not the post’s own words again' + (f'. Missing: {", ".join(sorted(map(str, miss)))[:300]}' if miss else ''))
+    ra, shelfkeys = _pairs(d.get('raised'), 3), {e['k'] for e in shelf() if e.get('d') == 'the reserve'}
+    done, same, thin = set(), [], []
+    for k, was, why in ra:
+        if k not in P:
+            continue
+        a, b = ([w.lower() for w in V.words(x)] for x in (was, P[k].get('line')))
+        if len(a) < 3 or difflib.SequenceMatcher(None, a, b).ratio() >= .6:
+            same.append(k)
+        elif len(why.split()) < 4:
+            thin.append(k)
+        else:
+            done.add(k)
+    if len(done) < RAISED or len({w.lower() for _, _, w in ra}) < len(ra):
+        out.append(f'raised is your weakest {RAISED} posts, written again or swapped (DAILY-EDITION.md, step 7): [["key", "the line it had before", "why that was only fine"], ...], '
+                   f'each reason its own. {len(done)} of {RAISED} count' + (f'; the line is still nearly the same: {", ".join(same)}' if same else '') + (f'; the reason says nothing: {", ".join(thin)}' if thin else ''))
+    took = [k for k in P if k in shelfkeys]
+    if len(took) > FROM_SHELF:
+        out.append(f'{len(took)} posts come from the reserve; {FROM_SHELF} at most, so it is still there on a morning that needs it: {", ".join(took)}')
+    return out
+
+
+def script_hash(d):
+    """the words the voice will read, as one short mark: made.text, and scripts/make_briefing.py compares it before it pays"""
+    w = [d.get('hello'), d.get('bye')] + [[p.get('key'), p.get('top'), p.get('turn'), p.get('line'), p.get('say')] for p in posts_of(d)]
+    return hashlib.sha256(json.dumps(w, ensure_ascii=False).encode()).hexdigest()[:16]
+
+
 def day_faults(d, live=False):
     """faults of the day as a whole; live=True is the publishing run, after bad posts were left out"""
     out, P = [], posts_of(d)
@@ -566,16 +631,7 @@ def day_faults(d, live=False):
         late = [c for c in cs if c in CORNERS and c not in wait[:len(cs) + 2]]
         if late:
             out.append(f'{", ".join(late)} had a turn not long ago; these corners have waited longest: {", ".join(wait[:len(cs) + 2])}')
-        c = d.get('cut')
-        if not (isinstance(c, list) and len(c) >= 3 and all(isinstance(x, list) and len(x) == 2 and all(isinstance(y, str) and len(y) > 5 for y in x) for x in c)):
-            out.append('cut is missing: write at least 3 posts more than you need, throw the weakest away, and list them as [["what it was", "why it was weaker"], ...]')
-        rd = d.get('read')
-        rd = [[V.norm(y).strip() for y in x] for x in rd if isinstance(x, list) and len(x) == 3 and all(isinstance(y, str) for y in x)] if isinstance(rd, list) else []
-        lines = {V.norm(p.get(f)).strip().lower() for p in P for f in ('top', 'line', 'idea')}
-        miss = {p.get('key') for p in P} - {k for k, a, b in rd if len(a.split()) >= 4 and len(b.split()) >= 2 and a.lower() not in lines}
-        if miss or len({a.lower() for _, a, _ in rd}) < len(rd):
-            out.append('read is your second read (DAILY-EDITION.md, step 7): [["key", "what you didn’t know a minute ago", "who you’d send it to"], ...] for every post, no two alike, '
-                       'not the post’s own line again' + (f'. Missing: {", ".join(sorted(map(str, miss)))[:300]}' if miss else ''))
+        out += bar_faults(d)
     if not live and P and len(str(P[0].get('top') or '')) > FIRST_TOP:
         out.append(f'the first post’s top is {len(P[0]["top"])} characters; {FIRST_TOP} at most, so a small phone shows the picture and the turn beginning. Shorten it or open with another')
     out += order_faults(P)
@@ -833,6 +889,9 @@ def check(D, published=False):
                 D.bad(str(p.get('key')), x)
         return D
     by, day = faults(D.d, live=published, published=published)
+    for p in posts_of(D.d) if not published else []:
+        if voice_names(p):
+            by.setdefault(str(p.get('key')), []).extend(voice_names(p))
     if published:
         day = [x for x in day if x not in order_faults(posts_of(D.d))]
     for k, f in by.items():
@@ -906,6 +965,16 @@ def brief(day=None):
         print('\nTOPS of the last 3 days, so today sounds different:')
         for x, t in tops:
             print(f'  {x} {t}')
+    return 0
+
+
+def print_shelf(kind=None):
+    """the reserve posts no day has used yet, for a swap in step 7: python3 scripts/check_day.py --shelf poem"""
+    used = {e['k'] for e in past(str(datetime.now(IST).date() + timedelta(days=1)))} | {e['k'] for e in shelf() if e['d'] == 'the gold posts'}
+    P = json.load(open(os.path.join(C.ROOT, 'lib', 'reserve.json'), encoding='utf-8'))['posts']
+    for p in P:
+        if p['key'] not in used and (not kind or kind in (p['sub'], p.get('corner'))):
+            print(f'{p["sub"]}{" / " + p["corner"] if p.get("corner") else ""}  {p["key"]}\n   {p["top"]}\n   => {p["line"]}')
     return 0
 
 
