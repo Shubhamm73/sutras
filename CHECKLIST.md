@@ -18,6 +18,7 @@ Nothing goes live that misses this: every tap, swipe, screen and transition, inc
 - [x] The thread broke at each swipe on laptop and tablet. It is one line now, down the gutter beside the words, with a loop thrown round the thing in each picture.
 - [x] The book still flickered on his phone. A turning page there is now one drawing instead of a dozen layers, and the fold keeps an even pace with the finger.
 - [x] Seen on the way: the flame looked like a drop of water; the thread's loops slid under the picture between posts.
+- [x] Whoever had opened the day before its posts were made better now gets the new ones, and a phone never plays an old recording against new times.
 - [ ] First light, made again, and an animation for Send: in a private preview for him first. Not live before his yes.
 - [ ] Seen by him: Home and the book on the S23, the thread on the MacBook.
 
