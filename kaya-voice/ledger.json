@@ -1,7 +1,7 @@
 {
- "spent_usd": 0.15416,
- "calls": 84,
- "audio_tokens": 17014,
+ "spent_usd": 0.17184,
+ "calls": 85,
+ "audio_tokens": 18966,
  "done": {
   "s2-Sulafat-A-med1.1": 0.00033,
   "s2-Sulafat-A-med1.2": 0.00044,
@@ -20,7 +20,8 @@
   "003-r1-reminder": 0.01564,
   "004-r1-reminder": 0.01293,
   "005-r1-reminder": 0.01449,
-  "006-r1-reminder": 0.00899
+  "006-r1-reminder": 0.00899,
+  "007-r1-calm": 0.01768
  },
  "lost": {
   "usd": 0.04855,
@@ -495,12 +496,120 @@
   "r-own-3": {
    "takes": 1,
    "ok": false
+  },
+  "s0048": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0048.1"
+  },
+  "s0049": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0049.1"
+  },
+  "s0050": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0050.1"
+  },
+  "s0051": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0051.1"
+  },
+  "s0052": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0052.1"
+  },
+  "s0053": {
+   "takes": 1,
+   "ok": false
+  },
+  "s0054": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0054.1"
+  },
+  "s0055": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0055.1"
+  },
+  "s0056": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0056.1"
+  },
+  "s0057": {
+   "takes": 1,
+   "ok": false
+  },
+  "s0058": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0058.1"
+  },
+  "s0059": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0059.1"
+  },
+  "s0060": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0060.1"
+  },
+  "s0061": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0061.1"
+  },
+  "s0062": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0062.1"
+  },
+  "s0063": {
+   "takes": 1,
+   "ok": false
+  },
+  "s0064": {
+   "takes": 1,
+   "ok": false
+  },
+  "s0065": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0065.1"
+  },
+  "s0066": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0066.1"
+  },
+  "s0067": {
+   "takes": 1,
+   "ok": false
+  },
+  "s0068": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0068.1"
+  },
+  "s0069": {
+   "takes": 1,
+   "ok": false
+  },
+  "s0070": {
+   "takes": 1,
+   "ok": false
   }
  },
  "day_calls": {
-  "2026-12-25": 6
+  "2026-12-25": 7
  },
- "seq": 6,
+ "seq": 7,
  "probe": {
   "pitch": 172.5,
   "wpm": 188.0,
