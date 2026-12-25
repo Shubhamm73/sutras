@@ -12471,5 +12471,381 @@
 "chunk": "032-r1-move",
 "fail": []
 }
+},
+"s0583": {
+"s0583.1": {
+"heard": "Push the floor away and send your hips up and back.",
+"match": 1.0,
+"misses": 0,
+"sec": 7.01,
+"speech_sec": 6.66,
+"wpm": 99,
+"wpm_no_pauses": 126,
+"pauses": [
+0.72,
+0.7
+],
+"pitch": 179,
+"peak_db": -3.299999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "033-r1-move",
+"fail": []
+}
+},
+"s0584": {
+"s0584.1": {
+"heard": "Pedal your feet.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.21,
+"speech_sec": 1.82,
+"wpm": 99,
+"wpm_no_pauses": 99,
+"pauses": [],
+"pitch": 194,
+"peak_db": -10.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "033-r1-move",
+"fail": []
+}
+},
+"s0585": {
+"s0585.1": {
+"heard": "One heel down, then the other.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.1,
+"speech_sec": 2.74,
+"wpm": 131,
+"wpm_no_pauses": 161,
+"pauses": [
+0.5
+],
+"pitch": 200,
+"peak_db": -7.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "033-r1-move",
+"fail": []
+}
+},
+"s0586": {
+"s0586.1": {
+"heard": "Bend your knees as much as you like.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.91,
+"speech_sec": 2.52,
+"wpm": 190,
+"wpm_no_pauses": 190,
+"pauses": [],
+"pitch": 197,
+"peak_db": -7.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "033-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0587": {
+"s0587.1": {
+"heard": "Head hangs, neck soft.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.39,
+"speech_sec": 4.06,
+"wpm": 59,
+"wpm_no_pauses": 66,
+"pauses": [
+0.42
+],
+"pitch": 186,
+"peak_db": -8.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "033-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0588": {
+"s0588.1": {
+"heard": "Send your hips up and back.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.45,
+"speech_sec": 2.32,
+"wpm": 155,
+"wpm_no_pauses": 155,
+"pauses": [],
+"pitch": 226,
+"peak_db": -2.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "033-r1-move",
+"fail": [
+"pitch"
+]
+}
+},
+"s0589": {
+"s0589.1": {
+"heard": "Push the floor away.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.64,
+"speech_sec": 3.08,
+"wpm": 78,
+"wpm_no_pauses": 90,
+"pauses": [
+0.4
+],
+"pitch": 200,
+"peak_db": -7.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "033-r1-move",
+"fail": []
+}
+},
+"s0590": {
+"s0590.1": {
+"heard": "Long back first.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.05,
+"speech_sec": 2.36,
+"wpm": 76,
+"wpm_no_pauses": 76,
+"pauses": [],
+"pitch": 175,
+"peak_db": -5.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "033-r1-move",
+"fail": []
+}
+},
+"s0591": {
+"s0591.1": {
+"heard": "Heels can stay up.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.29,
+"speech_sec": 1.16,
+"wpm": 207,
+"wpm_no_pauses": 207,
+"pauses": [],
+"pitch": 245,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "033-r1-move",
+"fail": [
+"pace",
+"pitch"
+]
+}
+},
+"s0594": {
+"s0594.1": {
+"heard": "Front knee over the ankle.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.82,
+"speech_sec": 3.14,
+"wpm": 96,
+"wpm_no_pauses": 129,
+"pauses": [
+0.82
+],
+"pitch": 194,
+"peak_db": -2.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "033-r1-move",
+"fail": []
+}
+},
+"s0595": {
+"s0595.1": {
+"heard": "Right foot forward, left knee down.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.88,
+"speech_sec": 4.14,
+"wpm": 87,
+"wpm_no_pauses": 110,
+"pauses": [
+0.4,
+0.48
+],
+"pitch": 187,
+"peak_db": -4.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "033-r1-move",
+"fail": []
+}
+},
+"s0596": {
+"s0596.1": {
+"heard": "Breathe out and let your hips sink forward.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.25,
+"speech_sec": 3.98,
+"wpm": 121,
+"wpm_no_pauses": 136,
+"pauses": [
+0.44
+],
+"pitch": 192,
+"peak_db": -2.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "033-r1-move",
+"fail": []
+}
+},
+"s0597": {
+"s0597.1": {
+"heard": "Tuck your tailbone.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.4,
+"speech_sec": 1.54,
+"wpm": 117,
+"wpm_no_pauses": 117,
+"pauses": [],
+"pitch": 195,
+"peak_db": -9.399999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "033-r1-move",
+"fail": []
+}
+},
+"s0598": {
+"s0598.1": {
+"heard": "Keep your ribs soft.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.64,
+"speech_sec": 2.92,
+"wpm": 82,
+"wpm_no_pauses": 122,
+"pauses": [
+0.4,
+0.56
+],
+"pitch": 189,
+"peak_db": -9.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "033-r1-move",
+"fail": []
+}
+},
+"s0599": {
+"s0599.1": {
+"heard": "Lizard.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.4,
+"speech_sec": 0.56,
+"wpm": 107,
+"wpm_no_pauses": 107,
+"pauses": [],
+"pitch": 189,
+"peak_db": -5.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "033-r1-move",
+"fail": []
+}
+},
+"s0600": {
+"s0600.1": {
+"heard": "Left foot forward, both hands inside it.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.66,
+"speech_sec": 4.06,
+"wpm": 103,
+"wpm_no_pauses": 119,
+"pauses": [
+0.54
+],
+"pitch": 200,
+"peak_db": -3.9000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "033-r1-move",
+"fail": []
+}
+},
+"s0601": {
+"s0601.1": {
+"heard": "Right foot forward, hands inside.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.14,
+"speech_sec": 2.98,
+"wpm": 101,
+"wpm_no_pauses": 117,
+"pauses": [
+0.42
+],
+"pitch": 175,
+"peak_db": -5.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "033-r1-move",
+"fail": []
+}
+},
+"s0602": {
+"s0602.1": {
+"heard": "Let your hips sink.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.92,
+"speech_sec": 1.6,
+"wpm": 150,
+"wpm_no_pauses": 150,
+"pauses": [],
+"pitch": 200,
+"peak_db": -6.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "033-r1-move",
+"fail": []
+}
+},
+"s0603": {
+"s0603.1": {
+"heard": "Stay on your hands.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.02,
+"speech_sec": 1.1,
+"wpm": 218,
+"wpm_no_pauses": 218,
+"pauses": [],
+"pitch": 214,
+"peak_db": -7.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "033-r1-move",
+"fail": [
+"pace"
+]
+}
 }
 }
