@@ -1397,5 +1397,235 @@
 "chunk": "003-r1-reminder",
 "fail": []
 }
+},
+"r-eyes-3": {
+"r-eyes-3.1": {
+"heard": "Look away from the screen for me. Let your eyes soften.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.36,
+"speech_sec": 4.92,
+"wpm": 134,
+"wpm_no_pauses": 159,
+"pauses": [
+0.76
+],
+"pitch": 193,
+"peak_db": -1.7999999523162842,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-reminder",
+"fail": []
+}
+},
+"r-supplements-1": {
+"r-supplements-1.1": {
+"heard": "Don't forget your supplements, okay? I'm just looking out for you.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.82,
+"speech_sec": 6.14,
+"wpm": 127,
+"wpm_no_pauses": 194,
+"pauses": [
+0.54,
+0.62,
+0.96
+],
+"pitch": 218,
+"peak_db": -4.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-reminder",
+"fail": []
+}
+},
+"r-supplements-2": {
+"r-supplements-2.1": {
+"heard": "A little reminder to take your supplements.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.18,
+"speech_sec": 2.52,
+"wpm": 167,
+"wpm_no_pauses": 167,
+"pauses": [],
+"pitch": 226,
+"peak_db": -2.0999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-reminder",
+"fail": [
+"pace",
+"pitch"
+]
+}
+},
+"r-supplements-3": {
+"r-supplements-3.1": {
+"heard": "Your supplements are waiting. Take them with some water.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.79,
+"speech_sec": 5.18,
+"wpm": 104,
+"wpm_no_pauses": 158,
+"pauses": [
+0.58,
+0.34,
+0.84
+],
+"pitch": 198,
+"peak_db": -2.700000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-reminder",
+"fail": []
+}
+},
+"r-protein-1": {
+"r-protein-1.1": {
+"heard": "Have you had some protein lately? Something good would help you so much.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.49,
+"speech_sec": 5.82,
+"wpm": 134,
+"wpm_no_pauses": 157,
+"pauses": [
+0.32,
+0.52
+],
+"pitch": 203,
+"peak_db": -1.600000023841858,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-reminder",
+"fail": []
+}
+},
+"r-protein-2": {
+"r-protein-2.1": {
+"heard": "A little reminder to eat something with protein.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.37,
+"speech_sec": 3.44,
+"wpm": 140,
+"wpm_no_pauses": 171,
+"pauses": [
+0.64
+],
+"pitch": 226,
+"peak_db": -3.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-reminder",
+"fail": [
+"pitch"
+]
+}
+},
+"r-protein-3": {
+"r-protein-3.1": {
+"heard": "Your muscles would love some protein right now.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.07,
+"speech_sec": 4.54,
+"wpm": 106,
+"wpm_no_pauses": 126,
+"pauses": [
+0.72
+],
+"pitch": 176,
+"peak_db": -3.700000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-reminder",
+"fail": []
+}
+},
+"r-sunlight-1": {
+"r-sunlight-1.1": {
+"heard": "Step outside for a few minutes. The sunlight will be so good for you.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.93,
+"speech_sec": 4.72,
+"wpm": 178,
+"wpm_no_pauses": 194,
+"pauses": [
+0.4
+],
+"pitch": 200,
+"peak_db": -2.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-reminder",
+"fail": [
+"pace"
+]
+}
+},
+"r-sunlight-2": {
+"r-sunlight-2.1": {
+"heard": "Let some sunlight on your face for a little while.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.4,
+"speech_sec": 3.66,
+"wpm": 164,
+"wpm_no_pauses": 185,
+"pauses": [
+0.42
+],
+"pitch": 192,
+"peak_db": -1.7999999523162842,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-reminder",
+"fail": []
+}
+},
+"r-sunlight-3": {
+"r-sunlight-3.1": {
+"heard": "A few quiet minutes in the sun would be lovely.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.47,
+"speech_sec": 4.0,
+"wpm": 150,
+"wpm_no_pauses": 181,
+"pauses": [
+0.68
+],
+"pitch": 192,
+"peak_db": -2.0999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-reminder",
+"fail": []
+}
+},
+"r-mobility-1": {
+"r-mobility-1.1": {
+"heard": "How about a little mobility or yoga? Easy and slow.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.2,
+"speech_sec": 4.74,
+"wpm": 127,
+"wpm_no_pauses": 146,
+"pauses": [
+0.62
+],
+"pitch": 196,
+"peak_db": -3.5999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-reminder",
+"fail": []
+}
 }
 }

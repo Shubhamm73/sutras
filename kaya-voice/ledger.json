@@ -1,7 +1,7 @@
 {
- "spent_usd": 0.11774,
- "calls": 81,
- "audio_tokens": 12995,
+ "spent_usd": 0.13067,
+ "calls": 82,
+ "audio_tokens": 14422,
  "done": {
   "s2-Sulafat-A-med1.1": 0.00033,
   "s2-Sulafat-A-med1.2": 0.00044,
@@ -17,7 +17,8 @@
   "s2-Sulafat-A-yoga2.2": 0.00099,
   "001-probe": 0.02819,
   "002-r1-reminder": 0.01538,
-  "003-r1-reminder": 0.01564
+  "003-r1-reminder": 0.01564,
+  "004-r1-reminder": 0.01293
  },
  "lost": {
   "usd": 0.04855,
@@ -344,12 +345,64 @@
    "takes": 1,
    "ok": true,
    "best": "r-eyes-2.1"
+  },
+  "r-eyes-3": {
+   "takes": 1,
+   "ok": true,
+   "best": "r-eyes-3.1"
+  },
+  "r-supplements-1": {
+   "takes": 1,
+   "ok": true,
+   "best": "r-supplements-1.1"
+  },
+  "r-supplements-2": {
+   "takes": 1,
+   "ok": false
+  },
+  "r-supplements-3": {
+   "takes": 1,
+   "ok": true,
+   "best": "r-supplements-3.1"
+  },
+  "r-protein-1": {
+   "takes": 1,
+   "ok": true,
+   "best": "r-protein-1.1"
+  },
+  "r-protein-2": {
+   "takes": 1,
+   "ok": false
+  },
+  "r-protein-3": {
+   "takes": 1,
+   "ok": true,
+   "best": "r-protein-3.1"
+  },
+  "r-sunlight-1": {
+   "takes": 1,
+   "ok": false
+  },
+  "r-sunlight-2": {
+   "takes": 1,
+   "ok": true,
+   "best": "r-sunlight-2.1"
+  },
+  "r-sunlight-3": {
+   "takes": 1,
+   "ok": true,
+   "best": "r-sunlight-3.1"
+  },
+  "r-mobility-1": {
+   "takes": 1,
+   "ok": true,
+   "best": "r-mobility-1.1"
   }
  },
  "day_calls": {
-  "2026-12-25": 3
+  "2026-12-25": 4
  },
- "seq": 3,
+ "seq": 4,
  "probe": {
   "pitch": 172.5,
   "wpm": 188.0,
