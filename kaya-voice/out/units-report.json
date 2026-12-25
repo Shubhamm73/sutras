@@ -18976,5 +18976,433 @@
 "chunk": "052-r1-name",
 "fail": []
 }
+},
+"e-db-split-squat": {
+"e-db-split-squat.1": {
+"heard": "Dumbbell Split Squat",
+"match": 1.0,
+"misses": 0,
+"sec": 1.87,
+"speech_sec": 1.82,
+"wpm": 99,
+"wpm_no_pauses": 99,
+"pauses": [],
+"pitch": 212,
+"peak_db": -1.2999999523162842,
+"clicks": 0,
+"cut_off": false,
+"chunk": "053-r1-name",
+"fail": []
+}
+},
+"e-smith-split-squat": {
+"e-smith-split-squat.1": {
+"heard": "Smith Split Squat",
+"match": 1.0,
+"misses": 0,
+"sec": 3.4,
+"speech_sec": 2.06,
+"wpm": 87,
+"wpm_no_pauses": 112,
+"pauses": [
+0.46
+],
+"pitch": 117,
+"peak_db": -1.399999976158142,
+"clicks": 0,
+"cut_off": false,
+"chunk": "053-r1-name",
+"fail": []
+}
+},
+"e-wall-tibialis-raise": {
+"e-wall-tibialis-raise.1": {
+"heard": "Wall Tibialis Raise",
+"match": 1.0,
+"misses": 0,
+"sec": 2.89,
+"speech_sec": 1.78,
+"wpm": 101,
+"wpm_no_pauses": 101,
+"pauses": [],
+"pitch": 188,
+"peak_db": -2.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "053-r1-name",
+"fail": []
+}
+},
+"e-band-tibialis-raise": {
+"e-band-tibialis-raise.1": {
+"heard": "Band Tibialis Raise",
+"match": 1.0,
+"misses": 0,
+"sec": 3.87,
+"speech_sec": 1.8,
+"wpm": 100,
+"wpm_no_pauses": 100,
+"pauses": [],
+"pitch": 201,
+"peak_db": -2.9000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "053-r1-name",
+"fail": []
+}
+},
+"e-heel-walk": {
+"e-heel-walk.1": {
+"heard": "Heel Walk",
+"match": 1.0,
+"misses": 0,
+"sec": 2.07,
+"speech_sec": 0.74,
+"wpm": 162,
+"wpm_no_pauses": 162,
+"pauses": [],
+"pitch": 259,
+"peak_db": -5.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "053-r1-name",
+"fail": []
+}
+},
+"e-pallof-press": {
+"e-pallof-press.1": {
+"heard": "Pilaf Press",
+"match": 0.5,
+"misses": 2,
+"sec": 2.04,
+"speech_sec": 0.98,
+"wpm": 122,
+"wpm_no_pauses": 122,
+"pauses": [],
+"pitch": 162,
+"peak_db": -2.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "053-r1-name",
+"fail": [
+"words"
+]
+}
+},
+"e-band-neck-flexion": {
+"e-band-neck-flexion.1": {
+"heard": "Band Neck Flexion",
+"match": 1.0,
+"misses": 0,
+"sec": 3.45,
+"speech_sec": 1.44,
+"wpm": 125,
+"wpm_no_pauses": 125,
+"pauses": [],
+"pitch": 221,
+"peak_db": -5.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "053-r1-name",
+"fail": []
+}
+},
+"e-band-neck-extension": {
+"e-band-neck-extension.1": {
+"heard": "Band Neck Extension",
+"match": 1.0,
+"misses": 0,
+"sec": 2.41,
+"speech_sec": 1.46,
+"wpm": 123,
+"wpm_no_pauses": 123,
+"pauses": [],
+"pitch": 179,
+"peak_db": -1.899999976158142,
+"clicks": 0,
+"cut_off": false,
+"chunk": "053-r1-name",
+"fail": []
+}
+},
+"e-rower-intervals": {
+"e-rower-intervals.1": {
+"heard": "Rower Intervals",
+"match": 1.0,
+"misses": 0,
+"sec": 2.63,
+"speech_sec": 1.18,
+"wpm": 102,
+"wpm_no_pauses": 102,
+"pauses": [],
+"pitch": 174,
+"peak_db": -5.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "053-r1-name",
+"fail": []
+}
+},
+"e-seated-db-press": {
+"e-seated-db-press.1": {
+"heard": "Seated Dumbbell Press",
+"match": 1.0,
+"misses": 0,
+"sec": 2.76,
+"speech_sec": 1.58,
+"wpm": 114,
+"wpm_no_pauses": 114,
+"pauses": [],
+"pitch": 178,
+"peak_db": -1.7999999523162842,
+"clicks": 0,
+"cut_off": false,
+"chunk": "053-r1-name",
+"fail": []
+}
+},
+"e-lat-pulldown": {
+"e-lat-pulldown.1": {
+"heard": "Lat Pull Down",
+"match": 0.4,
+"misses": 3,
+"sec": 2.75,
+"speech_sec": 1.2,
+"wpm": 100,
+"wpm_no_pauses": 100,
+"pauses": [],
+"pitch": 179,
+"peak_db": -4.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "053-r1-name",
+"fail": [
+"words"
+]
+}
+},
+"e-rear-delt-cable-fly": {
+"e-rear-delt-cable-fly.1": {
+"heard": "Rear Delt Cable Fly",
+"match": 1.0,
+"misses": 0,
+"sec": 2.76,
+"speech_sec": 1.64,
+"wpm": 146,
+"wpm_no_pauses": 146,
+"pauses": [],
+"pitch": 190,
+"peak_db": -4.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "053-r1-name",
+"fail": []
+}
+},
+"e-db-hammer-curl": {
+"e-db-hammer-curl.1": {
+"heard": "Dumbbell Hammer Curl",
+"match": 1.0,
+"misses": 0,
+"sec": 2.41,
+"speech_sec": 1.14,
+"wpm": 158,
+"wpm_no_pauses": 158,
+"pauses": [],
+"pitch": 199,
+"peak_db": -3.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "053-r1-name",
+"fail": []
+}
+},
+"e-rope-cable-hammer-curl": {
+"e-rope-cable-hammer-curl.1": {
+"heard": "Rope Cable Hammer Curl",
+"match": 1.0,
+"misses": 0,
+"sec": 3.18,
+"speech_sec": 1.46,
+"wpm": 164,
+"wpm_no_pauses": 164,
+"pauses": [],
+"pitch": 186,
+"peak_db": -3.9000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "053-r1-name",
+"fail": []
+}
+},
+"e-db-skull-crusher": {
+"e-db-skull-crusher.1": {
+"heard": "Dumbbell Skull Crusher",
+"match": 1.0,
+"misses": 0,
+"sec": 2.62,
+"speech_sec": 1.3,
+"wpm": 138,
+"wpm_no_pauses": 138,
+"pauses": [],
+"pitch": 189,
+"peak_db": -1.899999976158142,
+"clicks": 0,
+"cut_off": false,
+"chunk": "053-r1-name",
+"fail": []
+}
+},
+"e-kb-skull-crusher": {
+"e-kb-skull-crusher.1": {
+"heard": "Cattlebell Skull Crusher Cattlebell",
+"match": 0.571,
+"misses": 3,
+"sec": 3.27,
+"speech_sec": 1.36,
+"wpm": 132,
+"wpm_no_pauses": 132,
+"pauses": [],
+"pitch": 216,
+"peak_db": -2.0999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "053-r1-name",
+"fail": [
+"words"
+]
+}
+},
+"e-kb-wrist-curl": {
+"e-kb-wrist-curl.1": {
+"heard": "Wrist Curl",
+"match": 0.8,
+"misses": 1,
+"sec": 2.28,
+"speech_sec": 1.26,
+"wpm": 143,
+"wpm_no_pauses": 143,
+"pauses": [],
+"pitch": 200,
+"peak_db": -4.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "053-r1-name",
+"fail": [
+"words"
+]
+}
+},
+"e-band-wrist-extension": {
+"e-band-wrist-extension.1": {
+"heard": "Band Wrist Extension",
+"match": 1.0,
+"misses": 0,
+"sec": 2.11,
+"speech_sec": 1.52,
+"wpm": 118,
+"wpm_no_pauses": 118,
+"pauses": [],
+"pitch": 205,
+"peak_db": -4.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "053-r1-name",
+"fail": []
+}
+},
+"e-db-rdl": {
+"e-db-rdl.1": {
+"heard": "Dumbbell Romanian Deadlift",
+"match": 1.0,
+"misses": 0,
+"sec": 3.13,
+"speech_sec": 1.66,
+"wpm": 108,
+"wpm_no_pauses": 108,
+"pauses": [],
+"pitch": 171,
+"peak_db": -4.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "053-r1-name",
+"fail": []
+}
+},
+"e-smith-rdl": {
+"e-smith-rdl.1": {
+"heard": "Smith Romanian Deadlift",
+"match": 1.0,
+"misses": 0,
+"sec": 3.19,
+"speech_sec": 1.74,
+"wpm": 103,
+"wpm_no_pauses": 103,
+"pauses": [],
+"pitch": 156,
+"peak_db": -5.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "053-r1-name",
+"fail": []
+}
+},
+"e-kb-single-leg-rdl": {
+"e-kb-single-leg-rdl.1": {
+"heard": "Cattlebell Single Leg Romanian Deadlift",
+"match": 0.8,
+"misses": 2,
+"sec": 3.49,
+"speech_sec": 2.58,
+"wpm": 116,
+"wpm_no_pauses": 116,
+"pauses": [],
+"pitch": 211,
+"peak_db": -2.0999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "053-r1-name",
+"fail": [
+"words"
+]
+}
+},
+"e-45-back-extension": {
+"e-45-back-extension.1": {
+"heard": "Back Extension",
+"match": 1.0,
+"misses": 0,
+"sec": 1.78,
+"speech_sec": 0.9,
+"wpm": 133,
+"wpm_no_pauses": 133,
+"pauses": [],
+"pitch": 242,
+"peak_db": -3.299999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "053-r1-name",
+"fail": []
+}
+},
+"e-kb-goblet-squat": {
+"e-kb-goblet-squat.1": {
+"heard": "Cattlebell Goblet Squat",
+"match": 0.667,
+"misses": 2,
+"sec": 2.46,
+"speech_sec": 1.46,
+"wpm": 123,
+"wpm_no_pauses": 123,
+"pauses": [],
+"pitch": 175,
+"peak_db": -3.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "053-r1-name",
+"fail": [
+"words"
+]
+}
 }
 }
