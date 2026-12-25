@@ -3766,5 +3766,451 @@
 "pace"
 ]
 }
+},
+"s0136": {
+"s0136.1": {
+"heard": "May you be at peace.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.15,
+"speech_sec": 2.06,
+"wpm": 146,
+"wpm_no_pauses": 146,
+"pauses": [],
+"pitch": 182,
+"peak_db": -5.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"s0137": {
+"s0137.1": {
+"heard": "Let it grow wide,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.89,
+"speech_sec": 1.82,
+"wpm": 132,
+"wpm_no_pauses": 132,
+"pauses": [],
+"pitch": 173,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"s0138": {
+"s0138.1": {
+"heard": "your street,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.64,
+"speech_sec": 0.9,
+"wpm": 133,
+"wpm_no_pauses": 133,
+"pauses": [],
+"pitch": 178,
+"peak_db": -5.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"s0139": {
+"s0139.1": {
+"heard": "your city,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.72,
+"speech_sec": 0.76,
+"wpm": 158,
+"wpm_no_pauses": 158,
+"pauses": [],
+"pitch": 164,
+"peak_db": -4.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"s0140": {
+"s0140.1": {
+"heard": "everyone.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.11,
+"speech_sec": 1.28,
+"wpm": 47,
+"wpm_no_pauses": 47,
+"pauses": [],
+"pitch": 170,
+"peak_db": -8.399999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"s0141": {
+"s0141.1": {
+"heard": "May we all be safe.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.26,
+"speech_sec": 2.48,
+"wpm": 121,
+"wpm_no_pauses": 142,
+"pauses": [
+0.36
+],
+"pitch": 196,
+"peak_db": -5.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"s0142": {
+"s0142.1": {
+"heard": "May we all live with ease.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.83,
+"speech_sec": 2.96,
+"wpm": 122,
+"wpm_no_pauses": 122,
+"pauses": [],
+"pitch": 200,
+"peak_db": -1.7999999523162842,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"s0143": {
+"s0143.1": {
+"heard": "Rest in that warmth.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.19,
+"speech_sec": 2.06,
+"wpm": 117,
+"wpm_no_pauses": 117,
+"pauses": [],
+"pitch": 170,
+"peak_db": -6.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"s0144": {
+"s0144.1": {
+"heard": "Let it breathe with you.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.33,
+"speech_sec": 1.72,
+"wpm": 174,
+"wpm_no_pauses": 174,
+"pauses": [],
+"pitch": 185,
+"peak_db": -7.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0145": {
+"s0145.1": {
+"heard": "Take a breath in.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.16,
+"speech_sec": 1.02,
+"wpm": 235,
+"wpm_no_pauses": 235,
+"pauses": [],
+"pitch": 189,
+"peak_db": -7.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0146": {
+"s0146.1": {
+"heard": "And a long breath out.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.38,
+"speech_sec": 3.96,
+"wpm": 76,
+"wpm_no_pauses": 85,
+"pauses": [
+0.44
+],
+"pitch": 172,
+"peak_db": -6.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"s0147": {
+"s0147.1": {
+"heard": "Imagine that your mind is a wide open sky.",
+"match": 1.0,
+"misses": 0,
+"sec": 7.28,
+"speech_sec": 6.92,
+"wpm": 78,
+"wpm_no_pauses": 105,
+"pauses": [
+1.3,
+0.48
+],
+"pitch": 191,
+"peak_db": -4.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"s0148": {
+"s0148.1": {
+"heard": "Thoughts are only clouds.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.1,
+"speech_sec": 2.88,
+"wpm": 83,
+"wpm_no_pauses": 94,
+"pauses": [
+0.34
+],
+"pitch": 207,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"s0149": {
+"s0149.1": {
+"heard": "The sky holds them all.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.92,
+"speech_sec": 3.44,
+"wpm": 87,
+"wpm_no_pauses": 127,
+"pauses": [
+1.08
+],
+"pitch": 168,
+"peak_db": -4.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"s0150": {
+"s0150.1": {
+"heard": "When a thought comes, you don't have to follow it.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.69,
+"speech_sec": 3.12,
+"wpm": 212,
+"wpm_no_pauses": 254,
+"pauses": [
+0.52
+],
+"pitch": 223,
+"peak_db": -3.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": [
+"pace",
+"pitch"
+]
+}
+},
+"s0151": {
+"s0151.1": {
+"heard": "Say softly, thinking,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.31,
+"speech_sec": 2.5,
+"wpm": 72,
+"wpm_no_pauses": 99,
+"pauses": [
+0.68
+],
+"pitch": 200,
+"peak_db": -3.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"s0152": {
+"s0152.1": {
+"heard": "and watch it drift.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.36,
+"speech_sec": 1.22,
+"wpm": 197,
+"wpm_no_pauses": 197,
+"pauses": [],
+"pitch": 183,
+"peak_db": -5.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0153": {
+"s0153.1": {
+"heard": "A plan,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.23,
+"speech_sec": 0.68,
+"wpm": 176,
+"wpm_no_pauses": 176,
+"pauses": [],
+"pitch": 207,
+"peak_db": -8.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"s0154": {
+"s0154.1": {
+"heard": "a memory,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.31,
+"speech_sec": 0.7,
+"wpm": 171,
+"wpm_no_pauses": 171,
+"pauses": [],
+"pitch": 190,
+"peak_db": -7.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"s0155": {
+"s0155.1": {
+"heard": "an old worry.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.65,
+"speech_sec": 0.96,
+"wpm": 188,
+"wpm_no_pauses": 188,
+"pauses": [],
+"pitch": 181,
+"peak_db": -6.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"s0156": {
+"s0156.1": {
+"heard": "Clouds, all of them.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.68,
+"speech_sec": 1.92,
+"wpm": 125,
+"wpm_no_pauses": 197,
+"pauses": [
+0.7
+],
+"pitch": 183,
+"peak_db": -5.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"s0157": {
+"s0157.1": {
+"heard": "If you are lost in a cloud, that's all right.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.42,
+"speech_sec": 3.44,
+"wpm": 192,
+"wpm_no_pauses": 220,
+"pauses": [
+0.44
+],
+"pitch": 195,
+"peak_db": -2.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0158": {
+"s0158.1": {
+"heard": "See the sky again.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.99,
+"speech_sec": 1.26,
+"wpm": 190,
+"wpm_no_pauses": 190,
+"pauses": [],
+"pitch": 183,
+"peak_db": -4.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": [
+"pace"
+]
+}
 }
 }
