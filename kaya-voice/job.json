@@ -51,7 +51,7 @@
  "day_calls_max": 45,
  "gap_s": 8,
  "cap_usd": 1.9,
- "minutes": 150,
+ "minutes": 122,
  "recogniser": "small.en",
  "not_before": "2026-12-25T08:03:00Z",
  "late_groups": [
