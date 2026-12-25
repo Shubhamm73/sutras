@@ -7560,6 +7560,22 @@
 "fail": [
 "clicks"
 ]
+},
+"s0312.2": {
+"heard": "Good.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.56,
+"speech_sec": 1.54,
+"wpm": 39,
+"wpm_no_pauses": 39,
+"pauses": [],
+"pitch": 170,
+"peak_db": -9.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "057-r2-move",
+"fail": []
 }
 },
 "s0313": {
@@ -8153,6 +8169,22 @@
 "fail": [
 "pace"
 ]
+},
+"s0343.2": {
+"heard": "Now tilt one ear to your shoulder.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.31,
+"speech_sec": 3.18,
+"wpm": 132,
+"wpm_no_pauses": 132,
+"pauses": [],
+"pitch": 186,
+"peak_db": -5.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "057-r2-move",
+"fail": []
 }
 },
 "s0344": {
@@ -8502,6 +8534,26 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "021-r1-move",
+"fail": [
+"pace"
+]
+},
+"s0361.2": {
+"heard": "Breathe out slowly and soften your ribs.",
+"match": 1.0,
+"misses": 0,
+"sec": 7.47,
+"speech_sec": 7.26,
+"wpm": 58,
+"wpm_no_pauses": 62,
+"pauses": [
+0.5
+],
+"pitch": 170,
+"peak_db": -4.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "057-r2-move",
 "fail": [
 "pace"
 ]
@@ -8895,6 +8947,22 @@
 "fail": [
 "pace"
 ]
+},
+"s0381.2": {
+"heard": "Push your hips back and keep your back flat",
+"match": 1.0,
+"misses": 0,
+"sec": 4.08,
+"speech_sec": 3.9,
+"wpm": 138,
+"wpm_no_pauses": 138,
+"pauses": [],
+"pitch": 179,
+"peak_db": -8.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "057-r2-move",
+"fail": []
 }
 },
 "s0382": {
@@ -8915,6 +8983,22 @@
 "fail": [
 "pace"
 ]
+},
+"s0382.2": {
+"heard": "only as far as the back of your leg allows.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.93,
+"speech_sec": 4.08,
+"wpm": 147,
+"wpm_no_pauses": 147,
+"pauses": [],
+"pitch": 174,
+"peak_db": -5.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "057-r2-move",
+"fail": []
 }
 },
 "s0383": {
@@ -9145,6 +9229,24 @@
 "fail": [
 "pace"
 ]
+},
+"s0394.2": {
+"heard": "Long at the back of your neck.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.62,
+"speech_sec": 4.3,
+"wpm": 98,
+"wpm_no_pauses": 106,
+"pauses": [
+0.32
+],
+"pitch": 171,
+"peak_db": -7.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "057-r2-move",
+"fail": []
 }
 },
 "s0395": {
@@ -9183,6 +9285,22 @@
 "fail": [
 "pace"
 ]
+},
+"s0396.2": {
+"heard": "Tilt your right ear to your right shoulder.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.14,
+"speech_sec": 4.84,
+"wpm": 99,
+"wpm_no_pauses": 99,
+"pauses": [],
+"pitch": 161,
+"peak_db": -6.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "057-r2-move",
+"fail": []
 }
 },
 "s0397": {
@@ -9608,6 +9726,22 @@
 "fail": [
 "words"
 ]
+},
+"s0418.2": {
+"heard": "Overhead triceps stretch.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.45,
+"speech_sec": 3.08,
+"wpm": 58,
+"wpm_no_pauses": 58,
+"pauses": [],
+"pitch": 173,
+"peak_db": -5.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "057-r2-move",
+"fail": []
 }
 },
 "s0419": {
@@ -10651,6 +10785,26 @@
 "fail": [
 "words"
 ]
+},
+"s0472.2": {
+"heard": "Slow neck knots.",
+"match": 0.667,
+"misses": 2,
+"sec": 3.1,
+"speech_sec": 2.96,
+"wpm": 61,
+"wpm_no_pauses": 68,
+"pauses": [
+0.3
+],
+"pitch": 168,
+"peak_db": -9.399999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "057-r2-move",
+"fail": [
+"words"
+]
 }
 },
 "s0473": {
@@ -11179,6 +11333,24 @@
 "fail": [
 "pace"
 ]
+},
+"s0500.2": {
+"heard": "Push your hips back a little more.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.58,
+"speech_sec": 4.4,
+"wpm": 95,
+"wpm_no_pauses": 102,
+"pauses": [
+0.3
+],
+"pitch": 179,
+"peak_db": -10.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "057-r2-move",
+"fail": []
 }
 },
 "s0501": {
@@ -11543,6 +11715,24 @@
 "fail": [
 "words"
 ]
+},
+"s0519.2": {
+"heard": "Pull it toward your eyes.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.38,
+"speech_sec": 4.18,
+"wpm": 72,
+"wpm_no_pauses": 80,
+"pauses": [
+0.42
+],
+"pitch": 162,
+"peak_db": -6.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "057-r2-move",
+"fail": []
 }
 },
 "s0520": {
@@ -11890,6 +12080,22 @@
 "fail": [
 "pace"
 ]
+},
+"s0537.2": {
+"heard": "Now bring your arms out to a T.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.62,
+"speech_sec": 3.38,
+"wpm": 142,
+"wpm_no_pauses": 142,
+"pauses": [],
+"pitch": 171,
+"peak_db": -8.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "057-r2-move",
+"fail": []
 }
 },
 "s0538": {
@@ -12700,6 +12906,22 @@
 "fail": [
 "pace"
 ]
+},
+"s0580.2": {
+"heard": "Move like there's a cup of tea on your back.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.8,
+"speech_sec": 4.72,
+"wpm": 140,
+"wpm_no_pauses": 140,
+"pauses": [],
+"pitch": 180,
+"peak_db": -9.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "057-r2-move",
+"fail": []
 }
 },
 "s0581": {
