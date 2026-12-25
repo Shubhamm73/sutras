@@ -18160,5 +18160,419 @@
 "chunk": "050-r1-name",
 "fail": []
 }
+},
+"e-high-bar-back-squat": {
+"e-high-bar-back-squat.1": {
+"heard": "High bar back squat,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.01,
+"speech_sec": 1.88,
+"wpm": 128,
+"wpm_no_pauses": 128,
+"pauses": [],
+"pitch": 188,
+"peak_db": -4.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "051-r1-name",
+"fail": []
+}
+},
+"e-walking-lunge": {
+"e-walking-lunge.1": {
+"heard": "walking lunge,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.22,
+"speech_sec": 1.32,
+"wpm": 91,
+"wpm_no_pauses": 91,
+"pauses": [],
+"pitch": 176,
+"peak_db": -5.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "051-r1-name",
+"fail": []
+}
+},
+"e-smith-calf-raise": {
+"e-smith-calf-raise.1": {
+"heard": "Smith calf raise,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.85,
+"speech_sec": 1.5,
+"wpm": 120,
+"wpm_no_pauses": 120,
+"pauses": [],
+"pitch": 197,
+"peak_db": -3.9000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "051-r1-name",
+"fail": []
+}
+},
+"e-machine-shoulder-press": {
+"e-machine-shoulder-press.1": {
+"heard": "machine shoulder press,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.62,
+"speech_sec": 1.72,
+"wpm": 105,
+"wpm_no_pauses": 105,
+"pauses": [],
+"pitch": 201,
+"peak_db": -5.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "051-r1-name",
+"fail": []
+}
+},
+"e-weighted-dips": {
+"e-weighted-dips.1": {
+"heard": "weighted dips,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.56,
+"speech_sec": 1.36,
+"wpm": 88,
+"wpm_no_pauses": 88,
+"pauses": [],
+"pitch": 180,
+"peak_db": -7.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "051-r1-name",
+"fail": []
+}
+},
+"e-incline-db-fly": {
+"e-incline-db-fly.1": {
+"heard": "incline dumbbell fly,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.48,
+"speech_sec": 1.86,
+"wpm": 97,
+"wpm_no_pauses": 97,
+"pauses": [],
+"pitch": 190,
+"peak_db": -6.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "051-r1-name",
+"fail": []
+}
+},
+"e-barbell-row": {
+"e-barbell-row.1": {
+"heard": "barbell row,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.67,
+"speech_sec": 1.0,
+"wpm": 120,
+"wpm_no_pauses": 120,
+"pauses": [],
+"pitch": 170,
+"peak_db": -5.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "051-r1-name",
+"fail": []
+}
+},
+"e-rack-pull": {
+"e-rack-pull.1": {
+"heard": "rack pull,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.25,
+"speech_sec": 0.92,
+"wpm": 130,
+"wpm_no_pauses": 130,
+"pauses": [],
+"pitch": 194,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "051-r1-name",
+"fail": []
+}
+},
+"e-preacher-curl": {
+"e-preacher-curl.1": {
+"heard": "preacher curl,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.0,
+"speech_sec": 0.94,
+"wpm": 128,
+"wpm_no_pauses": 128,
+"pauses": [],
+"pitch": 189,
+"peak_db": -5.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "051-r1-name",
+"fail": []
+}
+},
+"e-hip-thrust": {
+"e-hip-thrust.1": {
+"heard": "hip thrust,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.32,
+"speech_sec": 0.96,
+"wpm": 125,
+"wpm_no_pauses": 125,
+"pauses": [],
+"pitch": 193,
+"peak_db": -6.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "051-r1-name",
+"fail": []
+}
+},
+"e-nordic-curl": {
+"e-nordic-curl.1": {
+"heard": "Nordic curl,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.09,
+"speech_sec": 1.18,
+"wpm": 102,
+"wpm_no_pauses": 102,
+"pauses": [],
+"pitch": 174,
+"peak_db": -7.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "051-r1-name",
+"fail": []
+}
+},
+"e-incline-cable-fly": {
+"e-incline-cable-fly.1": {
+"heard": "incline cable fly,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.91,
+"speech_sec": 1.72,
+"wpm": 105,
+"wpm_no_pauses": 105,
+"pauses": [],
+"pitch": 202,
+"peak_db": -5.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "051-r1-name",
+"fail": []
+}
+},
+"e-plate-pinch-hold": {
+"e-plate-pinch-hold.1": {
+"heard": "plate pinch hold,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.71,
+"speech_sec": 1.6,
+"wpm": 112,
+"wpm_no_pauses": 112,
+"pauses": [],
+"pitch": 171,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "051-r1-name",
+"fail": []
+}
+},
+"e-behind-the-back-smith-shrug": {
+"e-behind-the-back-smith-shrug.1": {
+"heard": "behind the back Smith shrug,",
+"match": 1.0,
+"misses": 0,
+"sec": 4.13,
+"speech_sec": 1.86,
+"wpm": 161,
+"wpm_no_pauses": 161,
+"pauses": [],
+"pitch": 191,
+"peak_db": -3.9000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "051-r1-name",
+"fail": []
+}
+},
+"e-cable-y-raise": {
+"e-cable-y-raise.1": {
+"heard": "cable Y raise,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.39,
+"speech_sec": 1.5,
+"wpm": 120,
+"wpm_no_pauses": 120,
+"pauses": [],
+"pitch": 167,
+"peak_db": -7.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "051-r1-name",
+"fail": []
+}
+},
+"e-kb-one-arm-row": {
+"e-kb-one-arm-row.1": {
+"heard": "single arm kettlebell row,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.03,
+"speech_sec": 1.92,
+"wpm": 125,
+"wpm_no_pauses": 125,
+"pauses": [],
+"pitch": 195,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "051-r1-name",
+"fail": []
+}
+},
+"e-flat-db-press": {
+"e-flat-db-press.1": {
+"heard": "flat dumbbell press,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.41,
+"speech_sec": 1.42,
+"wpm": 127,
+"wpm_no_pauses": 127,
+"pauses": [],
+"pitch": 171,
+"peak_db": -3.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "051-r1-name",
+"fail": []
+}
+},
+"e-kb-pullover": {
+"e-kb-pullover.1": {
+"heard": "kettlebell pullover,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.17,
+"speech_sec": 1.34,
+"wpm": 90,
+"wpm_no_pauses": 90,
+"pauses": [],
+"pitch": 202,
+"peak_db": -4.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "051-r1-name",
+"fail": []
+}
+},
+"e-kb-overhead-triceps-extension": {
+"e-kb-overhead-triceps-extension.1": {
+"heard": "kettlebell overhead triceps extension,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.44,
+"speech_sec": 2.56,
+"wpm": 94,
+"wpm_no_pauses": 94,
+"pauses": [],
+"pitch": 189,
+"peak_db": -4.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "051-r1-name",
+"fail": []
+}
+},
+"e-kb-goblet-bulgarian-split-squat": {
+"e-kb-goblet-bulgarian-split-squat.1": {
+"heard": "kettlebell goblet Bulgarian split squat,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.84,
+"speech_sec": 2.6,
+"wpm": 115,
+"wpm_no_pauses": 115,
+"pauses": [],
+"pitch": 176,
+"peak_db": -3.5999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "051-r1-name",
+"fail": []
+}
+},
+"e-kb-tibialis-raise": {
+"e-kb-tibialis-raise.1": {
+"heard": "seated kettlebell tibialis raise,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.73,
+"speech_sec": 2.36,
+"wpm": 102,
+"wpm_no_pauses": 102,
+"pauses": [],
+"pitch": 207,
+"peak_db": -4.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "051-r1-name",
+"fail": []
+}
+},
+"e-kb-windmill": {
+"e-kb-windmill.1": {
+"heard": "kettlebell windmill,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.28,
+"speech_sec": 1.28,
+"wpm": 94,
+"wpm_no_pauses": 94,
+"pauses": [],
+"pitch": 192,
+"peak_db": -4.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "051-r1-name",
+"fail": []
+}
+},
+"e-kb-swing-snatch-conditioning": {
+"e-kb-swing-snatch-conditioning.1": {
+"heard": "kettlebell swing.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.54,
+"speech_sec": 1.0,
+"wpm": 120,
+"wpm_no_pauses": 120,
+"pauses": [],
+"pitch": 183,
+"peak_db": -5.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "051-r1-name",
+"fail": []
+}
 }
 }
