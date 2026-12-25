@@ -14,7 +14,7 @@
 /* over */
 .wd,.fc{position:absolute;inset:0;transform-origin:50% 60%}.w-over{perspective:calc(1100*var(--k));perspective-origin:50% 60%}.wd{transform-style:preserve-3d;animation-name:wd}.fc{backface-visibility:hidden}.f2{transform:rotateX(180deg)}
 @keyframes wd{0%,8%{transform:rotateX(0)}36%{transform:rotateX(-13deg)}50%{transform:rotateX(-90deg)}64%{transform:rotateX(-167deg)}92%,100%{transform:rotateX(-180deg)}}
-.f1{animation-name:f1}.f2{animation-name:f2}@keyframes f1{0%,30%{opacity:1}44%,100%{opacity:0}}@keyframes f2{0%,56%{opacity:0;transform:rotateX(180deg)}70%,100%{opacity:1;transform:rotateX(180deg)}}
+.f1{animation-name:f1}.f2{animation-name:f2}/* the two sides change places when the sheet stands on its edge, so one of them is always there */@keyframes f1{0%,50.01%{opacity:1}50.02%,100%{opacity:0}}@keyframes f2{0%,49.98%{opacity:0;transform:rotateX(180deg)}49.99%,100%{opacity:1;transform:rotateX(180deg)}}
 .w-over .ln{animation-name:lnv}@keyframes lnv{0%,8%{opacity:0;transform:scaleX(.1)}42%,58%{opacity:1;transform:none}84%,100%{opacity:0;transform:none}}
 /* shadow */
 .w-shadow .s1{opacity:.7;transform-origin:50% 96%;animation-name:s1}@keyframes s1{0%{opacity:.66;transform:skewX(-6deg)}60%,100%{opacity:0;transform:skewX(-6deg) scale(1.5)}}

@@ -1,7 +1,7 @@
 /* until the thread's small pieces are wound, nothing stands in for them */
 :root{--yarn:linear-gradient(#0000,#0000);--yarnv:var(--yarn);--sew:var(--yarn);--sewh:var(--yarn);--bd0:var(--yarn);--bd1:var(--yarn);--bd2:var(--yarn)}
 /* ===== the thread. u: how much of a piece is drawn (0 to 1), v: how much has been pulled through ===== */
-#home{position:relative;--ty:72svh}.wide #home{--ty:80svh}/* what keeps the gutter bare while the thread is in the picture */.tcv{position:absolute;z-index:2;width:18px;background:var(--bg);transform-origin:50% 100%;pointer-events:none;will-change:transform}.thr{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:clip}.tk{position:absolute;left:0;width:1px;height:1px;pointer-events:none}
+#home{position:relative;--ty:72svh}.wide #home{--ty:80svh}/* what keeps the gutter bare while the thread is in the picture */.tcv{position:absolute;z-index:2;width:18px;background:var(--bg);pointer-events:none;will-change:opacity}.wide .tS{will-change:opacity}.thr{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:clip}.tk{position:absolute;left:0;width:1px;height:1px;pointer-events:none}
 .tG,.tS{position:absolute;left:0;pointer-events:none;overflow:visible}.tS{top:0;z-index:3}
 :is(.thr,.tS) stop,.tK linearGradient stop{stop-color:color-mix(in oklab,var(--tc) 62%,#fff)}
 .thr svg,.tS svg,.tK svg{display:block;overflow:visible;fill:none;stroke-linejoin:round}.tl{stroke-dasharray:1 1.2;stroke-dashoffset:calc(1 - var(--u,0) - var(--v,0))}

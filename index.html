@@ -70,7 +70,7 @@ a{color:var(--sf);text-decoration:none}img{display:block;-webkit-user-drag:none}
 /* over */
 .wd,.fc{position:absolute;inset:0;transform-origin:50% 60%}.w-over{perspective:calc(1100*var(--k));perspective-origin:50% 60%}.wd{transform-style:preserve-3d;animation-name:wd}.fc{backface-visibility:hidden}.f2{transform:rotateX(180deg)}
 @keyframes wd{0%,8%{transform:rotateX(0)}36%{transform:rotateX(-13deg)}50%{transform:rotateX(-90deg)}64%{transform:rotateX(-167deg)}92%,100%{transform:rotateX(-180deg)}}
-.f1{animation-name:f1}.f2{animation-name:f2}@keyframes f1{0%,30%{opacity:1}44%,100%{opacity:0}}@keyframes f2{0%,56%{opacity:0;transform:rotateX(180deg)}70%,100%{opacity:1;transform:rotateX(180deg)}}
+.f1{animation-name:f1}.f2{animation-name:f2}/* the two sides change places when the sheet stands on its edge, so one of them is always there */@keyframes f1{0%,50.01%{opacity:1}50.02%,100%{opacity:0}}@keyframes f2{0%,49.98%{opacity:0;transform:rotateX(180deg)}49.99%,100%{opacity:1;transform:rotateX(180deg)}}
 .w-over .ln{animation-name:lnv}@keyframes lnv{0%,8%{opacity:0;transform:scaleX(.1)}42%,58%{opacity:1;transform:none}84%,100%{opacity:0;transform:none}}
 /* shadow */
 .w-shadow .s1{opacity:.7;transform-origin:50% 96%;animation-name:s1}@keyframes s1{0%{opacity:.66;transform:skewX(-6deg)}60%,100%{opacity:0;transform:skewX(-6deg) scale(1.5)}}
@@ -130,7 +130,7 @@ a{color:var(--sf);text-decoration:none}img{display:block;-webkit-user-drag:none}
 /* until the thread's small pieces are wound, nothing stands in for them */
 :root{--yarn:linear-gradient(#0000,#0000);--yarnv:var(--yarn);--sew:var(--yarn);--sewh:var(--yarn);--bd0:var(--yarn);--bd1:var(--yarn);--bd2:var(--yarn)}
 /* ===== the thread. u: how much of a piece is drawn (0 to 1), v: how much has been pulled through ===== */
-#home{position:relative;--ty:72svh}.wide #home{--ty:80svh}/* what keeps the gutter bare while the thread is in the picture */.tcv{position:absolute;z-index:2;width:18px;background:var(--bg);transform-origin:50% 100%;pointer-events:none;will-change:transform}.thr{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:clip}.tk{position:absolute;left:0;width:1px;height:1px;pointer-events:none}
+#home{position:relative;--ty:72svh}.wide #home{--ty:80svh}/* what keeps the gutter bare while the thread is in the picture */.tcv{position:absolute;z-index:2;width:18px;background:var(--bg);pointer-events:none;will-change:opacity}.wide .tS{will-change:opacity}.thr{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:clip}.tk{position:absolute;left:0;width:1px;height:1px;pointer-events:none}
 .tG,.tS{position:absolute;left:0;pointer-events:none;overflow:visible}.tS{top:0;z-index:3}
 :is(.thr,.tS) stop,.tK linearGradient stop{stop-color:color-mix(in oklab,var(--tc) 62%,#fff)}
 .thr svg,.tS svg,.tK svg{display:block;overflow:visible;fill:none;stroke-linejoin:round}.tl{stroke-dasharray:1 1.2;stroke-dashoffset:calc(1 - var(--u,0) - var(--v,0))}
@@ -600,10 +600,10 @@ async function fill(box,o){if(box._o===o&&(box._on||box._busy))return;box._o=o;b
    st.append(w,el('sl hush'));
    const real=st,ro=o;
    try{await Promise.race([ok,new Promise((_,n)=>setTimeout(n,1500))]);if(m.decode)await m.decode()}catch(e){/* no photo, or a slow one: the scene the app would have drawn stands in. A late photo takes its place only while nobody is looking */
-    ok.then(()=>m.decode?m.decode():0).then(()=>{const put=()=>{if(mine!==box._n||!box.isConnected)return;const r=box.getBoundingClientRect();if(box._un?box._un():r.bottom<0||r.top>innerHeight){COL(box.closest('[data-id]')||box,ro);box.replaceChildren(real);box._re&&box._re()}else setTimeout(put,900)};put()}).catch(()=>{});
+    ok.then(()=>m.decode?m.decode():0).then(()=>{const put=()=>{if(mine!==box._n||!box.isConnected)return;const r=box.getBoundingClientRect();if(box._un?box._un():r.bottom<0||r.top>innerHeight){COL(box.closest('[data-id]')||box,ro);box.replaceChildren(real);box._in&&box._in();box._re&&box._re()}else setTimeout(put,900)};put()}).catch(()=>{});
     o={...pickScene(box._p||{sub:'news',top:''}),seed:1};if(thingOK(ro.b)){o.b=ro.b;o.light2=ro.light2;if(o.how=='counts'||o.how=='still')o.how='over'}if(o.how=='inside')o.how=insideWay(o);COL(box.closest('[data-id]')||box,o);st=await SCN.draw(o,box)}}
   else st=await SCN.draw(o,box);
-  if(mine!==box._n)return;box.replaceChildren(st);box._on=1;st.animate&&!RM.matches&&st.animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease-out'})}
+  if(mine!==box._n)return;box.replaceChildren(st);box._in&&box._in();box._on=1;st.animate&&!RM.matches&&st.animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease-out'})}
  catch(e){if(mine===box._n){box.replaceChildren(el('st w-none'));box._on=1}}
  finally{if(mine===box._n)box._busy=0}}
 const empty=box=>{if(!box._on&&!box._busy)return;box._n=(box._n||0)+1;box._on=box._busy=0;if(box._q){SCN.drop(box._q);box._q=0}box._o=null;box.replaceChildren()};
@@ -964,9 +964,10 @@ const THR=(()=>{const AB=Array.from({length:92},(_,i)=>String.fromCharCode(35+i)
   const tie=X2.sort((a,b)=>a-b).filter((_,i)=>i%2).map(i=>{const at=(q,k)=>q.slice(Math.max(0,i-k),i+k);return`<g class="ty" style="--i:${(i/Q.length).toFixed(3)}"><path class="yc" d="M${ln(at(Q,2))}"/>${D.map((q,n)=>`<path class="y${n}" d="M${ln(at(q,4))}"/>`).join('')}</g>`}).join('');
   const g=$('svg',s);g.insertAdjacentHTML('beforeend',tie+L.slice(0,n).map((z,i)=>{const t=(i+.7)/(n+.4),a=Math.atan2(Y(t+.01)-Y(t),X(t+.01)-X(t))*57.3+r(-10,10);return`<g transform="translate(${f1(X(t))} ${f1(Y(t))}) rotate(${f1(a)})"><g class="bd" style="--i:${i}">${YARN.bead(r,r(5.1,5.9))}</g></g>`}).join(''));w.replaceChildren(s);CLOTH.put(w,L.slice(0,n).map(z=>z.a._p).filter(Boolean),date,Math.min(a,b)+2,Math.min(Math.abs(b-a)-4,wide?400:500),y+sag*.7-3);ON.push({k:'K',e:s,y:yk,h:hh})};
  /* the loose end leans back as the page moves, and swings to rest when it stops: one small spring, only while something moves */
- let FR=null,fk=null,sw=0,sv=0,sy=0,sR=0,st0=0,rp=0;const tips=()=>{if(!FR){const NS='http://www.w3.org/2000/svg';FR=document.createElementNS(NS,'g');FR.setAttribute('class','fr');FR._d=[0,1,2].map(k=>{const p=document.createElementNS(NS,'path');p.setAttribute('class','y'+k);FR.append(p);return p})}fk=null;rp=0;FR.remove();if(RM.matches)return;sy=scrollY;st0=performance.now();sway()};
+ let FR=null,fk=null,sw=0,sv=0,sy=0,sR=0,st0=0,rp=0,sT0=0,sw0=0;const tips=()=>{if(!FR){const NS='http://www.w3.org/2000/svg';FR=document.createElementNS(NS,'g');FR.setAttribute('class','fr');FR._d=[0,1,2].map(k=>{const p=document.createElementNS(NS,'path');p.setAttribute('class','y'+k);FR.append(p);return p})}fk=null;rp=0;FR.remove();if(RM.matches)return;sy=scrollY;st0=performance.now();sway()};
  const done=q=>1-parseFloat(getComputedStyle($('.tl',q.e)).strokeDashoffset);
- const sway=()=>{if(!sR&&FR&&!RM.matches)sR=requestAnimationFrame(f=>{sR=0;const y=scrollY,d=Math.max(-60,Math.min(60,y-sy)),early=f-st0<3300;sy=y;sv+=-d*.5-sw*.075-sv*.17+(early?S2(f/95)*1.2:0);sw=Math.max(-46,Math.min(46,sw+sv));
+ /* sixty steps a second, whatever the screen does; between two steps it is drawn part of the way */
+ const sway=()=>{if(!sR&&FR&&!RM.matches)sR=requestAnimationFrame(f=>{sR=0;const y=scrollY,early=f-st0<3300;if(f-sT0>120)sT0=f-17;const n=Math.min(6,Math.floor((f-sT0)/16.6667+.02)),d=n?Math.max(-60,Math.min(60,(y-sy)/n)):0;if(n){sy=y;sT0+=n*16.6667}for(let i=0;i<n;i++){sw0=sw;sv+=-d*.5-sw*.075-sv*.17+(early?S2(f/95)*1.2:0);sw=Math.max(-46,Math.min(46,sw+sv))}const lean=sw0+(sw-sw0)*Math.min(1,Math.max(0,(f-sT0)/16.6667));
   /* the piece in hand is the first that isn't whole yet; the first two of the day draw themselves */
   const tip=y-home.offsetTop+SV*tipY();let q=null,u=0;if(early&&HD&&(u=done(HD))<.999)q=HD;else for(const z of ON){if(z.k=='b')continue;if(z.fi){if(early&&(u=done(z))<.999){q=z;break}continue}u=(tip-z.y)/z.h;if(u<1){q=z;break}}
   /* it lives in the drawing of its piece and takes its colour. Written as a line and not moved as a layer, which would have the page sorted again on every frame */
@@ -976,8 +977,8 @@ const THR=(()=>{const AB=Array.from({length:92},(_,i)=>String.fromCharCode(35+i)
   if(!q||q.k=='K'){if(fk!==q){fk=q;FR.remove()}}
   else{u=Math.max(0,u);let x,Y,a=90;if(q.k=='W'){x=8;Y=u*q.h}else{const P=q.P||(q.P=YARN.flat(q.e._d).P),n=u*(P.length-1),i=Math.min(P.length-2,n|0),t=n-i,A=P[i],B=P[i+1],C=P[Math.min(P.length-1,i+3)],Z=P[Math.max(0,i-2)];x=A[0]+(B[0]-A[0])*t;Y=A[1]+(B[1]-A[1])*t;a=Math.atan2(C[1]-Z[1],C[0]-Z[0])*57.3}
    if(fk!==q){fk=q;const g=q.k=='W'?$('.wt',q.e):$('svg',q.e),l=q.k!='W'&&$('.tl',g);l?FR.setAttribute('stroke',l.getAttribute('stroke')):FR.removeAttribute('stroke');g.append(FR)}
-   END.forEach((p,k)=>{let d='';for(let i=0;i<p.length;i+=2){/* it bends more towards its tip */const w=(a+sw*(.35+Math.max(0,p[i])/14))/57.3,c=C2(w),n=S2(w);d+=(i?i==2?'C':' ':'M')+f1(x+p[i]*c-p[i+1]*n)+' '+f1(Y+p[i]*n+p[i+1]*c)}FR._d[k].setAttribute('d',d)})}
-  if(early||rp||Math.abs(sw)>.2||Math.abs(sv)>.1||d)sway()})};
+   END.forEach((p,k)=>{let d='';for(let i=0;i<p.length;i+=2){/* it bends more towards its tip */const w=(a+lean*(.35+Math.max(0,p[i])/14))/57.3,c=C2(w),n=S2(w);d+=(i?i==2?'C':' ':'M')+f1(x+p[i]*c-p[i+1]*n)+' '+f1(Y+p[i]*n+p[i+1]*c)}FR._d[k].setAttribute('d',d)})}
+  if(early||rp||Math.abs(sw)>.2||Math.abs(sv)>.1||d||y!=sy)sway()})};
  addEventListener('scroll',sway,{passive:true});
  /* browsers that can't tie a movement to the scroll, and readers who want none: the same thread, stepped */
  let sT=0;const step3=()=>{if(sT)return;sT=requestAnimationFrame(()=>{sT=0;const top=scrollY-home.offsetTop,tip=top+SV*tipY();for(const q of ON){const on=q.y<top+vh*1.3&&q.y+q.h>top-vh;let u=(tip-q.y)/q.h;u=u<0?0:u>1?1:u;if(RM.matches)u=1;if(q.k=='S'&&q.e.classList.contains('first'))u=1;if(!on||q.u===u)continue;q.u=u;q.e.style.setProperty('--u',u.toFixed(4))}})};
@@ -1077,7 +1078,7 @@ const DAWN=(()=>{let V=null;const S2=Math.sin,DPR=()=>Math.min(2,devicePixelRati
  const frame=t=>{const v=V;if(!v)return;const dt=Math.min(.034,(t-v.last)/1000);v.last=t;if(v.n){const P=v.P,n=v.n,l=v.L*(v.lit?Math.max(.02,1-Math.pow(Math.min(1,Math.max(0,(t-v.lit-130)*v.sp/430)),2)):1)/n;let pin=null;
    if(v.tg&&!v.lit){const u=(t-v.tg)/230;pin=[P[n][0],v.y0+v.L+46*S2(Math.min(1,u)*Math.PI/2)];if(u>=1)light()}
    else if(v.f&&!v.lit){/* it gives a little, and then it holds */const dx=v.f[2]-v.ax,dy=v.f[3]-v.y0,d=Math.hypot(dx,dy)||1,m=d>v.L?v.L+(d-v.L)*.55:d,near=Math.min(1,(t-v.f[4])/110);pin=[P[n][0]+(v.ax+dx/d*m-P[n][0])*near,P[n][1]+(v.y0+dy/d*m-P[n][1])*near];const pulled=Math.hypot(pin[0]-v.ax,pin[1]-v.y0)-v.L;if(pulled>34&&v.f[3]-v.f[1]>16){light();pin=null}}
-   for(let s=0;s<3;s++){const h=dt/3;for(let i=1;i<=n;i++){const p=P[i],vx=(p[0]-p[2])*.992,vy=(p[1]-p[3])*.992;p[2]=p[0];p[3]=p[1];p[0]+=vx+S2(t/900+i*.16)*.9*h*h*60;p[1]+=vy+2300*h*h}
+   v.ac=(v.ac||0)+dt;/* the chain moves in steps of one length, so it falls the same on every screen */const h=1/240;for(;v.ac>=h;v.ac-=h){for(let i=1;i<=n;i++){const p=P[i],vx=(p[0]-p[2])*.994,vy=(p[1]-p[3])*.994;p[2]=p[0];p[3]=p[1];p[0]+=vx+S2(t/900+i*.16)*.9*h*h*60;p[1]+=vy+2300*h*h}
     for(let q=0;q<14;q++){P[0][0]=v.ax;P[0][1]=v.y0;if(pin){P[n][0]=pin[0];P[n][1]=pin[1]}for(let i=1;i<=n;i++){const a=P[i-1],b=P[i],x=b[0]-a[0],y=b[1]-a[1],d=Math.hypot(x,y)||1,g=(d-l)/d*.5;if(i>1){a[0]+=x*g;a[1]+=y*g;b[0]-=x*g;b[1]-=y*g}else{b[0]-=x*g*2;b[1]-=y*g*2}}}if(pin){P[n][2]=P[n][0];P[n][3]=P[n][1]}}}
   dark(v,t);const x=v.r;x.setTransform(v.k,0,0,v.k,0,0);x.clearRect(0,0,v.W,v.H);
   if(v.n&&v.on==1){const al=Math.min(1,(t-v.t0)/420)*(v.lit?Math.max(0,1-(t-v.lit)*v.sp/560):1);if(al>0){x.globalAlpha=al;x.lineCap=x.lineJoin='round';const Q=[];for(let i=0;i<=8;i++)Q.push([v.x0+(v.ax-14-v.x0)*i/8,v.y0+S2(i*1.7)*.5]);Q.push([v.ax-5,v.y0+.6],[v.ax-.6,v.y0+5]);for(let i=1;i<=v.n;i++)Q.push(v.P[i]);
@@ -1085,7 +1086,7 @@ const DAWN=(()=>{let V=null;const S2=Math.sin,DPR=()=>Math.min(2,devicePixelRati
    /* the bead that holds the light */const z=v.P[v.n];x.fillStyle='#FFE9C4';x.beginPath();x.arc(z[0],z[1]+3,5.4,0,7);x.fill();x.strokeStyle='rgba(150,96,36,.75)';x.lineWidth=1;for(const q of[-2.4,0,2.4]){x.beginPath();x.moveTo(z[0]+q-1,z[1]-1.6);x.quadraticCurveTo(z[0]+q+1.8,z[1]+3,z[0]+q-.4,z[1]+7.6);x.stroke()}x.globalAlpha=1}}
   if(v.lit&&v.M.length){const u=(t-v.lit)/1000;for(const m of v.M){const k=1-Math.exp(-u*2.1),a=Math.max(0,1-u/1.55)*(.5+.5*S2(u*9+m[4]*9));if(a<=0)continue;x.globalAlpha=a;x.fillStyle='#FFD79A';x.beginPath();x.arc(m[0]+m[2]*k+S2(u*3+m[4]*6)*5,m[1]+m[3]*k-u*16,m[5],0,7);x.fill()}x.globalAlpha=1}
   if(v.done&&(!v.M.length||t-v.lit>1550)){stop();return}if(v.done&&v.e.style.pointerEvents!='none')v.e.style.pointerEvents='none';v.q=requestAnimationFrame(frame)};
- addEventListener('scroll',()=>{if(V&&!V.lit&&scrollY>24)light(1.7)},{passive:true});addEventListener('keydown',()=>{if(V&&!V.lit)light(1.7)});/* a phone that is turned round doesn't wait */addEventListener('resize',()=>{if(V&&!V.lit&&innerWidth!=V.W)light(1.7)});
+ /* a reader who goes on reading sees the dark go at once, and nothing more is drawn for it */addEventListener('scroll',()=>{const v=V;if(!v||scrollY<=24)return;if(!v.lit)light(1.7);if(v.z)return;v.z=1;v.e.style.pointerEvents='none';const a=v.e.animate([{opacity:1},{opacity:0}],{duration:260,easing:'ease-out',fill:'forwards'});v.zT=setTimeout(()=>{if(V===v)cancelAnimationFrame(v.q)},60);a.onfinish=()=>{if(V===v)stop()}},{passive:true});addEventListener('keydown',()=>{if(V&&!V.lit)light(1.7)});/* a phone that is turned round doesn't wait */addEventListener('resize',()=>{if(V&&!V.lit&&innerWidth!=V.W)light(1.7)});
  return{veil,go}})();
 /* ---------- Home: the first post, told in full, then the next. Nothing else on the page ---------- */
 const home=$('#home');let DAY=null,LIST=[],PEND=null;
@@ -1118,9 +1119,11 @@ const WIDE=()=>document.documentElement.classList.contains('wide'),TFULL=640,TLA
 const clamp1=x=>x<0?0:x>1?1:x,mkOf=a=>a._mk||(a._mk=$('.mk',a)),stOf=a=>a._st||(a._st=$('.stage',a));
 let gapV=0;const gapOf=a=>{if(a._gv!==gapV){a._gv=gapV;a._g=parseFloat(getComputedStyle(mkOf(a)).marginTop)||0}return a._g};
 const goalOf=(a,sv,w)=>{const y=mkOf(a).getBoundingClientRect().top,sh=stOf(a).offsetHeight,y0=w?sv*.53:sh+gapOf(a)+36,y1=w?sv*.28:sh+22;return clamp1((y0-y)/Math.max(60,y0-y1))};
-const turned=(a,p)=>{if(a._v===p)return;a._v=p;const b=a._bx||(a._bx=$('.box',a)),t=a._s2&&a._s2.isConnected?a._s2:a._s2=$('.tS',stOf(a)),w=WIDE();/* a scene that has just come in reads --p; after that its movements are set by hand, which costs a third of styling it again */
+/* a scene is taken away when its post is far off, and made again on the way back: the new one opens as far as the old one was, at once */
+const bxOf=a=>{const b=$('.box',a);b._in=()=>{const v=a._v;if(v!=null){a._v=undefined;turned(a,v)}};return b};
+const turned=(a,p)=>{if(a._v===p)return;a._v=p;const b=a._bx||(a._bx=bxOf(a)),t=a._s2&&a._s2.isConnected?a._s2:a._s2=$('.tS',stOf(a)),w=WIDE();/* a scene that has just come in reads --p; after that its movements are set by hand, which costs a third of styling it again */
  const st=b.firstElementChild;if(st&&st===a._an0)for(const n of a._an)n.currentTime=(p-a._p0)*1000;else{b.style.setProperty('--p',p.toFixed(4));if(st){a._an0=st;a._p0=+p.toFixed(4);a._an=st.getAnimations({subtree:true}).filter(n=>n.animationName)}}
- if(t)t.style.setProperty('--v',clamp1((p-(w?.3:.08))/.6).toFixed(3));if(w&&a._tm)a._tm.style.transform=`scaleY(${(1-clamp1(p/.34)).toFixed(4)})`};
+ /* beside an open page the loop gives way to the straight thread, both in their places, so there is never a loose piece */if(w){if(a._tm){const k=1-clamp1((p-.04)/.36);a._tm.style.opacity=k.toFixed(3);if(t)t.style.opacity=k.toFixed(3)}}else if(t)t.style.setProperty('--v',clamp1((p-.08)/.6).toFixed(3))};
 const turnRun=set=>{let q=0,last=0;const f=t=>{q=0;const dt=Math.min(40,last?t-last:8),sv=THR.svh(),w=WIDE(),J=[];last=t;let more=false;
   for(const a of set){if(!mkOf(a)||!stOf(a))continue;const g=goalOf(a,sv,w),r=stOf(a).getBoundingClientRect(),seen=r.bottom>0&&r.top<innerHeight,v=a._v;let p=g;
    if(RM.matches)p=g>.5?1:0;else if(seen&&v!=null&&Math.abs(g-v)>.0006){const d=(g-v)*(1-Math.exp(-dt/TLAG)),m=dt/TFULL;p=v+(d>m?m:d<-m?-m:d);more=true}
@@ -1566,26 +1569,28 @@ function flip(L,at=0){const w=el('bkw'),N=L.length;w.innerHTML=`<div class="bka"
  const kill=pg=>{empty(pg.box);pg.K.remove();if(pg.F)pg.F.remove();for(const c of[pg.fr,pg.bk,pg.fl])if(c)c.width=0;P.delete(pg.i)};
  /* a page is paper: its scene is made of a dozen moving layers, so it is drawn once into one picture, and a turn carries only that */
  const flat=async(pg,air)=>{const b=pg.box,st=b.firstElementChild;if(own&&!air||!st||pg.fl&&(!wide||st===pg.fl)||st.classList.contains('w-none')||!P.has(pg.i))return;const w=b.clientWidth,h=b.clientHeight,k=Math.min(wide?2.5:2.2,devicePixelRatio||1);if(!w)return;const c=document.createElement('canvas');c.className='bkfl';c.width=Math.round(w*k);c.height=Math.round(h*k);const x=c.getContext('2d'),cs=getComputedStyle(st),op=+cs.opacity;x.imageSmoothingQuality='high';for(const q of['--c1','--c2'])st.style.setProperty(q,cs.getPropertyValue(q));st.getAnimations().forEach(a=>a.cancel());st.classList.add('fix');try{await flatScene(st,x,0,0,c.width)}catch(e){return}
-  x.globalCompositeOperation='destination-in';for(const[X,Y,A]of[[0,c.height,[[.008,0],[.09,1],[.9,1],[.992,0]]],[c.width,0,[[0,0],[.09,1],[.91,1],[1,0]]]]){const g=x.createLinearGradient(0,0,X,Y);A.forEach(q=>g.addColorStop(q[0],q[1]?'#000':'#0000'));x.fillStyle=g;x.fillRect(0,0,c.width,c.height)}pg.fl=c;if(!wide){b.replaceChildren();const seen=!own&&pg.i==cur;if(seen&&pg.fr&&!RM.matches)pg.pa=performance.now();pg.fr=null;paper(pg);if(seen||own)paint();return}b.replaceChildren(c);/* it takes the scene's place as it is: a scene still coming up goes on coming up, and nothing blinks */if(op<.99&&!RM.matches)c.animate([{opacity:op},{opacity:1}],{duration:320*(1-op),easing:'ease-out'})};
+  x.globalCompositeOperation='destination-in';for(const[X,Y,A]of[[0,c.height,[[.008,0],[.09,1],[.9,1],[.992,0]]],[c.width,0,[[0,0],[.09,1],[.91,1],[1,0]]]]){const g=x.createLinearGradient(0,0,X,Y);A.forEach(q=>g.addColorStop(q[0],q[1]?'#000':'#0000'));x.fillStyle=g;x.fillRect(0,0,c.width,c.height)}pg.fl=c;if(!wide){b.replaceChildren();/* one that comes while its page can be seen comes up softly, also in the middle of a turn */const seen=pg.i==now.i||pg.i==now.i+1&&!!(now.l||now.t);if(seen&&pg.fr&&!RM.matches)pg.pa=performance.now();pg.fr=null;paper(pg);if(seen)paint();return}b.replaceChildren(c);/* it takes the scene's place as it is: a scene still coming up goes on coming up, and nothing blinks */if(op<.99&&!RM.matches)c.animate([{opacity:op},{opacity:1}],{duration:320*(1-op),easing:'ease-out'})};
  /* ---- one page: everything in one drawing. fr and bk are its two sides, made in a quiet moment, or on the spot when the reader is quicker ---- */
  let dk=1,sh=null,now={i:-1,t:0,l:null,e:0};const paper=pg=>{if(!pg.fr)pg.fr=PAPER.front(pg.K,pg.fl,dk);return pg.fr},paperB=pg=>pg.bk||(pg.bk=PAPER.back(pg.K,pg.th,Math.min(dk,1.5)));
  const half=(l,side,far)=>{/* all that lies on one side of the line, side -1 left of it */const d=side*far;cx.beginPath();for(const[a,b]of[[.4*-side,-far],[.4*-side,far],[d,far],[d,-far]])cx.lineTo(l.f+l.cx*a-l.sx*-b*1,l.y-l.sx*a+l.cx*b);cx.closePath();cx.clip()};
  const lineF=l=>cx.transform(l.cx,-l.sx,l.sx,l.cx,l.f,l.y);
+ /* the front of a page; a picture that came late comes up softly */const sheet=p=>{const k=p.pa?Math.min(1,(performance.now()-p.pa)/260):1;cx.drawImage(paper(p),0,0,W,H);if(k<1){const a=cx.globalAlpha;cx.globalAlpha=a*(1-k);cx.fillStyle=p.bg||(p.bg=getComputedStyle(p.K._n).backgroundColor);cx.fillRect(0,0,W,p.lh||(p.lh=$('.bkl',p.K).offsetHeight));cx.globalAlpha=a;if(!pR)pR=requestAnimationFrame(()=>{pR=0;paint()})}else p.pa=0};let pR=0;
  const paint=()=>{if(wide||!W)return;const{i,t,l,T,e,u}=now,A=P.get(i),B=P.get(i+1),lt=isLt();cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);if(!A)return;cx.setTransform(dk,0,0,dk,0,150*dk);
-  if(!l){if(t>0&&B){cx.drawImage(paper(B),0,0,W,H);cx.globalAlpha=1-t}
-   /* a picture that came late comes up softly */const k=A.pa?Math.min(1,(performance.now()-A.pa)/260):1;cx.drawImage(paper(A),0,0,W,H);if(k<1){cx.globalAlpha=1-k;cx.fillStyle=getComputedStyle(A.K._n).backgroundColor;cx.fillRect(0,0,W,$('.bkl',A.K).offsetHeight);requestAnimationFrame(paint)}else A.pa=0;cx.globalAlpha=1;return}
-  const far=Math.hypot(W,H)*1.6;if(B){cx.save();cx.beginPath();cx.rect(0,0,W,H);cx.clip();cx.save();half(l,1,far);cx.drawImage(paper(B),0,0,W,H);cx.restore();lineF(l);const g=cx.createLinearGradient(0,0,130,0);(lt?[[0,'#17130e66'],[.2,'#17130e38'],[.48,'#17130e17'],[1,'#17130e00']]:[[0,'#000d'],[.16,'#0009'],[.42,'#0005'],[1,'#0000']]).forEach(q=>g.addColorStop(...q));cx.globalAlpha=e;cx.fillStyle=g;cx.fillRect(0,-far,130,2*far);cx.restore()}
-  cx.save();half(l,-1,far);cx.drawImage(paper(A),0,0,W,H);
+  if(!l){if(t>0&&B){sheet(B);cx.globalAlpha=1-t}
+   sheet(A);return}
+  const far=Math.hypot(W,H)*1.6;if(B){cx.save();cx.beginPath();cx.rect(0,0,W,H);cx.clip();cx.save();half(l,1,far);sheet(B);cx.restore();lineF(l);const g=cx.createLinearGradient(0,0,130,0);(lt?[[0,'#17130e66'],[.2,'#17130e38'],[.48,'#17130e17'],[1,'#17130e00']]:[[0,'#000d'],[.16,'#0009'],[.42,'#0005'],[1,'#0000']]).forEach(q=>g.addColorStop(...q));cx.globalAlpha=e;cx.fillStyle=g;cx.fillRect(0,-far,130,2*far);cx.restore()}
+  cx.save();half(l,-1,far);sheet(A);
   /* its back, turned over the line */cx.transform(...T);if(!sh)sh=PAPER.shade(W,H);cx.globalAlpha=Math.min(1,u/.05);cx.drawImage(sh,-sh._m,-sh._m,W+2*sh._m,H+2*sh._m);cx.globalAlpha=1;cx.drawImage(paperB(A),0,0,W,H);cx.beginPath();cx.rect(0,0,W,H);cx.clip();cx.setTransform(dk,0,0,dk,0,150*dk);lineF(l);
   const c=A.cl||(A.cl=[22,46,60].map(n=>PAPER.colour(n==60?'color-mix(in oklab,var(--c2) 60%,#fff6)':`color-mix(in oklab,var(--c2) ${n}%,#0000)`,getComputedStyle(A.K).getPropertyValue('--c2')))),g=cx.createLinearGradient(-190,0,0,0);
   (lt?[[0,'#0000'],[.4,'#3a2a1412'],[.8,'#3a2a144d'],[.88,'#3a2a1459'],[.96,'#fff6'],[1,'#fffb']]:[[0,'#0000'],[.3,'#0000001f'],[.62,'#00000059'],[.74,'#0000006b'],[.84,'#0003'],[.91,c[0]],[.97,c[1]],[.992,c[2]],[1,'#fff3']]).forEach(q=>g.addColorStop(...q));cx.fillStyle=g;cx.fillRect(-190,-far,190.6,2*far);cx.restore()};
  /* the pages round the one in hand, made and drawn in a quiet moment, so the next turn finds them ready */
- const ready=()=>{clearTimeout(idleT);idleT=setTimeout(()=>{if(own||!W)return;for(const j of near())if(j>=0&&j<N&&!P.has(j))make(j);draw(++dn);for(const pg of[...P.values()])if(Math.abs(pg.i-cur)>3)kill(pg);place(pos)},scrub?140:30)};
+ const ready=()=>{clearTimeout(idleT);idleT=setTimeout(()=>{if(own||!W)return;for(const j of near())if(j>=0&&j<N&&!P.has(j))make(j);draw(++dn);for(const pg of[...P.values()])if(Math.abs(pg.i-cur)>3)kill(pg);/* once, to put what was just made in its place; the book at rest does nothing */laid=1;place(pos);laid=0},scrub?140:30)};let laid=0;
  /* one picture after another, each in a quiet moment, so no two of them ever fall into the same frame */
  let ld=1;/* the way the reader is leafing */const near=()=>[cur,cur+1,cur-1,cur+2*ld,cur+3*ld];
  /* leafing quickly: the next pages are asked for while this one is still in the air, so none of them comes up without its picture */
- let an=0;const ahead=async(c,d)=>{const n=++an;ld=d;for(let k=1;k<4;k++){const j=c+d*k;if(j<0||j>=N)return;await new Promise(r=>idle(r));if(n!=an||!W||!w.isConnected)return;const pg=P.get(j)||make(j);if(wide){fill(pg.box,pg.o);continue}if(pg.fl)continue;await fill(pg.box,pg.o);if(!w.isConnected||!P.has(j))return;await flat(pg,1);if(n!=an)return}};
- let dn=0;const draw=async n=>{for(const j of near()){const pg=P.get(j);if(!pg)continue;if(j!=cur)await new Promise(r=>idle(r));if(n!=dn||own||id!=null)return;await fill(pg.box,pg.o);if(wide&&Math.abs(j-cur)>1)continue;if(j!=cur)await new Promise(r=>idle(r));if(n!=dn||own||id!=null)return;await flat(pg);if(!wide){if(j!=cur)await new Promise(r=>idle(r));if(n!=dn||own||id!=null||!P.has(j))return;const nw=!pg.fr;paper(pg);if(nw&&j==cur)paint();if(Math.abs(j-cur)<2){await new Promise(r=>idle(r));if(n!=dn||own||id!=null||!P.has(j))return;paperB(pg)}}}};
+ /* the page next in line waits for a quiet moment too, but not for long */const soon=near=>new Promise(r=>near&&window.requestIdleCallback?requestIdleCallback(r,{timeout:90}):idle(r));
+ let an=0;const ahead=async(c,d)=>{const n=++an;ld=d;for(let k=1;k<4;k++){const j=c+d*k;if(j<0||j>=N)return;await soon(k==1);if(n!=an||!W||!w.isConnected)return;const pg=P.get(j)||make(j);if(wide){fill(pg.box,pg.o);continue}if(pg.fl)continue;await fill(pg.box,pg.o);if(!w.isConnected||!P.has(j))return;await flat(pg,1);if(n!=an)return}};
+ let dn=0;const draw=async n=>{for(const j of near()){const pg=P.get(j);if(!pg)continue;if(j!=cur)await soon(j==cur+ld);if(n!=dn||own||id!=null)return;await fill(pg.box,pg.o);if(wide&&Math.abs(j-cur)>1)continue;if(j!=cur)await soon(j==cur+ld);if(n!=dn||own||id!=null)return;await flat(pg);if(!wide){if(j!=cur)await soon(j==cur+ld);if(n!=dn||own||id!=null||!P.has(j))return;const nw=!pg.fr;paper(pg);if(nw&&j==cur)paint();if(Math.abs(j-cur)<2){await new Promise(r=>idle(r));if(n!=dn||own||id!=null||!P.has(j))return;paperB(pg)}}}};
  const set=(e,M,T,z,on)=>{const a=MS(M);if(e._t!==a){e._t=a;e.style.transform=a}const b=MS(M2(MI(M),T));if(e._u!==b){e._u=b;e._n.style.transform=b}if(e._z!==z){e._z=z;e.style.zIndex=z}if(e._on!==on){e._on=on;e.style.visibility=on?'visible':'hidden'}};
  /* the page in hand lies still, and is cut where it lies. It must never be turned and turned back: every edge in its picture would shimmer */
  const cutK=(e,l,z,on)=>{const k=l?l.sx/l.cx:0,a=l?`polygon(-9px -9px,${(l.f+.4-k*(l.y+9)).toFixed(2)}px -9px,${(l.f+.4+k*(H+9-l.y)).toFixed(2)}px ${H+9}px,-9px ${H+9}px)`:'none';if(e._t!==a){e._t=a;e.style.clipPath=a}if(e._z!==z){e._z=z;e.style.zIndex=z}if(e._on!==on){e._on=on;e.style.visibility=on?'visible':'hidden'}};
@@ -1610,7 +1615,7 @@ function flip(L,at=0){const w=el('bkw'),N=L.length;w.innerHTML=`<div class="bka"
     if(fade){pg.K.style.opacity=d==0?1-t:1;if(d==1&&t>0)set(pg.F,R0,ID,0,1);pg.F.style.opacity=d==0?1-t:1}}
    if(wide){const lit=pg.F._z>3;if(!lit&&pg.F._a)pg.F._s.style.opacity=pg.F._c.style.opacity=pg.F._l.style.opacity=0;pg.F._a=lit}const ih=!(d==0&&!moving);if(pg.K.inert!==ih)pg.K.inert=ih}
   paint();
-  const n=Math.round(x);if(n!=cur){cur=n;if(cn)cn.textContent=`${n+1} of ${N}`;w._on&&w._on(n)}if(rg){th.style.transform=`translate3d(${((TW-15)*x/(N-1)).toFixed(2)}px,0,0)`;if(!scrub&&!moving)rg.value=x}if(!moving&&!own)ready()};
+  const n=Math.round(x);if(n!=cur){cur=n;if(cn)cn.textContent=`${n+1} of ${N}`;w._on&&w._on(n)}if(rg){th.style.transform=`translate3d(${((TW-15)*x/(N-1)).toFixed(2)}px,0,0)`;if(!scrub&&!moving)rg.value=x}if(!moving&&!own&&!laid)ready()};
  let tug=0;/* the last page lifts a little and settles */
  const kick=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;place(want)})};let want=at;
  /* ---- let go, or an arrow: the page goes on by itself, with the speed it had ---- */
@@ -1638,11 +1643,11 @@ function flip(L,at=0){const w=el('bkw'),N=L.length;w.innerHTML=`<div class="bka"
  /* b: the leaf that moves. caught: it was already in the air, and goes on from there. n: the page to come back to */
  const begin=(b,caught,n)=>{on=1;own=1;air=0;base=b;org=n;got=caught;far=0;tug=0;v.style.transform='';w.classList.add('held');if(!caught)G=lean();g1=G;Y=clamp(my,0,H);
   const t=clamp(pos-base,0,1),f=wide?W-t*W/2:W-t*W;off0=(wide?2*f-W:f)-mx;sx=mx;track();if(!caught)ahead(n,b<n?-1:1)};
- let hold=0;const track=()=>{if(!hold)hold=requestAnimationFrame(()=>{hold=0;if(!on)return;
+ let hold=0,hT=0;const track=()=>{if(!hold)hold=requestAnimationFrame(f=>{hold=0;if(!on)return;const dt=Math.min(50,Math.max(1,f-hT));hT=f;
    /* the fold goes with the finger at one steady pace, from the edge it starts at: a finger that sets out from the middle never has the fold
       run after it, and what trembles in the finger is not made larger. A page that was caught goes on from where it is. Up and down only lean
       the fold, slowly */
-   const t=got?clamp(tOf(fx(mx+off0)),0,1):clamp((base<org?1:0)-(mx-sx)/Math.max(W*.62,base<org?W-sx:sx),0,1),e=.22;Y+=(clamp(my,0,H)-Y)*e;G+=(clamp(g1+(my-y0)/H*.9,-1.2,1.2)-G)*e;
+   const t=got?clamp(tOf(fx(mx+off0)),0,1):clamp((base<org?1:0)-(mx-sx)/Math.max(W*.62,base<org?W-sx:sx),0,1),e=1-Math.exp(-dt/67);Y+=(clamp(my,0,H)-Y)*e;G+=(clamp(g1+(my-y0)/H*.9,-1.2,1.2)-G)*e;
    if(base>=N-1){tug=Math.min(.16,.16*(1-Math.exp(-t*2.2)));place(N-1)}else if(base<0){place(0);v.style.transform=`translate3d(${(26*(1-Math.exp(-Math.max(0,mx-sx)/160))).toFixed(1)}px,0,0)`}else place(base+Math.min(t,.9996))})};
  /* the page in the air is down: the swipe that waited for it goes on, under the finger or, when that has left, by itself */
  const next=()=>{if(!pend)return;const d=pend,n=Math.round(pos),here=!pr&&id!=null;pend=pr=0;if(here){begin(d>0?n:n-1,0,n);return}const to=clamp(n+d,0,N-1);if(to==n){if(d>0&&!RM.matches)lift();return}goal=to;G=lean();Y=clamp(my,0,H);buzz(4);run(pos,to,pv);ahead(to,d)};
@@ -1691,7 +1696,7 @@ function flip(L,at=0){const w=el('bkw'),N=L.length;w.innerHTML=`<div class="bka"
  w.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)turn(+b.dataset.t)});
  s.addEventListener('keydown',e=>{if(e.key=='Enter'){const pg=P.get(cur);if(pg)$('.bkt',pg.K).click()}});
  if(rg){rg.addEventListener('input',()=>{wT=0;pend=0;stopRun();scrub=1;own=1;G=.5;Y=H*.7;want=+rg.value;kick();clearTimeout(rg._t);rg._t=setTimeout(rg._e,500)});rg._e=()=>{clearTimeout(rg._t);if(!scrub)return;scrub=0;goal=Math.round(rg.value);run(pos,goal,0)};rg.addEventListener('change',rg._e)}
- w._go=n=>{wT=0;pend=0;stopRun();goal=n;rest(n)};w._n=()=>Math.max(0,cur);w._turn=turn;w._p=()=>({pos,own,tug,cur,W,H,/* a page without its picture, well into a turn */bare:!wide&&now.t>.1&&now.t<.9&&[now.i,now.i+1].some(j=>P.get(j)&&!P.get(j).fl)});return w}
+ w._go=n=>{wT=0;pend=0;stopRun();goal=n;rest(n)};w._n=()=>Math.max(0,cur);w._turn=turn;w._p=()=>({pos,own,tug,cur,W,H,/* how far a picture that came late is up */soft:Math.min(1,...[now.i,now.i+1].map(j=>P.get(j)).filter(p=>p&&p.pa).map(p=>(performance.now()-p.pa)/260)),/* a page that can be seen and waits for its picture */late:!wide&&[now.i,...now.t>0?[now.i+1]:[]].some(j=>P.get(j)&&!P.get(j).fl),/* a page without its picture, well into a turn */bare:!wide&&now.t>.1&&now.t<.9&&[now.i,now.i+1].some(j=>P.get(j)&&!P.get(j).fl)});return w}
 /* ---- the whole book ---- */
 const plural=(n,a,b)=>n==1?'1 '+a:n+' '+b;
 function yoursHTML(){const N=notesList(),H=marksList(),L=likedList(),W=wordsList(),lim=(A,f)=>A.slice(0,400).map(f).join('');
