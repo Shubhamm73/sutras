@@ -83,7 +83,7 @@
   "usd": 0.04855,
   "why": "first samples run: report failed before the audio was packed (fixed)"
  },
- "last_stop": "error",
+ "last_stop": "finished",
  "units": {
   "s0000": {
    "takes": 3,
@@ -5198,7 +5198,7 @@
  ],
  "summary": {
   "units": 1021,
-  "passed": 610,
-  "pitch_median": 187.0
+  "passed": 1008,
+  "pitch_median": 185.0
  }
 }
