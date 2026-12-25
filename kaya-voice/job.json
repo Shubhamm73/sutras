@@ -1,18 +1,13 @@
 {
- "about": "Kaya's whole voice in Sulafat, the voice Shubham picked on Dec 25 (the early clip: Sulafat, style A, gemini-3.8-flash-tts). One voice and one style for every line. Probe first, then reminders, sessions and meditations, counts, workout places, exercise names; failures read again in small batches.",
- "run": 3,
+ "about": "Dec 25 evening: Shubham's yes (\"Yes sure\", 9:13 PM IST) to 29 reworded reminder lines (kaya/voice/reminder-lines.md), same voice and settings as the first set; his limit $0.10 in all.",
+ "run": 4,
  "model": "gemini-3.8-flash-tts",
  "voice": "Sulafat",
  "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
  "join": " <long pause> ",
- "units": "units.json",
+ "units": "units-r2.json",
  "order": [
-  "reminder",
-  "calm",
-  "move",
-  "count",
-  "extra",
-  "name"
+  "reminder"
  ],
  "probe": [
   "s0000",
@@ -47,14 +42,12 @@
  },
  "min_match": 0.92,
  "pitch_tol": 0.2,
- "day_calls_max": 65,
+ "day_calls_max": 72,
  "gap_s": 8,
- "cap_usd": 1.9,
- "minutes": 120,
+ "cap_usd": 1.02053,
+ "minutes": 40,
  "recogniser": "small.en",
  "pace_min_words": 7,
  "pitch_min_words": 5,
- "first_retake": [
-  "reminder"
- ]
+ "first_retake": []
 }

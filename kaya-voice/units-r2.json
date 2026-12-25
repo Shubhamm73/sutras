@@ -1,0 +1,205 @@
+[
+{
+"id": "r2-bike-1",
+"text": "If you feel like it, there's still time for an easy ride today.",
+"group": "reminder",
+"act": "bike",
+"n": 1
+},
+{
+"id": "r2-bike-3",
+"text": "The bike is there whenever you're ready. Easy and slow is perfect.",
+"group": "reminder",
+"act": "bike",
+"n": 3
+},
+{
+"id": "r2-water-1",
+"text": "A few sips of water might feel nice about now.",
+"group": "reminder",
+"act": "water",
+"n": 1
+},
+{
+"id": "r2-water-2",
+"text": "This could be a good moment for a glass of water.",
+"group": "reminder",
+"act": "water",
+"n": 2
+},
+{
+"id": "r2-walk-1",
+"text": "How about two or three easy minutes on your feet?",
+"group": "reminder",
+"act": "walk",
+"n": 1
+},
+{
+"id": "r2-walk-2",
+"text": "Whenever you reach a pause, a two minute stroll could be lovely.",
+"group": "reminder",
+"act": "walk",
+"n": 2
+},
+{
+"id": "r2-stretch-1",
+"text": "A slow, easy stretch might feel good about now.",
+"group": "reminder",
+"act": "stretch",
+"n": 1
+},
+{
+"id": "r2-stretch-3",
+"text": "Whenever you like, a little stretch. Slow and easy.",
+"group": "reminder",
+"act": "stretch",
+"n": 3
+},
+{
+"id": "r2-stand-1",
+"text": "A minute on your feet, whenever it suits you.",
+"group": "reminder",
+"act": "stand",
+"n": 1
+},
+{
+"id": "r2-stand-2",
+"text": "How about a short pause away from the chair?",
+"group": "reminder",
+"act": "stand",
+"n": 2
+},
+{
+"id": "r2-stand-3",
+"text": "A small standing break, whenever you're ready.",
+"group": "reminder",
+"act": "stand",
+"n": 3
+},
+{
+"id": "r2-breathe-1",
+"text": "A slow breath or two, whenever you like.",
+"group": "reminder",
+"act": "breathe",
+"n": 1
+},
+{
+"id": "r2-eyes-3",
+"text": "A little break from the screen might be nice.",
+"group": "reminder",
+"act": "eyes",
+"n": 3
+},
+{
+"id": "r2-supplements-1",
+"text": "Your usual, with a glass of water, whenever you're ready.",
+"group": "reminder",
+"act": "supplements",
+"n": 1
+},
+{
+"id": "r2-supplements-2",
+"text": "Just a small reminder for your daily usual.",
+"group": "reminder",
+"act": "supplements",
+"n": 2
+},
+{
+"id": "r2-supplements-3",
+"text": "This could be a nice moment for your usual, with a little water.",
+"group": "reminder",
+"act": "supplements",
+"n": 3
+},
+{
+"id": "r2-protein-1",
+"text": "Something with protein might be nice, whenever you next eat.",
+"group": "reminder",
+"act": "protein",
+"n": 1
+},
+{
+"id": "r2-protein-3",
+"text": "Perhaps something with protein, with your next bite.",
+"group": "reminder",
+"act": "protein",
+"n": 3
+},
+{
+"id": "r2-sunlight-1",
+"text": "It might be a lovely moment for a little sunlight.",
+"group": "reminder",
+"act": "sunlight",
+"n": 1
+},
+{
+"id": "r2-mobility-2",
+"text": "A gentle session could be lovely today.",
+"group": "reminder",
+"act": "mobility",
+"n": 2
+},
+{
+"id": "r2-meditate-2",
+"text": "Whenever you're ready, a little time to sit and be still.",
+"group": "reminder",
+"act": "meditate",
+"n": 2
+},
+{
+"id": "r2-sleep-1",
+"text": "The day is nearly done. A slow, quiet evening from here.",
+"group": "reminder",
+"act": "sleep",
+"n": 1
+},
+{
+"id": "r2-weigh-1",
+"text": "Good morning. Your morning check, whenever you're ready.",
+"group": "reminder",
+"act": "weigh",
+"n": 1
+},
+{
+"id": "r2-weigh-2",
+"text": "A quick morning check, before breakfast.",
+"group": "reminder",
+"act": "weigh",
+"n": 2
+},
+{
+"id": "r2-weigh-3",
+"text": "Just a small reminder for today's check.",
+"group": "reminder",
+"act": "weigh",
+"n": 3
+},
+{
+"id": "r2-kegel-1",
+"text": "Your quiet practice, whenever it suits you.",
+"group": "reminder",
+"act": "kegel",
+"n": 1
+},
+{
+"id": "r2-kegel-2",
+"text": "Just a small reminder for your daily practice.",
+"group": "reminder",
+"act": "kegel",
+"n": 2
+},
+{
+"id": "r2-kegel-3",
+"text": "A few calm minutes for your own practice.",
+"group": "reminder",
+"act": "kegel",
+"n": 3
+},
+{
+"id": "r2-own-2",
+"text": "Just a gentle nudge, whenever you have a moment.",
+"group": "reminder",
+"act": "own",
+"n": 2
+}
+]
