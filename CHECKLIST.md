@@ -20,6 +20,7 @@ Nothing goes live that misses this: every tap, swipe, screen and transition, inc
 - [x] Seen on the way: the flame looked like a drop of water; the thread's loops slid under the picture between posts.
 - [x] Whoever had opened the day before its posts were made better now gets the new ones, and a phone never plays an old recording against new times.
 - [x] First light, made again: a loose end hangs in the dark, and pulling it brings the light. Send: the words of the line leave on the thread. His pick from the preview, "First light + Send 2".
+- [x] Six faults found by a second pair of eyes on the live app: a picture shut again on the way back up; the book redrawing itself 33 times a second at rest; its first page turning without a picture; a picture gone for a moment when the sheet stood on its edge; the loose end twice as fast on a 120 Hz screen; a loose piece of loop on the laptop. scripts/app_check.mjs looks at each.
 - [ ] Seen by him: Home, the book, first light and Send on the S23, the thread on the MacBook.
 
 ## 24 Dec 2026, evening (his asks, 4:34 PM to 8:10 PM IST)
