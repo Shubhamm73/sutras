@@ -13562,5 +13562,378 @@
 "chunk": "035-r1-move",
 "fail": []
 }
+},
+"s0641": {
+"s0641.1": {
+"heard": "On your back, feet flat, hip width apart,",
+"match": 1.0,
+"misses": 0,
+"sec": 4.18,
+"speech_sec": 4.12,
+"wpm": 117,
+"wpm_no_pauses": 117,
+"pauses": [],
+"pitch": 183,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "036-r1-move",
+"fail": []
+}
+},
+"s0642": {
+"s0642.1": {
+"heard": "press your heels down,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.26,
+"speech_sec": 3.22,
+"wpm": 75,
+"wpm_no_pauses": 75,
+"pauses": [],
+"pitch": 179,
+"peak_db": -8.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "036-r1-move",
+"fail": []
+}
+},
+"s0643": {
+"s0643.1": {
+"heard": "lift your hips,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.64,
+"speech_sec": 2.56,
+"wpm": 70,
+"wpm_no_pauses": 70,
+"pauses": [],
+"pitch": 192,
+"peak_db": -8.399999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "036-r1-move",
+"fail": []
+}
+},
+"s0644": {
+"s0644.1": {
+"heard": "squeeze your glutes,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.69,
+"speech_sec": 3.6,
+"wpm": 50,
+"wpm_no_pauses": 50,
+"pauses": [],
+"pitch": 185,
+"peak_db": -9.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "036-r1-move",
+"fail": []
+}
+},
+"s0645": {
+"s0645.1": {
+"heard": "ribs down, lower back long,",
+"match": 1.0,
+"misses": 0,
+"sec": 4.93,
+"speech_sec": 4.82,
+"wpm": 62,
+"wpm_no_pauses": 62,
+"pauses": [],
+"pitch": 175,
+"peak_db": -8.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "036-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0646": {
+"s0646.1": {
+"heard": "lower slowly,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.46,
+"speech_sec": 2.36,
+"wpm": 51,
+"wpm_no_pauses": 51,
+"pauses": [],
+"pitch": 178,
+"peak_db": -8.399999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "036-r1-move",
+"fail": []
+}
+},
+"s0647": {
+"s0647.1": {
+"heard": "single leg bridge.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.67,
+"speech_sec": 3.58,
+"wpm": 50,
+"wpm_no_pauses": 50,
+"pauses": [],
+"pitch": 183,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "036-r1-move",
+"fail": []
+}
+},
+"s0648": {
+"s0648.1": {
+"heard": "Lift your hips, then stretch your right leg long,",
+"match": 1.0,
+"misses": 0,
+"sec": 5.67,
+"speech_sec": 5.18,
+"wpm": 104,
+"wpm_no_pauses": 104,
+"pauses": [],
+"pitch": 182,
+"peak_db": -4.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "036-r1-move",
+"fail": []
+}
+},
+"s0649": {
+"s0649.1": {
+"heard": "now the left leg long,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.43,
+"speech_sec": 3.26,
+"wpm": 92,
+"wpm_no_pauses": 92,
+"pauses": [],
+"pitch": 173,
+"peak_db": -8.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "036-r1-move",
+"fail": []
+}
+},
+"s0650": {
+"s0650.1": {
+"heard": "hips stay level,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.6,
+"speech_sec": 2.06,
+"wpm": 87,
+"wpm_no_pauses": 87,
+"pauses": [],
+"pitch": 172,
+"peak_db": -5.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "036-r1-move",
+"fail": []
+}
+},
+"s0651": {
+"s0651.1": {
+"heard": "push through your standing heel.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.51,
+"speech_sec": 5.22,
+"wpm": 57,
+"wpm_no_pauses": 63,
+"pauses": [
+0.42
+],
+"pitch": 170,
+"peak_db": -7.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "036-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0652": {
+"s0652.1": {
+"heard": "Lying twist,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.83,
+"speech_sec": 1.68,
+"wpm": 71,
+"wpm_no_pauses": 71,
+"pauses": [],
+"pitch": 173,
+"peak_db": -7.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "036-r1-move",
+"fail": []
+}
+},
+"s0653": {
+"s0653.1": {
+"heard": "arms out wide,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.68,
+"speech_sec": 2.46,
+"wpm": 73,
+"wpm_no_pauses": 73,
+"pauses": [],
+"pitch": 175,
+"peak_db": -7.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "036-r1-move",
+"fail": []
+}
+},
+"s0654": {
+"s0654.1": {
+"heard": "let both knees fall to the right,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.29,
+"speech_sec": 2.96,
+"wpm": 142,
+"wpm_no_pauses": 142,
+"pauses": [],
+"pitch": 189,
+"peak_db": -7.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "036-r1-move",
+"fail": []
+}
+},
+"s0655": {
+"s0655.1": {
+"heard": "knees fall to the left,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.85,
+"speech_sec": 3.06,
+"wpm": 98,
+"wpm_no_pauses": 115,
+"pauses": [
+0.44
+],
+"pitch": 169,
+"peak_db": -6.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "036-r1-move",
+"fail": []
+}
+},
+"s0656": {
+"s0656.1": {
+"heard": "look the other way,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.53,
+"speech_sec": 2.34,
+"wpm": 103,
+"wpm_no_pauses": 103,
+"pauses": [],
+"pitch": 178,
+"peak_db": -8.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "036-r1-move",
+"fail": []
+}
+},
+"s0657": {
+"s0657.1": {
+"heard": "both shoulders stay heavy.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.18,
+"speech_sec": 3.14,
+"wpm": 76,
+"wpm_no_pauses": 76,
+"pauses": [],
+"pitch": 177,
+"peak_db": -9.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "036-r1-move",
+"fail": []
+}
+},
+"s0658": {
+"s0658.1": {
+"heard": "Happy baby,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.79,
+"speech_sec": 2.36,
+"wpm": 51,
+"wpm_no_pauses": 51,
+"pauses": [],
+"pitch": 173,
+"peak_db": -7.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "036-r1-move",
+"fail": []
+}
+},
+"s0659": {
+"s0659.1": {
+"heard": "knees toward your armpits, hold the outsides of your feet,",
+"match": 1.0,
+"misses": 0,
+"sec": 5.44,
+"speech_sec": 4.92,
+"wpm": 122,
+"wpm_no_pauses": 150,
+"pauses": [
+0.44,
+0.48
+],
+"pitch": 183,
+"peak_db": -5.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "036-r1-move",
+"fail": []
+}
+},
+"s0660": {
+"s0660.1": {
+"heard": "rock gently, side to side.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.76,
+"speech_sec": 3.66,
+"wpm": 82,
+"wpm_no_pauses": 89,
+"pauses": [
+0.3
+],
+"pitch": 176,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "036-r1-move",
+"fail": []
+}
 }
 }
