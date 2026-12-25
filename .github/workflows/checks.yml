@@ -84,7 +84,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: ['taps', 'saved,listen,offline', 'speed']
+        part: ['taps', 'scenes', 'saved,listen,offline', 'speed']
     steps:
       - uses: actions/checkout@v4
       - name: Tools
