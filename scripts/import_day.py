@@ -12,7 +12,10 @@ It refuses, and changes nothing, when:
 --redo (a planned redo, DAILY-EDITION "Redo of today"): replaces the day only when it is today in India and the
 newest published day. Its old entries leave data/index.json and data/history-YYYY-MM.json. A past day is still never replaced.
 The recording costs the owner money, so a changed day never makes it again: it stays, without the parts whose words changed
-(scripts/make_briefing.py: a day is recorded once).
+(scripts/make_briefing.py: a day is recorded once). A post that leaves the day this way is kept in data/history-told.json.
+--finish: the same for a day that is live but was never recorded, because its second read was not whole or a fault of style was left.
+The new file must be whole. --way DATE [pushed] [redo] says which of these a run does (import-day.yml); it never says finish for a day
+that was paid for.
 --correct (AGENTS.md "If something breaks": a published day with a wrong fact): replaces any published day,
 past or today, only when run by hand on the person's own ask, never by a workflow or the daily run. The corrected
 day keeps every key the published day had (later days link to them), must pass the checker by its own date's
@@ -22,7 +25,7 @@ python3 scripts/check_day.py --all: every later day must still pass.
 person's own ask. The posts, the recording, the index and the history stay as they are.
 A format 3 day (docs/FORMAT.md): a post that fails the checker, or whose source page is gone or doesn't hold its proof
 (--live opens them), is left out with a warning and the rest is put in order again and published, as long as day3.MIN_LIVE
-posts are left. `made` records the rules version, the checks, what was left out, whether the writer's second read was whole (`bar`:
+posts are left. A slip in the day's plain fields is put right, and a fault of style goes live and is written into `bar`. `made` records the rules version, the checks, what was left out, whether the writer's second read was whole (`bar`:
 "passed", or what is missing) and the mark of the words to be spoken (`text`). A weak `bar` never holds back a day, only its recording.
 On success it writes data/day-DATE.json and data/latest.json (byte-identical), appends the day to
 data/index.json and every non-world card to data/history-YYYY-MM.json, and prints "IMPORTED DATE".
@@ -93,8 +96,35 @@ def kind_of(x):
 def clean3(d, live):
     """(the day without the posts that fail, the lines to report)"""
     import day3
-    left_out, note, bar = [], 'sources not opened', day3.bar_faults(d)
-    before = [kind_of(x) for x in day3.day_faults(d, live=True)]   # what was wrong with the day as it was handed in
+    left_out, note, posts, broken = [], 'sources not opened', [], []
+    for i, p in enumerate(day3.posts_of(d)):
+        for f in ('ph', 'scene'):
+            if not isinstance(p.get(f), (dict, type(None))):
+                p.pop(f)
+        k = day3.kind_faults(p)
+        if k:
+            left_out.append([str(p.get('key') or f'post {i + 1}'), k[0]])
+            broken += [{'key': p['key']}] if isinstance(p.get('key'), str) else []
+            print(f'::warning title=Left out: {left_out[-1][0]}::{k[0]}')
+        else:
+            posts.append(p)
+    bar = day3.bar_faults({**d, 'posts': posts + broken})   # the second read is judged as it was handed in
+    # the plain parts are put right here: a slip in them says nothing about the posts
+    for k in sorted(set(d) - day3.DAY_FIELDS):
+        print(f'::warning::the day field {k} is not one the app knows; it was left out')
+        d.pop(k)
+    try:
+        if not d['updated'].endswith('+05:30'):
+            raise ValueError
+        datetime.fromisoformat(d['updated'])
+    except (KeyError, ValueError, TypeError, AttributeError):
+        d['updated'] = datetime.now(IST).replace(microsecond=0).isoformat()
+    bad = next((x for x in day3.day_faults({**d, 'posts': []}, live=True) if x.startswith('tomorrow ')), None)
+    if bad:
+        print(f'::warning::{bad}. It was left out')
+        d.pop('tomorrow')
+    d['posts'] = posts
+    before = [] if left_out else [kind_of(x) for x in day3.day_faults(d, live=True)]   # what was wrong with the day as it was handed in
     by, _ = day3.faults(d)
     if live:
         pages = {}
@@ -104,6 +134,8 @@ def clean3(d, live):
             return pages[u]
         lb, note = day3.live_faults(d, fetch)
         print('Sources: ' + note)
+        for x in day3.COPIED:
+            print(f'::warning title=Copied from its page::{x}')
         if day3.OPENED['ok'] < .4 * day3.OPENED['of']:
             fail(f'only {day3.OPENED["ok"]} of {day3.OPENED["of"]} source pages opened, so nothing could be checked and nothing was written. Run it again')
         for p in day3.posts_of(d):   # a page that is gone goes; the post stays when its other pages carry it
@@ -133,7 +165,20 @@ def clean3(d, live):
         left_out.append([k, f[0]])
         for x in f:
             print(f'::warning title=Left out: {k}::{x}')
-    keep = [p for p in day3.posts_of(d) if p.get('key') not in by]
+    keep = []
+    for p in day3.posts_of(d):   # of two posts that tell one idea, or share a key, the later one goes
+        twin = next((q for q in keep if q['key'] == p['key'] or day3.same_idea(day3.stems(q.get('idea')), day3.stems(p.get('idea')))), None)
+        if twin and p['key'] not in by:
+            left_out.append([p['key'], f'the same idea or key as {twin["key"]}'])
+            print(f'::warning title=Left out: {p["key"]}::the same idea or key as {twin["key"]}')
+        elif p['key'] not in by:
+            keep.append(p)
+    if len(keep) > day3.N_POSTS[1]:
+        keep = day3.arrange(keep)   # the fifteen for a new reader come first, so what goes is a spare
+    for p in keep[day3.N_POSTS[1]:]:
+        left_out.append([p['key'], f'a day holds {day3.N_POSTS[1]} posts'])
+        print(f'::warning title=Left out: {p["key"]}::a day holds {day3.N_POSTS[1]} posts')
+    keep = keep[:day3.N_POSTS[1]]
     if len(keep) < day3.MIN_LIVE:
         fail(f'only {len(keep)} posts pass, and a day needs {day3.MIN_LIVE}; nothing was written, and readers keep the day before')
     d = {k: v for k, v in d.items() if k not in ('cut', 'made', 'read', 'raised')}
@@ -152,11 +197,13 @@ def clean3(d, live):
     day = [x for x in day if x not in ours]
     for x in ours:
         print('::warning::after leaving a post out: ' + x)
+    bar = bar + [x for x in day if not day3.HARD.match(x)]   # a fault of style never costs the morning, only the recording, until the writer puts it right
+    day = [x for x in day if day3.HARD.match(x)]
     d['made'] = {'rules': day3.RULES, 'at': datetime.now(IST).replace(microsecond=0).isoformat(),
                  'checks': ['format', 'voice', 'proofs copied', 'no repeats'] + ([note] if live else []),
                  'left_out': left_out, 'bar': bar or 'passed', 'text': day3.script_hash(d)}
     for x in bar:
-        print(f'::warning title=Second read not whole, so this day will not be recorded::{x}')
+        print(f'::warning title=Not recorded until this is put right and the file is pushed again (DAILY-EDITION.md, Publish)::{x}')
     if day:
         for x in day:
             print('::error::' + x)
@@ -225,7 +272,39 @@ def keep_recording(d, ds):
         print(f'::warning title=The recording no longer says these::{", ".join(gone)}. It is not made again by itself: a second one is paid for, only on the owner\'s word')
 
 
+def told(old, d, ds):
+    """posts that were live and are not in the new day were still read by people: data/history-told.json keeps them for the no-repeat rule"""
+    now, hp, tp = {p['key'] for p in d['posts']}, os.path.join(DATA, f'history-{ds[:7]}.json'), os.path.join(DATA, 'history-told.json')
+    gone = {p['key']: p for p in old.get('posts') or [] if p.get('key') not in now}
+    if not gone or not os.path.exists(hp):
+        return
+    t = json.load(open(tp, encoding='utf-8')) if os.path.exists(tp) else {'entries': []}
+    have = {e['k'] for e in t['entries']}
+    for e in json.load(open(hp, encoding='utf-8'))['entries']:
+        if e.get('d') == ds and e['k'] in gone and e['k'] not in have:
+            v = gone[e['k']].get('verse') or {}
+            t['entries'].append({**e, **({'by': v['by'], 'vl': v.get('roman') or v.get('lines') or []} if v.get('by') else {})})
+    write(tp, json.dumps(t, ensure_ascii=False))
+
+
+def way(ds, pushed, redo):
+    """what a run does with a day: 'new', 'done' (it is live and stays), 'redo' (the owner's word), or 'finish': the day is live, but its
+    second read wasn't whole, so it was never recorded, and the writer sends it again, whole. A day that was paid for is never 'finish'"""
+    import make_briefing as M
+    if not os.path.exists(os.path.join(DATA, f'day-{ds}.json')):
+        return 'new'
+    if not pushed:
+        return 'done'
+    return 'redo' if redo else 'finish' if not M.paid_runs(ds) and M.held(ds) else 'done'
+
+
 def main(argv):
+    if argv[:1] == ['--way']:   # --way DATE [pushed] [redo], for import-day.yml
+        print(way(argv[1], 'pushed' in argv, 'redo' in argv))
+        return 0
+    if argv[:1] == ['--fit']:   # the recording was made while the posts changed under it: drop the parts that no longer fit
+        keep_recording(json.load(open(os.path.join(DATA, f'day-{argv[1]}.json'), encoding='utf-8')), argv[1])
+        return 0
     if not argv:
         print(__doc__)
         return 2
@@ -244,7 +323,8 @@ def main(argv):
     if not isinstance(ds, str):
         fail('the incoming day has no date')
     out = os.path.join(DATA, f'day-{ds}.json')
-    redo = '--redo' in argv
+    finish = '--finish' in argv
+    redo = '--redo' in argv or finish
     correct = '--correct' in argv
     if redo and correct:
         fail('use --redo or --correct, not both')
@@ -267,6 +347,7 @@ def main(argv):
             fail(f'a redo replaces only today in India ({today}); {ds} is a past day and is never overwritten')
         if not os.path.exists(out) or ds != newest:
             fail(f'a redo replaces a published today; {ds} is not the newest published day ({newest})')
+        old = json.load(open(out, encoding='utf-8'))
     else:
         if os.path.exists(out):
             fail(f'{ds} is already published; a past day is never overwritten (a planned redo of today uses --redo)')
@@ -292,6 +373,8 @@ def main(argv):
     fmt3 = d.get('fmt') == 3
     if fmt3:
         d = clean3(d, '--live' in argv)
+        if finish and (d['made']['bar'] != 'passed' or len(d['posts']) < len(old['posts'])):
+            fail('this day is live, and the new file is no better: its second read is still not whole, or it has fewer posts. The live day stays as it is')
         if correct:   # a published day keeps the rules it was made under
             d['made']['rules'] = (old.get('made') or {}).get('rules') or d['made']['rules']
             if (old.get('made') or {}).get('bar') == 'passed':   # one corrected fact doesn't undo the writer's second read
@@ -303,6 +386,8 @@ def main(argv):
         if not check_day.report(D):
             fail('the day did not pass the checker; nothing was written')
 
+    if redo and fmt3:
+        told(old, d, ds)
     # index.json
     ip = os.path.join(DATA, 'index.json')
     idx = json.load(open(ip, encoding='utf-8'))

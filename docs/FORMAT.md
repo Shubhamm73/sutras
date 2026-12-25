@@ -6,14 +6,14 @@ One JSON file: UTF-8, plain text only, curly quotes “ ” ’, no HTML, no * o
 ```json
 {"fmt": 3, "date": "2026-12-25", "updated": "2026-12-25T07:20:00+05:30",
  "posts": [20 posts in reading order],
- "tomorrow": {"t": "Tomorrow: why nobody in your family will take the last samosa.", "idea": "the last piece on the plate"},
+ "tomorrow": {"t": "Tomorrow: why nobody in your family will take the last samosa.", "idea": "the last piece on the plate", "s": [["Publisher", "https://the page you opened"]]},
  "hello": "spoken first line", "bye": "spoken last line",
  "read": [["key", "what a well-read friend wouldn't have known", "what the line adds to the turn"], one for each post],
- "raised": [["key", "the line it had before", "why that was only fine"], at least five],
- "cut": [["what the post was", "why it was weaker"], at least three],
+ "raised": [["key", "the line it had before", "the turn it had before", "why that was only fine"], at least five],
+ "cut": [["what the post was", "why it was weaker"], at least three; "promise: ..." for one you let go],
  "mkt": {"rows": [{"l": "Sensex", "v": "82,179.20", "ch": "−0.95%", "d": "2026-12-24", "s": [two page addresses]}, ...]}}
 ```
-`mkt` is the table on Explore, in this order: Sensex, Nifty 50, USD/INR (₹, the closing rate), Gold (COMEX, front month, $ an ounce) and Brent ($ a barrel). A row is the last close (`v`), its change from the one before (`ch`), the day it closed (`d`: in the morning, yesterday or Friday) and in `s` two pages from different sites showing that figure. Never a price from an open market. Leave out only a row you can’t confirm: the app keeps its last good close, with its date.
+`mkt` is the table on Explore, in this order: Sensex, Nifty 50, USD/INR (₹, the closing rate), Gold (COMEX, front month, $ an ounce) and Brent ($ a barrel). A row is the last close (`v`), its change from the one before (`ch`), the day it closed (`d`: the last day that market was open, not a holiday) and in `s` two pages from different sites showing that figure. Never a price from an open market. Leave out only a row you can’t confirm: the app keeps its last good close, with its date.
 
 ## A post
 | field | what goes in |
@@ -22,7 +22,7 @@ One JSON file: UTF-8, plain text only, curly quotes “ ” ’, no HTML, no * o
 | sub | shloka, shastra, man, shayari, poem, book, saying, people, ai, sport, power, news or world |
 | do | shloka, shastra and man: one small act for today, one sentence, up to 140 characters |
 | corner | world: physics, chemistry, body, made things ... in small letters |
-| idea | the point in a few plain words, as you'd file it ("men’s friendships last on doing things together"). Readers don't see it. It keeps us from telling a thing twice |
+| idea | the point in a few plain words, as you'd file it ("men’s friendships last on doing things together"). It keeps us from telling a thing twice |
 | mood | light, warm, calm, tense or grim. A death in the news is never light |
 | top | the ordinary side, up to 150 characters |
 | turn | a list of 1 to 3 paragraphs, about 40 to 90 words together |
@@ -30,7 +30,7 @@ One JSON file: UTF-8, plain text only, curly quotes “ ” ’, no HTML, no * o
 | more | a list of 2 to 5 paragraphs, about 90 to 180 words together. One may be a question the reader taps: {"q": "...", "a": "..."}, never on a grim post or one with a verse. At most two hard words, explained like this: {fiscal deficit\|What the government spends beyond what it earns.} |
 | say | ["the ordinary side", "the turn and the line"], spoken, about 40 words together, 50 at most (62 with a verse) |
 | s | 1 to 4 pages you opened: ["Publisher", "https://the exact page"]. News: two different sites |
-| proof | [[1, "the page's own words"], ...] where 1 means the first page in s. Copy exactly, 3 to 60 words. Enough of them to carry the turn, and every figure on the face must be in one (or be a year in the page's address). Write an everyday number in words: "a one-rupee coin", "at thirty-six" |
+| proof | [[1, "the page's own words"], ...] where 1 means the first page in s. Copy exactly, 3 to 60 words, the sentence your turn stands on, and every figure on the face must be in one (or be a year in the page's address). Write an everyday number in words: "a one-rupee coin", "at thirty-six" |
 | scene | how the post opens: docs/SCENES.md |
 | ph | a real photo, for news and sport whenever a free one exists |
 | after, new | only when a story continues: the earlier post's key, and one short line on what changed |

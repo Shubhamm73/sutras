@@ -14,7 +14,7 @@ A scene is one ordinary thing and its underside. It stays on screen while the re
 | place | where a stands | may be left out: a plain dark surface |
 | n, of | counts only: 3 of 10 people | counts only |
 
-A wrong or missing scene never breaks a post: the app picks one from the words, the subject and the mood.
+A wrong or missing scene never breaks a post: the app picks one.
 
 ## How to choose, in this order
 1. Take the one object in `top` that a reader could touch. That is **a**. (“Your mother counts whistles”: cooker.)

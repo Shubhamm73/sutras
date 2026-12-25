@@ -52,11 +52,11 @@ Sutras turns an ordinary thing over and shows you the underside. Every post, pic
 5. After pushing to main, see that Checks and Deploy to Cloudflare pass: https://api.github.com/repos/Shubhamm73/sutras/actions/runs?per_page=10
 
 ## If something breaks
-- **No edition this morning.** Readers see yesterday's day, then the reserve, so nothing is empty. Run the START HERE line any time the same day. A run that failed for the network: `gh api -X POST repos/Shubhamm73/sutras/actions/runs/RUN_ID/rerun-failed-jobs`.
+- **No edition this morning.** Readers see yesterday's day, then the reserve, so nothing is empty. A refused file waits in inbox/ and the scheduled runs try it again; its run says why. Or run the START HERE line any time the same day. A run that failed for the network: `gh api -X POST repos/Shubhamm73/sutras/actions/runs/RUN_ID/rerun-failed-jobs`.
 - **The app broke after a change.** `git revert --no-edit SHA` on fresh main, run the checks, push. If the change touched icons, fonts or other files the offline copy keeps, raise V in sw.js by one.
 - **A live day has a wrong fact.** Only on the owner's ask: fix a copy (keep every key), `python3 scripts/import_day.py /tmp/day.json --correct`, `python3 scripts/check_day.py --all`, commit data/ as "Correct day DATE: what changed", push. The recording stays and passes over the posts whose words changed.
 - **Only the market table is wrong or old.** On the owner's ask: `python3 scripts/import_day.py table.json --markets DATE` changes nothing else, and the recording stays.
-- **No recording this morning.** The day shows without it. Its run says why. Not started, or held by a check: put that right, then run "Make the spoken briefing" by hand with the date. Read but not cut: better the cutting and run it with `recut` = that run's number, which is free. Paid for and lost: ask him.
+- **No recording this morning.** The day shows without it. Read `made.bar` in the day file and the run's own words. Never recorded: push the whole file again, put right, the same day; it is read once. Held by something else: put that right, then run "Make the spoken briefing" by hand with the date. Read but not cut: better the cutting and run it with `recut` = that run's number, which is free. Paid for and lost: ask him.
 - **Undo a redo.** `git show SHA:data/day-DATE.json > /tmp/day.json` from before it, and import it again the same way. A published day can be replaced, never removed.
 
 A chat AI that can't read files by itself: start your ask with "Follow AGENTS.md in https://github.com/Shubhamm73/sutras first."
