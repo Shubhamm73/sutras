@@ -19,6 +19,26 @@
 "fail": [
 "pitch"
 ]
+},
+"s0000.2": {
+"heard": "Come and sit with me.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.91,
+"speech_sec": 2.6,
+"wpm": 115,
+"wpm_no_pauses": 203,
+"pauses": [
+1.12
+],
+"pitch": 255,
+"peak_db": -1.399999976158142,
+"clicks": 0,
+"cut_off": false,
+"chunk": "055-r2-calm",
+"fail": [
+"pitch"
+]
 }
 },
 "s0015": {
@@ -273,6 +293,22 @@
 "fail": [
 "pace"
 ]
+},
+"s0010.2": {
+"heard": "Let the floor hold all of you.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.15,
+"speech_sec": 2.52,
+"wpm": 167,
+"wpm_no_pauses": 167,
+"pauses": [],
+"pitch": 166,
+"peak_db": -2.5999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "055-r2-calm",
+"fail": []
 }
 },
 "s0011": {
@@ -348,6 +384,24 @@
 "words",
 "pace"
 ]
+},
+"s0014.2": {
+"heard": "There is nothing to hold up anymore.",
+"match": 0.8,
+"misses": 3,
+"sec": 6.07,
+"speech_sec": 5.6,
+"wpm": 86,
+"wpm_no_pauses": 86,
+"pauses": [],
+"pitch": 207,
+"peak_db": -4.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "055-r2-calm",
+"fail": [
+"words"
+]
 }
 },
 "s0016": {
@@ -403,6 +457,26 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "001-probe",
+"fail": [
+"pace"
+]
+},
+"s0018.2": {
+"heard": "Or let them rest on the floor.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.86,
+"speech_sec": 6.76,
+"wpm": 62,
+"wpm_no_pauses": 68,
+"pauses": [
+0.6
+],
+"pitch": 205,
+"peak_db": -8.100000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "055-r2-calm",
 "fail": [
 "pace"
 ]
@@ -590,6 +664,27 @@
 "fail": [
 "pace"
 ]
+},
+"s0028.2": {
+"heard": "Open your eyes when you want to.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.32,
+"speech_sec": 6.1,
+"wpm": 69,
+"wpm_no_pauses": 82,
+"pauses": [
+0.42,
+0.56
+],
+"pitch": 194,
+"peak_db": -7.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "055-r2-calm",
+"fail": [
+"pace"
+]
 }
 },
 "s0029": {
@@ -646,6 +741,24 @@
 "fail": [
 "pace"
 ]
+},
+"s0031.2": {
+"heard": "Carry a little of this with you.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.87,
+"speech_sec": 4.02,
+"wpm": 104,
+"wpm_no_pauses": 159,
+"pauses": [
+1.38
+],
+"pitch": 178,
+"peak_db": -4.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "055-r2-calm",
+"fail": []
 }
 },
 "s0032": {
@@ -881,6 +994,28 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "001-probe",
+"fail": [
+"pace"
+]
+},
+"s0045.2": {
+"heard": "Let your shoulders fall a little more.",
+"match": 1.0,
+"misses": 0,
+"sec": 8.43,
+"speech_sec": 8.32,
+"wpm": 50,
+"wpm_no_pauses": 59,
+"pauses": [
+0.48,
+0.46,
+0.32
+],
+"pitch": 164,
+"peak_db": -4.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "055-r2-calm",
 "fail": [
 "pace"
 ]
@@ -2312,6 +2447,22 @@
 "fail": [
 "pitch"
 ]
+},
+"s0063.2": {
+"heard": "Now count each breath out.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.94,
+"speech_sec": 2.86,
+"wpm": 105,
+"wpm_no_pauses": 105,
+"pauses": [],
+"pitch": 185,
+"peak_db": -7.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "055-r2-calm",
+"fail": []
 }
 },
 "s0064": {
@@ -2332,6 +2483,22 @@
 "fail": [
 "clicks"
 ]
+},
+"s0064.2": {
+"heard": "One.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.28,
+"speech_sec": 3.24,
+"wpm": 19,
+"wpm_no_pauses": 19,
+"pauses": [],
+"pitch": 168,
+"peak_db": -14.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "055-r2-calm",
+"fail": []
 }
 },
 "s0065": {
@@ -2431,6 +2598,22 @@
 "fail": [
 "pitch"
 ]
+},
+"s0069.2": {
+"heard": "If you lose the number, smile.",
+"match": 1.0,
+"misses": 0,
+"sec": 8.11,
+"speech_sec": 8.02,
+"wpm": 45,
+"wpm_no_pauses": 45,
+"pauses": [],
+"pitch": 192,
+"peak_db": -9.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "055-r2-calm",
+"fail": []
 }
 },
 "s0070": {
@@ -2564,6 +2747,22 @@
 "fail": [
 "words"
 ]
+},
+"s0076.2": {
+"heard": "Where in becomes out.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.12,
+"speech_sec": 3.04,
+"wpm": 79,
+"wpm_no_pauses": 79,
+"pauses": [],
+"pitch": 190,
+"peak_db": -5.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "055-r2-calm",
+"fail": []
 }
 },
 "s0077": {
@@ -3280,6 +3479,22 @@
 "fail": [
 "pace"
 ]
+},
+"s0114.2": {
+"heard": "As if a cool hand had passed over it.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.19,
+"speech_sec": 6.08,
+"wpm": 89,
+"wpm_no_pauses": 89,
+"pauses": [],
+"pitch": 171,
+"peak_db": -7.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "055-r2-calm",
+"fail": []
 }
 },
 "s0115": {
@@ -3978,6 +4193,26 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "011-r1-calm",
+"fail": [
+"pace"
+]
+},
+"s0150.2": {
+"heard": "When a thought comes, you don't have to follow it.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.67,
+"speech_sec": 3.64,
+"wpm": 181,
+"wpm_no_pauses": 214,
+"pauses": [
+0.56
+],
+"pitch": 171,
+"peak_db": -5.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "055-r2-calm",
 "fail": [
 "pace"
 ]
