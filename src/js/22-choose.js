@@ -25,8 +25,13 @@ function order(L,pos){const o=L.slice().sort((a,b)=>pos.get(a.id)-pos.get(b.id))
  return o}
 const followed=k=>['p:'+k,'x:'+k,'t:'+k].some(i=>ST.read[i]||ST.saved[i]||ST.seen[i])||Object.keys(ST.read).some(i=>i.endsWith(':'+k));
 /* the reader's day */
-function dayFor(F){const d=F.date,S=ST.days;if(S.d==d&&S.v==1&&Array.isArray(S.ids)){const m=new Map(F.posts.map(p=>[p.id,p])),L=S.ids.map(i=>m.get(i)).filter(Boolean);
-  if(L.length>=Math.min(12,F.posts.length)||L.length>=10)return L}
+function dayFor(F){const d=F.date,S=ST.days;if(S.d==d&&S.v==1&&Array.isArray(S.ids)){const m=new Map(F.posts.map(p=>[p.id,p]));let L=S.ids.map(i=>m.get(i)||null);
+  /* the edition was made better after this reader opened it, and some of their posts have left it: each empty place goes to a post they
+     have not been shown, one of a kind the day still lacks if there is one, and never a sad one first */
+  if(F.fmt==3&&L.includes(null)){const free=F.posts.filter(p=>!S.ids.includes(p.id)&&!ST.seen[p.id]&&!ST.read[p.id]);let put=0;
+   for(let i=0;i<L.length;i++)if(!L[i]&&free.length){const ok=p=>i||p.mood!='grim';let k=free.findIndex(p=>ok(p)&&!L.some(q=>q&&q.sub==p.sub));if(k<0)k=Math.max(0,free.findIndex(ok));L[i]=free.splice(k,1)[0];put=1}
+   if(put){L=L.filter(Boolean);S.ids=L.map(p=>p.id);ls.set('dr_day3',S)}}
+  L=L.filter(Boolean);if(L.length>=Math.min(12,F.posts.length)||L.length>=10)return L}
  const L=F.fmt==3?choose(F.posts,d):choose(F.posts.filter(p=>p.kind!='meme'),d,12,{people:2,power:2,ai:1,world:2,sport:1,book:1,shastra:1,man:1,shayari:1,news:2});
  ST.days={v:1,d,ids:L.map(p=>p.id)};ls.set('dr_day3',ST.days);return L}
 /* no new edition by ten in the morning: twelve the reader has not been shown, then the reserve. Never an empty page */

@@ -40,6 +40,8 @@ A new thing: a grey picture on a clear ground in art/p/NAME.webp, its name in sr
 
 ## What the phone remembers
 Saved data keeps its names and shapes for ever: people have it on their phones. dr_saved, dr_liked, dr_notes, dr_hl (marked lines), dr_hid, dr_read, dr_seen, dr_guess, dr_words and dr_calls hold posts by id, each with a small copy, so a kept post opens even when its day has changed. dr_taste3 (what they like), dr_day3 (today's posts), dr_ret3 (lines that came back), dr_set, dr_tsz. A new key that should follow a reader to their other devices goes in ACK in 50-accounts.
+
+A day may be made better after somebody has opened it. dayFor() (22-choose.js) keeps the reader's own order (dr_day3) and gives each place whose post has left the day to one they haven't been shown. The recording's address carries its size (brief-DATE.mp3?v=SIZE, from brief-DATE.json), so new times never meet an older sound, and older readings leave the phone.
 Ids: p:KEY for a post, and from the older days n:DATE:KEY, m:DATE:KEY, x:KEY, t:KEY, wow:DATE:N, meme:DATE:N, w:KEY:N. l0 to l35 and p0 up are the first lessons (lib/starter.json).
 
 ## Never an empty page
