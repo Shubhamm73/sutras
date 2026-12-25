@@ -17,7 +17,6 @@
 "cut_off": false,
 "chunk": "001-probe",
 "fail": [
-"pace",
 "pitch"
 ]
 }
@@ -55,9 +54,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "001-probe",
-"fail": [
-"pitch"
-]
+"fail": []
 }
 },
 "s0592": {
@@ -111,10 +108,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "001-probe",
-"fail": [
-"pace",
-"pitch"
-]
+"fail": []
 }
 },
 "s0002": {
@@ -186,9 +180,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "001-probe",
-"fail": [
-"pitch"
-]
+"fail": []
 }
 },
 "s0006": {
@@ -206,9 +198,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "001-probe",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0007": {
@@ -244,9 +234,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "001-probe",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0009": {
@@ -283,8 +271,7 @@
 "cut_off": false,
 "chunk": "001-probe",
 "fail": [
-"pace",
-"pitch"
+"pace"
 ]
 }
 },
@@ -303,9 +290,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "001-probe",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0012": {
@@ -382,10 +367,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "001-probe",
-"fail": [
-"pace",
-"pitch"
-]
+"fail": []
 }
 },
 "s0017": {
@@ -441,10 +423,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "001-probe",
-"fail": [
-"pace",
-"pitch"
-]
+"fail": []
 }
 },
 "s0020": {
@@ -462,9 +441,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "001-probe",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0021": {
@@ -482,9 +459,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "001-probe",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0022": {
@@ -502,9 +477,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "001-probe",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0023": {
@@ -522,9 +495,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "001-probe",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0024": {
@@ -542,9 +513,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "001-probe",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0025": {
@@ -619,8 +588,7 @@
 "cut_off": false,
 "chunk": "001-probe",
 "fail": [
-"pace",
-"pitch"
+"pace"
 ]
 }
 },
@@ -639,9 +607,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "001-probe",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0030": {
@@ -697,9 +663,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "001-probe",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0033": {
@@ -717,9 +681,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "001-probe",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0035": {
@@ -847,9 +809,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "001-probe",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0042": {
@@ -867,9 +827,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "001-probe",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0043": {
@@ -905,9 +863,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "001-probe",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0045": {
@@ -926,8 +882,7 @@
 "cut_off": false,
 "chunk": "001-probe",
 "fail": [
-"pace",
-"pitch"
+"pace"
 ]
 }
 },
@@ -946,10 +901,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "001-probe",
-"fail": [
-"pace",
-"pitch"
-]
+"fail": []
 }
 },
 "s0047": {
@@ -1114,9 +1066,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "002-r1-reminder",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "r-walk-2": {
@@ -1264,9 +1214,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "003-r1-reminder",
-"fail": [
-"pitch"
-]
+"fail": []
 }
 },
 "r-stand-3": {
@@ -1371,9 +1319,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "003-r1-reminder",
-"fail": [
-"pitch"
-]
+"fail": []
 }
 },
 "r-eyes-2": {
@@ -1455,10 +1401,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "004-r1-reminder",
-"fail": [
-"pace",
-"pitch"
-]
+"fail": []
 }
 },
 "r-supplements-3": {
@@ -1521,9 +1464,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "004-r1-reminder",
-"fail": [
-"pitch"
-]
+"fail": []
 }
 },
 "r-protein-3": {
@@ -1563,9 +1504,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "004-r1-reminder",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "r-sunlight-2": {
@@ -1868,9 +1807,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "005-r1-reminder",
-"fail": [
-"pitch"
-]
+"fail": []
 }
 },
 "r-kegel-2": {
@@ -1929,9 +1866,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "006-r1-reminder",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "r-read-2": {
@@ -1974,6 +1909,22 @@
 "fail": [
 "pace"
 ]
+},
+"r-read-3.2": {
+"heard": "Let's slow down with a book for a few minutes.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.08,
+"speech_sec": 3.78,
+"wpm": 175,
+"wpm_no_pauses": 175,
+"pauses": [],
+"pitch": 185,
+"peak_db": -5.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "041-rx-reminder",
+"fail": []
 }
 },
 "r-own-1": {
@@ -2037,6 +1988,24 @@
 "fail": [
 "pace"
 ]
+},
+"r-own-3.2": {
+"heard": "Here's the reminder you asked me for. Take your time.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.26,
+"speech_sec": 3.98,
+"wpm": 166,
+"wpm_no_pauses": 219,
+"pauses": [
+0.96
+],
+"pitch": 199,
+"peak_db": -5.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "041-rx-reminder",
+"fail": []
 }
 },
 "s0048": {
@@ -2150,9 +2119,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "007-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0054": {
@@ -2230,9 +2197,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "007-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0058": {
@@ -2425,9 +2390,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "007-r1-calm",
-"fail": [
-"pitch"
-]
+"fail": []
 }
 },
 "s0068": {
@@ -2466,7 +2429,6 @@
 "cut_off": false,
 "chunk": "007-r1-calm",
 "fail": [
-"pace",
 "pitch"
 ]
 }
@@ -2486,9 +2448,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "007-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0071": {
@@ -2602,8 +2562,7 @@
 "cut_off": false,
 "chunk": "008-r1-calm",
 "fail": [
-"words",
-"pace"
+"words"
 ]
 }
 },
@@ -2676,9 +2635,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "008-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0081": {
@@ -2732,9 +2689,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "008-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0084": {
@@ -2842,9 +2797,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "008-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0090": {
@@ -2922,9 +2875,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "009-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0094": {
@@ -3079,9 +3030,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "009-r1-calm",
-"fail": [
-"pitch"
-]
+"fail": []
 }
 },
 "s0102": {
@@ -3140,9 +3089,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "009-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0105": {
@@ -3218,9 +3165,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "009-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0109": {
@@ -3276,9 +3221,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "009-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0112": {
@@ -3358,9 +3301,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "009-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0116": {
@@ -3403,9 +3344,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "010-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0118": {
@@ -3444,9 +3383,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "010-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0120": {
@@ -3522,9 +3459,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "010-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0124": {
@@ -3722,9 +3657,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "010-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0134": {
@@ -3762,9 +3695,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "010-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0136": {
@@ -3928,9 +3859,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "011-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0145": {
@@ -3948,9 +3877,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "011-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0146": {
@@ -4052,8 +3979,7 @@
 "cut_off": false,
 "chunk": "011-r1-calm",
 "fail": [
-"pace",
-"pitch"
+"pace"
 ]
 }
 },
@@ -4092,9 +4018,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "011-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0153": {
@@ -4208,9 +4132,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "011-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0159": {
@@ -4249,9 +4171,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "012-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0161": {
@@ -4396,8 +4316,7 @@
 "cut_off": false,
 "chunk": "012-r1-calm",
 "fail": [
-"words",
-"pitch"
+"words"
 ]
 }
 },
@@ -4488,9 +4407,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "012-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0174": {
@@ -4652,9 +4569,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "013-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0182": {
@@ -4672,9 +4587,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "013-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0183": {
@@ -4839,8 +4752,7 @@
 "cut_off": false,
 "chunk": "013-r1-calm",
 "fail": [
-"words",
-"pace"
+"words"
 ]
 }
 },
@@ -5038,9 +4950,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "014-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0202": {
@@ -5256,9 +5166,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "014-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0213": {
@@ -5276,9 +5184,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "014-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0214": {
@@ -5531,9 +5437,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "015-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0227": {
@@ -5627,9 +5531,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "015-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0232": {
@@ -6000,9 +5902,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "016-r1-calm",
-"fail": [
-"pitch"
-]
+"fail": []
 }
 },
 "s0251": {
@@ -6074,9 +5974,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "016-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0255": {
@@ -6114,9 +6012,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "016-r1-calm",
-"fail": [
-"pitch"
-]
+"fail": []
 }
 },
 "s0257": {
@@ -6217,9 +6113,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "016-r1-calm",
-"fail": [
-"pitch"
-]
+"fail": []
 }
 },
 "s0262": {
@@ -6237,9 +6131,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "016-r1-calm",
-"fail": [
-"pitch"
-]
+"fail": []
 }
 },
 "s0263": {
@@ -6257,9 +6149,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "016-r1-calm",
-"fail": [
-"pitch"
-]
+"fail": []
 }
 },
 "s0264": {
@@ -6375,9 +6265,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "017-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0270": {
@@ -6395,9 +6283,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "017-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0271": {
@@ -6453,9 +6339,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "017-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0274": {
@@ -6493,9 +6377,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "017-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0276": {
@@ -6551,9 +6433,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "017-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0279": {
@@ -6571,9 +6451,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "017-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0280": {
@@ -6827,9 +6705,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "018-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0293": {
@@ -6847,9 +6723,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "018-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0294": {
@@ -6867,9 +6741,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "018-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0295": {
@@ -7003,9 +6875,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "018-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0302": {
@@ -7023,9 +6893,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "018-r1-calm",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0303": {
@@ -7136,9 +7004,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "019-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0309": {
@@ -7250,9 +7116,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "019-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0315": {
@@ -7347,9 +7211,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "019-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0320": {
@@ -7578,9 +7440,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "020-r1-move",
-"fail": [
-"pitch"
-]
+"fail": []
 }
 },
 "s0332": {
@@ -7638,9 +7498,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "020-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0335": {
@@ -7739,10 +7597,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "020-r1-move",
-"fail": [
-"pace",
-"pitch"
-]
+"fail": []
 }
 },
 "s0340": {
@@ -7836,9 +7691,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "020-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0345": {
@@ -8093,9 +7946,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "021-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0358": {
@@ -8251,9 +8102,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "021-r1-move",
-"fail": [
-"pitch"
-]
+"fail": []
 }
 },
 "s0366": {
@@ -8449,9 +8298,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "022-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0376": {
@@ -8644,10 +8491,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "023-r1-move",
-"fail": [
-"pace",
-"pitch"
-]
+"fail": []
 }
 },
 "s0386": {
@@ -8665,9 +8509,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "023-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0387": {
@@ -8785,9 +8627,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "023-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0393": {
@@ -8805,10 +8645,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "023-r1-move",
-"fail": [
-"pace",
-"pitch"
-]
+"fail": []
 }
 },
 "s0394": {
@@ -8904,9 +8741,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "023-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0399": {
@@ -9199,9 +9034,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "024-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0414": {
@@ -9237,9 +9070,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "024-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0416": {
@@ -9357,9 +9188,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "024-r1-move",
-"fail": [
-"pitch"
-]
+"fail": []
 }
 },
 "s0422": {
@@ -9548,9 +9377,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "025-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0432": {
@@ -9627,9 +9454,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "025-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0436": {
@@ -9686,9 +9511,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "025-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0439": {
@@ -10035,9 +9858,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "026-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0457": {
@@ -10178,9 +9999,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "027-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0464": {
@@ -10464,9 +10283,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "027-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0479": {
@@ -10577,9 +10394,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "028-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0485": {
@@ -10768,9 +10583,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "028-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0495": {
@@ -11136,9 +10949,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "029-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0514": {
@@ -11194,9 +11005,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "029-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0517": {
@@ -11234,9 +11043,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "029-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0519": {
@@ -11733,9 +11540,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "031-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0545": {
@@ -11809,9 +11614,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "031-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0549": {
@@ -11829,9 +11632,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "031-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0550": {
@@ -11849,9 +11650,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "031-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0551": {
@@ -11999,9 +11798,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "031-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0559": {
@@ -12131,9 +11928,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "032-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0566": {
@@ -12153,9 +11948,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "032-r1-move",
-"fail": [
-"pitch"
-]
+"fail": []
 }
 },
 "s0567": {
@@ -12252,9 +12045,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "032-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0572": {
@@ -12311,9 +12102,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "032-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0575": {
@@ -12331,9 +12120,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "032-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0576": {
@@ -12568,9 +12355,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "033-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0588": {
@@ -12588,9 +12373,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "033-r1-move",
-"fail": [
-"pitch"
-]
+"fail": []
 }
 },
 "s0589": {
@@ -12646,10 +12429,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "033-r1-move",
-"fail": [
-"pace",
-"pitch"
-]
+"fail": []
 }
 },
 "s0594": {
@@ -12843,9 +12623,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "033-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0604": {
@@ -13210,9 +12988,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "034-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0623": {
@@ -13324,9 +13100,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "035-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0629": {
@@ -13425,9 +13199,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "035-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0634": {
@@ -13650,9 +13422,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "036-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0646": {
@@ -13762,9 +13532,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "036-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0652": {
@@ -13951,9 +13719,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "037-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0662": {
@@ -14027,9 +13793,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "037-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0666": {
@@ -14421,9 +14185,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "038-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0687": {
@@ -14495,9 +14257,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "038-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0691": {
@@ -14515,9 +14275,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "038-r1-move",
-"fail": [
-"pitch"
-]
+"fail": []
 }
 },
 "s0692": {
@@ -14555,9 +14313,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "038-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0694": {
@@ -14689,9 +14445,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "038-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0701": {
@@ -14727,9 +14481,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "038-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0703": {
@@ -14809,9 +14561,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "039-r1-move",
-"fail": [
-"pitch"
-]
+"fail": []
 }
 },
 "s0707": {
@@ -14909,9 +14659,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "039-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0712": {
@@ -14929,9 +14677,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "039-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0713": {
@@ -15067,9 +14813,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "039-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0720": {
@@ -15112,9 +14856,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "039-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0722": {
@@ -15136,9 +14878,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "039-r1-move",
-"fail": [
-"pace"
-]
+"fail": []
 }
 },
 "s0723": {
@@ -15174,9 +14914,7 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "040-r1-move",
-"fail": [
-"pitch"
-]
+"fail": []
 }
 },
 "s0725": {
