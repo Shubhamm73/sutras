@@ -39,5 +39,5 @@ const DAWN=(()=>{let V=null;const S2=Math.sin,DPR=()=>Math.min(2,devicePixelRati
    /* the bead that holds the light */const z=v.P[v.n];x.fillStyle='#FFE9C4';x.beginPath();x.arc(z[0],z[1]+3,5.4,0,7);x.fill();x.strokeStyle='rgba(150,96,36,.75)';x.lineWidth=1;for(const q of[-2.4,0,2.4]){x.beginPath();x.moveTo(z[0]+q-1,z[1]-1.6);x.quadraticCurveTo(z[0]+q+1.8,z[1]+3,z[0]+q-.4,z[1]+7.6);x.stroke()}x.globalAlpha=1}}
   if(v.lit&&v.M.length){const u=(t-v.lit)/1000;for(const m of v.M){const k=1-Math.exp(-u*2.1),a=Math.max(0,1-u/1.55)*(.5+.5*S2(u*9+m[4]*9));if(a<=0)continue;x.globalAlpha=a;x.fillStyle='#FFD79A';x.beginPath();x.arc(m[0]+m[2]*k+S2(u*3+m[4]*6)*5,m[1]+m[3]*k-u*16,m[5],0,7);x.fill()}x.globalAlpha=1}
   if(v.done&&(!v.M.length||t-v.lit>1550)){stop();return}if(v.done&&v.e.style.pointerEvents!='none')v.e.style.pointerEvents='none';v.q=requestAnimationFrame(frame)};
- addEventListener('scroll',()=>{if(V&&!V.lit&&scrollY>24)light(1.7)},{passive:true});addEventListener('keydown',()=>{if(V&&!V.lit)light(1.7)});
+ addEventListener('scroll',()=>{if(V&&!V.lit&&scrollY>24)light(1.7)},{passive:true});addEventListener('keydown',()=>{if(V&&!V.lit)light(1.7)});/* a phone that is turned round doesn't wait */addEventListener('resize',()=>{if(V&&!V.lit&&innerWidth!=V.W)light(1.7)});
  return{veil,go}})();

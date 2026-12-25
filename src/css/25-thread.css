@@ -40,6 +40,7 @@ html:not(.wide) .end .stage{position:relative}html:not(.wide) .end .words{paddin
 .hdl .tl{animation:tu 1.1s .35s cubic-bezier(.5,.1,.5,1) both}.sda .wf{animation:tz3 .01s 3.1s both}
 .sda .tS.first .tl{animation:tu 1.7s 1.4s cubic-bezier(.35,.1,.3,1) both;animation-timeline:auto;animation-range:normal}
 }
+/* the words that leave when a line is sent (sentLine) */.sent2{position:fixed;inset:0;z-index:55;pointer-events:none}.sent2 canvas{width:100%;height:100%}
 /* the day's first light (24-dawn.js): the dark, and the loose end that hangs in it */
 .dawn{position:fixed;inset:0;z-index:45;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}.dawn canvas{position:absolute;inset:0;width:100%;height:100%}.waits :is(.hdl .tl,.tS.first .tl,.wf){animation-play-state:paused!important}
 .dawning .hdl .tl{animation-duration:.75s;animation-delay:.1s}.sda .dawning .wf{animation-delay:2.3s}.sda .dawning .tS.first .tl{animation-duration:1.5s;animation-delay:.8s;animation-timing-function:cubic-bezier(.3,.2,.35,1)}
