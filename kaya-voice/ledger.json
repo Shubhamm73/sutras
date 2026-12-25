@@ -250,5 +250,16 @@
  "day_calls": {
   "2026-12-25": 1
  },
- "seq": 1
+ "seq": 1,
+ "probe": {
+  "pitch": 172.5,
+  "wpm": 188.0,
+  "ref": {
+   "pitch": 190,
+   "wpm": 115,
+   "from": "early clip takes med2.2 116 wpm 198 Hz, med3.2 113 wpm 183 Hz, med4.1 190 Hz, yoga 178-179 Hz"
+  }
+ },
+ "batch_chars": 800,
+ "probe_done": true
 }
