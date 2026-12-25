@@ -19,11 +19,27 @@ const eye=new IntersectionObserver(E=>{for(const e of E)if(!e.isIntersecting&&e.
 const foot=new IntersectionObserver(E=>{for(const e of E)if(e.isIntersecting){const a=e.target.closest('.post');if(!a)continue;const p=a._p,t=(time.get(p.id)||0)+(CUR===a?performance.now()-curT:0),need=Math.min(9000,1800+p.turn.join(' ').length*14);if(t>=need)markRead(p);else setTimeout(()=>{if(a.isConnected&&CUR===a)markRead(p)},need-t)}},{threshold:.9});
 document.addEventListener('visibilitychange',()=>{if(!CUR)return;if(document.hidden){const p=CUR._p;time.set(p.id,(time.get(p.id)||0)+(performance.now()-curT))}curT=performance.now()});
 const LIVE=new Set();
-const vis=new IntersectionObserver(E=>{for(const e of E)e.isIntersecting?LIVE.add(e.target):LIVE.delete(e.target);if(!SDA||RM.matches)step()},{rootMargin:'20% 0px 20% 0px'});
+const vis=new IntersectionObserver(E=>{for(const e of E)e.isIntersecting?LIVE.add(e.target):LIVE.delete(e.target);step()},{rootMargin:'20% 0px 20% 0px'});
 function watch(a){near.observe(a);vis.observe(a);if(a._p){eye.observe(a);const f=$('.acts',a);if(f)foot.observe(f)}}
-/* browsers without scroll-tied styles: the same keyframes, stepped from where the post stands. With reduced motion: open or shut, nothing between */
-const WIDE=()=>document.documentElement.classList.contains('wide');let stT=0;const step=()=>{if(stT)return;stT=requestAnimationFrame(()=>{stT=0;const H=innerHeight,W=[];for(const a of LIVE){const m=$('.mk',a),s=$('.stage',a);if(!m||!s)continue;const y=m.getBoundingClientRect().top,sh=s.offsetHeight,w=WIDE(),y0=w?H*.53:sh+H*.11+84,y1=w?H*.28:sh+22;let p=(y0-y)/Math.max(60,y0-y1);p=p<0?0:p>1?1:p;if(RM.matches)p=p>.5?1:0;W.push([s,p])}for(const[s,p]of W)if(s._v!==p){s._v=p;s.style.setProperty('--p',p.toFixed(3));const t=$('.tS',s);if(t)t.style.setProperty('--v',Math.min(1,Math.max(0,(p-.05)/.55)).toFixed(3))}})};
-if(!SDA||RM.matches){addEventListener('scroll',step,{passive:true});addEventListener('resize',step,{passive:true})}
+/* the turn follows the scroll and never runs ahead of the eye. Where the post stands says how far its picture should have turned; the picture
+   goes there evenly, and takes at least TFULL for the whole of it. A slow finger turns it by hand; a quick swipe sees it turn at its own
+   pace, where it used to be over in a few frames. The heights are those of the small viewport (svh), so an address bar that comes or goes
+   changes nothing. Only the post on the screen costs anything, and only while it moves */
+const WIDE=()=>document.documentElement.classList.contains('wide'),TFULL=640,TLAG=70;
+const clamp1=x=>x<0?0:x>1?1:x,mkOf=a=>a._mk||(a._mk=$('.mk',a)),stOf=a=>a._st||(a._st=$('.stage',a));
+let gapV=0;const gapOf=a=>{if(a._gv!==gapV){a._gv=gapV;a._g=parseFloat(getComputedStyle(mkOf(a)).marginTop)||0}return a._g};
+const goalOf=(a,sv,w)=>{const y=mkOf(a).getBoundingClientRect().top,sh=stOf(a).offsetHeight,y0=w?sv*.53:sh+gapOf(a)+84,y1=w?sv*.28:sh+22;return clamp1((y0-y)/Math.max(60,y0-y1))};
+const turned=(a,p)=>{if(a._v===p)return;a._v=p;const b=a._bx||(a._bx=$('.box',a)),t=a._s2&&a._s2.isConnected?a._s2:a._s2=$('.tS',stOf(a)),w=WIDE();/* a scene that has just come in reads --p; after that its movements are set by hand, which costs a third of styling it again */
+ const st=b.firstElementChild;if(st&&st===a._an0)for(const n of a._an)n.currentTime=(p-a._p0)*1000;else{b.style.setProperty('--p',p.toFixed(4));if(st){a._an0=st;a._p0=+p.toFixed(4);a._an=st.getAnimations({subtree:true}).filter(n=>n.animationName)}}
+ if(t)t.style.setProperty('--v',clamp1((p-(w?.3:.08))/.6).toFixed(3));if(w&&a._tm)a._tm.style.transform=`scaleY(${(1-clamp1(p/.34)).toFixed(4)})`};
+const turnRun=set=>{let q=0,last=0;const f=t=>{q=0;const dt=Math.min(40,last?t-last:8),sv=THR.svh(),w=WIDE(),J=[];last=t;let more=false;
+  for(const a of set){if(!mkOf(a)||!stOf(a))continue;const g=goalOf(a,sv,w),r=stOf(a).getBoundingClientRect(),seen=r.bottom>0&&r.top<innerHeight,v=a._v;let p=g;
+   if(RM.matches)p=g>.5?1:0;else if(seen&&v!=null&&Math.abs(g-v)>.0006){const d=(g-v)*(1-Math.exp(-dt/TLAG)),m=dt/TFULL;p=v+(d>m?m:d<-m?-m:d);more=true}
+   J.push([a,p])}
+  for(const[a,p]of J)turned(a,p);if(more)go();else last=0};
+ const go=()=>{if(!q)q=requestAnimationFrame(f)};return go};
+const step=turnRun(LIVE);
+addEventListener('scroll',step,{passive:true});addEventListener('resize',()=>{gapV++;step()},{passive:true});
 RM.addEventListener&&RM.addEventListener('change',()=>location.reload());
 /* ---- the page of the day ---- */
 const greet=d=>`<p class="day">${wday(d)}, ${dlong(d)}</p><div class="mean"><span class="su" lang="sa">सूत्र<i></i></span><p>Every ordinary thing has a loose end. <span class="nb">Pull it.</span></p></div>`;
@@ -39,7 +55,7 @@ function paint(){for(const o of[near,eye,foot,vis])o.disconnect();LIVE.clear();C
  f.append(el('hd',greet(DAY?DAY.show||DAY.date:today())));
  if(SENT){const a=postEl(SENT);a.classList.add('sent');f.append(a)}
  const rid=!SENT&&LIST.length>7?retPick():null;
- LIST.forEach((p,i)=>{const a=postEl(p);a._i=i;f.append(a);if(i==5&&rid)f.append(retEl(rid))});f.append(endEl());home.replaceChildren(f);DAWN.veil($('article.post',home));if(!SDA||RM.matches)step();THR.lay()}
+ LIST.forEach((p,i)=>{const a=postEl(p);a._i=i;f.append(a);if(i==5&&rid)f.append(retEl(rid))});f.append(endEl());home.replaceChildren(f);DAWN.veil($('article.post',home));step();THR.lay()}
 const onPost=i=>{if(i>=2)tally('r3');if(i>=5)tally('r6');if(i>=8)tally('r9')};
 let SENT=null;
 /* where an opened post stands: its scene at the top, the turn just under it */
