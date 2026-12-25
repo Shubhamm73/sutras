@@ -1,7 +1,7 @@
 {
- "spent_usd": 0.84283,
- "calls": 131,
- "audio_tokens": 93017,
+ "spent_usd": 0.84749,
+ "calls": 132,
+ "audio_tokens": 93532,
  "done": {
   "s2-Sulafat-A-med1.1": 0.00033,
   "s2-Sulafat-A-med1.2": 0.00044,
@@ -67,7 +67,8 @@
   "050-r1-name": 0.01481,
   "051-r1-name": 0.0151,
   "052-r1-name": 0.01652,
-  "053-r1-name": 0.01424
+  "053-r1-name": 0.01424,
+  "054-r1-name": 0.00466
  },
  "lost": {
   "usd": 0.04855,
@@ -5093,12 +5094,37 @@
   "e-kb-goblet-squat": {
    "takes": 1,
    "ok": false
+  },
+  "e-kb-goblet-cossack-squat": {
+   "takes": 1,
+   "ok": true,
+   "best": "e-kb-goblet-cossack-squat.1"
+  },
+  "e-kb-seated-calf-raise": {
+   "takes": 1,
+   "ok": true,
+   "best": "e-kb-seated-calf-raise.1"
+  },
+  "e-bent-knee-leg-press-calf-raise": {
+   "takes": 1,
+   "ok": true,
+   "best": "e-bent-knee-leg-press-calf-raise.1"
+  },
+  "e-barbell-shrug": {
+   "takes": 1,
+   "ok": true,
+   "best": "e-barbell-shrug.1"
+  },
+  "e-band-neck-lateral-flexion": {
+   "takes": 1,
+   "ok": true,
+   "best": "e-band-neck-lateral-flexion.1"
   }
  },
  "day_calls": {
-  "2026-12-25": 53
+  "2026-12-25": 54
  },
- "seq": 53,
+ "seq": 54,
  "probe": {
   "pitch": 172.5,
   "wpm": 188.0,

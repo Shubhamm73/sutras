@@ -19404,5 +19404,104 @@
 "words"
 ]
 }
+},
+"e-kb-goblet-cossack-squat": {
+"e-kb-goblet-cossack-squat.1": {
+"heard": "Kettlebell Goblet Cossack Squat.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.75,
+"speech_sec": 3.58,
+"wpm": 67,
+"wpm_no_pauses": 67,
+"pauses": [],
+"pitch": 171,
+"peak_db": -1.100000023841858,
+"clicks": 0,
+"cut_off": false,
+"chunk": "054-r1-name",
+"fail": []
+}
+},
+"e-kb-seated-calf-raise": {
+"e-kb-seated-calf-raise.1": {
+"heard": "Kettlebell Seated Calf Raise.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.04,
+"speech_sec": 5.4,
+"wpm": 44,
+"wpm_no_pauses": 54,
+"pauses": [
+0.36,
+0.62
+],
+"pitch": 180,
+"peak_db": -6.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "054-r1-name",
+"fail": []
+}
+},
+"e-bent-knee-leg-press-calf-raise": {
+"e-bent-knee-leg-press-calf-raise.1": {
+"heard": "Bent Knee Leg Press Calf Raise.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.95,
+"speech_sec": 3.74,
+"wpm": 96,
+"wpm_no_pauses": 108,
+"pauses": [
+0.42
+],
+"pitch": 174,
+"peak_db": -5.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "054-r1-name",
+"fail": []
+}
+},
+"e-barbell-shrug": {
+"e-barbell-shrug.1": {
+"heard": "Barbell Shrug.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.05,
+"speech_sec": 3.76,
+"wpm": 32,
+"wpm_no_pauses": 45,
+"pauses": [
+0.46,
+0.3,
+0.34
+],
+"pitch": 159,
+"peak_db": -7.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "054-r1-name",
+"fail": []
+}
+},
+"e-band-neck-lateral-flexion": {
+"e-band-neck-lateral-flexion.1": {
+"heard": "Band Neck Lateral Flexion.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.8,
+"speech_sec": 2.32,
+"wpm": 103,
+"wpm_no_pauses": 103,
+"pauses": [],
+"pitch": 176,
+"peak_db": -5.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "054-r1-name",
+"fail": []
+}
 }
 }
