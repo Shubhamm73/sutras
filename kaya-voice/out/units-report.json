@@ -14307,5 +14307,429 @@
 "chunk": "037-r1-move",
 "fail": []
 }
+},
+"s0681": {
+"s0681.1": {
+"heard": "right foot forward,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.67,
+"speech_sec": 1.62,
+"wpm": 111,
+"wpm_no_pauses": 111,
+"pauses": [],
+"pitch": 163,
+"peak_db": -7.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "038-r1-move",
+"fail": []
+}
+},
+"s0682": {
+"s0682.1": {
+"heard": "hinge from your hips, back flat,",
+"match": 1.0,
+"misses": 0,
+"sec": 4.64,
+"speech_sec": 3.5,
+"wpm": 103,
+"wpm_no_pauses": 137,
+"pauses": [
+0.46,
+0.42
+],
+"pitch": 193,
+"peak_db": -4.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "038-r1-move",
+"fail": []
+}
+},
+"s0683": {
+"s0683.1": {
+"heard": "both legs long,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.89,
+"speech_sec": 1.3,
+"wpm": 138,
+"wpm_no_pauses": 138,
+"pauses": [],
+"pitch": 183,
+"peak_db": -5.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "038-r1-move",
+"fail": []
+}
+},
+"s0684": {
+"s0684.1": {
+"heard": "lying leg stretch,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.44,
+"speech_sec": 3.32,
+"wpm": 54,
+"wpm_no_pauses": 68,
+"pauses": [
+0.3,
+0.36
+],
+"pitch": 173,
+"peak_db": -6.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "038-r1-move",
+"fail": []
+}
+},
+"s0685": {
+"s0685.1": {
+"heard": "band round your left foot,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.64,
+"speech_sec": 2.28,
+"wpm": 132,
+"wpm_no_pauses": 183,
+"pauses": [
+0.64
+],
+"pitch": 185,
+"peak_db": -6.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "038-r1-move",
+"fail": []
+}
+},
+"s0686": {
+"s0686.1": {
+"heard": "straighten the leg up,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.0,
+"speech_sec": 1.4,
+"wpm": 171,
+"wpm_no_pauses": 171,
+"pauses": [],
+"pitch": 183,
+"peak_db": -2.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "038-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0687": {
+"s0687.1": {
+"heard": "band round your right foot,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.5,
+"speech_sec": 2.26,
+"wpm": 133,
+"wpm_no_pauses": 133,
+"pauses": [],
+"pitch": 170,
+"peak_db": -5.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "038-r1-move",
+"fail": []
+}
+},
+"s0688": {
+"s0688.1": {
+"heard": "up,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.34,
+"speech_sec": 0.52,
+"wpm": 115,
+"wpm_no_pauses": 115,
+"pauses": [],
+"pitch": 243,
+"peak_db": -5.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "038-r1-move",
+"fail": []
+}
+},
+"s0689": {
+"s0689.1": {
+"heard": "hips stay flat.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.75,
+"speech_sec": 1.08,
+"wpm": 167,
+"wpm_no_pauses": 167,
+"pauses": [],
+"pitch": 164,
+"peak_db": -4.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "038-r1-move",
+"fail": []
+}
+},
+"s0690": {
+"s0690.1": {
+"heard": "Now out to the side",
+"match": 1.0,
+"misses": 0,
+"sec": 2.13,
+"speech_sec": 1.6,
+"wpm": 188,
+"wpm_no_pauses": 188,
+"pauses": [],
+"pitch": 167,
+"peak_db": -2.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "038-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0691": {
+"s0691.1": {
+"heard": "and across your body.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.49,
+"speech_sec": 2.38,
+"wpm": 101,
+"wpm_no_pauses": 101,
+"pauses": [],
+"pitch": 158,
+"peak_db": -7.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "038-r1-move",
+"fail": [
+"pitch"
+]
+}
+},
+"s0692": {
+"s0692.1": {
+"heard": "The other leg stays long on the mat,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.84,
+"speech_sec": 2.22,
+"wpm": 216,
+"wpm_no_pauses": 216,
+"pauses": [],
+"pitch": 173,
+"peak_db": -1.7000000476837158,
+"clicks": 0,
+"cut_off": false,
+"chunk": "038-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0693": {
+"s0693.1": {
+"heard": "stop well before it bites.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.16,
+"speech_sec": 1.76,
+"wpm": 170,
+"wpm_no_pauses": 170,
+"pauses": [],
+"pitch": 167,
+"peak_db": -4.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "038-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0694": {
+"s0694.1": {
+"heard": "Cow face arms,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.74,
+"speech_sec": 1.56,
+"wpm": 115,
+"wpm_no_pauses": 115,
+"pauses": [],
+"pitch": 175,
+"peak_db": -6.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "038-r1-move",
+"fail": []
+}
+},
+"s0695": {
+"s0695.1": {
+"heard": "left arm up and over, right arm behind your back,",
+"match": 1.0,
+"misses": 0,
+"sec": 4.69,
+"speech_sec": 3.96,
+"wpm": 152,
+"wpm_no_pauses": 179,
+"pauses": [
+0.6
+],
+"pitch": 164,
+"peak_db": -1.899999976158142,
+"clicks": 0,
+"cut_off": false,
+"chunk": "038-r1-move",
+"fail": []
+}
+},
+"s0696": {
+"s0696.1": {
+"heard": "hold the band,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.03,
+"speech_sec": 0.8,
+"wpm": 225,
+"wpm_no_pauses": 225,
+"pauses": [],
+"pitch": 175,
+"peak_db": -4.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "038-r1-move",
+"fail": []
+}
+},
+"s0697": {
+"s0697.1": {
+"heard": "right arm up, left arm behind,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.65,
+"speech_sec": 3.28,
+"wpm": 110,
+"wpm_no_pauses": 143,
+"pauses": [
+0.76
+],
+"pitch": 168,
+"peak_db": -3.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "038-r1-move",
+"fail": []
+}
+},
+"s0698": {
+"s0698.1": {
+"heard": "walk your hands closer,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.37,
+"speech_sec": 1.88,
+"wpm": 128,
+"wpm_no_pauses": 162,
+"pauses": [
+0.4
+],
+"pitch": 194,
+"peak_db": -7.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "038-r1-move",
+"fail": []
+}
+},
+"s0699": {
+"s0699.1": {
+"heard": "puppy pose,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.67,
+"speech_sec": 1.32,
+"wpm": 91,
+"wpm_no_pauses": 91,
+"pauses": [],
+"pitch": 212,
+"peak_db": -6.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "038-r1-move",
+"fail": []
+}
+},
+"s0700": {
+"s0700.1": {
+"heard": "hips over your knees,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.71,
+"speech_sec": 1.44,
+"wpm": 167,
+"wpm_no_pauses": 167,
+"pauses": [],
+"pitch": 195,
+"peak_db": -4.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "038-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0701": {
+"s0701.1": {
+"heard": "walk your hands forward,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.45,
+"speech_sec": 1.7,
+"wpm": 141,
+"wpm_no_pauses": 141,
+"pauses": [],
+"pitch": 164,
+"peak_db": -2.799999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "038-r1-move",
+"fail": []
+}
+},
+"s0702": {
+"s0702.1": {
+"heard": "let your chest melt toward the mat.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.24,
+"speech_sec": 2.46,
+"wpm": 171,
+"wpm_no_pauses": 171,
+"pauses": [],
+"pitch": 179,
+"peak_db": -5.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "038-r1-move",
+"fail": [
+"pace"
+]
+}
 }
 }
