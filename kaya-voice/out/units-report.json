@@ -8719,6 +8719,24 @@
 "fail": [
 "pace"
 ]
+},
+"s0361.3": {
+"heard": "Breathe out slowly and soften your ribs.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.02,
+"speech_sec": 4.56,
+"wpm": 92,
+"wpm_no_pauses": 104,
+"pauses": [
+0.52
+],
+"pitch": 188,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "062-r3-move",
+"fail": []
 }
 },
 "s0362": {
@@ -10964,6 +10982,26 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "057-r2-move",
+"fail": [
+"words"
+]
+},
+"s0472.3": {
+"heard": "Slow neck knots,",
+"match": 0.667,
+"misses": 2,
+"sec": 3.11,
+"speech_sec": 2.8,
+"wpm": 64,
+"wpm_no_pauses": 93,
+"pauses": [
+0.86
+],
+"pitch": 189,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "062-r3-move",
 "fail": [
 "words"
 ]
@@ -13773,6 +13811,28 @@
 "fail": [
 "words"
 ]
+},
+"s0616.3": {
+"heard": "90 -90 switches.",
+"match": 0.333,
+"misses": 4,
+"sec": 4.63,
+"speech_sec": 4.12,
+"wpm": 44,
+"wpm_no_pauses": 72,
+"pauses": [
+0.5,
+0.62,
+0.5
+],
+"pitch": 180,
+"peak_db": -6.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "062-r3-move",
+"fail": [
+"words"
+]
 }
 },
 "s0617": {
@@ -16167,6 +16227,24 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "058-r2-move",
+"fail": [
+"words"
+]
+},
+"s0741.3": {
+"heard": "Warrior II.",
+"match": 0.5,
+"misses": 2,
+"sec": 1.93,
+"speech_sec": 1.4,
+"wpm": 86,
+"wpm_no_pauses": 86,
+"pauses": [],
+"pitch": 163,
+"peak_db": -7.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "062-r3-move",
 "fail": [
 "words"
 ]
