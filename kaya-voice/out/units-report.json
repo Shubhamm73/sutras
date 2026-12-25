@@ -15158,5 +15158,385 @@
 "chunk": "039-r1-move",
 "fail": []
 }
+},
+"s0724": {
+"s0724.1": {
+"heard": "Hands under your shoulders,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.94,
+"speech_sec": 1.86,
+"wpm": 129,
+"wpm_no_pauses": 129,
+"pauses": [],
+"pitch": 220,
+"peak_db": -2.299999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "040-r1-move",
+"fail": [
+"pitch"
+]
+}
+},
+"s0725": {
+"s0725.1": {
+"heard": "step back into one long line.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.07,
+"speech_sec": 3.86,
+"wpm": 93,
+"wpm_no_pauses": 93,
+"pauses": [],
+"pitch": 173,
+"peak_db": -4.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "040-r1-move",
+"fail": []
+}
+},
+"s0726": {
+"s0726.1": {
+"heard": "Squeeze your glutes, ribs down.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.92,
+"speech_sec": 2.78,
+"wpm": 108,
+"wpm_no_pauses": 108,
+"pauses": [],
+"pitch": 180,
+"peak_db": -2.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "040-r1-move",
+"fail": []
+}
+},
+"s0727": {
+"s0727.1": {
+"heard": "Drop your knees if your back sags.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.45,
+"speech_sec": 4.36,
+"wpm": 96,
+"wpm_no_pauses": 96,
+"pauses": [],
+"pitch": 190,
+"peak_db": -3.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "040-r1-move",
+"fail": []
+}
+},
+"s0728": {
+"s0728.1": {
+"heard": "Side plank.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.53,
+"speech_sec": 1.08,
+"wpm": 111,
+"wpm_no_pauses": 111,
+"pauses": [],
+"pitch": 218,
+"peak_db": -1.7999999523162842,
+"clicks": 0,
+"cut_off": false,
+"chunk": "040-r1-move",
+"fail": []
+}
+},
+"s0729": {
+"s0729.1": {
+"heard": "Left hand under your shoulder, feet stacked.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.99,
+"speech_sec": 3.86,
+"wpm": 109,
+"wpm_no_pauses": 118,
+"pauses": [
+0.3
+],
+"pitch": 191,
+"peak_db": -5.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "040-r1-move",
+"fail": []
+}
+},
+"s0730": {
+"s0730.1": {
+"heard": "Right hand down,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.23,
+"speech_sec": 1.9,
+"wpm": 95,
+"wpm_no_pauses": 95,
+"pauses": [],
+"pitch": 181,
+"peak_db": -10.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "040-r1-move",
+"fail": []
+}
+},
+"s0731": {
+"s0731.1": {
+"heard": "top arm up.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.0,
+"speech_sec": 0.88,
+"wpm": 205,
+"wpm_no_pauses": 205,
+"pauses": [],
+"pitch": 162,
+"peak_db": -5.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "040-r1-move",
+"fail": []
+}
+},
+"s0732": {
+"s0732.1": {
+"heard": "One long line.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.14,
+"speech_sec": 2.02,
+"wpm": 89,
+"wpm_no_pauses": 89,
+"pauses": [],
+"pitch": 175,
+"peak_db": -9.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "040-r1-move",
+"fail": []
+}
+},
+"s0733": {
+"s0733.1": {
+"heard": "Bottom knee down is fine.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.59,
+"speech_sec": 1.84,
+"wpm": 163,
+"wpm_no_pauses": 163,
+"pauses": [],
+"pitch": 180,
+"peak_db": -4.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "040-r1-move",
+"fail": []
+}
+},
+"s0734": {
+"s0734.1": {
+"heard": "Boat,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.22,
+"speech_sec": 1.44,
+"wpm": 42,
+"wpm_no_pauses": 70,
+"pauses": [
+0.58
+],
+"pitch": 256,
+"peak_db": -7.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "040-r1-move",
+"fail": []
+}
+},
+"s0735": {
+"s0735.1": {
+"heard": "sit, lean back with a long spine and lift your shins.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.64,
+"speech_sec": 4.64,
+"wpm": 142,
+"wpm_no_pauses": 178,
+"pauses": [
+0.62,
+0.32
+],
+"pitch": 194,
+"peak_db": -3.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "040-r1-move",
+"fail": []
+}
+},
+"s0736": {
+"s0736.1": {
+"heard": "Straighten your legs only if your back stays long.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.9,
+"speech_sec": 4.44,
+"wpm": 122,
+"wpm_no_pauses": 143,
+"pauses": [
+0.66
+],
+"pitch": 205,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "040-r1-move",
+"fail": []
+}
+},
+"s0737": {
+"s0737.1": {
+"heard": "Chair,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.3,
+"speech_sec": 1.14,
+"wpm": 53,
+"wpm_no_pauses": 53,
+"pauses": [],
+"pitch": 222,
+"peak_db": -5.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "040-r1-move",
+"fail": []
+}
+},
+"s0738": {
+"s0738.1": {
+"heard": "sit back, weight in your heels, arms up by your ears.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.61,
+"speech_sec": 5.08,
+"wpm": 130,
+"wpm_no_pauses": 154,
+"pauses": [
+0.36,
+0.44
+],
+"pitch": 194,
+"peak_db": -3.9000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "040-r1-move",
+"fail": []
+}
+},
+"s0739": {
+"s0739.1": {
+"heard": "Knees behind your toes,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.25,
+"speech_sec": 1.62,
+"wpm": 148,
+"wpm_no_pauses": 148,
+"pauses": [],
+"pitch": 179,
+"peak_db": -5.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "040-r1-move",
+"fail": []
+}
+},
+"s0740": {
+"s0740.1": {
+"heard": "long back, strong legs.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.25,
+"speech_sec": 2.68,
+"wpm": 90,
+"wpm_no_pauses": 90,
+"pauses": [],
+"pitch": 179,
+"peak_db": -2.700000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "040-r1-move",
+"fail": []
+}
+},
+"s0741": {
+"s0741.1": {
+"heard": "Warrior II,",
+"match": 0.5,
+"misses": 2,
+"sec": 2.87,
+"speech_sec": 1.5,
+"wpm": 80,
+"wpm_no_pauses": 80,
+"pauses": [],
+"pitch": 229,
+"peak_db": -5.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "040-r1-move",
+"fail": [
+"words"
+]
+}
+},
+"s0742": {
+"s0742.1": {
+"heard": "bend your left knee, arms out wide,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.34,
+"speech_sec": 2.76,
+"wpm": 152,
+"wpm_no_pauses": 193,
+"pauses": [
+0.58
+],
+"pitch": 178,
+"peak_db": -3.9000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "040-r1-move",
+"fail": []
+}
+},
+"s0743": {
+"s0743.1": {
+"heard": "back legs straight.",
+"match": 0.667,
+"misses": 2,
+"sec": 1.46,
+"speech_sec": 1.06,
+"wpm": 170,
+"wpm_no_pauses": 170,
+"pauses": [],
+"pitch": 164,
+"peak_db": -4.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "040-r1-move",
+"fail": [
+"words"
+]
+}
 }
 }
