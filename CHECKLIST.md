@@ -4,6 +4,12 @@
 "Always make sure polished, refined, and smooth like butter experience across all app is a must have and non-negotiable."
 Nothing goes live that misses this: every tap, swipe, screen and transition, including older parts that a change touches, is checked on screen at phone, tablet landscape and laptop sizes and timed for smoothness (scripts/feel_check.mjs and scripts/scroll_perf.mjs) before it is pushed.
 
+## 25 Dec 2026: Gemini's first edition, read (his ask, 11:37 AM IST)
+- [x] All 20 posts read against the rules and their sources. Strong. Corrected: a line copied whole from its source page, two of Rumi's lines in a later wording than 1926, "failure" for "death" in Gita 3.35, SpaceX's state, a cell's "wall", a bamboo flute, and four claims a little too strong.
+- [x] Rules 3.3 from it: your words and never the page's (checked), the small words are facts too, no shop's blog as proof, no picture twice in a day (checked), one of the two poets is lesser known every day (checked), `do` is one act, India first.
+- [x] The Mine story of 23 Dec: the year 1995 drawn as a bar is gone, and its big figure now says what it counts.
+- [ ] His word: remake the 25 Dec recording? Four of its lines were corrected in the file (among them a mended line of Shakespeare and a missing "in some tests"). It costs about 9 cents.
+
 ## 24 Dec 2026, evening (his asks, 4:34 PM to 8:10 PM IST)
 - [x] The book turns its pages like a Kindle: held, followed, with its back showing; on a laptop with a two-finger drag or the arrows.
 - [x] The thread is a sketched, sewn line, never a neon tube, and the beads are one warm gold that belongs to it.

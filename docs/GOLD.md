@@ -155,16 +155,6 @@ Why it fails: The back cover. Choose the one page you’d read out to a friend.
 
 ## Famous saying
 
-> **“Be the change you wish to see in the world.” It’s on the school wall, beside a drawing of Gandhi.**
->
-> Nobody has found him saying it. The oldest one anybody can show is from 1974, by an American teacher called Arleen Lorrance, and she was writing about a project of her own.
->
-> Gandhi did write something near it, in 1913. If we could change ourselves, he said, the tendencies in the world would also change. You’d never guess what the article was about. It was about snakebites.
->
-> *He got the poster. She had written the line.*
-
-Why it works: Who said it, what he really wrote, and one odd true detail. Nobody is mocked for the poster.
-
 > **“Vasudhaiva kutumbakam.” The world is one family. It’s on the wall of our Parliament, and no big speech is safe from it.**
 >
 > In the Hitopadesha, it’s a jackal who says it. He has seen a plump young deer, and he’d like to eat him. The deer’s old friend, a crow, has just asked what anyone would ask: who is this fellow, and what does he want?
@@ -235,8 +225,8 @@ Why it fails: The scorecard. What was the plan? What did it cost?
 
 Why it works: Not a word about inflation. Two people at a shop counter carry it.
 
-**Weak:** “Mixed shipping claims rattle oil prices until ship tracks settle facts.”  
-Why it fails: A headline about headlines. Why would I care on my way to the petrol pump?
+**Weak:** “Your flight landed early because the airline planned for it to be late.”  
+Why it fails: It’s a lovely line, and it was lifted whole from a travel site. Write your own.
 
 ## News
 
