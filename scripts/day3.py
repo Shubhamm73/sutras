@@ -17,7 +17,7 @@ from datetime import date, datetime, timedelta, timezone
 import check_day as C
 import voice as V
 
-RULES = '3.2'               # goes up with every change to the writing rules or this file; written into the day as `made`
+RULES = '3.3'               # goes up with every change to the writing rules or this file; written into the day as `made`
 SUBS = ('shloka', 'shastra', 'man', 'shayari', 'poem', 'book', 'saying', 'people', 'ai', 'sport', 'power', 'news', 'world')
 OLD_SUBS = {'thinkers': 'book', 'science': 'world', 'cricket': 'sport'}   # 24 December 2026 only
 SHOWN = {**{s: 1 for s in SUBS}, 'world': 3}      # the first 15: the day for someone new
@@ -254,6 +254,26 @@ def proof_faults(p):
     return out
 
 
+BORROW_LINE, BORROW = 7, 9   # words in a row from a source page: that many in the line, or anywhere else, is its writer's sentence, not ours
+
+
+def borrowed_faults(p):
+    """a sentence lifted from a source page with no quote marks around it (25 Dec 2026: a whole line was a travel site's own)"""
+    word = lambda t: re.findall(r"[^\W_]+(?:'[^\W_]+)?", V.norm(t).lower().replace('’', "'"))
+    out = []
+    pages = [word(q[1]) for q in p.get('proof') or [] if isinstance(q, list) and len(q) == 2]
+    for part, t in [('line', p.get('line')), ('top', p.get('top')), *(('turn', x) for x in p.get('turn') or []),
+                    *(('more', x if isinstance(x, str) else f'{x.get("q")} | {x.get("a")}' if isinstance(x, dict) else '') for x in p.get('more') or [])]:
+        n = BORROW_LINE if part == 'line' else BORROW
+        for bit in re.split(r'“[^”]*”|\|', str(t or '')):   # a quoted sentence may stand; it has a name beside it
+            w = word(bit)
+            hit = next((w[i:i + n] for i in range(len(w) - n + 1) for q in pages if any(q[j:j + n] == w[i:i + n] for j in range(len(q) - n + 1))), None)
+            if hit:
+                out.append(f'{part} has the page’s own sentence in it: “{" ".join(hit)}”. Say it your own way, or quote it and name who said it')
+                break
+    return out
+
+
 def verse_faults(p, W, printed, no):
     v, sub = p.get('verse'), p.get('sub')
     if sub not in VERSE and not (sub == 'shastra' and v):
@@ -395,7 +415,7 @@ def post_faults(p, ctx):
     out = shape_faults(p)
     if not isinstance(p.get('turn'), list) or not all(isinstance(x, str) for x in p.get('turn') or ['']):
         return out
-    out += V.face_faults(p) + V.all_faults(p) + science_faults(p) + proof_faults(p) + say_faults(p) + verse_faults(p, ctx['W'], ctx['printed'], ctx['no'])
+    out += V.face_faults(p) + V.all_faults(p) + science_faults(p) + proof_faults(p) + borrowed_faults(p) + say_faults(p) + verse_faults(p, ctx['W'], ctx['printed'], ctx['no'])
     key, idea = p.get('key'), stems(p.get('idea'))
     if key in ctx['keys']:
         out.append(f'the key {key} was used before')
@@ -602,6 +622,13 @@ def day_faults(d, live=False):
     for w in set(ways) - {'still'}:
         if ways.count(w) > 3 and not live:
             out.append(f'{ways.count(w)} scenes open the same way ({w}); 3 at most in a day')
+    seen = {}
+    for p in P if not live else []:
+        sc = p.get('scene') if isinstance(p.get('scene'), dict) else {}
+        for t in {sc.get('a'), sc.get('b')} - {None}:
+            if t in seen and not t.startswith('person'):
+                out.append(f'{seen[t]} and {p.get("key")} both show a {t}; find one of them another picture')
+            seen.setdefault(t, p.get('key'))
     ph = [p for p in P if p.get('sub') in ('news', 'sport')]
     if not live and ph and sum(bool(p.get('ph')) for p in ph) < len(ph) / 2:
         out.append('fewer than half of the news and sport posts have a real photo; look again on Wikimedia Commons for the place, the person or the thing itself')
@@ -615,6 +642,9 @@ def day_faults(d, live=False):
             out.append('the shayari or the poem goes to a poet of his list who has waited longest: ' + ', '.join(x['n'] for x in his))
         if len(set(got)) != len(got):
             out.append('two posts by the same poet')
+        less = [x for q in poets(str(d.get('date')), W)[1].values() for x in q[:HIS_TURN]]
+        if got and set(got) <= {x['id'] for x in W if x.get('his')}:
+            out.append('both poets are famous; one of the two goes to a writer who should be better known: ' + ', '.join(x['n'] for x in less))
     # spoken
     tot = hi = n_ = 0
     for p in P:
@@ -841,7 +871,7 @@ def brief(day=None):
     sh = [(e.get('d'), e.get('sh')) for e in ctx['past'] if e.get('sh')]
     print(f'BOOK SHELF: yesterday’s was {sh[-1][1]}; take another.' if sh else 'BOOK SHELF: any.')
     his, less, last = poets(ds, ctx['W'])
-    print('\nPOETS, longest waiting first. The shayari or the poem goes to one of “his list”; the other to anyone here.')
+    print('\nPOETS, longest waiting first. One of the two, the shayari or the poem, goes to “his list”; the other to one who should be better known.')
     for k in ('shayari', 'poem'):
         for tag, L in ((f'{k}, his list', his[k][:HIS_TURN]), (f'{k}, should be better known', less[k][:4])):
             print(f' {tag}:')
@@ -881,7 +911,7 @@ def reserve_problems():
     P = json.load(open(os.path.join(C.ROOT, 'lib', 'reserve.json'), encoding='utf-8'))['posts']
     W, no, out, seen = C.roster()['writers'], C.roster()['no'], [], {}
     for p in P:
-        f = shape_faults({**p, 'say': 'x'}) + V.face_faults(p) + V.all_faults(p) + science_faults(p) + proof_faults(p) + scene_faults(p)
+        f = shape_faults({**p, 'say': 'x'}) + V.face_faults(p) + V.all_faults(p) + science_faults(p) + proof_faults(p) + borrowed_faults(p) + scene_faults(p)
         f += [x for x in verse_faults(p, W, {}, no) if 'say' not in x]
         f += C.photo_problems(p['ph']) if p.get('ph') is not None else []
         out += [f'{p.get("key")}: {x}' for x in f]

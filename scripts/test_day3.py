@@ -121,6 +121,22 @@ ok(any('missing: ' in x for x in D.order_faults([p for p in pick if p['sub'] != 
 i = [k for k, p in enumerate(pick) if p['sub'] in D.OLD_WORDS]
 jam = [pick[k] for k in i] + [p for k, p in enumerate(pick) if k not in i]
 ok(any('old words' in x for x in D.order_faults(jam)), 'four old words in a row pass')
+# 6. what Gemini's first morning taught (25 Dec 2026)
+copied = json.loads(json.dumps(G[0]))
+own = 'your flight landed early because the airline planned for it to be late'
+copied['proof'].append([1, own])
+copied['line'] = own.capitalize() + '.'
+ok(any('own sentence' in x for x in D.borrowed_faults(copied)), 'a line lifted from its source passes')
+copied['line'] = f'“{own.capitalize()},” she said.'
+ok(not D.borrowed_faults(copied), 'a quoted sentence is refused')
+two = json.loads(json.dumps(pick))
+two[0]['scene'], two[1]['scene'] = {'how': 'under', 'a': 'cup', 'b': 'flame'}, {'how': 'opens', 'a': 'flame', 'b': 'birds'}
+whole = lambda P: D.day_faults({'date': '2026-12-26', 'posts': P})
+ok(any('both show a flame' in x for x in whole(two)), 'the same picture twice in a day passes')
+poets = json.loads(json.dumps(pick))
+for p, who in zip([p for p in poets if p['sub'] in ('shayari', 'poem')], ('Rumi', 'William Shakespeare')):
+    p['verse']['by'] = who
+ok(any('both poets are famous' in x for x in whole(poets)), 'a day with two famous poets and nobody else passes')
 print('broken posts: 26 tried')
 for s, want in (('It isn’t a price. It’s a bet.', 1), ('The price didn’t go up. The biscuit went down.', 1), ('Men don’t run out of love. They run out of reasons.', 1), ('It was not a loan but a gift.', 1),
                 ('He wasn’t late, he was scared.', 1), ('You didn’t fight. The cricket stopped.', 0), ('They could all say yes to her, because it was only for a while.', 0), ('She doesn’t call. She waits for you to.', 1)):

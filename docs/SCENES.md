@@ -20,9 +20,9 @@ A wrong or missing scene never breaks a post: the app picks one from the words, 
 1. Take the one object in `top` that a reader could touch. That is **a**. (“Your mother counts whistles”: cooker.)
 2. Take the one object the `turn` is really about. That is **b**. (Hotter water: thermometer.) If it is a feeling, take the thing that stands for it: a lock, a knot, a puppet, a bare tree.
 3. Pick the way whose sentence below is true of this post. If two fit, take the one nobody has used today.
-4. Look at it with no words: would a stranger guess there is more to this thing than they thought? If b only repeats a, choose again. docs/gold.json shows twenty.
+4. Look at it with no words: would a stranger guess there is more to this thing than they thought? If b only repeats a, or is only pretty (a sun under a cup), choose again.
 
-Never use the same way more than 3 times in a day, or the same pair twice in a month.
+Never use the same way more than 3 times in a day, a thing twice in a day (people may return), or a pair twice in a month.
 
 ## The nine ways
 | how | the sentence that must be true | what the reader sees | example |
