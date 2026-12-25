@@ -20,7 +20,7 @@ const foot=new IntersectionObserver(E=>{for(const e of E)if(e.isIntersecting){co
 document.addEventListener('visibilitychange',()=>{if(!CUR)return;if(document.hidden){const p=CUR._p;time.set(p.id,(time.get(p.id)||0)+(performance.now()-curT))}curT=performance.now()});
 const LIVE=new Set();
 const vis=new IntersectionObserver(E=>{for(const e of E)e.isIntersecting?LIVE.add(e.target):LIVE.delete(e.target);step()},{rootMargin:'20% 0px 20% 0px'});
-function watch(a){near.observe(a);vis.observe(a);if(a._p){eye.observe(a);const f=$('.acts',a);if(f)foot.observe(f)}}
+function watch(a){a._hold=p=>turned(a,p);/* a check can hold a picture anywhere in its turn */near.observe(a);vis.observe(a);if(a._p){eye.observe(a);const f=$('.acts',a);if(f)foot.observe(f)}}
 /* the turn follows the scroll and never runs ahead of the eye. Where the post stands says how far its picture should have turned; the picture
    goes there evenly, and takes at least TFULL for the whole of it. A slow finger turns it by hand; a quick swipe sees it turn at its own
    pace, where it used to be over in a few frames. The heights are those of the small viewport (svh), so an address bar that comes or goes
@@ -29,9 +29,11 @@ const WIDE=()=>document.documentElement.classList.contains('wide'),TFULL=640,TLA
 const clamp1=x=>x<0?0:x>1?1:x,mkOf=a=>a._mk||(a._mk=$('.mk',a)),stOf=a=>a._st||(a._st=$('.stage',a));
 let gapV=0;const gapOf=a=>{if(a._gv!==gapV){a._gv=gapV;a._g=parseFloat(getComputedStyle(mkOf(a)).marginTop)||0}return a._g};
 const goalOf=(a,sv,w)=>{const y=mkOf(a).getBoundingClientRect().top,sh=stOf(a).offsetHeight,y0=w?sv*.53:sh+gapOf(a)+36,y1=w?sv*.28:sh+22;return clamp1((y0-y)/Math.max(60,y0-y1))};
-const turned=(a,p)=>{if(a._v===p)return;a._v=p;const b=a._bx||(a._bx=$('.box',a)),t=a._s2&&a._s2.isConnected?a._s2:a._s2=$('.tS',stOf(a)),w=WIDE();/* a scene that has just come in reads --p; after that its movements are set by hand, which costs a third of styling it again */
+/* a scene is taken away when its post is far off, and made again on the way back: the new one opens as far as the old one was, at once */
+const bxOf=a=>{const b=$('.box',a);b._in=()=>{const v=a._v;if(v!=null){a._v=undefined;turned(a,v)}};return b};
+const turned=(a,p)=>{if(a._v===p)return;a._v=p;const b=a._bx||(a._bx=bxOf(a)),t=a._s2&&a._s2.isConnected?a._s2:a._s2=$('.tS',stOf(a)),w=WIDE();/* a scene that has just come in reads --p; after that its movements are set by hand, which costs a third of styling it again */
  const st=b.firstElementChild;if(st&&st===a._an0)for(const n of a._an)n.currentTime=(p-a._p0)*1000;else{b.style.setProperty('--p',p.toFixed(4));if(st){a._an0=st;a._p0=+p.toFixed(4);a._an=st.getAnimations({subtree:true}).filter(n=>n.animationName)}}
- if(t)t.style.setProperty('--v',clamp1((p-(w?.3:.08))/.6).toFixed(3));if(w&&a._tm)a._tm.style.transform=`scaleY(${(1-clamp1(p/.34)).toFixed(4)})`};
+ /* beside an open page the loop gives way to the straight thread, both in their places, so there is never a loose piece */if(w){if(a._tm){const k=1-clamp1((p-.04)/.36);a._tm.style.opacity=k.toFixed(3);if(t)t.style.opacity=k.toFixed(3)}}else if(t)t.style.setProperty('--v',clamp1((p-.08)/.6).toFixed(3))};
 const turnRun=set=>{let q=0,last=0;const f=t=>{q=0;const dt=Math.min(40,last?t-last:8),sv=THR.svh(),w=WIDE(),J=[];last=t;let more=false;
   for(const a of set){if(!mkOf(a)||!stOf(a))continue;const g=goalOf(a,sv,w),r=stOf(a).getBoundingClientRect(),seen=r.bottom>0&&r.top<innerHeight,v=a._v;let p=g;
    if(RM.matches)p=g>.5?1:0;else if(seen&&v!=null&&Math.abs(g-v)>.0006){const d=(g-v)*(1-Math.exp(-dt/TLAG)),m=dt/TFULL;p=v+(d>m?m:d<-m?-m:d);more=true}

@@ -1,7 +1,7 @@
 /* until the thread's small pieces are wound, nothing stands in for them */
 :root{--yarn:linear-gradient(#0000,#0000);--yarnv:var(--yarn);--sew:var(--yarn);--sewh:var(--yarn);--bd0:var(--yarn);--bd1:var(--yarn);--bd2:var(--yarn)}
 /* ===== the thread. u: how much of a piece is drawn (0 to 1), v: how much has been pulled through ===== */
-#home{position:relative;--ty:72svh}.wide #home{--ty:80svh}/* what keeps the gutter bare while the thread is in the picture */.tcv{position:absolute;z-index:2;width:18px;background:var(--bg);transform-origin:50% 100%;pointer-events:none;will-change:transform}.thr{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:clip}.tk{position:absolute;left:0;width:1px;height:1px;pointer-events:none}
+#home{position:relative;--ty:72svh}.wide #home{--ty:80svh}/* what keeps the gutter bare while the thread is in the picture */.tcv{position:absolute;z-index:2;width:18px;background:var(--bg);pointer-events:none;will-change:opacity}.wide .tS{will-change:opacity}.thr{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:clip}.tk{position:absolute;left:0;width:1px;height:1px;pointer-events:none}
 .tG,.tS{position:absolute;left:0;pointer-events:none;overflow:visible}.tS{top:0;z-index:3}
 :is(.thr,.tS) stop,.tK linearGradient stop{stop-color:color-mix(in oklab,var(--tc) 62%,#fff)}
 .thr svg,.tS svg,.tK svg{display:block;overflow:visible;fill:none;stroke-linejoin:round}.tl{stroke-dasharray:1 1.2;stroke-dashoffset:calc(1 - var(--u,0) - var(--v,0))}
@@ -40,8 +40,9 @@ html:not(.wide) .end .stage{position:relative}html:not(.wide) .end .words{paddin
 .hdl .tl{animation:tu 1.1s .35s cubic-bezier(.5,.1,.5,1) both}.sda .wf{animation:tz3 .01s 3.1s both}
 .sda .tS.first .tl{animation:tu 1.7s 1.4s cubic-bezier(.35,.1,.3,1) both;animation-timeline:auto;animation-range:normal}
 }
-/* the day's first light (24-dawn.js): what covers the first picture until the thread touches it. The thread is quicker that once */
-.dawn{position:absolute;inset:-1px 0;z-index:2;overflow:hidden;pointer-events:none}.dawn i{position:absolute;display:block}.dawn .sh{inset:0;background:var(--bg)}.dawn .ir{background:radial-gradient(closest-side,transparent 1%,var(--bg) 7.5%);will-change:transform,opacity}.dawn .gl{opacity:0;border-radius:50%;background:radial-gradient(closest-side,#FFE7C0,#F4C98A66 30%,#F4A34000);will-change:transform,opacity}.lt .dawn .gl{background:radial-gradient(closest-side,#F4B25A99,#F4C98A55 35%,#F4A34000)}
+/* the words that leave when a line is sent (sentLine) */.sent2{position:fixed;inset:0;z-index:55;pointer-events:none}.sent2 canvas{width:100%;height:100%}
+/* the day's first light (24-dawn.js): the dark, and the loose end that hangs in it */
+.dawn{position:fixed;inset:0;z-index:45;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}.dawn canvas{position:absolute;inset:0;width:100%;height:100%}.waits :is(.hdl .tl,.tS.first .tl,.wf){animation-play-state:paused!important}
 .dawning .hdl .tl{animation-duration:.75s;animation-delay:.1s}.sda .dawning .wf{animation-delay:2.3s}.sda .dawning .tS.first .tl{animation-duration:1.5s;animation-delay:.8s;animation-timing-function:cubic-bezier(.3,.2,.35,1)}
 /* the word it comes from: the letters hang from the thread, as they do from their own top line */
 .hd{position:relative;padding:4px var(--side) 0}.hd .day{padding:0;display:block}.hd .mean{display:flex;align-items:flex-start;gap:16px;margin-top:8px}.su i{display:inline-block;width:0;height:0}.su{flex:none;margin-top:-.065em;font:500 46px/66px NS,DV,serif;height:66px;color:var(--ink);letter-spacing:0}.mean p{color:color-mix(in oklab,var(--ink) 74%,var(--bg));font:400 18px/1.42 var(--serif);letter-spacing:-.004em;padding-top:27px;text-wrap:balance}.mean .nb{white-space:nowrap}@media(min-width:1000px) and (max-width:1119px){.mean p{max-width:16em}}/* there the thread turns down just past one line of it */
