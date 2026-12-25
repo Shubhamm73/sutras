@@ -1,7 +1,7 @@
 {
- "spent_usd": 0.73108,
- "calls": 122,
- "audio_tokens": 80683,
+ "spent_usd": 0.74621,
+ "calls": 123,
+ "audio_tokens": 82353,
  "done": {
   "s2-Sulafat-A-med1.1": 0.00033,
   "s2-Sulafat-A-med1.2": 0.00044,
@@ -58,7 +58,8 @@
   "041-rx-reminder": 0.0019,
   "042-r1-move": 0.0172,
   "043-r1-move": 0.01509,
-  "044-r1-move": 0.01498
+  "044-r1-move": 0.01498,
+  "045-r1-move": 0.01513
  },
  "lost": {
   "usd": 0.04855,
@@ -4285,12 +4286,107 @@
    "takes": 1,
    "ok": true,
    "best": "s0801.1"
+  },
+  "s0802": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0802.1"
+  },
+  "s0803": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0803.1"
+  },
+  "s0804": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0804.1"
+  },
+  "s0805": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0805.1"
+  },
+  "s0806": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0806.1"
+  },
+  "s0807": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0807.1"
+  },
+  "s0808": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0808.1"
+  },
+  "s0809": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0809.1"
+  },
+  "s0810": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0810.1"
+  },
+  "s0811": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0811.1"
+  },
+  "s0812": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0812.1"
+  },
+  "s0813": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0813.1"
+  },
+  "s0814": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0814.1"
+  },
+  "s0815": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0815.1"
+  },
+  "s0816": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0816.1"
+  },
+  "s0817": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0817.1"
+  },
+  "s0818": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0818.1"
+  },
+  "s0819": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0819.1"
+  },
+  "s0820": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0820.1"
   }
  },
  "day_calls": {
-  "2026-12-25": 44
+  "2026-12-25": 45
  },
- "seq": 44,
+ "seq": 45,
  "probe": {
   "pitch": 172.5,
   "wpm": 188.0,
