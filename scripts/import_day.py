@@ -93,6 +93,9 @@ def kind_of(x):
     return re.sub(r'“[^”]*”|\d+|\b[a-z0-9]+(?:-[a-z0-9]+)+\b|[^a-zA-Z ]', ' ', x).split(';')[0].split()[:9]
 
 
+SPARES = []
+
+
 def clean3(d, live):
     """(the day without the posts that fail, the lines to report)"""
     import day3
@@ -176,8 +179,8 @@ def clean3(d, live):
     if len(keep) > day3.N_POSTS[1]:
         keep = day3.arrange(keep)   # the fifteen for a new reader come first, so what goes is a spare
     for p in keep[day3.N_POSTS[1]:]:
-        left_out.append([p['key'], f'a day holds {day3.N_POSTS[1]} posts'])
-        print(f'::warning title=Left out: {p["key"]}::a day holds {day3.N_POSTS[1]} posts')
+        print(f'Spare: {p["key"]}')
+    SPARES[:] = keep[day3.N_POSTS[1]:]   # whole and passed, for scripts/second_reader.py
     keep = keep[:day3.N_POSTS[1]]
     if len(keep) < day3.MIN_LIVE:
         fail(f'only {len(keep)} posts pass, and a day needs {day3.MIN_LIVE}; nothing was written, and readers keep the day before')
@@ -270,6 +273,71 @@ def keep_recording(d, ds):
         j['parts'] = parts
         write(jp, json.dumps(j, ensure_ascii=False, separators=(',', ':')))
         print(f'::warning title=The recording no longer says these::{", ".join(gone)}. It is not made again by itself: a second one is paid for, only on the owner\'s word')
+
+
+def newest_day():
+    days = sorted(glob.glob(os.path.join(DATA, 'day-*.json')))
+    return os.path.basename(days[-1])[4:14] if days else '0000-00-00'
+
+
+def put(d, ds, again=True):
+    """write the day, the newest day, the index and the history. again: in place of what stands there for this day"""
+    # index.json
+    ip = os.path.join(DATA, 'index.json')
+    idx = json.load(open(ip, encoding='utf-8'))
+    if again:
+        idx['days'] = [e for e in idx.get('days', []) if e.get('date') != ds]
+    if any(e.get('date') == ds for e in idx.get('days', [])):
+        fail(f'index.json already lists {ds}')
+    if d.get('fmt') == 3:
+        idx.setdefault('days', []).append({'date': ds, 'fmt': 3, 'posts': len(d['posts'])})
+    else:
+        idx.setdefault('days', []).append(dict(sorted({'date': ds, **{k: len(d.get(k) or []) for k in check_day.KINDS}}.items())))
+    idx['days'].sort(key=lambda e: e.get('date', ''))
+    # history
+    hp = os.path.join(DATA, f'history-{ds[:7]}.json')
+    hist = json.load(open(hp, encoding='utf-8')) if os.path.exists(hp) else {'month': ds[:7], 'entries': []}
+    if again:
+        hist['entries'] = [e for e in hist.get('entries', []) if e.get('d') != ds]
+    for p in d.get('posts') or []:
+        e = {'k': p['key'], 'kind': 'post', 'tp': p['sub'], 't': p['top'], 'fp': check_day.fingerprint(p['top']), 'i': p['idea'],
+             'c': ' '.join(p['turn'])[:160], 'l': p['line'], 'd': ds, 'lv': 1}
+        for a, b in (('corner', 'cn'), ('shelf', 'sh'), ('do', 'do')):
+            if p.get(a):
+                e[b] = p[a]
+        if p.get('who') and p.get('work') and p['sub'] in ('book', 'thinkers'):
+            e['wk'] = check_day.work_id({'a': p['who'], 'w': p['work']})
+            e['wa'] = ' '.join(sorted(check_day.idea_stems(p['who'])))
+        hist['entries'].append(e)
+    for kind, i, c in check_day.all_cards(d):
+        if kind == 'world':
+            continue
+        e = {'k': c['key'], 'kind': HIST_KIND[kind], 'tp': c['tp'], 't': c['t'],
+             'fp': check_day.fingerprint(c['t']), 'c': str(c.get('b', ''))[:160], 'd': ds,
+             'lv': c.get('lv', 1), 'fx': c.get('fx', '')}
+        if c.get('by'):
+            e['by'] = c['by']
+        if kind == 'lessons':  # what the no-repeat rule compares against (check_day.check_lessons_deep)
+            if c.get('idea'):
+                e['i'] = c['idea']
+            if c.get('fs'):
+                e['fs'] = c['fs']
+            if isinstance(c.get('wk'), dict):
+                e['wk'] = check_day.work_id(c['wk'])
+                e['wa'] = ' '.join(sorted(check_day.idea_stems(c['wk'].get('a', ''))))
+                e['wkk'] = c['wk'].get('k')
+        hist['entries'].append(e)
+
+    write(os.path.join(DATA, f'day-{ds}.json'), compact(d))
+    if ds >= newest_day():
+        write(os.path.join(DATA, 'latest.json'), compact(d))
+    write(ip, json.dumps(idx, ensure_ascii=False))
+    write(hp, json.dumps(hist, ensure_ascii=False))
+    if again:
+        keep_recording(d, ds)
+    # the one dictionary of terms (scripts/terms.py, DATA-SPEC 3.26) follows every import, correction and redo
+    import subprocess
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'terms.py')], check=True)
 
 
 def told(old, d, ds):
@@ -379,7 +447,8 @@ def main(argv):
             d['made']['rules'] = (old.get('made') or {}).get('rules') or d['made']['rules']
             if (old.get('made') or {}).get('bar') == 'passed':   # one corrected fact doesn't undo the writer's second read
                 d['made']['bar'] = 'passed'
-        text = compact(d)
+        if '--spares' in argv:
+            write(argv[argv.index('--spares') + 1], json.dumps(SPARES, ensure_ascii=False))
     else:
         text = compact(d)
         D = check_day.check(out, text)
@@ -388,62 +457,7 @@ def main(argv):
 
     if redo and fmt3:
         told(old, d, ds)
-    # index.json
-    ip = os.path.join(DATA, 'index.json')
-    idx = json.load(open(ip, encoding='utf-8'))
-    if redo or correct:
-        idx['days'] = [e for e in idx.get('days', []) if e.get('date') != ds]
-    if any(e.get('date') == ds for e in idx.get('days', [])):
-        fail(f'index.json already lists {ds}')
-    if fmt3:
-        idx.setdefault('days', []).append({'date': ds, 'fmt': 3, 'posts': len(d['posts'])})
-    else:
-        idx.setdefault('days', []).append(dict(sorted({'date': ds, **{k: len(d.get(k) or []) for k in check_day.KINDS}}.items())))
-    idx['days'].sort(key=lambda e: e.get('date', ''))
-    # history
-    hp = os.path.join(DATA, f'history-{ds[:7]}.json')
-    hist = json.load(open(hp, encoding='utf-8')) if os.path.exists(hp) else {'month': ds[:7], 'entries': []}
-    if redo or correct:
-        hist['entries'] = [e for e in hist.get('entries', []) if e.get('d') != ds]
-    for p in d.get('posts') or []:
-        e = {'k': p['key'], 'kind': 'post', 'tp': p['sub'], 't': p['top'], 'fp': check_day.fingerprint(p['top']), 'i': p['idea'],
-             'c': ' '.join(p['turn'])[:160], 'l': p['line'], 'd': ds, 'lv': 1}
-        for a, b in (('corner', 'cn'), ('shelf', 'sh'), ('do', 'do')):
-            if p.get(a):
-                e[b] = p[a]
-        if p.get('who') and p.get('work') and p['sub'] in ('book', 'thinkers'):
-            e['wk'] = check_day.work_id({'a': p['who'], 'w': p['work']})
-            e['wa'] = ' '.join(sorted(check_day.idea_stems(p['who'])))
-        hist['entries'].append(e)
-    for kind, i, c in check_day.all_cards(d):
-        if kind == 'world':
-            continue
-        e = {'k': c['key'], 'kind': HIST_KIND[kind], 'tp': c['tp'], 't': c['t'],
-             'fp': check_day.fingerprint(c['t']), 'c': str(c.get('b', ''))[:160], 'd': ds,
-             'lv': c.get('lv', 1), 'fx': c.get('fx', '')}
-        if c.get('by'):
-            e['by'] = c['by']
-        if kind == 'lessons':  # what the no-repeat rule compares against (check_day.check_lessons_deep)
-            if c.get('idea'):
-                e['i'] = c['idea']
-            if c.get('fs'):
-                e['fs'] = c['fs']
-            if isinstance(c.get('wk'), dict):
-                e['wk'] = check_day.work_id(c['wk'])
-                e['wa'] = ' '.join(sorted(check_day.idea_stems(c['wk'].get('a', ''))))
-                e['wkk'] = c['wk'].get('k')
-        hist['entries'].append(e)
-
-    write(out, text)
-    if ds >= newest:
-        write(os.path.join(DATA, 'latest.json'), text)
-    write(ip, json.dumps(idx, ensure_ascii=False))
-    write(hp, json.dumps(hist, ensure_ascii=False))
-    if redo or correct:
-        keep_recording(d, ds)
-    # the one dictionary of terms (scripts/terms.py, DATA-SPEC 3.26) follows every import, correction and redo
-    import subprocess
-    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'terms.py')], check=True)
+    put(d, ds, redo or correct)
     print(f'{"REDONE" if redo else "CORRECTED" if correct else "IMPORTED"} {ds}')
     return 0
 

@@ -1,0 +1,7 @@
+{
+ "on": false,
+ "models": ["gemini-3.1-pro-preview", "gemini-3.8-flash"],
+ "reads": 1,
+ "runs_a_day": 3,
+ "cents_a_month": 500
+}

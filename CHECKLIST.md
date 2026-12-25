@@ -12,6 +12,8 @@ Nothing goes live that misses this: every tap, swipe, screen and transition, inc
 - [x] The 8 fine and 2 weak posts made strong (his ask, 12:03 PM): six written again, four changed for another (Issa, the steel dabba, the train at the outer, the next lane).
 - [x] "From tomorrow it should not happen again": rules 3.4. Three tests tell strong from fine, and the five weakest posts of every day are written again or swapped from the reserve. The checker sees that it was done and that the lines changed; whether a post is strong stays the writer's judgement.
 - [x] "I don't want to spend once by Gemini and then one to you to fix it": a day is paid for once. The list of paid runs, the checks in front of the key and the kept raw reading are described at the top of .github/workflows/briefing.yml, and scripts/test_day3.py proves the gate (9).
+- [x] "It never ever happens again in daily edition Antigravity runs": rules 3.5. A slip in a file no longer costs the morning or its recording, a refused file is tried again, a day that waits for its recording can be finished by a second push, and nothing pays twice (scripts/test_day3.py, 10). Repeats, promises, market holidays, copied sentences and proofs about something else are looked for (11).
+- [ ] "I want permanent solution": the second reader (scripts/second_reader.py). Built and tried without paying; switched off until his yes to the daily cost.
 
 ## 25 Dec 2026: the app (his asks of 24 Dec, 10:48 PM, to 25 Dec, 12:03 PM IST)
 - [x] Home flickered on his phone and was jerky on laptop and tablet. A picture's whole turn was tied to about 150 dots of scroll, so a quick swipe ran it in 50 ms, and Chrome's address bar moved it again. Now a turn takes two thirds of a second at least, and the bar moves nothing.

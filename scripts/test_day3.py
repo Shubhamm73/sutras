@@ -357,6 +357,71 @@ near = D.nearest({'idea': 'a dog in the lane is content and owns nothing'}, [{'k
 ok(near and near[1]['k'] == 'a' and not D.nearest({'idea': 'why the bus queue bends'}, [near[1]]), 'a retold idea is not shown to the writer')
 M.DATA, M.OUT, M.LEDGER, I.DATA, D.faults, M.script_faults = keep
 os.environ.pop('GITHUB_RUN_ID') if was_run is None else os.environ.update(GITHUB_RUN_ID=was_run)
+# 12. the second reader. No key and no network: a stand-in answers
+import second_reader as R
+import re
+import urllib.error
+keep2 = (R.DATA, R.LEDGER, R.conf, I.DATA, C.DATA, subprocess.run)
+R.DATA = I.DATA = C.DATA = home
+R.LEDGER = home + '/reads.json'
+subprocess.run = lambda *a, **b: type('x', (), {'stdout': ''})()
+os.environ['GITHUB_RUN_ID'] = '1'
+ok(json.load(open(R.CONF))['on'] in (True, False) and R.conf()['cents_a_month'] <= 1000, 'the reader has no limit for a month')
+R.conf = lambda: {'on': False}
+ok(R.held() and R.claim(), 'the reader starts without the owner’s yes')
+R.conf = lambda: {'on': True, 'models': ['m1', 'm2'], 'reads': 1, 'runs_a_day': 2, 'cents_a_month': 100}
+ok(R.held() == [] and R.claim() == [] and R.claimed(), 'the reader can’t start')
+ok(R.claim() != [], 'the same run reads twice')
+os.environ['GITHUB_RUN_ID'] = '2'; R.claim(); os.environ['GITHUB_RUN_ID'] = '3'
+ok(R.held(), 'more runs in a day than the switch allows')
+json.dump({R.today()[:8] + '01': [{'run': 'x', 'cents': 100}]}, open(R.LEDGER, 'w'))
+ok(R.held(), 'more money in a month than the switch allows')
+def says(weak, asked=None):
+    def f(model, text):
+        P = re.split(r'=====\nPOST (\d+)\n', text)[1:]
+        if asked is not None:
+            asked.append(len(P) // 2)
+        out = [{'n': int(n), **{k: not any(w in x for w in weak) for k in ('new', 'somebody', 'further')}, 'send': 2 if any(w in x for w in weak) else 8, 'lasts': True, 'why': 'so'} for n, x in zip(P[::2], P[1::2])]
+        return {'candidates': [{'content': {'parts': [{'text': json.dumps(out)}]}}], 'usageMetadata': {'promptTokenCount': 1000, 'candidatesTokenCount': 1000}}
+    return f
+def reads(P, ask, **k):
+    with contextlib.redirect_stdout(io.StringIO()):
+        return R.read(P, ask=ask, **k)
+bad3 = [p['top'] for p in pick[:3]]
+V, u = reads(pick, says(bad3))
+ok([k for k, x in V.items() if x['v'] != 'strong'] == [p['key'] for p in pick[:3]] and u['calls'] == 1 and u['cents'] > 0, 'a verdict lands on another post')
+ok(not any(p['key'] in R.prompt(pick) or 'proof' in R.prompt(pick) for p in pick), 'the reader sees the writer’s own notes')
+def down(m, t): raise urllib.error.HTTPError('u', 503, 'x', {}, None)
+for why, ask in (('down', down), ('nonsense', lambda m, t: {'candidates': [{'content': {'parts': [{'text': 'lovely'}]}}]}), ('empty', lambda m, t: {}), ('one word for all', says(['TOP']))):
+    try:
+        reads(pick, ask); ok(False, f'an answer that is {why} counts')
+    except R.Failed as ex:
+        ok(ex.args[1]['calls'] == 2, f'{why}: asked {ex.args[1]["calls"]} times')
+ok(reads(pick, lambda m, t: down(m, t) if m == 'm1' else says(bad3)(m, t))[1]['model'] == ['m2'], 'the second model is not asked')
+asked, again_ = [], copy.deepcopy(pick)
+again_[0]['line'] = 'He put the bat back and went home by the last bus.'
+V2, _ = reads(again_, says(bad3[1:], asked), known=V)
+ok(asked == [1] and len(V2) == len(pick), f'posts that didn’t change are paid for again: {asked}')
+at = datetime(2026, 12, 26, 6, 50, tzinfo=D.IST)
+x = R.note(ds, V, at)
+ok(x and len(x['again']) == 3 and R.note(ds, V, at.replace(hour=9)) is None and R.note(ds, {k: {**y, 'v': 'strong'} for k, y in V.items()}, at) is None, 'the writer is asked late, or for nothing')
+for n_bad in (0, 3, len(pick)):
+    d = {**copy.deepcopy(morning), 'made': {'bar': ['raised is not whole'], 'rules': D.RULES}}
+    json.dump(d, open(f'{home}/day-{ds}.json', 'w'))
+    verd = {p['key']: {'v': 'weak' if i < n_bad else 'strong', 'send': 2 if i < n_bad else 8, 'lasts': True, 'why': 'so'} for i, p in enumerate(pick)}
+    with contextlib.redirect_stdout(io.StringIO()):
+        z = R.apply(ds, {'verdicts': verd, 'used': {}}, [])
+    ok(len(z['posts']) >= D.MIN_LIVE and z['made']['bar'] == 'passed' and z['made']['text'] == D.script_hash(z), f'{n_bad} weak posts: {len(z["posts"])} go live')
+    ok(n_bad == len(pick) or not {p['key'] for p in z['posts']} & {p['key'] for p in pick[:n_bad]}, f'{n_bad} weak posts: one of them is live')
+with contextlib.redirect_stdout(io.StringIO()):
+    json.dump({**copy.deepcopy(morning), 'made': {'bar': 'passed'}}, open(f'{home}/day-{ds}.json', 'w'))
+    z = R.apply(ds, {'verdicts': {}, 'why': 'no answer'}, [])
+ok(len(z['posts']) == len(pick) and z['made']['bar'] == 'passed' and 'did not read' in z['made']['reader'], 'a reader that fails costs the morning, or nobody writes it down')
+R.DATA, R.LEDGER, R.conf, I.DATA, C.DATA, subprocess.run = keep2
+ok(all(p.get('say') for p in R.unjudged('2026-12-26')) and len(json.load(open(os.path.join(C.ROOT, 'lib', 'reserve.json')))['posts']) > 40, 'a waiting post has no spoken words')
+y = open(os.path.join(C.ROOT, '.github', 'workflows', 'import-day.yml'), encoding='utf-8').read()
+ok(y.count('secrets.GEMINI_API_KEY') == 2 and y.index('--claim') < y.index('secrets.GEMINI_API_KEY'), 'the key is in reach before the read is written down')
+print('the second reader: it swaps, it asks once, and it never costs a morning')
 y = open(os.path.join(C.ROOT, '.github', 'workflows', 'briefing.yml'), encoding='utf-8').read()
 ok('push:' not in y.split('permissions:')[0], 'a push can start the recording')
 ok(y.index('--claim') < y.index('GEMINI_API_KEY: ${{ secrets') and y.count('GEMINI_API_KEY: ${{ secrets') == 2, 'the key is in reach before the run is written down')

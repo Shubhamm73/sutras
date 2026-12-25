@@ -6,7 +6,7 @@ One line starts everything, in any AI tool on any account:
 - By a timer, the same line with "(scheduled run)" after "app". See SCHEDULED RUN.
 - A practice run: "Rehearse the Sutras edition for DATE: clone https://github.com/Shubhamm73/sutras and follow REHEARSAL in DAILY-EDITION.md, from start to finish."
 
-You need web search, a way to open web pages, Python 3, and a way to add one file to the repository (PUBLISH). A tool with no git reads files at https://raw.githubusercontent.com/Shubhamm73/sutras/main/PATH. TODAY means the date in India.
+You need web search, a way to open web pages, Python 3, and a way to add one file to the repository. A tool with no git reads files at https://raw.githubusercontent.com/Shubhamm73/sutras/main/PATH. TODAY means the date in India.
 Read this file, docs/GOLD.md, docs/FORMAT.md and docs/SCENES.md in full. Don't open docs/old/.
 
 SCHEDULED RUN
@@ -37,7 +37,7 @@ The reader is one person in India with a phone and a cup of chai, twelve minutes
 7. **The name of the idea can wait.** Tell what happens. "Cognitive dissonance" belongs in more.
 8. **Hindi where feeling needs it.** A word or a line, as people here talk: "pata nahin", "Bas yaar, bahut busy." In English letters on the screen. Not decoration.
 9. **Dry, never cute.** One small smile is plenty. With grief, none: short, plain, and what is being done.
-10. **Kind.** You laugh with the reader, never at a caste, faith, region, body, gender or a private person.
+10. **Kind.** Never laugh at a caste, faith, region, body, gender or a private person.
 
 ### Three things that spoil a day
 - **The same shape again and again.** "It isn't X. It's Y" is lovely once; fifteen times is a machine. The checker allows three a day. Turn with a plain fact, what happened next, a closer look at one word, something a person said. End with a picture, a dry aside, a small dare, a plain fact, a line of verse.
@@ -101,14 +101,14 @@ Make 20 posts. The first 15 are the day for a new reader: **one of every kind, a
    - **Somebody.** In the turn, a person does or says something. If it only explains or reports, it's an article.
    - **One thing further.** Cover the line. If nothing is lost, it only said the turn again. A strong line goes on: what he did next, what she said, one last fact.
 
-   Take the **five weakest**, however good the day feels, and write each one again from another moment in its story. If the idea itself is tired, change the post: one of your spare faces, or `python3 scripts/check_day.py --shelf KIND`, reserve posts nobody has seen (whole in lib/reserve.json; copy one with its key and add `say`; two a day at most). `raised` keeps the old line, the old turn and why it was only fine, under the key the post has now. Hold the new ones up against your three again.
+   Take the **five weakest**, however good the day feels, and write each one again from another moment in its story. If the idea itself is tired, change the post: one of your spare faces, or `python3 scripts/check_day.py --shelf KIND`, reserve posts nobody has seen (whole in lib/reserve.json; copy one with its key and add `say`; two a day at most). `raised` keeps the old line, the old turn and why it was only fine, under the key the post has now. Hold the new ones up against your three.
    When the 20 stand, `read` says of each what's new in it, and what its line adds. Only you can see whether that's true. Then read the 20 in one go, fix whatever repeats, and write more and say.
 
 **8. Pictures and markets.** docs/SCENES.md: choose how each post opens. News and sport get a real photo when a free one exists. Then `mkt`, five last closes, every day: leave out only a figure you can’t confirm, never the table.
 
 **9. Check.** `python3 scripts/check_day.py --incoming /tmp/day.json --live`. Fix everything by writing better, never by dropping a source. If it trips on a line you believe in, say it another way. Repeat until PASS. If it adds SOURCES NOT CHECKED, compare every proof with its page yourself. Then read every post you changed once more: a fix made for a checker is often the day’s worst line.
 
-**10. Publish**, watch it go live, and finish by 8 AM if you can. Late beats dull.
+**10. Publish**, watch it go live, by 8 AM if you can. Late beats dull.
 
 ## The spoken part
 Each reader hears their own 15, and a bell and the kind's name come before each one, so no post says "next", "finally" or "as we heard".
@@ -122,10 +122,10 @@ Talk the way friends here do, about 60% English and 40% Hindi, with the Hindi in
 - Sad news: what happened, who is helping, no pictures in words, names only when the family or officials gave them.
 - Health, money and law: say what is known, never what to buy, take or do about an illness.
 - You add one file: inbox/daily-reels-TODAY.json. You change nothing else, never a past day, never the rules, and you never force-push.
-- No password, token or key in any file or message.
+- No password or key in any file or message.
 
 ## Publish
-Put the day on main as inbox/daily-reels-TODAY.json, the first way that works:
+Put the day on main as inbox/daily-reels-TODAY.json:
 1. git: commit only that file ("Day file for TODAY") and `git push origin HEAD:main`. If main refuses, push the same commit to a branch named `day/TODAY`.
 2. GitHub's REST API with a token kept in your tool's secrets: PUT repos/Shubhamm73/sutras/contents/inbox/daily-reels-TODAY.json on main.
 3. A fork and a pull request with only that file, titled "Day file for TODAY".
@@ -134,14 +134,15 @@ Put the day on main as inbox/daily-reels-TODAY.json, the first way that works:
 
 The workflow "Import today's feed" checks the day again, opens every source, and puts it live. A post that fails is left out, as long as 14 are left. Then "Make the spoken briefing" records the day, once: every reading is paid for.
 Watch it: https://api.github.com/repos/Shubhamm73/sutras/actions/runs?head_sha=YOUR_COMMIT_SHA (no sign-in needed). If it fails, .../check-runs/JOB_ID/annotations lists the reasons. Fix the file and push again, three times at most.
+While it runs, look at data/second-read.json on main every few minutes. With today's date in it, a second reader wants some posts again: do as it says, at once.
 **When it is live, open data/day-TODAY.json on main and read `made.bar`.** "passed" means it will be recorded. Anything else is a list of what's missing: the day has no recording until you put that right and push the whole file again, the same way, today.
-Live, passed and nothing left out: say nothing. Otherwise one short line, in plain words: what was left out or failed, and whether there is a recording.
+All well: say nothing. Otherwise one short line: what was left out or failed, and whether there is a recording.
 
 ## Rehearsal
 The whole job for DATE, publishing nothing.
 - Work as if it were the morning of DATE: `--brief DATE`, `"date": "DATE"`, and only news and pages dated the day before or earlier.
 - Do steps 2 to 9. If DATE is already published, don't open it.
-- Save the finished file as rehearsal/daily-reels-DATE.json in your copy of the repository, never in inbox/. Don't push. Then say in one line where the file is and anything in these rules that was unclear.
+- Save the finished file as rehearsal/daily-reels-DATE.json in your copy of the repository, never in inbox/. Don't push. Then say in one line where the file is and what in these rules was unclear.
 
 ## Redo of today
 Only when the person asks for it in their own words, and only for today. Make the day as above, and commit it with "Redo day file for TODAY [redo]". It replaces today's posts. The recording stays, without the posts whose words changed, and is never made again by itself.

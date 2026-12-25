@@ -728,7 +728,11 @@
     "light": "lamp",
     "light2": "rose",
     "place": "room"
-   }
+   },
+   "say": [
+    "पति से पूछो घर का कितना काम करते हो, then ask his wife, और दोनों जोड़ दो।",
+    "Canada में couples का total सौ percent के पार निकला। Nobody was lying. You remember the washing you did. दूसरे का काम बस एक clean shelf जैसा दिखता है।"
+   ]
   },
   {
    "key": "no-cost-emi",
@@ -781,7 +785,11 @@
     "b": "receipt",
     "light": "steel",
     "light2": "brick"
-   }
+   },
+   "say": [
+    "“No-cost EMI,” says the sticker on the fridge जो आपको पसंद आया है।",
+    "Bank free में उधार नहीं देता। Interest लगता है, and the shop cuts it from the price. पर उस पर GST फिर भी है। You’re paying tax on the interest that you’re not paying."
+   ]
   },
   {
    "key": "srinath-bowls-to-miss",
@@ -832,7 +840,11 @@
    "scene": {
     "b": "stumps",
     "light2": "gold"
-   }
+   },
+   "say": [
+    "सबको याद है Anil Kumble ने दसों wicket लिए थे। The over before the tenth wasn’t his.",
+    "वो Javagal Srinath का था, और उसे wicket नहीं लेना था। So he sent it wide, on purpose. It’s the best over Srinath ever bowled for nothing."
+   ]
   },
   {
    "key": "how-much-does-it-hurt",
@@ -883,7 +895,11 @@
     "light2": "dusk",
     "place": "room"
    },
-   "do": "If somebody asks you today how you are, give them one true answer."
+   "do": "If somebody asks you today how you are, give them one true answer.",
+   "say": [
+    "पैर की उँगली bed से टकराई, he goes quiet, और बोलता है, “कुछ नहीं हुआ।”",
+    "Psychologists asked people to hold a hand in icy water. पूछने वाली औरत हो, तो the men said it hurt less. He told her about himself. हाथ की बात रह गई।"
+   ]
   },
   {
    "key": "ai-in-your-voice",
@@ -925,7 +941,11 @@
     "light": "ice",
     "light2": "lamp",
     "place": "table"
-   }
+   },
+   "say": [
+    "AI से मकान मालिक को message लिखवाओ, and it says, I hope this message finds you well.",
+    "उसने सबका लिखा पढ़ा है, आपका नहीं। So paste in three messages you’ve really sent, और बोलो, ऐसे लिखो। It isn’t a bad writer. Nobody had introduced you."
+   ]
   },
   {
    "key": "mosquito-picked-you",
@@ -980,7 +1000,11 @@
     "light2": "leaf",
     "place": "room"
    },
-   "corner": "body"
+   "corner": "body",
+   "say": [
+    "कमरे में चार लोग, एक मच्छर, and it’s your ankle again.",
+    "मौसी कहती हैं ख़ून मीठा है। पर मच्छर ने अभी चखा ही नहीं था। It goes by certain acids on your skin, और अगले साल भी वही चुने जाते हैं। You’d been chosen from across the room."
+   ]
   },
   {
    "key": "ship-flag-monrovia",
@@ -1046,7 +1070,11 @@
     "light": "sea",
     "light2": "steel",
     "place": "water"
-   }
+   },
+   "say": [
+    "हर बड़े जहाज़ के पीछे उसके home port का नाम होता है। Very often it’s Monrovia, in Liberia.",
+    "Crew रत्नागिरी का, and the register is run from an office in America. फिर एक दिन salary रुक जाती है। There’s a flag up there. Try finding somebody behind it."
+   ]
   },
   {
    "key": "kafka-letter-stopped",
@@ -1103,7 +1131,11 @@
     "light2": "moon",
     "place": "room"
    },
-   "shelf": "biography"
+   "shelf": "biography",
+   "say": [
+    "Franz Kafka ने अपने पिता को चिट्ठी लिखी। It was forty-five pages long.",
+    "पिता ने पूछा था, मुझसे डरते क्यों हो? He put everything in it, और माँ को दे दी। She gave it back. जवाब तैयार था, it couldn’t get from one room to the next."
+   ]
   },
   {
    "key": "ghalib-not-a-brick",
@@ -1159,7 +1191,11 @@
     "light": "rain",
     "light2": "lamp",
     "place": "night"
-   }
+   },
+   "say": [
+    "किसी ने फिर कह दिया कि आप बहुत sensitive हैं।",
+    "ग़ालिब कहते हैं: दिल ही तो है न संग-ओ-ख़िश्त दर्द से भर न आए क्यूँ, रोएँगे हम हज़ार बार कोई हमें सताए क्यूँ। दिल है, ईंट पत्थर नहीं, तो भरेगा ही। ईंट सूखी रहती है। बस इसी एक काम में वो हमसे अच्छी है।"
+   ]
   },
   {
    "key": "shagun-notebook",
@@ -1212,7 +1248,11 @@
     "light": "gold",
     "light2": "paper",
     "place": "table"
-   }
+   },
+   "say": [
+    "Envelope में कुछ notes, एक रुपये का सिक्का, smile for the photo, और सीधे पनीर।",
+    "फिर किसी के चाचा notebook खोलते हैं। Your name on the left, what you gave on the right. आपके घर शादी होगी, तो उतना ही लौटेगा। It’s a gift with a very long memory."
+   ]
   },
   {
    "key": "hing-from-far-away",
@@ -1270,7 +1310,11 @@
     "light": "ember",
     "light2": "dawn",
     "place": "hills"
-   }
+   },
+   "say": [
+    "गरम घी में चुटकी भर हींग, and the whole building knows whose dal is ready.",
+    "सबसे देसी ख़ुशबू, पर India इसे उगाता नहीं था। It wants a cold, dry mountain, तो Afghanistan और Iran से आती थी। The smell of home comes from somebody else’s mountain."
+   ]
   },
   {
    "key": "paracetamol-mystery",
@@ -1317,7 +1361,11 @@
     "light2": "violet",
     "place": "table"
    },
-   "corner": "body"
+   "corner": "body",
+   "say": [
+    "घर में paracetamol की एक strip ज़रूर होगी, fridge के ऊपर या माँ के purse में।",
+    "Doctors have given it for more than a hundred years, और पक्का कोई नहीं बता सकता कि कैसे काम करती है। It’s the most ordinary thing in the house, and still a mystery."
+   ]
   },
   {
    "key": "darwin-marry-list",
@@ -1374,7 +1422,11 @@
     "light2": "rose",
     "place": "room"
    },
-   "shelf": "biography"
+   "shelf": "biography",
+   "say": [
+    "Charles Darwin ने एक काग़ज़ लिया, दो columns बनाए, and tried to work out whether to get married.",
+    "शादी के ख़िलाफ़: किताबों के लिए कम पैसे, रिश्तेदारों के घर जाना। It was a strong case. फिर नीचे लिखा, Marry, Marry, Marry. कुछ हिसाब जवाब के बाद किए जाते हैं।"
+   ]
   },
   {
    "key": "nazeer-banjara",
@@ -1434,7 +1486,11 @@
     "light": "gold",
     "light2": "dusk",
     "place": "desert"
-   }
+   },
+   "say": [
+    "अलमारी बंद नहीं होती, और एक parcel आज फिर आने वाला है।",
+    "नज़ीर अकबराबादी कहते हैं: सब ठाठ पड़ा रह जावेगा, जब लाद चलेगा बंजारा। वो एक अमीर बंजारे का पूरा माल गिनते हैं, चीनी, किशमिश, केसर, लौंग। मज़े लेकर गिनते हैं, और फिर सब वहीं सड़क पर छोड़ देते हैं।"
+   ]
   },
   {
    "key": "steel-dabba-heals",
@@ -1554,7 +1610,11 @@
     "light": "gold",
     "light2": "plum",
     "place": "hall"
-   }
+   },
+   "say": [
+    "हर शादी में कोई uncle धीरे से पूछते हैं, package कितना है?",
+    "Norway में सबकी income online थी। Then one thing changed. अब पता चलता था किसने देखा, and the searches fell by eighty-eight percent. जानना सबको है। We just don’t want to be caught."
+   ]
   },
   {
    "key": "so-tired-big-project",
@@ -1612,7 +1672,11 @@
     "light": "rain",
     "light2": "gold",
     "place": "room"
-   }
+   },
+   "say": [
+    "“यार, बहुत थक गया हूँ। They’ve given the biggest project to me again.”",
+    "मतलब, भाई बहुत अच्छा कर रहा है। Researchers found that boasting dressed up as a complaint is liked least, सीधे show-off से भी कम। Project मिला है तो बोल दो। We’ll order the samosas."
+   ]
   },
   {
    "key": "street-dog-three-pats",
@@ -1658,7 +1722,11 @@
     "light2": "flame",
     "place": "street"
    },
-   "corner": "animals"
+   "corner": "animals",
+   "say": [
+    "गली का कुत्ता रोज़ gate पर मिलता है, आप सोचते हैं biscuit के लिए।",
+    "Kolkata में scientists ने कुछ को extra food दिया, and others got three pats on the head. दोस्ती थपकी से बढ़ी। It’ll take a biscuit from anyone, but it remembers who touched it gently."
+   ]
   },
   {
    "key": "franklin-speckled-axe",
@@ -1703,7 +1771,11 @@
     "light2": "copper",
     "place": "table"
    },
-   "shelf": "biography"
+   "shelf": "biography",
+   "say": [
+    "घर में एक notebook है with four days of a new habit, और फिर ख़ाली पन्ने।",
+    "Benjamin Franklin की भी थी। So he told a story, एक आदमी कुल्हाड़ी चमकाते थक गया, and said, I like a speckled axe best. दाग़ वाली कुल्हाड़ी भी लकड़ी काटती है।"
+   ]
   },
   {
    "key": "your-tv-looks-back",
@@ -1773,7 +1845,11 @@
     "light": "ice",
     "light2": "red",
     "place": "room"
-   }
+   },
+   "say": [
+    "Drawing room में TV चल रहा है, and the whole family is watching it.",
+    "हो सकता है वो भी देख रहा हो। Researchers found smart TVs taking snapshots of the screen, ताकि आपकी पसंद पता चले। TV के पैसे एक बार दिए। Your evenings have been paying ever since."
+   ]
   },
   {
    "key": "rahim-keep-it-inside",
@@ -1832,7 +1908,11 @@
     "light": "moon",
     "light2": "rose",
     "place": "night"
-   }
+   },
+   "say": [
+    "सब ठीक है, आप बोलते हैं, और उनके बच्चों का हाल पूछ लेते हैं।",
+    "रहीम कहते हैं: रहिमन निज मन की बिथा, मन ही राखो गोय। सुनि अठिलैहैं लोग सब, बाँटि न लैहैं कोय। अपना दर्द मन में रखो, लोग हँसेंगे, बाँटेगा कोई नहीं। हमसे कहा छुपा लो, और ख़ुद सबको बता दिया।"
+   ]
   },
   {
    "key": "she-earns-a-little-more",
@@ -1882,7 +1962,11 @@
     "light": "lamp",
     "light2": "violet",
     "place": "doors"
-   }
+   },
+   "say": [
+    "Government form लेकर कोई पूछती है, दोनों कितना कमाते हैं।",
+    "America में researchers checked the answers against tax records. जहाँ पत्नी ज़्यादा कमाती थी, her number came out a little low, and his a little high. The form got the numbers they could live with."
+   ]
   },
   {
    "key": "gas-has-no-smell",
@@ -1945,7 +2029,11 @@
     "light2": "moss",
     "place": "room"
    },
-   "corner": "chemistry"
+   "corner": "chemistry",
+   "say": [
+    "Kitchen में gas की smell आई, and your hand is on the regulator before you’ve thought about it.",
+    "उस gas की अपनी कोई smell होती ही नहीं। Company उसमें एक chemical डालती है, on purpose, ताकि leak चुप न रहे। Somebody made it stink, ताकि आप भागें।"
+   ]
   },
   {
    "key": "viswanath-called-him-back",
@@ -2015,7 +2103,11 @@
    "scene": {
     "b": "scales",
     "light2": "leaf"
-   }
+   },
+   "say": [
+    "Bombay, nineteen-eighty. Umpire ने उँगली उठा दी, and Bob Taylor was out.",
+    "Slip में captain Gundappa Viswanath को लगा, bat लगा ही नहीं। So he asked the umpire to change his mind. Taylor रुके, England जीत गया। यही match याद रहा, and he lost it."
+   ]
   },
   {
    "key": "one-clock-two-suns",
@@ -2081,7 +2173,11 @@
     "light": "steel",
     "light2": "dawn",
     "place": "hills"
-   }
+   },
+   "say": [
+    "School starts at eight. अरुणाचल में भी, और कच्छ में भी।",
+    "पर सूरज एक जगह छह से पहले निकलता है, and in the other after seven-thirty. जहाँ वो घंटा भर देर से डूबता है, children sleep half an hour less. The clock was settled in an office."
+   ]
   },
   {
    "key": "ambedkar-no-peon-no-water",
@@ -2141,7 +2237,11 @@
     "light2": "copper",
     "place": "hall"
    },
-   "shelf": "biography"
+   "shelf": "biography",
+   "say": [
+    "Class में प्यास लगती, तो बाक़ी बच्चे नल खोलते और पी लेते।",
+    "एक बच्चा रुका रहता। Only the peon could open the tap for him, और peon न हो, तो पानी नहीं। Years later Dr Ambedkar wrote, no peon, no water. The tap was for everyone."
+   ]
   },
   {
    "key": "issa-and-still",
@@ -2870,7 +2970,11 @@
     "light": "lamp",
     "light2": "ember",
     "place": "table"
-   }
+   },
+   "say": [
+    "आप कहते हैं ध्यान नहीं लगता। और मंगलवार से वही जूते नौ बार देख चुके हैं।",
+    "गीता कहती है: ध्यायतो विषयान्पुंसः सङ्गस्तेषूपजायते। सङ्गात्सञ्जायते कामः कामात्क्रोधोऽभिजायते। बार बार देखो, तो लगाव होता है, फिर चाह, और फिर ग़ुस्सा। शुक्रवार का ग़ुस्सा मंगलवार को शुरू हुआ था, एक बार और देखने से।"
+   ]
   },
   {
    "key": "nachiketa-first-wish",
@@ -2935,7 +3039,11 @@
     "light": "ice",
     "light2": "dawn",
     "place": "room"
-   }
+   },
+   "say": [
+    "Sunday को झगड़ा हुआ था। तब से घर में बस TV बोल रहा है।",
+    "Nachiketa के पिता ने ग़ुस्से में उसे मौत को दे दिया। Death gave him three wishes. उसने माँगा कि पापा नाराज़ न रहें। Three wishes from Death himself, and the first one went to Papa."
+   ]
   },
   {
    "key": "scared-before-the-operation",
@@ -2994,7 +3102,11 @@
     "light": "steel",
     "light2": "ember",
     "place": "hall"
-   }
+   },
+   "say": [
+    "Operation से एक रात पहले, “Tension किस बात की?” Then he worries for an hour about the parking.",
+    "एक professor ने three hundred soldiers से डर का पूछा। Three out of four had been afraid, और ज़्यादातर ने कहा, पहले ही खुलकर बोलो। They’d have told him, say it tonight."
+   ]
   },
   {
    "key": "whitman-dog-in-the-lane",
@@ -3066,7 +3178,11 @@
     "light": "dusk",
     "light2": "steel",
     "place": "street"
-   }
+   },
+   "say": [
+    "गली के बीच में कुत्ता सो रहा है। गाड़ी horn बजा रही है, और उसने बस एक कान हिलाया।",
+    "Whitman जानवरों को देखकर लिखते हैं: Not one is respectable or unhappy over the whole earth. इज़्ज़तदार और दुखी, जैसे एक के साथ दूसरा मुफ़्त हो। उस कुत्ते ने कभी नहीं पूछा कि गली क्या सोचती है।"
+   ]
   },
   {
    "key": "crusoe-takes-the-money",
@@ -3138,7 +3254,11 @@
     "light": "copper",
     "light2": "sea",
     "place": "water"
-   }
+   },
+   "say": [
+    "घर की drawer में foreign coins हैं, दो dead phones, and a charger that fits neither of them.",
+    "Robinson Crusoe को island पर पैसे मिलते हैं। He tells them they’re useless, डूब जाओ। फिर थोड़ा सोचते हैं, और साथ ले जाते हैं। Your drawer has heard that speech too."
+   ]
   },
   {
    "key": "well-behaved-women-mug",
@@ -3217,7 +3337,11 @@
     "light": "rose",
     "light2": "lamp",
     "place": "table"
-   }
+   },
+   "say": [
+    "Well-behaved women seldom make history. ये mug पर है, और किसी दोस्त के bio में भी।",
+    "जिसने लिखा, she was looking for those women, और वो मिलती नहीं थीं। Nobody had written them down. नानी से पूछिए बीस में कैसी थीं। It isn’t written down anywhere."
+   ]
   }
  ]
 }

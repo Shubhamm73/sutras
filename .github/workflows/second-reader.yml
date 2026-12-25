@@ -1,0 +1,90 @@
+# The second reader by hand (scripts/second_reader.py). Each start is PAID (a few US cents, the secret GEMINI_API_KEY) and only on the owner's own word.
+# what = trial: read one day file, print what it thought of each post, change nothing. what = bank: read the waiting posts nobody has judged and
+# write that into data/bank.json on main. Every morning's read is a part of "Import today's feed", not of this.
+name: Second reader, by hand
+
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: 'PAID. trial or bank'
+        type: choice
+        options: [trial, bank]
+        default: trial
+      day:
+        description: 'trial: which file, as COMMIT:PATH (e.g. f4b086e:inbox/daily-reels-2026-12-25.json)'
+        required: false
+        default: ''
+      model:
+        description: 'One model to try; empty means the ones in lib/reader.json'
+        required: false
+        default: ''
+      word:
+        description: 'yes: the owner has said this may be paid for'
+        required: true
+        default: 'no'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: second-reader
+  cancel-in-progress: false
+
+env:
+  SUTRAS_READS: /tmp/main/data/reads.json
+  SUTRAS_WORD: ${{ github.event.inputs.word }}
+  SUTRAS_MODEL: ${{ github.event.inputs.model }}
+
+jobs:
+  read:
+    if: github.event.inputs.word == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: The posts
+        env:
+          DAY: ${{ github.event.inputs.day }}
+          WHAT: ${{ github.event.inputs.what }}
+        run: |
+          git config --global user.name "daily-reels-bot"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch -q origin main && git worktree add -q --detach /tmp/main FETCH_HEAD
+          if [ "$WHAT" = trial ]; then git show "$DAY" > /tmp/day.json; python3 -c "import json;print(len(json.load(open('/tmp/day.json'))['posts']),'posts')"; fi
+
+      - name: Write the read down, on main, first
+        run: |
+          for i in 1 2 3; do
+            git -C /tmp/main fetch -q origin main && git -C /tmp/main reset -q --hard FETCH_HEAD
+            python3 scripts/second_reader.py --claim || exit 1
+            git -C /tmp/main add data/reads.json && git -C /tmp/main commit -q -m "Second reader: one paid run written down"
+            git -C /tmp/main push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
+
+      - name: Read them cold
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          WHAT: ${{ github.event.inputs.what }}
+        run: |
+          if [ "$WHAT" = trial ]; then python3 scripts/second_reader.py /tmp/day.json --out /tmp/verdicts.json --table
+          else python3 scripts/second_reader.py --bank --out /tmp/verdicts.json --table; fi
+
+      - name: Write down what it used, and what it thought of the bank
+        env:
+          WHAT: ${{ github.event.inputs.what }}
+        run: |
+          for i in 1 2 3; do
+            git -C /tmp/main fetch -q origin main && git -C /tmp/main reset -q --hard FETCH_HEAD
+            python3 scripts/second_reader.py --paid /tmp/verdicts.json
+            if [ "$WHAT" = bank ]; then (cd /tmp/main && python3 scripts/second_reader.py --keep /tmp/verdicts.json); fi
+            git -C /tmp/main add data/ && git -C /tmp/main commit -q -m "Second reader: what the run used" || exit 0
+            git -C /tmp/main push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1

@@ -34,6 +34,7 @@ FIELDS = {'key', 'sub', 'side', 'idea', 'mood', 'top', 'turn', 'line', 'more', '
           'kept', 'verse', 'who', 'work', 'at', 'do', 'corner', 'shelf'}
 DAY_FIELDS = {'fmt', 'date', 'updated', 'posts', 'tomorrow', 'hello', 'bye', 'mkt', 'made', 'cut', 'read', 'raised'}
 N_POSTS, MIN_LIVE = (18, 20), 14
+HAND_IN = 26                  # with the second reader on, up to this many come in whole, and the best 20 at most go live
 SAY_POST, SAY_POEM = 50, 62   # spoken words: a shloka, a shayari or a poem has more, because its verse is read out whole
 COPIED = []                  # sentences the last look at the sources found on their pages, word for word, and not marked as quotes
 OPENED = {}                  # what the last look at the sources could open: {'ok': n, 'of': n}
@@ -57,7 +58,7 @@ def past(before):
 def shelf():
     """ideas that are taken without having run: the gold posts, the reserve, the old library and the starter lessons"""
     out = []
-    for f, n in (('docs/gold.json', 'the gold posts'), ('lib/reserve.json', 'the reserve'), ('lib/timeless.json', 'the library')):
+    for f, n in (('docs/gold.json', 'the gold posts'), ('lib/reserve.json', 'the reserve'), (os.path.join(C.DATA, 'bank.json'), 'the reserve'), ('lib/timeless.json', 'the library')):
         p = os.path.join(C.ROOT, f)
         if os.path.exists(p):
             j = json.load(open(p, encoding='utf-8'))
@@ -652,8 +653,9 @@ def day_faults(d, live=False):
     except (ValueError, TypeError):
         out.append('updated is the time in India, like 2026-12-24T06:40:00+05:30')
     lo = MIN_LIVE if live else N_POSTS[0]
-    if not lo <= len(P) <= N_POSTS[1]:
-        out.append(f'{len(P)} posts; a day has {N_POSTS[0]} to {N_POSTS[1]}')
+    hi = N_POSTS[1] if live else HAND_IN
+    if not lo <= len(P) <= hi:
+        out.append(f'{len(P)} posts; a day has {N_POSTS[0]} to {N_POSTS[1]}, and up to {HAND_IN} with its spares')
     keys = [p.get('key') for p in P]
     if len(set(keys)) != len(keys):
         out.append('two posts share a key')
@@ -745,7 +747,7 @@ def day_faults(d, live=False):
             out.append('both poets are famous; one of the two goes to a writer who should be better known: ' + ', '.join(x['n'] for x in less))
     # spoken
     tot = hi = n_ = 0
-    for p in P:
+    for p in P[:N_POSTS[1]]:
         s = p.get('say')
         if isinstance(s, list):
             h, n1, _ = C._brief_mix(' '.join(map(str, s)))
@@ -995,6 +997,16 @@ def brief(day=None):
     for e in ctx['past']:
         if e.get('d', '')[:2] == '20' and e['d'] >= lim and (e.get('tp') in ('news', 'power', 'cricket', 'sport', 'ai')):
             print(f'  {e["d"]}  {e["k"]}: {e["t"]}')
+    import second_reader as R
+    if R.conf().get('on') is True:
+        short = R.low(ds)
+        print(f'\nTHE SECOND READER is on: somebody who didn’t write the day reads every post cold before it goes live. About ten minutes after your push, data/second-read.json on main may '
+              f'ask for some posts again: do that at once. Hand in up to {HAND_IN} whole posts: '
+              'what the day doesn’t use waits for a morning that needs it.' + (f' It is short of {", ".join(short)}: an extra one that never ages is worth most there.' if short else ''))
+        for d in past_days3(ds)[-2:]:
+            r = (d.get('made') or {}).get('reader')
+            for k, why in (r.get('out') or []) if isinstance(r, dict) else []:
+                print(f'  not strong on {d["date"]}: {k}. {why}')
     wait = waiting_corners(ds)
     print(f'\nCORNERS of the world, longest waiting first. Take your world posts from the front: {", ".join(wait)}. Or bring a new one.')
     sh = [(e.get('d'), e.get('sh')) for e in ctx['past'] if e.get('sh')]
@@ -1046,8 +1058,10 @@ def print_shelf(kind=None):
     """the reserve posts no day has used yet, for a swap in step 7: python3 scripts/check_day.py --shelf poem"""
     used = {e['k'] for e in past(str(datetime.now(IST).date() + timedelta(days=1)))} | {e['k'] for e in shelf() if e['d'] == 'the gold posts'}
     P = json.load(open(os.path.join(C.ROOT, 'lib', 'reserve.json'), encoding='utf-8'))['posts']
-    for p in P:
-        if p['key'] not in used and (not kind or kind in (p['sub'], p.get('corner'))):
+    b = os.path.join(C.DATA, 'bank.json')
+    b = json.load(open(b, encoding='utf-8')) if os.path.exists(b) else {'posts': [], 'judged': {}}
+    for p in P + b['posts']:
+        if b['judged'].get(p['key'], {}).get('v', 'strong') in ('strong', 'good') and p['key'] not in used and (not kind or kind in (p['sub'], p.get('corner'))):
             print(f'{p["sub"]}{" / " + p["corner"] if p.get("corner") else ""}  {p["key"]}\n   {p["top"]}\n   => {p["line"]}')
     return 0
 
@@ -1057,7 +1071,7 @@ def reserve_problems():
     P = json.load(open(os.path.join(C.ROOT, 'lib', 'reserve.json'), encoding='utf-8'))['posts']
     W, no, out, seen = C.roster()['writers'], C.roster()['no'], [], {}
     for p in P:
-        f = shape_faults({**p, 'say': 'x'}) + V.face_faults(p) + V.all_faults(p) + science_faults(p) + proof_faults(p) + borrowed_faults(p) + scene_faults(p)
+        f = (say_faults(p) + voice_names(p) if p.get('say') else []) + shape_faults({**p, 'say': 'x'}) + V.face_faults(p) + V.all_faults(p) + science_faults(p) + proof_faults(p) + borrowed_faults(p) + scene_faults(p)
         f += [x for x in verse_faults(p, W, {}, no) if 'say' not in x]
         f += C.photo_problems(p['ph']) if p.get('ph') is not None else []
         out += [f'{p.get("key")}: {x}' for x in f]
