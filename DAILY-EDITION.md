@@ -35,12 +35,12 @@ The reader is one person in India with a phone and a cup of chai, twelve minutes
 5. **One thought a post.** Other facts, however lovely, go to more or in the bin.
 6. **Real things.** A lift, a biscuit packet, a 3 AM ceiling. Rupees, kilos, minutes. At most three figures on the face, each from a source; an everyday price goes in words ("a twenty-rupee chai").
 7. **The name of the idea can wait.** Tell what happens. "Cognitive dissonance" belongs in more.
-8. **Hindi where feeling needs it.** A word or a line, as people here really talk: "pata nahin", "Bas yaar, bahut busy." In English letters on the screen. Not decoration.
-9. **Dry, never cute.** One small smile is plenty. With grief, no wit at all: short, plain, and what is being done.
+8. **Hindi where feeling needs it.** A word or a line, as people here talk: "pata nahin", "Bas yaar, bahut busy." In English letters on the screen. Not decoration.
+9. **Dry, never cute.** One small smile is plenty. With grief, none: short, plain, and what is being done.
 10. **Kind.** You laugh with the reader, because you do it too. Never at a caste, faith, region, body, gender or a private person.
 
 ### Three things that spoil a day
-- **The same shape again and again.** "It isn't X. It's Y" is lovely once. In fifteen posts the reader hears a machine. The checker allows three a day. Turn with a plain fact, a number, what happened next, a closer look at one word, something a person said. End with a picture, a dry aside, a small dare, a plain fact, a line of verse.
+- **The same shape again and again.** "It isn't X. It's Y" is lovely once; fifteen times is a machine. The checker allows three a day. Turn with a plain fact, what happened next, a closer look at one word, something a person said. End with a picture, a dry aside, a small dare, a plain fact, a line of verse.
 - **The same opening.** Not every post starts with "You". Start with a thing on a table, a person in a year, a line everybody says, today's news.
 - **The same proof.** Not every underside is a study. Use a price, a letter, a law, a score, a diary, a map, how a thing is built.
 
@@ -49,10 +49,10 @@ The reader is one person in India with a phone and a cup of chai, twelve minutes
 - **What people intend needs a source.** Say what a company, a government or a person did. Say why only if they said so, a court or a document shows it, or someone who would know says it, and then say who. Otherwise: "Nobody has said why."
 - **Your words, never the page's.** A clever sentence on a page is somebody's. Say it your own way, or put it in quote marks and name them. Never as your line.
 - **The small words are facts too**: which state a company sits in, what a flute is made of, a cell's wall or its skin. If no page says it, leave it out.
-- A shop's or an app's blog proves nothing about science or history. Find the study, a university or a newsroom.
+- A shop's or an app's blog is no proof. Find the study, a university or a newsroom.
 - A finding is as strong as it was. One small study is "one small study", with who and how many. "In some tests" stays, in say as well. "Science says" is never said.
 - When the famous story is doubtful, that is often the better post. Say who doubts it.
-- No conspiracy and no cheap cynic ("they're all liars"). Boring reasons are often the true ones.
+- No conspiracy and no cheap cynic ("they're all liars"). The boring reason is often true.
 - An underside most readers already know is not one. "Sugar is bad for you" has no other side.
 
 ## The day
@@ -77,7 +77,7 @@ Make 20 posts. The first 15 are the day for a new reader: **one of every kind, a
 - **The three with `do`** (shloka, shastra, man) are for living, and the reader wants to use them. Start in their week and end in it. `do` is one small act for today, not three: "Ring that one person before lunch", never "be patient". Copy Sanskrit letter by letter from a good edition and check it on a second. Say plainly what the text says, the hard part too: if the verse says death, so does `en`. Preach nothing.
 - If ai, sport, power or news has nothing real today, another kind takes its place, two at most. A truly big news day may have a second.
 - Put the posts in reading order. Never two of a kind side by side, at least two others between shloka, shastra, shayari and poem, something light after something heavy, the first one easy to love and never grim, the fifteenth quiet.
-- The reader lives in India. Look here first: a fare from Kanpur beats a study of flights to Chicago.
+- The reader lives in India. Look here first: a fare from Kanpur beats a study in Chicago.
 - No two posts share an idea, a figure or a picture. No post mentions another, because every reader gets a different 15.
 - Nothing is told twice, ever. A story that has moved on may continue: `after` names the earlier post, and you tell only what changed.
 - `tomorrow` is one line about one post you'd love to write tomorrow. The next day keeps it (`--brief` shows it).
@@ -85,7 +85,7 @@ Make 20 posts. The first 15 are the day for a new reader: **one of every kind, a
 ## Step by step
 **1. Start clean.** Fresh copy of main. If today is already published, stop.
 
-**2. Look back.** `python3 scripts/check_day.py --brief` prints what was promised, which stories are running, whose turn the poets are, and every idea already taken. Read all of it.
+**2. Look back.** `python3 scripts/check_day.py --brief` prints what was promised, which stories are running, whose turn the poets are, and every idea already taken. Read it all.
 
 **3. Collect 40 candidates.** Read today's news at good publishers (Reuters, AP, BBC, Al Jazeera, The Hindu, Indian Express, Mint, ESPNcricinfo, Nature News, the company or ministry itself). For the rest, begin with the ordinary side: write 20 things people here did, said or put up with this week, and ask of each, "what's really going on there?" Then go and find out.
 
@@ -132,7 +132,7 @@ Watch it: https://api.github.com/repos/Shubhamm73/sutras/actions/runs?head_sha=Y
 When it is live and nothing was left out, say nothing. Otherwise tell one short line: what failed, in plain words.
 
 ## Rehearsal
-The whole job for DATE, honestly done, publishing nothing.
+The whole job for DATE, publishing nothing.
 - Work as if it were the morning of DATE: `--brief DATE`, `"date": "DATE"`, and only news and pages dated the day before or earlier.
 - Do steps 2 to 9. A day already published for DATE doesn't matter, and don't open it.
 - Save the finished file as rehearsal/daily-reels-DATE.json in your copy of the repository, never in inbox/. Don't push. Then say in one line where the file is and anything in these rules that was unclear.
