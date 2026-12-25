@@ -9,6 +9,8 @@
      listen   the player reads the reader's own posts in their order and the page follows; a bell and a few words between two, a bead
               lit for each, and the reading goes on when those clips don't load
      offline  opens with no network, and takes over cleanly from the old app's offline copy
+     scenes   the picture of every post, held at each step of its whole turn at phone and laptop size: none goes blank, stays shut or jumps.
+              --swap (Import today's feed) gives a post whose picture fails a safe one, looks again, and writes the day; it never fails
      speed    frame times while scrolling and opening a story, with the processor slowed down 6x (phone), 4x (tablet), 2x (laptop)
    --looks-warn: only a page that doesn't open, is empty or errors fails; everything else is a warning (Import today's feed)
    Usage:  node scripts/app_check.mjs [--root .|dist] [--part ...] [--day YYYY-MM-DD | --day-file FILE] [--size 412x915] [--out app-check] [--real-photos]
@@ -21,7 +23,7 @@ import {fileURLToPath} from 'node:url';
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const av = process.argv.slice(2), opt = (k, d) => { const i = av.indexOf(k); return i >= 0 && av[i + 1] ? av[i + 1] : d; };
 const ROOT = path.resolve(REPO, opt('--root', '.')), OUT = path.resolve(REPO, opt('--out', 'app-check'));
-const PARTS = opt('--part', 'posts,taps,saved,listen,offline,speed').split(','), SIZES = opt('--size', '');
+const PARTS = opt('--part', 'posts,taps,saved,scenes,listen,offline,speed').split(','), SIZES = opt('--size', '');
 fs.mkdirSync(OUT, {recursive: true});
 let chromium; try { ({chromium} = await import('playwright-core')); } catch (e) { console.error('ERROR needs playwright-core'); process.exit(2); }
 const MIME = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.webmanifest': 'application/manifest+json', '.mp3': 'audio/mpeg'};
@@ -94,6 +96,42 @@ if (PARTS.includes('posts')) for (const [W, H] of sizes([[412, 780], [360, 640],
     const r = await p.evaluate(() => { const s = document.querySelector('.story'); if (!s) return ['did not open']; const o = [], c = s.parentElement; if (c.scrollWidth > c.clientWidth + 1) o.push('scrolls sideways'); if (!s.querySelectorAll('.src a').length && (s._p.s.length || !s._p.old)) o.push('no source'); /* a poem of our own from the first days has none */ if (/undefined|\[object|NaN|\{[^}]*\|/.test(s.innerText)) o.push('broken text'); if (!s.querySelector('.more').innerText.trim()) o.push('nothing more to read'); return o; });
     for (const m of r) P(w, `${id} story ${m}`); await p.goBack(); await wait(330); const y1 = await p.evaluate(() => scrollY); if (Math.abs(y1 - y0) > 1) P(w, `${id}: Back moved the page ${y1 - y0}px`); if (await p.locator('.story').count()) P(w, `${id}: story did not close`); }
   const o = await over(p); if (o > 0) P(w, `the page is ${o}px wider than the screen`); for (const e of new Set(p.errs)) P(w, 'error ' + e); note.push(`${w}: ${n} posts looked at`); await p.context().close(); S.close(); }]);
+
+/* ---------------------------------------------------------------- scenes */
+/* films the turn of each post's picture and says what is wrong with it: Map of key -> reason */
+const SKEY = p => String(p.key), sorted = v => Array.isArray(v) ? v.map(sorted) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map(k => [k, sorted(v[k])])) : v;
+async function filmScenes(day, keys, W, H, out) {
+  const b = JSON.stringify(day), S = await site({'/data/latest.json': b, ['/data/day-' + DAY + '.json']: b}), p = await page(W, H), q = await p.context().newPage(); await p.addInitScript(d => { localStorage.dr_lit = JSON.stringify(d); }, DAY); await open(p, S.url, '?all=1');
+  await p.addStyleTag({content: '#home .thr{visibility:hidden}'});/* the thread moves by itself, and has its own checks */
+  if (process.env.SPOIL) await p.addStyleTag({content: process.env.SPOIL});/* to try the check itself on a broken movement */
+  const eye = async (i, v, r) => { await p.evaluate(([i, v]) => new Promise(k => { document.querySelectorAll('#home article.post')[i]._hold(v); requestAnimationFrame(() => requestAnimationFrame(k)); }), [i, v]);
+    const jpg = (await p.screenshot({clip: r, type: 'jpeg', quality: 80})).toString('base64');
+    return q.evaluate(async b => { const m = await createImageBitmap(await (await fetch('data:image/jpeg;base64,' + b)).blob()), x = new OffscreenCanvas(52, 46).getContext('2d', {willReadFrequently: true}); x.imageSmoothingQuality = 'high'; x.drawImage(m, 0, 0, 52, 46); const d = x.getImageData(0, 0, 52, 46).data, o = []; for (let i = 0; i < d.length; i += 4) o.push((d[i] * 3 + d[i + 1] * 6 + d[i + 2]) / 10); return o; }, jpg); };
+  const far = (a, b) => a.reduce((s, x, i) => s + Math.abs(x - b[i]), 0) / a.length, seen = f => { const s = [...f].sort((a, b) => a - b); return s[Math.floor(s.length * .97)] - s[Math.floor(s.length * .1)]; }, pc = v => Math.round(v * 100) + '%';
+  const ids = await p.evaluate(() => [...document.querySelectorAll('#home article.post')].map(a => [a._p.key || a.dataset.id.replace(/^p:/, ''), a._o.how, a._p.mood]));
+  for (let i = 0; i < ids.length; i++) { const [id, how, mood] = ids[i]; if (!keys.includes(id) || out.has(id)) continue; const no = m => { if (!out.has(id)) out.set(id, `${m} (${how}, ${W} wide)`); };
+    await p.evaluate(i => scrollTo(0, scrollY + document.querySelectorAll('#home article.post')[i].querySelector('.stage').getBoundingClientRect().top - 60), i);
+    if (!await p.waitForFunction(i => { const b = document.querySelectorAll('#home article.post')[i].querySelector('.box'); return b._on && b.firstElementChild && ![...b.getElementsByTagName('img')].some(m => !m.complete); }, i, {timeout: 12000}).then(() => 1, () => 0)) { no('the picture never came'); continue; }
+    await wait(380); /* the page's own turn, begun by the scroll, first comes to rest */ await p.evaluate(i => new Promise(k => { const a = document.querySelectorAll('#home article.post')[i]; let v = -1, n = 0, m = 0; const f = () => { n = a._v === v ? n + 1 : 0; v = a._v; n > 5 || ++m > 240 ? k() : requestAnimationFrame(f); }; f(); }), i); const r = await p.evaluate(i => { const r = document.querySelectorAll('#home article.post')[i].querySelector('.box').getBoundingClientRect(); return {x: r.x, y: r.y, width: r.width, height: r.height}; }, i), F = [], N = 12;
+    for (let k = 0; k <= N; k++) F.push(await eye(i, k / N, r));
+    const least = F.map(seen), k0 = least.indexOf(Math.min(...least)); if (least[k0] < 14) { no(`nothing to see at ${pc(k0 / N)} of its turn`); continue; }
+    const quiet = how === 'still' || how === 'look' || mood === 'grim', most = Math.max(...F.map(f => far(F[0], f))); if (!quiet && most < 3.5) { no('it never opens'); continue; }
+    /* a jump: however closely one looks, the whole change stands between two moments. Quick is no jump: a sheet that turns over is quick */
+    const D = F.slice(1).map((f, k) => far(F[k], f)), all = D.reduce((a, b) => a + b, 0); for (let k = 0; k < N; k++) { if (D[k] < 5 || D[k] < all * .16) continue;
+      let a = k / N, z = (k + 1) / N, fa = F[k], fz = F[k + 1], big = D[k]; for (let deep = 0; deep < 3 && big >= 5; deep++) { const G = [fa]; for (let j = 1; j < 4; j++) G.push(await eye(i, a + (z - a) * j / 4, r)); G.push(fz); const E = G.slice(1).map((f, j) => far(G[j], f)), j = E.indexOf(Math.max(...E)); big = E[j]; [a, z] = [a + (z - a) * j / 4, a + (z - a) * (j + 1) / 4]; fa = G[j]; fz = G[j + 1]; }
+      if (big >= 5) { no(`it jumps at ${pc(a)} of its turn`); break; } } }
+  await p.context().close(); S.close();
+}
+const lookScenes = async (day, keys) => { const out = new Map(), half = [0, 1].map(h => keys.filter((_, i) => i % 2 === h)).filter(x => x.length); await Promise.all(sizes([[412, 915], [1300, 800]]).flatMap(([W, H]) => half.map(k => filmScenes(day, k, W, H, out)))); return out; };
+if (PARTS.includes('scenes') && DAYJ.fmt === 3) jobs.push(['scenes', async () => { const D = JSON.parse(body), swap = av.includes('--swap'); let keys = D.posts.map(SKEY); const why = {}, n = keys.length;
+  for (let go = 0; go < 4 && keys.length; go++) { const f = await lookScenes(D, keys); if (!swap) { for (const [k, m] of f) P('scenes', `${k}: ${m}`); break; }
+    /* a safer picture each time: the photo alone, or the one the app chooses; then no photo; then a picture that only stands in its light */
+    for (const [k, m] of f) { const p = D.posts.find(x => SKEY(x) === k), old = DAYJ.posts.find(x => SKEY(x) === k).scene || {}; why[k] = why[k] || m; if (p.scene && go === 0) delete p.scene; else if (p.ph) { delete p.ph; delete p.scene; } else if (go < 3) p.scene = {how: 'still', a: old.a || 'lamp-post', light: old.light || 'lamp', ...(old.place ? {place: old.place} : {})}; else console.log(`::warning title=${k}::its picture still fails: ${m}`); }
+    keys = [...f.keys()]; }
+  note.push(`scenes: ${n} pictures turned at every size`); const K = Object.keys(why); if (!swap || !K.length) return;
+  for (const k of K) console.log(`::warning title=${k}: a safer picture took its place::${why[k]}`);
+  D.made = {...D.made, scenes: K.map(k => [k, why[k]])}; const t = JSON.stringify(sorted(D)), was = JSON.stringify(sorted(DAYJ)), at = f => path.join(ROOT, 'data', f);
+  for (const f of ['day-' + DAY + '.json', 'latest.json']) { const raw = fs.existsSync(at(f)) ? fs.readFileSync(at(f), 'utf8') : ''; if (raw && JSON.stringify(sorted(JSON.parse(raw))) === was) fs.writeFileSync(at(f), t + raw.slice(raw.trimEnd().length)); } }]);
 
 /* ---------------------------------------------------------------- taps */
 if (PARTS.includes('taps')) for (const [W, H, lt] of sizes([[360, 640], [384, 832], [412, 915], [412, 915, 1], [768, 1024], [1024, 768], [1300, 800], [1300, 800, 1]])) jobs.push([`taps ${W}${lt ? ' light' : ''}`, async () => {
