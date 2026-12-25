@@ -15276,5 +15276,393 @@
 "words"
 ]
 }
+},
+"s0744": {
+"s0744.1": {
+"heard": "Look over your front hand.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.57,
+"speech_sec": 2.34,
+"wpm": 128,
+"wpm_no_pauses": 128,
+"pauses": [],
+"pitch": 194,
+"peak_db": -5.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "042-r1-move",
+"fail": []
+}
+},
+"s0745": {
+"s0745.1": {
+"heard": "Warrior 3.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.81,
+"speech_sec": 2.1,
+"wpm": 57,
+"wpm_no_pauses": 74,
+"pauses": [
+0.48
+],
+"pitch": 182,
+"peak_db": -5.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "042-r1-move",
+"fail": []
+}
+},
+"s0746": {
+"s0746.1": {
+"heard": "Hands on your hips.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.95,
+"speech_sec": 2.08,
+"wpm": 115,
+"wpm_no_pauses": 115,
+"pauses": [],
+"pitch": 180,
+"peak_db": -3.9000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "042-r1-move",
+"fail": []
+}
+},
+"s0747": {
+"s0747.1": {
+"heard": "Stand on your left leg and tip forward.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.2,
+"speech_sec": 3.88,
+"wpm": 124,
+"wpm_no_pauses": 149,
+"pauses": [
+0.66
+],
+"pitch": 162,
+"peak_db": -3.700000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "042-r1-move",
+"fail": []
+}
+},
+"s0748": {
+"s0748.1": {
+"heard": "Stand on your right leg.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.51,
+"speech_sec": 1.82,
+"wpm": 165,
+"wpm_no_pauses": 165,
+"pauses": [],
+"pitch": 164,
+"peak_db": -2.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "042-r1-move",
+"fail": []
+}
+},
+"s0749": {
+"s0749.1": {
+"heard": "Lift your back leg.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.21,
+"speech_sec": 2.22,
+"wpm": 108,
+"wpm_no_pauses": 125,
+"pauses": [
+0.3
+],
+"pitch": 177,
+"peak_db": -5.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "042-r1-move",
+"fail": []
+}
+},
+"s0750": {
+"s0750.1": {
+"heard": "Make a T.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.64,
+"speech_sec": 1.4,
+"wpm": 129,
+"wpm_no_pauses": 129,
+"pauses": [],
+"pitch": 178,
+"peak_db": -5.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "042-r1-move",
+"fail": []
+}
+},
+"s0751": {
+"s0751.1": {
+"heard": "A finger on the wall is fine.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.61,
+"speech_sec": 4.26,
+"wpm": 99,
+"wpm_no_pauses": 130,
+"pauses": [
+0.58,
+0.44
+],
+"pitch": 175,
+"peak_db": -4.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "042-r1-move",
+"fail": []
+}
+},
+"s0752": {
+"s0752.1": {
+"heard": "Locust.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.89,
+"speech_sec": 1.68,
+"wpm": 36,
+"wpm_no_pauses": 36,
+"pauses": [],
+"pitch": 164,
+"peak_db": -5.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "042-r1-move",
+"fail": []
+}
+},
+"s0753": {
+"s0753.1": {
+"heard": "Lie face down. Arms by your sides.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.05,
+"speech_sec": 4.38,
+"wpm": 96,
+"wpm_no_pauses": 114,
+"pauses": [
+0.7
+],
+"pitch": 168,
+"peak_db": -1.7999999523162842,
+"clicks": 0,
+"cut_off": false,
+"chunk": "042-r1-move",
+"fail": []
+}
+},
+"s0754": {
+"s0754.1": {
+"heard": "Lift your chest and legs a little.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.12,
+"speech_sec": 2.74,
+"wpm": 153,
+"wpm_no_pauses": 153,
+"pauses": [],
+"pitch": 168,
+"peak_db": -4.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "042-r1-move",
+"fail": []
+}
+},
+"s0755": {
+"s0755.1": {
+"heard": "On your back, knees bent. Hands on your belly.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.5,
+"speech_sec": 5.12,
+"wpm": 105,
+"wpm_no_pauses": 151,
+"pauses": [
+0.46,
+0.56,
+0.52
+],
+"pitch": 179,
+"peak_db": -4.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "042-r1-move",
+"fail": []
+}
+},
+"s0756": {
+"s0756.1": {
+"heard": "Your belly rises.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.78,
+"speech_sec": 4.44,
+"wpm": 41,
+"wpm_no_pauses": 48,
+"pauses": [
+0.7
+],
+"pitch": 172,
+"peak_db": -4.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "042-r1-move",
+"fail": []
+}
+},
+"s0757": {
+"s0757.1": {
+"heard": "Lying butterfly.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.7,
+"speech_sec": 1.48,
+"wpm": 81,
+"wpm_no_pauses": 81,
+"pauses": [],
+"pitch": 181,
+"peak_db": -5.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "042-r1-move",
+"fail": []
+}
+},
+"s0758": {
+"s0758.1": {
+"heard": "Souls together. And let your knees fall open.",
+"match": 0.875,
+"misses": 2,
+"sec": 4.84,
+"speech_sec": 4.5,
+"wpm": 107,
+"wpm_no_pauses": 144,
+"pauses": [
+0.54,
+0.62
+],
+"pitch": 182,
+"peak_db": -5.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "042-r1-move",
+"fail": []
+}
+},
+"s0759": {
+"s0759.1": {
+"heard": "Pillows under your knees if you like.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.17,
+"speech_sec": 2.46,
+"wpm": 171,
+"wpm_no_pauses": 171,
+"pauses": [],
+"pitch": 180,
+"peak_db": -4.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "042-r1-move",
+"fail": []
+}
+},
+"s0760": {
+"s0760.1": {
+"heard": "Soft belly. Soft face.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.17,
+"speech_sec": 3.44,
+"wpm": 70,
+"wpm_no_pauses": 79,
+"pauses": [
+0.4
+],
+"pitch": 178,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "042-r1-move",
+"fail": []
+}
+},
+"s0761": {
+"s0761.1": {
+"heard": "Knees to chest.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.55,
+"speech_sec": 2.2,
+"wpm": 82,
+"wpm_no_pauses": 112,
+"pauses": [
+0.6
+],
+"pitch": 188,
+"peak_db": -6.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "042-r1-move",
+"fail": []
+}
+},
+"s0762": {
+"s0762.1": {
+"heard": "On your back, hug both knees in.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.06,
+"speech_sec": 3.14,
+"wpm": 134,
+"wpm_no_pauses": 167,
+"pauses": [
+0.62
+],
+"pitch": 188,
+"peak_db": -2.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "042-r1-move",
+"fail": []
+}
+},
+"s0763": {
+"s0763.1": {
+"heard": "Rock slowly, side to side.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.63,
+"speech_sec": 2.84,
+"wpm": 106,
+"wpm_no_pauses": 124,
+"pauses": [
+0.42
+],
+"pitch": 176,
+"peak_db": -5.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "042-r1-move",
+"fail": []
+}
 }
 }

@@ -1,7 +1,7 @@
 {
- "spent_usd": 0.68381,
- "calls": 119,
- "audio_tokens": 75465,
+ "spent_usd": 0.70101,
+ "calls": 120,
+ "audio_tokens": 77364,
  "done": {
   "s2-Sulafat-A-med1.1": 0.00033,
   "s2-Sulafat-A-med1.2": 0.00044,
@@ -55,7 +55,8 @@
   "038-r1-move": 0.01339,
   "039-r1-move": 0.01582,
   "040-r1-move": 0.01354,
-  "041-rx-reminder": 0.0019
+  "041-rx-reminder": 0.0019,
+  "042-r1-move": 0.0172
  },
  "lost": {
   "usd": 0.04855,
@@ -3993,12 +3994,112 @@
   "s0743": {
    "takes": 1,
    "ok": false
+  },
+  "s0744": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0744.1"
+  },
+  "s0745": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0745.1"
+  },
+  "s0746": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0746.1"
+  },
+  "s0747": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0747.1"
+  },
+  "s0748": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0748.1"
+  },
+  "s0749": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0749.1"
+  },
+  "s0750": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0750.1"
+  },
+  "s0751": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0751.1"
+  },
+  "s0752": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0752.1"
+  },
+  "s0753": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0753.1"
+  },
+  "s0754": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0754.1"
+  },
+  "s0755": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0755.1"
+  },
+  "s0756": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0756.1"
+  },
+  "s0757": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0757.1"
+  },
+  "s0758": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0758.1"
+  },
+  "s0759": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0759.1"
+  },
+  "s0760": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0760.1"
+  },
+  "s0761": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0761.1"
+  },
+  "s0762": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0762.1"
+  },
+  "s0763": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0763.1"
   }
  },
  "day_calls": {
-  "2026-12-25": 41
+  "2026-12-25": 42
  },
- "seq": 41,
+ "seq": 42,
  "probe": {
   "pitch": 172.5,
   "wpm": 188.0,
