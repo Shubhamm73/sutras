@@ -12041,5 +12041,435 @@
 "chunk": "031-r1-move",
 "fail": []
 }
+},
+"s0561": {
+"s0561.1": {
+"heard": "Sit tall, hands on your knees,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.84,
+"speech_sec": 3.54,
+"wpm": 102,
+"wpm_no_pauses": 102,
+"pauses": [],
+"pitch": 201,
+"peak_db": -3.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "032-r1-move",
+"fail": []
+}
+},
+"s0562": {
+"s0562.1": {
+"heard": "in for four,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.16,
+"speech_sec": 2.86,
+"wpm": 63,
+"wpm_no_pauses": 63,
+"pauses": [],
+"pitch": 203,
+"peak_db": -7.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "032-r1-move",
+"fail": []
+}
+},
+"s0563": {
+"s0563.1": {
+"heard": "hold,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.93,
+"speech_sec": 1.74,
+"wpm": 34,
+"wpm_no_pauses": 34,
+"pauses": [],
+"pitch": 185,
+"peak_db": -8.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "032-r1-move",
+"fail": []
+}
+},
+"s0564": {
+"s0564.1": {
+"heard": "out for four,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.43,
+"speech_sec": 3.16,
+"wpm": 57,
+"wpm_no_pauses": 65,
+"pauses": [
+0.38
+],
+"pitch": 205,
+"peak_db": -1.600000023841858,
+"clicks": 0,
+"cut_off": false,
+"chunk": "032-r1-move",
+"fail": []
+}
+},
+"s0565": {
+"s0565.1": {
+"heard": "stay empty for four.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.39,
+"speech_sec": 4.02,
+"wpm": 60,
+"wpm_no_pauses": 60,
+"pauses": [],
+"pitch": 198,
+"peak_db": -5.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "032-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0566": {
+"s0566.1": {
+"heard": "Alternate nostril breathing,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.15,
+"speech_sec": 2.84,
+"wpm": 63,
+"wpm_no_pauses": 76,
+"pauses": [
+0.48
+],
+"pitch": 230,
+"peak_db": -3.799999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "032-r1-move",
+"fail": [
+"pitch"
+]
+}
+},
+"s0567": {
+"s0567.1": {
+"heard": "right thumb by your right nostril,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.44,
+"speech_sec": 3.22,
+"wpm": 112,
+"wpm_no_pauses": 127,
+"pauses": [
+0.38
+],
+"pitch": 200,
+"peak_db": -4.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "032-r1-move",
+"fail": []
+}
+},
+"s0568": {
+"s0568.1": {
+"heard": "close the right,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.45,
+"speech_sec": 1.76,
+"wpm": 102,
+"wpm_no_pauses": 138,
+"pauses": [
+0.46
+],
+"pitch": 195,
+"peak_db": -4.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "032-r1-move",
+"fail": []
+}
+},
+"s0569": {
+"s0569.1": {
+"heard": "in through the left,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.56,
+"speech_sec": 1.78,
+"wpm": 135,
+"wpm_no_pauses": 135,
+"pauses": [],
+"pitch": 203,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "032-r1-move",
+"fail": []
+}
+},
+"s0570": {
+"s0570.1": {
+"heard": "close the left,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.99,
+"speech_sec": 1.72,
+"wpm": 105,
+"wpm_no_pauses": 105,
+"pauses": [],
+"pitch": 189,
+"peak_db": -4.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "032-r1-move",
+"fail": []
+}
+},
+"s0571": {
+"s0571.1": {
+"heard": "out through the right,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.86,
+"speech_sec": 3.68,
+"wpm": 65,
+"wpm_no_pauses": 85,
+"pauses": [
+0.38,
+0.48
+],
+"pitch": 199,
+"peak_db": -5.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "032-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0572": {
+"s0572.1": {
+"heard": "in through the right,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.07,
+"speech_sec": 1.92,
+"wpm": 125,
+"wpm_no_pauses": 125,
+"pauses": [],
+"pitch": 195,
+"peak_db": -6.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "032-r1-move",
+"fail": []
+}
+},
+"s0573": {
+"s0573.1": {
+"heard": "out through the left.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.05,
+"speech_sec": 2.9,
+"wpm": 83,
+"wpm_no_pauses": 83,
+"pauses": [],
+"pitch": 189,
+"peak_db": -4.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "032-r1-move",
+"fail": []
+}
+},
+"s0574": {
+"s0574.1": {
+"heard": "Cat -Cow then Bird Dog,",
+"match": 1.0,
+"misses": 0,
+"sec": 5.25,
+"speech_sec": 4.92,
+"wpm": 61,
+"wpm_no_pauses": 69,
+"pauses": [
+0.3,
+0.3
+],
+"pitch": 201,
+"peak_db": -7.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "032-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0575": {
+"s0575.1": {
+"heard": "start on your hands and knees,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.23,
+"speech_sec": 2.06,
+"wpm": 175,
+"wpm_no_pauses": 175,
+"pauses": [],
+"pitch": 188,
+"peak_db": -8.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "032-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0576": {
+"s0576.1": {
+"heard": "right arm forward, left leg back,",
+"match": 1.0,
+"misses": 0,
+"sec": 4.11,
+"speech_sec": 3.68,
+"wpm": 98,
+"wpm_no_pauses": 112,
+"pauses": [
+0.48
+],
+"pitch": 192,
+"peak_db": -4.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "032-r1-move",
+"fail": []
+}
+},
+"s0577": {
+"s0577.1": {
+"heard": "now left arm forward, right leg back,",
+"match": 1.0,
+"misses": 0,
+"sec": 5.32,
+"speech_sec": 4.2,
+"wpm": 100,
+"wpm_no_pauses": 120,
+"pauses": [
+0.32,
+0.38
+],
+"pitch": 202,
+"peak_db": -3.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "032-r1-move",
+"fail": []
+}
+},
+"s0578": {
+"s0578.1": {
+"heard": "hold for two,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.41,
+"speech_sec": 0.82,
+"wpm": 220,
+"wpm_no_pauses": 220,
+"pauses": [],
+"pitch": 206,
+"peak_db": -6.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "032-r1-move",
+"fail": []
+}
+},
+"s0579": {
+"s0579.1": {
+"heard": "hips level,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.04,
+"speech_sec": 1.52,
+"wpm": 79,
+"wpm_no_pauses": 154,
+"pauses": [
+0.44,
+0.3
+],
+"pitch": 171,
+"peak_db": -4.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "032-r1-move",
+"fail": []
+}
+},
+"s0580": {
+"s0580.1": {
+"heard": "move like there's a cup of tea on your back.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.1,
+"speech_sec": 3.14,
+"wpm": 210,
+"wpm_no_pauses": 210,
+"pauses": [],
+"pitch": 198,
+"peak_db": -4.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "032-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0581": {
+"s0581.1": {
+"heard": "Downward Dog,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.02,
+"speech_sec": 1.76,
+"wpm": 68,
+"wpm_no_pauses": 68,
+"pauses": [],
+"pitch": 182,
+"peak_db": -5.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "032-r1-move",
+"fail": []
+}
+},
+"s0582": {
+"s0582.1": {
+"heard": "hands wide.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.82,
+"speech_sec": 1.04,
+"wpm": 115,
+"wpm_no_pauses": 115,
+"pauses": [],
+"pitch": 183,
+"peak_db": -5.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "032-r1-move",
+"fail": []
+}
 }
 }
