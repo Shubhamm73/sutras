@@ -32,7 +32,7 @@ looks too long, and plays a little faster (up to 1.1x) if the voice still runs o
 
 A day is paid for once (Shubham, 25 Dec: "I don't want to spend once by Gemini and then one to you to fix it"):
   python3 scripts/make_briefing.py DATE --may            # may this day be recorded? No key, no cost: the list data/audio/paid.json,
-                                                         # the checker on the published posts, the second read (made.bar), the script
+                                                         # the checker on the published posts, its bar (made.bar), the script
   python3 scripts/make_briefing.py DATE --claim          # the same, and writes the run into the list. Without it nothing is read
   ... --again DATE                                       # a second reading of a day, only on the owner's own word; three in all at most
   python3 scripts/make_briefing.py --samples             # three short voice samples into data/audio/samples/
@@ -600,7 +600,7 @@ def held(ds, again=''):
     if d.get('fmt') != 3 or not m.get('text'):
         return ['this day was published before a recording needed its checks (rules 3.4)']
     if m.get('bar') != 'passed':
-        out += [f'second read not whole: {x}' for x in m.get('bar') or ['not recorded in made']]
+        out += [f'the day did not pass whole: {x}' for x in m.get('bar') or ['not recorded in made']]
     if m['text'] != day3.script_hash(d):
         out.append('the posts are not the ones that passed the checker: bring the day in through scripts/import_day.py')
     by, day = day3.faults(d, live=True, published=True)

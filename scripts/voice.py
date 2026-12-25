@@ -121,7 +121,7 @@ def face_faults(p):
     ts = sents(turn)
     for name, t, lo in (('top', top, .14), ('turn', turn, .43), ('line', line, .33)):
         w = words(t)
-        if len(w) >= 7 and small_share(t) < lo and not (name == 'top' and '“' in t):
+        if len(w) >= (9 if name == 'line' else 7) and small_share(t) < lo and not (name == 'top' and '“' in t):   # one word tips a very short line
             out.append(f'{name} reads like a headline: only {round(100 * small_share(t))}% of its words are the small words people use when they talk '
                        f'(the, it, you, so, because). Say it to a friend and write down what you said: “{t[:90]}”')
     if len(ts) >= 3 and linked_share(ts) < .4:

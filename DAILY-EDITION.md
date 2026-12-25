@@ -41,7 +41,7 @@ The reader is one person in India with a phone and a cup of chai, twelve minutes
 
 ### Three things that spoil a day
 - **The same shape again and again.** "It isn't X. It's Y" is lovely once; fifteen times is a machine. The checker allows three a day. Turn with a plain fact, what happened next, a closer look at one word, something a person said. End with a picture, a dry aside, a small dare, a plain fact, a line of verse.
-- **The same opening.** Not every post starts with "You". Start with a thing on a table, a person in a year, a line everybody says, today's news.
+- **The same opening.** Start with a thing on a table, a person in a year, a line everybody says, today's news.
 - **The same proof.** Not every underside is a study. Use a price, a letter, a law, a score, a diary, a map, how a thing is built.
 
 ### The underside must be true
@@ -79,36 +79,33 @@ Make 20 posts. The first 15 are the day for a new reader: **one of every kind, a
 - The reader lives in India. Look here first: a fare from Kanpur beats a study in Chicago.
 - No two posts share an idea, a figure or a picture. No post mentions another, because every reader gets a different 15.
 - Nothing is told twice, ever. A story that has moved on may continue: `after` names the earlier post, and you tell only what changed.
-- `tomorrow` is one line about a post you have half found: its page is open in front of you (`s`), and it would pass the three tests of step 7. No such post, no line. The next day keeps it, tells what turned out untrue, or lets it go when it can't be strong.
+- `tomorrow` is one line about a post you have half found: its page is open in front of you (`s`), and its card is full (step 3). No such post, no line. The next day keeps it, tells what turned out untrue, or lets it go when it can't be strong.
 
 ## Step by step
 **1. Start clean.** Fresh copy of main. If today is already published, stop.
 
-**2. Look back.** `python3 scripts/check_day.py --brief` prints what was promised, the running stories, whose turn the poets are, and every idea already taken. The checker sees a repeat only in nearly the same words, so hold your ideas against that list yourself.
+**2. Look back.** `python3 scripts/check_day.py --brief` prints what was promised, whose turn it is, and what was told lately. For older days, `--taken "your idea" "another"` finds the nearest. The checker sees a repeat only in nearly the same words, so this is yours to do, before you open a page.
 
-**3. Collect 40 candidates.** Read today's news at good publishers (Reuters, AP, BBC, The Hindu, Indian Express, Mint, ESPNcricinfo, Nature News, the company or ministry itself). For the rest, begin with the ordinary side: write 20 things people here did, said or put up with this week, and ask of each, "what's really going on there?" Then go and find out.
+**3. Choose before you write.** This is where a day becomes good. Nice sentences can't save an idea that only explains something.
+   Begin with somebody who wants something. What did people here do, say, hide or put up with this week? Who in the old story did what nobody expected? In today's news (Reuters, AP, BBC, The Hindu, Indian Express, Mint, ESPNcricinfo, Nature News, the ministry or company itself), who did what, and what did it cost them? List about 40 ideas, a line each. Then give the best ones a card in a scratch file:
+   - **who:** one person, and what they want and do. In nature it can be a plant or a germ. "Scientists", "airlines" and "your brain" are nobody.
+   - **you:** when the reader was in the same spot. An everyday moment anyone here knows, never a made-up fact.
+   - **really?** what a friend who reads a lot wouldn't know. If you knew it before you opened a page, so do they.
+   - **last:** one more true thing, kept back for the line: what he did next, what she said, what it cost. You mostly find it on the page, so read to the end.
 
-**4. Throw away half.** For each one finish this sentence in a scratch file: "You think it's ___, and really ___." If the second half is dull, known, or a guess, it goes. Keep about 25.
+   If nobody stands in **who**, it's an article: look for another moment in the same story, or drop it. Go on with the best 25 or so.
 
-**5. Open the pages.** For every one you keep, open the real pages and copy out the exact words your underside rests on. News needs two different sites and a page from the last four days. If a page won't open, use another publisher, never a cached or archive copy. If your tool sums pages up, ask it for short exact quotes.
+**4. Open the pages.** Finish each card from real pages, and copy out the exact words it rests on. A card that still has an empty box goes. Stop when 20 are full, one for each place in the day. News needs two different sites and a page from the last four days. If a page won't open, use another publisher, never a cached or archive copy. If your tool sums pages up, ask it for short exact quotes.
 
-**6. Write the faces.** Read docs/GOLD.md again first. Write top, turn and line for all 25: say it aloud, write it as you said it, then cut.
+**5. Write the faces.** Look at the pairs at the end of docs/GOLD.md again. Then write straight from the cards: `top` is **who** or **you** (not more than six open on "you"; in history and grief it's **who**), `turn` is **really?**, `line` is **last**. Keep **last** out of the turn, or the line has nothing left to give. Say it aloud, write it as you said it, then cut.
 
-**7. Read it as somebody else.** This is where a day becomes good. Leave the file, then read every face in order, as the tired person with the chai. Where did you stop? **Cut to 20**: at least three go, and `cut` says why.
+**6. Read it once as somebody else**, all 20 in a row, as the tired person with the chai. Where did you stop? Cover each line: if nothing is lost, it only said the turn again. Don't polish a weak post. Go back to its story for another moment, or take a finished one that nobody has seen: `python3 scripts/check_day.py --shelf KIND` (two a day at most; copy it whole, with its key). When the faces stand, write more and say.
 
-   What's left is mostly fine, and fine isn't enough. Hold each post up against your three strongest. A strong one passes all three:
-   - **New.** A friend who reads a lot says "really?" If they've seen the reel, it's out.
-   - **Somebody.** In the turn, a person does or says something. If it only explains or reports, it's an article.
-   - **One thing further.** Cover the line. If nothing is lost, it only said the turn again. A strong line goes on: what he did next, what she said, one last fact.
+**7. Pictures and markets.** docs/SCENES.md: choose how each post opens. News and sport get a real photo when a free one exists. Then `mkt`, five last closes, every day: leave out only a figure you can’t confirm, never the table.
 
-   Take the **five weakest**, however good the day feels, and write each one again from another moment in its story. If the idea itself is tired, change the post: one of your spare faces, or `python3 scripts/check_day.py --shelf KIND`, reserve posts nobody has seen (whole in lib/reserve.json; copy one with its key and add `say`; two a day at most). `raised` keeps the old line, the old turn and why it was only fine, under the key the post has now. Hold the new ones up against your three.
-   When the 20 stand, `read` says of each what's new in it, and what its line adds. Only you can see whether that's true. Then read the 20 in one go, fix whatever repeats, and write more and say.
+**8. Check.** `python3 scripts/check_day.py --incoming /tmp/day.json` until it passes, then once with `--live`, which opens every page. Fix by writing better, never by dropping a source. If it trips on a line you believe in, say it another way. If it adds SOURCES NOT CHECKED, compare every proof with its page yourself. Then read every post you changed once more: a fix made for a checker is often the day's worst line.
 
-**8. Pictures and markets.** docs/SCENES.md: choose how each post opens. News and sport get a real photo when a free one exists. Then `mkt`, five last closes, every day: leave out only a figure you can’t confirm, never the table.
-
-**9. Check.** `python3 scripts/check_day.py --incoming /tmp/day.json --live`. Fix everything by writing better, never by dropping a source. If it trips on a line you believe in, say it another way. Repeat until PASS. If it adds SOURCES NOT CHECKED, compare every proof with its page yourself. Then read every post you changed once more: a fix made for a checker is often the day’s worst line.
-
-**10. Publish**, watch it go live, by 8 AM if you can. Late beats dull.
+**9. Publish**, watch it go live, by 8 AM if you can. Late beats dull.
 
 ## The spoken part
 Each reader hears their own 15, and a bell and the kind's name come before each one, so no post says "next", "finally" or "as we heard".
@@ -134,14 +131,13 @@ Put the day on main as inbox/daily-reels-TODAY.json:
 
 The workflow "Import today's feed" checks the day again, opens every source, and puts it live. A post that fails is left out, as long as 14 are left. Then "Make the spoken briefing" records the day, once: every reading is paid for.
 Watch it: https://api.github.com/repos/Shubhamm73/sutras/actions/runs?head_sha=YOUR_COMMIT_SHA (no sign-in needed). If it fails, .../check-runs/JOB_ID/annotations lists the reasons. Fix the file and push again, three times at most.
-While it runs, look at data/second-read.json on main every few minutes. With today's date in it, a second reader wants some posts again: do as it says, at once.
 **When it is live, open data/day-TODAY.json on main and read `made.bar`.** "passed" means it will be recorded. Anything else is a list of what's missing: the day has no recording until you put that right and push the whole file again, the same way, today.
 All well: say nothing. Otherwise one short line: what was left out or failed, and whether there is a recording.
 
 ## Rehearsal
 The whole job for DATE, publishing nothing.
 - Work as if it were the morning of DATE: `--brief DATE`, `"date": "DATE"`, and only news and pages dated the day before or earlier.
-- Do steps 2 to 9. If DATE is already published, don't open it.
+- Do steps 2 to 8. If DATE is already published, don't open it.
 - Save the finished file as rehearsal/daily-reels-DATE.json in your copy of the repository, never in inbox/. Don't push. Then say in one line where the file is and what in these rules was unclear.
 
 ## Redo of today

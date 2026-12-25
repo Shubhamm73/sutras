@@ -4,7 +4,7 @@ scripts/check_day.py calls it by itself for a file whose "fmt" is 3; days before
 What it can see: that a post is whole, that its figures and quotes are on its source pages (--live), that nothing was
 told before, that a photo or a verse may be used, that the day has its mix, and that the writing passes the tripwires in
 scripts/voice.py. What it can't see: whether the underside is true, new to the reader and worth telling. That is the
-writer's second read (DAILY-EDITION.md, step 7).
+writer's: ideas are chosen before a word is written (DAILY-EDITION.md, step 3).
 
 Faults belong to one post (`post[key]`) or to the day. The writer fixes both. The publishing workflow leaves out a post
 that still fails and publishes the rest, as long as MIN_LIVE posts are left (import_day.py), so one bad post never costs
@@ -17,7 +17,7 @@ from datetime import date, datetime, timedelta, timezone
 import check_day as C
 import voice as V
 
-RULES = '3.5'               # goes up with every change to the writing rules or this file; written into the day as `made`
+RULES = '3.6'               # goes up with every change to the writing rules or this file; written into the day as `made`
 SUBS = ('shloka', 'shastra', 'man', 'shayari', 'poem', 'book', 'saying', 'people', 'ai', 'sport', 'power', 'news', 'world')
 OLD_SUBS = {'thinkers': 'book', 'science': 'world', 'cricket': 'sport'}   # 24 December 2026 only
 SHOWN = {**{s: 1 for s in SUBS}, 'world': 3}      # the first 15: the day for someone new
@@ -32,14 +32,15 @@ CORNERS = ('physics', 'chemistry', 'biology', 'body', 'animals', 'plants', 'ocea
 MOODS = ('light', 'warm', 'calm', 'tense', 'grim')
 FIELDS = {'key', 'sub', 'side', 'idea', 'mood', 'top', 'turn', 'line', 'more', 'say', 's', 'proof', 'ph', 'scene', 'after', 'new',
           'kept', 'verse', 'who', 'work', 'at', 'do', 'corner', 'shelf'}
-DAY_FIELDS = {'fmt', 'date', 'updated', 'posts', 'tomorrow', 'hello', 'bye', 'mkt', 'made', 'cut', 'read', 'raised'}
+DAY_FIELDS = {'fmt', 'date', 'updated', 'posts', 'tomorrow', 'hello', 'bye', 'mkt', 'made', 'dropped', 'cut', 'read', 'raised'}   # the last three: older files. Nothing reads them any more
 N_POSTS, MIN_LIVE = (18, 20), 14
-HAND_IN = 26                  # with the second reader on, up to this many come in whole, and the best 20 at most go live
+HAND_IN = 26                  # the first 20 are the day; what comes after them waits in data/bank.json, when it never ages
 SAY_POST, SAY_POEM = 50, 62   # spoken words: a shloka, a shayari or a poem has more, because its verse is read out whole
 COPIED = []                  # sentences the last look at the sources found on their pages, word for word, and not marked as quotes
 OPENED = {}                  # what the last look at the sources could open: {'ok': n, 'of': n}
 FLIPS, YOU_OPEN, SAME_OPEN, ASK_OPEN, NO_TURNS, STUDIES = 3, 6, 3, 2, 7, 7
-CUT, RAISED, FROM_SHELF = 3, 5, 2   # step 7: thrown away, written again or swapped, and at most this many from the reserve
+FMT3 = '2026-12-24'             # the first day told this way
+FROM_SHELF = 2                 # finished posts a day may take from the reserve
 FIRST_TOP = 95                 # characters: the first screen of a small phone holds this, the picture and the first words of the turn
 SAY_DAY = (560, 950)        # spoken words in the whole day: about 4 to 6 minutes and what a morning's recording costs today
 KEY = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
@@ -598,38 +599,11 @@ def _pairs(x, n):
 
 
 def bar_faults(d):
-    """the writer's own record of step 7: what was cut, what each post gives, and the weakest posts that were written again.
-    This sees that the work was done and that the lines really changed. Whether a post is strong is the writer's judgement."""
-    out, P = [], {p.get('key'): p for p in posts_of(d)}
-    if len([x for x in _pairs(d.get('cut'), 2) if all(len(y) > 5 for y in x)]) < CUT:
-        out.append(f'cut is missing: write at least {CUT} posts more than you need, throw the weakest away, and list them as [["what it was", "why it was weaker"], ...]')
-    rd = _pairs(d.get('read'), 3)
-    face = {k: {V.norm(p.get(f)).strip().lower() for f in ('top', 'line', 'idea')} for k, p in P.items()}
-    good = {k for k, a, b in rd if len(a.split()) >= 4 and len(b.split()) >= 4 and not {a.lower(), b.lower()} & face.get(k, set())}
-    miss = set(P) - good
-    if miss or len({a.lower() for _, a, _ in rd}) < len(rd) or len({b.lower() for _, _, b in rd}) < len(rd):
-        out.append('read is your second read (DAILY-EDITION.md, step 7): [["key", "what a well-read friend would not have known", "what the line gives that the turn has not said"], ...] '
-                   'for every post, no two alike, not the post’s own words again' + (f'. Missing: {", ".join(sorted(map(str, miss)))[:300]}' if miss else ''))
-    ra, shelfkeys = _pairs(d.get('raised'), 4), {e['k'] for e in shelf() if e.get('d') == 'the reserve'}
-    done, same, thin, lost = set(), [], [], [k for k, *_ in ra if k not in P]
-    alike = lambda x, y: difflib.SequenceMatcher(None, *([w.lower() for w in V.words(z)] for z in (x, y)), autojunk=False).ratio() >= .6
-    for k, was, turn, why in ra:
-        if k not in P:
-            continue
-        if len(V.words(was)) < 3 or len(V.words(turn)) < 12 or alike(was, P[k].get('line')) or alike(turn, ' '.join(map(str, P[k].get('turn') or []))):
-            same.append(k)
-        elif len(why.split()) < 4:
-            thin.append(k)
-        else:
-            done.add(k)
-    if len(done) < RAISED or len({r[3].lower() for r in ra}) < len(ra):
-        out.append(f'raised is your weakest {RAISED} posts, written again or swapped (DAILY-EDITION.md, step 7): [["key", "the line it had before", "the turn it had before", "why that was only fine"], ...], '
-                   f'each reason its own. {len(done)} of {RAISED} count' + (f'; the line or the turn is still nearly the same, or the old one is not there: {", ".join(same)}' if same else '')
-                   + (f'; the reason says nothing: {", ".join(thin)}' if thin else '') + (f'; no post has this key (a swapped post stands under its new key): {", ".join(lost)}' if lost else ''))
-    took = [k for k in P if k in shelfkeys]
-    if len(took) > FROM_SHELF:
-        out.append(f'{len(took)} posts come from the reserve; {FROM_SHELF} at most, so it is still there on a morning that needs it: {", ".join(took)}')
-    return out
+    """the reserve is for a morning that needs it. Until 25 December the file also carried the writer's own claims about each post (read,
+    raised, cut): made-up ones passed, and writing them cost more than they gave"""
+    keys = {e['k'] for e in shelf() if e.get('d') == 'the reserve'}
+    took = [p.get('key') for p in posts_of(d)[:N_POSTS[1]] if p.get('key') in keys]
+    return [f'{len(took)} posts come from the reserve; {FROM_SHELF} at most, so it is still there on a morning that needs it: {", ".join(took)}'] if len(took) > FROM_SHELF else []
 
 
 def script_hash(d):
@@ -659,6 +633,11 @@ def day_faults(d, live=False):
     keys = [p.get('key') for p in P]
     if len(set(keys)) != len(keys):
         out.append('two posts share a key')
+    for i, a in enumerate(P):
+        for b in P[i + 1:]:
+            if same_idea(stems(a.get('idea')), stems(b.get('idea'))):
+                out.append(f'{a.get("key")} and {b.get("key")} are the same idea')
+    P = P[:N_POSTS[1]]   # what comes after is for the reserve, not for today
     n = {s: sum(p.get('sub') == s for p in P) for s in SUBS}
     if not live:
         for s in SUBS:
@@ -714,10 +693,6 @@ def day_faults(d, live=False):
                 out.append(f'{seen[r]} and {p.get("key")} both say “{r}”')
                 break
             seen[r] = p.get('key')
-    for i, a in enumerate(P):
-        for b in P[i + 1:]:
-            if same_idea(stems(a.get('idea')), stems(b.get('idea'))):
-                out.append(f'{a.get("key")} and {b.get("key")} are the same idea')
     ways = [str((p.get('scene') or {}).get('how')) for p in P if isinstance(p.get('scene'), dict) and p['scene'].get('how')]
     for w in set(ways) - {'still'}:
         if ways.count(w) > 3 and not live:
@@ -832,9 +807,10 @@ def faults(d, live=False, published=False):
     day = [x for x in day_faults(d, live) if not published or HARD.match(x)]
     pr = ctx['promise']
     if pr and pr[0] and pr[1] == str(date.fromisoformat(ds) - timedelta(days=1)) and not live and not any(p.get('kept') for p in posts_of(d)) \
+            and not (isinstance(d.get('dropped'), str) and len(d['dropped'].split()) > 3) \
             and not any(a.lower().startswith('promise') and len(b.split()) > 3 for a, b in _pairs(d.get('cut'), 2)):
         day.append(f'yesterday promised: “{pr[0].get("t")}”. One post keeps that promise ({pr[0].get("idea")}) and has kept: true. '
-                   'If it can’t pass the three tests of step 7, let it go: a row in cut that begins with “promise”, and why')
+                   'If its card can’t be filled (step 3), let it go and say why in `dropped`')
     return by, day
 
 
@@ -991,22 +967,16 @@ def brief(day=None):
     pr = ctx['promise']
     if pr and pr[0]:
         print(f'PROMISED on {pr[1]}: “{pr[0].get("t")}” One post today keeps it: {pr[0].get("idea")} (set kept: true).' + (f' The page it came from: {pr[0]["s"][0][1]}' if pr[0].get('s') else '')
-              + '\n  If it turned out untrue, tell that. If it can’t pass the three tests of step 7, let it go and say so in cut (“promise: ...”).\n')
-    lim = str(date.fromisoformat(ds) - timedelta(days=14))
-    print('RUNNING STORIES of the last 14 days (if one moved, a post may continue it: after = the key, new = what changed)')
+              + '\n  If it turned out untrue, tell that. If its card can’t be filled (step 3), let it go and say why in `dropped`.\n')
+    lim = str(date.fromisoformat(ds) - timedelta(days=10))
+    print('RUNNING STORIES of the last days (if one moved, a post may continue it: after = the key, new = what changed)')
     for e in ctx['past']:
-        if e.get('d', '')[:2] == '20' and e['d'] >= lim and (e.get('tp') in ('news', 'power', 'cricket', 'sport', 'ai')):
+        if e.get('d', '')[:2] == '20' and e['d'] >= max(lim, FMT3) and (e.get('tp') in ('news', 'power', 'cricket', 'sport', 'ai')):
             print(f'  {e["d"]}  {e["k"]}: {e["t"]}')
-    import second_reader as R
-    if R.conf().get('on') is True:
-        short = R.low(ds)
-        print(f'\nTHE SECOND READER is on: somebody who didn’t write the day reads every post cold before it goes live. About ten minutes after your push, data/second-read.json on main may '
-              f'ask for some posts again: do that at once. Hand in up to {HAND_IN} whole posts: '
-              'what the day doesn’t use waits for a morning that needs it.' + (f' It is short of {", ".join(short)}: an extra one that never ages is worth most there.' if short else ''))
-        for d in past_days3(ds)[-2:]:
-            r = (d.get('made') or {}).get('reader')
-            for k, why in (r.get('out') or []) if isinstance(r, dict) else []:
-                print(f'  not strong on {d["date"]}: {k}. {why}')
+    short = [k for k, v in unseen(ds).items() if v < 2 and k != 'news'][:4]
+    if short:
+        print(f'\nTHE RESERVE is short of {", ".join(short)}. If a full card of one of these is left over and it never ages, write it too and put it after the 20: '
+              'it waits there for a morning that needs it. One is plenty. None is fine.')
     wait = waiting_corners(ds)
     print(f'\nCORNERS of the world, longest waiting first. Take your world posts from the front: {", ".join(wait)}. Or bring a new one.')
     sh = [(e.get('d'), e.get('sh')) for e in ctx['past'] if e.get('sh')]
@@ -1019,7 +989,7 @@ def brief(day=None):
             held.setdefault(x['id'], []).append(f'“{((q["verse"].get("roman") or q["verse"]["lines"])[0])}”')
     print('\nPOETS, longest waiting first. One of the two, the shayari or the poem, goes to “his list”; the other to one who should be better known.')
     for k in ('shayari', 'poem'):
-        for tag, L in ((f'{k}, his list', his[k][:HIS_TURN]), (f'{k}, should be better known', less[k][:4])):
+        for tag, L in ((f'{k}, his list', his[k][:HIS_TURN]), (f'{k}, should be better known', less[k][:3])):
             print(f' {tag}:')
             for x in L:
                 print(f'  {x["n"]} ({x["years"]}), last {last.get(x["id"], "never")}. {x["idea"]}\n     '
@@ -1034,10 +1004,11 @@ def brief(day=None):
     pic = [f'{s.get("a")}+{s.get("b")}' for d in past_days3(ds) if d['date'] >= ctx['month'] for s in (p.get('scene') or {} for p in posts_of(d)) if s.get('a')]
     if pic:
         print('\nPICTURES of the last month, not again as the same pair: ' + ', '.join(pic))
-    print('\nTAKEN. These were told already. The checker sees only a repeat in nearly the same words, so hold each of your ideas against this list yourself.')
+    print('\nTAKEN lately, and by the reserve. Older ones are many: before you open a page for an idea, ask '
+          'python3 scripts/check_day.py --taken "onion farmer money order" "why mint feels cold" (as many at once as you like).')
     g = {}
     for e in ctx['past']:
-        if e.get('tp') in ('news', 'markets', 'world'):
+        if e.get('tp') in ('news', 'markets', 'world') or e.get('d', '')[:2] == '20' and e['d'] < FMT3 or e.get('d') == 'the library':
             continue
         g.setdefault({'poem': 'poems'}.get(e.get('tp'), e.get('tp') or 'more'), []).append(e.get('i') or e.get('t') or e.get('k'))
     for k in sorted(g):
@@ -1046,23 +1017,53 @@ def brief(day=None):
         print('\nBOOKS AND PEOPLE that had their post (a work once ever, a person once in 30 days):')
         print('  ' + '; '.join(sorted(f'{w} ({d})' for w, d in ctx['works'].items())))
         print('  people: ' + '; '.join(sorted(f'{a} ({d})' for a, d in ctx['authors'].items() if d > ctx['month'])))
-    tops = [(d['date'], p.get('top')) for d in past_days3(ds)[-3:] for p in posts_of(d)]
+    tops = [(d['date'], p.get('top')) for d in past_days3(ds)[-1:] for p in posts_of(d)]
     if tops:
-        print('\nTOPS of the last 3 days, so today sounds different:')
+        print('\nYESTERDAY’S TOPS, so today sounds different:')
         for x, t in tops:
             print(f'  {x} {t}')
     return 0
 
 
+def taken(ideas):
+    """was this told before? python3 scripts/check_day.py --taken "an idea" "another": the nearest ones, from every day, the reserve and the library"""
+    P = past(str(datetime.now(IST).date() + timedelta(days=1))) + shelf()
+    sets = [stems(e.get('i')) | stems(e.get('t')) | stems(e.get('l')) | stems(e.get('c')) for e in P]
+    for x in ideas:
+        w = {a: 1 / (1 + min(8, sum(a in s for s in sets))) for a in stems(x)}
+        near = sorted(((sum(v for a, v in w.items() if a in s) / (sum(w.values()) or 1), i) for i, s in enumerate(sets) if s & set(w)), reverse=True)[:2]
+        near = [P[i] for v, i in near if v >= .34]
+        print(f'{x}: ' + ('nothing like it' if not near else 'is it one of these? ' + ' | '.join(f'{e.get("i") or e.get("t")} ({e.get("d")})' for e in near)))
+    return 0
+
+
+def waiting(ds):
+    """the finished posts no day has used: the reserve and the bank, without the ones that were read again and found only fine"""
+    used = {e['k'] for e in past(ds)} | {e['k'] for e in shelf() if e['d'] == 'the gold posts'}
+    out = []
+    for f in (os.path.join(C.ROOT, 'lib', 'reserve.json'), os.path.join(C.DATA, 'bank.json')):
+        r = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {'posts': []}
+        out += [p for p in r['posts'] if p['key'] not in used and p['key'] not in (r.get('fine') or [])]
+    return out
+
+
+def unseen(ds):
+    n = {k: 0 for k in SUBS}
+    for p in waiting(ds):
+        n[p['sub']] += 1
+    return n
+
+
 def print_shelf(kind=None):
-    """the reserve posts no day has used yet, for a swap in step 7: python3 scripts/check_day.py --shelf poem"""
-    used = {e['k'] for e in past(str(datetime.now(IST).date() + timedelta(days=1)))} | {e['k'] for e in shelf() if e['d'] == 'the gold posts'}
-    P = json.load(open(os.path.join(C.ROOT, 'lib', 'reserve.json'), encoding='utf-8'))['posts']
-    b = os.path.join(C.DATA, 'bank.json')
-    b = json.load(open(b, encoding='utf-8')) if os.path.exists(b) else {'posts': [], 'judged': {}}
-    for p in P + b['posts']:
-        if b['judged'].get(p['key'], {}).get('v', 'strong') in ('strong', 'good') and p['key'] not in used and (not kind or kind in (p['sub'], p.get('corner'))):
-            print(f'{p["sub"]}{" / " + p["corner"] if p.get("corner") else ""}  {p["key"]}\n   {p["top"]}\n   => {p["line"]}')
+    """finished posts no day has used yet, whole, to put in place of a weak one (DAILY-EDITION.md, step 6): python3 scripts/check_day.py --shelf poem"""
+    P = [p for p in waiting(str(datetime.now(IST).date() + timedelta(days=1))) if not kind or kind in (p['sub'], p.get('corner'))]
+    for p in P if kind else []:
+        print(json.dumps(p, ensure_ascii=False))
+    if not kind:
+        for p in P:
+            print(f'{p["sub"]}{" / " + p["corner"] if p.get("corner") else ""}  {p["key"]}: {p["top"]}')
+    if not P:
+        print('nothing of that kind is waiting')
     return 0
 
 

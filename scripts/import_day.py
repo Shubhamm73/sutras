@@ -13,7 +13,7 @@ It refuses, and changes nothing, when:
 newest published day. Its old entries leave data/index.json and data/history-YYYY-MM.json. A past day is still never replaced.
 The recording costs the owner money, so a changed day never makes it again: it stays, without the parts whose words changed
 (scripts/make_briefing.py: a day is recorded once). A post that leaves the day this way is kept in data/history-told.json.
---finish: the same for a day that is live but was never recorded, because its second read was not whole or a fault of style was left.
+--finish: the same for a day that is live but was never recorded, because a fault of style was left.
 The new file must be whole. --way DATE [pushed] [redo] says which of these a run does (import-day.yml); it never says finish for a day
 that was paid for.
 --correct (AGENTS.md "If something breaks": a published day with a wrong fact): replaces any published day,
@@ -25,7 +25,7 @@ python3 scripts/check_day.py --all: every later day must still pass.
 person's own ask. The posts, the recording, the index and the history stay as they are.
 A format 3 day (docs/FORMAT.md): a post that fails the checker, or whose source page is gone or doesn't hold its proof
 (--live opens them), is left out with a warning and the rest is put in order again and published, as long as day3.MIN_LIVE
-posts are left. A slip in the day's plain fields is put right, and a fault of style goes live and is written into `bar`. `made` records the rules version, the checks, what was left out, whether the writer's second read was whole (`bar`:
+posts are left. A slip in the day's plain fields is put right, and a fault of style goes live and is written into `bar`. `made` records the rules version, the checks, what was left out, what holds the recording back (`bar`:
 "passed", or what is missing) and the mark of the words to be spoken (`text`). A weak `bar` never holds back a day, only its recording.
 On success it writes data/day-DATE.json and data/latest.json (byte-identical), appends the day to
 data/index.json and every non-world card to data/history-YYYY-MM.json, and prints "IMPORTED DATE".
@@ -96,6 +96,24 @@ def kind_of(x):
 SPARES = []
 
 
+def ageless(p):
+    t = ' '.join(map(str, [p.get('top'), *(p.get('turn') or []), p.get('line')]))
+    return p.get('sub') not in ('news', 'sport', 'ai') and p.get('mood') != 'grim' and not any(p.get(k) for k in ('after', 'kept', 'ph')) \
+        and not re.search(r'\b(yesterday|today’s|(this|last|next) (week|month|year|winter|summer)|this morning|on (mon|tues|wednes|thurs|fri|satur|sun)day)\b', t, re.I)
+
+
+def bank():
+    """what the writer made over and above the day waits here, free, for a day that needs it (check_day.py --shelf)"""
+    f = os.path.join(DATA, 'bank.json')
+    b = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {'posts': []}
+    new = [p for p in SPARES if p['key'] not in {q['key'] for q in b['posts']}]
+    if new:
+        write(f, json.dumps({'posts': b['posts'] + new}, ensure_ascii=False, indent=1))
+        print('Waiting in the reserve now: ' + ', '.join(p['key'] for p in new))
+
+
+
+
 def clean3(d, live):
     """(the day without the posts that fail, the lines to report)"""
     import day3
@@ -111,7 +129,7 @@ def clean3(d, live):
             print(f'::warning title=Left out: {left_out[-1][0]}::{k[0]}')
         else:
             posts.append(p)
-    bar = day3.bar_faults({**d, 'posts': posts + broken})   # the second read is judged as it was handed in
+    bar = day3.bar_faults({**d, 'posts': posts + broken})   # judged as it was handed in
     # the plain parts are put right here: a slip in them says nothing about the posts
     for k in sorted(set(d) - day3.DAY_FIELDS):
         print(f'::warning::the day field {k} is not one the app knows; it was left out')
@@ -176,15 +194,15 @@ def clean3(d, live):
             print(f'::warning title=Left out: {p["key"]}::the same idea or key as {twin["key"]}')
         elif p['key'] not in by:
             keep.append(p)
-    if len(keep) > day3.N_POSTS[1]:
+    if len(keep) > day3.N_POSTS[1] and day3.order_faults(keep[:day3.N_POSTS[1]]):
         keep = day3.arrange(keep)   # the fifteen for a new reader come first, so what goes is a spare
     for p in keep[day3.N_POSTS[1]:]:
         print(f'Spare: {p["key"]}')
-    SPARES[:] = keep[day3.N_POSTS[1]:]   # whole and passed, for scripts/second_reader.py
+    SPARES[:] = [p for p in keep[day3.N_POSTS[1]:] if ageless(p)]   # whole and passed: they wait in data/bank.json
     keep = keep[:day3.N_POSTS[1]]
     if len(keep) < day3.MIN_LIVE:
         fail(f'only {len(keep)} posts pass, and a day needs {day3.MIN_LIVE}; nothing was written, and readers keep the day before')
-    d = {k: v for k, v in d.items() if k not in ('cut', 'made', 'read', 'raised')}
+    d = {k: v for k, v in d.items() if k not in ('cut', 'made', 'read', 'raised', 'dropped')}
     d['posts'] = keep
     if day3.order_faults(keep):   # the order is the easiest thing to put right, so it never costs a morning
         d['posts'] = day3.arrange(keep)
@@ -357,7 +375,7 @@ def told(old, d, ds):
 
 def way(ds, pushed, redo):
     """what a run does with a day: 'new', 'done' (it is live and stays), 'redo' (the owner's word), or 'finish': the day is live, but its
-    second read wasn't whole, so it was never recorded, and the writer sends it again, whole. A day that was paid for is never 'finish'"""
+    file had a fault, so it was never recorded, and the writer sends it again, whole. A day that was paid for is never 'finish'"""
     import make_briefing as M
     if not os.path.exists(os.path.join(DATA, f'day-{ds}.json')):
         return 'new'
@@ -442,13 +460,11 @@ def main(argv):
     if fmt3:
         d = clean3(d, '--live' in argv)
         if finish and (d['made']['bar'] != 'passed' or len(d['posts']) < len(old['posts'])):
-            fail('this day is live, and the new file is no better: its second read is still not whole, or it has fewer posts. The live day stays as it is')
+            fail('this day is live, and the new file is no better: a fault is still there, or it has fewer posts. The live day stays as it is')
         if correct:   # a published day keeps the rules it was made under
             d['made']['rules'] = (old.get('made') or {}).get('rules') or d['made']['rules']
-            if (old.get('made') or {}).get('bar') == 'passed':   # one corrected fact doesn't undo the writer's second read
+            if (old.get('made') or {}).get('bar') == 'passed':   # one corrected fact doesn't undo that
                 d['made']['bar'] = 'passed'
-        if '--spares' in argv:
-            write(argv[argv.index('--spares') + 1], json.dumps(SPARES, ensure_ascii=False))
     else:
         text = compact(d)
         D = check_day.check(out, text)
@@ -458,6 +474,8 @@ def main(argv):
     if redo and fmt3:
         told(old, d, ds)
     put(d, ds, redo or correct)
+    if fmt3 and not correct:
+        bank()
     print(f'{"REDONE" if redo else "CORRECTED" if correct else "IMPORTED"} {ds}')
     return 0
 

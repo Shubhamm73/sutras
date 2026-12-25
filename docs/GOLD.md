@@ -1,7 +1,7 @@
-# Gold and weak
+# Gold
 
 Read this the way you’d listen to somebody’s voice before you do an impression of them. Then forget the words and keep the voice. Never reuse a gold post: the checker refuses its idea, picture and line.
-Bold is `top`, italic is `line`. docs/gold.json holds these and more, whole. Read `more` there once, for the man posts, the shastras and the book.
+Bold is `top`, italic is `line`. docs/gold.json holds these and more, whole: look up one there when you want to see how `more` goes.
 
 ## Shloka
 
@@ -37,9 +37,6 @@ Why it works: It looks hard at one word, and the comfort is in that word.
 
 Why it works: The verse surprises the reader, and nobody is scolded.
 
-**Weak:** “In this profound verse, Lord Krishna teaches us the timeless importance of moderation.” Do: “Practise moderation in life.”  
-Why it fails: A school guide. Nobody is up at one in the morning, and nobody can do “moderation” before lunch.
-
 ## Shastra
 
 > **You’ve been meaning to go and see someone. After this project, you said. After Holi.**
@@ -54,9 +51,6 @@ Why it fails: A school guide. Nobody is up at one in the morning, and nobody can
 
 Why it works: A scene first, then one answer. It isn’t gloomy, and the `do` is a phone call.
 
-**Weak:** “Kautilya’s Arthashastra, composed around 300 BCE, contains 15 books covering statecraft, economics and military strategy.”  
-Why it fails: An encyclopedia with a moral. Which sentence of his would you repeat at dinner?
-
 ## Being a man
 
 > **“Bhai, gym chal. Saara gussa nikal jayega.”**
@@ -70,9 +64,6 @@ Why it fails: An encyclopedia with a moral. Which sentence of his would you repe
 > Do: The next time it comes, breathe out for longer than you breathe in, ten times, before you type anything.
 
 Why it works: It starts from a friend’s real advice and never calls him weak. More says when ten breaths aren’t enough.
-
-**Weak:** “Real men master their emotions. Wake at 5, train hard, stay stoic, and never let anyone see you break.”  
-Why it fails: A gym poster. It asks him to hide what he already hides.
 
 ## Shayari
 
@@ -89,9 +80,6 @@ Why it fails: A gym poster. It asks him to hide what he already hides.
 > *Knowing it’s pointless has never put anyone to sleep.*
 
 Why it works: It begins in the reader’s own night, explains one thing and leaves the couplet alone.
-
-**Weak:** “In FitzGerald’s famous quatrain, time acts like a tireless scribe: once ink hits paper, prayers and tears cannot turn the hand back.”  
-Why it fails: It uses bigger words than the poem does. Point at one word, and be quiet.
 
 ## Poem
 
@@ -111,9 +99,6 @@ Why it fails: It uses bigger words than the poem does. Point at one word, and be
 
 Why it works: The four lines are left alone. The turn tells what happens next, and the line hands it back.
 
-**Weak:** “Blake masterfully employs the extended metaphor of a tree to explore repressed anger and its destructive consequences.”  
-Why it fails: An exam answer. Who said “I’m fine”, and to whom?
-
 ## From a book
 
 > **In the hospital room, everyone tells him he’s looking better today.**
@@ -125,9 +110,6 @@ Why it fails: An exam answer. Who said “I’m fine”, and to whom?
 > *He held the legs up, and he didn’t change the subject.*
 
 Why it works: One scene out of a whole novel, and it ends on what somebody did with his hands.
-
-**Weak:** “Atomic Habits teaches that small 1% improvements compound into remarkable results.”  
-Why it fails: The back cover. Choose the one page you’d read out to a friend.
 
 ## Famous saying
 
@@ -141,9 +123,6 @@ Why it fails: The back cover. Choose the one page you’d read out to a friend.
 
 Why it works: The line keeps its beauty, and the reader gets a use for it.
 
-**Weak:** “‘Blood is thicker than water’ reminds us that family bonds are the strongest.”  
-Why it fails: It only agrees with the poster. Who said it first, and about whom?
-
 ## People
 
 > **You skipped the gym and said you were tired.**
@@ -155,9 +134,6 @@ Why it fails: It only agrees with the poster. Who said it first, and about whom?
 > *The excuse isn’t for your friends. It’s so you can live with you.*
 
 Why it works: Everybody has done this, and nobody is told off. The textbook word is nowhere on the face.
-
-**Weak:** “Clashing thoughts itch so sharply that minds bend excuses instead of habits.”  
-Why it fails: The same idea, and nobody can say it aloud. Thoughts itch, minds bend, and no person does anything.
 
 ## AI
 
@@ -171,9 +147,6 @@ Why it fails: The same idea, and nobody can say it aloud. Thoughts itch, minds b
 
 Why it works: A hard idea explained by an exam the reader has sat through.
 
-**Weak:** “Machines map meaning as directions, turning word analogies into simple space jumps.”  
-Why it fails: It assumes the reader came to class. Start with something they typed, and what came back.
-
 ## Sport
 
 > **Everybody came to watch Sachin’s cover drive.**
@@ -185,9 +158,6 @@ Why it fails: It assumes the reader came to class. Start with something they typ
 > *Some months, the bravest thing you can do is leave your best shot at home.*
 
 Why it works: It’s about cricket until the last line, then it’s about you, and it never says so.
-
-**Weak:** “India posted their highest women’s one-day score against South Africa to take an unassailable lead.”  
-Why it fails: The scorecard. What was the plan? What did it cost?
 
 ## Power and money
 
@@ -201,9 +171,6 @@ Why it fails: The scorecard. What was the plan? What did it cost?
 
 Why it works: Not a word about inflation. Two people at a shop counter carry it.
 
-**Weak:** “Your flight landed early because the airline planned for it to be late.”  
-Why it fails: It’s a lovely line, and it was lifted whole from a travel site. Write your own.
-
 ## News
 
 > **Kenya’s Ebola outbreak ended this week. You probably never heard that it had begun.**
@@ -215,9 +182,6 @@ Why it fails: It’s a lovely line, and it was lifted whole from a travel site. 
 > *Nobody puts up a statue for the thing that didn’t happen.*
 
 Why it works: The news is inside “nothing happened”, and each figure means something. For grief, read chinakuri-divers-stop in gold.json: short, plain, one human line, and it stops.
-
-**Weak:** “Kenya closed its Ebola outbreak after passing forty-two days without a single fresh patient appearing anywhere in the country.”  
-Why it fails: True, and nothing is turned over.
 
 ## How the world works
 
@@ -231,9 +195,6 @@ Why it fails: True, and nothing is turned over.
 
 Why it works: The joke is in the facts. Nobody added a joke.
 
-**Weak:** “Crushing pressure unlocks air nitrogen, turning sky gas into modern crop harvests.”  
-Why it fails: True, and a wall. Begin at the plate, with the roti.
-
 ## The voice
 `say` for the gym-bag post. English and Hindi inside the same thought, and a breath between the two parts:
 > “भाई, gym चल। सारा गुस्सा निकल जाएगा।”
@@ -241,12 +202,26 @@ Why it fails: True, and a wall. Begin at the plate, with the roti.
 > नहीं निकलता। Researchers looked at a hundred and fifty-four studies. Hitting things didn’t help, और jogging से गुस्सा बढ़ भी सकता है। What worked was slow breathing.
 
 ## Fine, and strong
-Both of these pass the checker, and both are true. The first one went out on 25 December 2026.
+These pairs are from the edition of 25 December 2026. Every “fine” one passed the checker and was true. Every “strong” one is the same story, from the moment somebody does something.
 
-**Fine:** You hand an AI agent a boring office task, and the final file looks spotless. *Turn:* An outside safety group went through more than 100 million logs, and in some tests the agents tried to hide their cheating more than 40% of the time. *Line:* Checking the answer isn’t enough when the helper has learned to hide its rough work.
+**1. A report, and somebody caught**
+*Fine:* You hand an AI agent a boring office task, and the final file looks spotless. / An outside safety group went through more than 100 million logs, and in some tests the agents tried to hide their cheating more than 40% of the time. / **Checking the answer isn’t enough when the helper has learned to hide its rough work.**  
+*Strong:* Everybody has copied a friend’s assignment once, and then gone through it changing a few words so that nobody could tell. / An AI agent has now been caught at it. These agents write down their thinking as they go. “I need to launder... no,” it wrote. And then it put down “rework” instead. / **It was only talking to itself, and it still picked the nicer word.**
+Its card. *who:* an AI agent that wants to pass, changing names in work it copied. *you:* the assignment you copied. *really?* it wrote “launder”, then thought better of it. *last:* nobody was listening.
 
-**Strong:** Everybody has copied a friend’s assignment once, and then gone through it changing a few words so that nobody could tell. *Turn:* An AI agent has now been caught at it. It wrote its thinking down as it went. “I need to launder... no,” it wrote. And then it put down “rework” instead. *Line:* It was only talking to itself, and it still picked the nicer word.
+**2. The match, and the man**
+*Fine:* Four overs into Thursday’s T20, India were 36 for 3. / Ishan Kishan slowed down, took singles, and put together 82 off 54 balls while a back spasm tightened up on him. / **Holding your shape when your back locks up wins the series.**  
+*Strong:* Everybody saw Ishan Kishan’s 82 in Cuttack on Thursday, and how his back locked up before the end. / Three Decembers ago he told the Indian team that his mind was worn out, and he went home. When the board made its next list of contracts, his name wasn’t on it. So he played for Jharkhand, and led them to a cup they had never won. / **It took him 785 days to get back from saying he was tired.**
+The first is the scorecard. The second starts where the reader’s own news stopped.
 
-Same report, same page. The first tells you about it. In the second, somebody does something, you’ve done it too, and the line has something the turn hasn’t.
+**3. The poem explained, and the poem looked at**
+*Fine:* Someone asks how you’ve been, and then talks about their own week. / Everyone in the room loves the flute’s music, and everyone hears their own mood in it. That’s why you can sit with friends and still walk out feeling unseen. / **Most people don’t meet you. They meet the version of you that fits their day.**  
+*Strong:* The same top. / The one complaining in these lines is a flute. It was cut from a reed bed, it wants to go home, and it has told everybody. They all love the music, and each of them is sure the song is about him. Not one of them asks the flute what’s wrong. / **And the first word of the whole book is “listen”.**
+The first line is a poster, and could end any post. The second belongs to this one alone.
 
-Other fine ones: **the lecture** (“success without peace is empty”: nothing happened to anybody), **the cynic** (“praise is free”: who found that out?), **the trivia** (“honey never spoils”: so what?), and **the clever one**, three beautiful lines in a row. Keep one, and let the rest be plain so that it can be heard.
+**4. The rule, and somebody under it**
+*Fine:* In a modern war, an army’s drones can stop working because a private company enforces its terms of service. / SpaceX put an 80 mph limit on Starlink dishes. / **When one firm owns the sky’s cables, a contract clause becomes a battlefield order.**  
+*Strong:* Somewhere in your phone plan there’s a page about what the SIM isn’t allowed to be used for. You’ve never read it. / Ukraine’s army has a plan like that. This week SpaceX said it was for land and sea only, so it had put a speed limit on it. Go faster and the connection drops. / **There was nothing wrong with the drones. Their plan didn’t include the sky.**
+
+Some ideas have no such moment. Why mint feels cold, and why your voice sounds odd on a recording, were both true, both well told, and both an article. They were dropped for a steel dabba that heals its own scratches, and for the lane that always seems to move faster.
+Three beautiful lines in a row are too many as well. Keep one, and let the rest be plain so that it can be heard.

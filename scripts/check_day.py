@@ -4984,6 +4984,9 @@ def main(argv):
     if argv[0] == '--brief':
         import day3
         return day3.brief(argv[1] if len(argv) > 1 else None)
+    if argv[0] == '--taken':
+        import day3
+        return day3.taken(argv[1:])
     if argv[0] == '--shelf':
         import day3
         return day3.print_shelf(argv[1] if len(argv) > 1 else None)

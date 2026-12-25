@@ -5,12 +5,10 @@ One JSON file: UTF-8, plain text only, curly quotes “ ” ’, no HTML, no * o
 ## The day
 ```json
 {"fmt": 3, "date": "2026-12-25", "updated": "2026-12-25T07:20:00+05:30",
- "posts": [20 posts in reading order],
+ "posts": [20 posts in reading order, and any extra ones for the reserve after them],
  "tomorrow": {"t": "Tomorrow: why nobody in your family will take the last samosa.", "idea": "the last piece on the plate", "s": [["Publisher", "https://the page you opened"]]},
  "hello": "spoken first line", "bye": "spoken last line",
- "read": [["key", "what a well-read friend wouldn't have known", "what the line adds to the turn"], one for each post],
- "raised": [["key", "the line it had before", "the turn it had before", "why that was only fine"], at least five],
- "cut": [["what the post was", "why it was weaker"], at least three; "promise: ..." for one you let go],
+ "dropped": "why yesterday's promise was let go; leave it out when you keep it",
  "mkt": {"rows": [{"l": "Sensex", "v": "82,179.20", "ch": "−0.95%", "d": "2026-12-24", "s": [two page addresses]}, ...]}}
 ```
 `mkt` is the table on Explore, in this order: Sensex, Nifty 50, USD/INR (₹, the closing rate), Gold (COMEX, front month, $ an ounce) and Brent ($ a barrel). A row is the last close (`v`), its change from the one before (`ch`), the day it closed (`d`: the last day that market was open, not a holiday) and in `s` two pages from different sites showing that figure. Never a price from an open market. Leave out only a row you can’t confirm: the app keeps its last good close, with its date.

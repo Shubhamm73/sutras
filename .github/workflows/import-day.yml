@@ -3,14 +3,11 @@
 #    publishes that day at once after the checker (scripts/check_day.py) and its sources are opened. From no other branch:
 #    a work branch or a rehearsal never publishes. A post that fails is left out and the rest goes live, as long as 14 are
 #    left (scripts/import_day.py, day3.MIN_LIVE).
-#    Then the second reader (scripts/second_reader.py; nothing at all while lib/reader.json says "on": false): somebody who didn't write
-#    the day reads it cold. What isn't strong goes back to the writer once (data/second-read.json on main), and this run waits a little for
-#    the file to be pushed again. What is still not good is swapped. Only two steps hold the key; whatever fails there, the day goes live.
 # 2. The Drive inbox (DAILY-EDITION way 3e, used by the Gemini app's daily task): the schedule fetches the day from
 #    the shared Drive folder "Daily reels inbox", from 7:05 AM IST with retries until 9:49 AM, then the checker
 #    and the source check.
 # A push that was refused leaves its file in inbox/ on main; the scheduled runs try that file again before they look in Drive.
-# A day that is live but was never recorded (its second read was not whole) may be pushed once more, whole: "finish".
+# A day that is live but was never recorded (something in the file was missing) may be pushed once more, whole: "finish".
 # A planned redo of today (DAILY-EDITION "Redo of today"): push the inbox file with [redo] in the commit message.
 # It replaces today only, never a past day. Neither ever pays for a second recording (briefing.yml).
 # A rehearsal never comes here: rehearsal/daily-reels-*.json runs "Rehearse a day", which publishes nothing.
@@ -52,9 +49,6 @@ concurrency:
   group: import-day
   cancel-in-progress: false
 
-env:
-  SUTRAS_READS: /tmp/main/data/reads.json
-
 jobs:
   import:
     # The daily routine is live from 16 Dec 2026 (set up 15 Dec), so scheduled runs import every morning.
@@ -62,7 +56,7 @@ jobs:
     # A push of the inbox file always runs: someone chose to publish that day.
     if: github.event_name != 'schedule' || vars.DAILY_FEED_PAUSED != 'yes'
     runs-on: ubuntu-latest
-    timeout-minutes: 75   # the second reader may wait for the writer once, 35 minutes at most
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -139,122 +133,10 @@ jobs:
         id: imp
         run: |
           python3 -c "import json;print('fmt=%s'%json.load(open('/tmp/incoming.json')).get('fmt'))" >> "$GITHUB_OUTPUT"
-          if ! python3 scripts/import_day.py /tmp/incoming.json --live --spares /tmp/spares.json ${{ steps.day.outputs.how }}; then
+          if ! python3 scripts/import_day.py /tmp/incoming.json --live ${{ steps.day.outputs.how }}; then
             [ "${{ steps.day.outputs.last }}" = yes ] && exit 1
             git checkout -q -- data; echo "::warning::Refused (above). A later run tries again."; echo "ok=no" >> "$GITHUB_OUTPUT"
           fi
-
-      - name: May the second reader read it?
-        id: may
-        if: steps.go.outputs.go == 'yes' && steps.imp.outputs.ok != 'no' && steps.imp.outputs.fmt == '3'
-        continue-on-error: true
-        run: |
-          git config --global user.name "daily-reels-bot"
-          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch -q origin main && git worktree add -q --detach /tmp/main FETCH_HEAD   # the list of paid reads lives on main
-          python3 scripts/second_reader.py --may --out /tmp/verdicts.json
-
-      - name: Write the read down, on main, first
-        id: claim
-        if: steps.may.outputs.go == 'yes'
-        continue-on-error: true
-        run: |
-          for i in 1 2 3; do
-            git -C /tmp/main fetch -q origin main && git -C /tmp/main reset -q --hard FETCH_HEAD
-            python3 scripts/second_reader.py --claim || exit 1
-            git -C /tmp/main add data/reads.json && git -C /tmp/main commit -q -m "Second reader: one paid run written down"
-            git -C /tmp/main push -q origin HEAD:main && exit 0
-            sleep 5
-          done
-          exit 1
-
-      - name: Read the day cold
-        id: cold
-        if: steps.claim.outcome == 'success'
-        continue-on-error: true
-        timeout-minutes: 14
-        env:
-          D: ${{ steps.day.outputs.date }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python3 scripts/second_reader.py "data/day-$D.json" /tmp/spares.json --out /tmp/verdicts.json
-
-      - name: Ask the writer once, and wait a little
-        id: ask
-        if: steps.cold.outcome == 'success' && github.event_name == 'push'
-        continue-on-error: true
-        timeout-minutes: 40
-        env:
-          D: ${{ steps.day.outputs.date }}
-        run: |
-          python3 scripts/second_reader.py --ask "$D" /tmp/verdicts.json /tmp/note.json
-          [ -f /tmp/note.json ] || exit 0
-          for i in 1 2 3; do
-            git -C /tmp/main fetch -q origin main && git -C /tmp/main reset -q --hard FETCH_HEAD
-            cp /tmp/note.json /tmp/main/data/second-read.json
-            git -C /tmp/main add data/second-read.json && git -C /tmp/main commit -q -m "Second read of $D: posts to write again"
-            git -C /tmp/main push -q origin HEAD:main && break
-            [ "$i" = 3 ] && exit 0
-            sleep 5
-          done
-          UNTIL=$(python3 -c "import json,datetime as t;print(int(t.datetime.fromisoformat(json.load(open('/tmp/note.json'))['until']).timestamp()))")
-          while [ "$(date +%s)" -lt "$UNTIL" ]; do
-            sleep 20
-            for B in main "$GITHUB_REF_NAME"; do
-              git fetch -q origin "$B" 2>/dev/null || continue
-              if git show "FETCH_HEAD:inbox/daily-reels-$D.json" > /tmp/again.json 2>/dev/null && ! cmp -s /tmp/again.json /tmp/incoming.json; then
-                echo "The writer sent the day again."; echo "new=yes" >> "$GITHUB_OUTPUT"; exit 0
-              fi
-            done
-          done
-          echo "Nothing came back in time."
-
-      - name: The day as the writer sent it again
-        id: imp2
-        if: steps.ask.outputs.new == 'yes'
-        continue-on-error: true
-        run: |
-          cp -r data /tmp/data-first
-          git checkout -q -- data && git clean -fdq data
-          if python3 scripts/import_day.py /tmp/again.json --live --spares /tmp/spares2.json ${{ steps.day.outputs.how }}; then
-            mv /tmp/spares2.json /tmp/spares.json; echo "ok=yes" >> "$GITHUB_OUTPUT"
-          else
-            echo "::warning::The second file did not pass, so the first one goes on."
-            git checkout -q -- data && git clean -fdq data && cp -r /tmp/data-first/. data/
-          fi
-
-      - name: Read only what changed
-        if: steps.imp2.outputs.ok == 'yes'
-        continue-on-error: true
-        timeout-minutes: 14
-        env:
-          D: ${{ steps.day.outputs.date }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: |
-          cp /tmp/verdicts.json /tmp/known.json
-          python3 scripts/second_reader.py "data/day-$D.json" /tmp/spares.json --out /tmp/verdicts.json --known /tmp/known.json
-
-      - name: Only good posts go on
-        if: steps.may.outputs.on == 'yes'
-        env:
-          D: ${{ steps.day.outputs.date }}
-        run: |
-          cp -r data /tmp/data-read
-          back() { git checkout -q -- data; git clean -fdq data; cp -r /tmp/data-read/. data/; }
-          python3 scripts/second_reader.py --apply "$D" /tmp/verdicts.json /tmp/spares.json && python3 scripts/check_day.py "data/day-$D.json" \
-            || { echo "::warning::The swap did not come out whole, so the day goes on as the checker left it."; back
-                 echo '{"why": "the swap did not come out whole"}' > /tmp/none.json; python3 scripts/second_reader.py --apply "$D" /tmp/none.json || back; }
-
-      - name: Write down what the read used
-        if: always() && steps.claim.outcome == 'success'
-        continue-on-error: true
-        run: |
-          for i in 1 2 3; do
-            git -C /tmp/main fetch -q origin main && git -C /tmp/main reset -q --hard FETCH_HEAD
-            python3 scripts/second_reader.py --paid /tmp/verdicts.json
-            git -C /tmp/main add data/reads.json && git -C /tmp/main commit -q -m "Second reader: what the run used" || exit 0
-            git -C /tmp/main push -q origin HEAD:main && exit 0
-            sleep 5
-          done
 
       - name: Draw the picture a shared link shows
         # DATA-SPEC 3.22: data/og.png carries the day's idea for WhatsApp and other link previews. No AI, no key.
