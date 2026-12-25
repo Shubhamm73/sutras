@@ -11661,5 +11661,385 @@
 "chunk": "030-r1-move",
 "fail": []
 }
+},
+"s0541": {
+"s0541.1": {
+"heard": "On your back, arms by your sides,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.8,
+"speech_sec": 3.32,
+"wpm": 127,
+"wpm_no_pauses": 142,
+"pauses": [
+0.36
+],
+"pitch": 190,
+"peak_db": -1.2999999523162842,
+"clicks": 0,
+"cut_off": false,
+"chunk": "031-r1-move",
+"fail": []
+}
+},
+"s0542": {
+"s0542.1": {
+"heard": "in through your nose and let your belly rise",
+"match": 1.0,
+"misses": 0,
+"sec": 4.32,
+"speech_sec": 4.0,
+"wpm": 135,
+"wpm_no_pauses": 135,
+"pauses": [],
+"pitch": 198,
+"peak_db": -5.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "031-r1-move",
+"fail": []
+}
+},
+"s0543": {
+"s0543.1": {
+"heard": "and out, long and slow.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.06,
+"speech_sec": 3.16,
+"wpm": 95,
+"wpm_no_pauses": 95,
+"pauses": [],
+"pitch": 174,
+"peak_db": -5.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "031-r1-move",
+"fail": []
+}
+},
+"s0544": {
+"s0544.1": {
+"heard": "Let them go heavy.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.32,
+"speech_sec": 1.42,
+"wpm": 169,
+"wpm_no_pauses": 169,
+"pauses": [],
+"pitch": 218,
+"peak_db": -7.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "031-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0545": {
+"s0545.1": {
+"heard": "Now your calves and your knees,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.77,
+"speech_sec": 2.54,
+"wpm": 142,
+"wpm_no_pauses": 142,
+"pauses": [],
+"pitch": 184,
+"peak_db": -5.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "031-r1-move",
+"fail": []
+}
+},
+"s0546": {
+"s0546.1": {
+"heard": "your thighs,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.55,
+"speech_sec": 1.08,
+"wpm": 111,
+"wpm_no_pauses": 111,
+"pauses": [],
+"pitch": 175,
+"peak_db": -6.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "031-r1-move",
+"fail": []
+}
+},
+"s0547": {
+"s0547.1": {
+"heard": "heavier with every breath out.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.6,
+"speech_sec": 3.24,
+"wpm": 93,
+"wpm_no_pauses": 102,
+"pauses": [
+0.3
+],
+"pitch": 198,
+"peak_db": -7.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "031-r1-move",
+"fail": []
+}
+},
+"s0548": {
+"s0548.1": {
+"heard": "Now your hips and your lower back,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.97,
+"speech_sec": 2.46,
+"wpm": 171,
+"wpm_no_pauses": 171,
+"pauses": [],
+"pitch": 190,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "031-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0549": {
+"s0549.1": {
+"heard": "let your belly go soft.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.93,
+"speech_sec": 1.76,
+"wpm": 170,
+"wpm_no_pauses": 170,
+"pauses": [],
+"pitch": 198,
+"peak_db": -5.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "031-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0550": {
+"s0550.1": {
+"heard": "Feel your back grow wide and heavy,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.33,
+"speech_sec": 2.48,
+"wpm": 169,
+"wpm_no_pauses": 169,
+"pauses": [],
+"pitch": 176,
+"peak_db": -3.299999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "031-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0551": {
+"s0551.1": {
+"heard": "nothing to hold.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.6,
+"speech_sec": 1.26,
+"wpm": 143,
+"wpm_no_pauses": 143,
+"pauses": [],
+"pitch": 198,
+"peak_db": -6.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "031-r1-move",
+"fail": []
+}
+},
+"s0552": {
+"s0552.1": {
+"heard": "Let your shoulders drop away from your ears,",
+"match": 1.0,
+"misses": 0,
+"sec": 4.01,
+"speech_sec": 3.82,
+"wpm": 126,
+"wpm_no_pauses": 136,
+"pauses": [
+0.3
+],
+"pitch": 196,
+"peak_db": -5.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "031-r1-move",
+"fail": []
+}
+},
+"s0553": {
+"s0553.1": {
+"heard": "soften your neck,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.6,
+"speech_sec": 1.74,
+"wpm": 103,
+"wpm_no_pauses": 103,
+"pauses": [],
+"pitch": 192,
+"peak_db": -9.100000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "031-r1-move",
+"fail": []
+}
+},
+"s0554": {
+"s0554.1": {
+"heard": "unclench your jaw,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.02,
+"speech_sec": 1.48,
+"wpm": 122,
+"wpm_no_pauses": 122,
+"pauses": [],
+"pitch": 203,
+"peak_db": -3.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "031-r1-move",
+"fail": []
+}
+},
+"s0555": {
+"s0555.1": {
+"heard": "rest your eyes,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.35,
+"speech_sec": 1.24,
+"wpm": 145,
+"wpm_no_pauses": 145,
+"pauses": [],
+"pitch": 183,
+"peak_db": -4.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "031-r1-move",
+"fail": []
+}
+},
+"s0556": {
+"s0556.1": {
+"heard": "long sighs.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.48,
+"speech_sec": 1.58,
+"wpm": 76,
+"wpm_no_pauses": 76,
+"pauses": [],
+"pitch": 180,
+"peak_db": -5.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "031-r1-move",
+"fail": []
+}
+},
+"s0557": {
+"s0557.1": {
+"heard": "One full breath in, a small top up, then a long breath out",
+"match": 1.0,
+"misses": 0,
+"sec": 6.86,
+"speech_sec": 6.5,
+"wpm": 120,
+"wpm_no_pauses": 132,
+"pauses": [
+0.58
+],
+"pitch": 197,
+"peak_db": -4.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "031-r1-move",
+"fail": []
+}
+},
+"s0558": {
+"s0558.1": {
+"heard": "and let it all go.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.46,
+"speech_sec": 1.3,
+"wpm": 231,
+"wpm_no_pauses": 231,
+"pauses": [],
+"pitch": 185,
+"peak_db": -4.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "031-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0559": {
+"s0559.1": {
+"heard": "Now stay still and just breathe,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.91,
+"speech_sec": 3.26,
+"wpm": 110,
+"wpm_no_pauses": 142,
+"pauses": [
+0.72
+],
+"pitch": 195,
+"peak_db": -7.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "031-r1-move",
+"fail": []
+}
+},
+"s0560": {
+"s0560.1": {
+"heard": "box breathing.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.15,
+"speech_sec": 0.88,
+"wpm": 136,
+"wpm_no_pauses": 136,
+"pauses": [],
+"pitch": 194,
+"peak_db": -11.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "031-r1-move",
+"fail": []
+}
 }
 }
