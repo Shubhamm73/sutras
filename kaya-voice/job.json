@@ -33,24 +33,28 @@
  "max_takes": 3,
  "wpm_band": {
   "calm": [
-   75,
-   150
+   70,
+   175
   ],
   "move": [
    75,
-   165
+   185
   ],
   "reminder": [
    85,
-   165
+   185
   ]
  },
  "min_match": 0.92,
- "pitch_tol": 0.15,
- "day_calls_max": 40,
+ "pitch_tol": 0.2,
+ "day_calls_max": 65,
  "gap_s": 8,
  "cap_usd": 1.9,
  "minutes": 120,
  "recogniser": "small.en",
- "not_before": "2026-12-25T08:03:00Z"
+ "pace_min_words": 7,
+ "pitch_min_words": 5,
+ "first_retake": [
+  "reminder"
+ ]
 }

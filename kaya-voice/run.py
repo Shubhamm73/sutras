@@ -262,9 +262,11 @@ def verdict(u, m):
     if m.get('cut_off'): why.append('cut off')
     n = len(words(u['text']))
     lo, hi = BAND.get(u['group'], [0, 999])
-    if n >= 4 and not (lo <= m.get('wpm', 0) <= hi): why.append('pace')
+    # pace and pitch swing a lot on a few words (the clip's "Come and sit with me." was 195 words a minute), so they
+    # only count on longer lines
+    if n >= int(JOB.get('pace_min_words', 4)) and not (lo <= m.get('wpm', 0) <= hi): why.append('pace')
     ref = REF.get('pitch')
-    if ref and m.get('pitch') and n >= 3 and abs(m['pitch'] - ref) / ref > float(JOB.get('pitch_tol', 0.15)): why.append('pitch')
+    if ref and m.get('pitch') and n >= int(JOB.get('pitch_min_words', 3)) and abs(m['pitch'] - ref) / ref > float(JOB.get('pitch_tol', 0.15)): why.append('pitch')
     return why
 
 
@@ -378,6 +380,24 @@ if probe_ids and not led.get('probe_done'):
             led['batch_chars'] = size = int(JOB.get('fallback_chars', 350))
             print(f'probe differs from the clip (pitch {pm:.0f}, wpm {wm:.0f}); using shorter batches of {size} characters', flush=True)
         led['probe_done'] = True; save_ledger(); push('Kaya voice probe')
+# judge the takes already made again with today's rules, so nothing that passes now is read twice
+for uid, tk in urep.items():
+    s_ = st_.get(uid)
+    if not s_ or s_.get('ok'): continue
+    u_ = next((u for u in UNITS if u['id'] == uid), None)
+    if not u_: continue
+    for tid, m in tk.items():
+        if m.get('error'): continue
+        w_ = verdict(u_, m); m['fail'] = w_
+        if not w_ and not s_['ok']: s_['ok'] = True; s_['best'] = tid
+json.dump(urep, open(REP, 'w'), indent=0, default=float); save_ledger()
+# groups whose failed lines are read again before anything else (the Android build waits for the reminders)
+for g in JOB.get('first_retake', []):
+    if stopped: break
+    todo = [u for u in units if u['group'] == g and st_.get(u['id']) and not st_[u['id']].get('ok') and st_[u['id']].get('takes', 0) < MAXT]
+    for b in batches(todo, int(JOB.get('retake_chars', 300))):
+        read_batch(b, f'rx-{g}')
+        if stopped: break
 LATE = set(JOB.get('late_groups', []))   # read only after every other line, retakes included, is done
 for phase in ([u for u in units if u['group'] not in LATE], [u for u in units if u['group'] in LATE]):
     for rnd in range(1, MAXT + 1):
