@@ -171,6 +171,17 @@ jobs:
           path: /tmp/render-check/
           retention-days: 14
 
+      - name: Every picture of the day through its whole turn
+        # one that goes blank, stays shut or jumps is swapped for a safe one (scripts/app_check.mjs, part scenes). It never holds a day back
+        if: steps.go.outputs.go == 'yes' && steps.imp.outputs.ok != 'no'
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          D: ${{ steps.day.outputs.date }}
+        run: |
+          [ -d node_modules/playwright-core ] || npm i --no-save --no-audit --no-fund --no-package-lock playwright-core >/dev/null
+          node scripts/app_check.mjs --part scenes --day "$D" --swap --real-photos --out /tmp/scene-check
+
       - name: Commit and push
         if: (steps.go.outputs.go == 'yes' && steps.imp.outputs.ok != 'no') || (github.event_name == 'push' && github.ref == 'refs/heads/main')
         env:

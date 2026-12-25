@@ -67,6 +67,12 @@ jobs:
         run: |
           npm i --no-save --no-audit --no-fund --no-package-lock playwright-core >/dev/null
           node scripts/app_check.mjs --part posts --day "$D" --size 412x915,1300x800 --out /tmp/render-check
+      - name: Every picture of the day through its whole turn (the import swaps one that fails for a safe one)
+        working-directory: sutras
+        continue-on-error: true
+        env:
+          D: ${{ steps.f.outputs.date }}
+        run: node scripts/app_check.mjs --part scenes --day "$D" --real-photos --out /tmp/scene-check
       - name: "Quality gate: every source page opens"
         if: steps.imp.outputs.fmt == '2'
         working-directory: sutras
