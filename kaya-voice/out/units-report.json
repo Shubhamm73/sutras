@@ -4570,5 +4570,457 @@
 "chunk": "012-r1-calm",
 "fail": []
 }
+},
+"s0178": {
+"s0178.1": {
+"heard": "Each wave takes a little of the day with it.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.74,
+"speech_sec": 4.24,
+"wpm": 142,
+"wpm_no_pauses": 142,
+"pauses": [],
+"pitch": 202,
+"peak_db": -4.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"s0179": {
+"s0179.1": {
+"heard": "After each breath out, the sea is still.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.1,
+"speech_sec": 5.58,
+"wpm": 86,
+"wpm_no_pauses": 124,
+"pauses": [
+0.82,
+0.54,
+0.36
+],
+"pitch": 200,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"s0180": {
+"s0180.1": {
+"heard": "In",
+"match": 1.0,
+"misses": 0,
+"sec": 1.89,
+"speech_sec": 1.46,
+"wpm": 41,
+"wpm_no_pauses": 56,
+"pauses": [
+0.38
+],
+"pitch": 198,
+"peak_db": -7.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"s0181": {
+"s0181.1": {
+"heard": "and out, all the way.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.96,
+"speech_sec": 5.92,
+"wpm": 51,
+"wpm_no_pauses": 101,
+"pauses": [
+0.56,
+0.38,
+0.58,
+1.0,
+0.42
+],
+"pitch": 209,
+"peak_db": -6.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0182": {
+"s0182.1": {
+"heard": "The waves come on their own.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.12,
+"speech_sec": 2.28,
+"wpm": 158,
+"wpm_no_pauses": 158,
+"pauses": [],
+"pitch": 207,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0183": {
+"s0183.1": {
+"heard": "So does your breath.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.19,
+"speech_sec": 1.76,
+"wpm": 136,
+"wpm_no_pauses": 194,
+"pauses": [
+0.52
+],
+"pitch": 216,
+"peak_db": -2.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"s0184": {
+"s0184.1": {
+"heard": "Let go of the counting now.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.42,
+"speech_sec": 3.12,
+"wpm": 115,
+"wpm_no_pauses": 186,
+"pauses": [
+0.54,
+0.34,
+0.3
+],
+"pitch": 233,
+"peak_db": -4.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": [
+"pitch"
+]
+}
+},
+"s0185": {
+"s0185.1": {
+"heard": "Just float,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.02,
+"speech_sec": 2.8,
+"wpm": 43,
+"wpm_no_pauses": 50,
+"pauses": [
+0.4
+],
+"pitch": 211,
+"peak_db": -4.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"s0186": {
+"s0186.1": {
+"heard": "rising",
+"match": 1.0,
+"misses": 0,
+"sec": 1.18,
+"speech_sec": 0.78,
+"wpm": 77,
+"wpm_no_pauses": 77,
+"pauses": [],
+"pitch": 188,
+"peak_db": -2.700000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"s0187": {
+"s0187.1": {
+"heard": "and falling",
+"match": 1.0,
+"misses": 0,
+"sec": 2.2,
+"speech_sec": 1.66,
+"wpm": 72,
+"wpm_no_pauses": 72,
+"pauses": [],
+"pitch": 178,
+"peak_db": -7.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"s0188": {
+"s0188.1": {
+"heard": "and rising again.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.65,
+"speech_sec": 4.38,
+"wpm": 41,
+"wpm_no_pauses": 57,
+"pauses": [
+0.46,
+0.38,
+0.4
+],
+"pitch": 211,
+"peak_db": -6.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"s0189": {
+"s0189.1": {
+"heard": "Let one long breath go.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.68,
+"speech_sec": 3.38,
+"wpm": 89,
+"wpm_no_pauses": 101,
+"pauses": [
+0.4
+],
+"pitch": 196,
+"peak_db": -5.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"s0190": {
+"s0190.1": {
+"heard": "Think of one",
+"match": 0.667,
+"misses": 3,
+"sec": 14.17,
+"speech_sec": 13.04,
+"wpm": 28,
+"wpm_no_pauses": 33,
+"pauses": [
+0.3,
+1.0,
+0.86
+],
+"pitch": 203,
+"peak_db": -7.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": [
+"words",
+"pace"
+]
+}
+},
+"s0191": {
+"s0191.1": {
+"error": "not found in the reading",
+"chunk": "013-r1-calm",
+"fail": [
+"not found"
+]
+}
+},
+"s0192": {
+"s0192.1": {
+"error": "not found in the reading",
+"chunk": "013-r1-calm",
+"fail": [
+"not found"
+]
+}
+},
+"s0193": {
+"s0193.1": {
+"heard": "one see it again.",
+"match": 0.857,
+"misses": 1,
+"sec": 1.81,
+"speech_sec": 1.74,
+"wpm": 103,
+"wpm_no_pauses": 103,
+"pauses": [],
+"pitch": 218,
+"peak_db": -10.899999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": [
+"words"
+]
+}
+},
+"s0194": {
+"s0194.1": {
+"heard": "Hear it.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.4,
+"speech_sec": 2.38,
+"wpm": 50,
+"wpm_no_pauses": 50,
+"pauses": [],
+"pitch": 211,
+"peak_db": -14.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"s0195": {
+"s0195.1": {
+"heard": "Feel it.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.61,
+"speech_sec": 2.52,
+"wpm": 48,
+"wpm_no_pauses": 48,
+"pauses": [],
+"pitch": 186,
+"peak_db": -10.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"s0196": {
+"s0196.1": {
+"heard": "Slowly",
+"match": 1.0,
+"misses": 0,
+"sec": 2.1,
+"speech_sec": 0.98,
+"wpm": 61,
+"wpm_no_pauses": 61,
+"pauses": [],
+"pitch": 197,
+"peak_db": -3.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"s0197": {
+"s0197.1": {
+"heard": "breathe out and quietly say thank you.",
+"match": 1.0,
+"misses": 0,
+"sec": 7.98,
+"speech_sec": 7.68,
+"wpm": 55,
+"wpm_no_pauses": 85,
+"pauses": [
+0.36,
+0.66,
+0.44,
+0.3,
+0.96
+],
+"pitch": 203,
+"peak_db": -8.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0198": {
+"s0198.1": {
+"heard": "Now, think of one who has made your life easier.",
+"match": 0.857,
+"misses": 3,
+"sec": 8.59,
+"speech_sec": 7.36,
+"wpm": 90,
+"wpm_no_pauses": 128,
+"pauses": [
+1.08,
+1.14
+],
+"pitch": 195,
+"peak_db": -3.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": [
+"words"
+]
+}
+},
+"s0199": {
+"s0199.1": {
+"heard": "Picture them.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.22,
+"speech_sec": 0.9,
+"wpm": 133,
+"wpm_no_pauses": 133,
+"pauses": [],
+"pitch": 229,
+"peak_db": -6.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"s0200": {
+"s0200.1": {
+"heard": "Thank them by name.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.72,
+"speech_sec": 2.3,
+"wpm": 104,
+"wpm_no_pauses": 207,
+"pauses": [
+1.14
+],
+"pitch": 189,
+"peak_db": -3.799999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
 }
 }
