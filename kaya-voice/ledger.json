@@ -1,7 +1,7 @@
 {
- "spent_usd": 0.76783,
- "calls": 126,
- "audio_tokens": 84740,
+ "spent_usd": 0.78216,
+ "calls": 127,
+ "audio_tokens": 86321,
  "done": {
   "s2-Sulafat-A-med1.1": 0.00033,
   "s2-Sulafat-A-med1.2": 0.00044,
@@ -62,7 +62,8 @@
   "045-r1-move": 0.01513,
   "046-r1-move": 0.00453,
   "047-r1-count": 0.00901,
-  "048-r1-extra": 0.00808
+  "048-r1-extra": 0.00808,
+  "049-r1-name": 0.01433
  },
  "lost": {
   "usd": 0.04855,
@@ -4530,12 +4531,126 @@
    "takes": 1,
    "ok": true,
    "best": "x-done.1"
+  },
+  "e-incline-db-press": {
+   "takes": 1,
+   "ok": true,
+   "best": "e-incline-db-press.1"
+  },
+  "e-neutral-grip-lat-pulldown": {
+   "takes": 1,
+   "ok": false
+  },
+  "e-machine-chest-press": {
+   "takes": 1,
+   "ok": true,
+   "best": "e-machine-chest-press.1"
+  },
+  "e-chest-supported-db-row": {
+   "takes": 1,
+   "ok": true,
+   "best": "e-chest-supported-db-row.1"
+  },
+  "e-cable-lateral-raise": {
+   "takes": 1,
+   "ok": true,
+   "best": "e-cable-lateral-raise.1"
+  },
+  "e-heavy-db-shrug": {
+   "takes": 1,
+   "ok": true,
+   "best": "e-heavy-db-shrug.1"
+  },
+  "e-incline-db-curl": {
+   "takes": 1,
+   "ok": true,
+   "best": "e-incline-db-curl.1"
+  },
+  "e-overhead-cable-triceps-extension": {
+   "takes": 1,
+   "ok": true,
+   "best": "e-overhead-cable-triceps-extension.1"
+  },
+  "e-neck-flexion": {
+   "takes": 1,
+   "ok": true,
+   "best": "e-neck-flexion.1"
+  },
+  "e-neck-extension": {
+   "takes": 1,
+   "ok": true,
+   "best": "e-neck-extension.1"
+  },
+  "e-dead-hang": {
+   "takes": 1,
+   "ok": true,
+   "best": "e-dead-hang.1"
+  },
+  "e-hack-squat": {
+   "takes": 1,
+   "ok": true,
+   "best": "e-hack-squat.1"
+  },
+  "e-bulgarian-split-squat": {
+   "takes": 1,
+   "ok": true,
+   "best": "e-bulgarian-split-squat.1"
+  },
+  "e-leg-extension": {
+   "takes": 1,
+   "ok": true,
+   "best": "e-leg-extension.1"
+  },
+  "e-seated-leg-curl": {
+   "takes": 1,
+   "ok": true,
+   "best": "e-seated-leg-curl.1"
+  },
+  "e-standing-calf-raise": {
+   "takes": 1,
+   "ok": true,
+   "best": "e-standing-calf-raise.1"
+  },
+  "e-tibialis-raise": {
+   "takes": 1,
+   "ok": true,
+   "best": "e-tibialis-raise.1"
+  },
+  "e-hanging-knee-leg-raise": {
+   "takes": 1,
+   "ok": true,
+   "best": "e-hanging-knee-leg-raise.1"
+  },
+  "e-incline-smith-press": {
+   "takes": 1,
+   "ok": true,
+   "best": "e-incline-smith-press.1"
+  },
+  "e-seated-db-shoulder-press": {
+   "takes": 1,
+   "ok": true,
+   "best": "e-seated-db-shoulder-press.1"
+  },
+  "e-dips": {
+   "takes": 1,
+   "ok": true,
+   "best": "e-dips.1"
+  },
+  "e-low-to-high-cable-fly": {
+   "takes": 1,
+   "ok": true,
+   "best": "e-low-to-high-cable-fly.1"
+  },
+  "e-lean-away-cable-lateral-raise": {
+   "takes": 1,
+   "ok": true,
+   "best": "e-lean-away-cable-lateral-raise.1"
   }
  },
  "day_calls": {
-  "2026-12-25": 48
+  "2026-12-25": 49
  },
- "seq": 48,
+ "seq": 49,
  "probe": {
   "pitch": 172.5,
   "wpm": 188.0,

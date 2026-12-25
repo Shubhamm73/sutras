@@ -17298,5 +17298,427 @@
 "chunk": "048-r1-extra",
 "fail": []
 }
+},
+"e-incline-db-press": {
+"e-incline-db-press.1": {
+"heard": "incline dumbbell press,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.52,
+"speech_sec": 2.1,
+"wpm": 86,
+"wpm_no_pauses": 86,
+"pauses": [],
+"pitch": 196,
+"peak_db": -7.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "049-r1-name",
+"fail": []
+}
+},
+"e-neutral-grip-lat-pulldown": {
+"e-neutral-grip-lat-pulldown.1": {
+"heard": "neutral grip lat pull down,",
+"match": 0.667,
+"misses": 3,
+"sec": 3.34,
+"speech_sec": 2.24,
+"wpm": 107,
+"wpm_no_pauses": 107,
+"pauses": [],
+"pitch": 194,
+"peak_db": -7.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "049-r1-name",
+"fail": [
+"words"
+]
+}
+},
+"e-machine-chest-press": {
+"e-machine-chest-press.1": {
+"heard": "machine chest press,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.66,
+"speech_sec": 3.14,
+"wpm": 57,
+"wpm_no_pauses": 75,
+"pauses": [
+0.74
+],
+"pitch": 198,
+"peak_db": -7.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "049-r1-name",
+"fail": []
+}
+},
+"e-chest-supported-db-row": {
+"e-chest-supported-db-row.1": {
+"heard": "chest supported dumbbell row,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.33,
+"speech_sec": 2.58,
+"wpm": 93,
+"wpm_no_pauses": 93,
+"pauses": [],
+"pitch": 175,
+"peak_db": -5.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "049-r1-name",
+"fail": []
+}
+},
+"e-cable-lateral-raise": {
+"e-cable-lateral-raise.1": {
+"heard": "cable lateral raise,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.55,
+"speech_sec": 2.44,
+"wpm": 74,
+"wpm_no_pauses": 74,
+"pauses": [],
+"pitch": 179,
+"peak_db": -9.899999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "049-r1-name",
+"fail": []
+}
+},
+"e-heavy-db-shrug": {
+"e-heavy-db-shrug.1": {
+"heard": "heavy dumbbell shrug,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.49,
+"speech_sec": 1.52,
+"wpm": 118,
+"wpm_no_pauses": 118,
+"pauses": [],
+"pitch": 185,
+"peak_db": -8.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "049-r1-name",
+"fail": []
+}
+},
+"e-incline-db-curl": {
+"e-incline-db-curl.1": {
+"heard": "incline dumbbell curl,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.68,
+"speech_sec": 1.84,
+"wpm": 98,
+"wpm_no_pauses": 98,
+"pauses": [],
+"pitch": 182,
+"peak_db": -9.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "049-r1-name",
+"fail": []
+}
+},
+"e-overhead-cable-triceps-extension": {
+"e-overhead-cable-triceps-extension.1": {
+"heard": "overhead cable triceps extension,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.91,
+"speech_sec": 3.46,
+"wpm": 69,
+"wpm_no_pauses": 69,
+"pauses": [],
+"pitch": 197,
+"peak_db": -9.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "049-r1-name",
+"fail": []
+}
+},
+"e-neck-flexion": {
+"e-neck-flexion.1": {
+"heard": "neck flexion,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.8,
+"speech_sec": 1.06,
+"wpm": 113,
+"wpm_no_pauses": 113,
+"pauses": [],
+"pitch": 191,
+"peak_db": -11.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "049-r1-name",
+"fail": []
+}
+},
+"e-neck-extension": {
+"e-neck-extension.1": {
+"heard": "neck extension,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.08,
+"speech_sec": 1.3,
+"wpm": 92,
+"wpm_no_pauses": 92,
+"pauses": [],
+"pitch": 192,
+"peak_db": -9.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "049-r1-name",
+"fail": []
+}
+},
+"e-dead-hang": {
+"e-dead-hang.1": {
+"heard": "dead hang,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.86,
+"speech_sec": 0.82,
+"wpm": 146,
+"wpm_no_pauses": 146,
+"pauses": [],
+"pitch": 185,
+"peak_db": -11.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "049-r1-name",
+"fail": []
+}
+},
+"e-hack-squat": {
+"e-hack-squat.1": {
+"heard": "hack squat,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.13,
+"speech_sec": 1.3,
+"wpm": 92,
+"wpm_no_pauses": 92,
+"pauses": [],
+"pitch": 86,
+"peak_db": -6.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "049-r1-name",
+"fail": []
+}
+},
+"e-bulgarian-split-squat": {
+"e-bulgarian-split-squat.1": {
+"heard": "Bulgarian split squat,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.58,
+"speech_sec": 1.78,
+"wpm": 101,
+"wpm_no_pauses": 101,
+"pauses": [],
+"pitch": 197,
+"peak_db": -9.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "049-r1-name",
+"fail": []
+}
+},
+"e-leg-extension": {
+"e-leg-extension.1": {
+"heard": "leg extension,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.51,
+"speech_sec": 2.14,
+"wpm": 56,
+"wpm_no_pauses": 85,
+"pauses": [
+0.72
+],
+"pitch": 174,
+"peak_db": -11.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "049-r1-name",
+"fail": []
+}
+},
+"e-seated-leg-curl": {
+"e-seated-leg-curl.1": {
+"heard": "seated leg curl,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.6,
+"speech_sec": 1.44,
+"wpm": 125,
+"wpm_no_pauses": 125,
+"pauses": [],
+"pitch": 194,
+"peak_db": -6.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "049-r1-name",
+"fail": []
+}
+},
+"e-standing-calf-raise": {
+"e-standing-calf-raise.1": {
+"heard": "standing calf raise,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.15,
+"speech_sec": 1.96,
+"wpm": 92,
+"wpm_no_pauses": 115,
+"pauses": [
+0.4
+],
+"pitch": 186,
+"peak_db": -7.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "049-r1-name",
+"fail": []
+}
+},
+"e-tibialis-raise": {
+"e-tibialis-raise.1": {
+"heard": "tibialis raise,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.21,
+"speech_sec": 1.6,
+"wpm": 75,
+"wpm_no_pauses": 75,
+"pauses": [],
+"pitch": 161,
+"peak_db": -6.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "049-r1-name",
+"fail": []
+}
+},
+"e-hanging-knee-leg-raise": {
+"e-hanging-knee-leg-raise.1": {
+"heard": "hanging leg raise,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.58,
+"speech_sec": 1.62,
+"wpm": 111,
+"wpm_no_pauses": 111,
+"pauses": [],
+"pitch": 203,
+"peak_db": -9.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "049-r1-name",
+"fail": []
+}
+},
+"e-incline-smith-press": {
+"e-incline-smith-press.1": {
+"heard": "incline smith press,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.33,
+"speech_sec": 1.62,
+"wpm": 111,
+"wpm_no_pauses": 111,
+"pauses": [],
+"pitch": 180,
+"peak_db": -7.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "049-r1-name",
+"fail": []
+}
+},
+"e-seated-db-shoulder-press": {
+"e-seated-db-shoulder-press.1": {
+"heard": "seated dumbbell shoulder press,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.74,
+"speech_sec": 2.0,
+"wpm": 120,
+"wpm_no_pauses": 120,
+"pauses": [],
+"pitch": 182,
+"peak_db": -7.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "049-r1-name",
+"fail": []
+}
+},
+"e-dips": {
+"e-dips.1": {
+"heard": "dips,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.3,
+"speech_sec": 0.48,
+"wpm": 125,
+"wpm_no_pauses": 125,
+"pauses": [],
+"pitch": 207,
+"peak_db": -6.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "049-r1-name",
+"fail": []
+}
+},
+"e-low-to-high-cable-fly": {
+"e-low-to-high-cable-fly.1": {
+"heard": "low to high cable fly,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.49,
+"speech_sec": 2.26,
+"wpm": 133,
+"wpm_no_pauses": 133,
+"pauses": [],
+"pitch": 192,
+"peak_db": -9.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "049-r1-name",
+"fail": []
+}
+},
+"e-lean-away-cable-lateral-raise": {
+"e-lean-away-cable-lateral-raise.1": {
+"heard": "lean away cable lateral raise.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.39,
+"speech_sec": 2.16,
+"wpm": 139,
+"wpm_no_pauses": 139,
+"pauses": [],
+"pitch": 176,
+"peak_db": -11.100000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "049-r1-name",
+"fail": []
+}
 }
 }
