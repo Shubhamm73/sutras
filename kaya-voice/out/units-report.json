@@ -5455,5 +5455,403 @@
 "chunk": "014-r1-calm",
 "fail": []
 }
+},
+"s0223": {
+"s0223.1": {
+"heard": "to your fingertips,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.22,
+"speech_sec": 2.16,
+"wpm": 83,
+"wpm_no_pauses": 101,
+"pauses": [
+0.38
+],
+"pitch": 186,
+"peak_db": -3.5999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r1-calm",
+"fail": []
+}
+},
+"s0224": {
+"s0224.1": {
+"heard": "behind your eyes.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.1,
+"speech_sec": 3.76,
+"wpm": 48,
+"wpm_no_pauses": 53,
+"pauses": [
+0.34
+],
+"pitch": 167,
+"peak_db": -6.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r1-calm",
+"fail": []
+}
+},
+"s0225": {
+"s0225.1": {
+"heard": "Everything softens in that light.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.0,
+"speech_sec": 2.86,
+"wpm": 105,
+"wpm_no_pauses": 105,
+"pauses": [],
+"pitch": 174,
+"peak_db": -7.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r1-calm",
+"fail": []
+}
+},
+"s0226": {
+"s0226.1": {
+"heard": "Down through your legs to the soles of your feet.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.54,
+"speech_sec": 3.7,
+"wpm": 162,
+"wpm_no_pauses": 197,
+"pauses": [
+0.66
+],
+"pitch": 179,
+"peak_db": -1.2999999523162842,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0227": {
+"s0227.1": {
+"heard": "Thoughts may flicker around it.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.11,
+"speech_sec": 3.98,
+"wpm": 75,
+"wpm_no_pauses": 75,
+"pauses": [],
+"pitch": 164,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r1-calm",
+"fail": []
+}
+},
+"s0228": {
+"s0228.1": {
+"heard": "Come back to the flame.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.88,
+"speech_sec": 2.6,
+"wpm": 115,
+"wpm_no_pauses": 133,
+"pauses": [
+0.34
+],
+"pitch": 189,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r1-calm",
+"fail": []
+}
+},
+"s0229": {
+"s0229.1": {
+"heard": "See its color,",
+"match": 0.667,
+"misses": 2,
+"sec": 3.01,
+"speech_sec": 1.64,
+"wpm": 110,
+"wpm_no_pauses": 110,
+"pauses": [],
+"pitch": 180,
+"peak_db": -2.5999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r1-calm",
+"fail": [
+"words"
+]
+}
+},
+"s0230": {
+"s0230.1": {
+"heard": "see its edge.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.99,
+"speech_sec": 1.84,
+"wpm": 98,
+"wpm_no_pauses": 98,
+"pauses": [],
+"pitch": 182,
+"peak_db": -4.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r1-calm",
+"fail": []
+}
+},
+"s0231": {
+"s0231.1": {
+"heard": "See how still it is.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.66,
+"speech_sec": 5.02,
+"wpm": 60,
+"wpm_no_pauses": 60,
+"pauses": [],
+"pitch": 201,
+"peak_db": -2.9000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0232": {
+"s0232.1": {
+"heard": "If you feel tired or low, let the light rest exactly there.",
+"match": 1.0,
+"misses": 0,
+"sec": 8.71,
+"speech_sec": 8.62,
+"wpm": 84,
+"wpm_no_pauses": 87,
+"pauses": [
+0.3
+],
+"pitch": 169,
+"peak_db": -4.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r1-calm",
+"fail": []
+}
+},
+"s0233": {
+"s0233.1": {
+"heard": "Let the light grow",
+"match": 1.0,
+"misses": 0,
+"sec": 2.86,
+"speech_sec": 2.62,
+"wpm": 92,
+"wpm_no_pauses": 92,
+"pauses": [],
+"pitch": 172,
+"peak_db": -6.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r1-calm",
+"fail": []
+}
+},
+"s0234": {
+"s0234.1": {
+"heard": "as wide as the room",
+"match": 1.0,
+"misses": 0,
+"sec": 3.48,
+"speech_sec": 3.3,
+"wpm": 91,
+"wpm_no_pauses": 91,
+"pauses": [],
+"pitch": 170,
+"peak_db": -5.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r1-calm",
+"fail": []
+}
+},
+"s0235": {
+"s0235.1": {
+"heard": "and let it come home,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.75,
+"speech_sec": 3.36,
+"wpm": 89,
+"wpm_no_pauses": 89,
+"pauses": [],
+"pitch": 186,
+"peak_db": -9.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r1-calm",
+"fail": []
+}
+},
+"s0236": {
+"s0236.1": {
+"heard": "small and steady.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.3,
+"speech_sec": 6.14,
+"wpm": 29,
+"wpm_no_pauses": 35,
+"pauses": [
+0.38,
+0.34,
+0.3
+],
+"pitch": 173,
+"peak_db": -7.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r1-calm",
+"fail": []
+}
+},
+"s0237": {
+"s0237.1": {
+"heard": "It stays lit.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.4,
+"speech_sec": 1.94,
+"wpm": 93,
+"wpm_no_pauses": 110,
+"pauses": [
+0.3
+],
+"pitch": 164,
+"peak_db": -6.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r1-calm",
+"fail": []
+}
+},
+"s0238": {
+"s0238.1": {
+"heard": "You can come back to it any time.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.38,
+"speech_sec": 4.12,
+"wpm": 117,
+"wpm_no_pauses": 188,
+"pauses": [
+0.3,
+0.32,
+0.44,
+0.5
+],
+"pitch": 174,
+"peak_db": -6.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r1-calm",
+"fail": []
+}
+},
+"s0239": {
+"s0239.1": {
+"heard": "Take a breath and let it go.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.81,
+"speech_sec": 3.42,
+"wpm": 123,
+"wpm_no_pauses": 233,
+"pauses": [
+0.3,
+0.48,
+0.32,
+0.52
+],
+"pitch": 175,
+"peak_db": -7.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r1-calm",
+"fail": []
+}
+},
+"s0240": {
+"s0240.1": {
+"heard": "Today, there is only one thing to do.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.08,
+"speech_sec": 4.42,
+"wpm": 109,
+"wpm_no_pauses": 185,
+"pauses": [
+0.88,
+0.44,
+0.5
+],
+"pitch": 180,
+"peak_db": -6.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r1-calm",
+"fail": []
+}
+},
+"s0241": {
+"s0241.1": {
+"heard": "Listen.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.09,
+"speech_sec": 1.84,
+"wpm": 33,
+"wpm_no_pauses": 33,
+"pauses": [],
+"pitch": 172,
+"peak_db": -7.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r1-calm",
+"fail": []
+}
+},
+"s0242": {
+"s0242.1": {
+"heard": "Listen for the sound that is farthest away.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.92,
+"speech_sec": 4.28,
+"wpm": 112,
+"wpm_no_pauses": 128,
+"pauses": [
+0.54
+],
+"pitch": 175,
+"peak_db": -7.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r1-calm",
+"fail": []
+}
 }
 }
