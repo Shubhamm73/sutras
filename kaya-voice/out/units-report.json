@@ -10908,5 +10908,395 @@
 "chunk": "028-r1-move",
 "fail": []
 }
+},
+"s0502": {
+"s0502.1": {
+"heard": "Hands on your belly, shoulders soft.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.63,
+"speech_sec": 3.82,
+"wpm": 94,
+"wpm_no_pauses": 115,
+"pauses": [
+0.68
+],
+"pitch": 194,
+"peak_db": -2.9000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "029-r1-move",
+"fail": []
+}
+},
+"s0503": {
+"s0503.1": {
+"heard": "In through your nose,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.61,
+"speech_sec": 2.36,
+"wpm": 102,
+"wpm_no_pauses": 117,
+"pauses": [
+0.3
+],
+"pitch": 202,
+"peak_db": -4.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "029-r1-move",
+"fail": []
+}
+},
+"s0504": {
+"s0504.1": {
+"heard": "feel your belly rise.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.19,
+"speech_sec": 2.74,
+"wpm": 88,
+"wpm_no_pauses": 108,
+"pauses": [
+0.52
+],
+"pitch": 188,
+"peak_db": -8.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "029-r1-move",
+"fail": []
+}
+},
+"s0505": {
+"s0505.1": {
+"heard": "A long, slow breath out.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.18,
+"speech_sec": 2.92,
+"wpm": 103,
+"wpm_no_pauses": 103,
+"pauses": [],
+"pitch": 200,
+"peak_db": -7.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "029-r1-move",
+"fail": []
+}
+},
+"s0506": {
+"s0506.1": {
+"heard": "Band pull aparts.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.35,
+"speech_sec": 2.14,
+"wpm": 84,
+"wpm_no_pauses": 150,
+"pauses": [
+0.94
+],
+"pitch": 187,
+"peak_db": -3.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "029-r1-move",
+"fail": []
+}
+},
+"s0507": {
+"s0507.1": {
+"heard": "Hold the band at shoulder height, arms straight.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.17,
+"speech_sec": 3.96,
+"wpm": 121,
+"wpm_no_pauses": 139,
+"pauses": [
+0.5
+],
+"pitch": 205,
+"peak_db": -3.799999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "029-r1-move",
+"fail": []
+}
+},
+"s0508": {
+"s0508.1": {
+"heard": "Pull it apart until it touches your chest.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.51,
+"speech_sec": 3.42,
+"wpm": 140,
+"wpm_no_pauses": 155,
+"pauses": [
+0.32
+],
+"pitch": 204,
+"peak_db": -7.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "029-r1-move",
+"fail": []
+}
+},
+"s0509": {
+"s0509.1": {
+"heard": "Squeeze your shoulder blades.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.47,
+"speech_sec": 1.74,
+"wpm": 138,
+"wpm_no_pauses": 138,
+"pauses": [],
+"pitch": 214,
+"peak_db": -8.399999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "029-r1-move",
+"fail": []
+}
+},
+"s0510": {
+"s0510.1": {
+"heard": "Then return slowly.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.97,
+"speech_sec": 1.7,
+"wpm": 106,
+"wpm_no_pauses": 106,
+"pauses": [],
+"pitch": 189,
+"peak_db": -5.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "029-r1-move",
+"fail": []
+}
+},
+"s0511": {
+"s0511.1": {
+"heard": "Band pass -throughs.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.4,
+"speech_sec": 2.12,
+"wpm": 85,
+"wpm_no_pauses": 85,
+"pauses": [],
+"pitch": 177,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "029-r1-move",
+"fail": []
+}
+},
+"s0512": {
+"s0512.1": {
+"heard": "Take a wide grip, arms straight,",
+"match": 1.0,
+"misses": 0,
+"sec": 4.46,
+"speech_sec": 3.1,
+"wpm": 116,
+"wpm_no_pauses": 134,
+"pauses": [
+0.42
+],
+"pitch": 194,
+"peak_db": -6.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "029-r1-move",
+"fail": []
+}
+},
+"s0513": {
+"s0513.1": {
+"heard": "up over your head and behind you,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.01,
+"speech_sec": 2.48,
+"wpm": 169,
+"wpm_no_pauses": 169,
+"pauses": [],
+"pitch": 216,
+"peak_db": -5.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "029-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0514": {
+"s0514.1": {
+"heard": "then back.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.97,
+"speech_sec": 1.42,
+"wpm": 85,
+"wpm_no_pauses": 122,
+"pauses": [
+0.44
+],
+"pitch": 206,
+"peak_db": -8.899999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "029-r1-move",
+"fail": []
+}
+},
+"s0515": {
+"s0515.1": {
+"heard": "Ribs stay down.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.36,
+"speech_sec": 1.0,
+"wpm": 180,
+"wpm_no_pauses": 180,
+"pauses": [],
+"pitch": 182,
+"peak_db": -4.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "029-r1-move",
+"fail": []
+}
+},
+"s0516": {
+"s0516.1": {
+"heard": "Go wider if it pinches.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.66,
+"speech_sec": 1.66,
+"wpm": 181,
+"wpm_no_pauses": 181,
+"pauses": [],
+"pitch": 209,
+"peak_db": -8.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "029-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0517": {
+"s0517.1": {
+"heard": "Band face pulls.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.84,
+"speech_sec": 2.06,
+"wpm": 87,
+"wpm_no_pauses": 112,
+"pauses": [
+0.46
+],
+"pitch": 198,
+"peak_db": -6.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "029-r1-move",
+"fail": []
+}
+},
+"s0518": {
+"s0518.1": {
+"heard": "Band at face height.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.97,
+"speech_sec": 1.36,
+"wpm": 176,
+"wpm_no_pauses": 176,
+"pauses": [],
+"pitch": 214,
+"peak_db": -9.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "029-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0519": {
+"s0519.1": {
+"heard": "Pull it towards your eyes,",
+"match": 0.8,
+"misses": 2,
+"sec": 2.83,
+"speech_sec": 2.14,
+"wpm": 140,
+"wpm_no_pauses": 140,
+"pauses": [],
+"pitch": 182,
+"peak_db": -6.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "029-r1-move",
+"fail": [
+"words"
+]
+}
+},
+"s0520": {
+"s0520.1": {
+"heard": "elbows high and wide, thumbs back.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.49,
+"speech_sec": 2.94,
+"wpm": 122,
+"wpm_no_pauses": 137,
+"pauses": [
+0.32
+],
+"pitch": 202,
+"peak_db": -5.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "029-r1-move",
+"fail": []
+}
+},
+"s0521": {
+"s0521.1": {
+"heard": "Hold for one, then let it go slowly.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.91,
+"speech_sec": 3.54,
+"wpm": 136,
+"wpm_no_pauses": 161,
+"pauses": [
+0.56
+],
+"pitch": 203,
+"peak_db": -8.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "029-r1-move",
+"fail": []
+}
 }
 }
