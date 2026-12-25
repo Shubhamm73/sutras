@@ -1163,5 +1163,239 @@
 "chunk": "002-r1-reminder",
 "fail": []
 }
+},
+"r-stretch-1": {
+"r-stretch-1.1": {
+"heard": "Let's stretch a little. Reach up and breathe out slowly.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.55,
+"speech_sec": 6.14,
+"wpm": 107,
+"wpm_no_pauses": 122,
+"pauses": [
+0.72
+],
+"pitch": 197,
+"peak_db": -4.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "003-r1-reminder",
+"fail": []
+}
+},
+"r-stretch-2": {
+"r-stretch-2.1": {
+"heard": "Your body has been working hard. A gentle stretch. Just for a minute.",
+"match": 1.0,
+"misses": 0,
+"sec": 7.09,
+"speech_sec": 6.22,
+"wpm": 125,
+"wpm_no_pauses": 169,
+"pauses": [
+0.62,
+0.6,
+0.38
+],
+"pitch": 186,
+"peak_db": -3.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "003-r1-reminder",
+"fail": []
+}
+},
+"r-stretch-3": {
+"r-stretch-3.1": {
+"heard": "Loosen up your shoulders and your back. Slowly, softly.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.54,
+"speech_sec": 5.98,
+"wpm": 90,
+"wpm_no_pauses": 116,
+"pauses": [
+0.6,
+0.74
+],
+"pitch": 194,
+"peak_db": -4.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "003-r1-reminder",
+"fail": []
+}
+},
+"r-stand-1": {
+"r-stand-1.1": {
+"heard": "Stand up for a moment with me. Roll your shoulders back.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.82,
+"speech_sec": 4.92,
+"wpm": 134,
+"wpm_no_pauses": 160,
+"pauses": [
+0.8
+],
+"pitch": 174,
+"peak_db": -4.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "003-r1-reminder",
+"fail": []
+}
+},
+"r-stand-2": {
+"r-stand-2.1": {
+"heard": "Time to rise for a minute. Let your body wake up.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.76,
+"speech_sec": 4.64,
+"wpm": 142,
+"wpm_no_pauses": 162,
+"pauses": [
+0.56
+],
+"pitch": 161,
+"peak_db": -4.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "003-r1-reminder",
+"fail": [
+"pitch"
+]
+}
+},
+"r-stand-3": {
+"r-stand-3.1": {
+"heard": "Up you get. Just for a little while, you'll feel lighter.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.9,
+"speech_sec": 5.02,
+"wpm": 143,
+"wpm_no_pauses": 207,
+"pauses": [
+0.56,
+0.54,
+0.44
+],
+"pitch": 186,
+"peak_db": -2.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "003-r1-reminder",
+"fail": []
+}
+},
+"r-breathe-1": {
+"r-breathe-1.1": {
+"heard": "Pause with me. Breathe in slowly and let it all go.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.42,
+"speech_sec": 5.78,
+"wpm": 114,
+"wpm_no_pauses": 166,
+"pauses": [
+0.84,
+0.44,
+0.52
+],
+"pitch": 164,
+"peak_db": -4.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "003-r1-reminder",
+"fail": []
+}
+},
+"r-breathe-2": {
+"r-breathe-2.1": {
+"heard": "Three slow breaths just for you. In and out.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.74,
+"speech_sec": 5.62,
+"wpm": 96,
+"wpm_no_pauses": 127,
+"pauses": [
+1.04,
+0.32
+],
+"pitch": 177,
+"peak_db": -2.9000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "003-r1-reminder",
+"fail": []
+}
+},
+"r-breathe-3": {
+"r-breathe-3.1": {
+"heard": "Let your shoulders drop and take one long, easy breath.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.81,
+"speech_sec": 4.3,
+"wpm": 140,
+"wpm_no_pauses": 140,
+"pauses": [],
+"pitch": 163,
+"peak_db": -5.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "003-r1-reminder",
+"fail": []
+}
+},
+"r-eyes-1": {
+"r-eyes-1.1": {
+"heard": "Rest your eyes for a moment. Look far away and blink slowly.",
+"match": 1.0,
+"misses": 0,
+"sec": 7.17,
+"speech_sec": 6.98,
+"wpm": 103,
+"wpm_no_pauses": 144,
+"pauses": [
+0.92,
+0.74,
+0.32
+],
+"pitch": 161,
+"peak_db": -4.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "003-r1-reminder",
+"fail": [
+"pitch"
+]
+}
+},
+"r-eyes-2": {
+"r-eyes-2.1": {
+"heard": "Your eyes deserve a little break. 20 seconds. Looking far away.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.26,
+"speech_sec": 6.1,
+"wpm": 108,
+"wpm_no_pauses": 146,
+"pauses": [
+0.56,
+0.6,
+0.42
+],
+"pitch": 171,
+"peak_db": -3.799999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "003-r1-reminder",
+"fail": []
+}
 }
 }
