@@ -1,7 +1,7 @@
 {
- "spent_usd": 0.13067,
- "calls": 82,
- "audio_tokens": 14422,
+ "spent_usd": 0.14517,
+ "calls": 83,
+ "audio_tokens": 16022,
  "done": {
   "s2-Sulafat-A-med1.1": 0.00033,
   "s2-Sulafat-A-med1.2": 0.00044,
@@ -18,7 +18,8 @@
   "001-probe": 0.02819,
   "002-r1-reminder": 0.01538,
   "003-r1-reminder": 0.01564,
-  "004-r1-reminder": 0.01293
+  "004-r1-reminder": 0.01293,
+  "005-r1-reminder": 0.01449
  },
  "lost": {
   "usd": 0.04855,
@@ -397,12 +398,71 @@
    "takes": 1,
    "ok": true,
    "best": "r-mobility-1.1"
+  },
+  "r-mobility-2": {
+   "takes": 1,
+   "ok": true,
+   "best": "r-mobility-2.1"
+  },
+  "r-mobility-3": {
+   "takes": 1,
+   "ok": true,
+   "best": "r-mobility-3.1"
+  },
+  "r-meditate-1": {
+   "takes": 1,
+   "ok": true,
+   "best": "r-meditate-1.1"
+  },
+  "r-meditate-2": {
+   "takes": 1,
+   "ok": true,
+   "best": "r-meditate-2.1"
+  },
+  "r-meditate-3": {
+   "takes": 1,
+   "ok": true,
+   "best": "r-meditate-3.1"
+  },
+  "r-sleep-1": {
+   "takes": 1,
+   "ok": true,
+   "best": "r-sleep-1.1"
+  },
+  "r-sleep-2": {
+   "takes": 1,
+   "ok": true,
+   "best": "r-sleep-2.1"
+  },
+  "r-sleep-3": {
+   "takes": 1,
+   "ok": true,
+   "best": "r-sleep-3.1"
+  },
+  "r-weigh-1": {
+   "takes": 1,
+   "ok": true,
+   "best": "r-weigh-1.1"
+  },
+  "r-weigh-2": {
+   "takes": 1,
+   "ok": true,
+   "best": "r-weigh-2.1"
+  },
+  "r-weigh-3": {
+   "takes": 1,
+   "ok": true,
+   "best": "r-weigh-3.1"
+  },
+  "r-kegel-1": {
+   "takes": 1,
+   "ok": false
   }
  },
  "day_calls": {
-  "2026-12-25": 4
+  "2026-12-25": 5
  },
- "seq": 4,
+ "seq": 5,
  "probe": {
   "pitch": 172.5,
   "wpm": 188.0,
