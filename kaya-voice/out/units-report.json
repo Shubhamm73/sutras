@@ -17097,5 +17097,206 @@
 "chunk": "047-r1-count",
 "fail": []
 }
+},
+"x-start": {
+"x-start.1": {
+"heard": "Let's begin. Nice and steady.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.06,
+"speech_sec": 2.92,
+"wpm": 123,
+"wpm_no_pauses": 165,
+"pauses": [
+0.34,
+0.4
+],
+"pitch": 188,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "048-r1-extra",
+"fail": []
+}
+},
+"x-ten": {
+"x-ten.1": {
+"heard": "Ten seconds.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.61,
+"speech_sec": 2.36,
+"wpm": 51,
+"wpm_no_pauses": 90,
+"pauses": [
+0.46,
+0.56
+],
+"pitch": 190,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "048-r1-extra",
+"fail": []
+}
+},
+"x-rest1": {
+"x-rest1.1": {
+"heard": "Ready when you are.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.31,
+"speech_sec": 3.78,
+"wpm": 63,
+"wpm_no_pauses": 97,
+"pauses": [
+0.98,
+0.32
+],
+"pitch": 201,
+"peak_db": -7.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "048-r1-extra",
+"fail": []
+}
+},
+"x-rest2": {
+"x-rest2.1": {
+"heard": "Time for your next set.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.36,
+"speech_sec": 3.22,
+"wpm": 93,
+"wpm_no_pauses": 123,
+"pauses": [
+0.78
+],
+"pitch": 206,
+"peak_db": -6.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "048-r1-extra",
+"fail": []
+}
+},
+"x-rest3": {
+"x-rest3.1": {
+"heard": "Let's go again. Gently.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.47,
+"speech_sec": 2.1,
+"wpm": 143,
+"wpm_no_pauses": 211,
+"pauses": [
+0.68
+],
+"pitch": 218,
+"peak_db": -6.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "048-r1-extra",
+"fail": []
+}
+},
+"x-last": {
+"x-last.1": {
+"heard": "Last set of this one.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.79,
+"speech_sec": 1.42,
+"wpm": 211,
+"wpm_no_pauses": 211,
+"pauses": [],
+"pitch": 201,
+"peak_db": -2.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "048-r1-extra",
+"fail": []
+}
+},
+"x-next": {
+"x-next.1": {
+"heard": "Next up.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.15,
+"speech_sec": 0.72,
+"wpm": 167,
+"wpm_no_pauses": 167,
+"pauses": [],
+"pitch": 190,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "048-r1-extra",
+"fail": []
+}
+},
+"x-half": {
+"x-half.1": {
+"heard": "Halfway there. You're doing so well.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.8,
+"speech_sec": 2.82,
+"wpm": 149,
+"wpm_no_pauses": 181,
+"pauses": [
+0.5
+],
+"pitch": 190,
+"peak_db": -6.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "048-r1-extra",
+"fail": []
+}
+},
+"x-best": {
+"x-best.1": {
+"heard": "That's a new best. Beautifully done.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.14,
+"speech_sec": 3.0,
+"wpm": 140,
+"wpm_no_pauses": 168,
+"pauses": [
+0.5
+],
+"pitch": 184,
+"peak_db": -5.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "048-r1-extra",
+"fail": []
+}
+},
+"x-done": {
+"x-done.1": {
+"heard": "Workout done. I'm proud of you. Drink some water.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.93,
+"speech_sec": 4.02,
+"wpm": 149,
+"wpm_no_pauses": 214,
+"pauses": [
+0.32,
+0.34,
+0.56
+],
+"pitch": 218,
+"peak_db": -5.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "048-r1-extra",
+"fail": []
+}
 }
 }
