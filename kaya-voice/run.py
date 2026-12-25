@@ -116,8 +116,29 @@ def recogniser():
     return _rec
 
 
+NUM = {'0': 'zero', '1': 'one', '2': 'two', '3': 'three', '4': 'four', '5': 'five', '6': 'six', '7': 'seven', '8': 'eight',
+       '9': 'nine', '10': 'ten', '11': 'eleven', '12': 'twelve', '15': 'fifteen', '20': 'twenty', '30': 'thirty'}
+CONTR = {"you'll": 'you will', "i'll": 'i will', "it's": 'it is', "let's": 'let us', "you're": 'you are', "don't": 'do not',
+         "that's": 'that is', "i'm": 'i am', "we'll": 'we will', "there's": 'there is', "you've": 'you have', "can't": 'cannot',
+         "won't": 'will not', "isn't": 'is not', "here's": 'here is', "what's": 'what is', "we're": 'we are', "they're": 'they are'}
+
+
 def words(s):
-    return re.sub(r"[^a-z0-9' ]", ' ', s.lower().replace('-', ' ')).split()
+    """Words to compare what was meant with what the recogniser heard: digits and contractions written out the same way."""
+    s = s.lower().replace('\u2019', "'").replace('-', ' ')
+    out = []
+    for w in re.sub(r"[^a-z0-9' ]", ' ', s).split():
+        w = w.strip("'")
+        w = CONTR.get(w, NUM.get(w, w))
+        out += w.split()
+    return out
+
+
+def word_misses(text, heard):
+    """How many words of the line the recogniser did not hear, plus how many it heard that aren't in the line."""
+    a, b = words(text), words(heard)
+    same = sum(n for _, _, n in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks())
+    return (len(a) - same) + (len(b) - same)
 
 
 def check(x, sr, text, heard=None):
@@ -147,10 +168,10 @@ def check(x, sr, text, heard=None):
     if heard is None:
         segs, _ = recogniser().transcribe(x.astype('float32') if sr == 16000 else resample16(x, sr), language='en', beam_size=5)
         heard = ' '.join(s.text for s in segs).strip()
-    match = difflib.SequenceMatcher(None, words(text), words(heard)).ratio()
+    match = difflib.SequenceMatcher(None, words(text), words(heard), autojunk=False).ratio()
     n = len(words(text))
     talk = max(.1, speech - sum(gaps))
-    return {'heard': heard, 'match': round(match, 3), 'sec': round(len(x) / sr, 2), 'speech_sec': round(speech, 2),
+    return {'heard': heard, 'match': round(match, 3), 'misses': word_misses(text, heard), 'sec': round(len(x) / sr, 2), 'speech_sec': round(speech, 2),
             'wpm': round(n / speech * 60), 'wpm_no_pauses': round(n / talk * 60), 'pauses': gaps,
             'pitch': round(float(np.median(f0))) if f0 else None, 'peak_db': round(20 * np.log10(a.max() + 1e-9), 1),
             'clicks': clicks, 'cut_off': tail > .3}
@@ -172,8 +193,9 @@ def cut(x, sr, parts):
     are cut tight around their own words. Also returns what the recogniser heard inside each piece."""
     y = x if sr == 16000 else resample16(x, sr)
     segs, _ = recogniser().transcribe(y, language='en', beam_size=5, word_timestamps=True)
-    got = [(w.word, w.start, w.end) for s_ in segs for w in (s_.words or [])]
-    gw = [words(g[0])[0] if words(g[0]) else '' for g in got]
+    raw = [(w.word, w.start, w.end) for s_ in segs for w in (s_.words or [])]
+    got = [(nw, w[1], w[2]) for w in raw for nw in (words(w[0]) or [''])]   # one entry per normalised word, same times
+    gw = [g[0] for g in got]
     exp, owner = [], []
     for i, p in enumerate(parts):
         for w in words(p['text']): exp.append(w); owner.append(i)
@@ -201,7 +223,7 @@ def cut(x, sr, parts):
         elif q_ == i + 1: en = quiet(s1, first[q_][0]) if first[q_][0] > s1 else s1
         else: en = min(first[q_][0], s1 + .35)
         out[i] = x[int(st * sr):int(en * sr)]
-        heard[i] = ' '.join(g[0].strip() for g in got if g[1] >= st - .05 and g[2] <= en + .05)
+        heard[i] = ' '.join(g[0].strip() for g in raw if g[1] >= st - .05 and g[2] <= en + .05)
     return out, heard
 
 
@@ -224,7 +246,9 @@ pitches = []
 
 def verdict(u, m):
     why = []
-    if m.get('match', 0) < float(JOB.get('min_match', 0.92)): why.append('words')
+    n_ = len(words(u['text']))
+    if m.get('match', 0) < float(JOB.get('min_match', 0.92)) and not (n_ >= 6 and m.get('misses', 99) <= 2):
+        why.append('words')   # one wrong word in a long line is usually the recogniser (Kegel, nudge), not the voice
     if m.get('clicks', 0): why.append('clicks')
     if m.get('cut_off'): why.append('cut off')
     n = len(words(u['text']))
