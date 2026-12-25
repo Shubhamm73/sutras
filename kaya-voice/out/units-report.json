@@ -7081,5 +7081,407 @@
 "chunk": "018-r1-calm",
 "fail": []
 }
+},
+"s0306": {
+"s0306.1": {
+"heard": "10 more seconds,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.19,
+"speech_sec": 1.66,
+"wpm": 108,
+"wpm_no_pauses": 108,
+"pauses": [],
+"pitch": 198,
+"peak_db": -1.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-move",
+"fail": []
+}
+},
+"s0307": {
+"s0307.1": {
+"heard": "last breath here.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.49,
+"speech_sec": 4.34,
+"wpm": 41,
+"wpm_no_pauses": 52,
+"pauses": [
+0.4,
+0.5
+],
+"pitch": 179,
+"peak_db": -1.600000023841858,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-move",
+"fail": []
+}
+},
+"s0308": {
+"s0308.1": {
+"heard": "Now the other side.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.53,
+"speech_sec": 1.16,
+"wpm": 207,
+"wpm_no_pauses": 207,
+"pauses": [],
+"pitch": 187,
+"peak_db": -3.9000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0309": {
+"s0309.1": {
+"heard": "Soften your shoulders,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.88,
+"speech_sec": 3.6,
+"wpm": 50,
+"wpm_no_pauses": 60,
+"pauses": [
+0.6
+],
+"pitch": 188,
+"peak_db": -3.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-move",
+"fail": []
+}
+},
+"s0310": {
+"s0310.1": {
+"heard": "let your jaw go loose.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.35,
+"speech_sec": 3.04,
+"wpm": 99,
+"wpm_no_pauses": 99,
+"pauses": [],
+"pitch": 189,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-move",
+"fail": []
+}
+},
+"s0311": {
+"s0311.1": {
+"heard": "Breathe out and settle a little deeper.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.52,
+"speech_sec": 5.36,
+"wpm": 78,
+"wpm_no_pauses": 78,
+"pauses": [],
+"pitch": 180,
+"peak_db": -5.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-move",
+"fail": []
+}
+},
+"s0312": {
+"s0312.1": {
+"heard": "Good,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.66,
+"speech_sec": 2.56,
+"wpm": 23,
+"wpm_no_pauses": 23,
+"pauses": [],
+"pitch": 169,
+"peak_db": -5.300000190734863,
+"clicks": 1,
+"cut_off": false,
+"chunk": "019-r1-move",
+"fail": [
+"clicks"
+]
+}
+},
+"s0313": {
+"s0313.1": {
+"heard": "and gently release.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.65,
+"speech_sec": 1.54,
+"wpm": 117,
+"wpm_no_pauses": 117,
+"pauses": [],
+"pitch": 185,
+"peak_db": -7.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-move",
+"fail": []
+}
+},
+"s0314": {
+"s0314.1": {
+"heard": "Welcome to your practice.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.64,
+"speech_sec": 4.52,
+"wpm": 53,
+"wpm_no_pauses": 53,
+"pauses": [],
+"pitch": 189,
+"peak_db": -6.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0315": {
+"s0315.1": {
+"heard": "Settle in and let the day go quiet.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.19,
+"speech_sec": 4.08,
+"wpm": 118,
+"wpm_no_pauses": 145,
+"pauses": [
+0.32,
+0.46
+],
+"pitch": 191,
+"peak_db": -3.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-move",
+"fail": []
+}
+},
+"s0316": {
+"s0316.1": {
+"heard": "10 minutes for your body.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.77,
+"speech_sec": 3.64,
+"wpm": 82,
+"wpm_no_pauses": 82,
+"pauses": [],
+"pitch": 185,
+"peak_db": -7.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-move",
+"fail": []
+}
+},
+"s0317": {
+"s0317.1": {
+"heard": "Stand up and take one easy breath.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.16,
+"speech_sec": 5.04,
+"wpm": 83,
+"wpm_no_pauses": 83,
+"pauses": [],
+"pitch": 191,
+"peak_db": -6.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-move",
+"fail": []
+}
+},
+"s0318": {
+"s0318.1": {
+"heard": "An easy day for your body.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.5,
+"speech_sec": 3.32,
+"wpm": 108,
+"wpm_no_pauses": 121,
+"pauses": [
+0.34
+],
+"pitch": 186,
+"peak_db": -5.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-move",
+"fail": []
+}
+},
+"s0319": {
+"s0319.1": {
+"heard": "Eight minutes, slow and smooth.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.34,
+"speech_sec": 5.22,
+"wpm": 57,
+"wpm_no_pauses": 57,
+"pauses": [],
+"pitch": 181,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0320": {
+"s0320.1": {
+"heard": "Time to wind down.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.62,
+"speech_sec": 2.44,
+"wpm": 98,
+"wpm_no_pauses": 98,
+"pauses": [],
+"pitch": 181,
+"peak_db": -7.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-move",
+"fail": []
+}
+},
+"s0321": {
+"s0321.1": {
+"heard": "Lie back and let the bed hold you.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.31,
+"speech_sec": 4.84,
+"wpm": 99,
+"wpm_no_pauses": 107,
+"pauses": [
+0.34
+],
+"pitch": 189,
+"peak_db": -5.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-move",
+"fail": []
+}
+},
+"s0322": {
+"s0322.1": {
+"heard": "Sit tall, feet flat on the floor.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.65,
+"speech_sec": 3.44,
+"wpm": 122,
+"wpm_no_pauses": 122,
+"pauses": [],
+"pitch": 194,
+"peak_db": -4.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-move",
+"fail": []
+}
+},
+"s0323": {
+"s0323.1": {
+"heard": "Nobody can see this one.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.05,
+"speech_sec": 2.86,
+"wpm": 105,
+"wpm_no_pauses": 105,
+"pauses": [],
+"pitch": 190,
+"peak_db": -5.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-move",
+"fail": []
+}
+},
+"s0324": {
+"s0324.1": {
+"heard": "Just breathe.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.84,
+"speech_sec": 1.76,
+"wpm": 68,
+"wpm_no_pauses": 68,
+"pauses": [],
+"pitch": 203,
+"peak_db": -8.899999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-move",
+"fail": []
+}
+},
+"s0325": {
+"s0325.1": {
+"heard": "Beautiful work.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.83,
+"speech_sec": 2.62,
+"wpm": 46,
+"wpm_no_pauses": 46,
+"pauses": [],
+"pitch": 197,
+"peak_db": -8.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-move",
+"fail": []
+}
+},
+"s0326": {
+"s0326.1": {
+"heard": "Stay a moment and notice how you feel.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.21,
+"speech_sec": 3.84,
+"wpm": 125,
+"wpm_no_pauses": 179,
+"pauses": [
+0.36,
+0.44,
+0.36
+],
+"pitch": 183,
+"peak_db": -4.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-move",
+"fail": []
+}
 }
 }
