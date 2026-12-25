@@ -3867,5 +3867,13 @@
   }
  },
  "batch_chars": 800,
- "probe_done": true
+ "probe_done": true,
+ "errors": [
+  "quota: our share for 2026-12-25 (40 requests) is used; leaving the rest for the briefing"
+ ],
+ "summary": {
+  "units": 1021,
+  "passed": 610,
+  "pitch_median": 187.0
+ }
 }
