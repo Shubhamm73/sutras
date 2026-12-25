@@ -1,7 +1,7 @@
 {
- "spent_usd": 0.51886,
- "calls": 107,
- "audio_tokens": 57267,
+ "spent_usd": 0.53378,
+ "calls": 108,
+ "audio_tokens": 58913,
  "done": {
   "s2-Sulafat-A-med1.1": 0.00033,
   "s2-Sulafat-A-med1.2": 0.00044,
@@ -43,7 +43,8 @@
   "026-r1-move": 0.01525,
   "027-r1-move": 0.01499,
   "028-r1-move": 0.01501,
-  "029-r1-move": 0.01406
+  "029-r1-move": 0.01406,
+  "030-r1-move": 0.01492
  },
  "lost": {
   "usd": 0.04855,
@@ -2781,12 +2782,106 @@
    "takes": 1,
    "ok": true,
    "best": "s0521.1"
+  },
+  "s0522": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0522.1"
+  },
+  "s0523": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0523.1"
+  },
+  "s0524": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0524.1"
+  },
+  "s0525": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0525.1"
+  },
+  "s0526": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0526.1"
+  },
+  "s0527": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0527.1"
+  },
+  "s0528": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0528.1"
+  },
+  "s0529": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0529.1"
+  },
+  "s0530": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0530.1"
+  },
+  "s0531": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0531.1"
+  },
+  "s0532": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0532.1"
+  },
+  "s0533": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0533.1"
+  },
+  "s0534": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0534.1"
+  },
+  "s0535": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0535.1"
+  },
+  "s0536": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0536.1"
+  },
+  "s0537": {
+   "takes": 1,
+   "ok": false
+  },
+  "s0538": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0538.1"
+  },
+  "s0539": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0539.1"
+  },
+  "s0540": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0540.1"
   }
  },
  "day_calls": {
-  "2026-12-25": 29
+  "2026-12-25": 30
  },
- "seq": 29,
+ "seq": 30,
  "probe": {
   "pitch": 172.5,
   "wpm": 188.0,
