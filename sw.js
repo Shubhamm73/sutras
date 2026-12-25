@@ -1,5 +1,5 @@
 /* Sutras service worker: the app opens offline, and each day's news is always fetched fresh first. */
-const V='dr-v17',SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon.svg','./fonts/inter-latin.woff2','./fonts/noto-serif-latin.woff2'];
+const V='dr-v18',SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon.svg','./fonts/inter-latin.woff2','./fonts/noto-serif-latin.woff2'];
 /* a host that answers ./index.html with a redirect to ./ (Cloudflare does) gives a "redirected" copy, which a browser refuses
    to open as a page; clean() keeps the same page without that mark, so the offline copy always opens */
 const clean=res=>res&&res.redirected?res.blob().then(b=>new Response(b,{status:res.status,statusText:res.statusText,headers:res.headers})):Promise.resolve(res);

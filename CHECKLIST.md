@@ -13,6 +13,15 @@ Nothing goes live that misses this: every tap, swipe, screen and transition, inc
 - [x] "From tomorrow it should not happen again": rules 3.4. Three tests tell strong from fine, and the five weakest posts of every day are written again or swapped from the reserve. The checker sees that it was done and that the lines changed; whether a post is strong stays the writer's judgement.
 - [x] "I don't want to spend once by Gemini and then one to you to fix it": a day is paid for once. The list of paid runs, the checks in front of the key and the kept raw reading are described at the top of .github/workflows/briefing.yml, and scripts/test_day3.py proves the gate (9).
 
+## 25 Dec 2026: the app (his asks of 24 Dec, 10:48 PM, to 25 Dec, 12:03 PM IST)
+- [x] Home flickered on his phone and was jerky on laptop and tablet. A picture's whole turn was tied to about 150 dots of scroll, so a quick swipe ran it in 50 ms, and Chrome's address bar moved it again. Now a turn takes two thirds of a second at least, and the bar moves nothing.
+- [x] The thread broke at each swipe on laptop and tablet. It is one line now, down the gutter beside the words, with a loop thrown round the thing in each picture.
+- [x] The book still flickered on his phone. A turning page there is now one drawing instead of a dozen layers, and the fold keeps an even pace with the finger.
+- [x] Seen on the way: the flame looked like a drop of water; the thread's loops slid under the picture between posts.
+- [x] Whoever had opened the day before its posts were made better now gets the new ones, and a phone never plays an old recording against new times.
+- [ ] First light, made again, and an animation for Send: in a private preview for him first. Not live before his yes.
+- [ ] Seen by him: Home and the book on the S23, the thread on the MacBook.
+
 ## 24 Dec 2026, evening (his asks, 4:34 PM to 8:10 PM IST)
 - [x] The book turns its pages like a Kindle: held, followed, with its back showing; on a laptop with a two-finger drag or the arrows.
 - [x] The thread is a sketched, sewn line, never a neon tube, and the beads are one warm gold that belongs to it.

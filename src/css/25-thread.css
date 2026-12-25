@@ -1,7 +1,7 @@
 /* until the thread's small pieces are wound, nothing stands in for them */
 :root{--yarn:linear-gradient(#0000,#0000);--yarnv:var(--yarn);--sew:var(--yarn);--sewh:var(--yarn);--bd0:var(--yarn);--bd1:var(--yarn);--bd2:var(--yarn)}
 /* ===== the thread. u: how much of a piece is drawn (0 to 1), v: how much has been pulled through ===== */
-#home{position:relative}.thr{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:clip}.tk{position:absolute;left:0;width:1px;height:1px;pointer-events:none}
+#home{position:relative;--ty:72svh}.wide #home{--ty:80svh}/* what keeps the gutter bare while the thread is in the picture */.tcv{position:absolute;z-index:2;width:18px;background:var(--bg);transform-origin:50% 100%;pointer-events:none;will-change:transform}.thr{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:clip}.tk{position:absolute;left:0;width:1px;height:1px;pointer-events:none}
 .tG,.tS{position:absolute;left:0;pointer-events:none;overflow:visible}.tS{top:0;z-index:3}
 :is(.thr,.tS) stop,.tK linearGradient stop{stop-color:color-mix(in oklab,var(--tc) 62%,#fff)}
 .thr svg,.tS svg,.tK svg{display:block;overflow:visible;fill:none;stroke-linejoin:round}.tl{stroke-dasharray:1 1.2;stroke-dashoffset:calc(1 - var(--u,0) - var(--v,0))}
@@ -24,24 +24,25 @@
 html:not(.wide) .end .stage{position:relative}html:not(.wide) .end .words{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 /* the day's cloth, hung from the string of beads (24-cloth.js) */
 .cloth{position:relative;perspective:700px}.cw{position:relative;transform-origin:50% 0;opacity:0;transition:opacity .7s}.hung .cw{opacity:1}.cq,.cv{display:block;position:absolute;left:0;width:100%}.cq{top:0;height:calc(var(--ch) + 32px)}.cv{top:12px;height:var(--ch)}.cs{position:absolute;left:0;top:12px;opacity:0}.cs svg{display:block;overflow:visible;stroke:#FFE2B4;fill:none}.on .cw{will-change:transform}
-@keyframes tu{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes tv{from{stroke-dashoffset:0}to{stroke-dashoffset:-1}}
-@keyframes tu1{from{transform:translate3d(0,-100%,0)}to{transform:none}}@keyframes tu2{from{transform:translate3d(0,100%,0)}to{transform:none}}
+@keyframes tu{from{stroke-dashoffset:calc(1px - var(--v,0)*1px)}to{stroke-dashoffset:calc(0px - var(--v,0)*1px)}}
+@keyframes tu1{from{transform:translate3d(0,calc(-100% - 1px),0)}to{transform:none}}@keyframes tu2{from{transform:translate3d(0,calc(100% + 1px),0)}to{transform:none}}
 @keyframes tz3{from{opacity:0}to{opacity:1}}@keyframes tz{from{transform:scale(0)}60%{transform:scale(1.35)}to{transform:none}}
 @media(prefers-reduced-motion:no-preference){
-.sda .post{timeline-scope:--t,--u}.sda .tk{view-timeline:--u block}
-.sda .tG:not(.hdl){view-timeline:--g block}.sda .tG:not(.hdl) .tl{animation:tu 1s linear both;animation-timeline:--g;animation-range:cover 28svh cover calc(28svh + var(--h))}
-.sda .tS .tl{animation:tu 1s linear both,tv 1s linear forwards;animation-timeline:--u,--t;animation-range:cover 28svh cover calc(28svh + var(--sh1)),cover calc(100svh - var(--sh) - var(--gap) - 70px) cover calc(100svh - var(--sh) - 60px)}
-.wide.sda .tS .tl{animation-range:cover 28svh cover calc(28svh + var(--sh1)),cover 49svh cover 66svh}
-.sda .tW{view-timeline:--w block}.sda .tW :is(.w1,.w2){animation:tu1 1s linear both;animation-timeline:--w;animation-range:cover 28svh cover calc(28svh + var(--h))}.sda .tW .w2{animation-name:tu2}
-.sda .tb{view-timeline:--b block}.sda .tb i{animation:tz 1s linear both;animation-timeline:--b;animation-range:cover 28svh cover 34svh}
-.sda .tK{view-timeline:--k block}.sda .tK .tl{animation:tu 1s linear both;animation-timeline:--k;animation-range:cover 12svh cover 34svh}.sda .tK .ty{animation:tz3 1s linear both;animation-timeline:--k;animation-range:cover calc(12svh + var(--i)*22svh - 1px) cover calc(12.4svh + var(--i)*22svh)}.sda .tK .bd{animation:tz 1s linear both;animation-timeline:--k;animation-range:cover calc(13svh + var(--i)*1svh) cover calc(17svh + var(--i)*1svh)}
+/* every piece is drawn where it passes the same height of the screen, --ty from its top. Counted from the top (exit-crossing) and in small
+   viewport heights, so an address bar that comes or goes moves nothing */
+.sda .post{timeline-scope:--u}.sda .tk{view-timeline:--u block}
+.sda .tG:not(.hdl){view-timeline:--g block}.sda .tG:not(.hdl) .tl{animation:tu 1s linear both;animation-timeline:--g;animation-range:exit-crossing calc(0px - var(--ty)) exit-crossing calc(var(--h) - var(--ty))}
+.sda .tS .tl{animation:tu 1s linear both;animation-timeline:--u;animation-range:exit-crossing calc(0px - var(--ty)) exit-crossing calc(var(--sh1) - var(--ty))}
+.sda .tW{view-timeline:--w block}.sda .tW :is(.w1,.w2){animation:tu1 1s linear both;animation-timeline:--w;animation-range:exit-crossing calc(0px - var(--ty)) exit-crossing calc(var(--h) - var(--ty))}.sda .tW .w2{animation-name:tu2}
+.sda .tb{view-timeline:--b block}.sda .tb i{animation:tz 1s linear both;animation-timeline:--b;animation-range:exit-crossing calc(0px - var(--ty)) exit-crossing calc(6svh - var(--ty))}
+.sda .tK{view-timeline:--k block}.sda .tK .tl{animation:tu 1s linear both;animation-timeline:--k;animation-range:exit-crossing -88svh exit-crossing -66svh}.sda .tK .ty{animation:tz3 1s linear both;animation-timeline:--k;animation-range:exit-crossing calc(var(--i)*22svh - 88svh - 1px) exit-crossing calc(var(--i)*22svh - 87.6svh)}.sda .tK .bd{animation:tz 1s linear both;animation-timeline:--k;animation-range:exit-crossing calc(var(--i)*1svh - 87svh) exit-crossing calc(var(--i)*1svh - 83svh)}
 /* the first of the day draws itself: out of the word, down, and over the first thing */
 .hdl .tl{animation:tu 1.1s .35s cubic-bezier(.5,.1,.5,1) both}.sda .wf{animation:tz3 .01s 3.1s both}
-.sda .tS.first .tl{animation:tu 1.7s 1.4s cubic-bezier(.35,.1,.3,1) both,tv 1s linear forwards;animation-timeline:auto,--t;animation-range:normal,cover calc(100svh - var(--sh) - var(--gap) - 70px) cover calc(100svh - var(--sh) - 60px)}.wide.sda .tS.first .tl{animation-range:normal,cover 49svh cover 66svh}
+.sda .tS.first .tl{animation:tu 1.7s 1.4s cubic-bezier(.35,.1,.3,1) both;animation-timeline:auto;animation-range:normal}
 }
 /* the day's first light (24-dawn.js): what covers the first picture until the thread touches it. The thread is quicker that once */
 .dawn{position:absolute;inset:-1px 0;z-index:2;overflow:hidden;pointer-events:none}.dawn i{position:absolute;display:block}.dawn .sh{inset:0;background:var(--bg)}.dawn .ir{background:radial-gradient(closest-side,transparent 1%,var(--bg) 7.5%);will-change:transform,opacity}.dawn .gl{opacity:0;border-radius:50%;background:radial-gradient(closest-side,#FFE7C0,#F4C98A66 30%,#F4A34000);will-change:transform,opacity}.lt .dawn .gl{background:radial-gradient(closest-side,#F4B25A99,#F4C98A55 35%,#F4A34000)}
-.dawning .hdl .tl{animation-duration:.75s;animation-delay:.1s}.sda .dawning .wf{animation-delay:2.3s}.sda .dawning .tS.first .tl{animation-duration:1.5s,1s;animation-delay:.8s,0s;animation-timing-function:cubic-bezier(.3,.2,.35,1),linear}
+.dawning .hdl .tl{animation-duration:.75s;animation-delay:.1s}.sda .dawning .wf{animation-delay:2.3s}.sda .dawning .tS.first .tl{animation-duration:1.5s;animation-delay:.8s;animation-timing-function:cubic-bezier(.3,.2,.35,1)}
 /* the word it comes from: the letters hang from the thread, as they do from their own top line */
 .hd{position:relative;padding:4px var(--side) 0}.hd .day{padding:0;display:block}.hd .mean{display:flex;align-items:flex-start;gap:16px;margin-top:8px}.su i{display:inline-block;width:0;height:0}.su{flex:none;margin-top:-.065em;font:500 46px/66px NS,DV,serif;height:66px;color:var(--ink);letter-spacing:0}.mean p{color:color-mix(in oklab,var(--ink) 74%,var(--bg));font:400 18px/1.42 var(--serif);letter-spacing:-.004em;padding-top:27px;text-wrap:balance}.mean .nb{white-space:nowrap}@media(min-width:1000px) and (max-width:1119px){.mean p{max-width:16em}}/* there the thread turns down just past one line of it */
 @media(min-width:700px){.hd .day,.hd .mean{max-width:620px;margin-left:auto;margin-right:auto}}

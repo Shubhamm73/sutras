@@ -1,6 +1,5 @@
 /* ===== scenes: one frame for every post, 412 by 360. Nothing here moves but transform and opacity.
-   Each movement is written once, as one second of keyframes. The scroll plays it (below); where the browser can't tie
-   it to the scroll, --p (0 to 1, set by 30-home.js) steps the very same second ===== */
+   Each movement is written once, as one second of keyframes, and --p says how much of that second has passed ===== */
 .stage{position:sticky;top:0;z-index:2;height:var(--sh);background:var(--bg);container-type:normal}
 /* the words slip softly under the picture; the thread runs beside them, in the margin, and stays whole */
 .stage::after{content:'';position:absolute;left:calc(var(--side) - 2px);right:calc(var(--side) - 2px);top:100%;height:26px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
@@ -65,11 +64,10 @@
 .w-lift .ph2{animation-name:pl;-webkit-mask:linear-gradient(#000 38%,#0000 74%);mask:linear-gradient(#000 38%,#0000 74%)}
 .w-lift .hush{display:none}.w-lift .b2{animation-name:lg}@keyframes lg{0%,6%{opacity:0}40%,100%{opacity:1}}.w-lift .B{animation-name:lfb}@keyframes lfb{0%,18%{opacity:0;transform:translateY(34%)}52%{opacity:1}90%,100%{opacity:1;transform:none}}
 
-/* ---- tied to the scroll: the turn begins as the words of the underside come into sight, and is complete when they are where the eye reads ---- */
-.sda .post{timeline-scope:--t}.sda .mk{view-timeline:--t block}
-@media(prefers-reduced-motion:no-preference){.sda .post .st *{animation-timeline:--t;animation-duration:auto;animation-range:cover calc(100svh - var(--sh) - var(--gap) - 84px) cover calc(100svh - var(--sh) - 22px)}}
-.nosda .post .st *{animation-play-state:paused;animation-delay:calc(var(--p,0)*-1s)}
-@media(prefers-reduced-motion:reduce){.post .st *{animation-play-state:paused;animation-delay:calc(var(--p,0)*-1s);transition:none}.post .st{transition:opacity .2s}}
+/* ---- tied to the scroll: the turn begins as the words of the underside come into sight, and is complete when they are where the eye reads. --p
+   (0 to 1) comes from the follower in 30-home.js ---- */
+.post .st *{animation-play-state:paused;animation-delay:calc(var(--p,0)*-1s)}
+@media(prefers-reduced-motion:reduce){.post .st *{transition:none}.post .st{transition:opacity .2s}}
 /* already open: in the fuller story, on Sunday, in the card we send */
-.story .st *,.bkv .st *,.st.fix *,.st.fix{animation-timeline:auto!important;animation-play-state:paused!important;animation-delay:-1s!important;animation-duration:1s!important}.st.fix.shut *,.st.fix.shut{animation-delay:0s!important}
+.story .st *,.bkv .st *,.st.fix *,.st.fix{animation-play-state:paused!important;animation-delay:-1s!important;animation-duration:1s!important}.st.fix.shut *,.st.fix.shut{animation-delay:0s!important}
 .flat{position:fixed;left:-3000px;top:0;container-type:inline-size;pointer-events:none}

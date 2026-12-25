@@ -25,19 +25,21 @@ const rateOf=()=>[.88,1,1.15][{s:0,f:2}[SET.rate]??1];
 /* the bead lights: on the player's thread, and on the page */
 function ring(i){const b=$$('.pb',player)[i];if(b){b.classList.add('on');if(!RM.matches)b.animate([{transform:'scale(.4)'},{transform:'scale(2.3)',offset:.3},{transform:'none'}],{duration:900,easing:'ease-out'})}const s=PL.seg[i],a=s&&s.n>=0&&artOf(s.n);if(a&&!RM.matches){const t=$('.top',a);t.animate([{opacity:.45},{opacity:1}],{duration:900,easing:'ease-out'})}buzz(5)}
 const toggle=()=>{if(PL.gap){if(PL.held){PL.held=0;PL.play=true;PL.go()}else{PL.held=1;PL.play=false;PL.gap=++gapN;clearTimeout(PL.w);if(PL.c)PL.c.pause()}pp();return}PL.play?PL.a.pause():PL.a.play().catch(()=>{})};
+const HUSH='data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACA'+'gICA'.repeat(267);
 async function listen(){if(PL.on){toggle();return}
  const d=DAY&&DAY.date;if(!d)return;if(LAY.length)history.go(-LAY.length);
- /* the sound must start inside the tap, or phones refuse it; the parts list follows a moment later */
- const a=PL.a||(PL.a=new Audio);a.preload='auto';const url='data/audio/brief-'+d+'.mp3';a.src=url;PL.on=true;PL.gap=0;PL.used={};PL.C=null;PL.cue=null;
+ /* the sound must start inside the tap, or phones refuse it: a breath of silence starts there, and the recording takes its place as soon
+    as the parts list says which one it is. Its size stands in its address, so new times never meet an older sound */
+ const a=PL.a||(PL.a=new Audio);a.preload='auto';a.src=HUSH;a.loop=true;PL.on=true;PL.gap=0;PL.used={};PL.C=null;PL.cue=null;
  /* the bell's own player is woken inside the same tap */
  if(!PL.c){PL.c=new Audio(CUEDIR+'bell.mp3');PL.c.preload='auto'}PL.c.muted=true;PL.c.onended=PL.c.onerror=null;{const q=PL.c.play();if(q)q.then(()=>{if(!PL.gap){PL.c.pause();PL.c.currentTime=0}}).catch(()=>{})}PL.d=d;PL.i=0;PL.seg=[];PL.open=-1;PL.wait=true;bar();navPaint();const pr=a.play();a.muted=true;if(pr)pr.catch(()=>{});
  const J=await briefOf(d);if(!PL.on)return;if(!J){stop();toast('There’s no recording for this one yet.');return}
  const at=new Map(J.parts.filter(x=>x.to).map(x=>[x.to,x])),S=[],hi=J.parts.find(x=>/^(hello|open)$/.test(x.ch)),by=J.parts.find(x=>/^(bye|close|end)$/.test(x.ch));
  if(hi)S.push({...hi,n:-1});LIST.forEach((p,i)=>{const x=at.get(p.key);if(x)S.push({...x,n:i})});if(by)S.push({...by,n:LIST.length});if(S.filter(x=>x.n>=0&&x.n<LIST.length).length<3){stop();toast('There’s no recording for this one yet.');return}
- PL.seg=S;cuesOf().then(cuesReady).catch(()=>{});
+ PL.seg=S;const base='data/audio/brief-'+d+'.mp3',url=base+(+J.size||+J.dur?'?v='+(+J.size||+J.dur):'');a.loop=false;a.src=url;{const q=a.play();if(q)q.catch(()=>{})}cuesOf().then(cuesReady).catch(()=>{});
  const go=()=>{a.muted=false;seg(0)};
  /* a server that can't serve parts of a file: take the whole recording first (it is kept for offline too) */
- const whole=async()=>{let r=null;try{const c=await caches.open('sutras-audio');r=await c.match(url);if(!r){r=await fetch(url);if(r.ok)await c.put(url,r.clone())}}catch(e){r=await fetch(url).catch(()=>null)}return r&&r.ok?URL.createObjectURL(await r.blob()):null};
+ const whole=async()=>{let r=null;try{const c=await caches.open('sutras-audio');r=await c.match(url);if(!r){r=await fetch(url);if(r.ok)await c.put(url,r.clone())}/* an older reading of the same day goes */for(const k of await c.keys())if(k.url.split('?')[0].endsWith(base)&&!k.url.endsWith(url))c.delete(k)}catch(e){r=await fetch(url).catch(()=>null)}return r&&r.ok?URL.createObjectURL(await r.blob()):null};
  const ready=()=>new Promise((y,n)=>{if(a.readyState>=1)return y();if(a.error)return n();a.addEventListener('loadedmetadata',y,{once:true});a.addEventListener('error',n,{once:true});setTimeout(n,9000)});
  try{await ready();const k=a.seekable;if(!k.length||k.end(k.length-1)<S[S.length-1].t0)throw 0;go();idle(whole)}
  catch(e){const b=await whole().catch(()=>null);if(!PL.on)return;if(!b){stop();toast('The recording needs the internet the first time.');return}a.src=b;PL.blob=b;try{await ready()}catch(x){}a.play().catch(()=>{});go()}}
