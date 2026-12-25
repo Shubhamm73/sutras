@@ -6261,5 +6261,412 @@
 "pitch"
 ]
 }
+},
+"s0264": {
+"s0264.1": {
+"heard": "It's quiet top,",
+"match": 0.571,
+"misses": 3,
+"sec": 1.66,
+"speech_sec": 1.6,
+"wpm": 112,
+"wpm_no_pauses": 112,
+"pauses": [],
+"pitch": 174,
+"peak_db": -4.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "017-r1-calm",
+"fail": [
+"words"
+]
+}
+},
+"s0265": {
+"s0265.1": {
+"heard": "now let that mountain be you.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.06,
+"speech_sec": 3.68,
+"wpm": 98,
+"wpm_no_pauses": 130,
+"pauses": [
+0.3,
+0.62
+],
+"pitch": 170,
+"peak_db": -4.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "017-r1-calm",
+"fail": []
+}
+},
+"s0266": {
+"s0266.1": {
+"heard": "Your legs are its base,",
+"match": 1.0,
+"misses": 0,
+"sec": 4.14,
+"speech_sec": 2.08,
+"wpm": 144,
+"wpm_no_pauses": 144,
+"pauses": [],
+"pitch": 176,
+"peak_db": -7.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "017-r1-calm",
+"fail": []
+}
+},
+"s0267": {
+"s0267.1": {
+"heard": "your shoulders are its slopes,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.68,
+"speech_sec": 2.34,
+"wpm": 128,
+"wpm_no_pauses": 128,
+"pauses": [],
+"pitch": 176,
+"peak_db": -4.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "017-r1-calm",
+"fail": []
+}
+},
+"s0268": {
+"s0268.1": {
+"heard": "your head its peak.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.49,
+"speech_sec": 2.92,
+"wpm": 82,
+"wpm_no_pauses": 113,
+"pauses": [
+0.44,
+0.36
+],
+"pitch": 168,
+"peak_db": -7.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "017-r1-calm",
+"fail": []
+}
+},
+"s0269": {
+"s0269.1": {
+"heard": "The sun comes up,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.24,
+"speech_sec": 1.58,
+"wpm": 152,
+"wpm_no_pauses": 152,
+"pauses": [],
+"pitch": 180,
+"peak_db": -4.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "017-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0270": {
+"s0270.1": {
+"heard": "the sun goes down,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.11,
+"speech_sec": 1.32,
+"wpm": 182,
+"wpm_no_pauses": 182,
+"pauses": [],
+"pitch": 173,
+"peak_db": -5.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "017-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0271": {
+"s0271.1": {
+"heard": "the mountain sits.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.29,
+"speech_sec": 1.34,
+"wpm": 134,
+"wpm_no_pauses": 134,
+"pauses": [],
+"pitch": 173,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "017-r1-calm",
+"fail": []
+}
+},
+"s0272": {
+"s0272.1": {
+"heard": "Rain comes and wind and snow,",
+"match": 1.0,
+"misses": 0,
+"sec": 4.88,
+"speech_sec": 3.6,
+"wpm": 100,
+"wpm_no_pauses": 122,
+"pauses": [
+0.64
+],
+"pitch": 174,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "017-r1-calm",
+"fail": []
+}
+},
+"s0273": {
+"s0273.1": {
+"heard": "your days have weather too.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.24,
+"speech_sec": 1.94,
+"wpm": 155,
+"wpm_no_pauses": 155,
+"pauses": [],
+"pitch": 189,
+"peak_db": -7.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "017-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0274": {
+"s0274.1": {
+"heard": "Let it pass.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.84,
+"speech_sec": 1.28,
+"wpm": 141,
+"wpm_no_pauses": 141,
+"pauses": [],
+"pitch": 197,
+"peak_db": -6.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "017-r1-calm",
+"fail": []
+}
+},
+"s0275": {
+"s0275.1": {
+"heard": "If you feel restless, let it be wind.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.11,
+"speech_sec": 2.92,
+"wpm": 164,
+"wpm_no_pauses": 198,
+"pauses": [
+0.5
+],
+"pitch": 183,
+"peak_db": -6.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "017-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0276": {
+"s0276.1": {
+"heard": "Feel it and stay.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.92,
+"speech_sec": 1.92,
+"wpm": 125,
+"wpm_no_pauses": 171,
+"pauses": [
+0.52
+],
+"pitch": 183,
+"peak_db": -6.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "017-r1-calm",
+"fail": []
+}
+},
+"s0277": {
+"s0277.1": {
+"heard": "Seasons change,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.34,
+"speech_sec": 1.34,
+"wpm": 90,
+"wpm_no_pauses": 90,
+"pauses": [],
+"pitch": 195,
+"peak_db": -4.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "017-r1-calm",
+"fail": []
+}
+},
+"s0278": {
+"s0278.1": {
+"heard": "the mountain does not hurry.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.47,
+"speech_sec": 1.76,
+"wpm": 170,
+"wpm_no_pauses": 170,
+"pauses": [],
+"pitch": 171,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "017-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0279": {
+"s0279.1": {
+"heard": "Feel the strength in your back.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.95,
+"speech_sec": 2.02,
+"wpm": 178,
+"wpm_no_pauses": 178,
+"pauses": [],
+"pitch": 175,
+"peak_db": -6.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "017-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0280": {
+"s0280.1": {
+"heard": "Quietly there,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.14,
+"speech_sec": 1.02,
+"wpm": 118,
+"wpm_no_pauses": 118,
+"pauses": [],
+"pitch": 179,
+"peak_db": -10.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "017-r1-calm",
+"fail": []
+}
+},
+"s0281": {
+"s0281.1": {
+"heard": "under all the weather, you are still and you are strong.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.71,
+"speech_sec": 4.84,
+"wpm": 136,
+"wpm_no_pauses": 183,
+"pauses": [
+0.58,
+0.66
+],
+"pitch": 173,
+"peak_db": -5.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "017-r1-calm",
+"fail": []
+}
+},
+"s0282": {
+"s0282.1": {
+"heard": "Breathing,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.68,
+"speech_sec": 0.7,
+"wpm": 86,
+"wpm_no_pauses": 86,
+"pauses": [],
+"pitch": 190,
+"peak_db": -8.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "017-r1-calm",
+"fail": []
+}
+},
+"s0283": {
+"s0283.1": {
+"heard": "sitting,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.11,
+"speech_sec": 0.74,
+"wpm": 81,
+"wpm_no_pauses": 81,
+"pauses": [],
+"pitch": 188,
+"peak_db": -7.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "017-r1-calm",
+"fail": []
+}
+},
+"s0284": {
+"s0284.1": {
+"heard": "being here.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.62,
+"speech_sec": 0.94,
+"wpm": 128,
+"wpm_no_pauses": 128,
+"pauses": [],
+"pitch": 159,
+"peak_db": -8.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "017-r1-calm",
+"fail": []
+}
 }
 }

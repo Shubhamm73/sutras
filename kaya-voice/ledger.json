@@ -1,7 +1,7 @@
 {
- "spent_usd": 0.32285,
- "calls": 94,
- "audio_tokens": 35638,
+ "spent_usd": 0.33683,
+ "calls": 95,
+ "audio_tokens": 37180,
  "done": {
   "s2-Sulafat-A-med1.1": 0.00033,
   "s2-Sulafat-A-med1.2": 0.00044,
@@ -30,7 +30,8 @@
   "013-r1-calm": 0.01986,
   "014-r1-calm": 0.01598,
   "015-r1-calm": 0.0184,
-  "016-r1-calm": 0.01529
+  "016-r1-calm": 0.01529,
+  "017-r1-calm": 0.01398
  },
  "lost": {
   "usd": 0.04855,
@@ -1531,12 +1532,110 @@
   "s0263": {
    "takes": 1,
    "ok": false
+  },
+  "s0264": {
+   "takes": 1,
+   "ok": false
+  },
+  "s0265": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0265.1"
+  },
+  "s0266": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0266.1"
+  },
+  "s0267": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0267.1"
+  },
+  "s0268": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0268.1"
+  },
+  "s0269": {
+   "takes": 1,
+   "ok": false
+  },
+  "s0270": {
+   "takes": 1,
+   "ok": false
+  },
+  "s0271": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0271.1"
+  },
+  "s0272": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0272.1"
+  },
+  "s0273": {
+   "takes": 1,
+   "ok": false
+  },
+  "s0274": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0274.1"
+  },
+  "s0275": {
+   "takes": 1,
+   "ok": false
+  },
+  "s0276": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0276.1"
+  },
+  "s0277": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0277.1"
+  },
+  "s0278": {
+   "takes": 1,
+   "ok": false
+  },
+  "s0279": {
+   "takes": 1,
+   "ok": false
+  },
+  "s0280": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0280.1"
+  },
+  "s0281": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0281.1"
+  },
+  "s0282": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0282.1"
+  },
+  "s0283": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0283.1"
+  },
+  "s0284": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0284.1"
   }
  },
  "day_calls": {
-  "2026-12-25": 16
+  "2026-12-25": 17
  },
- "seq": 16,
+ "seq": 17,
  "probe": {
   "pitch": 172.5,
   "wpm": 188.0,
