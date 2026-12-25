@@ -46,7 +46,7 @@ function storyOpen(p,o={}){if(!p||performance.now()-opening<420)return;opening=p
 document.addEventListener('click',async e=>{const T=e.target;if(T.closest('#nav,#sheet,#player,#toast'))return;
  const host=T.closest('[data-id]'),p=host&&host._p;let b;
  if(b=T.closest('[data-keep]'))return void(p&&keepTap(p,b));
- if(T.closest('[data-send]'))return void(p&&sendTap(p));
+ if(T.closest('[data-send]'))return void(p&&sendTap(p,T.closest('[data-send]')));
  if(T.closest('[data-older]'))return olderOpen();
  if(T.closest('[data-again]'))return location.reload();
  if(b=T.closest('.tm')){termTap(b);return}
