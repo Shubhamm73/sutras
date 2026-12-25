@@ -1,0 +1,37 @@
+# Kaya's voice lines (Shubham's gym app), recorded once with the same Gemini key, on the work branch kaya-voice only.
+# Runs only on a push to kaya-voice that changes kaya-voice/job.json. Never on main, never deploys, commits only kaya-voice/.
+name: Kaya voice (work branch)
+on:
+  push:
+    branches: [kaya-voice]
+    paths: ['kaya-voice/job.json']
+permissions:
+  contents: write
+concurrency:
+  group: kaya-voice
+  cancel-in-progress: false
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: kaya-voice }
+      - name: Tools
+        run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
+          python3 -m pip install -q --break-system-packages numpy faster-whisper
+      - name: Record and check
+        run: python3 kaya-voice/run.py
+      - name: Commit (kaya-voice/ only)
+        if: always()
+        run: |
+          git config user.name "kaya-voice-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A kaya-voice/
+          if git diff --cached --name-only | grep -qv '^kaya-voice/'; then echo "::error::Refusing to commit outside kaya-voice/."; exit 1; fi
+          git diff --cached --quiet && { echo "Nothing new."; exit 0; }
+          git commit -m "Kaya voice takes [skip ci]"
+          git push origin HEAD:kaya-voice || { git pull --rebase origin kaya-voice && git push origin HEAD:kaya-voice; }

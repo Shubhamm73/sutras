@@ -1,0 +1,177 @@
+{
+ "about": "Voice samples for Kaya: 3 voices x the same 11 sentences, 2 takes each.",
+ "model": "gemini-3.8-flash-tts",
+ "cap_usd": 0.25,
+ "takes": 2,
+ "minutes": 40,
+ "recogniser": "small.en",
+ "voice": "Sulafat",
+ "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
+ "items": [
+  {
+   "id": "sample-Sulafat-med1",
+   "voice": "Sulafat",
+   "text": "Come and sit with me."
+  },
+  {
+   "id": "sample-Sulafat-med2",
+   "voice": "Sulafat",
+   "text": "Any seat is fine, as long as your back is long and easy."
+  },
+  {
+   "id": "sample-Sulafat-med3",
+   "voice": "Sulafat",
+   "text": "Let your eyes close, or rest them softly on one spot."
+  },
+  {
+   "id": "sample-Sulafat-med4",
+   "voice": "Sulafat",
+   "text": "Just this breath."
+  },
+  {
+   "id": "sample-Sulafat-yoga1",
+   "voice": "Sulafat",
+   "text": "Low lunge."
+  },
+  {
+   "id": "sample-Sulafat-yoga2",
+   "voice": "Sulafat",
+   "text": "Left foot forward, right knee down."
+  },
+  {
+   "id": "sample-Sulafat-yoga3",
+   "voice": "Sulafat",
+   "text": "Breathe out, and let your hips sink forward."
+  },
+  {
+   "id": "sample-Sulafat-rem1",
+   "voice": "Sulafat",
+   "text": "Hey, you."
+  },
+  {
+   "id": "sample-Sulafat-rem2",
+   "voice": "Sulafat",
+   "text": "No bike ride yet today."
+  },
+  {
+   "id": "sample-Sulafat-rem3",
+   "voice": "Sulafat",
+   "text": "Twenty easy minutes would feel so good."
+  },
+  {
+   "id": "sample-Sulafat-rem4",
+   "voice": "Sulafat",
+   "text": "I'll be right here."
+  },
+  {
+   "id": "sample-Vindemiatrix-med1",
+   "voice": "Vindemiatrix",
+   "text": "Come and sit with me."
+  },
+  {
+   "id": "sample-Vindemiatrix-med2",
+   "voice": "Vindemiatrix",
+   "text": "Any seat is fine, as long as your back is long and easy."
+  },
+  {
+   "id": "sample-Vindemiatrix-med3",
+   "voice": "Vindemiatrix",
+   "text": "Let your eyes close, or rest them softly on one spot."
+  },
+  {
+   "id": "sample-Vindemiatrix-med4",
+   "voice": "Vindemiatrix",
+   "text": "Just this breath."
+  },
+  {
+   "id": "sample-Vindemiatrix-yoga1",
+   "voice": "Vindemiatrix",
+   "text": "Low lunge."
+  },
+  {
+   "id": "sample-Vindemiatrix-yoga2",
+   "voice": "Vindemiatrix",
+   "text": "Left foot forward, right knee down."
+  },
+  {
+   "id": "sample-Vindemiatrix-yoga3",
+   "voice": "Vindemiatrix",
+   "text": "Breathe out, and let your hips sink forward."
+  },
+  {
+   "id": "sample-Vindemiatrix-rem1",
+   "voice": "Vindemiatrix",
+   "text": "Hey, you."
+  },
+  {
+   "id": "sample-Vindemiatrix-rem2",
+   "voice": "Vindemiatrix",
+   "text": "No bike ride yet today."
+  },
+  {
+   "id": "sample-Vindemiatrix-rem3",
+   "voice": "Vindemiatrix",
+   "text": "Twenty easy minutes would feel so good."
+  },
+  {
+   "id": "sample-Vindemiatrix-rem4",
+   "voice": "Vindemiatrix",
+   "text": "I'll be right here."
+  },
+  {
+   "id": "sample-Achernar-med1",
+   "voice": "Achernar",
+   "text": "Come and sit with me."
+  },
+  {
+   "id": "sample-Achernar-med2",
+   "voice": "Achernar",
+   "text": "Any seat is fine, as long as your back is long and easy."
+  },
+  {
+   "id": "sample-Achernar-med3",
+   "voice": "Achernar",
+   "text": "Let your eyes close, or rest them softly on one spot."
+  },
+  {
+   "id": "sample-Achernar-med4",
+   "voice": "Achernar",
+   "text": "Just this breath."
+  },
+  {
+   "id": "sample-Achernar-yoga1",
+   "voice": "Achernar",
+   "text": "Low lunge."
+  },
+  {
+   "id": "sample-Achernar-yoga2",
+   "voice": "Achernar",
+   "text": "Left foot forward, right knee down."
+  },
+  {
+   "id": "sample-Achernar-yoga3",
+   "voice": "Achernar",
+   "text": "Breathe out, and let your hips sink forward."
+  },
+  {
+   "id": "sample-Achernar-rem1",
+   "voice": "Achernar",
+   "text": "Hey, you."
+  },
+  {
+   "id": "sample-Achernar-rem2",
+   "voice": "Achernar",
+   "text": "No bike ride yet today."
+  },
+  {
+   "id": "sample-Achernar-rem3",
+   "voice": "Achernar",
+   "text": "Twenty easy minutes would feel so good."
+  },
+  {
+   "id": "sample-Achernar-rem4",
+   "voice": "Achernar",
+   "text": "I'll be right here."
+  }
+ ]
+}
