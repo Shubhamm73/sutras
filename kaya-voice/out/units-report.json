@@ -21203,6 +21203,24 @@
 "fail": [
 "pace"
 ]
+},
+"r2-stand-1.3": {
+"heard": "a minute on your feet whenever it suits you.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.35,
+"speech_sec": 4.08,
+"wpm": 132,
+"wpm_no_pauses": 148,
+"pauses": [
+0.42
+],
+"pitch": 202,
+"peak_db": -8.100000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "068-r3-reminder",
+"fail": []
 }
 },
 "r2-stand-2": {
