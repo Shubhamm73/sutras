@@ -9399,5 +9399,356 @@
 "chunk": "024-r1-move",
 "fail": []
 }
+},
+"s0424": {
+"s0424.1": {
+"heard": "No pushing.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.15,
+"speech_sec": 2.9,
+"wpm": 41,
+"wpm_no_pauses": 74,
+"pauses": [
+1.28
+],
+"pitch": 203,
+"peak_db": -7.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "025-r1-move",
+"fail": []
+}
+},
+"s0425": {
+"s0425.1": {
+"heard": "Chest opener.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.37,
+"speech_sec": 0.96,
+"wpm": 125,
+"wpm_no_pauses": 125,
+"pauses": [],
+"pitch": 194,
+"peak_db": -0.8999999761581421,
+"clicks": 0,
+"cut_off": false,
+"chunk": "025-r1-move",
+"fail": []
+}
+},
+"s0426": {
+"s0426.1": {
+"heard": "Join your hands behind your back and straighten your arms.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.09,
+"speech_sec": 4.44,
+"wpm": 135,
+"wpm_no_pauses": 135,
+"pauses": [],
+"pitch": 203,
+"peak_db": -2.799999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "025-r1-move",
+"fail": []
+}
+},
+"s0427": {
+"s0427.1": {
+"heard": "Lift your hands a little.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.33,
+"speech_sec": 2.2,
+"wpm": 136,
+"wpm_no_pauses": 136,
+"pauses": [],
+"pitch": 200,
+"peak_db": -3.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "025-r1-move",
+"fail": []
+}
+},
+"s0428": {
+"s0428.1": {
+"heard": "Chest up, chin level.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.7,
+"speech_sec": 3.06,
+"wpm": 78,
+"wpm_no_pauses": 130,
+"pauses": [
+0.56,
+0.66
+],
+"pitch": 189,
+"peak_db": -3.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "025-r1-move",
+"fail": []
+}
+},
+"s0429": {
+"s0429.1": {
+"heard": "Breathe into the front of your shoulders.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.86,
+"speech_sec": 2.8,
+"wpm": 150,
+"wpm_no_pauses": 150,
+"pauses": [],
+"pitch": 188,
+"peak_db": -5.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "025-r1-move",
+"fail": []
+}
+},
+"s0430": {
+"s0430.1": {
+"heard": "Prayer stretch.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.09,
+"speech_sec": 1.68,
+"wpm": 71,
+"wpm_no_pauses": 97,
+"pauses": [
+0.44
+],
+"pitch": 170,
+"peak_db": -3.9000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "025-r1-move",
+"fail": []
+}
+},
+"s0431": {
+"s0431.1": {
+"heard": "Palms together in front of your chest.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.29,
+"speech_sec": 2.44,
+"wpm": 172,
+"wpm_no_pauses": 172,
+"pauses": [],
+"pitch": 197,
+"peak_db": -4.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "025-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0432": {
+"s0432.1": {
+"heard": "Lower your hands and keep your palms pressed.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.21,
+"speech_sec": 4.46,
+"wpm": 108,
+"wpm_no_pauses": 133,
+"pauses": [
+0.54,
+0.3
+],
+"pitch": 200,
+"peak_db": -4.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "025-r1-move",
+"fail": []
+}
+},
+"s0433": {
+"s0433.1": {
+"heard": "Stop where your wrists feel it.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.46,
+"speech_sec": 2.2,
+"wpm": 164,
+"wpm_no_pauses": 164,
+"pauses": [],
+"pitch": 200,
+"peak_db": -3.9000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "025-r1-move",
+"fail": []
+}
+},
+"s0434": {
+"s0434.1": {
+"heard": "Quad stretch.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.93,
+"speech_sec": 1.72,
+"wpm": 70,
+"wpm_no_pauses": 100,
+"pauses": [
+0.52
+],
+"pitch": 171,
+"peak_db": -5.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "025-r1-move",
+"fail": []
+}
+},
+"s0435": {
+"s0435.1": {
+"heard": "Bend your left knee and hold the ankle behind you.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.61,
+"speech_sec": 3.4,
+"wpm": 176,
+"wpm_no_pauses": 176,
+"pauses": [],
+"pitch": 197,
+"peak_db": -5.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "025-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0436": {
+"s0436.1": {
+"heard": "Right knee now.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.44,
+"speech_sec": 0.8,
+"wpm": 225,
+"wpm_no_pauses": 225,
+"pauses": [],
+"pitch": 173,
+"peak_db": -9.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "025-r1-move",
+"fail": []
+}
+},
+"s0437": {
+"s0437.1": {
+"heard": "Knees together. Pelvis gently tucked.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.62,
+"speech_sec": 3.66,
+"wpm": 82,
+"wpm_no_pauses": 108,
+"pauses": [
+0.58,
+0.3
+],
+"pitch": 197,
+"peak_db": -6.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "025-r1-move",
+"fail": []
+}
+},
+"s0438": {
+"s0438.1": {
+"heard": "Stand tall on the other leg.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.57,
+"speech_sec": 2.12,
+"wpm": 170,
+"wpm_no_pauses": 170,
+"pauses": [],
+"pitch": 175,
+"peak_db": -7.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "025-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0439": {
+"s0439.1": {
+"heard": "Slow calf raises.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.43,
+"speech_sec": 2.26,
+"wpm": 80,
+"wpm_no_pauses": 101,
+"pauses": [
+0.48
+],
+"pitch": 190,
+"peak_db": -6.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "025-r1-move",
+"fail": []
+}
+},
+"s0440": {
+"s0440.1": {
+"heard": "Feet hip width apart. One hand on the desk.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.41,
+"speech_sec": 3.96,
+"wpm": 136,
+"wpm_no_pauses": 160,
+"pauses": [
+0.58
+],
+"pitch": 214,
+"peak_db": -6.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "025-r1-move",
+"fail": []
+}
+},
+"s0441": {
+"s0441.1": {
+"heard": "Rise for two and lower for two.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.07,
+"speech_sec": 2.96,
+"wpm": 142,
+"wpm_no_pauses": 171,
+"pauses": [
+0.5
+],
+"pitch": 180,
+"peak_db": -7.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "025-r1-move",
+"fail": []
+}
 }
 }
