@@ -10,19 +10,20 @@ It refuses, and changes nothing, when:
 - the date is not newer than the newest day already published;
 - the date is not today or yesterday in India (IST), so a stale or future file never goes out.
 --redo (a planned redo, DAILY-EDITION "Redo of today"): replaces the day only when it is today in India and the
-newest published day. Its old entries leave data/index.json and data/history-YYYY-MM.json and its old spoken
-briefing (data/audio/brief-DATE.*) is removed, so the briefing is made again. A past day is still never replaced.
+newest published day. Its old entries leave data/index.json and data/history-YYYY-MM.json. A past day is still never replaced.
+The recording costs the owner money, so a changed day never makes it again: it stays, without the parts whose words changed
+(scripts/make_briefing.py: a day is recorded once).
 --correct (AGENTS.md "If something breaks": a published day with a wrong fact): replaces any published day,
 past or today, only when run by hand on the person's own ask, never by a workflow or the daily run. The corrected
 day keeps every key the published day had (later days link to them), must pass the checker by its own date's
-rules, and data/latest.json changes only when it is the newest day. Its old spoken briefing is removed; make it
-again with the workflow "Make the spoken briefing" (run it by hand with that date). Then run
+rules, and data/latest.json changes only when it is the newest day. The recording stays the same way. Then run
 python3 scripts/check_day.py --all: every later day must still pass.
 --markets: puts only the market table ({"rows": [...]}, docs/FORMAT.md) into a published format 3 day, row by row, by hand on the
 person's own ask. The posts, the recording, the index and the history stay as they are.
 A format 3 day (docs/FORMAT.md): a post that fails the checker, or whose source page is gone or doesn't hold its proof
 (--live opens them), is left out with a warning and the rest is put in order again and published, as long as day3.MIN_LIVE
-posts are left. `made` records the rules version, the checks and what was left out.
+posts are left. `made` records the rules version, the checks, what was left out, whether the writer's second read was whole (`bar`:
+"passed", or what is missing) and the mark of the words to be spoken (`text`). A weak `bar` never holds back a day, only its recording.
 On success it writes data/day-DATE.json and data/latest.json (byte-identical), appends the day to
 data/index.json and every non-world card to data/history-YYYY-MM.json, and prints "IMPORTED DATE".
 Standard library only.
@@ -92,7 +93,7 @@ def kind_of(x):
 def clean3(d, live):
     """(the day without the posts that fail, the lines to report)"""
     import day3
-    left_out, note = [], 'sources not opened'
+    left_out, note, bar = [], 'sources not opened', day3.bar_faults(d)
     before = [kind_of(x) for x in day3.day_faults(d, live=True)]   # what was wrong with the day as it was handed in
     by, _ = day3.faults(d)
     if live:
@@ -135,7 +136,7 @@ def clean3(d, live):
     keep = [p for p in day3.posts_of(d) if p.get('key') not in by]
     if len(keep) < day3.MIN_LIVE:
         fail(f'only {len(keep)} posts pass, and a day needs {day3.MIN_LIVE}; nothing was written, and readers keep the day before')
-    d = {k: v for k, v in d.items() if k not in ('cut', 'made', 'read')}
+    d = {k: v for k, v in d.items() if k not in ('cut', 'made', 'read', 'raised')}
     d['posts'] = keep
     if day3.order_faults(keep):   # the order is the easiest thing to put right, so it never costs a morning
         d['posts'] = day3.arrange(keep)
@@ -153,7 +154,9 @@ def clean3(d, live):
         print('::warning::after leaving a post out: ' + x)
     d['made'] = {'rules': day3.RULES, 'at': datetime.now(IST).replace(microsecond=0).isoformat(),
                  'checks': ['format', 'voice', 'proofs copied', 'no repeats'] + ([note] if live else []),
-                 'left_out': left_out}
+                 'left_out': left_out, 'bar': bar or 'passed', 'text': day3.script_hash(d)}
+    for x in bar:
+        print(f'::warning title=Second read not whole, so this day will not be recorded::{x}')
     if day:
         for x in day:
             print('::error::' + x)
@@ -200,6 +203,26 @@ def markets(src, ds):
         write(lp, compact(d))
     print(f'MARKETS {ds}')
     return 0
+
+
+def keep_recording(d, ds):
+    """a paid recording outlives a correction: the parts whose words are still the day's stay, the others leave the list, and
+    the app passes over a post that has no part"""
+    import make_briefing as M
+    jp = os.path.join(DATA, 'audio', f'brief-{ds}.json')
+    if not os.path.exists(jp):
+        return
+    j = json.load(open(jp, encoding='utf-8'))
+    now = {}
+    for p in M.script(d):
+        k = (p['ch'], p.get('to'))
+        now[k] = f'{now[k]} {p["say"]}' if k in now else p['say']
+    parts = [p for p in j.get('parts') or [] if p.get('ch') in ('hello', 'bye') or now.get((p.get('ch'), p.get('to'))) == p.get('say')]
+    gone = [p.get('to') or p.get('ch') for p in j.get('parts') or [] if p not in parts]
+    if gone:
+        j['parts'] = parts
+        write(jp, json.dumps(j, ensure_ascii=False, separators=(',', ':')))
+        print(f'::warning title=The recording no longer says these::{", ".join(gone)}. It is not made again by itself: a second one is paid for, only on the owner\'s word')
 
 
 def main(argv):
@@ -271,6 +294,8 @@ def main(argv):
         d = clean3(d, '--live' in argv)
         if correct:   # a published day keeps the rules it was made under
             d['made']['rules'] = (old.get('made') or {}).get('rules') or d['made']['rules']
+            if (old.get('made') or {}).get('bar') == 'passed':   # one corrected fact doesn't undo the writer's second read
+                d['made']['bar'] = 'passed'
         text = compact(d)
     else:
         text = compact(d)
@@ -330,8 +355,7 @@ def main(argv):
     write(ip, json.dumps(idx, ensure_ascii=False))
     write(hp, json.dumps(hist, ensure_ascii=False))
     if redo or correct:
-        for f in glob.glob(os.path.join(DATA, 'audio', f'brief-{ds}.*')):
-            os.remove(f)
+        keep_recording(d, ds)
     # the one dictionary of terms (scripts/terms.py, DATA-SPEC 3.26) follows every import, correction and redo
     import subprocess
     subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'terms.py')], check=True)
