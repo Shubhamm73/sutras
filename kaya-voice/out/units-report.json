@@ -2490,5 +2490,399 @@
 "pace"
 ]
 }
+},
+"s0071": {
+"s0071.1": {
+"heard": "Your mind will wander.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.71,
+"speech_sec": 2.14,
+"wpm": 112,
+"wpm_no_pauses": 112,
+"pauses": [],
+"pitch": 175,
+"peak_db": -7.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-calm",
+"fail": []
+}
+},
+"s0072": {
+"s0072.1": {
+"heard": "When you notice, you are already back.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.74,
+"speech_sec": 3.34,
+"wpm": 126,
+"wpm_no_pauses": 172,
+"pauses": [
+0.32,
+0.58
+],
+"pitch": 197,
+"peak_db": -6.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-calm",
+"fail": []
+}
+},
+"s0073": {
+"s0073.1": {
+"heard": "Let the counting go now.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.04,
+"speech_sec": 2.9,
+"wpm": 103,
+"wpm_no_pauses": 103,
+"pauses": [],
+"pitch": 175,
+"peak_db": -3.9000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-calm",
+"fail": []
+}
+},
+"s0074": {
+"s0074.1": {
+"heard": "Feel the whole breath.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.16,
+"speech_sec": 2.92,
+"wpm": 82,
+"wpm_no_pauses": 100,
+"pauses": [
+0.52
+],
+"pitch": 180,
+"peak_db": -6.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-calm",
+"fail": []
+}
+},
+"s0075": {
+"s0075.1": {
+"heard": "Feel the turn.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.9,
+"speech_sec": 2.78,
+"wpm": 65,
+"wpm_no_pauses": 65,
+"pauses": [],
+"pitch": 175,
+"peak_db": -8.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-calm",
+"fail": []
+}
+},
+"s0076": {
+"s0076.1": {
+"heard": "Wherein becomes out.",
+"match": 0.571,
+"misses": 3,
+"sec": 4.62,
+"speech_sec": 4.48,
+"wpm": 54,
+"wpm_no_pauses": 54,
+"pauses": [],
+"pitch": 176,
+"peak_db": -6.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-calm",
+"fail": [
+"words",
+"pace"
+]
+}
+},
+"s0077": {
+"s0077.1": {
+"heard": "Nowhere to be.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.64,
+"speech_sec": 1.52,
+"wpm": 118,
+"wpm_no_pauses": 118,
+"pauses": [],
+"pitch": 172,
+"peak_db": -6.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-calm",
+"fail": []
+}
+},
+"s0078": {
+"s0078.1": {
+"heard": "Only this one breath.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.43,
+"speech_sec": 3.08,
+"wpm": 78,
+"wpm_no_pauses": 78,
+"pauses": [],
+"pitch": 209,
+"peak_db": -4.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-calm",
+"fail": []
+}
+},
+"s0079": {
+"s0079.1": {
+"heard": "This breath.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.34,
+"speech_sec": 2.22,
+"wpm": 54,
+"wpm_no_pauses": 54,
+"pauses": [],
+"pitch": 226,
+"peak_db": -7.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-calm",
+"fail": []
+}
+},
+"s0080": {
+"s0080.1": {
+"heard": "And then this one.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.74,
+"speech_sec": 3.62,
+"wpm": 66,
+"wpm_no_pauses": 66,
+"pauses": [],
+"pitch": 192,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0081": {
+"s0081.1": {
+"heard": "Feel how quiet it has become.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.1,
+"speech_sec": 3.0,
+"wpm": 120,
+"wpm_no_pauses": 120,
+"pauses": [],
+"pitch": 198,
+"peak_db": -7.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-calm",
+"fail": []
+}
+},
+"s0082": {
+"s0082.1": {
+"heard": "Take one long breath in and let it fall out of you.",
+"match": 1.0,
+"misses": 0,
+"sec": 7.67,
+"speech_sec": 7.42,
+"wpm": 97,
+"wpm_no_pauses": 97,
+"pauses": [],
+"pitch": 173,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-calm",
+"fail": []
+}
+},
+"s0083": {
+"s0083.1": {
+"heard": "Bring your attention to your feet,",
+"match": 1.0,
+"misses": 0,
+"sec": 5.05,
+"speech_sec": 4.96,
+"wpm": 73,
+"wpm_no_pauses": 73,
+"pauses": [],
+"pitch": 170,
+"peak_db": -10.100000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0084": {
+"s0084.1": {
+"heard": "your toes,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.12,
+"speech_sec": 2.08,
+"wpm": 58,
+"wpm_no_pauses": 58,
+"pauses": [],
+"pitch": 161,
+"peak_db": -14.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-calm",
+"fail": []
+}
+},
+"s0085": {
+"s0085.1": {
+"heard": "your heels.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.48,
+"speech_sec": 2.4,
+"wpm": 50,
+"wpm_no_pauses": 50,
+"pauses": [],
+"pitch": 193,
+"peak_db": -13.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-calm",
+"fail": []
+}
+},
+"s0086": {
+"s0086.1": {
+"heard": "Breathe out and let your feet go heavy.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.45,
+"speech_sec": 4.3,
+"wpm": 112,
+"wpm_no_pauses": 112,
+"pauses": [],
+"pitch": 188,
+"peak_db": -6.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-calm",
+"fail": []
+}
+},
+"s0087": {
+"s0087.1": {
+"heard": "Notice if one foot feels different from the other.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.4,
+"speech_sec": 5.3,
+"wpm": 102,
+"wpm_no_pauses": 102,
+"pauses": [],
+"pitch": 185,
+"peak_db": -10.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-calm",
+"fail": []
+}
+},
+"s0088": {
+"s0088.1": {
+"heard": "Just notice.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.69,
+"speech_sec": 2.62,
+"wpm": 46,
+"wpm_no_pauses": 46,
+"pauses": [],
+"pitch": 174,
+"peak_db": -12.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-calm",
+"fail": []
+}
+},
+"s0089": {
+"s0089.1": {
+"heard": "Your calves and your knees.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.77,
+"speech_sec": 5.66,
+"wpm": 53,
+"wpm_no_pauses": 53,
+"pauses": [],
+"pitch": 176,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0090": {
+"s0090.1": {
+"heard": "Let them soften.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.66,
+"speech_sec": 1.46,
+"wpm": 123,
+"wpm_no_pauses": 123,
+"pauses": [],
+"pitch": 189,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-calm",
+"fail": []
+}
+},
+"s0091": {
+"s0091.1": {
+"heard": "Now your thighs.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.91,
+"speech_sec": 3.66,
+"wpm": 49,
+"wpm_no_pauses": 59,
+"pauses": [
+0.6
+],
+"pitch": 171,
+"peak_db": -6.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-calm",
+"fail": []
+}
 }
 }
