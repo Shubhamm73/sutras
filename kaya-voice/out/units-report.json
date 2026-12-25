@@ -2884,5 +2884,483 @@
 "chunk": "008-r1-calm",
 "fail": []
 }
+},
+"s0092": {
+"s0092.1": {
+"heard": "They can rest,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.36,
+"speech_sec": 1.2,
+"wpm": 150,
+"wpm_no_pauses": 150,
+"pauses": [],
+"pitch": 212,
+"peak_db": -2.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "009-r1-calm",
+"fail": []
+}
+},
+"s0093": {
+"s0093.1": {
+"heard": "both legs sinking into warm sand.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.66,
+"speech_sec": 5.6,
+"wpm": 64,
+"wpm_no_pauses": 92,
+"pauses": [
+0.48,
+0.6,
+0.6
+],
+"pitch": 202,
+"peak_db": -1.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "009-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0094": {
+"s0094.1": {
+"heard": "Your hips,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.51,
+"speech_sec": 1.4,
+"wpm": 86,
+"wpm_no_pauses": 86,
+"pauses": [],
+"pitch": 200,
+"peak_db": -8.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "009-r1-calm",
+"fail": []
+}
+},
+"s0095": {
+"s0095.1": {
+"heard": "your lower back.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.86,
+"speech_sec": 2.68,
+"wpm": 67,
+"wpm_no_pauses": 67,
+"pauses": [],
+"pitch": 173,
+"peak_db": -9.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "009-r1-calm",
+"fail": []
+}
+},
+"s0096": {
+"s0096.1": {
+"heard": "Let the ground take them.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.58,
+"speech_sec": 2.02,
+"wpm": 149,
+"wpm_no_pauses": 197,
+"pauses": [
+0.5
+],
+"pitch": 194,
+"peak_db": -2.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "009-r1-calm",
+"fail": []
+}
+},
+"s0097": {
+"s0097.1": {
+"heard": "Your belly,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.3,
+"speech_sec": 2.14,
+"wpm": 56,
+"wpm_no_pauses": 67,
+"pauses": [
+0.34
+],
+"pitch": 163,
+"peak_db": -6.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "009-r1-calm",
+"fail": []
+}
+},
+"s0098": {
+"s0098.1": {
+"heard": "let it be soft.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.01,
+"speech_sec": 2.14,
+"wpm": 112,
+"wpm_no_pauses": 158,
+"pauses": [
+0.3,
+0.32
+],
+"pitch": 186,
+"peak_db": -6.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "009-r1-calm",
+"fail": []
+}
+},
+"s0099": {
+"s0099.1": {
+"heard": "Let it rise and fall.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.34,
+"speech_sec": 3.16,
+"wpm": 95,
+"wpm_no_pauses": 107,
+"pauses": [
+0.36
+],
+"pitch": 190,
+"peak_db": -4.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "009-r1-calm",
+"fail": []
+}
+},
+"s0100": {
+"s0100.1": {
+"heard": "Your chest,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.04,
+"speech_sec": 2.22,
+"wpm": 54,
+"wpm_no_pauses": 83,
+"pauses": [
+0.78
+],
+"pitch": 216,
+"peak_db": -1.899999976158142,
+"clicks": 0,
+"cut_off": false,
+"chunk": "009-r1-calm",
+"fail": []
+}
+},
+"s0101": {
+"s0101.1": {
+"heard": "feel it open.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.34,
+"speech_sec": 1.18,
+"wpm": 153,
+"wpm_no_pauses": 153,
+"pauses": [],
+"pitch": 225,
+"peak_db": -6.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "009-r1-calm",
+"fail": [
+"pitch"
+]
+}
+},
+"s0102": {
+"s0102.1": {
+"heard": "Feel it settle.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.26,
+"speech_sec": 1.46,
+"wpm": 123,
+"wpm_no_pauses": 191,
+"pauses": [
+0.52
+],
+"pitch": 194,
+"peak_db": -3.799999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "009-r1-calm",
+"fail": []
+}
+},
+"s0103": {
+"s0103.1": {
+"heard": "Your hands,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.11,
+"speech_sec": 2.44,
+"wpm": 49,
+"wpm_no_pauses": 75,
+"pauses": [
+0.4,
+0.44
+],
+"pitch": 195,
+"peak_db": -9.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "009-r1-calm",
+"fail": []
+}
+},
+"s0104": {
+"s0104.1": {
+"heard": "feel the warmth in your palms.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.32,
+"speech_sec": 2.1,
+"wpm": 171,
+"wpm_no_pauses": 171,
+"pauses": [],
+"pitch": 205,
+"peak_db": -3.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "009-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0105": {
+"s0105.1": {
+"heard": "Your shoulders,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.41,
+"speech_sec": 1.0,
+"wpm": 120,
+"wpm_no_pauses": 120,
+"pauses": [],
+"pitch": 178,
+"peak_db": -6.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "009-r1-calm",
+"fail": []
+}
+},
+"s0106": {
+"s0106.1": {
+"heard": "let them melt away from your ears.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.02,
+"speech_sec": 3.14,
+"wpm": 134,
+"wpm_no_pauses": 187,
+"pauses": [
+0.9
+],
+"pitch": 190,
+"peak_db": -5.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "009-r1-calm",
+"fail": []
+}
+},
+"s0107": {
+"s0107.1": {
+"heard": "Your neck,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.06,
+"speech_sec": 1.56,
+"wpm": 77,
+"wpm_no_pauses": 136,
+"pauses": [
+0.68
+],
+"pitch": 207,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "009-r1-calm",
+"fail": []
+}
+},
+"s0108": {
+"s0108.1": {
+"heard": "it can stop working now.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.02,
+"speech_sec": 1.4,
+"wpm": 214,
+"wpm_no_pauses": 214,
+"pauses": [],
+"pitch": 183,
+"peak_db": -5.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "009-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0109": {
+"s0109.1": {
+"heard": "Your jaw,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.21,
+"speech_sec": 1.5,
+"wpm": 80,
+"wpm_no_pauses": 146,
+"pauses": [
+0.68
+],
+"pitch": 178,
+"peak_db": -7.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "009-r1-calm",
+"fail": []
+}
+},
+"s0110": {
+"s0110.1": {
+"heard": "your cheeks.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.64,
+"speech_sec": 0.84,
+"wpm": 143,
+"wpm_no_pauses": 143,
+"pauses": [],
+"pitch": 186,
+"peak_db": -5.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "009-r1-calm",
+"fail": []
+}
+},
+"s0111": {
+"s0111.1": {
+"heard": "The skin around your eyes,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.21,
+"speech_sec": 1.82,
+"wpm": 165,
+"wpm_no_pauses": 165,
+"pauses": [],
+"pitch": 214,
+"peak_db": -2.299999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "009-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0112": {
+"s0112.1": {
+"heard": "smooth.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.44,
+"speech_sec": 1.6,
+"wpm": 38,
+"wpm_no_pauses": 55,
+"pauses": [
+0.5
+],
+"pitch": 189,
+"peak_db": -8.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "009-r1-calm",
+"fail": []
+}
+},
+"s0113": {
+"s0113.1": {
+"heard": "Your forehead,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.59,
+"speech_sec": 0.86,
+"wpm": 140,
+"wpm_no_pauses": 140,
+"pauses": [],
+"pitch": 194,
+"peak_db": -8.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "009-r1-calm",
+"fail": []
+}
+},
+"s0114": {
+"s0114.1": {
+"heard": "as if a cool hand had passed over it.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.63,
+"speech_sec": 2.46,
+"wpm": 220,
+"wpm_no_pauses": 220,
+"pauses": [],
+"pitch": 205,
+"peak_db": -4.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "009-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0115": {
+"s0115.1": {
+"heard": "Now, feel your whole body breathing.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.39,
+"speech_sec": 6.1,
+"wpm": 59,
+"wpm_no_pauses": 135,
+"pauses": [
+1.34,
+1.18,
+0.92
+],
+"pitch": 192,
+"peak_db": -7.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "009-r1-calm",
+"fail": [
+"pace"
+]
+}
 }
 }
