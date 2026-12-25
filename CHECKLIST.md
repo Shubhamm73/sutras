@@ -10,6 +10,14 @@ Nothing goes live that misses this: every tap, swipe, screen and transition, inc
 - [x] The Mine story of 23 Dec: the year 1995 drawn as a bar is gone, and its big figure now says what it counts.
 - [ ] His word: remake the 25 Dec recording? Four of its lines were corrected in the file (among them a mended line of Shakespeare and a missing "in some tests"). It costs about 9 cents.
 
+## 25 Dec 2026: the app (his asks of 24 Dec, 10:48 PM, to 25 Dec, 12:03 PM IST)
+- [x] Home flickered on his phone and was jerky on laptop and tablet. A picture's whole turn was tied to about 150 dots of scroll, so a quick swipe ran it in 50 ms, and Chrome's address bar moved it again. Now a turn takes two thirds of a second at least, and the bar moves nothing.
+- [x] The thread broke at each swipe on laptop and tablet. It is one line now, down the gutter beside the words, with a loop thrown round the thing in each picture.
+- [x] The book still flickered on his phone. A turning page there is now one drawing instead of a dozen layers, and the fold keeps an even pace with the finger.
+- [x] Seen on the way: the flame looked like a drop of water; the thread's loops slid under the picture between posts.
+- [ ] First light, made again, and an animation for Send: in a private preview for him first. Not live before his yes.
+- [ ] Seen by him: Home and the book on the S23, the thread on the MacBook.
+
 ## 24 Dec 2026, evening (his asks, 4:34 PM to 8:10 PM IST)
 - [x] The book turns its pages like a Kindle: held, followed, with its back showing; on a laptop with a two-finger drag or the arrows.
 - [x] The thread is a sketched, sewn line, never a neon tube, and the beads are one warm gold that belongs to it.

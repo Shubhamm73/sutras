@@ -28,7 +28,7 @@ function watch(a){near.observe(a);vis.observe(a);if(a._p){eye.observe(a);const f
 const WIDE=()=>document.documentElement.classList.contains('wide'),TFULL=640,TLAG=70;
 const clamp1=x=>x<0?0:x>1?1:x,mkOf=a=>a._mk||(a._mk=$('.mk',a)),stOf=a=>a._st||(a._st=$('.stage',a));
 let gapV=0;const gapOf=a=>{if(a._gv!==gapV){a._gv=gapV;a._g=parseFloat(getComputedStyle(mkOf(a)).marginTop)||0}return a._g};
-const goalOf=(a,sv,w)=>{const y=mkOf(a).getBoundingClientRect().top,sh=stOf(a).offsetHeight,y0=w?sv*.53:sh+gapOf(a)+84,y1=w?sv*.28:sh+22;return clamp1((y0-y)/Math.max(60,y0-y1))};
+const goalOf=(a,sv,w)=>{const y=mkOf(a).getBoundingClientRect().top,sh=stOf(a).offsetHeight,y0=w?sv*.53:sh+gapOf(a)+48,y1=w?sv*.28:sh+22;return clamp1((y0-y)/Math.max(60,y0-y1))};
 const turned=(a,p)=>{if(a._v===p)return;a._v=p;const b=a._bx||(a._bx=$('.box',a)),t=a._s2&&a._s2.isConnected?a._s2:a._s2=$('.tS',stOf(a)),w=WIDE();/* a scene that has just come in reads --p; after that its movements are set by hand, which costs a third of styling it again */
  const st=b.firstElementChild;if(st&&st===a._an0)for(const n of a._an)n.currentTime=(p-a._p0)*1000;else{b.style.setProperty('--p',p.toFixed(4));if(st){a._an0=st;a._p0=+p.toFixed(4);a._an=st.getAnimations({subtree:true}).filter(n=>n.animationName)}}
  if(t)t.style.setProperty('--v',clamp1((p-(w?.3:.08))/.6).toFixed(3));if(w&&a._tm)a._tm.style.transform=`scaleY(${(1-clamp1(p/.34)).toFixed(4)})`};

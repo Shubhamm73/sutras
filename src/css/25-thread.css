@@ -25,7 +25,7 @@ html:not(.wide) .end .stage{position:relative}html:not(.wide) .end .words{paddin
 /* the day's cloth, hung from the string of beads (24-cloth.js) */
 .cloth{position:relative;perspective:700px}.cw{position:relative;transform-origin:50% 0;opacity:0;transition:opacity .7s}.hung .cw{opacity:1}.cq,.cv{display:block;position:absolute;left:0;width:100%}.cq{top:0;height:calc(var(--ch) + 32px)}.cv{top:12px;height:var(--ch)}.cs{position:absolute;left:0;top:12px;opacity:0}.cs svg{display:block;overflow:visible;stroke:#FFE2B4;fill:none}.on .cw{will-change:transform}
 @keyframes tu{from{stroke-dashoffset:calc(1px - var(--v,0)*1px)}to{stroke-dashoffset:calc(0px - var(--v,0)*1px)}}
-@keyframes tu1{from{transform:translate3d(0,-100%,0)}to{transform:none}}@keyframes tu2{from{transform:translate3d(0,100%,0)}to{transform:none}}
+@keyframes tu1{from{transform:translate3d(0,calc(-100% - 1px),0)}to{transform:none}}@keyframes tu2{from{transform:translate3d(0,calc(100% + 1px),0)}to{transform:none}}
 @keyframes tz3{from{opacity:0}to{opacity:1}}@keyframes tz{from{transform:scale(0)}60%{transform:scale(1.35)}to{transform:none}}
 @media(prefers-reduced-motion:no-preference){
 /* every piece is drawn where it passes the same height of the screen, --ty from its top. Counted from the top (exit-crossing) and in small
