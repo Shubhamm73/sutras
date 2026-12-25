@@ -16014,5 +16014,383 @@
 "chunk": "043-r1-move",
 "fail": []
 }
+},
+"s0782": {
+"s0782.1": {
+"heard": "Hands on the wall, left foot back, heel down,",
+"match": 1.0,
+"misses": 0,
+"sec": 5.5,
+"speech_sec": 5.44,
+"wpm": 99,
+"wpm_no_pauses": 123,
+"pauses": [
+0.34,
+0.4,
+0.32
+],
+"pitch": 214,
+"peak_db": -4.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "044-r1-move",
+"fail": []
+}
+},
+"s0783": {
+"s0783.1": {
+"heard": "right foot back,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.8,
+"speech_sec": 2.58,
+"wpm": 70,
+"wpm_no_pauses": 70,
+"pauses": [],
+"pitch": 179,
+"peak_db": -5.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "044-r1-move",
+"fail": []
+}
+},
+"s0784": {
+"s0784.1": {
+"heard": "back knee straight,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.76,
+"speech_sec": 1.46,
+"wpm": 123,
+"wpm_no_pauses": 123,
+"pauses": [],
+"pitch": 168,
+"peak_db": -5.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "044-r1-move",
+"fail": []
+}
+},
+"s0785": {
+"s0785.1": {
+"heard": "now bend it a little.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.17,
+"speech_sec": 2.02,
+"wpm": 149,
+"wpm_no_pauses": 149,
+"pauses": [],
+"pitch": 189,
+"peak_db": -8.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "044-r1-move",
+"fail": []
+}
+},
+"s0786": {
+"s0786.1": {
+"heard": "Open book,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.14,
+"speech_sec": 2.66,
+"wpm": 45,
+"wpm_no_pauses": 45,
+"pauses": [],
+"pitch": 214,
+"peak_db": -8.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "044-r1-move",
+"fail": []
+}
+},
+"s0787": {
+"s0787.1": {
+"heard": "on your right side, knees bent, arms out in front,",
+"match": 1.0,
+"misses": 0,
+"sec": 5.23,
+"speech_sec": 5.14,
+"wpm": 117,
+"wpm_no_pauses": 126,
+"pauses": [
+0.38
+],
+"pitch": 175,
+"peak_db": -5.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "044-r1-move",
+"fail": []
+}
+},
+"s0788": {
+"s0788.1": {
+"heard": "now on your left side.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.37,
+"speech_sec": 2.22,
+"wpm": 135,
+"wpm_no_pauses": 135,
+"pauses": [],
+"pitch": 156,
+"peak_db": -7.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "044-r1-move",
+"fail": []
+}
+},
+"s0789": {
+"s0789.1": {
+"heard": "Open your top arm, up and over.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.58,
+"speech_sec": 4.42,
+"wpm": 95,
+"wpm_no_pauses": 95,
+"pauses": [],
+"pitch": 183,
+"peak_db": -3.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "044-r1-move",
+"fail": []
+}
+},
+"s0790": {
+"s0790.1": {
+"heard": "Follow your hand with your eyes,",
+"match": 1.0,
+"misses": 0,
+"sec": 4.15,
+"speech_sec": 3.94,
+"wpm": 91,
+"wpm_no_pauses": 132,
+"pauses": [
+0.4,
+0.82
+],
+"pitch": 180,
+"peak_db": -6.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "044-r1-move",
+"fail": []
+}
+},
+"s0791": {
+"s0791.1": {
+"heard": "knees stay together.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.12,
+"speech_sec": 1.86,
+"wpm": 97,
+"wpm_no_pauses": 97,
+"pauses": [],
+"pitch": 169,
+"peak_db": -5.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "044-r1-move",
+"fail": []
+}
+},
+"s0792": {
+"s0792.1": {
+"heard": "Hamstring floss,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.51,
+"speech_sec": 3.34,
+"wpm": 36,
+"wpm_no_pauses": 42,
+"pauses": [
+0.46
+],
+"pitch": 205,
+"peak_db": -5.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "044-r1-move",
+"fail": []
+}
+},
+"s0793": {
+"s0793.1": {
+"heard": "on your back, band around your left foot, leg up,",
+"match": 0.9,
+"misses": 2,
+"sec": 5.69,
+"speech_sec": 5.5,
+"wpm": 109,
+"wpm_no_pauses": 133,
+"pauses": [
+0.6,
+0.4
+],
+"pitch": 176,
+"peak_db": -2.5999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "044-r1-move",
+"fail": []
+}
+},
+"s0794": {
+"s0794.1": {
+"heard": "straighten your knee slowly,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.76,
+"speech_sec": 1.98,
+"wpm": 121,
+"wpm_no_pauses": 121,
+"pauses": [],
+"pitch": 202,
+"peak_db": -4.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "044-r1-move",
+"fail": []
+}
+},
+"s0795": {
+"s0795.1": {
+"heard": "then bend it again.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.1,
+"speech_sec": 1.92,
+"wpm": 125,
+"wpm_no_pauses": 125,
+"pauses": [],
+"pitch": 195,
+"peak_db": -8.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "044-r1-move",
+"fail": []
+}
+},
+"s0796": {
+"s0796.1": {
+"heard": "Belly breath,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.8,
+"speech_sec": 1.94,
+"wpm": 62,
+"wpm_no_pauses": 92,
+"pauses": [
+0.64
+],
+"pitch": 159,
+"peak_db": -2.5999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "044-r1-move",
+"fail": []
+}
+},
+"s0797": {
+"s0797.1": {
+"heard": "breathe in low and let everything soften.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.55,
+"speech_sec": 3.22,
+"wpm": 130,
+"wpm_no_pauses": 158,
+"pauses": [
+0.56
+],
+"pitch": 192,
+"peak_db": -5.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "044-r1-move",
+"fail": []
+}
+},
+"s0798": {
+"s0798.1": {
+"heard": "Don't squeeze anything,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.59,
+"speech_sec": 1.24,
+"wpm": 194,
+"wpm_no_pauses": 194,
+"pauses": [],
+"pitch": 191,
+"peak_db": -5.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "044-r1-move",
+"fail": []
+}
+},
+"s0799": {
+"s0799.1": {
+"heard": "find the lift,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.17,
+"speech_sec": 1.36,
+"wpm": 132,
+"wpm_no_pauses": 132,
+"pauses": [],
+"pitch": 214,
+"peak_db": -4.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "044-r1-move",
+"fail": []
+}
+},
+"s0800": {
+"s0800.1": {
+"heard": "tighten as if holding back wind,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.82,
+"speech_sec": 2.76,
+"wpm": 130,
+"wpm_no_pauses": 130,
+"pauses": [],
+"pitch": 216,
+"peak_db": -7.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "044-r1-move",
+"fail": []
+}
+},
+"s0801": {
+"s0801.1": {
+"heard": "half effort.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.29,
+"speech_sec": 0.76,
+"wpm": 158,
+"wpm_no_pauses": 158,
+"pauses": [],
+"pitch": 220,
+"peak_db": -9.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "044-r1-move",
+"fail": []
+}
 }
 }
