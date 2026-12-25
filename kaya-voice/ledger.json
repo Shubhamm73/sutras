@@ -1,7 +1,7 @@
 {
- "spent_usd": 0.8948,
- "calls": 137,
- "audio_tokens": 98758,
+ "spent_usd": 0.90359,
+ "calls": 138,
+ "audio_tokens": 99728,
  "done": {
   "s2-Sulafat-A-med1.1": 0.00033,
   "s2-Sulafat-A-med1.2": 0.00044,
@@ -73,7 +73,8 @@
   "056-r2-calm": 0.01279,
   "057-r2-move": 0.01246,
   "058-r2-move": 0.00455,
-  "059-r2-count": 0.00215
+  "059-r2-count": 0.00215,
+  "060-r2-name": 0.00879
  },
  "lost": {
   "usd": 0.04855,
@@ -4584,7 +4585,7 @@
    "best": "e-incline-db-press.1"
   },
   "e-neutral-grip-lat-pulldown": {
-   "takes": 1,
+   "takes": 2,
    "ok": false
   },
   "e-machine-chest-press": {
@@ -4758,7 +4759,7 @@
    "best": "e-hammer-curl.1"
   },
   "e-reverse-grip-ez-curl": {
-   "takes": 1,
+   "takes": 2,
    "ok": false
   },
   "e-neck-lateral-flexion": {
@@ -4947,7 +4948,7 @@
    "best": "e-kb-hammer-curl.1"
   },
   "e-rope-pushdown": {
-   "takes": 1,
+   "takes": 2,
    "ok": false
   },
   "e-smith-seated-calf-raise": {
@@ -4976,7 +4977,7 @@
    "best": "e-kb-single-arm-incline-press.1"
   },
   "e-single-arm-cable-pulldown": {
-   "takes": 1,
+   "takes": 2,
    "ok": false
   },
   "e-single-arm-cable-row": {
@@ -4995,7 +4996,7 @@
    "best": "e-kb-single-arm-floor-press.1"
   },
   "e-cable-straight-arm-pulldown": {
-   "takes": 1,
+   "takes": 2,
    "ok": false
   },
   "e-lean-away-cable-raise": {
@@ -5009,8 +5010,9 @@
    "best": "e-kb-single-arm-shrug.1"
   },
   "e-bayesian-cable-curl": {
-   "takes": 1,
-   "ok": false
+   "takes": 2,
+   "ok": true,
+   "best": "e-bayesian-cable-curl.2"
   },
   "e-kb-curl": {
    "takes": 1,
@@ -5053,7 +5055,7 @@
    "best": "e-heel-walk.1"
   },
   "e-pallof-press": {
-   "takes": 1,
+   "takes": 2,
    "ok": false
   },
   "e-band-neck-flexion": {
@@ -5077,7 +5079,7 @@
    "best": "e-seated-db-press.1"
   },
   "e-lat-pulldown": {
-   "takes": 1,
+   "takes": 2,
    "ok": false
   },
   "e-rear-delt-cable-fly": {
@@ -5101,12 +5103,14 @@
    "best": "e-db-skull-crusher.1"
   },
   "e-kb-skull-crusher": {
-   "takes": 1,
-   "ok": false
+   "takes": 2,
+   "ok": true,
+   "best": "e-kb-skull-crusher.2"
   },
   "e-kb-wrist-curl": {
-   "takes": 1,
-   "ok": false
+   "takes": 2,
+   "ok": true,
+   "best": "e-kb-wrist-curl.2"
   },
   "e-band-wrist-extension": {
    "takes": 1,
@@ -5124,8 +5128,9 @@
    "best": "e-smith-rdl.1"
   },
   "e-kb-single-leg-rdl": {
-   "takes": 1,
-   "ok": false
+   "takes": 2,
+   "ok": true,
+   "best": "e-kb-single-leg-rdl.2"
   },
   "e-45-back-extension": {
    "takes": 1,
@@ -5133,8 +5138,9 @@
    "best": "e-45-back-extension.1"
   },
   "e-kb-goblet-squat": {
-   "takes": 1,
-   "ok": false
+   "takes": 2,
+   "ok": true,
+   "best": "e-kb-goblet-squat.2"
   },
   "e-kb-goblet-cossack-squat": {
    "takes": 1,
@@ -5163,9 +5169,9 @@
   }
  },
  "day_calls": {
-  "2026-12-25": 59
+  "2026-12-25": 60
  },
- "seq": 59,
+ "seq": 60,
  "probe": {
   "pitch": 172.5,
   "wpm": 188.0,
