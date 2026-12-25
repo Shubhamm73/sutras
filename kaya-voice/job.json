@@ -1,177 +1,552 @@
 {
- "about": "Voice samples for Kaya: 3 voices x the same 11 sentences, 2 takes each.",
+ "about": "Voice samples for Kaya, round 2: 3 voices x 2 styles x 15 sentences (meditation, yoga, reminder, count, exercise name), 2 takes each.",
  "model": "gemini-3.8-flash-tts",
- "cap_usd": 0.25,
+ "cap_usd": 0.4,
  "takes": 2,
- "minutes": 40,
+ "minutes": 45,
  "recogniser": "small.en",
  "voice": "Sulafat",
  "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
  "items": [
   {
-   "id": "sample-Sulafat-med1",
+   "id": "s2-Sulafat-A-med1",
    "voice": "Sulafat",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
    "text": "Come and sit with me."
   },
   {
-   "id": "sample-Sulafat-med2",
+   "id": "s2-Sulafat-A-med2",
    "voice": "Sulafat",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
    "text": "Any seat is fine, as long as your back is long and easy."
   },
   {
-   "id": "sample-Sulafat-med3",
+   "id": "s2-Sulafat-A-med3",
    "voice": "Sulafat",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
    "text": "Let your eyes close, or rest them softly on one spot."
   },
   {
-   "id": "sample-Sulafat-med4",
+   "id": "s2-Sulafat-A-med4",
    "voice": "Sulafat",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
    "text": "Just this breath."
   },
   {
-   "id": "sample-Sulafat-yoga1",
+   "id": "s2-Sulafat-A-yoga1",
    "voice": "Sulafat",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
    "text": "Low lunge."
   },
   {
-   "id": "sample-Sulafat-yoga2",
+   "id": "s2-Sulafat-A-yoga2",
    "voice": "Sulafat",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
    "text": "Left foot forward, right knee down."
   },
   {
-   "id": "sample-Sulafat-yoga3",
+   "id": "s2-Sulafat-A-yoga3",
    "voice": "Sulafat",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
    "text": "Breathe out, and let your hips sink forward."
   },
   {
-   "id": "sample-Sulafat-rem1",
+   "id": "s2-Sulafat-A-rem1",
    "voice": "Sulafat",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
    "text": "Hey, you."
   },
   {
-   "id": "sample-Sulafat-rem2",
+   "id": "s2-Sulafat-A-rem2",
    "voice": "Sulafat",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
    "text": "No bike ride yet today."
   },
   {
-   "id": "sample-Sulafat-rem3",
+   "id": "s2-Sulafat-A-rem3",
    "voice": "Sulafat",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
    "text": "Twenty easy minutes would feel so good."
   },
   {
-   "id": "sample-Sulafat-rem4",
+   "id": "s2-Sulafat-A-rem4",
    "voice": "Sulafat",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
    "text": "I'll be right here."
   },
   {
-   "id": "sample-Vindemiatrix-med1",
-   "voice": "Vindemiatrix",
+   "id": "s2-Sulafat-A-count1",
+   "voice": "Sulafat",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
+   "text": "Breathe in."
+  },
+  {
+   "id": "s2-Sulafat-A-count2",
+   "voice": "Sulafat",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
+   "text": "Hold."
+  },
+  {
+   "id": "s2-Sulafat-A-name1",
+   "voice": "Sulafat",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
+   "text": "Next up."
+  },
+  {
+   "id": "s2-Sulafat-A-name2",
+   "voice": "Sulafat",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
+   "text": "Incline dumbbell press."
+  },
+  {
+   "id": "s2-Sulafat-B-med1",
+   "voice": "Sulafat",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
    "text": "Come and sit with me."
   },
   {
-   "id": "sample-Vindemiatrix-med2",
-   "voice": "Vindemiatrix",
+   "id": "s2-Sulafat-B-med2",
+   "voice": "Sulafat",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
    "text": "Any seat is fine, as long as your back is long and easy."
   },
   {
-   "id": "sample-Vindemiatrix-med3",
-   "voice": "Vindemiatrix",
+   "id": "s2-Sulafat-B-med3",
+   "voice": "Sulafat",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
    "text": "Let your eyes close, or rest them softly on one spot."
   },
   {
-   "id": "sample-Vindemiatrix-med4",
-   "voice": "Vindemiatrix",
+   "id": "s2-Sulafat-B-med4",
+   "voice": "Sulafat",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
    "text": "Just this breath."
   },
   {
-   "id": "sample-Vindemiatrix-yoga1",
-   "voice": "Vindemiatrix",
+   "id": "s2-Sulafat-B-yoga1",
+   "voice": "Sulafat",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
    "text": "Low lunge."
   },
   {
-   "id": "sample-Vindemiatrix-yoga2",
-   "voice": "Vindemiatrix",
+   "id": "s2-Sulafat-B-yoga2",
+   "voice": "Sulafat",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
    "text": "Left foot forward, right knee down."
   },
   {
-   "id": "sample-Vindemiatrix-yoga3",
-   "voice": "Vindemiatrix",
+   "id": "s2-Sulafat-B-yoga3",
+   "voice": "Sulafat",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
    "text": "Breathe out, and let your hips sink forward."
   },
   {
-   "id": "sample-Vindemiatrix-rem1",
-   "voice": "Vindemiatrix",
+   "id": "s2-Sulafat-B-rem1",
+   "voice": "Sulafat",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
    "text": "Hey, you."
   },
   {
-   "id": "sample-Vindemiatrix-rem2",
-   "voice": "Vindemiatrix",
+   "id": "s2-Sulafat-B-rem2",
+   "voice": "Sulafat",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
    "text": "No bike ride yet today."
   },
   {
-   "id": "sample-Vindemiatrix-rem3",
-   "voice": "Vindemiatrix",
+   "id": "s2-Sulafat-B-rem3",
+   "voice": "Sulafat",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
    "text": "Twenty easy minutes would feel so good."
   },
   {
-   "id": "sample-Vindemiatrix-rem4",
-   "voice": "Vindemiatrix",
+   "id": "s2-Sulafat-B-rem4",
+   "voice": "Sulafat",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
    "text": "I'll be right here."
   },
   {
-   "id": "sample-Achernar-med1",
-   "voice": "Achernar",
+   "id": "s2-Sulafat-B-count1",
+   "voice": "Sulafat",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
+   "text": "Breathe in."
+  },
+  {
+   "id": "s2-Sulafat-B-count2",
+   "voice": "Sulafat",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
+   "text": "Hold."
+  },
+  {
+   "id": "s2-Sulafat-B-name1",
+   "voice": "Sulafat",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
+   "text": "Next up."
+  },
+  {
+   "id": "s2-Sulafat-B-name2",
+   "voice": "Sulafat",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
+   "text": "Incline dumbbell press."
+  },
+  {
+   "id": "s2-Vindemiatrix-A-med1",
+   "voice": "Vindemiatrix",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
    "text": "Come and sit with me."
   },
   {
-   "id": "sample-Achernar-med2",
-   "voice": "Achernar",
+   "id": "s2-Vindemiatrix-A-med2",
+   "voice": "Vindemiatrix",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
    "text": "Any seat is fine, as long as your back is long and easy."
   },
   {
-   "id": "sample-Achernar-med3",
-   "voice": "Achernar",
+   "id": "s2-Vindemiatrix-A-med3",
+   "voice": "Vindemiatrix",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
    "text": "Let your eyes close, or rest them softly on one spot."
   },
   {
-   "id": "sample-Achernar-med4",
-   "voice": "Achernar",
+   "id": "s2-Vindemiatrix-A-med4",
+   "voice": "Vindemiatrix",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
    "text": "Just this breath."
   },
   {
-   "id": "sample-Achernar-yoga1",
-   "voice": "Achernar",
+   "id": "s2-Vindemiatrix-A-yoga1",
+   "voice": "Vindemiatrix",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
    "text": "Low lunge."
   },
   {
-   "id": "sample-Achernar-yoga2",
-   "voice": "Achernar",
+   "id": "s2-Vindemiatrix-A-yoga2",
+   "voice": "Vindemiatrix",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
    "text": "Left foot forward, right knee down."
   },
   {
-   "id": "sample-Achernar-yoga3",
-   "voice": "Achernar",
+   "id": "s2-Vindemiatrix-A-yoga3",
+   "voice": "Vindemiatrix",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
    "text": "Breathe out, and let your hips sink forward."
   },
   {
-   "id": "sample-Achernar-rem1",
-   "voice": "Achernar",
+   "id": "s2-Vindemiatrix-A-rem1",
+   "voice": "Vindemiatrix",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
    "text": "Hey, you."
   },
   {
-   "id": "sample-Achernar-rem2",
-   "voice": "Achernar",
+   "id": "s2-Vindemiatrix-A-rem2",
+   "voice": "Vindemiatrix",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
    "text": "No bike ride yet today."
   },
   {
-   "id": "sample-Achernar-rem3",
-   "voice": "Achernar",
+   "id": "s2-Vindemiatrix-A-rem3",
+   "voice": "Vindemiatrix",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
    "text": "Twenty easy minutes would feel so good."
   },
   {
-   "id": "sample-Achernar-rem4",
-   "voice": "Achernar",
+   "id": "s2-Vindemiatrix-A-rem4",
+   "voice": "Vindemiatrix",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
    "text": "I'll be right here."
+  },
+  {
+   "id": "s2-Vindemiatrix-A-count1",
+   "voice": "Vindemiatrix",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
+   "text": "Breathe in."
+  },
+  {
+   "id": "s2-Vindemiatrix-A-count2",
+   "voice": "Vindemiatrix",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
+   "text": "Hold."
+  },
+  {
+   "id": "s2-Vindemiatrix-A-name1",
+   "voice": "Vindemiatrix",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
+   "text": "Next up."
+  },
+  {
+   "id": "s2-Vindemiatrix-A-name2",
+   "voice": "Vindemiatrix",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
+   "text": "Incline dumbbell press."
+  },
+  {
+   "id": "s2-Vindemiatrix-B-med1",
+   "voice": "Vindemiatrix",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
+   "text": "Come and sit with me."
+  },
+  {
+   "id": "s2-Vindemiatrix-B-med2",
+   "voice": "Vindemiatrix",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
+   "text": "Any seat is fine, as long as your back is long and easy."
+  },
+  {
+   "id": "s2-Vindemiatrix-B-med3",
+   "voice": "Vindemiatrix",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
+   "text": "Let your eyes close, or rest them softly on one spot."
+  },
+  {
+   "id": "s2-Vindemiatrix-B-med4",
+   "voice": "Vindemiatrix",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
+   "text": "Just this breath."
+  },
+  {
+   "id": "s2-Vindemiatrix-B-yoga1",
+   "voice": "Vindemiatrix",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
+   "text": "Low lunge."
+  },
+  {
+   "id": "s2-Vindemiatrix-B-yoga2",
+   "voice": "Vindemiatrix",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
+   "text": "Left foot forward, right knee down."
+  },
+  {
+   "id": "s2-Vindemiatrix-B-yoga3",
+   "voice": "Vindemiatrix",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
+   "text": "Breathe out, and let your hips sink forward."
+  },
+  {
+   "id": "s2-Vindemiatrix-B-rem1",
+   "voice": "Vindemiatrix",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
+   "text": "Hey, you."
+  },
+  {
+   "id": "s2-Vindemiatrix-B-rem2",
+   "voice": "Vindemiatrix",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
+   "text": "No bike ride yet today."
+  },
+  {
+   "id": "s2-Vindemiatrix-B-rem3",
+   "voice": "Vindemiatrix",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
+   "text": "Twenty easy minutes would feel so good."
+  },
+  {
+   "id": "s2-Vindemiatrix-B-rem4",
+   "voice": "Vindemiatrix",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
+   "text": "I'll be right here."
+  },
+  {
+   "id": "s2-Vindemiatrix-B-count1",
+   "voice": "Vindemiatrix",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
+   "text": "Breathe in."
+  },
+  {
+   "id": "s2-Vindemiatrix-B-count2",
+   "voice": "Vindemiatrix",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
+   "text": "Hold."
+  },
+  {
+   "id": "s2-Vindemiatrix-B-name1",
+   "voice": "Vindemiatrix",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
+   "text": "Next up."
+  },
+  {
+   "id": "s2-Vindemiatrix-B-name2",
+   "voice": "Vindemiatrix",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
+   "text": "Incline dumbbell press."
+  },
+  {
+   "id": "s2-Achernar-A-med1",
+   "voice": "Achernar",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
+   "text": "Come and sit with me."
+  },
+  {
+   "id": "s2-Achernar-A-med2",
+   "voice": "Achernar",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
+   "text": "Any seat is fine, as long as your back is long and easy."
+  },
+  {
+   "id": "s2-Achernar-A-med3",
+   "voice": "Achernar",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
+   "text": "Let your eyes close, or rest them softly on one spot."
+  },
+  {
+   "id": "s2-Achernar-A-med4",
+   "voice": "Achernar",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
+   "text": "Just this breath."
+  },
+  {
+   "id": "s2-Achernar-A-yoga1",
+   "voice": "Achernar",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
+   "text": "Low lunge."
+  },
+  {
+   "id": "s2-Achernar-A-yoga2",
+   "voice": "Achernar",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
+   "text": "Left foot forward, right knee down."
+  },
+  {
+   "id": "s2-Achernar-A-yoga3",
+   "voice": "Achernar",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
+   "text": "Breathe out, and let your hips sink forward."
+  },
+  {
+   "id": "s2-Achernar-A-rem1",
+   "voice": "Achernar",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
+   "text": "Hey, you."
+  },
+  {
+   "id": "s2-Achernar-A-rem2",
+   "voice": "Achernar",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
+   "text": "No bike ride yet today."
+  },
+  {
+   "id": "s2-Achernar-A-rem3",
+   "voice": "Achernar",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
+   "text": "Twenty easy minutes would feel so good."
+  },
+  {
+   "id": "s2-Achernar-A-rem4",
+   "voice": "Achernar",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
+   "text": "I'll be right here."
+  },
+  {
+   "id": "s2-Achernar-A-count1",
+   "voice": "Achernar",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
+   "text": "Breathe in."
+  },
+  {
+   "id": "s2-Achernar-A-count2",
+   "voice": "Achernar",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
+   "text": "Hold."
+  },
+  {
+   "id": "s2-Achernar-A-name1",
+   "voice": "Achernar",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
+   "text": "Next up."
+  },
+  {
+   "id": "s2-Achernar-A-name2",
+   "voice": "Achernar",
+   "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
+   "text": "Incline dumbbell press."
+  },
+  {
+   "id": "s2-Achernar-B-med1",
+   "voice": "Achernar",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
+   "text": "Come and sit with me."
+  },
+  {
+   "id": "s2-Achernar-B-med2",
+   "voice": "Achernar",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
+   "text": "Any seat is fine, as long as your back is long and easy."
+  },
+  {
+   "id": "s2-Achernar-B-med3",
+   "voice": "Achernar",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
+   "text": "Let your eyes close, or rest them softly on one spot."
+  },
+  {
+   "id": "s2-Achernar-B-med4",
+   "voice": "Achernar",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
+   "text": "Just this breath."
+  },
+  {
+   "id": "s2-Achernar-B-yoga1",
+   "voice": "Achernar",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
+   "text": "Low lunge."
+  },
+  {
+   "id": "s2-Achernar-B-yoga2",
+   "voice": "Achernar",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
+   "text": "Left foot forward, right knee down."
+  },
+  {
+   "id": "s2-Achernar-B-yoga3",
+   "voice": "Achernar",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
+   "text": "Breathe out, and let your hips sink forward."
+  },
+  {
+   "id": "s2-Achernar-B-rem1",
+   "voice": "Achernar",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
+   "text": "Hey, you."
+  },
+  {
+   "id": "s2-Achernar-B-rem2",
+   "voice": "Achernar",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
+   "text": "No bike ride yet today."
+  },
+  {
+   "id": "s2-Achernar-B-rem3",
+   "voice": "Achernar",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
+   "text": "Twenty easy minutes would feel so good."
+  },
+  {
+   "id": "s2-Achernar-B-rem4",
+   "voice": "Achernar",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
+   "text": "I'll be right here."
+  },
+  {
+   "id": "s2-Achernar-B-count1",
+   "voice": "Achernar",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
+   "text": "Breathe in."
+  },
+  {
+   "id": "s2-Achernar-B-count2",
+   "voice": "Achernar",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
+   "text": "Hold."
+  },
+  {
+   "id": "s2-Achernar-B-name1",
+   "voice": "Achernar",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
+   "text": "Next up."
+  },
+  {
+   "id": "s2-Achernar-B-name2",
+   "voice": "Achernar",
+   "style": "Speak slowly and very softly, close to the listener, in a warm, tender, loving voice, like a calm woman who cares deeply about the person she is guiding. Take your time with every word, with gentle pauses. Never rushed, never bright.",
+   "text": "Incline dumbbell press."
   }
  ]
 }

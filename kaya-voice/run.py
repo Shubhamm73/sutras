@@ -27,7 +27,7 @@ if not key:
 
 
 def save_ledger():
-    json.dump(led, open(LEDGER, 'w'), indent=1)
+    json.dump(led, open(LEDGER, 'w'), indent=1, default=float)
 
 
 def call(text, voice, style):
@@ -161,7 +161,6 @@ led['last_stop'] = stopped or 'finished'
 save_ledger()
 os.makedirs(OUT, exist_ok=True)
 stamp = time.strftime('%Y%m%d-%H%M%S')
-json.dump(report, open(os.path.join(OUT, f'report-{stamp}.json'), 'w'), indent=1)
 if made:
     tarp = os.path.join(work, 'a.tar')
     with tarfile.open(tarp, 'w') as tf:
@@ -170,4 +169,5 @@ if made:
     subprocess.run(['openssl', 'enc', '-aes-256-cbc', '-pbkdf2', '-salt', '-in', tarp, '-out', os.path.join(OUT, f'audio-{stamp}.enc'), '-pass', 'stdin'], input=k.encode(), check=True)
     subprocess.run(['openssl', 'pkeyutl', '-encrypt', '-pubin', '-inkey', os.path.join(HERE, 'pub.pem'), '-pkeyopt', 'rsa_padding_mode:oaep',
                     '-out', os.path.join(OUT, f'audio-{stamp}.key')], input=k.encode(), check=True)
+json.dump(report, open(os.path.join(OUT, f'report-{stamp}.json'), 'w'), indent=1, default=float)
 print(f"done: {len(made)} takes, spent ${led['spent_usd']:.4f} of ${CAP}, stop: {led['last_stop']}")
