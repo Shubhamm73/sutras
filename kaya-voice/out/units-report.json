@@ -6668,5 +6668,418 @@
 "chunk": "017-r1-calm",
 "fail": []
 }
+},
+"s0285": {
+"s0285.1": {
+"heard": "Two soft sounds carried on the breath.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.8,
+"speech_sec": 4.6,
+"wpm": 91,
+"wpm_no_pauses": 114,
+"pauses": [
+0.3,
+0.62
+],
+"pitch": 192,
+"peak_db": -3.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "018-r1-calm",
+"fail": []
+}
+},
+"s0286": {
+"s0286.1": {
+"heard": "So and hum.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.03,
+"speech_sec": 2.56,
+"wpm": 70,
+"wpm_no_pauses": 105,
+"pauses": [
+0.84
+],
+"pitch": 176,
+"peak_db": -3.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "018-r1-calm",
+"fail": []
+}
+},
+"s0287": {
+"s0287.1": {
+"heard": "As you breathe in, hear so in your mind.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.23,
+"speech_sec": 4.64,
+"wpm": 116,
+"wpm_no_pauses": 175,
+"pauses": [
+0.6,
+0.34,
+0.62
+],
+"pitch": 190,
+"peak_db": -4.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "018-r1-calm",
+"fail": []
+}
+},
+"s0288": {
+"s0288.1": {
+"heard": "As you breathe out, hear hum.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.36,
+"speech_sec": 3.62,
+"wpm": 99,
+"wpm_no_pauses": 167,
+"pauses": [
+0.88,
+0.58
+],
+"pitch": 189,
+"peak_db": -6.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "018-r1-calm",
+"fail": []
+}
+},
+"s0289": {
+"s0289.1": {
+"heard": "So,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.45,
+"speech_sec": 0.84,
+"wpm": 71,
+"wpm_no_pauses": 71,
+"pauses": [],
+"pitch": 267,
+"peak_db": -9.399999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "018-r1-calm",
+"fail": []
+}
+},
+"s0290": {
+"s0290.1": {
+"heard": "hum.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.77,
+"speech_sec": 2.5,
+"wpm": 24,
+"wpm_no_pauses": 28,
+"pauses": [
+0.34
+],
+"pitch": 290,
+"peak_db": -13.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "018-r1-calm",
+"fail": []
+}
+},
+"s0291": {
+"s0291.1": {
+"heard": "Keep it silent and easy.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.86,
+"speech_sec": 3.96,
+"wpm": 76,
+"wpm_no_pauses": 138,
+"pauses": [
+0.68,
+1.1
+],
+"pitch": 198,
+"peak_db": -6.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "018-r1-calm",
+"fail": []
+}
+},
+"s0292": {
+"s0292.1": {
+"heard": "Like a leaf on a stream.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.03,
+"speech_sec": 2.24,
+"wpm": 161,
+"wpm_no_pauses": 161,
+"pauses": [],
+"pitch": 207,
+"peak_db": -7.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "018-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0293": {
+"s0293.1": {
+"heard": "No force in it.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.69,
+"speech_sec": 1.42,
+"wpm": 169,
+"wpm_no_pauses": 169,
+"pauses": [],
+"pitch": 192,
+"peak_db": -4.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "018-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0294": {
+"s0294.1": {
+"heard": "Let it grow as faint as it wants to.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.26,
+"speech_sec": 3.16,
+"wpm": 171,
+"wpm_no_pauses": 171,
+"pauses": [],
+"pitch": 210,
+"peak_db": -3.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "018-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0295": {
+"s0295.1": {
+"heard": "When you drift away, come back to the sound.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.72,
+"speech_sec": 3.06,
+"wpm": 176,
+"wpm_no_pauses": 231,
+"pauses": [
+0.72
+],
+"pitch": 198,
+"peak_db": -4.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "018-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0296": {
+"s0296.1": {
+"heard": "Long breath or short,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.62,
+"speech_sec": 1.94,
+"wpm": 124,
+"wpm_no_pauses": 124,
+"pauses": [],
+"pitch": 200,
+"peak_db": -7.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "018-r1-calm",
+"fail": []
+}
+},
+"s0297": {
+"s0297.1": {
+"heard": "the sound follows.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.66,
+"speech_sec": 1.66,
+"wpm": 108,
+"wpm_no_pauses": 108,
+"pauses": [],
+"pitch": 196,
+"peak_db": -5.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "018-r1-calm",
+"fail": []
+}
+},
+"s0298": {
+"s0298.1": {
+"heard": "Feel it hum softly in your chest.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.97,
+"speech_sec": 3.1,
+"wpm": 135,
+"wpm_no_pauses": 151,
+"pauses": [
+0.32
+],
+"pitch": 168,
+"peak_db": -4.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "018-r1-calm",
+"fail": []
+}
+},
+"s0299": {
+"s0299.1": {
+"heard": "So hum means I am that,",
+"match": 1.0,
+"misses": 0,
+"sec": 5.15,
+"speech_sec": 3.44,
+"wpm": 105,
+"wpm_no_pauses": 142,
+"pauses": [
+0.9
+],
+"pitch": 194,
+"peak_db": -4.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "018-r1-calm",
+"fail": []
+}
+},
+"s0300": {
+"s0300.1": {
+"heard": "part of everything.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.36,
+"speech_sec": 1.08,
+"wpm": 167,
+"wpm_no_pauses": 167,
+"pauses": [],
+"pitch": 212,
+"peak_db": -5.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "018-r1-calm",
+"fail": []
+}
+},
+"s0301": {
+"s0301.1": {
+"heard": "Now let the words fade.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.11,
+"speech_sec": 1.82,
+"wpm": 165,
+"wpm_no_pauses": 165,
+"pauses": [],
+"pitch": 183,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "018-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0302": {
+"s0302.1": {
+"heard": "Sit in what is left.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.51,
+"speech_sec": 1.62,
+"wpm": 185,
+"wpm_no_pauses": 185,
+"pauses": [],
+"pitch": 202,
+"peak_db": -3.9000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "018-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0303": {
+"s0303.1": {
+"heard": "Quiet,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.58,
+"speech_sec": 0.64,
+"wpm": 94,
+"wpm_no_pauses": 94,
+"pauses": [],
+"pitch": 194,
+"peak_db": -9.100000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "018-r1-calm",
+"fail": []
+}
+},
+"s0304": {
+"s0304.1": {
+"heard": "awake,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.91,
+"speech_sec": 0.56,
+"wpm": 107,
+"wpm_no_pauses": 107,
+"pauses": [],
+"pitch": 205,
+"peak_db": -10.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "018-r1-calm",
+"fail": []
+}
+},
+"s0305": {
+"s0305.1": {
+"heard": "at home.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.08,
+"speech_sec": 0.66,
+"wpm": 182,
+"wpm_no_pauses": 182,
+"pauses": [],
+"pitch": 168,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "018-r1-calm",
+"fail": []
+}
 }
 }
