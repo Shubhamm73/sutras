@@ -3362,5 +3362,409 @@
 "pace"
 ]
 }
+},
+"s0116": {
+"s0116.1": {
+"heard": "If something still feels tight, breathe toward it,",
+"match": 1.0,
+"misses": 0,
+"sec": 5.38,
+"speech_sec": 5.26,
+"wpm": 91,
+"wpm_no_pauses": 130,
+"pauses": [
+0.74,
+0.82
+],
+"pitch": 194,
+"peak_db": -2.5999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"s0117": {
+"s0117.1": {
+"heard": "heavy and warm and held.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.68,
+"speech_sec": 5.38,
+"wpm": 56,
+"wpm_no_pauses": 70,
+"pauses": [
+0.36,
+0.34,
+0.38
+],
+"pitch": 188,
+"peak_db": -6.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0118": {
+"s0118.1": {
+"heard": "Rest a hand on your heart if you like.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.66,
+"speech_sec": 4.14,
+"wpm": 130,
+"wpm_no_pauses": 174,
+"pauses": [
+0.52,
+0.52
+],
+"pitch": 180,
+"peak_db": -6.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"s0119": {
+"s0119.1": {
+"heard": "Think of someone who is easy to love.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.55,
+"speech_sec": 3.06,
+"wpm": 157,
+"wpm_no_pauses": 157,
+"pauses": [],
+"pitch": 202,
+"peak_db": -5.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0120": {
+"s0120.1": {
+"heard": "See their face,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.45,
+"speech_sec": 2.16,
+"wpm": 83,
+"wpm_no_pauses": 83,
+"pauses": [],
+"pitch": 212,
+"peak_db": -11.100000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"s0121": {
+"s0121.1": {
+"heard": "wish them well.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.61,
+"speech_sec": 1.24,
+"wpm": 145,
+"wpm_no_pauses": 220,
+"pauses": [
+0.42
+],
+"pitch": 198,
+"peak_db": -7.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"s0122": {
+"s0122.1": {
+"heard": "May you be safe,",
+"match": 1.0,
+"misses": 0,
+"sec": 4.51,
+"speech_sec": 2.54,
+"wpm": 94,
+"wpm_no_pauses": 156,
+"pauses": [
+1.0
+],
+"pitch": 199,
+"peak_db": -7.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"s0123": {
+"s0123.1": {
+"heard": "may you be healthy,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.75,
+"speech_sec": 1.22,
+"wpm": 197,
+"wpm_no_pauses": 197,
+"pauses": [],
+"pitch": 192,
+"peak_db": -10.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0124": {
+"s0124.1": {
+"heard": "may you live with ease.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.19,
+"speech_sec": 2.58,
+"wpm": 116,
+"wpm_no_pauses": 133,
+"pauses": [
+0.32
+],
+"pitch": 194,
+"peak_db": -9.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"s0125": {
+"s0125.1": {
+"heard": "Notice your chest,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.38,
+"speech_sec": 2.62,
+"wpm": 69,
+"wpm_no_pauses": 114,
+"pauses": [
+1.04
+],
+"pitch": 212,
+"peak_db": -8.399999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"s0126": {
+"s0126.1": {
+"heard": "a little warmth perhaps.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.14,
+"speech_sec": 2.6,
+"wpm": 92,
+"wpm_no_pauses": 136,
+"pauses": [
+0.84
+],
+"pitch": 189,
+"peak_db": -10.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"s0127": {
+"s0127.1": {
+"heard": "Now turn that kindness toward yourself.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.64,
+"speech_sec": 3.84,
+"wpm": 94,
+"wpm_no_pauses": 110,
+"pauses": [
+0.58
+],
+"pitch": 200,
+"peak_db": -8.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"s0128": {
+"s0128.1": {
+"heard": "May I be safe,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.65,
+"speech_sec": 2.44,
+"wpm": 98,
+"wpm_no_pauses": 135,
+"pauses": [
+0.66
+],
+"pitch": 194,
+"peak_db": -3.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"s0129": {
+"s0129.1": {
+"heard": "may I be healthy,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.37,
+"speech_sec": 1.78,
+"wpm": 135,
+"wpm_no_pauses": 164,
+"pauses": [
+0.32
+],
+"pitch": 190,
+"peak_db": -6.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"s0130": {
+"s0130.1": {
+"heard": "may I live with ease.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.59,
+"speech_sec": 3.08,
+"wpm": 97,
+"wpm_no_pauses": 150,
+"pauses": [
+1.08
+],
+"pitch": 190,
+"peak_db": -9.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"s0131": {
+"s0131.1": {
+"heard": "Say it softly,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.66,
+"speech_sec": 2.02,
+"wpm": 89,
+"wpm_no_pauses": 176,
+"pauses": [
+1.0
+],
+"pitch": 218,
+"peak_db": -3.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"s0132": {
+"s0132.1": {
+"heard": "the way you would to a friend.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.83,
+"speech_sec": 3.16,
+"wpm": 133,
+"wpm_no_pauses": 187,
+"pauses": [
+0.92
+],
+"pitch": 198,
+"peak_db": -8.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"s0133": {
+"s0133.1": {
+"heard": "Think of someone you hardly know,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.92,
+"speech_sec": 2.02,
+"wpm": 178,
+"wpm_no_pauses": 178,
+"pauses": [],
+"pitch": 205,
+"peak_db": -5.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0134": {
+"s0134.1": {
+"heard": "they want to be happy too,",
+"match": 1.0,
+"misses": 0,
+"sec": 4.79,
+"speech_sec": 3.38,
+"wpm": 107,
+"wpm_no_pauses": 157,
+"pauses": [
+1.08
+],
+"pitch": 192,
+"peak_db": -8.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"s0135": {
+"s0135.1": {
+"heard": "and someone who is a little difficult.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.86,
+"speech_sec": 2.46,
+"wpm": 171,
+"wpm_no_pauses": 171,
+"pauses": [],
+"pitch": 185,
+"peak_db": -5.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": [
+"pace"
+]
+}
 }
 }
