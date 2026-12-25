@@ -37,6 +37,7 @@ N_POSTS, MIN_LIVE = (18, 20), 14
 SAY_POST, SAY_POEM = 50, 62   # spoken words: a shloka, a shayari or a poem has more, because its verse is read out whole
 OPENED = {}                  # what the last look at the sources could open: {'ok': n, 'of': n}
 FLIPS, YOU_OPEN, SAME_OPEN, ASK_OPEN, NO_TURNS, STUDIES = 3, 6, 3, 2, 7, 7
+FIRST_TOP = 95                 # characters: the first screen of a small phone holds this, the picture and the first words of the turn
 SAY_DAY = (560, 950)        # spoken words in the whole day: about 4 to 6 minutes and what a morning's recording costs today
 KEY = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
 FIG = re.compile(r'(?<![\w.])[₹$€£]?\d[\d,]*(?:\.\d+)?%?')
@@ -575,6 +576,8 @@ def day_faults(d, live=False):
         if miss or len({a.lower() for _, a, _ in rd}) < len(rd):
             out.append('read is your second read (DAILY-EDITION.md, step 7): [["key", "what you didn’t know a minute ago", "who you’d send it to"], ...] for every post, no two alike, '
                        'not the post’s own line again' + (f'. Missing: {", ".join(sorted(map(str, miss)))[:300]}' if miss else ''))
+    if not live and P and len(str(P[0].get('top') or '')) > FIRST_TOP:
+        out.append(f'the first post’s top is {len(P[0]["top"])} characters; {FIRST_TOP} at most, so a small phone shows the picture and the turn beginning. Shorten it or open with another')
     out += order_faults(P)
     faces = [(p.get('key'), ' '.join([*(x for x in p.get('turn') or [] if isinstance(x, str)), str(p.get('line') or '')])) for p in P]
     fl = [(k, V.flips(t)) for k, t in faces]

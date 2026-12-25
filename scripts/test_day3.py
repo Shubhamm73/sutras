@@ -130,8 +130,10 @@ ok(any('own sentence' in x for x in D.borrowed_faults(copied)), 'a line lifted f
 copied['line'] = f'“{own.capitalize()},” she said.'
 ok(not D.borrowed_faults(copied), 'a quoted sentence is refused')
 two = json.loads(json.dumps(pick))
+two[0]['top'] = 'The teacher puts the chalk down and asks, “Any doubts?” Sixty people suddenly find their notebooks very interesting.'
 two[0]['scene'], two[1]['scene'] = {'how': 'under', 'a': 'cup', 'b': 'flame'}, {'how': 'opens', 'a': 'flame', 'b': 'birds'}
 whole = lambda P: D.day_faults({'date': '2026-12-26', 'posts': P})
+ok(any('small phone' in x for x in D.day_faults({'date': '2026-12-26', 'posts': two})), 'a first opening too long for a small phone passes')
 ok(any('both show a flame' in x for x in whole(two)), 'the same picture twice in a day passes')
 poets = json.loads(json.dumps(pick))
 for p, who in zip([p for p in poets if p['sub'] in ('shayari', 'poem')], ('Rumi', 'William Shakespeare')):

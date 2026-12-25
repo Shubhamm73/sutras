@@ -269,6 +269,8 @@ def main(argv):
     fmt3 = d.get('fmt') == 3
     if fmt3:
         d = clean3(d, '--live' in argv)
+        if correct:   # a published day keeps the rules it was made under
+            d['made']['rules'] = (old.get('made') or {}).get('rules') or d['made']['rules']
         text = compact(d)
     else:
         text = compact(d)

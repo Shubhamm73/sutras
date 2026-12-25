@@ -49,7 +49,7 @@ The reader is one person in India with a phone and a cup of chai, twelve minutes
 - **What people intend needs a source.** Say what a company, a government or a person did. Say why only if they said so, a court or a document shows it, or someone who would know says it, and then say who. Otherwise: "Nobody has said why."
 - **Your words, never the page's.** A clever sentence on a page is somebody's. Say it your own way, or put it in quote marks and name them. Never as your line.
 - **The small words are facts too**: which state a company sits in, what a flute is made of, a cell's wall or its skin. If no page says it, leave it out.
-- A shop's or an app's blog is no proof. Find the study, a university or a newsroom.
+- A shop's or an app's blog is no proof. Find the study or a newsroom.
 - A finding is as strong as it was. One small study is "one small study", with who and how many. "In some tests" stays, in say as well. "Science says" is never said.
 - When the famous story is doubtful, that is often the better post. Say who doubts it.
 - No conspiracy and no cheap cynic ("they're all liars"). The boring reason is often true.
@@ -74,9 +74,9 @@ Make 20 posts. The first 15 are the day for a new reader: **one of every kind, a
 | news | Only what a thoughtful friend would tell you. If a year from now nobody would care, leave it out |
 | world | How the world works, from three different corners (three posts about your own nerves are one corner): physics, chemistry, biology, body, animals, plants, oceans, space, environment, maths, made things, cities, or a new one of yours. `--brief` lists who has waited longest |
 
-- **The three with `do`** (shloka, shastra, man) are for living, and the reader wants to use them. Start in their week and end in it. `do` is one small act for today, not three: "Ring that one person before lunch", never "be patient". Copy Sanskrit letter by letter from a good edition and check it on a second. Say plainly what the text says, the hard part too: if the verse says death, so does `en`. Preach nothing.
+- **The three with `do`** (shloka, shastra, man) are for living, and the reader wants to use them. Start in their week and end in it. `do` is one small act for today, not three: "Ring that one person before lunch", never "be patient". Copy Sanskrit letter by letter from a good edition and check it on a second. Say plainly what the text says, the hard part too: if the verse says death, so does `en`. Never preach.
 - If ai, sport, power or news has nothing real today, another kind takes its place, two at most. A truly big news day may have a second.
-- Put the posts in reading order. Never two of a kind side by side, at least two others between shloka, shastra, shayari and poem, something light after something heavy, the first one easy to love and never grim, the fifteenth quiet.
+- Put the posts in reading order. Never two of a kind side by side, at least two others between shloka, shastra, shayari and poem, something light after something heavy, the first one easy to love, short on top (95 characters) and never grim, the fifteenth quiet.
 - The reader lives in India. Look here first: a fare from Kanpur beats a study in Chicago.
 - No two posts share an idea, a figure or a picture. No post mentions another, because every reader gets a different 15.
 - Nothing is told twice, ever. A story that has moved on may continue: `after` names the earlier post, and you tell only what changed.
@@ -103,7 +103,7 @@ Make 20 posts. The first 15 are the day for a new reader: **one of every kind, a
 
 **9. Check.** `python3 scripts/check_day.py --incoming /tmp/day.json --live`. Fix everything by writing better, never by dropping a source. If it trips on a line you believe in, say it another way. Repeat until PASS. If it adds SOURCES NOT CHECKED, compare every proof with its page yourself. Then read every post you changed once more: a fix made for a checker is often the worst line in the day.
 
-**10. Publish**, watch it go live, and finish by 8 AM if you can. Late and good beats on time and dull.
+**10. Publish**, watch it go live, and finish by 8 AM if you can. Late and good beats dull.
 
 ## The spoken part
 Each reader hears their own 15, and a bell and the kind's name come before each one, so no post says "next", "finally" or "as we heard".
