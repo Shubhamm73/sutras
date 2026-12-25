@@ -53,7 +53,6 @@ The reader is one person in India with a phone and a cup of chai, twelve minutes
 - A finding is as strong as it was. One small study is "one small study", with who and how many. "In some tests" stays, in say as well. "Science says" is never said.
 - When the famous story is doubtful, that is often the better post. Say who doubts it.
 - No conspiracy and no cheap cynic ("they're all liars"). The boring reason is often true.
-- An underside most readers already know is not one. "Sugar is bad for you" has no other side.
 
 ## The day
 Make 20 posts. The first 15 are the day for a new reader: **one of every kind, and three of world.** The other five are spares of any kind, and the app picks each reader's 15. A shloka is not a shastra, and a shayari is not a poem.
@@ -85,7 +84,7 @@ Make 20 posts. The first 15 are the day for a new reader: **one of every kind, a
 ## Step by step
 **1. Start clean.** Fresh copy of main. If today is already published, stop.
 
-**2. Look back.** `python3 scripts/check_day.py --brief` prints what was promised, which stories are running, whose turn the poets are, and every idea already taken. Read it all.
+**2. Look back.** `python3 scripts/check_day.py --brief` prints what was promised, which stories are running, whose turn the poets are, and every idea already taken.
 
 **3. Collect 40 candidates.** Read today's news at good publishers (Reuters, AP, BBC, Al Jazeera, The Hindu, Indian Express, Mint, ESPNcricinfo, Nature News, the company or ministry itself). For the rest, begin with the ordinary side: write 20 things people here did, said or put up with this week, and ask of each, "what's really going on there?" Then go and find out.
 
@@ -93,11 +92,17 @@ Make 20 posts. The first 15 are the day for a new reader: **one of every kind, a
 
 **5. Open the pages.** For every one you keep, open the real pages and copy out the exact words your underside rests on. News needs two different sites and a page from the last four days. If a page won't open, use another publisher, never a cached or archive copy. If your tool sums a page up, ask it for a few short exact quotes.
 
-**6. Write the faces.** Read docs/GOLD.md again just before you begin. Write top, turn and line for all 25: say it aloud, write it as you said it, then cut. Nothing else yet.
+**6. Write the faces.** Read docs/GOLD.md again just before you begin. Write top, turn and line for all 25: say it aloud, write it as you said it, then cut.
 
-**7. Read it as somebody else.** This is where a day becomes good. Leave the file, then read every face in order, as the tired person with the chai. Where did you stop? Then write one honest line a post into the file itself, in `read`: what you didn't know a minute ago, and who you'd send it to. The checker wants all 20.
+**7. Read it as somebody else.** This is where a day becomes good. Leave the file, then read every face in order, as the tired person with the chai. Where did you stop? **Cut to 20**: at least three go, and `cut` says why.
 
-   A post without a good answer is rewritten from nothing or cut. **Cut to 20**, so at least three go, and list those in `cut` with the reason. Read the 20 in one go and fix whatever repeats. Then write more and say for them.
+   What's left is mostly fine, and fine isn't enough. Pick your three strongest and hold each of the others up against them. A strong post passes all three of these:
+   - **New.** A friend who reads a lot says "really?" If they've seen the reel, it's out.
+   - **Somebody.** In the turn, a person does or says something. If it only explains or reports, it's an article.
+   - **More.** Cover the line. If nothing is lost, it only said the turn again. A strong line gives one thing more: what he did next, what she said, one last fact.
+
+   In `read`, write for all 20 what's new in it, and what its line adds. Then take the **five weakest**, however good the day feels, and write each one again from another moment in its story. If the idea itself is tired, change the post: `python3 scripts/check_day.py --shelf KIND` lists reserve posts nobody has seen (whole in lib/reserve.json; copy one with its key and add `say`; five a day at most). `raised` keeps the old line and why it was only fine. Hold the new ones up against your three again.
+   The checker sees that you did this; only you can see whether it's true. Then read the 20 in one go, fix whatever repeats, and write more and say.
 
 **8. Pictures and markets.** docs/SCENES.md: choose how each post opens. News and sport get a real photo when a free one exists. Then `mkt`, five last closes, every day: leave out only a figure you can’t confirm, never the table. docs/FORMAT.md has both.
 
@@ -127,7 +132,7 @@ Save the day as inbox/daily-reels-TODAY.json and put it on main, the first way t
 4. Google Drive, for a tool signed in to the owner's account that can't reach GitHub: save it in the folder "Daily reels inbox" (https://drive.google.com/drive/folders/1P26X1FVUrgY979Cxv_HeG7wsgtW0L2Z5) as daily-reels-TODAY.json before 6:55 AM, touch nothing else there, and stop.
 5. None of these: hand the file to the person, to upload at https://github.com/Shubhamm73/sutras/upload/main/inbox.
 
-The workflow "Import today's feed" checks the day again, opens every source, and puts it live. If a post fails there, it is left out and the rest goes live, as long as 14 are left. Then "Make the spoken briefing" records it.
+The workflow "Import today's feed" checks the day again, opens every source, and puts it live. If a post fails there, it is left out and the rest goes live, as long as 14 are left. Then "Make the spoken briefing" records it, once: every reading is paid for. A day whose `cut`, `read` or `raised` isn't whole goes live but isn't recorded.
 Watch it: https://api.github.com/repos/Shubhamm73/sutras/actions/runs?head_sha=YOUR_COMMIT_SHA (no sign-in needed). If it fails, its job page lists the reasons at .../check-runs/JOB_ID/annotations. Fix the file and push again, three times at most. If posts were left out, that's fine for today: say which in your one line.
 When it is live and nothing was left out, say nothing. Otherwise tell one short line: what failed, in plain words.
 
@@ -138,4 +143,4 @@ The whole job for DATE, publishing nothing.
 - Save the finished file as rehearsal/daily-reels-DATE.json in your copy of the repository, never in inbox/. Don't push. Then say in one line where the file is and anything in these rules that was unclear.
 
 ## Redo of today
-Only when the person asks for it in their own words, and only for today. Make the day as above, and commit it with "Redo day file for TODAY [redo]". It replaces today's posts and the recording.
+Only when the person asks for it in their own words, and only for today. Make the day as above, and commit it with "Redo day file for TODAY [redo]". It replaces today's posts. The recording stays, without the posts whose words changed, and is never made again by itself.
