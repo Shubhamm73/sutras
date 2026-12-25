@@ -1,0 +1,210 @@
+{
+ "s2-Sulafat-A-med1.1": {
+  "heard": "Come and sit with me.",
+  "match": 1.0,
+  "sec": 1.44,
+  "speech_sec": 1.2,
+  "wpm": 250,
+  "wpm_no_pauses": 250,
+  "pauses": [],
+  "pitch": 207,
+  "peak_db": -6.5,
+  "clicks": 0,
+  "cut_off": false,
+  "voice": "Sulafat",
+  "text": "Come and sit with me.",
+  "usd": 0.00033
+ },
+ "s2-Sulafat-A-med1.2": {
+  "heard": "Come and sit with me.",
+  "match": 1.0,
+  "sec": 1.89,
+  "speech_sec": 1.54,
+  "wpm": 195,
+  "wpm_no_pauses": 195,
+  "pauses": [],
+  "pitch": 211,
+  "peak_db": -1.600000023841858,
+  "clicks": 0,
+  "cut_off": false,
+  "voice": "Sulafat",
+  "text": "Come and sit with me.",
+  "usd": 0.00044
+ },
+ "s2-Sulafat-A-med2.1": {
+  "heard": "Any seat is fine, as long as your back is long and easy.",
+  "match": 1.0,
+  "sec": 5.99,
+  "speech_sec": 5.92,
+  "wpm": 132,
+  "wpm_no_pauses": 146,
+  "pauses": [
+   0.56
+  ],
+  "pitch": 182,
+  "peak_db": -3.5999999046325684,
+  "clicks": 0,
+  "cut_off": false,
+  "voice": "Sulafat",
+  "text": "Any seat is fine, as long as your back is long and easy.",
+  "usd": 0.00136
+ },
+ "s2-Sulafat-A-med2.2": {
+  "heard": "Any seat is fine, as long as your back is long and easy.",
+  "match": 1.0,
+  "sec": 6.92,
+  "speech_sec": 6.7,
+  "wpm": 116,
+  "wpm_no_pauses": 136,
+  "pauses": [
+   0.6,
+   0.38
+  ],
+  "pitch": 198,
+  "peak_db": -1.7999999523162842,
+  "clicks": 0,
+  "cut_off": false,
+  "voice": "Sulafat",
+  "text": "Any seat is fine, as long as your back is long and easy.",
+  "usd": 0.00156
+ },
+ "s2-Sulafat-A-med3.1": {
+  "heard": "let your eyes close or rest them softly on one spot.",
+  "match": 1.0,
+  "sec": 5.63,
+  "speech_sec": 5.58,
+  "wpm": 118,
+  "wpm_no_pauses": 126,
+  "pauses": [
+   0.34
+  ],
+  "pitch": 182,
+  "peak_db": -1.600000023841858,
+  "clicks": 0,
+  "cut_off": false,
+  "voice": "Sulafat",
+  "text": "Let your eyes close, or rest them softly on one spot.",
+  "usd": 0.00128
+ },
+ "s2-Sulafat-A-med3.2": {
+  "heard": "Let your eyes close or rest them softly on one spot.",
+  "match": 1.0,
+  "sec": 5.92,
+  "speech_sec": 5.86,
+  "wpm": 113,
+  "wpm_no_pauses": 120,
+  "pauses": [
+   0.34
+  ],
+  "pitch": 183,
+  "peak_db": -4.400000095367432,
+  "clicks": 0,
+  "cut_off": false,
+  "voice": "Sulafat",
+  "text": "Let your eyes close, or rest them softly on one spot.",
+  "usd": 0.00134
+ },
+ "s2-Sulafat-A-med4.1": {
+  "heard": "Just this breath.",
+  "match": 1.0,
+  "sec": 2.0,
+  "speech_sec": 1.72,
+  "wpm": 105,
+  "wpm_no_pauses": 105,
+  "pauses": [],
+  "pitch": 190,
+  "peak_db": -2.299999952316284,
+  "clicks": 0,
+  "cut_off": false,
+  "voice": "Sulafat",
+  "text": "Just this breath.",
+  "usd": 0.00045
+ },
+ "s2-Sulafat-A-med4.2": {
+  "heard": "Just this breath.",
+  "match": 1.0,
+  "sec": 2.22,
+  "speech_sec": 2.04,
+  "wpm": 88,
+  "wpm_no_pauses": 88,
+  "pauses": [],
+  "pitch": 209,
+  "peak_db": -5.300000190734863,
+  "clicks": 0,
+  "cut_off": false,
+  "voice": "Sulafat",
+  "text": "Just this breath.",
+  "usd": 0.00051
+ },
+ "s2-Sulafat-A-yoga1.1": {
+  "heard": "Low Lunge",
+  "match": 1.0,
+  "sec": 1.72,
+  "speech_sec": 1.7,
+  "wpm": 71,
+  "wpm_no_pauses": 71,
+  "pauses": [],
+  "pitch": 178,
+  "peak_db": -7.900000095367432,
+  "clicks": 0,
+  "cut_off": false,
+  "voice": "Sulafat",
+  "text": "Low lunge.",
+  "usd": 0.00039
+ },
+ "s2-Sulafat-A-yoga1.2": {
+  "heard": "low lunge",
+  "match": 1.0,
+  "sec": 1.92,
+  "speech_sec": 1.9,
+  "wpm": 63,
+  "wpm_no_pauses": 63,
+  "pauses": [],
+  "pitch": 166,
+  "peak_db": -10.399999618530273,
+  "clicks": 0,
+  "cut_off": false,
+  "voice": "Sulafat",
+  "text": "Low lunge.",
+  "usd": 0.00043
+ },
+ "s2-Sulafat-A-yoga2.1": {
+  "heard": "Left foot forward, right knee down.",
+  "match": 1.0,
+  "sec": 3.94,
+  "speech_sec": 3.92,
+  "wpm": 92,
+  "wpm_no_pauses": 112,
+  "pauses": [
+   0.7
+  ],
+  "pitch": 179,
+  "peak_db": -3.0,
+  "clicks": 0,
+  "cut_off": false,
+  "voice": "Sulafat",
+  "text": "Left foot forward, right knee down.",
+  "usd": 0.0009
+ },
+ "s2-Sulafat-A-yoga2.2": {
+  "heard": "Left foot forward, right knee down.",
+  "match": 1.0,
+  "sec": 4.37,
+  "speech_sec": 4.36,
+  "wpm": 83,
+  "wpm_no_pauses": 98,
+  "pauses": [
+   0.68
+  ],
+  "pitch": 186,
+  "peak_db": -3.0,
+  "clicks": 0,
+  "cut_off": false,
+  "voice": "Sulafat",
+  "text": "Left foot forward, right knee down.",
+  "usd": 0.00099
+ },
+ "s2-Sulafat-A-yoga3.1": {
+  "error": "Gemini TTS error 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor"
+ }
+}

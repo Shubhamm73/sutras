@@ -1,10 +1,24 @@
 {
- "spent_usd": 0.04855,
- "calls": 66,
- "audio_tokens": 5363,
- "done": {},
+ "spent_usd": 0.05853,
+ "calls": 78,
+ "audio_tokens": 6465,
+ "done": {
+  "s2-Sulafat-A-med1.1": 0.00033,
+  "s2-Sulafat-A-med1.2": 0.00044,
+  "s2-Sulafat-A-med2.1": 0.00136,
+  "s2-Sulafat-A-med2.2": 0.00156,
+  "s2-Sulafat-A-med3.1": 0.00128,
+  "s2-Sulafat-A-med3.2": 0.00134,
+  "s2-Sulafat-A-med4.1": 0.00045,
+  "s2-Sulafat-A-med4.2": 0.00051,
+  "s2-Sulafat-A-yoga1.1": 0.00039,
+  "s2-Sulafat-A-yoga1.2": 0.00043,
+  "s2-Sulafat-A-yoga2.1": 0.0009,
+  "s2-Sulafat-A-yoga2.2": 0.00099
+ },
  "lost": {
   "usd": 0.04855,
   "why": "first samples run: report failed before the audio was packed (fixed)"
- }
+ },
+ "last_stop": "error"
 }
