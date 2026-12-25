@@ -88,16 +88,16 @@ Make 20 posts. The first 15 are the day for a new reader: **one of every kind, a
 
 **3. Choose before you write.** This is where a day becomes good. Nice sentences can't save an idea that only explains something.
    Begin with somebody who wants something. What did people here do, say, hide or put up with this week? Who in the old story did what nobody expected? In today's news (Reuters, AP, BBC, The Hindu, Indian Express, Mint, ESPNcricinfo, Nature News, the ministry or company itself), who did what, and what did it cost them? List about 40 ideas, a line each. Then give the best ones a card in a scratch file:
-   - **who:** one person, and what they want and do. In nature it can be a plant or a germ. "Scientists", "airlines" and "your brain" are nobody.
-   - **you:** when the reader was in the same spot. An everyday moment anyone here knows, never a made-up fact.
+   - **who:** one person, and what they want and do. In nature it can be a plant, a germ or a pot on the shelf. "Scientists", "airlines" and "your brain" are nobody.
+   - **you:** when the reader was in the same spot. An everyday moment anyone here knows, never a made-up fact. History and grief can do without it.
    - **really?** what a friend who reads a lot wouldn't know. If you knew it before you opened a page, so do they.
    - **last:** one more true thing, kept back for the line: what he did next, what she said, what it cost. You mostly find it on the page, so read to the end.
 
    If nobody stands in **who**, it's an article: look for another moment in the same story, or drop it. Go on with the best 25 or so.
 
-**4. Open the pages.** Finish each card from real pages, and copy out the exact words it rests on. A card that still has an empty box goes. Stop when 20 are full, one for each place in the day. News needs two different sites and a page from the last four days. If a page won't open, use another publisher, never a cached or archive copy. If your tool sums pages up, ask it for short exact quotes.
+**4. Open the pages.** Finish each card from real pages, and copy out the exact words it rests on. If **who**, **really?** or **last** is still empty, it goes. Stop when 20 are full, one for each place in the day. News needs two different sites and a page from the last four days. If a page won't open, use another publisher, never a cached or archive copy. If your tool sums pages up, ask it for short exact quotes.
 
-**5. Write the faces.** Look at the pairs at the end of docs/GOLD.md again. Then write straight from the cards: `top` is **who** or **you** (not more than six open on "you"; in history and grief it's **who**), `turn` is **really?**, `line` is **last**. Keep **last** out of the turn, or the line has nothing left to give. Say it aloud, write it as you said it, then cut.
+**5. Write the faces.** Look at the pairs at the end of docs/GOLD.md again. Then write straight from the cards: `top` is **who** or **you** (six at most open on "you"), `turn` is **really?**, `line` is **last**. Keep **last** out of the turn, or the line has nothing left to give. Say it aloud, write it as you said it, then cut.
 
 **6. Read it once as somebody else**, all 20 in a row, as the tired person with the chai. Where did you stop? Cover each line: if nothing is lost, it only said the turn again. Don't polish a weak post. Go back to its story for another moment, or take a finished one that nobody has seen: `python3 scripts/check_day.py --shelf KIND` (two a day at most; copy it whole, with its key). When the faces stand, write more and say.
 
