@@ -22,7 +22,7 @@ T0 = time.time()
 
 led = json.load(open(LEDGER)) if os.path.exists(LEDGER) else {'spent_usd': 0.0, 'calls': 0, 'audio_tokens': 0, 'done': {}}
 key = os.environ.get('GEMINI_API_KEY', '').strip()
-if not key:
+if not key and not JOB.get('test'):
     sys.exit('No GEMINI_API_KEY secret.')
 
 
@@ -53,18 +53,53 @@ def call(text, voice, style):
     return x, sr, tin, tout
 
 
+def quota_of(body):
+    """The limit Google names in a 429: which quota (per minute or per day), its value, and how long to wait. No key is in it."""
+    q = {}
+    for d in (body.get('error', {}).get('details') or []):
+        t = d.get('@type', '')
+        if t.endswith('QuotaFailure'):
+            for v in d.get('violations') or []:
+                q.setdefault('quotas', []).append({k: v.get(k) for k in ('quotaMetric', 'quotaId', 'quotaValue', 'quotaDimensions')})
+        elif t.endswith('RetryInfo'):
+            q['retry'] = d.get('retryDelay')
+    return q
+
+
+def day_key():   # Google's daily quotas reset at midnight Pacific time
+    return time.strftime('%Y-%m-%d', time.gmtime(time.time() - 8 * 3600))
+
+
+DAY_MAX = int(JOB.get('day_calls_max', 30))   # our own requests per quota day, so Sutras' briefing keeps its share
+GAP = float(JOB.get('gap_s', 8))               # at least this long between requests, so no per-minute 429s
+_last = [0.0]
+
+
 def ask(text, voice, style):
     wait = 5
     for attempt in range(7):
+        dk = day_key(); n = led.setdefault('day_calls', {}).get(dk, 0)
+        if n >= DAY_MAX:
+            raise RuntimeError(f'quota: our share for {dk} ({DAY_MAX} requests) is used; leaving the rest for the briefing')
+        time.sleep(max(0, GAP - (time.time() - _last[0])))
+        _last[0] = time.time(); led['day_calls'][dk] = n + 1; save_ledger()
         try:
             return call(text, voice, style)
         except urllib.error.HTTPError as e:
-            msg = ''
-            try: msg = json.load(e).get('error', {}).get('message', '')[:200]
+            msg, q = '', {}
+            try:
+                b = json.load(e); msg = b.get('error', {}).get('message', '')[:400]; q = quota_of(b)
             except Exception: pass
+            if q:
+                print('limit:', json.dumps(q), flush=True); led.setdefault('limits_seen', []).append(dict(q, at=time.strftime('%H:%M:%SZ', time.gmtime())))
+            daily = any('day' in (v.get('quotaId') or '').lower() for v in q.get('quotas', []))
+            if e.code == 429 and daily:
+                raise RuntimeError(f'quota: daily limit reached {json.dumps(q)}') from None
             if e.code in (429, 500, 502, 503, 504) and attempt < 6:
-                print(f'busy ({e.code}), waiting {wait} s', flush=True); time.sleep(wait); wait = min(wait * 2, 90); continue
-            raise RuntimeError(f'Gemini TTS error {e.code}: {msg}') from None
+                r = q.get('retry') or ''
+                w = float(r[:-1]) + 1 if r.endswith('s') and r[:-1].replace('.', '').isdigit() else wait
+                print(f'busy ({e.code}), waiting {w:.0f} s', flush=True); time.sleep(w); wait = min(wait * 2, 90); continue
+            raise RuntimeError(f'Gemini TTS error {e.code}: {msg} {json.dumps(q)}') from None
         except (urllib.error.URLError, TimeoutError, KeyError, IndexError) as e:
             if attempt < 6:
                 time.sleep(wait); wait = min(wait * 2, 90); continue
@@ -85,7 +120,7 @@ def words(s):
     return re.sub(r"[^a-z0-9' ]", ' ', s.lower().replace('-', ' ')).split()
 
 
-def check(x, sr, text):
+def check(x, sr, text, heard=None):
     a = np.abs(x); fr = int(sr * .02)
     e = np.array([np.sqrt((x[i:i + fr] ** 2).mean()) for i in range(0, max(1, len(x) - fr), fr)]) if len(x) > fr else np.array([0.0])
     thr = e.max() * 10 ** (-40 / 20) if e.max() > 0 else 0
@@ -109,8 +144,9 @@ def check(x, sr, text):
     d = np.abs(np.diff(x))
     clicks = int((d > max(0.35, 8 * np.percentile(d, 99.9))).sum())
     tail = float(np.sqrt((x[-int(sr * .05):] ** 2).mean()) / (e.max() + 1e-9)) if len(x) > sr * .05 else 0
-    segs, _ = recogniser().transcribe(x.astype('float32') if sr == 16000 else resample16(x, sr), language='en', beam_size=5)
-    heard = ' '.join(s.text for s in segs).strip()
+    if heard is None:
+        segs, _ = recogniser().transcribe(x.astype('float32') if sr == 16000 else resample16(x, sr), language='en', beam_size=5)
+        heard = ' '.join(s.text for s in segs).strip()
     match = difflib.SequenceMatcher(None, words(text), words(heard)).ratio()
     n = len(words(text))
     talk = max(.1, speech - sum(gaps))
@@ -131,7 +167,9 @@ JOIN = JOB.get('join', ' <short pause> ')
 
 
 def cut(x, sr, parts):
-    """Finds each sentence again in one long reading by the recogniser's word times, and cuts in the quietest spot between."""
+    """Finds each sentence again in one long reading by the recogniser's word times. Between two sentences found next to
+    each other it cuts at the quietest spot; a sentence it can't find comes back as None (retaken later) and its neighbours
+    are cut tight around their own words. Also returns what the recogniser heard inside each piece."""
     y = x if sr == 16000 else resample16(x, sr)
     segs, _ = recogniser().transcribe(y, language='en', beam_size=5, word_timestamps=True)
     got = [(w.word, w.start, w.end) for s_ in segs for w in (s_.words or [])]
@@ -140,105 +178,187 @@ def cut(x, sr, parts):
     for i, p in enumerate(parts):
         for w in words(p['text']): exp.append(w); owner.append(i)
     sm = difflib.SequenceMatcher(None, exp, gw, autojunk=False)
-    first, last = {}, {}
-    for a, b, n in sm.get_matching_blocks():
+    first, last, hits = {}, {}, {}
+    for a_, b_, n in sm.get_matching_blocks():
         for k in range(n):
-            i = owner[a + k]; t0, t1 = got[b + k][1], got[b + k][2]
-            first.setdefault(i, t0); last[i] = t1
-    if len(first) < len(parts): return None
-    fr = int(sr * .01); e = np.array([np.sqrt((x[j:j + fr] ** 2).mean()) for j in range(0, len(x) - fr, fr)])
-    bounds = [0]
-    for i in range(len(parts) - 1):
-        a, b = int(last[i] * 100), int(first[i + 1] * 100)
-        if b <= a: return None
-        j = a + int(np.argmin(e[a:b])) if b > a else a
-        bounds.append(j * fr)
-    bounds.append(len(x))
-    return [x[bounds[i]:bounds[i + 1]] for i in range(len(parts))]
+            i = owner[a_ + k]; t0, t1 = got[b_ + k][1], got[b_ + k][2]
+            first.setdefault(i, (t0, b_ + k)); last[i] = (t1, b_ + k); hits[i] = hits.get(i, 0) + 1
+    need = {i: len(words(p['text'])) for i, p in enumerate(parts)}
+    found = [i for i in range(len(parts)) if hits.get(i, 0) >= max(1, need[i] // 2)]
+    fr = int(sr * .01); e = np.array([np.sqrt((x[j:j + fr] ** 2).mean()) for j in range(0, max(1, len(x) - fr), fr)])
+    T = len(x) / sr
+    def quiet(t0, t1):
+        a_, b_ = int(t0 * 100), int(t1 * 100)
+        return (a_ + int(np.argmin(e[a_:b_]))) / 100 if b_ > a_ + 1 else (t0 + t1) / 2
+    out = [None] * len(parts); heard = [''] * len(parts)
+    for n_, i in enumerate(found):
+        p_ = found[n_ - 1] if n_ else None; q_ = found[n_ + 1] if n_ + 1 < len(found) else None
+        s0 = first[i][0]; s1 = last[i][0]
+        if p_ is None: st = max(0, s0 - .4) if i else 0
+        elif p_ == i - 1: st = quiet(last[p_][0], s0) if s0 > last[p_][0] else s0
+        else: st = max(last[p_][0], s0 - .25)
+        if q_ is None: en = min(T, s1 + .6) if i < len(parts) - 1 else T
+        elif q_ == i + 1: en = quiet(s1, first[q_][0]) if first[q_][0] > s1 else s1
+        else: en = min(first[q_][0], s1 + .35)
+        out[i] = x[int(st * sr):int(en * sr)]
+        heard[i] = ' '.join(g[0].strip() for g in got if g[1] >= st - .05 and g[2] <= en + .05)
+    return out, heard
 
 
-# ---------- run ----------
-work = tempfile.mkdtemp(); made = []; report = {}
-style_all = JOB.get('style', '')
-stopped = ''
-def keep(tid, x, sr, text, voice, cost):
-    f = os.path.join(work, tid + '.flac')
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-', f], input=x.astype('float32').tobytes(), check=True)
-    made.append(f)
-    try: m = check(x, sr, text)
-    except Exception as e: m = {'check_error': str(e)[:200]}
-    m.update({'voice': voice, 'text': text, 'usd': round(cost, 5)})
-    report[tid] = m; led['done'][tid] = round(cost, 5)
-    print(f"{tid} ${led['spent_usd']:.4f} match {m.get('match')} wpm {m.get('wpm')} pitch {m.get('pitch')}", flush=True)
+# ---------- run: one plan for every line ----------
+# Every unit in units.json is read once in batches with ONE voice and ONE style (Sutras learned that changing styles makes a
+# voice drift). Each request is cut apart, every piece checked, and saved, encrypted and pushed straight away, so a break
+# never loses audio and nothing is recorded twice. Pieces that fail a check are read again in small batches, up to 3 takes.
+UNITS = json.load(open(os.path.join(HERE, JOB.get('units', 'units.json'))))
+VOICE, STYLE = JOB['voice'], JOB.get('style', '')
+JOIN = JOB.get('join', ' <long pause> ')
+REF = JOB.get('ref', {})                 # the clip Shubham picked: pitch and pace to match
+BAND = JOB.get('wpm_band', {})           # group -> [lo, hi] words a minute
+MAXT = int(JOB.get('max_takes', 3))
+st_ = led.setdefault('units', {})        # uid -> {'takes': n, 'ok': bool, 'best': take id, 'm': metrics}
+os.makedirs(os.path.join(OUT, 'chunks'), exist_ok=True)
+REP = os.path.join(OUT, 'units-report.json')
+urep = json.load(open(REP)) if os.path.exists(REP) else {}
+pitches = []
 
 
-for it in JOB['items']:
-    takes = int(it.get('takes', JOB.get('takes', 1)))
-    if 'parts' in it:   # many sentences in one request
-        for t in range(1, takes + 1):
-            todo = [p for p in it['parts'] if f"{p['id']}.{t}" not in led['done']]
-            if not todo: continue
-            if time.time() - T0 > TIME_LIMIT: stopped = 'time'; break
-            text = JOIN.join(p['text'] for p in todo)
-            est = len(text) / 14 * 25 * 1.3 * PRICE_OUT
-            if led['spent_usd'] + est > CAP: stopped = 'budget'; break
-            voice = it.get('voice') or JOB['voice']
-            try:
-                x, sr, tin, tout = ask(text, voice, it.get('style', style_all))
-            except Exception as e:
-                print(f"{it['id']}: {e}", flush=True); report[it['id'] + f'.{t}'] = {'error': str(e)[:200]}
-                if 'quota' in str(e).lower() or ' 40' in str(e): stopped = 'error'; break
-                continue
-            cost = tin * PRICE_IN + tout * PRICE_OUT
-            led['spent_usd'] = round(led['spent_usd'] + cost, 5); led['calls'] += 1; led['audio_tokens'] += tout
-            raw = os.path.join(work, f"raw-{it['id']}.{t}.flac")
-            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-', raw], input=x.astype('float32').tobytes(), check=True)
-            made.append(raw)   # the whole reading is kept too, so a cut can be redone without paying again
-            pieces = cut(x, sr, todo)
-            if pieces is None:
-                print(f"{it['id']}.{t}: could not find every sentence again; kept the whole reading", flush=True)
-                report[f"raw-{it['id']}.{t}"] = {'error': 'cut failed', 'usd': round(cost, 5)}; save_ledger(); continue
-            share = cost / len(todo)
-            for p, y in zip(todo, pieces): keep(f"{p['id']}.{t}", y, sr, p['text'], voice, share)
-            save_ledger()
-        if stopped: break
-        continue
-    for t in range(1, takes + 1):
-        tid = f"{it['id']}.{t}"
-        if tid in led['done']: continue
-        if time.time() - T0 > TIME_LIMIT: stopped = 'time'; break
-        est = (len(it['text']) / 14 * 25 * 1.3) * PRICE_OUT + 200 * PRICE_IN   # a little over what one take usually costs
-        if led['spent_usd'] + est > CAP: stopped = 'budget'; break
-        try:
-            x, sr, tin, tout = ask(it['text'], it.get('voice') or JOB['voice'], it.get('style', style_all))
-        except Exception as e:
-            print(f'{tid}: {e}', flush=True); report[tid] = {'error': str(e)[:200]}
-            if 'quota' in str(e).lower() or ' 403' in str(e) or ' 401' in str(e) or ' 400' in str(e): stopped = 'error'; break
-            continue
-        cost = tin * PRICE_IN + tout * PRICE_OUT
-        led['spent_usd'] = round(led['spent_usd'] + cost, 5); led['calls'] += 1; led['audio_tokens'] += tout
-        f = os.path.join(work, tid + '.flac')
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-', f], input=x.astype('float32').tobytes(), check=True)
-        made.append(f)
-        try: m = check(x, sr, it['text'])
-        except Exception as e: m = {'check_error': str(e)[:200]}
-        m.update({'voice': it.get('voice') or JOB['voice'], 'text': it['text'], 'usd': round(cost, 5)})
-        report[tid] = m; led['done'][tid] = round(cost, 5)
-        print(f"{tid} ${led['spent_usd']:.4f} match {m.get('match')} wpm {m.get('wpm')} pitch {m.get('pitch')}", flush=True)
-        save_ledger()
-    if stopped: break
+def verdict(u, m):
+    why = []
+    if m.get('match', 0) < float(JOB.get('min_match', 0.92)): why.append('words')
+    if m.get('clicks', 0): why.append('clicks')
+    if m.get('cut_off'): why.append('cut off')
+    n = len(words(u['text']))
+    lo, hi = BAND.get(u['group'], [0, 999])
+    if n >= 4 and not (lo <= m.get('wpm', 0) <= hi): why.append('pace')
+    ref = REF.get('pitch')
+    if ref and m.get('pitch') and n >= 3 and abs(m['pitch'] - ref) / ref > float(JOB.get('pitch_tol', 0.15)): why.append('pitch')
+    return why
 
-led['last_stop'] = stopped or 'finished'
-save_ledger()
-os.makedirs(OUT, exist_ok=True)
-stamp = time.strftime('%Y%m%d-%H%M%S')
-if made:
-    tarp = os.path.join(work, 'a.tar')
+
+def save_chunk(name, files):
+    tarp = os.path.join(work, name + '.tar')
     with tarfile.open(tarp, 'w') as tf:
-        for f in made: tf.add(f, arcname=os.path.basename(f))
-    k = os.urandom(32).hex()
-    subprocess.run(['openssl', 'enc', '-aes-256-cbc', '-pbkdf2', '-salt', '-in', tarp, '-out', os.path.join(OUT, f'audio-{stamp}.enc'), '-pass', 'stdin'], input=k.encode(), check=True)
+        for f in files: tf.add(f, arcname=os.path.basename(f))
+    k = os.urandom(32).hex(); base = os.path.join(OUT, 'chunks', name)
+    subprocess.run(['openssl', 'enc', '-aes-256-cbc', '-pbkdf2', '-salt', '-in', tarp, '-out', base + '.enc', '-pass', 'stdin'], input=k.encode(), check=True)
     subprocess.run(['openssl', 'pkeyutl', '-encrypt', '-pubin', '-inkey', os.path.join(HERE, 'pub.pem'), '-pkeyopt', 'rsa_padding_mode:oaep',
-                    '-out', os.path.join(OUT, f'audio-{stamp}.key')], input=k.encode(), check=True)
-json.dump(report, open(os.path.join(OUT, f'report-{stamp}.json'), 'w'), indent=1, default=float)
-print(f"done: {len(made)} takes, spent ${led['spent_usd']:.4f} of ${CAP}, stop: {led['last_stop']}")
+                    '-out', base + '.key'], input=k.encode(), check=True)
+
+
+def push(msg):
+    if JOB.get('test'): return
+    subprocess.run(['git', 'add', '-A', HERE], check=False)
+    if subprocess.run(['git', 'diff', '--cached', '--quiet']).returncode == 0: return
+    subprocess.run(['git', '-c', 'user.name=kaya-voice-bot', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com',
+                    'commit', '-qm', msg + ' [skip ci]'], check=False)
+    for _ in range(3):
+        if subprocess.run(['git', 'push', '-q', 'origin', 'HEAD:kaya-voice']).returncode == 0: return
+        subprocess.run(['git', 'pull', '-q', '--rebase', 'origin', 'kaya-voice'])
+
+
+def batches(todo, size):
+    out, cur, n, g = [], [], 0, None
+    for u in todo:
+        if cur and (n + len(u['text']) > size or u['group'] != g):
+            out.append(cur); cur, n = [], 0
+        cur.append(u); n += len(u['text']) + len(JOIN); g = u['group']
+    if cur: out.append(cur)
+    return out
+
+
+def synth_test(text_list):   # test mode: a free robot voice instead of Gemini, to try the cutting with no key
+    f = os.path.join(work, 'probe.wav')
+    gap = JOB.get('test_gap_ms', 250)
+    ssml = '<speak>' + f'<break time="{gap}ms"/>'.join(t.replace('&', 'and') for t in text_list) + '</speak>'
+    subprocess.run(['espeak-ng', '-m', '-s', '150', '-w', f, ssml], check=True)
+    with wave.open(f) as w: sr = w.getframerate(); d = w.readframes(w.getnframes())
+    return np.frombuffer(d, '<i2').astype('float32') / 32768, sr, 0, 0
+
+
+def read_batch(b, label):
+    global stopped
+    take = {u['id']: st_.get(u['id'], {}).get('takes', 0) + 1 for u in b}
+    if JOB.get('test'):
+        x, sr, tin, tout = synth_test([u['text'] for u in b])
+    else:
+        text = JOIN.join(u['text'] for u in b)
+        est = len(text) / 14 * 25 * 1.4 * PRICE_OUT
+        if led['spent_usd'] + est > CAP: stopped = 'budget'; return
+        try:
+            x, sr, tin, tout = ask(text, VOICE, STYLE)
+        except Exception as e:
+            print(f'{label}: {e}', flush=True); led.setdefault('errors', []).append(str(e)[:300])
+            if 'quota' in str(e).lower() or ' 40' in str(e): stopped = 'error'
+            return
+    cost = tin * PRICE_IN + tout * PRICE_OUT
+    led['spent_usd'] = round(led['spent_usd'] + cost, 5); led['calls'] += 1; led['audio_tokens'] += tout
+    seq = led['seq'] = led.get('seq', 0) + 1
+    name = f'{seq:03d}-{label}'
+    files = []
+    raw = os.path.join(work, f'raw-{name}.flac')
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-', raw], input=x.astype('float32').tobytes(), check=True)
+    files.append(raw)   # the whole reading is kept, so a cut can be redone without paying again
+    pieces, heard = cut(x, sr, b)
+    okn = 0
+    for u, y, h in zip(b, pieces, heard):
+        tid = f"{u['id']}.{take[u['id']]}"
+        s = st_.setdefault(u['id'], {'takes': 0, 'ok': False})
+        s['takes'] = take[u['id']]
+        if y is None or len(y) < sr * .2:
+            m = {'error': 'not found in the reading'}; why = ['not found']
+        else:
+            f = os.path.join(work, tid + '.flac')
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-', f], input=y.astype('float32').tobytes(), check=True)
+            files.append(f)
+            try: m = check(y, sr, u['text'], h)
+            except Exception as e: m = {'check_error': str(e)[:200]}
+            why = verdict(u, m)
+            if m.get('pitch') and len(words(u['text'])) >= 3: pitches.append(m['pitch'])
+        m.update({'chunk': name, 'fail': why})
+        urep.setdefault(u['id'], {})[tid] = m
+        if not why and not s['ok']: s['ok'] = True; s['best'] = tid; okn += 1
+    led['done'][name] = round(cost, 5)
+    save_chunk(name, files)
+    json.dump(urep, open(REP, 'w'), indent=0, default=float)
+    save_ledger()
+    print(f"{name}: {len(b)} lines, {okn} pass, ${led['spent_usd']:.4f}, {len(x) / sr:.0f} s", flush=True)
+    push(f'Kaya voice {name}')
+    return okn
+
+
+work = tempfile.mkdtemp(); stopped = ''
+order = {g: i for i, g in enumerate(JOB.get('order', ['calm', 'move', 'count', 'reminder', 'extra', 'name']))}
+units = sorted(UNITS, key=lambda u: order.get(u['group'], 99))
+size = int(led.get('batch_chars') or JOB.get('batch_chars', 1200))
+# probe first: the clip's own sentences inside one batch, compared with the clip before anything else is read
+probe_ids = JOB.get('probe', [])
+if probe_ids and not led.get('probe_done'):
+    pu = [u for u in UNITS if u['id'] in probe_ids] + [u for u in units if u['group'] == 'calm' and u['id'] not in probe_ids][:JOB.get('probe_extra', 6)]
+    read_batch(pu, 'probe')
+    if not stopped:
+        ps = [urep[u['id']][max(urep[u['id']])] for u in pu if u['id'] in urep]
+        pm = float(np.median([m['pitch'] for m in ps if m.get('pitch')] or [0]))
+        wm = float(np.median([m['wpm'] for m in ps if m.get('wpm') and len(m.get('heard', '').split()) >= 4] or [0]))
+        led['probe'] = {'pitch': pm, 'wpm': wm, 'ref': REF}
+        far = (REF.get('pitch') and abs(pm - REF['pitch']) / REF['pitch'] > .1) or (REF.get('wpm') and abs(wm - REF['wpm']) / REF['wpm'] > .15)
+        if far:
+            led['batch_chars'] = size = int(JOB.get('fallback_chars', 350))
+            print(f'probe differs from the clip (pitch {pm:.0f}, wpm {wm:.0f}); using shorter batches of {size} characters', flush=True)
+        led['probe_done'] = True; save_ledger(); push('Kaya voice probe')
+for rnd in range(1, MAXT + 1):
+    if stopped: break
+    todo = [u for u in units if not st_.get(u['id'], {}).get('ok') and st_.get(u['id'], {}).get('takes', 0) < rnd]
+    if not todo: continue
+    sz = size if rnd == 1 else int(JOB.get('retake_chars', 300))
+    for i, b in enumerate(batches(todo, sz)):
+        if time.time() - T0 > TIME_LIMIT: stopped = 'time'; break
+        read_batch(b, f'r{rnd}-{b[0]["group"]}')
+        if stopped: break
+        if JOB.get('test') and i + 1 >= JOB.get('test_batches', 4): break
+    if JOB.get('test'): break
+
+ok = sum(1 for u in UNITS if st_.get(u['id'], {}).get('ok'))
+led['last_stop'] = stopped or 'finished'
+led['summary'] = {'units': len(UNITS), 'passed': ok, 'pitch_median': float(np.median(pitches)) if pitches else None}
+save_ledger(); push('Kaya voice: end of run')
+print(f"done: {ok} of {len(UNITS)} lines pass, spent ${led['spent_usd']:.4f} of ${CAP}, stop: {led['last_stop']}")

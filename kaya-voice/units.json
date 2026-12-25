@@ -1,0 +1,5177 @@
+[
+{
+"id": "s0000",
+"text": "Come and sit with me.",
+"group": "calm"
+},
+{
+"id": "s0001",
+"text": "Let your back be long, and easy.",
+"group": "calm"
+},
+{
+"id": "s0002",
+"text": "Find your seat.",
+"group": "calm"
+},
+{
+"id": "s0003",
+"text": "Legs heavy.",
+"group": "calm"
+},
+{
+"id": "s0004",
+"text": "Back tall.",
+"group": "calm"
+},
+{
+"id": "s0005",
+"text": "Hands at rest.",
+"group": "calm"
+},
+{
+"id": "s0006",
+"text": "You are here now.",
+"group": "calm"
+},
+{
+"id": "s0007",
+"text": "Sit tall.",
+"group": "calm"
+},
+{
+"id": "s0008",
+"text": "Let your hands be still.",
+"group": "calm"
+},
+{
+"id": "s0009",
+"text": "Lie down.",
+"group": "calm"
+},
+{
+"id": "s0010",
+"text": "Let the floor hold all of you.",
+"group": "calm"
+},
+{
+"id": "s0011",
+"text": "Settle onto your back.",
+"group": "calm"
+},
+{
+"id": "s0012",
+"text": "Let your arms rest beside you.",
+"group": "calm"
+},
+{
+"id": "s0013",
+"text": "Lie back.",
+"group": "calm"
+},
+{
+"id": "s0014",
+"text": "There is nothing to hold up any more.",
+"group": "calm"
+},
+{
+"id": "s0015",
+"text": "Let your eyes close, or rest them softly on one spot.",
+"group": "calm"
+},
+{
+"id": "s0016",
+"text": "When you are ready, let your eyelids fall.",
+"group": "calm"
+},
+{
+"id": "s0017",
+"text": "Close your eyes.",
+"group": "calm"
+},
+{
+"id": "s0018",
+"text": "Or let them rest on the floor.",
+"group": "calm"
+},
+{
+"id": "s0019",
+"text": "Begin to come back.",
+"group": "calm"
+},
+{
+"id": "s0020",
+"text": "Feel the air on your skin.",
+"group": "calm"
+},
+{
+"id": "s0021",
+"text": "Let your breath grow fuller now.",
+"group": "calm"
+},
+{
+"id": "s0022",
+"text": "Feel where you are resting.",
+"group": "calm"
+},
+{
+"id": "s0023",
+"text": "Slowly, let the room come back to you.",
+"group": "calm"
+},
+{
+"id": "s0024",
+"text": "Move your fingers, and your toes.",
+"group": "calm"
+},
+{
+"id": "s0025",
+"text": "Take your time.",
+"group": "calm"
+},
+{
+"id": "s0026",
+"text": "Roll your shoulders once, gently.",
+"group": "calm"
+},
+{
+"id": "s0027",
+"text": "Stretch a little, any way that feels good.",
+"group": "calm"
+},
+{
+"id": "s0028",
+"text": "Open your eyes when you want to.",
+"group": "calm"
+},
+{
+"id": "s0029",
+"text": "Take this quiet with you.",
+"group": "calm"
+},
+{
+"id": "s0030",
+"text": "Well done.",
+"group": "calm"
+},
+{
+"id": "s0031",
+"text": "Carry a little of this with you.",
+"group": "calm"
+},
+{
+"id": "s0032",
+"text": "That time was yours.",
+"group": "calm"
+},
+{
+"id": "s0033",
+"text": "Open your eyes, and go gently.",
+"group": "calm"
+},
+{
+"id": "s0034",
+"text": "Just this breath.",
+"group": "calm"
+},
+{
+"id": "s0035",
+"text": "If you have drifted, come back.",
+"group": "calm"
+},
+{
+"id": "s0036",
+"text": "Gently.",
+"group": "calm"
+},
+{
+"id": "s0037",
+"text": "Soft face.",
+"group": "calm"
+},
+{
+"id": "s0038",
+"text": "Soft belly.",
+"group": "calm"
+},
+{
+"id": "s0039",
+"text": "Nothing to do.",
+"group": "calm"
+},
+{
+"id": "s0040",
+"text": "Nothing to fix.",
+"group": "calm"
+},
+{
+"id": "s0041",
+"text": "Let your jaw hang loose.",
+"group": "calm"
+},
+{
+"id": "s0042",
+"text": "I'm right here with you.",
+"group": "calm"
+},
+{
+"id": "s0043",
+"text": "Stay with it.",
+"group": "calm"
+},
+{
+"id": "s0044",
+"text": "You are doing well.",
+"group": "calm"
+},
+{
+"id": "s0045",
+"text": "Let your shoulders fall a little more.",
+"group": "calm"
+},
+{
+"id": "s0046",
+"text": "Let this moment be enough.",
+"group": "calm"
+},
+{
+"id": "s0047",
+"text": "Cool air in.",
+"group": "calm"
+},
+{
+"id": "s0048",
+"text": "Warm air out.",
+"group": "calm"
+},
+{
+"id": "s0049",
+"text": "Be patient with yourself.",
+"group": "calm"
+},
+{
+"id": "s0050",
+"text": "There is time.",
+"group": "calm"
+},
+{
+"id": "s0051",
+"text": "There is nowhere else to be.",
+"group": "calm"
+},
+{
+"id": "s0052",
+"text": "Rest here.",
+"group": "calm"
+},
+{
+"id": "s0053",
+"text": "Let everything slow down.",
+"group": "calm"
+},
+{
+"id": "s0054",
+"text": "Every time you come back, you grow a little calmer.",
+"group": "calm"
+},
+{
+"id": "s0055",
+"text": "Quiet, and awake.",
+"group": "calm"
+},
+{
+"id": "s0056",
+"text": "Breathe in through your nose.",
+"group": "calm"
+},
+{
+"id": "s0057",
+"text": "And let it go, slowly.",
+"group": "calm"
+},
+{
+"id": "s0058",
+"text": "Notice where you feel your breath the most.",
+"group": "calm"
+},
+{
+"id": "s0059",
+"text": "Rest there.",
+"group": "calm"
+},
+{
+"id": "s0060",
+"text": "Lightly, like a hand on water.",
+"group": "calm"
+},
+{
+"id": "s0061",
+"text": "Let your body breathe by itself.",
+"group": "calm"
+},
+{
+"id": "s0062",
+"text": "It knows how.",
+"group": "calm"
+},
+{
+"id": "s0063",
+"text": "Now, count each breath out.",
+"group": "calm"
+},
+{
+"id": "s0064",
+"text": "One.",
+"group": "calm"
+},
+{
+"id": "s0065",
+"text": "Two.",
+"group": "calm"
+},
+{
+"id": "s0066",
+"text": "Three.",
+"group": "calm"
+},
+{
+"id": "s0067",
+"text": "Go on, up to ten.",
+"group": "calm"
+},
+{
+"id": "s0068",
+"text": "Then begin again.",
+"group": "calm"
+},
+{
+"id": "s0069",
+"text": "If you lose the number, smile.",
+"group": "calm"
+},
+{
+"id": "s0070",
+"text": "Go back to one.",
+"group": "calm"
+},
+{
+"id": "s0071",
+"text": "Your mind will wander.",
+"group": "calm"
+},
+{
+"id": "s0072",
+"text": "When you notice, you are already back.",
+"group": "calm"
+},
+{
+"id": "s0073",
+"text": "Let the counting go now.",
+"group": "calm"
+},
+{
+"id": "s0074",
+"text": "Feel the whole breath.",
+"group": "calm"
+},
+{
+"id": "s0075",
+"text": "Feel the turn.",
+"group": "calm"
+},
+{
+"id": "s0076",
+"text": "Where in, becomes out.",
+"group": "calm"
+},
+{
+"id": "s0077",
+"text": "Nowhere to be.",
+"group": "calm"
+},
+{
+"id": "s0078",
+"text": "Only this one breath.",
+"group": "calm"
+},
+{
+"id": "s0079",
+"text": "This breath.",
+"group": "calm"
+},
+{
+"id": "s0080",
+"text": "And then, this one.",
+"group": "calm"
+},
+{
+"id": "s0081",
+"text": "Feel how quiet it has become.",
+"group": "calm"
+},
+{
+"id": "s0082",
+"text": "Take one long breath in, and let it fall out of you.",
+"group": "calm"
+},
+{
+"id": "s0083",
+"text": "Bring your attention to your feet.",
+"group": "calm"
+},
+{
+"id": "s0084",
+"text": "Your toes.",
+"group": "calm"
+},
+{
+"id": "s0085",
+"text": "Your heels.",
+"group": "calm"
+},
+{
+"id": "s0086",
+"text": "Breathe out, and let your feet go heavy.",
+"group": "calm"
+},
+{
+"id": "s0087",
+"text": "Notice if one foot feels different from the other.",
+"group": "calm"
+},
+{
+"id": "s0088",
+"text": "Just notice.",
+"group": "calm"
+},
+{
+"id": "s0089",
+"text": "Your calves, and your knees.",
+"group": "calm"
+},
+{
+"id": "s0090",
+"text": "Let them soften.",
+"group": "calm"
+},
+{
+"id": "s0091",
+"text": "Now your thighs.",
+"group": "calm"
+},
+{
+"id": "s0092",
+"text": "They can rest.",
+"group": "calm"
+},
+{
+"id": "s0093",
+"text": "Both legs, sinking into warm sand.",
+"group": "calm"
+},
+{
+"id": "s0094",
+"text": "Your hips.",
+"group": "calm"
+},
+{
+"id": "s0095",
+"text": "Your lower back.",
+"group": "calm"
+},
+{
+"id": "s0096",
+"text": "Let the ground take them.",
+"group": "calm"
+},
+{
+"id": "s0097",
+"text": "Your belly.",
+"group": "calm"
+},
+{
+"id": "s0098",
+"text": "Let it be soft.",
+"group": "calm"
+},
+{
+"id": "s0099",
+"text": "Let it rise, and fall.",
+"group": "calm"
+},
+{
+"id": "s0100",
+"text": "Your chest.",
+"group": "calm"
+},
+{
+"id": "s0101",
+"text": "Feel it open.",
+"group": "calm"
+},
+{
+"id": "s0102",
+"text": "Feel it settle.",
+"group": "calm"
+},
+{
+"id": "s0103",
+"text": "Your hands.",
+"group": "calm"
+},
+{
+"id": "s0104",
+"text": "Feel the warmth in your palms.",
+"group": "calm"
+},
+{
+"id": "s0105",
+"text": "Your shoulders.",
+"group": "calm"
+},
+{
+"id": "s0106",
+"text": "Let them melt, away from your ears.",
+"group": "calm"
+},
+{
+"id": "s0107",
+"text": "Your neck.",
+"group": "calm"
+},
+{
+"id": "s0108",
+"text": "It can stop working now.",
+"group": "calm"
+},
+{
+"id": "s0109",
+"text": "Your jaw.",
+"group": "calm"
+},
+{
+"id": "s0110",
+"text": "Your cheeks.",
+"group": "calm"
+},
+{
+"id": "s0111",
+"text": "The skin around your eyes.",
+"group": "calm"
+},
+{
+"id": "s0112",
+"text": "Smooth.",
+"group": "calm"
+},
+{
+"id": "s0113",
+"text": "Your forehead.",
+"group": "calm"
+},
+{
+"id": "s0114",
+"text": "As if a cool hand had passed over it.",
+"group": "calm"
+},
+{
+"id": "s0115",
+"text": "Now feel your whole body, breathing.",
+"group": "calm"
+},
+{
+"id": "s0116",
+"text": "If something still feels tight, breathe toward it.",
+"group": "calm"
+},
+{
+"id": "s0117",
+"text": "Heavy, and warm, and held.",
+"group": "calm"
+},
+{
+"id": "s0118",
+"text": "Rest a hand on your heart, if you like.",
+"group": "calm"
+},
+{
+"id": "s0119",
+"text": "Think of someone who is easy to love.",
+"group": "calm"
+},
+{
+"id": "s0120",
+"text": "See their face.",
+"group": "calm"
+},
+{
+"id": "s0121",
+"text": "Wish them well.",
+"group": "calm"
+},
+{
+"id": "s0122",
+"text": "May you be safe.",
+"group": "calm"
+},
+{
+"id": "s0123",
+"text": "May you be healthy.",
+"group": "calm"
+},
+{
+"id": "s0124",
+"text": "May you live with ease.",
+"group": "calm"
+},
+{
+"id": "s0125",
+"text": "Notice your chest.",
+"group": "calm"
+},
+{
+"id": "s0126",
+"text": "A little warmth, perhaps.",
+"group": "calm"
+},
+{
+"id": "s0127",
+"text": "Now turn that kindness toward yourself.",
+"group": "calm"
+},
+{
+"id": "s0128",
+"text": "May I be safe.",
+"group": "calm"
+},
+{
+"id": "s0129",
+"text": "May I be healthy.",
+"group": "calm"
+},
+{
+"id": "s0130",
+"text": "May I live with ease.",
+"group": "calm"
+},
+{
+"id": "s0131",
+"text": "Say it softly.",
+"group": "calm"
+},
+{
+"id": "s0132",
+"text": "The way you would to a friend.",
+"group": "calm"
+},
+{
+"id": "s0133",
+"text": "Think of someone you hardly know.",
+"group": "calm"
+},
+{
+"id": "s0134",
+"text": "They want to be happy too.",
+"group": "calm"
+},
+{
+"id": "s0135",
+"text": "And someone who is a little difficult.",
+"group": "calm"
+},
+{
+"id": "s0136",
+"text": "May you be at peace.",
+"group": "calm"
+},
+{
+"id": "s0137",
+"text": "Let it grow wide.",
+"group": "calm"
+},
+{
+"id": "s0138",
+"text": "Your street.",
+"group": "calm"
+},
+{
+"id": "s0139",
+"text": "Your city.",
+"group": "calm"
+},
+{
+"id": "s0140",
+"text": "Everyone.",
+"group": "calm"
+},
+{
+"id": "s0141",
+"text": "May we all be safe.",
+"group": "calm"
+},
+{
+"id": "s0142",
+"text": "May we all live with ease.",
+"group": "calm"
+},
+{
+"id": "s0143",
+"text": "Rest in that warmth.",
+"group": "calm"
+},
+{
+"id": "s0144",
+"text": "Let it breathe with you.",
+"group": "calm"
+},
+{
+"id": "s0145",
+"text": "Take a breath in.",
+"group": "calm"
+},
+{
+"id": "s0146",
+"text": "And a long breath out.",
+"group": "calm"
+},
+{
+"id": "s0147",
+"text": "Imagine that your mind is a wide, open sky.",
+"group": "calm"
+},
+{
+"id": "s0148",
+"text": "Thoughts are only clouds.",
+"group": "calm"
+},
+{
+"id": "s0149",
+"text": "The sky holds them all.",
+"group": "calm"
+},
+{
+"id": "s0150",
+"text": "When a thought comes, you don't have to follow it.",
+"group": "calm"
+},
+{
+"id": "s0151",
+"text": "Say softly, thinking.",
+"group": "calm"
+},
+{
+"id": "s0152",
+"text": "And watch it drift.",
+"group": "calm"
+},
+{
+"id": "s0153",
+"text": "A plan.",
+"group": "calm"
+},
+{
+"id": "s0154",
+"text": "A memory.",
+"group": "calm"
+},
+{
+"id": "s0155",
+"text": "An old worry.",
+"group": "calm"
+},
+{
+"id": "s0156",
+"text": "Clouds, all of them.",
+"group": "calm"
+},
+{
+"id": "s0157",
+"text": "If you are lost in a cloud, that's all right.",
+"group": "calm"
+},
+{
+"id": "s0158",
+"text": "See the sky again.",
+"group": "calm"
+},
+{
+"id": "s0159",
+"text": "Feelings are weather too.",
+"group": "calm"
+},
+{
+"id": "s0160",
+"text": "They come, and they go.",
+"group": "calm"
+},
+{
+"id": "s0161",
+"text": "Between one thought and the next, there is a gap.",
+"group": "calm"
+},
+{
+"id": "s0162",
+"text": "Notice who is watching.",
+"group": "calm"
+},
+{
+"id": "s0163",
+"text": "That part of you is calm.",
+"group": "calm"
+},
+{
+"id": "s0164",
+"text": "You are not the clouds.",
+"group": "calm"
+},
+{
+"id": "s0165",
+"text": "You are the sky.",
+"group": "calm"
+},
+{
+"id": "s0166",
+"text": "Wide.",
+"group": "calm"
+},
+{
+"id": "s0167",
+"text": "Clear.",
+"group": "calm"
+},
+{
+"id": "s0168",
+"text": "Nothing to hold on to.",
+"group": "calm"
+},
+{
+"id": "s0169",
+"text": "Let each breath out be a little longer than the breath in.",
+"group": "calm"
+},
+{
+"id": "s0170",
+"text": "Breathe in, and a wave rises.",
+"group": "calm"
+},
+{
+"id": "s0171",
+"text": "Breathe out, and it rolls away.",
+"group": "calm"
+},
+{
+"id": "s0172",
+"text": "In, through your nose.",
+"group": "calm"
+},
+{
+"id": "s0173",
+"text": "Out, slow and smooth.",
+"group": "calm"
+},
+{
+"id": "s0174",
+"text": "Find your own rhythm.",
+"group": "calm"
+},
+{
+"id": "s0175",
+"text": "Never strain.",
+"group": "calm"
+},
+{
+"id": "s0176",
+"text": "Let your shoulders drop on every breath out.",
+"group": "calm"
+},
+{
+"id": "s0177",
+"text": "Hear your breath, like the sea from far away.",
+"group": "calm"
+},
+{
+"id": "s0178",
+"text": "Each wave takes a little of the day with it.",
+"group": "calm"
+},
+{
+"id": "s0179",
+"text": "After each breath out, the sea is still.",
+"group": "calm"
+},
+{
+"id": "s0180",
+"text": "In.",
+"group": "calm"
+},
+{
+"id": "s0181",
+"text": "And out, all the way.",
+"group": "calm"
+},
+{
+"id": "s0182",
+"text": "The waves come on their own.",
+"group": "calm"
+},
+{
+"id": "s0183",
+"text": "So does your breath.",
+"group": "calm"
+},
+{
+"id": "s0184",
+"text": "Let go of the counting now.",
+"group": "calm"
+},
+{
+"id": "s0185",
+"text": "Just float.",
+"group": "calm"
+},
+{
+"id": "s0186",
+"text": "Rising.",
+"group": "calm"
+},
+{
+"id": "s0187",
+"text": "And falling.",
+"group": "calm"
+},
+{
+"id": "s0188",
+"text": "And rising again.",
+"group": "calm"
+},
+{
+"id": "s0189",
+"text": "Let one long breath go.",
+"group": "calm"
+},
+{
+"id": "s0190",
+"text": "Think of one small good thing.",
+"group": "calm"
+},
+{
+"id": "s0191",
+"text": "It can be tiny.",
+"group": "calm"
+},
+{
+"id": "s0192",
+"text": "Go back into that moment.",
+"group": "calm"
+},
+{
+"id": "s0193",
+"text": "See it again.",
+"group": "calm"
+},
+{
+"id": "s0194",
+"text": "Hear it.",
+"group": "calm"
+},
+{
+"id": "s0195",
+"text": "Feel it.",
+"group": "calm"
+},
+{
+"id": "s0196",
+"text": "Slowly.",
+"group": "calm"
+},
+{
+"id": "s0197",
+"text": "Breathe out, and quietly say, thank you.",
+"group": "calm"
+},
+{
+"id": "s0198",
+"text": "Now, think of a person who has made your life easier.",
+"group": "calm"
+},
+{
+"id": "s0199",
+"text": "Picture them.",
+"group": "calm"
+},
+{
+"id": "s0200",
+"text": "Thank them, by name.",
+"group": "calm"
+},
+{
+"id": "s0201",
+"text": "What did they give you?",
+"group": "calm"
+},
+{
+"id": "s0202",
+"text": "Let it land.",
+"group": "calm"
+},
+{
+"id": "s0203",
+"text": "And now, your own body.",
+"group": "calm"
+},
+{
+"id": "s0204",
+"text": "It has carried you, every day.",
+"group": "calm"
+},
+{
+"id": "s0205",
+"text": "Thank your legs.",
+"group": "calm"
+},
+{
+"id": "s0206",
+"text": "Your back.",
+"group": "calm"
+},
+{
+"id": "s0207",
+"text": "Your heart.",
+"group": "calm"
+},
+{
+"id": "s0208",
+"text": "If something is hard right now, it can be here too.",
+"group": "calm"
+},
+{
+"id": "s0209",
+"text": "And one small thing, still to come.",
+"group": "calm"
+},
+{
+"id": "s0210",
+"text": "Hold all three together.",
+"group": "calm"
+},
+{
+"id": "s0211",
+"text": "Notice how your chest feels.",
+"group": "calm"
+},
+{
+"id": "s0212",
+"text": "This is always here.",
+"group": "calm"
+},
+{
+"id": "s0213",
+"text": "You only have to look.",
+"group": "calm"
+},
+{
+"id": "s0214",
+"text": "Breathe in.",
+"group": "calm"
+},
+{
+"id": "s0215",
+"text": "And breathe out.",
+"group": "calm"
+},
+{
+"id": "s0216",
+"text": "Picture a small flame in your chest.",
+"group": "calm"
+},
+{
+"id": "s0217",
+"text": "Steady.",
+"group": "calm"
+},
+{
+"id": "s0218",
+"text": "Golden.",
+"group": "calm"
+},
+{
+"id": "s0219",
+"text": "As you breathe in, it glows a little brighter.",
+"group": "calm"
+},
+{
+"id": "s0220",
+"text": "As you breathe out, its warmth spreads.",
+"group": "calm"
+},
+{
+"id": "s0221",
+"text": "Into your belly.",
+"group": "calm"
+},
+{
+"id": "s0222",
+"text": "Along your arms.",
+"group": "calm"
+},
+{
+"id": "s0223",
+"text": "To your fingertips.",
+"group": "calm"
+},
+{
+"id": "s0224",
+"text": "Behind your eyes.",
+"group": "calm"
+},
+{
+"id": "s0225",
+"text": "Everything softens in that light.",
+"group": "calm"
+},
+{
+"id": "s0226",
+"text": "Down through your legs, to the soles of your feet.",
+"group": "calm"
+},
+{
+"id": "s0227",
+"text": "Thoughts may flicker around it.",
+"group": "calm"
+},
+{
+"id": "s0228",
+"text": "Come back to the flame.",
+"group": "calm"
+},
+{
+"id": "s0229",
+"text": "See its colour.",
+"group": "calm"
+},
+{
+"id": "s0230",
+"text": "See its edge.",
+"group": "calm"
+},
+{
+"id": "s0231",
+"text": "See how still it is.",
+"group": "calm"
+},
+{
+"id": "s0232",
+"text": "If you feel tired, or low, let the light rest exactly there.",
+"group": "calm"
+},
+{
+"id": "s0233",
+"text": "Let the light grow.",
+"group": "calm"
+},
+{
+"id": "s0234",
+"text": "As wide as the room.",
+"group": "calm"
+},
+{
+"id": "s0235",
+"text": "And let it come home.",
+"group": "calm"
+},
+{
+"id": "s0236",
+"text": "Small, and steady.",
+"group": "calm"
+},
+{
+"id": "s0237",
+"text": "It stays lit.",
+"group": "calm"
+},
+{
+"id": "s0238",
+"text": "You can come back to it any time.",
+"group": "calm"
+},
+{
+"id": "s0239",
+"text": "Take a breath, and let it go.",
+"group": "calm"
+},
+{
+"id": "s0240",
+"text": "Today there is only one thing to do.",
+"group": "calm"
+},
+{
+"id": "s0241",
+"text": "Listen.",
+"group": "calm"
+},
+{
+"id": "s0242",
+"text": "Listen for the sound that is farthest away.",
+"group": "calm"
+},
+{
+"id": "s0243",
+"text": "You don't need to name it.",
+"group": "calm"
+},
+{
+"id": "s0244",
+"text": "Let it arrive.",
+"group": "calm"
+},
+{
+"id": "s0245",
+"text": "Now come closer.",
+"group": "calm"
+},
+{
+"id": "s0246",
+"text": "Listen to this room.",
+"group": "calm"
+},
+{
+"id": "s0247",
+"text": "Each sound comes, and is gone.",
+"group": "calm"
+},
+{
+"id": "s0248",
+"text": "Like rings on water.",
+"group": "calm"
+},
+{
+"id": "s0249",
+"text": "If a sound bothers you, let it be there.",
+"group": "calm"
+},
+{
+"id": "s0250",
+"text": "It will pass.",
+"group": "calm"
+},
+{
+"id": "s0251",
+"text": "Come closer still.",
+"group": "calm"
+},
+{
+"id": "s0252",
+"text": "Your own breath.",
+"group": "calm"
+},
+{
+"id": "s0253",
+"text": "Your own quiet.",
+"group": "calm"
+},
+{
+"id": "s0254",
+"text": "Under the sounds, there is silence.",
+"group": "calm"
+},
+{
+"id": "s0255",
+"text": "Rest in that silence.",
+"group": "calm"
+},
+{
+"id": "s0256",
+"text": "It always returns.",
+"group": "calm"
+},
+{
+"id": "s0257",
+"text": "When your mind starts talking, hear it as one more sound.",
+"group": "calm"
+},
+{
+"id": "s0258",
+"text": "Near and far, all at once.",
+"group": "calm"
+},
+{
+"id": "s0259",
+"text": "Listen with your whole body.",
+"group": "calm"
+},
+{
+"id": "s0260",
+"text": "Breathe in, and grow tall.",
+"group": "calm"
+},
+{
+"id": "s0261",
+"text": "Breathe out, and settle.",
+"group": "calm"
+},
+{
+"id": "s0262",
+"text": "Picture a mountain.",
+"group": "calm"
+},
+{
+"id": "s0263",
+"text": "Its wide base.",
+"group": "calm"
+},
+{
+"id": "s0264",
+"text": "Its quiet top.",
+"group": "calm"
+},
+{
+"id": "s0265",
+"text": "Now let that mountain be you.",
+"group": "calm"
+},
+{
+"id": "s0266",
+"text": "Your legs are its base.",
+"group": "calm"
+},
+{
+"id": "s0267",
+"text": "Your shoulders are its slopes.",
+"group": "calm"
+},
+{
+"id": "s0268",
+"text": "Your head, its peak.",
+"group": "calm"
+},
+{
+"id": "s0269",
+"text": "The sun comes up.",
+"group": "calm"
+},
+{
+"id": "s0270",
+"text": "The sun goes down.",
+"group": "calm"
+},
+{
+"id": "s0271",
+"text": "The mountain sits.",
+"group": "calm"
+},
+{
+"id": "s0272",
+"text": "Rain comes, and wind, and snow.",
+"group": "calm"
+},
+{
+"id": "s0273",
+"text": "Your days have weather too.",
+"group": "calm"
+},
+{
+"id": "s0274",
+"text": "Let it pass.",
+"group": "calm"
+},
+{
+"id": "s0275",
+"text": "If you feel restless, let it be wind.",
+"group": "calm"
+},
+{
+"id": "s0276",
+"text": "Feel it, and stay.",
+"group": "calm"
+},
+{
+"id": "s0277",
+"text": "Seasons change.",
+"group": "calm"
+},
+{
+"id": "s0278",
+"text": "The mountain does not hurry.",
+"group": "calm"
+},
+{
+"id": "s0279",
+"text": "Feel the strength in your back.",
+"group": "calm"
+},
+{
+"id": "s0280",
+"text": "Quietly there.",
+"group": "calm"
+},
+{
+"id": "s0281",
+"text": "Under all the weather, you are still, and you are strong.",
+"group": "calm"
+},
+{
+"id": "s0282",
+"text": "Breathing.",
+"group": "calm"
+},
+{
+"id": "s0283",
+"text": "Sitting.",
+"group": "calm"
+},
+{
+"id": "s0284",
+"text": "Being here.",
+"group": "calm"
+},
+{
+"id": "s0285",
+"text": "Two soft sounds, carried on the breath.",
+"group": "calm"
+},
+{
+"id": "s0286",
+"text": "So, and hum.",
+"group": "calm"
+},
+{
+"id": "s0287",
+"text": "As you breathe in, hear so, in your mind.",
+"group": "calm"
+},
+{
+"id": "s0288",
+"text": "As you breathe out, hear hum.",
+"group": "calm"
+},
+{
+"id": "s0289",
+"text": "So.",
+"group": "calm"
+},
+{
+"id": "s0290",
+"text": "Hum.",
+"group": "calm"
+},
+{
+"id": "s0291",
+"text": "Keep it silent, and easy.",
+"group": "calm"
+},
+{
+"id": "s0292",
+"text": "Like a leaf on a stream.",
+"group": "calm"
+},
+{
+"id": "s0293",
+"text": "No force in it.",
+"group": "calm"
+},
+{
+"id": "s0294",
+"text": "Let it grow as faint as it wants to.",
+"group": "calm"
+},
+{
+"id": "s0295",
+"text": "When you drift away, come back to the sound.",
+"group": "calm"
+},
+{
+"id": "s0296",
+"text": "Long breath, or short.",
+"group": "calm"
+},
+{
+"id": "s0297",
+"text": "The sound follows.",
+"group": "calm"
+},
+{
+"id": "s0298",
+"text": "Feel it hum, softly, in your chest.",
+"group": "calm"
+},
+{
+"id": "s0299",
+"text": "So hum means, I am that.",
+"group": "calm"
+},
+{
+"id": "s0300",
+"text": "Part of everything.",
+"group": "calm"
+},
+{
+"id": "s0301",
+"text": "Now let the words fade.",
+"group": "calm"
+},
+{
+"id": "s0302",
+"text": "Sit in what is left.",
+"group": "calm"
+},
+{
+"id": "s0303",
+"text": "Quiet.",
+"group": "calm"
+},
+{
+"id": "s0304",
+"text": "Awake.",
+"group": "calm"
+},
+{
+"id": "s0305",
+"text": "At home.",
+"group": "calm"
+},
+{
+"id": "s0306",
+"text": "Ten more seconds.",
+"group": "move"
+},
+{
+"id": "s0307",
+"text": "Last breath here.",
+"group": "move"
+},
+{
+"id": "s0308",
+"text": "Now the other side.",
+"group": "move"
+},
+{
+"id": "s0309",
+"text": "Slow and steady.",
+"group": "move"
+},
+{
+"id": "s0310",
+"text": "Soften your shoulders.",
+"group": "move"
+},
+{
+"id": "s0311",
+"text": "Let your jaw go loose.",
+"group": "move"
+},
+{
+"id": "s0312",
+"text": "Breathe out, and settle a little deeper.",
+"group": "move"
+},
+{
+"id": "s0313",
+"text": "Good.",
+"group": "move"
+},
+{
+"id": "s0314",
+"text": "Ease off if anything pinches.",
+"group": "move"
+},
+{
+"id": "s0315",
+"text": "And relax.",
+"group": "move"
+},
+{
+"id": "s0316",
+"text": "Next one.",
+"group": "move"
+},
+{
+"id": "s0317",
+"text": "And gently release.",
+"group": "move"
+},
+{
+"id": "s0318",
+"text": "Welcome to your practice.",
+"group": "move"
+},
+{
+"id": "s0319",
+"text": "Settle in, and let the day go quiet.",
+"group": "move"
+},
+{
+"id": "s0320",
+"text": "Ten minutes for your body.",
+"group": "move"
+},
+{
+"id": "s0321",
+"text": "Stand up, and take one easy breath.",
+"group": "move"
+},
+{
+"id": "s0322",
+"text": "An easy day for your body.",
+"group": "move"
+},
+{
+"id": "s0323",
+"text": "Eight minutes, slow and smooth.",
+"group": "move"
+},
+{
+"id": "s0324",
+"text": "Time to wind down.",
+"group": "move"
+},
+{
+"id": "s0325",
+"text": "Lie back, and let the bed hold you.",
+"group": "move"
+},
+{
+"id": "s0326",
+"text": "Sit tall, feet flat on the floor.",
+"group": "move"
+},
+{
+"id": "s0327",
+"text": "Nobody can see this one.",
+"group": "move"
+},
+{
+"id": "s0328",
+"text": "Just breathe.",
+"group": "move"
+},
+{
+"id": "s0329",
+"text": "Beautiful work.",
+"group": "move"
+},
+{
+"id": "s0330",
+"text": "Stay a moment, and notice how you feel.",
+"group": "move"
+},
+{
+"id": "s0331",
+"text": "Done.",
+"group": "move"
+},
+{
+"id": "s0332",
+"text": "Three slow breaths, then back to your day.",
+"group": "move"
+},
+{
+"id": "s0333",
+"text": "All done.",
+"group": "move"
+},
+{
+"id": "s0334",
+"text": "Drink some water, and stand tall.",
+"group": "move"
+},
+{
+"id": "s0335",
+"text": "That's all for tonight.",
+"group": "move"
+},
+{
+"id": "s0336",
+"text": "Phone down.",
+"group": "move"
+},
+{
+"id": "s0337",
+"text": "Sleep well.",
+"group": "move"
+},
+{
+"id": "s0338",
+"text": "Everything loose and easy.",
+"group": "move"
+},
+{
+"id": "s0339",
+"text": "Standing cat-cow.",
+"group": "move"
+},
+{
+"id": "s0340",
+"text": "Hands on your thighs, knees soft.",
+"group": "move"
+},
+{
+"id": "s0341",
+"text": "Breathe out, round your back, and tuck your chin.",
+"group": "move"
+},
+{
+"id": "s0342",
+"text": "Breathe in, chest forward, and look up.",
+"group": "move"
+},
+{
+"id": "s0343",
+"text": "Let the whole spine move.",
+"group": "move"
+},
+{
+"id": "s0344",
+"text": "Chin tucks and neck tilts.",
+"group": "move"
+},
+{
+"id": "s0345",
+"text": "Slide your chin straight back.",
+"group": "move"
+},
+{
+"id": "s0346",
+"text": "Hold for two, then let go.",
+"group": "move"
+},
+{
+"id": "s0347",
+"text": "Now tilt one ear to your shoulder.",
+"group": "move"
+},
+{
+"id": "s0348",
+"text": "Then the other side.",
+"group": "move"
+},
+{
+"id": "s0349",
+"text": "Small and slow.",
+"group": "move"
+},
+{
+"id": "s0350",
+"text": "No forcing.",
+"group": "move"
+},
+{
+"id": "s0351",
+"text": "Shoulder rolls.",
+"group": "move"
+},
+{
+"id": "s0352",
+"text": "Big, slow circles, up and back.",
+"group": "move"
+},
+{
+"id": "s0353",
+"text": "Now squeeze your shoulder blades back and down.",
+"group": "move"
+},
+{
+"id": "s0354",
+"text": "Hold for three.",
+"group": "move"
+},
+{
+"id": "s0355",
+"text": "Chest open, neck long.",
+"group": "move"
+},
+{
+"id": "s0356",
+"text": "Wrist stretch.",
+"group": "move"
+},
+{
+"id": "s0357",
+"text": "Left arm straight, palm up.",
+"group": "move"
+},
+{
+"id": "s0358",
+"text": "Gently draw the fingers back.",
+"group": "move"
+},
+{
+"id": "s0359",
+"text": "Now the right arm, palm up.",
+"group": "move"
+},
+{
+"id": "s0360",
+"text": "Turn the palm down, and draw the hand toward you.",
+"group": "move"
+},
+{
+"id": "s0361",
+"text": "Elbow straight, shoulder relaxed.",
+"group": "move"
+},
+{
+"id": "s0362",
+"text": "Doorway chest stretch.",
+"group": "move"
+},
+{
+"id": "s0363",
+"text": "Forearms on the frame, and step one foot through.",
+"group": "move"
+},
+{
+"id": "s0364",
+"text": "Let your chest move through the door.",
+"group": "move"
+},
+{
+"id": "s0365",
+"text": "Breathe out slowly, and soften your ribs.",
+"group": "move"
+},
+{
+"id": "s0366",
+"text": "Upper back rotation.",
+"group": "move"
+},
+{
+"id": "s0367",
+"text": "Hands behind your head, feet hip width apart.",
+"group": "move"
+},
+{
+"id": "s0368",
+"text": "Turn to one side, then the other.",
+"group": "move"
+},
+{
+"id": "s0369",
+"text": "Hips stay still.",
+"group": "move"
+},
+{
+"id": "s0370",
+"text": "Lead with your chest, not your elbows.",
+"group": "move"
+},
+{
+"id": "s0371",
+"text": "Standing hip stretch.",
+"group": "move"
+},
+{
+"id": "s0372",
+"text": "Left foot forward, right leg long behind you.",
+"group": "move"
+},
+{
+"id": "s0373",
+"text": "Right foot forward, left leg back.",
+"group": "move"
+},
+{
+"id": "s0374",
+"text": "Squeeze the back glute, and tuck your pelvis under.",
+"group": "move"
+},
+{
+"id": "s0375",
+"text": "Feel it open the front of your hip.",
+"group": "move"
+},
+{
+"id": "s0376",
+"text": "Standing figure four.",
+"group": "move"
+},
+{
+"id": "s0377",
+"text": "Hold the desk.",
+"group": "move"
+},
+{
+"id": "s0378",
+"text": "Left ankle over your right knee, and sit back.",
+"group": "move"
+},
+{
+"id": "s0379",
+"text": "Right ankle over your left knee.",
+"group": "move"
+},
+{
+"id": "s0380",
+"text": "Back long, hips back.",
+"group": "move"
+},
+{
+"id": "s0381",
+"text": "Feel it in the outer hip.",
+"group": "move"
+},
+{
+"id": "s0382",
+"text": "Hamstring hinge.",
+"group": "move"
+},
+{
+"id": "s0383",
+"text": "Left heel forward, toes up, hands on your hips.",
+"group": "move"
+},
+{
+"id": "s0384",
+"text": "Right heel forward.",
+"group": "move"
+},
+{
+"id": "s0385",
+"text": "Push your hips back, and keep your back flat.",
+"group": "move"
+},
+{
+"id": "s0386",
+"text": "Only as far as the back of your leg allows.",
+"group": "move"
+},
+{
+"id": "s0387",
+"text": "Ankle rocks.",
+"group": "move"
+},
+{
+"id": "s0388",
+"text": "Face the wall, left foot in front.",
+"group": "move"
+},
+{
+"id": "s0389",
+"text": "Right foot in front.",
+"group": "move"
+},
+{
+"id": "s0390",
+"text": "Push your knee toward the wall.",
+"group": "move"
+},
+{
+"id": "s0391",
+"text": "Heel stays down.",
+"group": "move"
+},
+{
+"id": "s0392",
+"text": "Rock in, and out.",
+"group": "move"
+},
+{
+"id": "s0393",
+"text": "Chin tucks.",
+"group": "move"
+},
+{
+"id": "s0394",
+"text": "Stand tall, eyes level.",
+"group": "move"
+},
+{
+"id": "s0395",
+"text": "Hold for two, and let go.",
+"group": "move"
+},
+{
+"id": "s0396",
+"text": "Make a double chin.",
+"group": "move"
+},
+{
+"id": "s0397",
+"text": "That's the one.",
+"group": "move"
+},
+{
+"id": "s0398",
+"text": "Long at the back of your neck.",
+"group": "move"
+},
+{
+"id": "s0399",
+"text": "Neck side stretch.",
+"group": "move"
+},
+{
+"id": "s0400",
+"text": "Tilt your right ear to your right shoulder.",
+"group": "move"
+},
+{
+"id": "s0401",
+"text": "Reach your left hand down.",
+"group": "move"
+},
+{
+"id": "s0402",
+"text": "Left ear to your left shoulder.",
+"group": "move"
+},
+{
+"id": "s0403",
+"text": "Breathe out, and let your neck grow long.",
+"group": "move"
+},
+{
+"id": "s0404",
+"text": "Shoulder heavy, jaw loose.",
+"group": "move"
+},
+{
+"id": "s0405",
+"text": "Shoulder shrugs.",
+"group": "move"
+},
+{
+"id": "s0406",
+"text": "Lift them to your ears, roll back, and drop.",
+"group": "move"
+},
+{
+"id": "s0407",
+"text": "Slow circles.",
+"group": "move"
+},
+{
+"id": "s0408",
+"text": "Let them fall each time.",
+"group": "move"
+},
+{
+"id": "s0409",
+"text": "Now reverse.",
+"group": "move"
+},
+{
+"id": "s0410",
+"text": "Roll them forward.",
+"group": "move"
+},
+{
+"id": "s0411",
+"text": "Wall angels.",
+"group": "move"
+},
+{
+"id": "s0412",
+"text": "Back against the wall, arms bent like a W.",
+"group": "move"
+},
+{
+"id": "s0413",
+"text": "Slide your arms up, then back down.",
+"group": "move"
+},
+{
+"id": "s0414",
+"text": "Keep your lower back and wrists near the wall.",
+"group": "move"
+},
+{
+"id": "s0415",
+"text": "Cross-body stretch.",
+"group": "move"
+},
+{
+"id": "s0416",
+"text": "Left arm straight across your chest.",
+"group": "move"
+},
+{
+"id": "s0417",
+"text": "Draw it in with your right.",
+"group": "move"
+},
+{
+"id": "s0418",
+"text": "Right arm across.",
+"group": "move"
+},
+{
+"id": "s0419",
+"text": "Hold above the elbow.",
+"group": "move"
+},
+{
+"id": "s0420",
+"text": "Shoulder stays down.",
+"group": "move"
+},
+{
+"id": "s0421",
+"text": "Breathe into the back of your shoulder.",
+"group": "move"
+},
+{
+"id": "s0422",
+"text": "Overhead triceps stretch.",
+"group": "move"
+},
+{
+"id": "s0423",
+"text": "Left hand behind your head.",
+"group": "move"
+},
+{
+"id": "s0424",
+"text": "Your right hand guides the elbow back.",
+"group": "move"
+},
+{
+"id": "s0425",
+"text": "Right hand behind your head.",
+"group": "move"
+},
+{
+"id": "s0426",
+"text": "Ribs down, head lifted.",
+"group": "move"
+},
+{
+"id": "s0427",
+"text": "Gentle pressure.",
+"group": "move"
+},
+{
+"id": "s0428",
+"text": "No pushing.",
+"group": "move"
+},
+{
+"id": "s0429",
+"text": "Chest opener.",
+"group": "move"
+},
+{
+"id": "s0430",
+"text": "Join your hands behind your back, and straighten your arms.",
+"group": "move"
+},
+{
+"id": "s0431",
+"text": "Lift your hands a little.",
+"group": "move"
+},
+{
+"id": "s0432",
+"text": "Chest up, chin level.",
+"group": "move"
+},
+{
+"id": "s0433",
+"text": "Breathe into the front of your shoulders.",
+"group": "move"
+},
+{
+"id": "s0434",
+"text": "Prayer stretch.",
+"group": "move"
+},
+{
+"id": "s0435",
+"text": "Palms together in front of your chest.",
+"group": "move"
+},
+{
+"id": "s0436",
+"text": "Lower your hands, and keep your palms pressed.",
+"group": "move"
+},
+{
+"id": "s0437",
+"text": "Stop where your wrists feel it.",
+"group": "move"
+},
+{
+"id": "s0438",
+"text": "Quad stretch.",
+"group": "move"
+},
+{
+"id": "s0439",
+"text": "Bend your left knee, and hold the ankle behind you.",
+"group": "move"
+},
+{
+"id": "s0440",
+"text": "Right knee now.",
+"group": "move"
+},
+{
+"id": "s0441",
+"text": "Knees together, pelvis gently tucked.",
+"group": "move"
+},
+{
+"id": "s0442",
+"text": "Stand tall on the other leg.",
+"group": "move"
+},
+{
+"id": "s0443",
+"text": "Slow calf raises.",
+"group": "move"
+},
+{
+"id": "s0444",
+"text": "Feet hip width apart, one hand on the desk.",
+"group": "move"
+},
+{
+"id": "s0445",
+"text": "Rise for two, and lower for two.",
+"group": "move"
+},
+{
+"id": "s0446",
+"text": "All the way up, onto your big toes.",
+"group": "move"
+},
+{
+"id": "s0447",
+"text": "Standing roll-down.",
+"group": "move"
+},
+{
+"id": "s0448",
+"text": "Knees soft.",
+"group": "move"
+},
+{
+"id": "s0449",
+"text": "Drop your chin, and roll down slowly.",
+"group": "move"
+},
+{
+"id": "s0450",
+"text": "Let your head and arms hang heavy.",
+"group": "move"
+},
+{
+"id": "s0451",
+"text": "Roll back up, one bone at a time.",
+"group": "move"
+},
+{
+"id": "s0452",
+"text": "Hip circles.",
+"group": "move"
+},
+{
+"id": "s0453",
+"text": "Hands on your hips, knees soft.",
+"group": "move"
+},
+{
+"id": "s0454",
+"text": "Draw slow, wide circles.",
+"group": "move"
+},
+{
+"id": "s0455",
+"text": "Smooth all the way round.",
+"group": "move"
+},
+{
+"id": "s0456",
+"text": "Now change direction.",
+"group": "move"
+},
+{
+"id": "s0457",
+"text": "Side lunge.",
+"group": "move"
+},
+{
+"id": "s0458",
+"text": "Wide stance.",
+"group": "move"
+},
+{
+"id": "s0459",
+"text": "Bend your left knee, and shift your hips to the left.",
+"group": "move"
+},
+{
+"id": "s0460",
+"text": "Bend your right knee.",
+"group": "move"
+},
+{
+"id": "s0461",
+"text": "The other leg stays long.",
+"group": "move"
+},
+{
+"id": "s0462",
+"text": "Chest lifted, both feet flat.",
+"group": "move"
+},
+{
+"id": "s0463",
+"text": "Calf stretch.",
+"group": "move"
+},
+{
+"id": "s0464",
+"text": "Hands on the wall, left leg straight behind you.",
+"group": "move"
+},
+{
+"id": "s0465",
+"text": "Right leg back.",
+"group": "move"
+},
+{
+"id": "s0466",
+"text": "Press the back heel down, and lean in.",
+"group": "move"
+},
+{
+"id": "s0467",
+"text": "Toes point straight ahead.",
+"group": "move"
+},
+{
+"id": "s0468",
+"text": "Slow marches.",
+"group": "move"
+},
+{
+"id": "s0469",
+"text": "Stand tall, and lift one knee to hip height.",
+"group": "move"
+},
+{
+"id": "s0470",
+"text": "Swing the opposite arm.",
+"group": "move"
+},
+{
+"id": "s0471",
+"text": "Place each foot down softly.",
+"group": "move"
+},
+{
+"id": "s0472",
+"text": "Overhead sweeps.",
+"group": "move"
+},
+{
+"id": "s0473",
+"text": "Breathe in, and sweep both arms out and up.",
+"group": "move"
+},
+{
+"id": "s0474",
+"text": "Breathe out, and float them down.",
+"group": "move"
+},
+{
+"id": "s0475",
+"text": "Shoulders stay low.",
+"group": "move"
+},
+{
+"id": "s0476",
+"text": "Slow neck nods.",
+"group": "move"
+},
+{
+"id": "s0477",
+"text": "Look up gently, then bring your chin to your chest.",
+"group": "move"
+},
+{
+"id": "s0478",
+"text": "Small and smooth.",
+"group": "move"
+},
+{
+"id": "s0479",
+"text": "No rush, and no pain.",
+"group": "move"
+},
+{
+"id": "s0480",
+"text": "Standing side bend.",
+"group": "move"
+},
+{
+"id": "s0481",
+"text": "Left arm up and over.",
+"group": "move"
+},
+{
+"id": "s0482",
+"text": "Lean to the right.",
+"group": "move"
+},
+{
+"id": "s0483",
+"text": "Right arm up and over.",
+"group": "move"
+},
+{
+"id": "s0484",
+"text": "Breathe into your ribs.",
+"group": "move"
+},
+{
+"id": "s0485",
+"text": "Reach through your fingertips.",
+"group": "move"
+},
+{
+"id": "s0486",
+"text": "Desk mini squats.",
+"group": "move"
+},
+{
+"id": "s0487",
+"text": "Feet hip width apart.",
+"group": "move"
+},
+{
+"id": "s0488",
+"text": "Push your hips back, and bend your knees a little.",
+"group": "move"
+},
+{
+"id": "s0489",
+"text": "Arms forward, chest up.",
+"group": "move"
+},
+{
+"id": "s0490",
+"text": "Press the floor away, and stand tall.",
+"group": "move"
+},
+{
+"id": "s0491",
+"text": "Heel-toe rocks.",
+"group": "move"
+},
+{
+"id": "s0492",
+"text": "One hand on the desk.",
+"group": "move"
+},
+{
+"id": "s0493",
+"text": "Rise onto your toes.",
+"group": "move"
+},
+{
+"id": "s0494",
+"text": "Then rock back, toes up.",
+"group": "move"
+},
+{
+"id": "s0495",
+"text": "Smooth, like a rocking chair.",
+"group": "move"
+},
+{
+"id": "s0496",
+"text": "Tall reach.",
+"group": "move"
+},
+{
+"id": "s0497",
+"text": "Breathe in, and reach both arms up.",
+"group": "move"
+},
+{
+"id": "s0498",
+"text": "Grow tall through the crown of your head.",
+"group": "move"
+},
+{
+"id": "s0499",
+"text": "Breathe out, and lower slowly.",
+"group": "move"
+},
+{
+"id": "s0500",
+"text": "Desk hang.",
+"group": "move"
+},
+{
+"id": "s0501",
+"text": "Hands on the edge.",
+"group": "move"
+},
+{
+"id": "s0502",
+"text": "Walk back until your back is flat.",
+"group": "move"
+},
+{
+"id": "s0503",
+"text": "Let your chest sink between your arms.",
+"group": "move"
+},
+{
+"id": "s0504",
+"text": "Push your hips back a little more.",
+"group": "move"
+},
+{
+"id": "s0505",
+"text": "Belly breathing.",
+"group": "move"
+},
+{
+"id": "s0506",
+"text": "Hands on your belly, shoulders soft.",
+"group": "move"
+},
+{
+"id": "s0507",
+"text": "In through your nose.",
+"group": "move"
+},
+{
+"id": "s0508",
+"text": "Feel your belly rise.",
+"group": "move"
+},
+{
+"id": "s0509",
+"text": "A long, slow breath out.",
+"group": "move"
+},
+{
+"id": "s0510",
+"text": "Band pull-aparts.",
+"group": "move"
+},
+{
+"id": "s0511",
+"text": "Hold the band at shoulder height, arms straight.",
+"group": "move"
+},
+{
+"id": "s0512",
+"text": "Pull it apart, until it touches your chest.",
+"group": "move"
+},
+{
+"id": "s0513",
+"text": "Squeeze your shoulder blades.",
+"group": "move"
+},
+{
+"id": "s0514",
+"text": "Then return slowly.",
+"group": "move"
+},
+{
+"id": "s0515",
+"text": "Band pass-throughs.",
+"group": "move"
+},
+{
+"id": "s0516",
+"text": "Take a wide grip, arms straight.",
+"group": "move"
+},
+{
+"id": "s0517",
+"text": "Up, over your head, and behind you.",
+"group": "move"
+},
+{
+"id": "s0518",
+"text": "Then back.",
+"group": "move"
+},
+{
+"id": "s0519",
+"text": "Ribs stay down.",
+"group": "move"
+},
+{
+"id": "s0520",
+"text": "Go wider if it pinches.",
+"group": "move"
+},
+{
+"id": "s0521",
+"text": "Band face pulls.",
+"group": "move"
+},
+{
+"id": "s0522",
+"text": "Band at face height.",
+"group": "move"
+},
+{
+"id": "s0523",
+"text": "Pull it toward your eyes.",
+"group": "move"
+},
+{
+"id": "s0524",
+"text": "Elbows high and wide, thumbs back.",
+"group": "move"
+},
+{
+"id": "s0525",
+"text": "Hold for one, then let it go slowly.",
+"group": "move"
+},
+{
+"id": "s0526",
+"text": "Cat-cow.",
+"group": "move"
+},
+{
+"id": "s0527",
+"text": "Hands under your shoulders, knees under your hips.",
+"group": "move"
+},
+{
+"id": "s0528",
+"text": "Breathe out, round your back, and drop your head.",
+"group": "move"
+},
+{
+"id": "s0529",
+"text": "Breathe in, belly sinks, and look forward.",
+"group": "move"
+},
+{
+"id": "s0530",
+"text": "Let your breath lead.",
+"group": "move"
+},
+{
+"id": "s0531",
+"text": "Thread the needle.",
+"group": "move"
+},
+{
+"id": "s0532",
+"text": "On hands and knees.",
+"group": "move"
+},
+{
+"id": "s0533",
+"text": "Reach your left arm up, then slide it under your body.",
+"group": "move"
+},
+{
+"id": "s0534",
+"text": "Right arm up, then under.",
+"group": "move"
+},
+{
+"id": "s0535",
+"text": "Rest your shoulder and cheek on the mat.",
+"group": "move"
+},
+{
+"id": "s0536",
+"text": "Hips stay over your knees.",
+"group": "move"
+},
+{
+"id": "s0537",
+"text": "Y and T raises.",
+"group": "move"
+},
+{
+"id": "s0538",
+"text": "Lie face down, forehead on the mat, arms in a Y.",
+"group": "move"
+},
+{
+"id": "s0539",
+"text": "Thumbs up.",
+"group": "move"
+},
+{
+"id": "s0540",
+"text": "Lift your arms, and hold for two.",
+"group": "move"
+},
+{
+"id": "s0541",
+"text": "Now bring your arms out to a T.",
+"group": "move"
+},
+{
+"id": "s0542",
+"text": "Neck long.",
+"group": "move"
+},
+{
+"id": "s0543",
+"text": "Look at the mat.",
+"group": "move"
+},
+{
+"id": "s0544",
+"text": "Child's pose reach.",
+"group": "move"
+},
+{
+"id": "s0545",
+"text": "Hips back to your heels.",
+"group": "move"
+},
+{
+"id": "s0546",
+"text": "Walk both hands to the right.",
+"group": "move"
+},
+{
+"id": "s0547",
+"text": "Walk both hands to the left.",
+"group": "move"
+},
+{
+"id": "s0548",
+"text": "Breathe into the open side of your ribs.",
+"group": "move"
+},
+{
+"id": "s0549",
+"text": "Let your hips stay heavy.",
+"group": "move"
+},
+{
+"id": "s0550",
+"text": "Slow breathing.",
+"group": "move"
+},
+{
+"id": "s0551",
+"text": "On your back, arms by your sides.",
+"group": "move"
+},
+{
+"id": "s0552",
+"text": "In through your nose, and let your belly rise.",
+"group": "move"
+},
+{
+"id": "s0553",
+"text": "And out, long and slow.",
+"group": "move"
+},
+{
+"id": "s0554",
+"text": "Let them go heavy.",
+"group": "move"
+},
+{
+"id": "s0555",
+"text": "Now your calves, and your knees.",
+"group": "move"
+},
+{
+"id": "s0556",
+"text": "Your thighs.",
+"group": "move"
+},
+{
+"id": "s0557",
+"text": "Heavier with every breath out.",
+"group": "move"
+},
+{
+"id": "s0558",
+"text": "Now your hips, and your lower back.",
+"group": "move"
+},
+{
+"id": "s0559",
+"text": "Let your belly go soft.",
+"group": "move"
+},
+{
+"id": "s0560",
+"text": "Feel your back grow wide and heavy.",
+"group": "move"
+},
+{
+"id": "s0561",
+"text": "Nothing to hold.",
+"group": "move"
+},
+{
+"id": "s0562",
+"text": "Let your shoulders drop away from your ears.",
+"group": "move"
+},
+{
+"id": "s0563",
+"text": "Soften your neck.",
+"group": "move"
+},
+{
+"id": "s0564",
+"text": "Unclench your jaw.",
+"group": "move"
+},
+{
+"id": "s0565",
+"text": "Rest your eyes.",
+"group": "move"
+},
+{
+"id": "s0566",
+"text": "Long sighs.",
+"group": "move"
+},
+{
+"id": "s0567",
+"text": "One full breath in, a small top-up, then a long breath out.",
+"group": "move"
+},
+{
+"id": "s0568",
+"text": "And let it all go.",
+"group": "move"
+},
+{
+"id": "s0569",
+"text": "Now stay still, and just breathe.",
+"group": "move"
+},
+{
+"id": "s0570",
+"text": "Box breathing.",
+"group": "move"
+},
+{
+"id": "s0571",
+"text": "Sit tall, hands on your knees.",
+"group": "move"
+},
+{
+"id": "s0572",
+"text": "In, for four.",
+"group": "move"
+},
+{
+"id": "s0573",
+"text": "Hold.",
+"group": "move"
+},
+{
+"id": "s0574",
+"text": "Out, for four.",
+"group": "move"
+},
+{
+"id": "s0575",
+"text": "Stay empty, for four.",
+"group": "move"
+},
+{
+"id": "s0576",
+"text": "Alternate nostril breathing.",
+"group": "move"
+},
+{
+"id": "s0577",
+"text": "Right thumb by your right nostril.",
+"group": "move"
+},
+{
+"id": "s0578",
+"text": "Close the right.",
+"group": "move"
+},
+{
+"id": "s0579",
+"text": "Breathe in through the left.",
+"group": "move"
+},
+{
+"id": "s0580",
+"text": "Close the left.",
+"group": "move"
+},
+{
+"id": "s0581",
+"text": "Breathe out through the right.",
+"group": "move"
+},
+{
+"id": "s0582",
+"text": "In through the right.",
+"group": "move"
+},
+{
+"id": "s0583",
+"text": "And out through the left.",
+"group": "move"
+},
+{
+"id": "s0584",
+"text": "Cat-cow, then bird-dog.",
+"group": "move"
+},
+{
+"id": "s0585",
+"text": "Start on your hands and knees.",
+"group": "move"
+},
+{
+"id": "s0586",
+"text": "Right arm forward, left leg back.",
+"group": "move"
+},
+{
+"id": "s0587",
+"text": "Now left arm forward, right leg back.",
+"group": "move"
+},
+{
+"id": "s0588",
+"text": "Hold for two.",
+"group": "move"
+},
+{
+"id": "s0589",
+"text": "Hips level.",
+"group": "move"
+},
+{
+"id": "s0590",
+"text": "Move like there's a cup of tea on your back.",
+"group": "move"
+},
+{
+"id": "s0591",
+"text": "Downward dog.",
+"group": "move"
+},
+{
+"id": "s0592",
+"text": "Hands wide.",
+"group": "move"
+},
+{
+"id": "s0593",
+"text": "Push the floor away, and send your hips up and back.",
+"group": "move"
+},
+{
+"id": "s0594",
+"text": "Pedal your feet.",
+"group": "move"
+},
+{
+"id": "s0595",
+"text": "One heel down, then the other.",
+"group": "move"
+},
+{
+"id": "s0596",
+"text": "Bend your knees as much as you like.",
+"group": "move"
+},
+{
+"id": "s0597",
+"text": "Head hangs, neck soft.",
+"group": "move"
+},
+{
+"id": "s0598",
+"text": "Send your hips up and back.",
+"group": "move"
+},
+{
+"id": "s0599",
+"text": "Push the floor away.",
+"group": "move"
+},
+{
+"id": "s0600",
+"text": "Long back first.",
+"group": "move"
+},
+{
+"id": "s0601",
+"text": "Heels can stay up.",
+"group": "move"
+},
+{
+"id": "s0602",
+"text": "Low lunge.",
+"group": "move"
+},
+{
+"id": "s0603",
+"text": "Left foot forward, right knee down.",
+"group": "move"
+},
+{
+"id": "s0604",
+"text": "Front knee over the ankle.",
+"group": "move"
+},
+{
+"id": "s0605",
+"text": "Right foot forward, left knee down.",
+"group": "move"
+},
+{
+"id": "s0606",
+"text": "Breathe out, and let your hips sink forward.",
+"group": "move"
+},
+{
+"id": "s0607",
+"text": "Tuck your tailbone.",
+"group": "move"
+},
+{
+"id": "s0608",
+"text": "Keep your ribs soft.",
+"group": "move"
+},
+{
+"id": "s0609",
+"text": "Lizard.",
+"group": "move"
+},
+{
+"id": "s0610",
+"text": "Left foot forward, both hands inside it.",
+"group": "move"
+},
+{
+"id": "s0611",
+"text": "Right foot forward, hands inside.",
+"group": "move"
+},
+{
+"id": "s0612",
+"text": "Let your hips sink.",
+"group": "move"
+},
+{
+"id": "s0613",
+"text": "Stay on your hands.",
+"group": "move"
+},
+{
+"id": "s0614",
+"text": "Come down to your forearms only if it's easy.",
+"group": "move"
+},
+{
+"id": "s0615",
+"text": "Triangle.",
+"group": "move"
+},
+{
+"id": "s0616",
+"text": "Wide stance, left toes out.",
+"group": "move"
+},
+{
+"id": "s0617",
+"text": "Reach long over your left leg.",
+"group": "move"
+},
+{
+"id": "s0618",
+"text": "Reach over your right leg.",
+"group": "move"
+},
+{
+"id": "s0619",
+"text": "Hand to your shin, other arm up.",
+"group": "move"
+},
+{
+"id": "s0620",
+"text": "Both legs straight, knees not locked.",
+"group": "move"
+},
+{
+"id": "s0621",
+"text": "Open your chest to the side.",
+"group": "move"
+},
+{
+"id": "s0622",
+"text": "Side angle.",
+"group": "move"
+},
+{
+"id": "s0623",
+"text": "Bend your left knee, forearm on your thigh.",
+"group": "move"
+},
+{
+"id": "s0624",
+"text": "Reach your top arm over your ear.",
+"group": "move"
+},
+{
+"id": "s0625",
+"text": "One long line, from your back heel to your fingers.",
+"group": "move"
+},
+{
+"id": "s0626",
+"text": "Ninety-ninety switches.",
+"group": "move"
+},
+{
+"id": "s0627",
+"text": "Sit down, knees bent, feet wide, hands behind you.",
+"group": "move"
+},
+{
+"id": "s0628",
+"text": "Keep going, side to side.",
+"group": "move"
+},
+{
+"id": "s0629",
+"text": "Let both knees drop to one side.",
+"group": "move"
+},
+{
+"id": "s0630",
+"text": "Then the other.",
+"group": "move"
+},
+{
+"id": "s0631",
+"text": "Slow.",
+"group": "move"
+},
+{
+"id": "s0632",
+"text": "Let gravity do it.",
+"group": "move"
+},
+{
+"id": "s0633",
+"text": "Deep squat.",
+"group": "move"
+},
+{
+"id": "s0634",
+"text": "Feet wider than your hips, toes out.",
+"group": "move"
+},
+{
+"id": "s0635",
+"text": "Sink your hips down.",
+"group": "move"
+},
+{
+"id": "s0636",
+"text": "Elbows gently press your knees out.",
+"group": "move"
+},
+{
+"id": "s0637",
+"text": "Lift your chest.",
+"group": "move"
+},
+{
+"id": "s0638",
+"text": "Heels can rest on a folded mat.",
+"group": "move"
+},
+{
+"id": "s0639",
+"text": "Pigeon.",
+"group": "move"
+},
+{
+"id": "s0640",
+"text": "Left shin across the mat, right leg long behind you.",
+"group": "move"
+},
+{
+"id": "s0641",
+"text": "Right shin across, left leg back.",
+"group": "move"
+},
+{
+"id": "s0642",
+"text": "Fold forward over your front leg.",
+"group": "move"
+},
+{
+"id": "s0643",
+"text": "Put a cushion under the front one if it floats.",
+"group": "move"
+},
+{
+"id": "s0644",
+"text": "If your knee complains, roll over and do a figure four.",
+"group": "move"
+},
+{
+"id": "s0645",
+"text": "Seated twist.",
+"group": "move"
+},
+{
+"id": "s0646",
+"text": "Right leg long, left foot outside your right knee.",
+"group": "move"
+},
+{
+"id": "s0647",
+"text": "Left leg long, right foot over.",
+"group": "move"
+},
+{
+"id": "s0648",
+"text": "Breathe out, and turn.",
+"group": "move"
+},
+{
+"id": "s0649",
+"text": "Hug your knee.",
+"group": "move"
+},
+{
+"id": "s0650",
+"text": "Bridge.",
+"group": "move"
+},
+{
+"id": "s0651",
+"text": "On your back, feet flat, hip width apart.",
+"group": "move"
+},
+{
+"id": "s0652",
+"text": "Press your heels down.",
+"group": "move"
+},
+{
+"id": "s0653",
+"text": "Lift your hips.",
+"group": "move"
+},
+{
+"id": "s0654",
+"text": "Squeeze your glutes.",
+"group": "move"
+},
+{
+"id": "s0655",
+"text": "Ribs down, lower back long.",
+"group": "move"
+},
+{
+"id": "s0656",
+"text": "Lower slowly.",
+"group": "move"
+},
+{
+"id": "s0657",
+"text": "Single-leg bridge.",
+"group": "move"
+},
+{
+"id": "s0658",
+"text": "Lift your hips, then stretch your right leg long.",
+"group": "move"
+},
+{
+"id": "s0659",
+"text": "Now the left leg long.",
+"group": "move"
+},
+{
+"id": "s0660",
+"text": "Hips stay level.",
+"group": "move"
+},
+{
+"id": "s0661",
+"text": "Push through your standing heel.",
+"group": "move"
+},
+{
+"id": "s0662",
+"text": "Lying twist.",
+"group": "move"
+},
+{
+"id": "s0663",
+"text": "Arms out wide.",
+"group": "move"
+},
+{
+"id": "s0664",
+"text": "Let both knees fall to the right.",
+"group": "move"
+},
+{
+"id": "s0665",
+"text": "Knees fall to the left.",
+"group": "move"
+},
+{
+"id": "s0666",
+"text": "Look the other way.",
+"group": "move"
+},
+{
+"id": "s0667",
+"text": "Both shoulders stay heavy.",
+"group": "move"
+},
+{
+"id": "s0668",
+"text": "Happy baby.",
+"group": "move"
+},
+{
+"id": "s0669",
+"text": "Knees toward your armpits, hold the outsides of your feet.",
+"group": "move"
+},
+{
+"id": "s0670",
+"text": "Rock gently, side to side.",
+"group": "move"
+},
+{
+"id": "s0671",
+"text": "Tailbone heavy on the mat.",
+"group": "move"
+},
+{
+"id": "s0672",
+"text": "Child's pose.",
+"group": "move"
+},
+{
+"id": "s0673",
+"text": "Knees wide, hips back to your heels, arms long.",
+"group": "move"
+},
+{
+"id": "s0674",
+"text": "Breathe into the back of your ribs.",
+"group": "move"
+},
+{
+"id": "s0675",
+"text": "Let your forehead rest.",
+"group": "move"
+},
+{
+"id": "s0676",
+"text": "Nothing to do here.",
+"group": "move"
+},
+{
+"id": "s0677",
+"text": "Final rest.",
+"group": "move"
+},
+{
+"id": "s0678",
+"text": "Lie flat, arms a little away from your body, palms up.",
+"group": "move"
+},
+{
+"id": "s0679",
+"text": "Let your whole body go heavy.",
+"group": "move"
+},
+{
+"id": "s0680",
+"text": "Ragdoll.",
+"group": "move"
+},
+{
+"id": "s0681",
+"text": "Fold forward, knees soft, and hold your elbows.",
+"group": "move"
+},
+{
+"id": "s0682",
+"text": "Let your head hang.",
+"group": "move"
+},
+{
+"id": "s0683",
+"text": "Sway a little, side to side.",
+"group": "move"
+},
+{
+"id": "s0684",
+"text": "Wide-legged fold.",
+"group": "move"
+},
+{
+"id": "s0685",
+"text": "Feet wide.",
+"group": "move"
+},
+{
+"id": "s0686",
+"text": "Hold the band behind your back.",
+"group": "move"
+},
+{
+"id": "s0687",
+"text": "Hinge forward from your hips.",
+"group": "move"
+},
+{
+"id": "s0688",
+"text": "Let your arms float over.",
+"group": "move"
+},
+{
+"id": "s0689",
+"text": "Pyramid.",
+"group": "move"
+},
+{
+"id": "s0690",
+"text": "Left foot forward, hips square, hands behind your back.",
+"group": "move"
+},
+{
+"id": "s0691",
+"text": "Right foot forward.",
+"group": "move"
+},
+{
+"id": "s0692",
+"text": "Hinge from your hips, back flat.",
+"group": "move"
+},
+{
+"id": "s0693",
+"text": "Both legs long.",
+"group": "move"
+},
+{
+"id": "s0694",
+"text": "Lying leg stretch.",
+"group": "move"
+},
+{
+"id": "s0695",
+"text": "Band round your left foot.",
+"group": "move"
+},
+{
+"id": "s0696",
+"text": "Straighten the leg up.",
+"group": "move"
+},
+{
+"id": "s0697",
+"text": "Band round your right foot.",
+"group": "move"
+},
+{
+"id": "s0698",
+"text": "Up.",
+"group": "move"
+},
+{
+"id": "s0699",
+"text": "Hips stay flat.",
+"group": "move"
+},
+{
+"id": "s0700",
+"text": "Now out to the side.",
+"group": "move"
+},
+{
+"id": "s0701",
+"text": "And across your body.",
+"group": "move"
+},
+{
+"id": "s0702",
+"text": "The other leg stays long on the mat.",
+"group": "move"
+},
+{
+"id": "s0703",
+"text": "Stop well before it bites.",
+"group": "move"
+},
+{
+"id": "s0704",
+"text": "Cow-face arms.",
+"group": "move"
+},
+{
+"id": "s0705",
+"text": "Left arm up and over, right arm behind your back.",
+"group": "move"
+},
+{
+"id": "s0706",
+"text": "Hold the band.",
+"group": "move"
+},
+{
+"id": "s0707",
+"text": "Right arm up, left arm behind.",
+"group": "move"
+},
+{
+"id": "s0708",
+"text": "Walk your hands closer.",
+"group": "move"
+},
+{
+"id": "s0709",
+"text": "Puppy pose.",
+"group": "move"
+},
+{
+"id": "s0710",
+"text": "Hips over your knees.",
+"group": "move"
+},
+{
+"id": "s0711",
+"text": "Walk your hands forward.",
+"group": "move"
+},
+{
+"id": "s0712",
+"text": "Let your chest melt toward the mat.",
+"group": "move"
+},
+{
+"id": "s0713",
+"text": "Forehead down, arms long.",
+"group": "move"
+},
+{
+"id": "s0714",
+"text": "Head to knee.",
+"group": "move"
+},
+{
+"id": "s0715",
+"text": "Left leg long, right foot against your thigh.",
+"group": "move"
+},
+{
+"id": "s0716",
+"text": "Right leg long.",
+"group": "move"
+},
+{
+"id": "s0717",
+"text": "Sit tall, then fold over the long leg.",
+"group": "move"
+},
+{
+"id": "s0718",
+"text": "Lead with your chest, not your head.",
+"group": "move"
+},
+{
+"id": "s0719",
+"text": "Seated fold.",
+"group": "move"
+},
+{
+"id": "s0720",
+"text": "Both legs long, band round your feet.",
+"group": "move"
+},
+{
+"id": "s0721",
+"text": "Fold from your hips.",
+"group": "move"
+},
+{
+"id": "s0722",
+"text": "Walk your hands down the band.",
+"group": "move"
+},
+{
+"id": "s0723",
+"text": "Knees can bend.",
+"group": "move"
+},
+{
+"id": "s0724",
+"text": "Butterfly.",
+"group": "move"
+},
+{
+"id": "s0725",
+"text": "Soles together, knees out.",
+"group": "move"
+},
+{
+"id": "s0726",
+"text": "Hold your feet, and sit tall.",
+"group": "move"
+},
+{
+"id": "s0727",
+"text": "Let your knees drop with each breath out.",
+"group": "move"
+},
+{
+"id": "s0728",
+"text": "No bouncing.",
+"group": "move"
+},
+{
+"id": "s0729",
+"text": "Legs up the wall.",
+"group": "move"
+},
+{
+"id": "s0730",
+"text": "Hips close to it, arms out, palms up.",
+"group": "move"
+},
+{
+"id": "s0731",
+"text": "Let your legs rest.",
+"group": "move"
+},
+{
+"id": "s0732",
+"text": "Heavy hips, quiet breath.",
+"group": "move"
+},
+{
+"id": "s0733",
+"text": "Plank.",
+"group": "move"
+},
+{
+"id": "s0734",
+"text": "Hands under your shoulders.",
+"group": "move"
+},
+{
+"id": "s0735",
+"text": "Step back into one long line.",
+"group": "move"
+},
+{
+"id": "s0736",
+"text": "Squeeze your glutes, ribs down.",
+"group": "move"
+},
+{
+"id": "s0737",
+"text": "Drop your knees if your back sags.",
+"group": "move"
+},
+{
+"id": "s0738",
+"text": "Side plank.",
+"group": "move"
+},
+{
+"id": "s0739",
+"text": "Left hand under your shoulder, feet stacked.",
+"group": "move"
+},
+{
+"id": "s0740",
+"text": "Right hand down.",
+"group": "move"
+},
+{
+"id": "s0741",
+"text": "Top arm up.",
+"group": "move"
+},
+{
+"id": "s0742",
+"text": "One long line.",
+"group": "move"
+},
+{
+"id": "s0743",
+"text": "Bottom knee down is fine.",
+"group": "move"
+},
+{
+"id": "s0744",
+"text": "Boat.",
+"group": "move"
+},
+{
+"id": "s0745",
+"text": "Sit, lean back with a long spine, and lift your shins.",
+"group": "move"
+},
+{
+"id": "s0746",
+"text": "Straighten your legs only if your back stays long.",
+"group": "move"
+},
+{
+"id": "s0747",
+"text": "Chair.",
+"group": "move"
+},
+{
+"id": "s0748",
+"text": "Sit back, weight in your heels, arms up by your ears.",
+"group": "move"
+},
+{
+"id": "s0749",
+"text": "Knees behind your toes.",
+"group": "move"
+},
+{
+"id": "s0750",
+"text": "Long back, strong legs.",
+"group": "move"
+},
+{
+"id": "s0751",
+"text": "Warrior two.",
+"group": "move"
+},
+{
+"id": "s0752",
+"text": "Bend your left knee, arms out wide.",
+"group": "move"
+},
+{
+"id": "s0753",
+"text": "Back leg straight.",
+"group": "move"
+},
+{
+"id": "s0754",
+"text": "Look over your front hand.",
+"group": "move"
+},
+{
+"id": "s0755",
+"text": "Warrior three.",
+"group": "move"
+},
+{
+"id": "s0756",
+"text": "Hands on your hips.",
+"group": "move"
+},
+{
+"id": "s0757",
+"text": "Stand on your left leg, and tip forward.",
+"group": "move"
+},
+{
+"id": "s0758",
+"text": "Stand on your right leg.",
+"group": "move"
+},
+{
+"id": "s0759",
+"text": "Lift your back leg.",
+"group": "move"
+},
+{
+"id": "s0760",
+"text": "Make a T.",
+"group": "move"
+},
+{
+"id": "s0761",
+"text": "A finger on the wall is fine.",
+"group": "move"
+},
+{
+"id": "s0762",
+"text": "Locust.",
+"group": "move"
+},
+{
+"id": "s0763",
+"text": "Lie face down, arms by your sides.",
+"group": "move"
+},
+{
+"id": "s0764",
+"text": "Lift your chest and legs a little.",
+"group": "move"
+},
+{
+"id": "s0765",
+"text": "On your back, knees bent, hands on your belly.",
+"group": "move"
+},
+{
+"id": "s0766",
+"text": "Your belly rises.",
+"group": "move"
+},
+{
+"id": "s0767",
+"text": "Lying butterfly.",
+"group": "move"
+},
+{
+"id": "s0768",
+"text": "Soles together, and let your knees fall open.",
+"group": "move"
+},
+{
+"id": "s0769",
+"text": "Pillows under your knees, if you like.",
+"group": "move"
+},
+{
+"id": "s0770",
+"text": "Soft belly, soft face.",
+"group": "move"
+},
+{
+"id": "s0771",
+"text": "Knees to chest.",
+"group": "move"
+},
+{
+"id": "s0772",
+"text": "On your back, hug both knees in.",
+"group": "move"
+},
+{
+"id": "s0773",
+"text": "Rock slowly, side to side.",
+"group": "move"
+},
+{
+"id": "s0774",
+"text": "Let your lower back spread.",
+"group": "move"
+},
+{
+"id": "s0775",
+"text": "Figure four, on your back.",
+"group": "move"
+},
+{
+"id": "s0776",
+"text": "Left ankle over your right knee.",
+"group": "move"
+},
+{
+"id": "s0777",
+"text": "Pull your bottom thigh toward you.",
+"group": "move"
+},
+{
+"id": "s0778",
+"text": "Or simply let it rest.",
+"group": "move"
+},
+{
+"id": "s0779",
+"text": "Sphinx.",
+"group": "move"
+},
+{
+"id": "s0780",
+"text": "Lie face down, elbows under your shoulders.",
+"group": "move"
+},
+{
+"id": "s0781",
+"text": "Let your belly soften.",
+"group": "move"
+},
+{
+"id": "s0782",
+"text": "Shoulders away from your ears.",
+"group": "move"
+},
+{
+"id": "s0783",
+"text": "World's greatest stretch.",
+"group": "move"
+},
+{
+"id": "s0784",
+"text": "Reach your left arm up, and follow it with your eyes.",
+"group": "move"
+},
+{
+"id": "s0785",
+"text": "Then back down.",
+"group": "move"
+},
+{
+"id": "s0786",
+"text": "Couch stretch.",
+"group": "move"
+},
+{
+"id": "s0787",
+"text": "Left shin up the wall, right foot flat in front.",
+"group": "move"
+},
+{
+"id": "s0788",
+"text": "Right shin up the wall.",
+"group": "move"
+},
+{
+"id": "s0789",
+"text": "Squeeze the back glute, and lift your chest.",
+"group": "move"
+},
+{
+"id": "s0790",
+"text": "Ease off if your knee complains.",
+"group": "move"
+},
+{
+"id": "s0791",
+"text": "Standing calf stretch.",
+"group": "move"
+},
+{
+"id": "s0792",
+"text": "Hands on the wall, left foot back, heel down.",
+"group": "move"
+},
+{
+"id": "s0793",
+"text": "Right foot back.",
+"group": "move"
+},
+{
+"id": "s0794",
+"text": "Back knee straight.",
+"group": "move"
+},
+{
+"id": "s0795",
+"text": "Now bend it a little.",
+"group": "move"
+},
+{
+"id": "s0796",
+"text": "Open book.",
+"group": "move"
+},
+{
+"id": "s0797",
+"text": "On your right side, knees bent, arms out in front.",
+"group": "move"
+},
+{
+"id": "s0798",
+"text": "Now on your left side.",
+"group": "move"
+},
+{
+"id": "s0799",
+"text": "Open your top arm, up and over.",
+"group": "move"
+},
+{
+"id": "s0800",
+"text": "Follow your hand with your eyes.",
+"group": "move"
+},
+{
+"id": "s0801",
+"text": "Knees stay together.",
+"group": "move"
+},
+{
+"id": "s0802",
+"text": "Hamstring floss.",
+"group": "move"
+},
+{
+"id": "s0803",
+"text": "On your back, band round your left foot, leg up.",
+"group": "move"
+},
+{
+"id": "s0804",
+"text": "Straighten your knee slowly.",
+"group": "move"
+},
+{
+"id": "s0805",
+"text": "Then bend it again.",
+"group": "move"
+},
+{
+"id": "s0806",
+"text": "Belly breath.",
+"group": "move"
+},
+{
+"id": "s0807",
+"text": "Breathe in low, and let everything soften.",
+"group": "move"
+},
+{
+"id": "s0808",
+"text": "Don't squeeze anything.",
+"group": "move"
+},
+{
+"id": "s0809",
+"text": "Find the lift.",
+"group": "move"
+},
+{
+"id": "s0810",
+"text": "Tighten as if holding back wind.",
+"group": "move"
+},
+{
+"id": "s0811",
+"text": "Half effort.",
+"group": "move"
+},
+{
+"id": "s0812",
+"text": "Belly, thighs and buttocks stay loose.",
+"group": "move"
+},
+{
+"id": "s0813",
+"text": "Slow holds.",
+"group": "move"
+},
+{
+"id": "s0814",
+"text": "Lift for two, hold for five, then let go completely.",
+"group": "move"
+},
+{
+"id": "s0815",
+"text": "Long holds.",
+"group": "move"
+},
+{
+"id": "s0816",
+"text": "Lift slowly, and hold for ten.",
+"group": "move"
+},
+{
+"id": "s0817",
+"text": "If it fades, hold a little lower.",
+"group": "move"
+},
+{
+"id": "s0818",
+"text": "Quick flicks.",
+"group": "move"
+},
+{
+"id": "s0819",
+"text": "Squeeze and let go, once a second.",
+"group": "move"
+},
+{
+"id": "s0820",
+"text": "Let go fully each time.",
+"group": "move"
+},
+{
+"id": "s0821",
+"text": "Flicks into a hold.",
+"group": "move"
+},
+{
+"id": "s0822",
+"text": "Five quick ones, then one slow squeeze.",
+"group": "move"
+},
+{
+"id": "s0823",
+"text": "The elevator.",
+"group": "move"
+},
+{
+"id": "s0824",
+"text": "Lift in three floors, pausing at each.",
+"group": "move"
+},
+{
+"id": "s0825",
+"text": "Then come down, one by one.",
+"group": "move"
+},
+{
+"id": "s0826",
+"text": "Lift on the breath out.",
+"group": "move"
+},
+{
+"id": "s0827",
+"text": "Breathe in, and let go completely.",
+"group": "move"
+},
+{
+"id": "s0828",
+"text": "Pelvic tilt.",
+"group": "move"
+},
+{
+"id": "s0829",
+"text": "Breathe out, roll your pelvis back, and lift.",
+"group": "move"
+},
+{
+"id": "s0830",
+"text": "The wave.",
+"group": "move"
+},
+{
+"id": "s0831",
+"text": "Lift fully, ease down to half, then let go.",
+"group": "move"
+},
+{
+"id": "s0832",
+"text": "Soft landing.",
+"group": "move"
+},
+{
+"id": "s0833",
+"text": "Loose jaw, soft belly.",
+"group": "move"
+},
+{
+"id": "s0834",
+"text": "Breathe in low, and let it all sink.",
+"group": "move"
+},
+{
+"id": "s0835",
+"text": "And out.",
+"group": "count"
+},
+{
+"id": "s0836",
+"text": "Halfway.",
+"group": "count"
+},
+{
+"id": "s0837",
+"text": "Last one.",
+"group": "count"
+},
+{
+"id": "s0838",
+"text": "Rest.",
+"group": "count"
+},
+{
+"id": "s0839",
+"text": "And again.",
+"group": "count"
+},
+{
+"id": "s0840",
+"text": "Second round.",
+"group": "count"
+},
+{
+"id": "s0841",
+"text": "Last round.",
+"group": "count"
+},
+{
+"id": "s0842",
+"text": "Switch sides.",
+"group": "count"
+},
+{
+"id": "s0843",
+"text": "Keep breathing.",
+"group": "count"
+},
+{
+"id": "s0844",
+"text": "Grow tall.",
+"group": "count"
+},
+{
+"id": "s0845",
+"text": "Almost there.",
+"group": "count"
+},
+{
+"id": "s0846",
+"text": "Squeeze.",
+"group": "count"
+},
+{
+"id": "s0847",
+"text": "Lift.",
+"group": "count"
+},
+{
+"id": "s0848",
+"text": "Let go.",
+"group": "count"
+},
+{
+"id": "s0849",
+"text": "Breathe out.",
+"group": "count"
+},
+{
+"id": "s0850",
+"text": "Down to half.",
+"group": "count"
+},
+{
+"id": "s0851",
+"text": "One floor down.",
+"group": "count"
+},
+{
+"id": "s0852",
+"text": "One floor up.",
+"group": "count"
+},
+{
+"id": "s0853",
+"text": "To the top.",
+"group": "count"
+},
+{
+"id": "s0854",
+"text": "All the way loose.",
+"group": "count"
+},
+{
+"id": "r-bike-1",
+"text": "Hey, you. No bike ride yet today. Twenty easy minutes would feel so good. I'll be right here.",
+"group": "reminder"
+},
+{
+"id": "r-bike-2",
+"text": "It's almost the end of the day, love. How about a gentle ride on the bike?",
+"group": "reminder"
+},
+{
+"id": "r-bike-3",
+"text": "Just a soft reminder. Your bike is waiting, and so am I. Easy and slow is perfect.",
+"group": "reminder"
+},
+{
+"id": "r-water-1",
+"text": "Hey. Take a little break, and have a glass of water for me.",
+"group": "reminder"
+},
+{
+"id": "r-water-2",
+"text": "Sip some water, okay? Your body will thank you.",
+"group": "reminder"
+},
+{
+"id": "r-water-3",
+"text": "A glass of water, whenever you're ready. Slowly is fine.",
+"group": "reminder"
+},
+{
+"id": "r-walk-1",
+"text": "You've been sitting for a while, love. Come, get up and move with me for two or three minutes.",
+"group": "reminder"
+},
+{
+"id": "r-walk-2",
+"text": "Time to stand up and stretch your legs. Just two or three easy minutes.",
+"group": "reminder"
+},
+{
+"id": "r-walk-3",
+"text": "A little walk would feel so good right now. Two or three minutes, nothing more.",
+"group": "reminder"
+},
+{
+"id": "r-stretch-1",
+"text": "Let's stretch a little. Reach up, and breathe out slowly.",
+"group": "reminder"
+},
+{
+"id": "r-stretch-2",
+"text": "Your body has been working hard. A gentle stretch, just for a minute?",
+"group": "reminder"
+},
+{
+"id": "r-stretch-3",
+"text": "Loosen up your shoulders and your back. Slowly, softly.",
+"group": "reminder"
+},
+{
+"id": "r-stand-1",
+"text": "Stand up for a moment with me. Roll your shoulders back.",
+"group": "reminder"
+},
+{
+"id": "r-stand-2",
+"text": "Time to rise for a minute. Let your body wake up.",
+"group": "reminder"
+},
+{
+"id": "r-stand-3",
+"text": "Up you get, just for a little while. You'll feel lighter.",
+"group": "reminder"
+},
+{
+"id": "r-breathe-1",
+"text": "Pause with me. Breathe in slowly, and let it all go.",
+"group": "reminder"
+},
+{
+"id": "r-breathe-2",
+"text": "Three slow breaths, just for you. In, and out.",
+"group": "reminder"
+},
+{
+"id": "r-breathe-3",
+"text": "Let your shoulders drop, and take one long, easy breath.",
+"group": "reminder"
+},
+{
+"id": "r-eyes-1",
+"text": "Rest your eyes for a moment. Look far away, and blink slowly.",
+"group": "reminder"
+},
+{
+"id": "r-eyes-2",
+"text": "Your eyes deserve a little break. Twenty seconds, looking far away.",
+"group": "reminder"
+},
+{
+"id": "r-eyes-3",
+"text": "Look away from the screen for me. Let your eyes soften.",
+"group": "reminder"
+},
+{
+"id": "r-supplements-1",
+"text": "Don't forget your supplements, okay? I'm just looking out for you.",
+"group": "reminder"
+},
+{
+"id": "r-supplements-2",
+"text": "A little reminder to take your supplements.",
+"group": "reminder"
+},
+{
+"id": "r-supplements-3",
+"text": "Your supplements are waiting. Take them with some water.",
+"group": "reminder"
+},
+{
+"id": "r-protein-1",
+"text": "Have you had some protein lately? Something good would help you so much.",
+"group": "reminder"
+},
+{
+"id": "r-protein-2",
+"text": "A little reminder to eat something with protein.",
+"group": "reminder"
+},
+{
+"id": "r-protein-3",
+"text": "Your muscles would love some protein right now.",
+"group": "reminder"
+},
+{
+"id": "r-sunlight-1",
+"text": "Step outside for a few minutes. The sunlight will be so good for you.",
+"group": "reminder"
+},
+{
+"id": "r-sunlight-2",
+"text": "Let some sunlight on your face for a little while.",
+"group": "reminder"
+},
+{
+"id": "r-sunlight-3",
+"text": "A few quiet minutes in the sun would be lovely.",
+"group": "reminder"
+},
+{
+"id": "r-mobility-1",
+"text": "How about a little mobility or yoga? Easy and slow.",
+"group": "reminder"
+},
+{
+"id": "r-mobility-2",
+"text": "Your joints would love a gentle session today.",
+"group": "reminder"
+},
+{
+"id": "r-mobility-3",
+"text": "A few calm minutes of yoga, whenever you're ready.",
+"group": "reminder"
+},
+{
+"id": "r-meditate-1",
+"text": "Take a few quiet minutes for yourself. You deserve them.",
+"group": "reminder"
+},
+{
+"id": "r-meditate-2",
+"text": "Sit with me for a moment. Close your eyes, and just breathe.",
+"group": "reminder"
+},
+{
+"id": "r-meditate-3",
+"text": "A little stillness now would be so good for you.",
+"group": "reminder"
+},
+{
+"id": "r-sleep-1",
+"text": "It's getting late. Let's start winding down for bed.",
+"group": "reminder"
+},
+{
+"id": "r-sleep-2",
+"text": "Time to put the day away. Rest well tonight.",
+"group": "reminder"
+},
+{
+"id": "r-sleep-3",
+"text": "Your bed is calling. A good sleep will make tomorrow easier.",
+"group": "reminder"
+},
+{
+"id": "r-weigh-1",
+"text": "Good morning. Your weigh-in, before breakfast.",
+"group": "reminder"
+},
+{
+"id": "r-weigh-2",
+"text": "A quick step on the scale, whenever you're ready.",
+"group": "reminder"
+},
+{
+"id": "r-weigh-3",
+"text": "Just a gentle reminder for your weigh-in today.",
+"group": "reminder"
+},
+{
+"id": "r-kegel-1",
+"text": "A short Kegel round, whenever it suits you.",
+"group": "reminder"
+},
+{
+"id": "r-kegel-2",
+"text": "Just a quiet reminder for your Kegel practice.",
+"group": "reminder"
+},
+{
+"id": "r-kegel-3",
+"text": "A few calm minutes for your Kegel exercises.",
+"group": "reminder"
+},
+{
+"id": "r-read-1",
+"text": "A few pages before the day ends would be lovely.",
+"group": "reminder"
+},
+{
+"id": "r-read-2",
+"text": "Find a cosy spot and read for a little while.",
+"group": "reminder"
+},
+{
+"id": "r-read-3",
+"text": "Let's slow down with a book for a few minutes.",
+"group": "reminder"
+},
+{
+"id": "r-own-1",
+"text": "Hey, a little reminder from me. You've got this.",
+"group": "reminder"
+},
+{
+"id": "r-own-2",
+"text": "Just a gentle nudge, because I care about you.",
+"group": "reminder"
+},
+{
+"id": "r-own-3",
+"text": "Here's the reminder you asked me for. Take your time.",
+"group": "reminder"
+},
+{
+"id": "x-start",
+"text": "Let's begin. Nice and steady.",
+"group": "extra"
+},
+{
+"id": "x-ten",
+"text": "Ten seconds.",
+"group": "extra"
+},
+{
+"id": "x-rest1",
+"text": "Ready when you are.",
+"group": "extra"
+},
+{
+"id": "x-rest2",
+"text": "Time for your next set.",
+"group": "extra"
+},
+{
+"id": "x-rest3",
+"text": "Let's go again, gently.",
+"group": "extra"
+},
+{
+"id": "x-last",
+"text": "Last set of this one.",
+"group": "extra"
+},
+{
+"id": "x-next",
+"text": "Next up.",
+"group": "extra"
+},
+{
+"id": "x-half",
+"text": "Halfway there. You're doing so well.",
+"group": "extra"
+},
+{
+"id": "x-best",
+"text": "That's a new best. Beautifully done.",
+"group": "extra"
+},
+{
+"id": "x-done",
+"text": "Workout done. I'm proud of you. Drink some water.",
+"group": "extra"
+},
+{
+"id": "e-incline-db-press",
+"text": "Incline dumbbell press.",
+"group": "name"
+},
+{
+"id": "e-neutral-grip-lat-pulldown",
+"text": "Neutral-grip lat pulldown.",
+"group": "name"
+},
+{
+"id": "e-machine-chest-press",
+"text": "Machine chest press.",
+"group": "name"
+},
+{
+"id": "e-chest-supported-db-row",
+"text": "Chest-supported dumbbell row.",
+"group": "name"
+},
+{
+"id": "e-cable-lateral-raise",
+"text": "Cable lateral raise.",
+"group": "name"
+},
+{
+"id": "e-heavy-db-shrug",
+"text": "Heavy dumbbell shrug.",
+"group": "name"
+},
+{
+"id": "e-incline-db-curl",
+"text": "Incline dumbbell curl.",
+"group": "name"
+},
+{
+"id": "e-overhead-cable-triceps-extension",
+"text": "Overhead cable triceps extension.",
+"group": "name"
+},
+{
+"id": "e-neck-flexion",
+"text": "Neck flexion.",
+"group": "name"
+},
+{
+"id": "e-neck-extension",
+"text": "Neck extension.",
+"group": "name"
+},
+{
+"id": "e-dead-hang",
+"text": "Dead hang.",
+"group": "name"
+},
+{
+"id": "e-hack-squat",
+"text": "Hack squat.",
+"group": "name"
+},
+{
+"id": "e-bulgarian-split-squat",
+"text": "Bulgarian split squat.",
+"group": "name"
+},
+{
+"id": "e-leg-extension",
+"text": "Leg extension.",
+"group": "name"
+},
+{
+"id": "e-seated-leg-curl",
+"text": "Seated leg curl.",
+"group": "name"
+},
+{
+"id": "e-standing-calf-raise",
+"text": "Standing calf raise.",
+"group": "name"
+},
+{
+"id": "e-tibialis-raise",
+"text": "Tibialis raise.",
+"group": "name"
+},
+{
+"id": "e-hanging-knee-leg-raise",
+"text": "Hanging leg raise.",
+"group": "name"
+},
+{
+"id": "e-incline-smith-press",
+"text": "Incline Smith press.",
+"group": "name"
+},
+{
+"id": "e-seated-db-shoulder-press",
+"text": "Seated dumbbell shoulder press.",
+"group": "name"
+},
+{
+"id": "e-dips",
+"text": "Dips.",
+"group": "name"
+},
+{
+"id": "e-low-to-high-cable-fly",
+"text": "Low-to-high cable fly.",
+"group": "name"
+},
+{
+"id": "e-lean-away-cable-lateral-raise",
+"text": "Lean-away cable lateral raise.",
+"group": "name"
+},
+{
+"id": "e-overhead-db-ez-triceps-extension",
+"text": "Overhead triceps extension.",
+"group": "name"
+},
+{
+"id": "e-wrist-curl",
+"text": "Wrist curl.",
+"group": "name"
+},
+{
+"id": "e-wrist-extension",
+"text": "Wrist extension.",
+"group": "name"
+},
+{
+"id": "e-leg-press-calf-raise",
+"text": "Leg-press calf raise.",
+"group": "name"
+},
+{
+"id": "e-kneeling-cable-crunch",
+"text": "Kneeling cable crunch.",
+"group": "name"
+},
+{
+"id": "e-chest-supported-t-bar-row",
+"text": "Chest-supported T-bar row.",
+"group": "name"
+},
+{
+"id": "e-pull-up",
+"text": "Pull-ups.",
+"group": "name"
+},
+{
+"id": "e-seated-cable-row",
+"text": "Wide-grip seated cable row.",
+"group": "name"
+},
+{
+"id": "e-smith-shrug",
+"text": "Smith shrug.",
+"group": "name"
+},
+{
+"id": "e-incline-db-kelso-shrug",
+"text": "Incline dumbbell Kelso shrug.",
+"group": "name"
+},
+{
+"id": "e-reverse-pec-deck",
+"text": "Reverse pec deck.",
+"group": "name"
+},
+{
+"id": "e-face-pull",
+"text": "Face pull.",
+"group": "name"
+},
+{
+"id": "e-hammer-curl",
+"text": "Hammer curl.",
+"group": "name"
+},
+{
+"id": "e-reverse-grip-ez-curl",
+"text": "Reverse-grip E Z bar curl.",
+"group": "name"
+},
+{
+"id": "e-neck-lateral-flexion",
+"text": "Neck lateral flexion.",
+"group": "name"
+},
+{
+"id": "e-romanian-deadlift",
+"text": "Romanian deadlift.",
+"group": "name"
+},
+{
+"id": "e-leg-press",
+"text": "Leg press.",
+"group": "name"
+},
+{
+"id": "e-lying-leg-curl",
+"text": "Lying leg curl.",
+"group": "name"
+},
+{
+"id": "e-cossack-squat",
+"text": "Cossack squat.",
+"group": "name"
+},
+{
+"id": "e-hip-adduction-machine",
+"text": "Hip adduction machine.",
+"group": "name"
+},
+{
+"id": "e-seated-calf-raise",
+"text": "Seated calf raise.",
+"group": "name"
+},
+{
+"id": "e-farmers-carry",
+"text": "Heavy farmer's carry.",
+"group": "name"
+},
+{
+"id": "e-ab-wheel-rollout",
+"text": "Ab wheel rollout.",
+"group": "name"
+},
+{
+"id": "e-single-arm-db-row",
+"text": "Single-arm dumbbell row.",
+"group": "name"
+},
+{
+"id": "e-high-bar-back-squat",
+"text": "High-bar back squat.",
+"group": "name"
+},
+{
+"id": "e-walking-lunge",
+"text": "Walking lunge.",
+"group": "name"
+},
+{
+"id": "e-smith-calf-raise",
+"text": "Smith calf raise.",
+"group": "name"
+},
+{
+"id": "e-machine-shoulder-press",
+"text": "Machine shoulder press.",
+"group": "name"
+},
+{
+"id": "e-weighted-dips",
+"text": "Weighted dips.",
+"group": "name"
+},
+{
+"id": "e-incline-db-fly",
+"text": "Incline dumbbell fly.",
+"group": "name"
+},
+{
+"id": "e-barbell-row",
+"text": "Barbell row.",
+"group": "name"
+},
+{
+"id": "e-rack-pull",
+"text": "Rack pull.",
+"group": "name"
+},
+{
+"id": "e-preacher-curl",
+"text": "Preacher curl.",
+"group": "name"
+},
+{
+"id": "e-hip-thrust",
+"text": "Hip thrust.",
+"group": "name"
+},
+{
+"id": "e-nordic-curl",
+"text": "Nordic curl.",
+"group": "name"
+},
+{
+"id": "e-incline-cable-fly",
+"text": "Incline cable fly.",
+"group": "name"
+},
+{
+"id": "e-plate-pinch-hold",
+"text": "Plate pinch hold.",
+"group": "name"
+},
+{
+"id": "e-behind-the-back-smith-shrug",
+"text": "Behind-the-back Smith shrug.",
+"group": "name"
+},
+{
+"id": "e-cable-y-raise",
+"text": "Cable Y-raise.",
+"group": "name"
+},
+{
+"id": "e-kb-one-arm-row",
+"text": "Single-arm kettlebell row.",
+"group": "name"
+},
+{
+"id": "e-flat-db-press",
+"text": "Flat dumbbell press.",
+"group": "name"
+},
+{
+"id": "e-kb-pullover",
+"text": "Kettlebell pullover.",
+"group": "name"
+},
+{
+"id": "e-kb-overhead-triceps-extension",
+"text": "Kettlebell overhead triceps extension.",
+"group": "name"
+},
+{
+"id": "e-kb-goblet-bulgarian-split-squat",
+"text": "Kettlebell goblet Bulgarian split squat.",
+"group": "name"
+},
+{
+"id": "e-kb-tibialis-raise",
+"text": "Seated kettlebell tibialis raise.",
+"group": "name"
+},
+{
+"id": "e-kb-windmill",
+"text": "Kettlebell windmill.",
+"group": "name"
+},
+{
+"id": "e-kb-swing-snatch-conditioning",
+"text": "Kettlebell swing.",
+"group": "name"
+},
+{
+"id": "e-kb-single-arm-overhead-press",
+"text": "Kettlebell single-arm overhead press.",
+"group": "name"
+},
+{
+"id": "e-assisted-pull-up",
+"text": "Assisted pull-up.",
+"group": "name"
+},
+{
+"id": "e-db-lateral-raise",
+"text": "Dumbbell lateral raise.",
+"group": "name"
+},
+{
+"id": "e-kb-hammer-curl",
+"text": "Kettlebell hammer curl.",
+"group": "name"
+},
+{
+"id": "e-rope-pushdown",
+"text": "Rope pushdown.",
+"group": "name"
+},
+{
+"id": "e-smith-seated-calf-raise",
+"text": "Smith seated calf raise.",
+"group": "name"
+},
+{
+"id": "e-kb-suitcase-carry",
+"text": "Kettlebell suitcase carry.",
+"group": "name"
+},
+{
+"id": "e-kb-goblet-reverse-lunge",
+"text": "Kettlebell goblet reverse lunge.",
+"group": "name"
+},
+{
+"id": "e-kb-clean-press",
+"text": "Kettlebell clean and press.",
+"group": "name"
+},
+{
+"id": "e-kb-single-arm-incline-press",
+"text": "Kettlebell single-arm incline press.",
+"group": "name"
+},
+{
+"id": "e-single-arm-cable-pulldown",
+"text": "Single-arm cable pulldown.",
+"group": "name"
+},
+{
+"id": "e-single-arm-cable-row",
+"text": "Single-arm cable row.",
+"group": "name"
+},
+{
+"id": "e-smith-flat-press",
+"text": "Smith flat press.",
+"group": "name"
+},
+{
+"id": "e-kb-single-arm-floor-press",
+"text": "Kettlebell single-arm floor press.",
+"group": "name"
+},
+{
+"id": "e-cable-straight-arm-pulldown",
+"text": "Cable straight-arm pulldown.",
+"group": "name"
+},
+{
+"id": "e-lean-away-cable-raise",
+"text": "Lean-away cable raise.",
+"group": "name"
+},
+{
+"id": "e-kb-single-arm-shrug",
+"text": "Kettlebell single-arm shrug.",
+"group": "name"
+},
+{
+"id": "e-bayesian-cable-curl",
+"text": "Bayesian cable curl.",
+"group": "name"
+},
+{
+"id": "e-kb-curl",
+"text": "Kettlebell curl.",
+"group": "name"
+},
+{
+"id": "e-overhead-cable-extension",
+"text": "Overhead cable extension.",
+"group": "name"
+},
+{
+"id": "e-smith-squat",
+"text": "Smith squat.",
+"group": "name"
+},
+{
+"id": "e-db-split-squat",
+"text": "Dumbbell split squat.",
+"group": "name"
+},
+{
+"id": "e-smith-split-squat",
+"text": "Smith split squat.",
+"group": "name"
+},
+{
+"id": "e-wall-tibialis-raise",
+"text": "Wall tibialis raise.",
+"group": "name"
+},
+{
+"id": "e-band-tibialis-raise",
+"text": "Band tibialis raise.",
+"group": "name"
+},
+{
+"id": "e-heel-walk",
+"text": "Heel walk.",
+"group": "name"
+},
+{
+"id": "e-pallof-press",
+"text": "Pallof press.",
+"group": "name"
+},
+{
+"id": "e-band-neck-flexion",
+"text": "Band neck flexion.",
+"group": "name"
+},
+{
+"id": "e-band-neck-extension",
+"text": "Band neck extension.",
+"group": "name"
+},
+{
+"id": "e-rower-intervals",
+"text": "Rower intervals.",
+"group": "name"
+},
+{
+"id": "e-seated-db-press",
+"text": "Seated dumbbell press.",
+"group": "name"
+},
+{
+"id": "e-lat-pulldown",
+"text": "Lat pulldown.",
+"group": "name"
+},
+{
+"id": "e-rear-delt-cable-fly",
+"text": "Rear-delt cable fly.",
+"group": "name"
+},
+{
+"id": "e-db-hammer-curl",
+"text": "Dumbbell hammer curl.",
+"group": "name"
+},
+{
+"id": "e-rope-cable-hammer-curl",
+"text": "Rope cable hammer curl.",
+"group": "name"
+},
+{
+"id": "e-db-skull-crusher",
+"text": "Dumbbell skull crusher.",
+"group": "name"
+},
+{
+"id": "e-kb-skull-crusher",
+"text": "Kettlebell skull crusher.",
+"group": "name"
+},
+{
+"id": "e-kb-wrist-curl",
+"text": "Kettlebell wrist curl.",
+"group": "name"
+},
+{
+"id": "e-band-wrist-extension",
+"text": "Band wrist extension.",
+"group": "name"
+},
+{
+"id": "e-db-rdl",
+"text": "Dumbbell Romanian deadlift.",
+"group": "name"
+},
+{
+"id": "e-smith-rdl",
+"text": "Smith Romanian deadlift.",
+"group": "name"
+},
+{
+"id": "e-kb-single-leg-rdl",
+"text": "Kettlebell single-leg Romanian deadlift.",
+"group": "name"
+},
+{
+"id": "e-45-back-extension",
+"text": "Back extension.",
+"group": "name"
+},
+{
+"id": "e-kb-goblet-squat",
+"text": "Kettlebell goblet squat.",
+"group": "name"
+},
+{
+"id": "e-kb-goblet-cossack-squat",
+"text": "Kettlebell goblet Cossack squat.",
+"group": "name"
+},
+{
+"id": "e-kb-seated-calf-raise",
+"text": "Kettlebell seated calf raise.",
+"group": "name"
+},
+{
+"id": "e-bent-knee-leg-press-calf-raise",
+"text": "Bent-knee leg-press calf raise.",
+"group": "name"
+},
+{
+"id": "e-barbell-shrug",
+"text": "Barbell shrug.",
+"group": "name"
+},
+{
+"id": "e-band-neck-lateral-flexion",
+"text": "Band neck lateral flexion.",
+"group": "name"
+}
+]
