@@ -1,20 +1,43 @@
-/* ---------- the first light. On the day's first opening the page is words and thread only; the thread runs from सूत्र down to the thing in
-   the first picture, touches it, and the light opens from that point. The words never wait for it. A scroll or a tap brings the light at
-   once, and later the same day the picture is simply there ---------- */
-const DAWN=(()=>{let V=null,run=0,t0=0,T=0;
- /* put over the first picture before it is drawn. Not on a sad post, not under a post someone sent, not for readers who want no movement */
- const veil=a=>{stop();home.classList.remove('dawning');if(!a||RM.matches||SENT||FAKE&&!Q.has('dawn')||a._p&&a._p.mood=='grim'||ls.get('dr_lit','')===today()||scrollY>40)return;const s=$('.stage',a);if(!s)return;V=el('dawn','<i class="ir"></i><i class="sh"></i><i class="gl"></i>');V._s=s;s.append(V);home.classList.add('dawning');t0=performance.now();
-  clearTimeout(T);T=setTimeout(()=>open(),3600)};
- const stop=()=>{run++;clearTimeout(T);if(V){V.remove();V=null}};/* the thread keeps its quicker step until the next page: a change now would throw it back */
- const on=()=>{const b=V&&$('.box',V._s);return b&&b._on};
- /* the thread is laid: watch its end until it reaches the foot of the thing (or half its way, where there is no thing) */
- const go=(S,d,foot)=>{if(!V||V._o)return;const me=++run,tl=$('.tl',S),P=YARN.flat(d).P;let k=P.length>>1;if(foot){let b=1e9;P.some((q,i)=>{const e=Math.hypot(q[0]-foot[0],q[1]-foot[1]);if(e<b){b=e;k=i}return b<5&&e>b+12})}const at=k/(P.length-1),p=P[k];V._p=p;
-  const f=()=>{if(me!==run||!V||V._o)return;const u=1-parseFloat(getComputedStyle(tl).strokeDashoffset);if(u>=at-.01&&on()){open(p);return}requestAnimationFrame(f)};requestAnimationFrame(f)};
- const open=p=>{if(!V||V._o)return;const v=V,s=v._s,w=s.clientWidth;p=p||v._p||[w/2,s.clientHeight*.6];v._o=1;clearTimeout(T);ls.set('dr_lit',today());buzz(5);const[ir,sh,gl]=v.children,R=Math.max(w,s.clientHeight)*1.25;
-  ir.style.cssText=`left:${p[0]-R}px;top:${p[1]-R}px;width:${2*R}px;height:${2*R}px`;gl.style.cssText=`left:${p[0]-w*.24}px;top:${p[1]-w*.24}px;width:${w*.48}px;height:${w*.48}px`;
-  sh.animate([{opacity:1},{opacity:0}],{duration:150,fill:'both'});gl.animate([{opacity:0,transform:'scale(.2)'},{opacity:.95,transform:'scale(.8)',offset:.15},{opacity:0,transform:'scale(2.1)'}],{duration:900,easing:'ease-out',fill:'both'});
-  ir.animate([{transform:'scale(1)',opacity:1},{transform:'scale(5)',opacity:1,offset:.42},{transform:'scale(14)',opacity:0}],{duration:1200,easing:'cubic-bezier(.3,.1,.3,1)',fill:'both'}).onfinish=()=>{if(V===v)stop();else v.remove()}};
- /* the reader goes on: the light is there at once */
- const quick=()=>{if(!V||V._q)return;const v=V;v._q=1;v._o=1;clearTimeout(T);ls.set('dr_lit',today());v.animate([{opacity:1},{opacity:0}],{duration:220,fill:'both'}).onfinish=()=>{if(V===v)stop()}};
- addEventListener('scroll',()=>{if(V&&scrollY>24)quick()},{passive:true});addEventListener('pointerdown',()=>{if(V&&!V._o&&performance.now()-t0>250)quick()},{passive:true});
+/* ---------- the first light. On the day's first opening the page is dark but for सूत्र and its line, and the loose end hangs there, alight.
+   Pull it, tap anywhere, or do nothing for a moment: the light comes on from the end of the thread and runs over the whole page, the thread
+   flies up into the word and begins to draw. A swipe up brings the light at once. Two small canvases: the dark is drawn at a fifth of the
+   size, since it is only soft edges, and the thread is one short chain of points ---------- */
+const DAWN=(()=>{let V=null;const S2=Math.sin,DPR=()=>Math.min(2,devicePixelRatio||1),Z=5;
+ const can=a=>a&&!RM.matches&&!SENT&&!(FAKE&&!Q.has('dawn'))&&!(a._p&&a._p.mood=='grim')&&ls.get('dr_lit','')!==today()&&scrollY<=40;
+ const stop=()=>{if(V){cancelAnimationFrame(V.q);clearTimeout(V.T);V.e.remove();V=null}home.classList.remove('waits')};
+ const veil=(a,force)=>{stop();home.classList.remove('dawning');if(!force&&!can(a))return;const s=$('.stage',a);if(!s)return;
+  const e=el('dawn','<canvas></canvas><canvas></canvas>');e.setAttribute('aria-hidden','true');document.body.append(e);home.classList.add('dawning','waits');const W=innerWidth,H=innerHeight,[d,r]=e.children,k=DPR();d.width=Math.ceil(W/Z);d.height=Math.ceil(H/Z);r.width=Math.round(W*k);r.height=Math.round(H*k);
+  V={e,a,W,H,d:d.getContext('2d'),r:r.getContext('2d'),k,t0:0,on:0,lit:0,pull:0,M:[],bx:$('.box',a)};dark(V);
+  e.addEventListener('pointerdown',down);e.addEventListener('pointermove',move);e.addEventListener('pointerup',up);e.addEventListener('pointercancel',up);e.addEventListener('wheel',()=>light(1.7),{passive:true});V.T=setTimeout(()=>{if(V&&!V.on)light(1.7)},4200)};
+ /* the thread is laid, so the word stands where it will stay: the loose end is hung from the line of the word */
+ const go=()=>{const v=V;if(!v||v.on)return;const w=$('.hd .su',home),b=w&&$('i',w);if(!w){stop();return}const r=w.getBoundingClientRect(),y=b.getBoundingClientRect().bottom-parseFloat(getComputedStyle(w).fontSize)*SHI,m=$('.hd .mean',home).getBoundingClientRect(),wide=WIDE(),tr=(()=>{const g=document.createRange();g.selectNodeContents($('.hd .mean p',home));return g.getBoundingClientRect()})(),tx=tr.right;
+  v.x0=r.left-2;v.y0=y;v.hd=[r.left,y,tx-r.left,Math.max(tr.bottom,r.bottom)-y];/* just past the last words of the line, "Pull it." */const ax=Math.min(v.W-44,tx+20);v.ax=ax;v.L=Math.min(v.H*(wide?.44:.4),350);const n=v.n=20;v.P=Array.from({length:n+1},(_,i)=>{const x=ax+S2(i*.5)*3,yy=y+v.L*i/n;return[x,yy,x,yy]});v.on=1;v.t0=v.last=performance.now();clearTimeout(v.T);v.T=setTimeout(()=>{if(V===v&&!v.lit&&!v.f)tug()},2900);v.q=requestAnimationFrame(frame)};
+ /* a finger. It need not hit the thread: the end comes to it */
+ const down=e=>{const v=V;if(!v||v.lit)return;v.e.setPointerCapture&&v.e.setPointerCapture(e.pointerId);v.f=[e.clientX,e.clientY,e.clientX,e.clientY,performance.now()]},
+  move=e=>{const v=V;if(!v||!v.f)return;v.f[2]=e.clientX;v.f[3]=e.clientY;if(!v.lit&&v.f[3]-v.f[1]<-26)light(1.7)},
+  up=()=>{const v=V;if(!v||!v.f)return;const f=v.f;v.f=null;if(!v.lit&&(performance.now()-f[4]<260||Math.hypot(f[2]-f[0],f[3]-f[1])<14))tug()};
+ /* a tap, or nobody: the end dips by itself, as if somebody pulled it */
+ const tug=()=>{const v=V;if(v&&v.on&&!v.lit&&!v.tg)v.tg=performance.now()};
+ const light=(sp=1)=>{const v=V;if(!v||v.lit)return;if(!v.on){v.P=[[v.W/2,v.H*.4,0,0]];v.n=0;v.on=2;v.last=performance.now();v.hd=null;v.q=requestAnimationFrame(frame)}v.lit=performance.now();v.sp=sp;const z=v.P[v.n];v.c=[z[0],z[1]];ls.set('dr_lit',today());buzz(sp>1?6:[10,40,16]);
+  for(let i=0;i<(sp>1?0:22);i++){const a=Math.random()*6.283,q=30+Math.random()*190;v.M.push([z[0],z[1],Math.cos(a)*q,Math.sin(a)*q-40,Math.random(),1+Math.random()*1.6])}
+  setTimeout(()=>{home.classList.remove('waits');THR.wake&&THR.wake()},sp>1?0:240);
+  if(v.bx.animate)v.bx.animate([{transform:'scale(1.07)'},{transform:'none'}],{duration:1500/sp,easing:'cubic-bezier(.16,.8,.24,1)'})};
+ const hole=(x,a,b,r,p,q)=>{const g=x.createRadialGradient(a,b,0,a,b,r);for(const[s,o]of p)g.addColorStop(s,q?`rgba(${q},${o})`:`rgba(0,0,0,${o})`);x.fillStyle=g;x.fillRect(a-r,b-r,2*r,2*r)};
+ const dark=(v,t=0)=>{const x=v.d;x.setTransform(1/Z,0,0,1/Z,0,0);x.globalCompositeOperation='source-over';x.clearRect(0,0,v.W+Z,v.H+Z);x.fillStyle=isLt()?'#0d0a06':'#000';x.fillRect(0,0,v.W+Z,v.H+Z);if(!v.on||!v.P)return;const z=v.P[v.n],in1=Math.min(1,(t-v.t0)/700);
+  x.globalCompositeOperation='destination-out';if(v.hd){/* the word and its line can be read in the dark */const[a,b,w,h]=v.hd;x.save();x.translate(a+w*.5,b+h*.42);x.scale(w*.72,h*.92);hole(x,0,0,1,isLt()?[[0,.8*in1],[.45,.74*in1],[.75,.4*in1],[1,0]]:[[0,.88*in1],[.7,.84*in1],[1,0]]);x.restore()}
+  if(!v.lit){const b=1+S2(t/420)*.05;hole(x,z[0],z[1],118*b,[[0,.62*in1],[.4,.3*in1],[1,0]]);x.globalCompositeOperation='source-over';hole(x,z[0],z[1],150*b,[[0,.34*in1],[.35,.13*in1],[1,0]],'255,190,112');return}
+  /* the light catches, dips once, and then it runs */const u=Math.max(0,(t-v.lit)*v.sp),far=Math.hypot(Math.max(v.c[0],v.W-v.c[0]),Math.max(v.c[1],v.H-v.c[1]))*1.55,k=Math.min(1,Math.max(0,(u-150)/1050)),e=1-Math.pow(1-k,2.6),c=u<70?150*u/70:u<150?150-46*S2((u-70)/80*Math.PI):150,R=c+(far-c)*e;
+  hole(x,v.c[0],v.c[1],R,[[0,1],[.6,1],[.8,.72],[1,0]]);x.globalCompositeOperation='source-over';const a=.62*Math.pow(1-k,1.15);if(a>.01)hole(x,v.c[0],v.c[1],R*1.04,[[0,a*(k<.1?.9:.25)],[.45,a*.42],[.74,a*.85],[.9,a*.3],[1,0]],'255,184,98');v.done=k>=1};
+ const frame=t=>{const v=V;if(!v)return;const dt=Math.min(.034,(t-v.last)/1000);v.last=t;if(v.n){const P=v.P,n=v.n,l=v.L*(v.lit?Math.max(.02,1-Math.pow(Math.min(1,Math.max(0,(t-v.lit-130)*v.sp/430)),2)):1)/n;let pin=null;
+   if(v.tg&&!v.lit){const u=(t-v.tg)/230;pin=[P[n][0],v.y0+v.L+46*S2(Math.min(1,u)*Math.PI/2)];if(u>=1)light()}
+   else if(v.f&&!v.lit){/* it gives a little, and then it holds */const dx=v.f[2]-v.ax,dy=v.f[3]-v.y0,d=Math.hypot(dx,dy)||1,m=d>v.L?v.L+(d-v.L)*.55:d,near=Math.min(1,(t-v.f[4])/110);pin=[P[n][0]+(v.ax+dx/d*m-P[n][0])*near,P[n][1]+(v.y0+dy/d*m-P[n][1])*near];const pulled=Math.hypot(pin[0]-v.ax,pin[1]-v.y0)-v.L;if(pulled>34&&v.f[3]-v.f[1]>16){light();pin=null}}
+   for(let s=0;s<3;s++){const h=dt/3;for(let i=1;i<=n;i++){const p=P[i],vx=(p[0]-p[2])*.992,vy=(p[1]-p[3])*.992;p[2]=p[0];p[3]=p[1];p[0]+=vx+S2(t/900+i*.16)*.9*h*h*60;p[1]+=vy+2300*h*h}
+    for(let q=0;q<14;q++){P[0][0]=v.ax;P[0][1]=v.y0;if(pin){P[n][0]=pin[0];P[n][1]=pin[1]}for(let i=1;i<=n;i++){const a=P[i-1],b=P[i],x=b[0]-a[0],y=b[1]-a[1],d=Math.hypot(x,y)||1,g=(d-l)/d*.5;if(i>1){a[0]+=x*g;a[1]+=y*g;b[0]-=x*g;b[1]-=y*g}else{b[0]-=x*g*2;b[1]-=y*g*2}}}if(pin){P[n][2]=P[n][0];P[n][3]=P[n][1]}}}
+  dark(v,t);const x=v.r;x.setTransform(v.k,0,0,v.k,0,0);x.clearRect(0,0,v.W,v.H);
+  if(v.n&&v.on==1){const al=Math.min(1,(t-v.t0)/420)*(v.lit?Math.max(0,1-(t-v.lit)*v.sp/560):1);if(al>0){x.globalAlpha=al;x.lineCap=x.lineJoin='round';const Q=[];for(let i=0;i<=8;i++)Q.push([v.x0+(v.ax-14-v.x0)*i/8,v.y0+S2(i*1.7)*.5]);Q.push([v.ax-5,v.y0+.6],[v.ax-.6,v.y0+5]);for(let i=1;i<=v.n;i++)Q.push(v.P[i]);
+   [[1.6,0,1],[1.2,2.6,.8],[.8,4.4,.6]].forEach(([w,p,o],k)=>{x.lineWidth=w;x.strokeStyle=isLt()&&v.lit?`rgba(122,82,30,${o})`:`rgba(251,222,180,${o})`;x.beginPath();for(let i=0;i<Q.length;i++){const a=Q[Math.max(0,i-1)],b=Q[Math.min(Q.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,s=S2(i*.95+p)*(k?1.25:.7),X=Q[i][0]-(b[1]-a[1])/l*s,Y=Q[i][1]+(b[0]-a[0])/l*s;if(!i)x.moveTo(X,Y);else{const c=Q[i-1];x.quadraticCurveTo(c._x??X,c._y??Y,((c._x??X)+X)/2,((c._y??Y)+Y)/2)}Q[i]=Object.assign([Q[i][0],Q[i][1]],{_x:X,_y:Y})}x.stroke()});
+   /* the bead that holds the light */const z=v.P[v.n];x.fillStyle='#FFE9C4';x.beginPath();x.arc(z[0],z[1]+3,5.4,0,7);x.fill();x.strokeStyle='rgba(150,96,36,.75)';x.lineWidth=1;for(const q of[-2.4,0,2.4]){x.beginPath();x.moveTo(z[0]+q-1,z[1]-1.6);x.quadraticCurveTo(z[0]+q+1.8,z[1]+3,z[0]+q-.4,z[1]+7.6);x.stroke()}x.globalAlpha=1}}
+  if(v.lit&&v.M.length){const u=(t-v.lit)/1000;for(const m of v.M){const k=1-Math.exp(-u*2.1),a=Math.max(0,1-u/1.55)*(.5+.5*S2(u*9+m[4]*9));if(a<=0)continue;x.globalAlpha=a;x.fillStyle='#FFD79A';x.beginPath();x.arc(m[0]+m[2]*k+S2(u*3+m[4]*6)*5,m[1]+m[3]*k-u*16,m[5],0,7);x.fill()}x.globalAlpha=1}
+  if(v.done&&(!v.M.length||t-v.lit>1550)){stop();return}if(v.done&&v.e.style.pointerEvents!='none')v.e.style.pointerEvents='none';v.q=requestAnimationFrame(frame)};
+ addEventListener('scroll',()=>{if(V&&!V.lit&&scrollY>24)light(1.7)},{passive:true});addEventListener('keydown',()=>{if(V&&!V.lit)light(1.7)});
  return{veil,go}})();

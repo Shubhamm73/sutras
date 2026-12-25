@@ -136,7 +136,7 @@ const THR=(()=>{const AB=Array.from({length:92},(_,i)=>String.fromCharCode(35+i)
    const nx=L[i+1],y0=wide?y2:m.top+m.sh,y1=nx?wide?Math.min(nx.tt-90,Math.max(m.ac+14,nx.pt-m.sh+by+12)):Math.min(nx.pt-8,m.ac+14):0;
    if(nx){const e=strip(xb,y0,y1-y0,cb,grim,r,wide?ca:cb);if(!i)e.classList.add('wf');out.push(e);ON.push({k:'W',e,y:y0,h:y1-y0,x:xb,c:cb,gr:grim});if(m.ly){const b=el('tb'+(grim?' gr':''),'<i></i>');b.style.cssText=`left:${f1(xb)}px;top:${f1(m.ly)}px;--tc:${cb}`;out.push(b);ON.push({k:'b',e:b,y:m.ly,h:30})}was={x:xb,y:y1,c:cb,right:!right}}
    else knot(m,xb,cb,L,out,date,y0,wide,H)});
-  over.append(...out);home.prepend(over);if(D0)DAWN.go(...D0);tips();if(!SDA||RM.matches)step3()};
+  over.append(...out);home.prepend(over);tips();DAWN.go();if(!SDA||RM.matches)step3()};
  /* the last post ties it off: one bead for each post turned over, wound from the thread itself */
  const knot=(m,xb,cb,L,out,date,y0,wide,H)=>{const w=$('.kn',m.a);if(!w)return;const q=w.getBoundingClientRect(),yk=q.top-H.top,x0=q.left-H.left,ww=q.width,hh=86,n=L.length-1,r=rng(date+'|knot'),from=xb<x0+ww/2?1:-1;
   const e=yk>y0&&strip(xb,y0,yk-y0,cb,false,r);if(e){out.push(e);ON.push({k:'W',e,y:y0,h:yk-y0,x:xb,c:cb})}
@@ -168,5 +168,5 @@ const THR=(()=>{const AB=Array.from({length:92},(_,i)=>String.fromCharCode(35+i)
  if(!SDA||RM.matches)addEventListener('scroll',step3,{passive:true});
  let lT=0;const later=(ms=0)=>{clearTimeout(lT);lT=setTimeout(()=>lines().then(()=>requestAnimationFrame(lay)),ms)};
  addEventListener('resize',()=>{SV=svh();if(home.clientWidth!=W||Math.abs(innerHeight-vh)>vh*.18)later(160)});
- return{svh:()=>SV||(SV=svh()),lay:later,lines,figures,between,rng,FN,inside,_t:(L,d)=>{const f=figures(L,d);return L.map((p,i)=>{const r=rng(d+'|'+p.id+'|'+i);r();return{f:f[i],d:between(i%2?9:403,i%2?403:9,110,190,p.mood=='grim'?'':f[i],r,9,403)}})}}})();
+ return{wake:()=>{st0=performance.now();sy=scrollY;sway()},svh:()=>SV||(SV=svh()),lay:later,lines,figures,between,rng,FN,inside,_t:(L,d)=>{const f=figures(L,d);return L.map((p,i)=>{const r=rng(d+'|'+p.id+'|'+i);r();return{f:f[i],d:between(i%2?9:403,i%2?403:9,110,190,p.mood=='grim'?'':f[i],r,9,403)}})}}})();
 const SHI=.5985;/* the line a Devanagari word hangs from, above its baseline, in ems. Browsers place the baseline differently, so it is measured */
