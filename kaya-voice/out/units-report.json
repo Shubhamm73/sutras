@@ -9750,5 +9750,393 @@
 "chunk": "025-r1-move",
 "fail": []
 }
+},
+"s0442": {
+"s0442.1": {
+"heard": "All the way up onto your big toes,",
+"match": 1.0,
+"misses": 0,
+"sec": 5.66,
+"speech_sec": 5.14,
+"wpm": 93,
+"wpm_no_pauses": 127,
+"pauses": [
+0.3,
+0.34,
+0.72
+],
+"pitch": 186,
+"peak_db": -3.299999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "026-r1-move",
+"fail": []
+}
+},
+"s0443": {
+"s0443.1": {
+"heard": "standing roll down,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.41,
+"speech_sec": 1.88,
+"wpm": 96,
+"wpm_no_pauses": 96,
+"pauses": [],
+"pitch": 190,
+"peak_db": -4.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "026-r1-move",
+"fail": []
+}
+},
+"s0444": {
+"s0444.1": {
+"heard": "knees soft,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.57,
+"speech_sec": 1.24,
+"wpm": 97,
+"wpm_no_pauses": 97,
+"pauses": [],
+"pitch": 172,
+"peak_db": -5.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "026-r1-move",
+"fail": []
+}
+},
+"s0445": {
+"s0445.1": {
+"heard": "drop your chin and roll down slowly.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.09,
+"speech_sec": 3.4,
+"wpm": 124,
+"wpm_no_pauses": 143,
+"pauses": [
+0.46
+],
+"pitch": 176,
+"peak_db": -2.0999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "026-r1-move",
+"fail": []
+}
+},
+"s0446": {
+"s0446.1": {
+"heard": "Let your head and arms hang heavy.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.58,
+"speech_sec": 4.04,
+"wpm": 104,
+"wpm_no_pauses": 124,
+"pauses": [
+0.64
+],
+"pitch": 174,
+"peak_db": -3.9000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "026-r1-move",
+"fail": []
+}
+},
+"s0447": {
+"s0447.1": {
+"heard": "Roll back up one bone at a time.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.5,
+"speech_sec": 4.92,
+"wpm": 98,
+"wpm_no_pauses": 147,
+"pauses": [
+0.5,
+1.16
+],
+"pitch": 164,
+"peak_db": -4.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "026-r1-move",
+"fail": []
+}
+},
+"s0448": {
+"s0448.1": {
+"heard": "Hip circles.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.37,
+"speech_sec": 2.0,
+"wpm": 60,
+"wpm_no_pauses": 60,
+"pauses": [],
+"pitch": 150,
+"peak_db": -4.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "026-r1-move",
+"fail": []
+}
+},
+"s0449": {
+"s0449.1": {
+"heard": "Hands on your hips, knees soft.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.74,
+"speech_sec": 2.86,
+"wpm": 126,
+"wpm_no_pauses": 144,
+"pauses": [
+0.36
+],
+"pitch": 183,
+"peak_db": -5.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "026-r1-move",
+"fail": []
+}
+},
+"s0450": {
+"s0450.1": {
+"heard": "Draw slow, wide circles.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.52,
+"speech_sec": 3.12,
+"wpm": 77,
+"wpm_no_pauses": 77,
+"pauses": [],
+"pitch": 164,
+"peak_db": -4.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "026-r1-move",
+"fail": []
+}
+},
+"s0451": {
+"s0451.1": {
+"heard": "Smooth all the way round.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.04,
+"speech_sec": 2.6,
+"wpm": 115,
+"wpm_no_pauses": 115,
+"pauses": [],
+"pitch": 176,
+"peak_db": -5.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "026-r1-move",
+"fail": []
+}
+},
+"s0452": {
+"s0452.1": {
+"heard": "Now change direction.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.89,
+"speech_sec": 2.02,
+"wpm": 89,
+"wpm_no_pauses": 120,
+"pauses": [
+0.52
+],
+"pitch": 180,
+"peak_db": -6.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "026-r1-move",
+"fail": []
+}
+},
+"s0453": {
+"s0453.1": {
+"heard": "Side lunge.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.73,
+"speech_sec": 1.68,
+"wpm": 71,
+"wpm_no_pauses": 115,
+"pauses": [
+0.64
+],
+"pitch": 153,
+"peak_db": -3.299999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "026-r1-move",
+"fail": []
+}
+},
+"s0454": {
+"s0454.1": {
+"heard": "Wide stance.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.87,
+"speech_sec": 1.7,
+"wpm": 71,
+"wpm_no_pauses": 71,
+"pauses": [],
+"pitch": 162,
+"peak_db": -5.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "026-r1-move",
+"fail": []
+}
+},
+"s0455": {
+"s0455.1": {
+"heard": "Bend your left knee and shift your hips to the left.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.77,
+"speech_sec": 4.26,
+"wpm": 155,
+"wpm_no_pauses": 155,
+"pauses": [],
+"pitch": 183,
+"peak_db": -4.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "026-r1-move",
+"fail": []
+}
+},
+"s0456": {
+"s0456.1": {
+"heard": "Bend your right knee.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.25,
+"speech_sec": 1.1,
+"wpm": 218,
+"wpm_no_pauses": 218,
+"pauses": [],
+"pitch": 164,
+"peak_db": -7.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "026-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"s0457": {
+"s0457.1": {
+"heard": "The other leg stays long.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.21,
+"speech_sec": 3.08,
+"wpm": 97,
+"wpm_no_pauses": 110,
+"pauses": [
+0.36
+],
+"pitch": 191,
+"peak_db": -5.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "026-r1-move",
+"fail": []
+}
+},
+"s0458": {
+"s0458.1": {
+"heard": "Chest lifted. Both feet flat.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.36,
+"speech_sec": 2.98,
+"wpm": 101,
+"wpm_no_pauses": 125,
+"pauses": [
+0.58
+],
+"pitch": 194,
+"peak_db": -7.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "026-r1-move",
+"fail": []
+}
+},
+"s0459": {
+"s0459.1": {
+"heard": "Calf stretch.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.38,
+"speech_sec": 1.76,
+"wpm": 68,
+"wpm_no_pauses": 111,
+"pauses": [
+0.34,
+0.34
+],
+"pitch": 170,
+"peak_db": -7.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "026-r1-move",
+"fail": []
+}
+},
+"s0460": {
+"s0460.1": {
+"heard": "Hands on the wall. Left leg straight behind you.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.4,
+"speech_sec": 3.84,
+"wpm": 141,
+"wpm_no_pauses": 166,
+"pauses": [
+0.58
+],
+"pitch": 182,
+"peak_db": -6.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "026-r1-move",
+"fail": []
+}
+},
+"s0461": {
+"s0461.1": {
+"heard": "Right leg back.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.98,
+"speech_sec": 1.42,
+"wpm": 127,
+"wpm_no_pauses": 127,
+"pauses": [],
+"pitch": 179,
+"peak_db": -8.899999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "026-r1-move",
+"fail": []
+}
 }
 }
