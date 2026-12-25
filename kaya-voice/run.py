@@ -18,6 +18,11 @@ ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models/{}:generateC
 PRICE_IN, PRICE_OUT = 0.50 / 1e6, 9.00 / 1e6     # dollars per token, Google's price page, until 31 Dec 2026
 CAP = float(JOB.get('cap_usd', 1.90))
 TIME_LIMIT = float(JOB.get('minutes', 45)) * 60
+if JOB.get('not_before'):   # wait here for Google's daily limit to reset, so nobody has to start the run by hand
+    import calendar
+    t_ = calendar.timegm(time.strptime(JOB['not_before'], '%Y-%m-%dT%H:%M:%SZ'))
+    if t_ > time.time():
+        print(f"waiting until {JOB['not_before']} ({(t_ - time.time()) / 60:.0f} min)", flush=True); time.sleep(t_ - time.time())
 T0 = time.time()
 
 led = json.load(open(LEDGER)) if os.path.exists(LEDGER) else {'spent_usd': 0.0, 'calls': 0, 'audio_tokens': 0, 'done': {}}
@@ -227,7 +232,7 @@ def cut(x, sr, parts):
         elif q_ == i + 1: en = quiet(s1, first[q_][0], (first[q_][0] + first_end[q_]) / 2)
         else: en = min(first[q_][0], s1 + .35)
         out[i] = x[int(st * sr):int(en * sr)]
-        heard[i] = ' '.join(g[0].strip() for g in raw if g[1] >= st - .05 and g[2] <= en + .05)
+        heard[i] = ' '.join(g[0].strip() for g in raw if st <= (g[1] + g[2]) / 2 <= en)
     return out, heard
 
 

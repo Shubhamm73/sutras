@@ -1,13 +1,11 @@
 {
- "about": "Cut test 3 with a free robot voice, no Gemini key used.",
- "test": true,
- "test_batches": 4,
- "test_gap_ms": 350,
- "units": "units.json",
+ "about": "Kaya's whole voice in Sulafat, the voice Shubham picked on Dec 25 (the early clip: Sulafat, style A, gemini-3.8-flash-tts). One voice and one style for every line. Probe first, then reminders, sessions and meditations, counts, workout places, exercise names; failures read again in small batches.",
+ "run": 3,
  "model": "gemini-3.8-flash-tts",
  "voice": "Sulafat",
- "batch_chars": 1200,
- "minutes": 40,
+ "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
+ "join": " <long pause> ",
+ "units": "units.json",
  "order": [
   "reminder",
   "calm",
@@ -16,33 +14,43 @@
   "extra",
   "name"
  ],
+ "probe": [
+  "s0000",
+  "s0015",
+  "s0034",
+  "s0602",
+  "s0603"
+ ],
+ "probe_extra": 45,
+ "ref": {
+  "pitch": 190,
+  "wpm": 115,
+  "from": "early clip takes med2.2 116 wpm 198 Hz, med3.2 113 wpm 183 Hz, med4.1 190 Hz, yoga 178-179 Hz"
+ },
+ "batch_chars": 2000,
+ "fallback_chars": 800,
+ "retake_chars": 600,
+ "max_takes": 3,
  "wpm_band": {
   "calm": [
-   60,
-   240
+   75,
+   150
   ],
   "move": [
-   60,
-   240
+   75,
+   165
   ],
   "reminder": [
-   60,
-   240
-  ],
-  "count": [
-   30,
-   300
-  ],
-  "extra": [
-   30,
-   300
-  ],
-  "name": [
-   30,
-   300
+   85,
+   165
   ]
  },
- "min_match": 0.9,
- "cap_usd": 0.0,
- "recogniser": "small.en"
+ "min_match": 0.92,
+ "pitch_tol": 0.15,
+ "day_calls_max": 40,
+ "gap_s": 8,
+ "cap_usd": 1.9,
+ "minutes": 135,
+ "recogniser": "small.en",
+ "not_before": "2026-12-25T08:03:00Z"
 }
