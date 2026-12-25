@@ -1,0 +1,1566 @@
+{
+"r-bike-1": {
+"r-bike-1.1": {
+"heard": "Hey, you. No bike ride yet today. 20 easy minutes would feel so good. I'll be right here.",
+"match": 1.0,
+"misses": 0,
+"sec": 7.23,
+"speech_sec": 7.16,
+"wpm": 159,
+"wpm_no_pauses": 191,
+"pauses": [
+0.38,
+0.42,
+0.38
+],
+"pitch": 101,
+"peak_db": -1.399999976158142,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-reminder",
+"fail": []
+}
+},
+"r-bike-2": {
+"r-bike-2.1": {
+"heard": "It's almost the end of the day, love. How about a gentle ride on the bike?",
+"match": 1.0,
+"misses": 0,
+"sec": 5.19,
+"speech_sec": 4.86,
+"wpm": 210,
+"wpm_no_pauses": 229,
+"pauses": [
+0.4
+],
+"pitch": 98,
+"peak_db": -2.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-reminder",
+"fail": []
+}
+},
+"r-bike-3": {
+"r-bike-3.1": {
+"heard": "Just a soft reminder. Your bike is waiting, and so am I. Easy and slow is perfect.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.54,
+"speech_sec": 6.14,
+"wpm": 166,
+"wpm_no_pauses": 189,
+"pauses": [
+0.36,
+0.38
+],
+"pitch": 101,
+"peak_db": -1.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-reminder",
+"fail": []
+}
+},
+"r-water-1": {
+"r-water-1.1": {
+"heard": "Hey. Take a little break, and have a glass of water for me.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.32,
+"speech_sec": 3.98,
+"wpm": 196,
+"wpm_no_pauses": 220,
+"pauses": [
+0.44
+],
+"pitch": 100,
+"peak_db": -2.799999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-reminder",
+"fail": []
+}
+},
+"r-water-2": {
+"r-water-2.1": {
+"heard": "Sip some water, okay? Your body will thank you.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.89,
+"speech_sec": 3.54,
+"wpm": 153,
+"wpm_no_pauses": 171,
+"pauses": [
+0.38
+],
+"pitch": 101,
+"peak_db": -0.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-reminder",
+"fail": []
+}
+},
+"r-water-3": {
+"r-water-3.1": {
+"heard": "glass of water whenever you're ready. Slowly is fine.",
+"match": 0.952,
+"misses": 1,
+"sec": 3.91,
+"speech_sec": 3.58,
+"wpm": 184,
+"wpm_no_pauses": 208,
+"pauses": [
+0.4
+],
+"pitch": 100,
+"peak_db": -2.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-reminder",
+"fail": []
+}
+},
+"r-walk-1": {
+"r-walk-1.1": {
+"heard": "You've been sitting for a while, love. Come, get up, and move with me for 2 or 3 minutes.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.57,
+"speech_sec": 6.24,
+"wpm": 192,
+"wpm_no_pauses": 207,
+"pauses": [
+0.44
+],
+"pitch": 106,
+"peak_db": -2.5999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-reminder",
+"fail": []
+}
+},
+"r-walk-2": {
+"r-walk-2.1": {
+"heard": "Time to stand up, and stretch your legs. Just 2 or 3 easy minutes.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.28,
+"speech_sec": 4.9,
+"wpm": 171,
+"wpm_no_pauses": 186,
+"pauses": [
+0.38
+],
+"pitch": 106,
+"peak_db": -1.899999976158142,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-reminder",
+"fail": []
+}
+},
+"r-walk-3": {
+"r-walk-3.1": {
+"heard": "A little walk would feel so good right now. 2 or 3 minutes, nothing more.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.38,
+"speech_sec": 5.04,
+"wpm": 179,
+"wpm_no_pauses": 196,
+"pauses": [
+0.44
+],
+"pitch": 105,
+"peak_db": -1.2999999523162842,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-reminder",
+"fail": []
+}
+},
+"r-stretch-1": {
+"r-stretch-1.1": {
+"heard": "stretch a little. Reach up, and breathe out slowly.",
+"match": 0.9,
+"misses": 2,
+"sec": 4.02,
+"speech_sec": 3.7,
+"wpm": 178,
+"wpm_no_pauses": 199,
+"pauses": [
+0.38
+],
+"pitch": 102,
+"peak_db": -1.7000000476837158,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-reminder",
+"fail": []
+}
+},
+"r-stretch-2": {
+"r-stretch-2.1": {
+"heard": "Your body has been working hard. A gentle stretch, just for a minute.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.92,
+"speech_sec": 4.58,
+"wpm": 170,
+"wpm_no_pauses": 186,
+"pauses": [
+0.38
+],
+"pitch": 107,
+"peak_db": -0.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-reminder",
+"fail": []
+}
+},
+"r-stretch-3": {
+"r-stretch-3.1": {
+"heard": "Loosen up your shoulders, and your back. Slowly, softly,",
+"match": 1.0,
+"misses": 0,
+"sec": 4.34,
+"speech_sec": 3.96,
+"wpm": 136,
+"wpm_no_pauses": 151,
+"pauses": [
+0.38
+],
+"pitch": 102,
+"peak_db": -1.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-reminder",
+"fail": []
+}
+},
+"r-stand-1": {
+"r-stand-1.1": {
+"heard": "stand up for a moment with me. Roll your shoulders back.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.97,
+"speech_sec": 3.64,
+"wpm": 181,
+"wpm_no_pauses": 202,
+"pauses": [
+0.38
+],
+"pitch": 109,
+"peak_db": -1.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-reminder",
+"fail": []
+}
+},
+"r-stand-2": {
+"r-stand-2.1": {
+"heard": "Time to rise for a minute. Let your body wake up.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.63,
+"speech_sec": 3.24,
+"wpm": 204,
+"wpm_no_pauses": 231,
+"pauses": [
+0.38
+],
+"pitch": 107,
+"peak_db": -1.7999999523162842,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-reminder",
+"fail": []
+}
+},
+"r-stand-3": {
+"r-stand-3.1": {
+"heard": "Up you get, just for a little while. You'll feel lighter.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.25,
+"speech_sec": 3.74,
+"wpm": 193,
+"wpm_no_pauses": 213,
+"pauses": [
+0.36
+],
+"pitch": 98,
+"peak_db": -1.899999976158142,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-reminder",
+"fail": []
+}
+},
+"r-breathe-1": {
+"r-breathe-1.1": {
+"heard": "pause with me. Breathe in slowly, and let it all go.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.6,
+"speech_sec": 3.52,
+"wpm": 188,
+"wpm_no_pauses": 212,
+"pauses": [
+0.4
+],
+"pitch": 101,
+"peak_db": -1.2999999523162842,
+"clicks": 0,
+"cut_off": false,
+"chunk": "002-r1-reminder",
+"fail": []
+}
+},
+"r-breathe-2": {
+"r-breathe-2.1": {
+"heard": "Three slow breaths, just for you. In, and out.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.66,
+"speech_sec": 3.32,
+"wpm": 163,
+"wpm_no_pauses": 184,
+"pauses": [
+0.38
+],
+"pitch": 100,
+"peak_db": -1.600000023841858,
+"clicks": 0,
+"cut_off": false,
+"chunk": "002-r1-reminder",
+"fail": []
+}
+},
+"r-breathe-3": {
+"r-breathe-3.1": {
+"heard": "Let your shoulders drop, and take one long, easy breath.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.96,
+"speech_sec": 3.62,
+"wpm": 166,
+"wpm_no_pauses": 166,
+"pauses": [],
+"pitch": 104,
+"peak_db": -1.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "002-r1-reminder",
+"fail": []
+}
+},
+"r-eyes-1": {
+"r-eyes-1.1": {
+"heard": "Rest your eyes for a moment. Look far away, and blink slowly.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.56,
+"speech_sec": 4.24,
+"wpm": 170,
+"wpm_no_pauses": 187,
+"pauses": [
+0.38
+],
+"pitch": 100,
+"peak_db": -1.7000000476837158,
+"clicks": 0,
+"cut_off": false,
+"chunk": "002-r1-reminder",
+"fail": []
+}
+},
+"r-eyes-2": {
+"r-eyes-2.1": {
+"heard": "Your eyes deserve a little break. Twenty seconds, looking far away.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.92,
+"speech_sec": 4.58,
+"wpm": 144,
+"wpm_no_pauses": 159,
+"pauses": [
+0.42
+],
+"pitch": 105,
+"peak_db": -1.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "002-r1-reminder",
+"fail": []
+}
+},
+"r-eyes-3": {
+"r-eyes-3.1": {
+"heard": "Look away from the screen for me. Let your eyes soften.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.88,
+"speech_sec": 3.56,
+"wpm": 185,
+"wpm_no_pauses": 208,
+"pauses": [
+0.38
+],
+"pitch": 103,
+"peak_db": -2.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "002-r1-reminder",
+"fail": []
+}
+},
+"r-supplements-1": {
+"r-supplements-1.1": {
+"heard": "forget your supplements, okay? I'm just looking out for you.",
+"match": 0.917,
+"misses": 2,
+"sec": 4.84,
+"speech_sec": 4.48,
+"wpm": 174,
+"wpm_no_pauses": 190,
+"pauses": [
+0.38
+],
+"pitch": 98,
+"peak_db": -1.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "002-r1-reminder",
+"fail": []
+}
+},
+"r-supplements-2": {
+"r-supplements-2.1": {
+"heard": "A little reminder to take your supplements.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.74,
+"speech_sec": 2.4,
+"wpm": 175,
+"wpm_no_pauses": 175,
+"pauses": [],
+"pitch": 106,
+"peak_db": -1.7000000476837158,
+"clicks": 0,
+"cut_off": false,
+"chunk": "002-r1-reminder",
+"fail": []
+}
+},
+"r-supplements-3": {
+"r-supplements-3.1": {
+"heard": "Your supplements are waiting. Take them with some water.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.86,
+"speech_sec": 3.54,
+"wpm": 153,
+"wpm_no_pauses": 173,
+"pauses": [
+0.42
+],
+"pitch": 109,
+"peak_db": -2.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "002-r1-reminder",
+"fail": []
+}
+},
+"r-protein-1": {
+"r-protein-1.1": {
+"heard": "Have you had some protein lately? Something good would help you so much.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.88,
+"speech_sec": 4.52,
+"wpm": 173,
+"wpm_no_pauses": 188,
+"pauses": [
+0.38
+],
+"pitch": 104,
+"peak_db": -0.800000011920929,
+"clicks": 0,
+"cut_off": false,
+"chunk": "002-r1-reminder",
+"fail": []
+}
+},
+"r-protein-2": {
+"r-protein-2.1": {
+"heard": "A little reminder to eat something with protein.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.98,
+"speech_sec": 2.64,
+"wpm": 182,
+"wpm_no_pauses": 182,
+"pauses": [],
+"pitch": 105,
+"peak_db": -1.7000000476837158,
+"clicks": 0,
+"cut_off": false,
+"chunk": "002-r1-reminder",
+"fail": []
+}
+},
+"r-protein-3": {
+"r-protein-3.1": {
+"heard": "Your muscles would love some protein right now.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.86,
+"speech_sec": 2.52,
+"wpm": 190,
+"wpm_no_pauses": 190,
+"pauses": [],
+"pitch": 103,
+"peak_db": -2.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "002-r1-reminder",
+"fail": []
+}
+},
+"r-sunlight-1": {
+"r-sunlight-1.1": {
+"heard": "Step outside for a few minutes. The sunlight will be so good for you.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.63,
+"speech_sec": 4.28,
+"wpm": 196,
+"wpm_no_pauses": 216,
+"pauses": [
+0.4
+],
+"pitch": 108,
+"peak_db": -1.899999976158142,
+"clicks": 0,
+"cut_off": false,
+"chunk": "002-r1-reminder",
+"fail": []
+}
+},
+"r-sunlight-2": {
+"r-sunlight-2.1": {
+"heard": "Let some sunlight on your face for a little while.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.09,
+"speech_sec": 2.76,
+"wpm": 217,
+"wpm_no_pauses": 217,
+"pauses": [],
+"pitch": 106,
+"peak_db": -2.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "002-r1-reminder",
+"fail": []
+}
+},
+"r-sunlight-3": {
+"r-sunlight-3.1": {
+"heard": "A few quiet minutes in the sun would be lovely.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.96,
+"speech_sec": 2.64,
+"wpm": 227,
+"wpm_no_pauses": 227,
+"pauses": [],
+"pitch": 101,
+"peak_db": -1.7999999523162842,
+"clicks": 0,
+"cut_off": false,
+"chunk": "002-r1-reminder",
+"fail": []
+}
+},
+"r-mobility-1": {
+"r-mobility-1.1": {
+"heard": "How about a little mobility, or yoga? Easy and slow.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.08,
+"speech_sec": 3.74,
+"wpm": 160,
+"wpm_no_pauses": 178,
+"pauses": [
+0.36
+],
+"pitch": 99,
+"peak_db": -2.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "002-r1-reminder",
+"fail": []
+}
+},
+"r-mobility-2": {
+"r-mobility-2.1": {
+"heard": "Your joints would love a gentle session today.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.2,
+"speech_sec": 2.68,
+"wpm": 179,
+"wpm_no_pauses": 179,
+"pauses": [],
+"pitch": 101,
+"peak_db": -0.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "002-r1-reminder",
+"fail": []
+}
+},
+"r-mobility-3": {
+"r-mobility-3.1": {
+"heard": "few calm minutes of yoga whenever you're ready.",
+"match": 0.947,
+"misses": 1,
+"sec": 2.95,
+"speech_sec": 2.9,
+"wpm": 207,
+"wpm_no_pauses": 207,
+"pauses": [],
+"pitch": 99,
+"peak_db": -2.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "003-r1-reminder",
+"fail": []
+}
+},
+"r-meditate-1": {
+"r-meditate-1.1": {
+"heard": "Take a few quiet minutes for yourself. You deserve them.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.14,
+"speech_sec": 3.76,
+"wpm": 160,
+"wpm_no_pauses": 178,
+"pauses": [
+0.38
+],
+"pitch": 108,
+"peak_db": -2.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "003-r1-reminder",
+"fail": []
+}
+},
+"r-meditate-2": {
+"r-meditate-2.1": {
+"heard": "Sit with me for a moment. Close your eyes and just breathe.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.3,
+"speech_sec": 3.94,
+"wpm": 183,
+"wpm_no_pauses": 205,
+"pauses": [
+0.42
+],
+"pitch": 109,
+"peak_db": -1.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "003-r1-reminder",
+"fail": []
+}
+},
+"r-meditate-3": {
+"r-meditate-3.1": {
+"heard": "A little stillness out would be so good for you.",
+"match": 0.9,
+"misses": 2,
+"sec": 2.82,
+"speech_sec": 2.48,
+"wpm": 242,
+"wpm_no_pauses": 242,
+"pauses": [],
+"pitch": 104,
+"peak_db": -1.899999976158142,
+"clicks": 0,
+"cut_off": false,
+"chunk": "003-r1-reminder",
+"fail": [
+"pace"
+]
+}
+},
+"r-sleep-1": {
+"r-sleep-1.1": {
+"heard": "It's getting late. Let's start winding down for bed.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.87,
+"speech_sec": 3.54,
+"wpm": 186,
+"wpm_no_pauses": 208,
+"pauses": [
+0.36
+],
+"pitch": 103,
+"peak_db": -2.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "003-r1-reminder",
+"fail": []
+}
+},
+"r-sleep-2": {
+"r-sleep-2.1": {
+"heard": "Time to put the day away. Rest well tonight.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.42,
+"speech_sec": 3.02,
+"wpm": 179,
+"wpm_no_pauses": 203,
+"pauses": [
+0.36
+],
+"pitch": 103,
+"peak_db": -2.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "003-r1-reminder",
+"fail": []
+}
+},
+"r-sleep-3": {
+"r-sleep-3.1": {
+"heard": "Your bed is calling. A good sleep will make tomorrow easier.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.06,
+"speech_sec": 3.74,
+"wpm": 176,
+"wpm_no_pauses": 196,
+"pauses": [
+0.38
+],
+"pitch": 102,
+"peak_db": -1.7999999523162842,
+"clicks": 0,
+"cut_off": false,
+"chunk": "003-r1-reminder",
+"fail": []
+}
+},
+"r-weigh-1": {
+"r-weigh-1.1": {
+"heard": "Good morning. Your way in before breakfast.",
+"match": 0.857,
+"misses": 2,
+"sec": 3.4,
+"speech_sec": 3.06,
+"wpm": 137,
+"wpm_no_pauses": 156,
+"pauses": [
+0.36
+],
+"pitch": 99,
+"peak_db": -2.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "003-r1-reminder",
+"fail": []
+}
+},
+"r-weigh-2": {
+"r-weigh-2.1": {
+"heard": "A quick step on the scale whenever you're ready.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.0,
+"speech_sec": 2.66,
+"wpm": 226,
+"wpm_no_pauses": 226,
+"pauses": [],
+"pitch": 97,
+"peak_db": -2.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "003-r1-reminder",
+"fail": []
+}
+},
+"r-weigh-3": {
+"r-weigh-3.1": {
+"heard": "Just a gentle reminder for your way in today.",
+"match": 0.889,
+"misses": 2,
+"sec": 2.88,
+"speech_sec": 2.54,
+"wpm": 213,
+"wpm_no_pauses": 213,
+"pauses": [],
+"pitch": 102,
+"peak_db": -1.899999976158142,
+"clicks": 0,
+"cut_off": false,
+"chunk": "003-r1-reminder",
+"fail": []
+}
+},
+"r-kegel-1": {
+"r-kegel-1.1": {
+"heard": "A short casual round whenever it suits you.",
+"match": 0.875,
+"misses": 2,
+"sec": 3.07,
+"speech_sec": 2.74,
+"wpm": 175,
+"wpm_no_pauses": 175,
+"pauses": [],
+"pitch": 98,
+"peak_db": -2.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "003-r1-reminder",
+"fail": []
+}
+},
+"r-kegel-2": {
+"r-kegel-2.1": {
+"heard": "Just a quiet reminder for your casual practice.",
+"match": 0.875,
+"misses": 2,
+"sec": 3.05,
+"speech_sec": 2.72,
+"wpm": 176,
+"wpm_no_pauses": 176,
+"pauses": [],
+"pitch": 104,
+"peak_db": -1.899999976158142,
+"clicks": 0,
+"cut_off": false,
+"chunk": "003-r1-reminder",
+"fail": []
+}
+},
+"r-kegel-3": {
+"r-kegel-3.1": {
+"heard": "A few calm minutes for your casual exercises.",
+"match": 0.875,
+"misses": 2,
+"sec": 3.15,
+"speech_sec": 2.82,
+"wpm": 170,
+"wpm_no_pauses": 170,
+"pauses": [],
+"pitch": 102,
+"peak_db": -2.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "003-r1-reminder",
+"fail": []
+}
+},
+"r-read-1": {
+"r-read-1.1": {
+"heard": "A few pages before the day ends would be lovely.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.13,
+"speech_sec": 2.8,
+"wpm": 214,
+"wpm_no_pauses": 214,
+"pauses": [],
+"pitch": 104,
+"peak_db": -2.0999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "003-r1-reminder",
+"fail": []
+}
+},
+"r-read-2": {
+"r-read-2.1": {
+"heard": "Find a cozy spot and read for a little while.",
+"match": 0.9,
+"misses": 2,
+"sec": 3.22,
+"speech_sec": 2.88,
+"wpm": 208,
+"wpm_no_pauses": 208,
+"pauses": [],
+"pitch": 107,
+"peak_db": -1.2999999523162842,
+"clicks": 0,
+"cut_off": false,
+"chunk": "003-r1-reminder",
+"fail": []
+}
+},
+"r-read-3": {
+"r-read-3.1": {
+"heard": "Let's slow down with a book for a few minutes.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.86,
+"speech_sec": 2.54,
+"wpm": 260,
+"wpm_no_pauses": 260,
+"pauses": [],
+"pitch": 106,
+"peak_db": -1.2999999523162842,
+"clicks": 0,
+"cut_off": false,
+"chunk": "003-r1-reminder",
+"fail": [
+"pace"
+]
+}
+},
+"r-own-1": {
+"r-own-1.1": {
+"heard": "Hey, a little reminder from me. You've got this.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.55,
+"speech_sec": 3.2,
+"wpm": 188,
+"wpm_no_pauses": 213,
+"pauses": [
+0.38
+],
+"pitch": 98,
+"peak_db": -3.799999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "003-r1-reminder",
+"fail": []
+}
+},
+"r-own-2": {
+"r-own-2.1": {
+"heard": "Just a gentle urge because I care about you.",
+"match": 0.889,
+"misses": 2,
+"sec": 3.17,
+"speech_sec": 2.82,
+"wpm": 191,
+"wpm_no_pauses": 191,
+"pauses": [],
+"pitch": 103,
+"peak_db": -1.899999976158142,
+"clicks": 0,
+"cut_off": false,
+"chunk": "003-r1-reminder",
+"fail": []
+}
+},
+"r-own-3": {
+"r-own-3.1": {
+"heard": "Here's the reminder you asked me for. Take your time.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.99,
+"speech_sec": 3.44,
+"wpm": 192,
+"wpm_no_pauses": 219,
+"pauses": [
+0.42
+],
+"pitch": 100,
+"peak_db": -2.799999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "003-r1-reminder",
+"fail": []
+}
+},
+"s0000": {
+"s0000.1": {
+"heard": "come and sit with",
+"match": 0.889,
+"misses": 1,
+"sec": 1.28,
+"speech_sec": 1.2,
+"wpm": 250,
+"wpm_no_pauses": 250,
+"pauses": [],
+"pitch": 104,
+"peak_db": -1.7000000476837158,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-calm",
+"fail": [
+"words",
+"pace"
+]
+}
+},
+"s0001": {
+"s0001.1": {
+"heard": "Let your back be long and easy.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.44,
+"speech_sec": 2.12,
+"wpm": 198,
+"wpm_no_pauses": 198,
+"pauses": [],
+"pitch": 108,
+"peak_db": -2.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-calm",
+"fail": []
+}
+},
+"s0002": {
+"s0002.1": {
+"heard": "Find your seat.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.31,
+"speech_sec": 0.98,
+"wpm": 184,
+"wpm_no_pauses": 184,
+"pauses": [],
+"pitch": 112,
+"peak_db": -2.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-calm",
+"fail": []
+}
+},
+"s0003": {
+"s0003.1": {
+"heard": "Legs heavy.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.13,
+"speech_sec": 0.82,
+"wpm": 146,
+"wpm_no_pauses": 146,
+"pauses": [],
+"pitch": 102,
+"peak_db": -2.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-calm",
+"fail": []
+}
+},
+"s0004": {
+"s0004.1": {
+"heard": "Back tall.",
+"match": 1.0,
+"misses": 0,
+"sec": 0.99,
+"speech_sec": 0.66,
+"wpm": 182,
+"wpm_no_pauses": 182,
+"pauses": [],
+"pitch": 102,
+"peak_db": -2.299999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-calm",
+"fail": []
+}
+},
+"s0005": {
+"s0005.1": {
+"heard": "Hands at rest.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.25,
+"speech_sec": 0.9,
+"wpm": 200,
+"wpm_no_pauses": 200,
+"pauses": [],
+"pitch": 110,
+"peak_db": -2.299999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-calm",
+"fail": []
+}
+},
+"s0006": {
+"s0006.1": {
+"heard": "You are here now.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.18,
+"speech_sec": 0.86,
+"wpm": 279,
+"wpm_no_pauses": 279,
+"pauses": [],
+"pitch": 102,
+"peak_db": -4.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0007": {
+"s0007.1": {
+"heard": "Sit tall.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.02,
+"speech_sec": 0.68,
+"wpm": 176,
+"wpm_no_pauses": 176,
+"pauses": [],
+"pitch": 102,
+"peak_db": -2.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-calm",
+"fail": []
+}
+},
+"s0008": {
+"s0008.1": {
+"heard": "Let your hands be still.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.78,
+"speech_sec": 1.44,
+"wpm": 208,
+"wpm_no_pauses": 208,
+"pauses": [],
+"pitch": 107,
+"peak_db": -2.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-calm",
+"fail": []
+}
+},
+"s0009": {
+"s0009.1": {
+"heard": "Lie down.",
+"match": 1.0,
+"misses": 0,
+"sec": 0.96,
+"speech_sec": 0.62,
+"wpm": 194,
+"wpm_no_pauses": 194,
+"pauses": [],
+"pitch": 107,
+"peak_db": -2.799999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-calm",
+"fail": []
+}
+},
+"s0010": {
+"s0010.1": {
+"heard": "Let the floor fold all of you.",
+"match": 0.857,
+"misses": 2,
+"sec": 2.04,
+"speech_sec": 1.7,
+"wpm": 247,
+"wpm_no_pauses": 247,
+"pauses": [],
+"pitch": 104,
+"peak_db": -1.399999976158142,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0011": {
+"s0011.1": {
+"heard": "Settle onto your back.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.55,
+"speech_sec": 1.2,
+"wpm": 200,
+"wpm_no_pauses": 200,
+"pauses": [],
+"pitch": 111,
+"peak_db": -2.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-calm",
+"fail": []
+}
+},
+"s0012": {
+"s0012.1": {
+"heard": "Let your arms rest beside you.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.15,
+"speech_sec": 1.82,
+"wpm": 198,
+"wpm_no_pauses": 198,
+"pauses": [],
+"pitch": 109,
+"peak_db": -2.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-calm",
+"fail": []
+}
+},
+"s0013": {
+"s0013.1": {
+"heard": "Lie back.",
+"match": 1.0,
+"misses": 0,
+"sec": 0.91,
+"speech_sec": 0.58,
+"wpm": 207,
+"wpm_no_pauses": 207,
+"pauses": [],
+"pitch": 112,
+"peak_db": -2.799999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-calm",
+"fail": []
+}
+},
+"s0014": {
+"s0014.1": {
+"heard": "There is nothing to fold up anymore.",
+"match": 0.667,
+"misses": 5,
+"sec": 2.34,
+"speech_sec": 2.0,
+"wpm": 240,
+"wpm_no_pauses": 240,
+"pauses": [],
+"pitch": 107,
+"peak_db": -1.2999999523162842,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-calm",
+"fail": [
+"words"
+]
+}
+},
+"s0015": {
+"s0015.1": {
+"heard": "Let your eyes close, or rest them softly on one spot.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.76,
+"speech_sec": 3.42,
+"wpm": 193,
+"wpm_no_pauses": 193,
+"pauses": [],
+"pitch": 108,
+"peak_db": -0.8999999761581421,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-calm",
+"fail": []
+}
+},
+"s0016": {
+"s0016.1": {
+"heard": "When you are ready, let your eyelids fall.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.64,
+"speech_sec": 2.3,
+"wpm": 209,
+"wpm_no_pauses": 209,
+"pauses": [],
+"pitch": 101,
+"peak_db": -2.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-calm",
+"fail": []
+}
+},
+"s0017": {
+"s0017.1": {
+"heard": "Close your eyes,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.29,
+"speech_sec": 0.92,
+"wpm": 196,
+"wpm_no_pauses": 196,
+"pauses": [],
+"pitch": 110,
+"peak_db": -1.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-calm",
+"fail": []
+}
+},
+"s0018": {
+"s0018.1": {
+"heard": "or let them rest on the floor.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.95,
+"speech_sec": 1.64,
+"wpm": 256,
+"wpm_no_pauses": 256,
+"pauses": [],
+"pitch": 103,
+"peak_db": -2.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0019": {
+"s0019.1": {
+"heard": "Begin to come back.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.53,
+"speech_sec": 1.18,
+"wpm": 203,
+"wpm_no_pauses": 203,
+"pauses": [],
+"pitch": 108,
+"peak_db": -1.899999976158142,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-calm",
+"fail": []
+}
+},
+"s0020": {
+"s0020.1": {
+"heard": "Feel the air on your skin.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.75,
+"speech_sec": 1.4,
+"wpm": 257,
+"wpm_no_pauses": 257,
+"pauses": [],
+"pitch": 108,
+"peak_db": -4.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0021": {
+"s0021.1": {
+"heard": "Let your breath grow fuller now.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.97,
+"speech_sec": 1.64,
+"wpm": 220,
+"wpm_no_pauses": 220,
+"pauses": [],
+"pitch": 108,
+"peak_db": -1.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-calm",
+"fail": []
+}
+},
+"s0022": {
+"s0022.1": {
+"heard": "Feel where you are resting.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.65,
+"speech_sec": 1.32,
+"wpm": 227,
+"wpm_no_pauses": 227,
+"pauses": [],
+"pitch": 111,
+"peak_db": -2.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-calm",
+"fail": []
+}
+},
+"s0023": {
+"s0023.1": {
+"heard": "Slowly, let the room come back to you.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.76,
+"speech_sec": 2.42,
+"wpm": 198,
+"wpm_no_pauses": 198,
+"pauses": [],
+"pitch": 106,
+"peak_db": -1.899999976158142,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-calm",
+"fail": []
+}
+},
+"s0024": {
+"s0024.1": {
+"heard": "Move your fingers and your toes.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.43,
+"speech_sec": 2.1,
+"wpm": 171,
+"wpm_no_pauses": 171,
+"pauses": [],
+"pitch": 104,
+"peak_db": -1.2000000476837158,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-calm",
+"fail": []
+}
+},
+"s0025": {
+"s0025.1": {
+"heard": "Take your time.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.29,
+"speech_sec": 0.92,
+"wpm": 196,
+"wpm_no_pauses": 196,
+"pauses": [],
+"pitch": 109,
+"peak_db": -2.5999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-calm",
+"fail": []
+}
+},
+"s0026": {
+"s0026.1": {
+"heard": "Roll your shoulders once. Gently.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.52,
+"speech_sec": 2.18,
+"wpm": 138,
+"wpm_no_pauses": 138,
+"pauses": [],
+"pitch": 110,
+"peak_db": -1.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-calm",
+"fail": []
+}
+},
+"s0027": {
+"s0027.1": {
+"heard": "Stretch a little anyway that feels good.",
+"match": 0.8,
+"misses": 3,
+"sec": 2.88,
+"speech_sec": 2.54,
+"wpm": 189,
+"wpm_no_pauses": 189,
+"pauses": [],
+"pitch": 109,
+"peak_db": -2.299999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-calm",
+"fail": [
+"words"
+]
+}
+},
+"s0028": {
+"s0028.1": {
+"heard": "Open your eyes when you want to.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.12,
+"speech_sec": 1.8,
+"wpm": 233,
+"wpm_no_pauses": 233,
+"pauses": [],
+"pitch": 106,
+"peak_db": -1.2999999523162842,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-calm",
+"fail": []
+}
+},
+"s0029": {
+"s0029.1": {
+"heard": "Take this quiet with you.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.73,
+"speech_sec": 1.36,
+"wpm": 221,
+"wpm_no_pauses": 221,
+"pauses": [],
+"pitch": 102,
+"peak_db": -2.299999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-calm",
+"fail": []
+}
+},
+"s0030": {
+"s0030.1": {
+"heard": "Well done.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.17,
+"speech_sec": 0.62,
+"wpm": 194,
+"wpm_no_pauses": 194,
+"pauses": [],
+"pitch": 102,
+"peak_db": -2.299999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "004-r1-calm",
+"fail": []
+}
+}
+}
