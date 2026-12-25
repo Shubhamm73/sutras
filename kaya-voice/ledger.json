@@ -1,7 +1,7 @@
 {
- "spent_usd": 0.91501,
- "calls": 140,
- "audio_tokens": 100989,
+ "spent_usd": 0.92053,
+ "calls": 141,
+ "audio_tokens": 101599,
  "done": {
   "s2-Sulafat-A-med1.1": 0.00033,
   "s2-Sulafat-A-med1.2": 0.00044,
@@ -76,7 +76,8 @@
   "059-r2-count": 0.00215,
   "060-r2-name": 0.00879,
   "061-r3-calm": 0.00809,
-  "062-r3-move": 0.00333
+  "062-r3-move": 0.00333,
+  "063-r3-name": 0.00553
  },
  "lost": {
   "usd": 0.04855,
@@ -4594,7 +4595,7 @@
    "best": "e-incline-db-press.1"
   },
   "e-neutral-grip-lat-pulldown": {
-   "takes": 2,
+   "takes": 3,
    "ok": false
   },
   "e-machine-chest-press": {
@@ -4768,7 +4769,7 @@
    "best": "e-hammer-curl.1"
   },
   "e-reverse-grip-ez-curl": {
-   "takes": 2,
+   "takes": 3,
    "ok": false
   },
   "e-neck-lateral-flexion": {
@@ -4957,7 +4958,7 @@
    "best": "e-kb-hammer-curl.1"
   },
   "e-rope-pushdown": {
-   "takes": 2,
+   "takes": 3,
    "ok": false
   },
   "e-smith-seated-calf-raise": {
@@ -4986,7 +4987,7 @@
    "best": "e-kb-single-arm-incline-press.1"
   },
   "e-single-arm-cable-pulldown": {
-   "takes": 2,
+   "takes": 3,
    "ok": false
   },
   "e-single-arm-cable-row": {
@@ -5005,7 +5006,7 @@
    "best": "e-kb-single-arm-floor-press.1"
   },
   "e-cable-straight-arm-pulldown": {
-   "takes": 2,
+   "takes": 3,
    "ok": false
   },
   "e-lean-away-cable-raise": {
@@ -5064,7 +5065,7 @@
    "best": "e-heel-walk.1"
   },
   "e-pallof-press": {
-   "takes": 2,
+   "takes": 3,
    "ok": false
   },
   "e-band-neck-flexion": {
@@ -5088,7 +5089,7 @@
    "best": "e-seated-db-press.1"
   },
   "e-lat-pulldown": {
-   "takes": 2,
+   "takes": 3,
    "ok": false
   },
   "e-rear-delt-cable-fly": {
@@ -5178,9 +5179,9 @@
   }
  },
  "day_calls": {
-  "2026-12-25": 62
+  "2026-12-25": 63
  },
- "seq": 62,
+ "seq": 63,
  "probe": {
   "pitch": 172.5,
   "wpm": 188.0,

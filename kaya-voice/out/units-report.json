@@ -18469,6 +18469,24 @@
 "fail": [
 "words"
 ]
+},
+"e-neutral-grip-lat-pulldown.3": {
+"heard": "neutral grip, lat pull down,",
+"match": 0.667,
+"misses": 3,
+"sec": 3.86,
+"speech_sec": 3.14,
+"wpm": 76,
+"wpm_no_pauses": 76,
+"pauses": [],
+"pitch": 183,
+"peak_db": -6.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "063-r3-name",
+"fail": [
+"words"
+]
 }
 },
 "e-machine-chest-press": {
@@ -19128,6 +19146,26 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "060-r2-name",
+"fail": [
+"words"
+]
+},
+"e-reverse-grip-ez-curl.3": {
+"heard": "reverse grip, easy bar curl,",
+"match": 0.727,
+"misses": 3,
+"sec": 4.5,
+"speech_sec": 4.04,
+"wpm": 89,
+"wpm_no_pauses": 112,
+"pauses": [
+0.82
+],
+"pitch": 178,
+"peak_db": -4.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "063-r3-name",
 "fail": [
 "words"
 ]
@@ -19843,6 +19881,24 @@
 "fail": [
 "words"
 ]
+},
+"e-rope-pushdown.3": {
+"heard": "rope push down,",
+"match": 0.4,
+"misses": 3,
+"sec": 2.63,
+"speech_sec": 2.42,
+"wpm": 50,
+"wpm_no_pauses": 50,
+"pauses": [],
+"pitch": 169,
+"peak_db": -5.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "063-r3-name",
+"fail": [
+"words"
+]
 }
 },
 "e-smith-seated-calf-raise": {
@@ -19980,6 +20036,24 @@
 "fail": [
 "words"
 ]
+},
+"e-single-arm-cable-pulldown.3": {
+"heard": "single arm cable pull down,",
+"match": 0.667,
+"misses": 3,
+"sec": 4.05,
+"speech_sec": 3.86,
+"wpm": 62,
+"wpm_no_pauses": 62,
+"pauses": [],
+"pitch": 180,
+"peak_db": -8.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "063-r3-name",
+"fail": [
+"words"
+]
 }
 },
 "e-single-arm-cable-row": {
@@ -20073,6 +20147,27 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "060-r2-name",
+"fail": [
+"words"
+]
+},
+"e-cable-straight-arm-pulldown.3": {
+"heard": "cable straight arm pull down,",
+"match": 0.667,
+"misses": 3,
+"sec": 4.59,
+"speech_sec": 4.18,
+"wpm": 57,
+"wpm_no_pauses": 68,
+"pauses": [
+0.3,
+0.34
+],
+"pitch": 171,
+"peak_db": -3.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "063-r3-name",
 "fail": [
 "words"
 ]
@@ -20334,6 +20429,26 @@
 "fail": [
 "words"
 ]
+},
+"e-pallof-press.3": {
+"heard": "pal off press,",
+"match": 0.4,
+"misses": 3,
+"sec": 2.62,
+"speech_sec": 1.76,
+"wpm": 68,
+"wpm_no_pauses": 91,
+"pauses": [
+0.44
+],
+"pitch": 174,
+"peak_db": -4.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "063-r3-name",
+"fail": [
+"words"
+]
 }
 },
 "e-band-neck-flexion": {
@@ -20443,6 +20558,26 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "060-r2-name",
+"fail": [
+"words"
+]
+},
+"e-lat-pulldown.3": {
+"heard": "lat pull down",
+"match": 0.4,
+"misses": 3,
+"sec": 2.12,
+"speech_sec": 1.84,
+"wpm": 65,
+"wpm_no_pauses": 79,
+"pauses": [
+0.32
+],
+"pitch": 171,
+"peak_db": -5.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "063-r3-name",
 "fail": [
 "words"
 ]
