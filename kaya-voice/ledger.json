@@ -1,7 +1,7 @@
 {
- "spent_usd": 0.27318,
- "calls": 91,
- "audio_tokens": 30154,
+ "spent_usd": 0.28916,
+ "calls": 92,
+ "audio_tokens": 31918,
  "done": {
   "s2-Sulafat-A-med1.1": 0.00033,
   "s2-Sulafat-A-med1.2": 0.00044,
@@ -27,7 +27,8 @@
   "010-r1-calm": 0.01622,
   "011-r1-calm": 0.01555,
   "012-r1-calm": 0.01553,
-  "013-r1-calm": 0.01986
+  "013-r1-calm": 0.01986,
+  "014-r1-calm": 0.01598
  },
  "lost": {
   "usd": 0.04855,
@@ -1226,12 +1227,119 @@
    "takes": 1,
    "ok": true,
    "best": "s0200.1"
+  },
+  "s0201": {
+   "takes": 1,
+   "ok": false
+  },
+  "s0202": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0202.1"
+  },
+  "s0203": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0203.1"
+  },
+  "s0204": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0204.1"
+  },
+  "s0205": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0205.1"
+  },
+  "s0206": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0206.1"
+  },
+  "s0207": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0207.1"
+  },
+  "s0208": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0208.1"
+  },
+  "s0209": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0209.1"
+  },
+  "s0210": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0210.1"
+  },
+  "s0211": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0211.1"
+  },
+  "s0212": {
+   "takes": 1,
+   "ok": false
+  },
+  "s0213": {
+   "takes": 1,
+   "ok": false
+  },
+  "s0214": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0214.1"
+  },
+  "s0215": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0215.1"
+  },
+  "s0216": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0216.1"
+  },
+  "s0217": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0217.1"
+  },
+  "s0218": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0218.1"
+  },
+  "s0219": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0219.1"
+  },
+  "s0220": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0220.1"
+  },
+  "s0221": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0221.1"
+  },
+  "s0222": {
+   "takes": 1,
+   "ok": true,
+   "best": "s0222.1"
   }
  },
  "day_calls": {
-  "2026-12-25": 13
+  "2026-12-25": 14
  },
- "seq": 13,
+ "seq": 14,
  "probe": {
   "pitch": 172.5,
   "wpm": 188.0,

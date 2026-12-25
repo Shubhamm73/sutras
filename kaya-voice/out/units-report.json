@@ -5022,5 +5022,438 @@
 "chunk": "013-r1-calm",
 "fail": []
 }
+},
+"s0201": {
+"s0201.1": {
+"heard": "What did they give you?",
+"match": 1.0,
+"misses": 0,
+"sec": 1.58,
+"speech_sec": 1.16,
+"wpm": 259,
+"wpm_no_pauses": 259,
+"pauses": [],
+"pitch": 198,
+"peak_db": -2.5999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "014-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0202": {
+"s0202.1": {
+"heard": "Let it land.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.58,
+"speech_sec": 2.76,
+"wpm": 65,
+"wpm_no_pauses": 118,
+"pauses": [
+0.36,
+0.88
+],
+"pitch": 189,
+"peak_db": -5.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "014-r1-calm",
+"fail": []
+}
+},
+"s0203": {
+"s0203.1": {
+"heard": "And now, your own body.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.61,
+"speech_sec": 3.18,
+"wpm": 94,
+"wpm_no_pauses": 108,
+"pauses": [
+0.4
+],
+"pitch": 189,
+"peak_db": -5.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "014-r1-calm",
+"fail": []
+}
+},
+"s0204": {
+"s0204.1": {
+"heard": "It has carried you every day.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.36,
+"speech_sec": 2.54,
+"wpm": 142,
+"wpm_no_pauses": 171,
+"pauses": [
+0.44
+],
+"pitch": 197,
+"peak_db": -4.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "014-r1-calm",
+"fail": []
+}
+},
+"s0205": {
+"s0205.1": {
+"heard": "Thank your legs,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.66,
+"speech_sec": 1.44,
+"wpm": 125,
+"wpm_no_pauses": 125,
+"pauses": [],
+"pitch": 169,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "014-r1-calm",
+"fail": []
+}
+},
+"s0206": {
+"s0206.1": {
+"heard": "your back,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.48,
+"speech_sec": 2.02,
+"wpm": 59,
+"wpm_no_pauses": 102,
+"pauses": [
+0.42,
+0.42
+],
+"pitch": 157,
+"peak_db": -5.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "014-r1-calm",
+"fail": []
+}
+},
+"s0207": {
+"s0207.1": {
+"heard": "your heart.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.24,
+"speech_sec": 0.76,
+"wpm": 158,
+"wpm_no_pauses": 158,
+"pauses": [],
+"pitch": 192,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "014-r1-calm",
+"fail": []
+}
+},
+"s0208": {
+"s0208.1": {
+"heard": "If something is hard right now, it can be here too.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.99,
+"speech_sec": 4.64,
+"wpm": 142,
+"wpm_no_pauses": 191,
+"pauses": [
+0.4,
+0.78
+],
+"pitch": 197,
+"peak_db": -3.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "014-r1-calm",
+"fail": []
+}
+},
+"s0209": {
+"s0209.1": {
+"heard": "And one small thing still to come.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.28,
+"speech_sec": 3.78,
+"wpm": 111,
+"wpm_no_pauses": 159,
+"pauses": [
+0.76,
+0.38
+],
+"pitch": 185,
+"peak_db": -4.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "014-r1-calm",
+"fail": []
+}
+},
+"s0210": {
+"s0210.1": {
+"heard": "Hold all three together.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.72,
+"speech_sec": 1.94,
+"wpm": 124,
+"wpm_no_pauses": 124,
+"pauses": [],
+"pitch": 190,
+"peak_db": -3.299999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "014-r1-calm",
+"fail": []
+}
+},
+"s0211": {
+"s0211.1": {
+"heard": "Notice how your chest feels.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.71,
+"speech_sec": 3.04,
+"wpm": 99,
+"wpm_no_pauses": 135,
+"pauses": [
+0.82
+],
+"pitch": 209,
+"peak_db": -4.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "014-r1-calm",
+"fail": []
+}
+},
+"s0212": {
+"s0212.1": {
+"heard": "This is always here.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.1,
+"speech_sec": 1.44,
+"wpm": 167,
+"wpm_no_pauses": 167,
+"pauses": [],
+"pitch": 183,
+"peak_db": -3.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "014-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0213": {
+"s0213.1": {
+"heard": "You only have to look.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.23,
+"speech_sec": 1.12,
+"wpm": 268,
+"wpm_no_pauses": 268,
+"pauses": [],
+"pitch": 188,
+"peak_db": -5.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "014-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"s0214": {
+"s0214.1": {
+"heard": "Breathe in.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.92,
+"speech_sec": 3.54,
+"wpm": 34,
+"wpm_no_pauses": 49,
+"pauses": [
+0.68,
+0.4
+],
+"pitch": 198,
+"peak_db": -6.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "014-r1-calm",
+"fail": []
+}
+},
+"s0215": {
+"s0215.1": {
+"heard": "And breathe out.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.74,
+"speech_sec": 2.88,
+"wpm": 63,
+"wpm_no_pauses": 72,
+"pauses": [
+0.38
+],
+"pitch": 204,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "014-r1-calm",
+"fail": []
+}
+},
+"s0216": {
+"s0216.1": {
+"heard": "Picture a small flame in your chest.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.41,
+"speech_sec": 3.1,
+"wpm": 135,
+"wpm_no_pauses": 135,
+"pauses": [],
+"pitch": 185,
+"peak_db": -5.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "014-r1-calm",
+"fail": []
+}
+},
+"s0217": {
+"s0217.1": {
+"heard": "Steady.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.95,
+"speech_sec": 0.52,
+"wpm": 115,
+"wpm_no_pauses": 115,
+"pauses": [],
+"pitch": 198,
+"peak_db": -1.899999976158142,
+"clicks": 0,
+"cut_off": false,
+"chunk": "014-r1-calm",
+"fail": []
+}
+},
+"s0218": {
+"s0218.1": {
+"heard": "Golden.",
+"match": 1.0,
+"misses": 0,
+"sec": 0.9,
+"speech_sec": 0.68,
+"wpm": 88,
+"wpm_no_pauses": 88,
+"pauses": [],
+"pitch": 180,
+"peak_db": -2.700000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "014-r1-calm",
+"fail": []
+}
+},
+"s0219": {
+"s0219.1": {
+"heard": "As you breathe in, it glows a little brighter.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.9,
+"speech_sec": 4.6,
+"wpm": 117,
+"wpm_no_pauses": 201,
+"pauses": [
+0.56,
+0.66,
+0.7
+],
+"pitch": 194,
+"peak_db": -3.5999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "014-r1-calm",
+"fail": []
+}
+},
+"s0220": {
+"s0220.1": {
+"heard": "As you breathe out, its warmth spreads",
+"match": 1.0,
+"misses": 0,
+"sec": 4.46,
+"speech_sec": 3.44,
+"wpm": 122,
+"wpm_no_pauses": 146,
+"pauses": [
+0.56
+],
+"pitch": 188,
+"peak_db": -4.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "014-r1-calm",
+"fail": []
+}
+},
+"s0221": {
+"s0221.1": {
+"heard": "into your belly,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.93,
+"speech_sec": 1.04,
+"wpm": 173,
+"wpm_no_pauses": 173,
+"pauses": [],
+"pitch": 188,
+"peak_db": -3.700000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "014-r1-calm",
+"fail": []
+}
+},
+"s0222": {
+"s0222.1": {
+"heard": "along your arms.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.81,
+"speech_sec": 2.18,
+"wpm": 83,
+"wpm_no_pauses": 106,
+"pauses": [
+0.48
+],
+"pitch": 168,
+"peak_db": -6.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "014-r1-calm",
+"fail": []
+}
 }
 }
