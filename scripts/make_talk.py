@@ -23,7 +23,7 @@ TONES = {
     'play': 'light and playful, with a grin',
     'story': 'a storyteller, drawing you in',
 }
-EAR = os.environ.get('SUTRAS_EAR', 'gemini-3.8-flash')   # listens back, on the same free key
+EARS = ('gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-2.5-flash')   # they listen back, on the same free key; the next one when one is busy
 
 
 def talk(ds):
@@ -73,15 +73,22 @@ def listen_back(mp3, key):
          'words, write a line ===== and then, briefly: (1) for each separate story, its start time and the mood and pace you hear; (2) any word said wrongly, '
          'swallowed, doubled or cut, with its time and what you heard; (3) any moment where it sounds like a different person, a different accent, a glitch, a click or noise, with its time.')
     body = {'contents': [{'role': 'user', 'parts': [{'inlineData': {'mimeType': 'audio/mp3', 'data': base64.b64encode(open(mp3, 'rb').read()).decode()}}, {'text': q}]}]}
-    for n in range(3):
+    no = []
+    for n in range(7):
+        ear = EARS[n % len(EARS)]
         try:
-            j, _ = ask(B.ENDPOINT.format(EAR), body, key, 600)
-            return ''.join(p.get('text', '') for p in j['candidates'][0]['content']['parts'])
+            j, _ = ask(B.ENDPOINT.format(ear), body, key, 300)
+            t = ''.join(p.get('text', '') for p in j['candidates'][0]['content']['parts'])
+            if '[0:0' in t:
+                return t + f'\n(heard by {ear})'
+            no.append(f'{ear}: no times')
         except urllib.error.HTTPError as e:
-            m = why(e)
-            if e.code not in (500, 503) or n == 2:
-                return f'(not heard: {e.code} {m})'
-            time.sleep(20)
+            no.append(f'{ear}: {e.code} {why(e)[:120]}')
+        except Exception as e:
+            no.append(f'{ear}: {str(e)[:120]}')
+        time.sleep(15)
+    print('not heard:', no)
+    return ''
 
 
 def flac(pcm, sr, out):
@@ -124,7 +131,7 @@ def read(askf):
             mp3 = os.path.join(out, f'{name}.mp3')
             subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f, '-b:a', '64k', mp3], check=True)
             r['sec'] = round(len(unflac(f)) / 48000, 1)
-            if A.get('listen', True):
+            if A.get('listen', True):   # what was heard before is asked for again by naming the reading once more
                 r['heard'] = listen_back(mp3, key)
         else:
             bad = 1
@@ -143,8 +150,27 @@ def read(askf):
 SAME = {'ये': 'यह', 'वो': 'वह', 'नहि': 'नहीं'}
 
 
+ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
+TENS = '- - twenty thirty forty fifty sixty seventy eighty ninety'.split()
+
+
+def number(n):
+    """a figure the ear wrote, as it is spoken; a year before 2000 goes in two halves"""
+    if n < 20:
+        return ONES[n]
+    if n < 100:
+        return TENS[n // 10] + (' ' + ONES[n % 10] if n % 10 else '')
+    if 1100 < n < 2000 and n % 100:
+        return number(n // 100) + ' ' + number(n % 100)
+    for k, w in ((10 ** 7, 'crore'), (10 ** 5, 'lakh'), (1000, 'thousand'), (100, 'hundred')):
+        if n >= k:
+            return number(n // k) + ' ' + w + (' ' + number(n % k) if n % k else '')
+
+
 def words(t):
     """the words of a text in a form two spellings share: no nukta or marks, small letters, a number word by word"""
+    t = re.sub(r'(?<=\d),(?=\d)', '', t)
+    t = re.sub(r'(\d+)(?:st|nd|rd|th|%)?', lambda m: f' {number(int(m.group(1)))} ' if m.start() == 0 or t[m.start() - 1] not in 'hH-' else m.group(0), t)
     t = re.sub(r'<[^>]+>', ' ', t).lower().replace('’', "'").replace('\u093c', '').replace('ँ', 'ं').replace('-', ' ')
     t = re.sub('[\u0958-\u095f]', lambda m: 'कखगजडढफय'[ord(m.group(0)) - 0x958], t)
     return [SAME.get(w, w) for w in re.findall(r"[a-z0-9']+|[\u0900-\u0963\u0970-\u097f]+", t)]
@@ -196,8 +222,9 @@ def align(pcm, sr, U, h):
         i += sum(len(words(x)) for x in say)
         p = (0, a) if n == 0 else snap(when(k0))
         q = snap(when(kt)) if turn else p
-        if out:
-            out[-1][3] = p[0]
+        if out:   # something said between two stories that nobody wrote (a stage direction read aloud) belongs to neither
+            extra = [c for k, a0, b0, c, e in M.get_opcodes() if k in ('insert', 'replace') and a0 == k0 and e - c > b0 - a0 + 1]
+            out[-1][3] = snap(H[extra[0]][1])[0] if extra else p[0]
         out.append([key, p[1], q[1] if turn else None, z, q[0] if turn else None])
     return out
 
@@ -263,8 +290,32 @@ def join(ds, raw, outdir=None):
     return 0
 
 
+def proof(ds):
+    """the finished recording heard once more, as a listener gets it: talk/out/proof-N.json, about eight minutes each"""
+    key, J, mp3 = os.environ.get('GEMINI_API_KEY', '').strip(), json.load(open(os.path.join(B.OUT, f'brief-{ds}.json'), encoding='utf-8')), os.path.join(B.OUT, f'brief-{ds}.mp3')
+    d, cut, at = talk(ds), [[]], 0
+    for p in J['parts']:
+        if cut[-1] and p['t1'] - cut[-1][0]['t0'] > 480:
+            cut.append([])
+        cut[-1].append(p)
+    for n, C in enumerate(cut):
+        f, a, z = os.path.join('talk', 'out', f'proof-{n}.mp3'), max(0, C[0]['t0'] - .3), C[-1]['t1'] + .3
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', str(a), '-i', mp3, '-t', str(z - a), '-c', 'copy', f], check=True)
+        h, U = listen_back(f, key), units(d, [p.get('to') or p['ch'] for p in C])
+        os.remove(f)
+        r = {'from': a, 'keys': [u[0] for u in U], 'heard': h}
+        if h:
+            _, _, M, D = compare(U, h)
+            r.update(same=round(M.ratio(), 4), differs=D)
+        json.dump(r, open(os.path.join('talk', 'out', f'proof-{n}.txt'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        print(n, r.get('same'), r.get('differs'))
+    return 0
+
+
 if __name__ == '__main__':
     if sys.argv[1] == 'read':
         sys.exit(read(sys.argv[2]))
+    if sys.argv[1] == 'proof':
+        sys.exit(proof(sys.argv[2]))
     if sys.argv[1] == 'join':
         sys.exit(join(*sys.argv[2:5]))

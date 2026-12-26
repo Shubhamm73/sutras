@@ -14,7 +14,7 @@ concurrency:
 jobs:
   talk:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - name: The free key is there, and is not the paid one
@@ -57,6 +57,12 @@ jobs:
           python3 scripts/make_talk.py join "$D" /tmp/raw
           npm i --no-save --no-audit --no-fund playwright-core esbuild@0.24 >/dev/null && node tools/build.mjs --check && node tools/publish.mjs
           node talk/ear.mjs "$D" 2>&1 | tee talk/out/ear.txt; exit ${PIPESTATUS[0]}
+      - name: The finished recording is heard once more
+        if: always() && steps.join.outcome != 'skipped' && hashFiles('talk/out/ear.txt') != ''
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_FREE }}
+        run: python3 scripts/make_talk.py proof "$(python3 -c "import json;print(json.load(open('talk/ask.json'))['date'])")"
       - name: Put what was heard on the work branch
         if: always()
         run: |

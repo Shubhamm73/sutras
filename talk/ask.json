@@ -1,26 +1,7 @@
 {
  "date": "2026-12-26",
- "why": "the other seventeen stories of the day, hello and bye: four readings",
+ "why": "the fourth reading is listened to; nothing new is read; then one recording out of the five",
  "readings": {
-  "r1": [
-   "hello",
-   "trump-gcc-review-india-silent",
-   "naluvedapathy-trees-tsunami",
-   "nz-adelaide-fisher-law-student",
-   "health-insurance-room-rent-xray"
-  ],
-  "r2": [
-   "khayyam-moving-finger",
-   "meta-muse-glimmer-64gb-demo",
-   "alexis-st-martin-silk-string",
-   "brihadaranyaka-da-da-da"
-  ],
-  "r3": [
-   "care-killed-the-cat",
-   "men-shock-button-alone",
-   "premchand-idgah-chimta",
-   "friendly-floatees-pacific-gyre"
-  ],
   "r4": [
    "john-clare-i-am",
    "jaipur-pink-before-1876",
@@ -31,7 +12,8 @@
   ]
  },
  "keep": [
-  51920045845
+  51920045845,
+  51920594123
  ],
- "wait": 60
+ "join": true
 }
