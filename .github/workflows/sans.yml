@@ -1,0 +1,20 @@
+name: Sanskrit test (work branch)
+on:
+  push:
+    branches: ['claude/project-thread-9kchqk']
+    paths: ['talk/sans.py']
+permissions:
+  contents: write
+jobs:
+  sans:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: "(command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)) >/dev/null; python3 -c 'import numpy' || python3 -m pip install -q --break-system-packages numpy"
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_FREE }}
+        run: python3 talk/sans.py
+      - run: |
+          git config user.name "daily-reels-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f talk/out/sans.mp3 && git commit -q -m "Sanskrit, five ways [part: none]" && git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"
