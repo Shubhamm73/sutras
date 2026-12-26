@@ -7,7 +7,7 @@ Nothing goes live that misses this: every tap, swipe, screen and transition, inc
 ## 26 Dec 2026: the thread off its picture (his ask, 3:45 PM IST, with a screenshot: "make sure this should never happen again")
 - [x] He saw it only while the briefing moved the page. The briefing rested on a post with its picture already up to a quarter open: the thing had moved, the outline round it had not, and the thread's start was already pulled away. So it was on 16 of that day's 20 posts on a phone. By hand the same moment was over in a blink.
 - [x] The outline now lets go before the picture moves, and a plain thread runs down the margin and along the foot in its place, whole, until the picture is open. The briefing rests only where a picture is shut or open.
-- [x] Seen on the way: outlines that ran back along the ground (a village, a truck, a factory, 20 in all), a loop on the laptop that cut across a standing person's legs and through the people in a count, a window whose corner was cut, and a thread left behind when a laptop's window was made lower.
+- [x] Seen on the way: outlines that ran back along the ground (a village, a truck, a factory, 20 in all), a loop on the laptop that cut across a standing person's legs and through the people in a count, a window whose corner was cut, a thread left behind when a laptop’s window was made lower, and the gap a post left in the thread when it was taken away with Not for me.
 - [x] Never again: every edition, before it goes live, has its thread looked at in every picture, by hand and with the briefing moving the page, at phone, tablet and laptop size. An outline that doesn't fit gets the plain thread. All 258 things the app can draw passed.
 - [ ] On his S23, MacBook and tablet, with the briefing on.
 

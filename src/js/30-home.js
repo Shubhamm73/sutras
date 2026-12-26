@@ -35,11 +35,11 @@ const LEAD=.16;let gapV=0;const gapOf=a=>{if(a._gv!==gapV){a._gv=gapV;a._g=parse
 const spanOf=(a,sv,w,m)=>{const sh=stOf(a).offsetHeight,y1=w?sv*.28:sh+22;return[Math.max(y1+40,Math.min(w?sv*.57:sh+gapOf(a)+50,m-a.getBoundingClientRect().top-5)),y1]};
 const goalOf=(a,sv,w)=>{const y=mkOf(a).getBoundingClientRect().top,[y0,y1]=spanOf(a,sv,w,y);return clamp1((y0-y)/(y0-y1))*(1+LEAD)-LEAD};
 /* a scene is taken away when its post is far off, and made again on the way back: the new one opens as far as the old one was, at once */
-const bxOf=a=>{const b=$('.box',a);b._in=()=>{const v=a._v;if(v!=null){a._v=a._p1=undefined;turned(a,v)}};return b};
-const turned=(a,q)=>{if(a._v===q)return;a._v=q;const p=Math.max(0,q),b=a._bx||(a._bx=bxOf(a)),T=a._th;
+const bxOf=a=>{const b=$('.box',a);b._in=()=>{const v=a._v;if(v!=null){a._v=undefined;turned(a,v)}};return b};
+const turned=(a,q)=>{if(a._v===q)return;const p=Math.max(0,q),same=a._v!=null&&a._p1===p,b=a._bx||(a._bx=bxOf(a)),T=a._th;
  /* the outline while the picture is shut; the plain thread while it turns; beside the words alone once it is open. Beside an open page the straight thread is in the gutter all along, under a cover */
  if(T){/* a scene that stands in for a photo is not what the thread was laid round: the plain thread then */const k=b._alt?0:clamp1(-q/LEAD),o=T.o?k:0;if(T.o)T.o.style.opacity=k.toFixed(3);if(T.c)T.c.style.opacity=k.toFixed(3);if(T.v)T.v.style.opacity=Math.min(1-o,1-clamp1((p-.74)/.26)).toFixed(3)}
- if(a._p1===p)return;a._p1=p;/* a scene that has just come in reads --p; after that its movements are set by hand, which costs a third of styling it again */
+ a._v=q;if(same)return;a._p1=p;/* a scene that has just come in reads --p; after that its movements are set by hand, which costs a third of styling it again */
  const st=b.firstElementChild;if(st&&st===a._an0)for(const n of a._an)n.currentTime=(p-a._p0)*1000;else{b.style.setProperty('--p',p.toFixed(4));if(st){a._an0=st;a._p0=+p.toFixed(4);a._an=st.getAnimations({subtree:true}).filter(n=>n.animationName)}}};
 const turnRun=set=>{let q=0,last=0;const f=t=>{q=0;const dt=Math.min(40,last?t-last:8),sv=THR.svh(),w=WIDE(),J=[];last=t;let more=false;
   for(const a of set){if(!mkOf(a)||!stOf(a))continue;const g=goalOf(a,sv,w),r=stOf(a).getBoundingClientRect(),seen=r.bottom>0&&r.top<innerHeight,v=a._v;let p=g;
