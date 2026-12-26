@@ -430,6 +430,13 @@ def try_one(why, change, posts=len(pick), waits=False):
 P0 = lambda d, i=4: d['posts'][i]
 ph = {'u': 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/X.jpg/960px-X.jpg', 'w': 960, 'h': 640, 'by': 'A. Person', 'lic': 'GODL-India', 'pg': 'https://commons.wikimedia.org/wiki/File:X.jpg', 'alt': 'a ground in the evening, seen from the road'}
 n = len(pick)
+fresh_home()
+# a correction of a published day changes the post it corrects and nothing else: not the order, not what the day was made with, not an older recording's words
+_o = {'date': ds, 'made': {'rules': '3.4', 'bar': 'passed', 'checks': ['x']}, 'mkt': {'rows': []}}
+_d = {'fmt': 3, 'date': ds, 'updated': '2026-12-26T06:40:00+05:30', 'posts': [{**copy.deepcopy(p), 'say': ['old words']} for p in reversed(pick)]}
+with contextlib.redirect_stdout(io.StringIO()):
+    _n = I.clean3(copy.deepcopy(_d), False, _o)
+ok([p['key'] for p in _n['posts']] == [p['key'] for p in _d['posts']] and all(p.get('say') for p in _n['posts']) and _n['made']['rules'] == '3.4' and 'untold' not in _n['made'], 'a correction moves the posts, or takes the older recording apart')
 try_one('a whole day', lambda d: None)
 try_one('a photo that may not be used', lambda d: P0(d).update(ph=ph))
 try_one('a scene the app has not got', lambda d: P0(d)['scene'].update(a='unicorn'))
