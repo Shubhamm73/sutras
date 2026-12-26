@@ -1,20 +1,10 @@
 {
  "date": "2026-12-26",
- "why": "the fourth reading is listened to; nothing new is read; then one recording out of the five",
- "readings": {
-  "r4": [
-   "john-clare-i-am",
-   "jaipur-pink-before-1876",
-   "rbi-upi-auto-100-penalty",
-   "kumble-broken-jaw-joke",
-   "banana-candy-jargonelle-pear",
-   "bye"
-  ]
- },
+ "why": "nothing is read or asked of Google: the five kept readings become one recording, tried in the app",
+ "readings": {},
  "keep": [
   51920045845,
   51920594123
  ],
- "join": true,
- "try": 3
+ "join": true
 }

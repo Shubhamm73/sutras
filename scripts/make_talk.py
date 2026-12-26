@@ -53,7 +53,7 @@ def why(e):
 
 def read_one(U, key):
     """one reading: every story is a part of its own with its own tone, in the one voice"""
-    parts = [{'text': ' <short pause> '.join(B.plain(x) for x in say) + (' <long pause>' if i < len(U) - 1 else ''),
+    parts = [{'text': ' <short pause> '.join(B.plain(x) for x in say) + ('\n' if i < len(U) - 1 else ''),
               'speech_metadata': {'style': TONES[tone]}} for i, (_, tone, say, _) in enumerate(U)]
     body = {'contents': [{'role': 'user', 'parts': parts}],
             'generationConfig': {'responseModalities': ['AUDIO'], 'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': B.VOICE}}}}}
@@ -282,19 +282,32 @@ def join(ds, raw, outdir=None):
     import glob, numpy as np
     d, sr, got, outdir = talk(ds), 24000, {}, outdir or B.OUT
     tone, day = {p['key']: p['tone'] for p in d['posts']}, json.load(open(os.path.join(B.DATA, f'day-{ds}.json'), encoding='utf-8'))
+    f = os.path.join('talk', 'cuts.json')
+    cuts, drops = json.load(open(f)) if os.path.exists(f) else ({}, {})
     say = {k: ' '.join(x) for k, _, x, _ in units(d, ['hello', *tone, 'bye'])}
     for f in sorted(glob.glob(os.path.join('talk', 'out', '*.json'))):
         r, name = json.load(open(f, encoding='utf-8')), os.path.basename(f)[:-5]
         src = os.path.join(raw, f'raw-{name}.flac')
         if not r.get('heard') or not os.path.exists(src):
             continue
-        pcm = unflac(src)
+        pcm = bytearray(unflac(src))
+        for a, z in cuts.get(name, []):   # a stage direction the voice read aloud, found by ear: silence instead
+            pcm[int(a * sr) * 2:int(z * sr) * 2] = bytes((int(z * sr) - int(a * sr)) * 2)
+        pcm = bytes(pcm)
         for key, a, t, z, te in align(pcm, sr, units(d, r['keys']), r['heard']):
             if key in (r.get('not') or []):
                 continue
-            x = np.frombuffer(pcm[2 * int(max(0, a - .05) * sr):2 * int((z + .09) * sr)], '<i2').astype('float64')
+            x, at0 = np.frombuffer(pcm[2 * int(max(0, a - .05) * sr):2 * int((z + .09) * sr)], '<i2').astype('float64'), max(0, a - .05)
+            for p, q in drops.get(name, []):   # a sentence the voice added by itself, taken out inside a pause on both sides
+                if a < p < q < z:
+                    i, j = int((p - at0) * sr), int((q - at0) * sr)
+                    x = np.concatenate([x[:i], x[j:]])
+                    t = t - (q - p) if t and t > q else t
             n = int(.012 * sr)   # soft edges: no click where a story was cut out
-            x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n)
+            x[:n] *= np.linspace(0, 1, n)
+            if (z + .09) * sr * 2 > len(pcm):   # the last word of a reading has no silence after it
+                n *= 5
+            x[-n:] *= np.linspace(1, 0, n)
             g = min(4, max(-4, LEVEL.get(tone.get(key), -16.5) - level(x)))
             x = x * 10 ** (g / 20)
             top = 32768 * 10 ** (-1 / 20)
@@ -327,32 +340,8 @@ def join(ds, raw, outdir=None):
     return 0
 
 
-def proof(ds):
-    """the finished recording heard once more, as a listener gets it: talk/out/proof-N.json, about eight minutes each"""
-    key, J, mp3 = os.environ.get('GEMINI_API_KEY', '').strip(), json.load(open(os.path.join(B.OUT, f'brief-{ds}.json'), encoding='utf-8')), os.path.join(B.OUT, f'brief-{ds}.mp3')
-    d, cut, at = talk(ds), [[]], 0
-    for p in J['parts']:
-        if cut[-1] and p['t1'] - cut[-1][0]['t0'] > 480:
-            cut.append([])
-        cut[-1].append(p)
-    for n, C in enumerate(cut):
-        f, a, z = os.path.join('talk', 'out', f'proof-{n}.mp3'), max(0, C[0]['t0'] - .3), C[-1]['t1'] + .3
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', str(a), '-i', mp3, '-t', str(z - a), '-c', 'copy', f], check=True)
-        h, U = hear(f, key), units(d, [p.get('to') or p['ch'] for p in C])
-        os.remove(f)
-        r = {'from': a, 'keys': [u[0] for u in U], 'heard': h}
-        if h:
-            _, _, M, D = compare(U, h)
-            r.update(same=round(M.ratio(), 4), differs=D)
-        json.dump(r, open(os.path.join('talk', 'out', f'proof-{n}.txt'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-        print(n, r.get('same'), r.get('differs'))
-    return 0
-
-
 if __name__ == '__main__':
     if sys.argv[1] == 'read':
         sys.exit(read(sys.argv[2]))
-    if sys.argv[1] == 'proof':
-        sys.exit(proof(sys.argv[2]))
     if sys.argv[1] == 'join':
         sys.exit(join(*sys.argv[2:5]))
