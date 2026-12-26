@@ -1,0 +1,35 @@
+{
+ "keys": [
+  "care-killed-the-cat",
+  "men-shock-button-alone",
+  "premchand-idgah-chimta",
+  "friendly-floatees-pacific-gyre"
+ ],
+ "finish": "STOP",
+ "usage": {
+  "promptTokenCount": 1011,
+  "candidatesTokenCount": 6769,
+  "totalTokenCount": 7780,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1011
+   }
+  ],
+  "candidatesTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 6769
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "head": {
+  "x-gemini-service-tier": "standard",
+  "x-xss-protection": "0",
+  "x-frame-options": "SAMEORIGIN",
+  "x-content-type-options": "nosniff"
+ },
+ "sec": 270.8,
+ "heard": "[0:00] Curiosity killed the cat.  \n[0:03] ये line अक्सर वही बोलता है जिसके पास आपके सवाल का जवाब नहीं होता।  \n[0:09] असली line कुछ और थी। In 1598, Ben Jonson wrote \"Care al kill a cat\", and care in those days meant worry. यानी बिल्ली सवाल पूछने से नहीं मरी थी, चिंता से मरी थी। It stayed that way for about 300 years, before curiosity took the blame. और यहां एक मज़ेदार बात है।  \n[0:28] The word curious comes from a Latin word that meant careful. किसी चीज़ की परवाह करना। तो पुराने मतलब में curious वही है जिसे फ़र्क पड़ता है।  \n[0:39] देखिए, चिंता भी रात भर जगाती है और curiosity भी। बस सुबह एक थकान छोड़ जाती है और दूसरी कोई जवाब।  \n\n[0:48] 15 minutes. कोई phone नहीं, कोई गाना नहीं, कोई बात करने वाला नहीं। बस आप। आसान लगता है ना?  \n[0:58] In 2014, some researchers asked people to do exactly this. कमरे में बस एक button था, और उसे दबाने पर हल्का सा electric shock लगता था। They had already tried that shock once. They had said they would pay money never to feel it again. फिर भी 18 men में से 12 ने button दबा दिया। One man pressed it 190 times. It was one small study, पर इसे भूलना मुश्किल है। तो क्या अपने साथ बैठना सच में इतना बुरा है? यहीं कहानी मुड़ती है।  \n[1:31] Later, another team worked with students in Japan and the UK. They first asked them to guess how much they'd enjoy just sitting and thinking. Then the students actually did it, and it was better than they had guessed. शानदार नहीं, बस उतना बुरा नहीं जितना डर था। मतलब मुश्किल वो सन्नाटा नहीं है, मुश्किल है उसमें क़दम रखना। आज 10 minutes दे दीजिए। Phone दूसरे कमरे में। You don't have to fix anything. बस देखिए, सबसे पहले कौन सा ख़याल दरवाज़ा खटखटाता है। और अगर वहां बार-बार कुछ भारी मिले, तो उसे अकेले मत उठाइए। Tell a friend or a doctor.  \n\n[2:11] ईद की सुबह है। Hamid is 4 years old. उसकी जेब में तीन पैसे हैं। और फिर भी उसका मन हल्का है। मेले में दोस्तों के पास ज़्यादा पैसे हैं। They go on the rides, they buy sweets and clay toys. हामिद सब देखता है। और फिर लोहे की एक दुकान पर रुक जाता है। चिमटे के सामने। Because every day, when his grandmother makes rotis, she burns her fingers.  \n[2:38] अब सुनिए, प्रेमचंद उसे बेचारा नहीं बनने देते। On the way home, the other boys laugh at him, और वो वकील की तरह लड़ता है। मिट्टी का खिलौना गिरेगा तो टूट जाएगा। मेरा चिमटा तो आग में भी खड़ा रहता है। By the end, they are offering him their toys for it. वो मना कर देता है। घर पर दादी पहले डांटती हैं: पूरे मेले में कुछ खाया नहीं और ये लोहा उठा लाया? Then he tells her why. और दादी रो पड़ती हैं। Premchand ends the story by turning the two of them around. उस एक पल में बच्चा बड़ा हो जाता है और बूढ़ी दादी एक छोटी सी बच्ची। हम सबके घर में कोई है जिसकी उंगलियां रोज़ जलती हैं और वो बताता नहीं। हामिद ने बस देख लिया था।  \n\n[3:26] January 1992. Pacific में तूफ़ान आया और एक जहाज़ से 12 बड़े containers पानी में गिर गए। One of them was full of bath toys. 28,800 of them. पीली बत्तख़ें, नीले कछुए, हरे मेंढक, लाल beavers. They had no holes, so they didn't sink. वे बस निकल पड़े।  \n[3:48] An ocean scientist, Curtis Ebbesmeyer, saw his chance. आमतौर पर scientists कुछ 100 bottles समुंदर में डालते हैं और उम्मीद करते हैं। यहां पूरी फ़ौज तैर रही थी। He asked people to tell him whenever one turned up on a beach. And that's how they timed the great loop of the North Pacific. One round takes about 3 years. Some got frozen into the Arctic ice और दूसरी तरफ़ जाकर निकले। The last one on record is a frog, found in 2013. वो 21 years से सफ़र में था। About 2000 may still be going round. मज़ेदार है ना? बस जब तक ये याद न आए कि समुंदर में गिरी plastic कहीं जाती नहीं, चक्कर लगाती रहती है।\n\n=====\n\n### (1) Stories, Start Times, Mood and Pace\n1. **[0:00] Origin of the idiom \"Curiosity killed the cat\"**: Conversational, light-hearted, and philosophical; moderate, relaxed pace.\n2. **[0:48] Solitude and Thinking Experiment (2014 study)**: Introspective, thought-provoking, and gentle/soothing; deliberate, steady pace.\n3. **[2:11] Premchand’s story *Idgah***: Warm, poignant, narrative, and emotionally touching; measured storytelling pace.\n4. **[3:26] The 1992 Friendly Floatees Ocean Spill**: Informative, curious, and amusing, turning reflective/cautionary at the end; upbeat, moderate pace.\n\n---\n\n### (2) Swallowed, Doubled, Cut, or Unusual Words\n* **0:13**: The phrase *\"Care al kill a cat\"* quotes early modern English phrasing (Ben Jonson, 1598) where archaic *\"al\"* is spoken distinctly rather than modern *\"will\"*.  \n* The rest of the narration is clean, articulate, and well-enunciated without cut or swallowed words.\n\n---\n\n### (3) Voice Consistency, Glitches, and Background Sounds\n* The speaker remains the same natural Indian Hinglish speaker throughout; no accent changes or digital audio glitches.\n* **0:00**: Audible sigh/intake of breath at the very beginning.\n* **0:02**: Soft chuckle / snort before *\"ये line\"*.\n* **0:08**: Brief laugh/sigh before *\"असली line\"*.\n* **0:38**: Soft chuckle before *\"देखिए\"*.\n* **0:56**: Deep breath/sigh before *\"In 2014\"*.\n* **3:47**: Gentle chuckle before *\"An ocean scientist\"*."
+}

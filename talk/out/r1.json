@@ -1,0 +1,36 @@
+{
+ "keys": [
+  "hello",
+  "trump-gcc-review-india-silent",
+  "naluvedapathy-trees-tsunami",
+  "nz-adelaide-fisher-law-student",
+  "health-insurance-room-rent-xray"
+ ],
+ "finish": "STOP",
+ "usage": {
+  "promptTokenCount": 1120,
+  "candidatesTokenCount": 7063,
+  "totalTokenCount": 8183,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1120
+   }
+  ],
+  "candidatesTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 7063
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "head": {
+  "x-gemini-service-tier": "standard",
+  "x-xss-protection": "0",
+  "x-frame-options": "SAMEORIGIN",
+  "x-content-type-options": "nosniff"
+ },
+ "sec": 282.5,
+ "heard": "[0:00] Good morning, चाय साथ रखिए। आज कुछ ऐसी चीजों की बात है जो रोज सामने होती हैं, पर जिनकी पूरी कहानी हम कभी सुनते नहीं।\n\n[0:10] America has started a review of its white collar jobs going abroad. सुनते ही मन में आता है, अब Bengaluru का क्या होगा? तो पहले ये कि आज क्या बदला? कुछ नहीं।\n\n[0:21] Right now, it's only two reports, one is due in early February, the other in late March, और नज़र दूसरी वाली पे रखिए। It asks whether companies that sell to the US government can be stopped from sending work abroad. यानी rule आया भी तो ये रास्ता उन्हीं तक जाता है, not to every American company.\n\n[0:40] अब ज़रा इसे उलट कर देखिए। In 2004, America capped its H-1B visas. An economist, Britta Glennon, looked at what happened next. The companies that depended on those visas the most grew their offices abroad 27% more than the others did. और सबसे ज़्यादा कहाँ? India, China, and Canada. मतलब आदमी को वहाँ आने से रोका तो उसकी desk ही यहाँ आ गई। And now the question is about the desk.\n\n[1:04] दांव छोटा नहीं है। India has more than 2,100 of these offices from companies all over the world, और उनमें 23 lakh से ज़्यादा लोग काम करते हैं। Still, GTRI, a think tank in Delhi, says India should stay out of this fight. जो companies अपने फ़ायदे के लिए यहाँ आईं, let them explain it to their own government.\n\n[1:23] अगर घर में कोई ऐसे office में है तो इतना जान लीजिए, there is no ban today. Late March वाली report बताएगी कि ये बस शोर था या rule बनने वाला है।\n\n[1:34] आज 26 December है। 22 years ago today, the tsunami came. और Tamil Nadu के एक गाँव में उससे ठीक 2 years पहले लोगों ने पेड़ लगाए थे।\n\n[1:45] वजह सीधी सी थी, years से सूखा पड़ रहा था और उन्हें बारिश चाहिए थी। So in December 2002, 300 farmers in Naluvedapathy planted more than 80,000 saplings along the shore, in one day. World record भी बन गया, पर वो असली बात नहीं थी।\n\n[2:02] Then the sea came. Nearly 8,000 people died across Tamil Nadu. In this village, Reuters counted seven. आगे के पेड़ गिर गए, पीछे वाले खड़े रहे। पानी फिर भी अंदर आया, but with far less force.\n\n[2:18] क्या ये बस किस्मत थी? Researchers later studied another part of the same coast, in Cuddalore. Places behind trees had suffered less than places without them. पेड़ दीवार नहीं होते, पर हज़ारों तने मिलकर पानी को थका देते हैं। उन्होंने पेड़ बारिश के लिए लगाए थे, उस दिन पेड़ों ने उनका गाँव बचा लिया।\n\n[2:40] Adelaide, Monday, 40 degrees. Australia को जीत के लिए 351 चाहिए थे और Steve Smith जम चुके थे। ऐसे दिन New Zealand वहाँ हारता आया है।\n\n[2:50] Then came one throw. Cameron Green took off for a run, और Glenn Phillips ने dive मारकर एक हाथ से गेंद पकड़ी और stumps उड़ा दिए। Four balls later, Smith was bowled too. पर काम पूरा किया Matthew Fisher ने। He used to study law. ये उनका बस second test था। He took two wickets in two balls and finished with 4 for 48. Only 29 balls were left in the whole match.\n\n[3:13] अब समझिए New Zealand के लिए ये इतना बड़ा क्यों है। The last time they won a test in Australia was in Hobart in 2011, वो भी seven runs से। Doug Bracewell took nine wickets in that one and bowled the last man himself. बीच में 15 years, कितने बड़े नाम आए और गए। और आख़िर में ये काम एक ऐसे लड़के से हुआ जो कभी वकील बनने निकला था।\n\n[3:34] Hospital में room upgrade करना hotel जैसा लगता है। थोड़ा बेहतर room, थोड़े ज़्यादा पैसे, पर insurance में ये hotel जैसा चलता नहीं। Sameer Ginwala went in for appendicitis.\n\n[3:45] His policy allowed a room at 6,500 rupees a day. उतने में बस ward मिल रहा था, so he took a double room at 12,000. सोचा बीच का फर्क खुद दे दूँगा।\n\n[3:56] अब वो rule सुनिए जो ज़्यादातर लोग बाद में सुनते हैं। If your room costs twice your limit, many policies will pay only half of the surgeon's fee, half of the nursing, half of the operation theatre. आपने बस bed बदला था, policy ने पूरा bill बदल दिया।\n\n[4:13] Medicines, implants and the ICU are kept out of this cut. पर hospital के अपने rate भी room के साथ बदल सकते हैं। One advisor says the same X-ray on the same machine can cost 500 rupees from a shared room and 1,000 from a private one.\n\n[4:29] तो admission के time ही एक सवाल पूछ लीजिए: मेरी policy में room की limit कितनी है? And if that room isn't free, ask what the next one will do to the whole bill. सवाल one minute का है, जवाब बहुत महँगा हो सकता है।\n\n=====\n\n**(1) Stories, Start Times, Mood & Pace:**\n* **Story 1 (0:00 / 0:10): US White-Collar Job Review & GCCs in India**\n  * *Mood:* Informative, conversational, grounding, reassuring.\n  * *Pace:* Moderate and measured.\n* **Story 2 (1:34): Tsunami Anniversary & Naluvedapathy Tree Shield**\n  * *Mood:* Reflective, somber, reverent, and poignant.\n  * *Pace:* Deliberate and slow, with meaningful dramatic pauses.\n* **Story 3 (2:40): New Zealand Test Cricket Victory at Adelaide**\n  * *Mood:* Energetic, spirited, dramatic sports narrative.\n  * *Pace:* Fast and punchy.\n* **Story 4 (3:34): Health Insurance & Proportionate Deductions / Room Rent Limits**\n  * *Mood:* Cautionary, practical, direct consumer advisory.\n  * *Pace:* Clear, steady, conversational.\n\n**(2) Pronunciation / Swallowed / Cut Words:**\n* **1:46:** \"years\" – lightly slurred/swallowed quickly before Hindi \"से\".\n* **2:23:** \"Cuddalore\" – pronounced in an Anglicised/blended style (\"कडलोर\").\n\n**(3) Glitches, Voice Shifts, Clicks, or Noise:**\n* No audio glitches, line noise, or digital clicks; the delivery is clean studio vocal audio.\n* Noticeable deep, deliberate breath/pause breaks occur at **1:33** (transition to the Tsunami story) and **2:38–2:40** (transition to the Adelaide sports story)."
+}
