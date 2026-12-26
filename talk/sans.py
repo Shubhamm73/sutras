@@ -21,3 +21,29 @@ if not os.path.exists(out + '/sans.mp3'):
     if pcm[:4] == b'RIFF':
         pcm = pcm[44:]
     T.flac(pcm, 24000, '/tmp/s.flac'); subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', '/tmp/s.flac', '-b:a', '96k', out + '/sans.mp3'], check=True)
+# what two ears make of each, not told which is which
+CUTS = [(0, 20.1), (20.1, 40.1), (40.1, 59.7), (59.7, 79.3), (79.3, 98.2)]
+q = ('You are a strict teacher of Sanskrit recitation. Five clips follow, A to E, each the same two pieces: Bhagavad Gita 2.47 second and first halves as printed '
+     '(karmaṇy evādhikāras te mā phaleṣu kadācana, mā karma-phala-hetur bhūr mā te saṅgo ’stv akarmaṇi) and "dāmyata, datta, dayadhvam". For each clip write in IAST exactly the sounds you hear, '
+     'not what they should be. Then mark for each: is the short final a sounded in kadācana, dāmyata, datta (or dropped as in Hindi)? are long vowels long? is ṇ retroflex, ph aspirated (not f), '
+     'the cluster stv and dhv clear? does it sound like a foreign or a South or North Indian accent? Score 0 to 10 as Sanskrit recitation. End with the order from best to worst and why, in two lines.')
+parts = []
+for n, (a, z) in zip('ABCDE', CUTS):
+    f = f'/tmp/{n}.mp3'
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', str(a), '-i', out + '/sans.mp3', '-t', str(z - a), f], check=True)
+    parts += [{'text': f'Clip {n}'}, {'inlineData': {'mimeType': 'audio/mp3', 'data': base64.b64encode(open(f, 'rb').read()).decode()}}]
+for ear in T.EARS:
+    for k in range(2):
+        try:
+            j, _ = T.ask(B.ENDPOINT.format(ear), {'contents': [{'role': 'user', 'parts': parts + [{'text': q}]}]}, key, 170)
+            print('EAR', ear, '\n' + ''.join(p.get('text', '') for p in j['candidates'][0]['content']['parts'])); break
+        except Exception as e:
+            print('EAR', ear, str(e)[:200])
+from faster_whisper import WhisperModel
+import numpy as np
+M = WhisperModel('large-v3-turbo', device='cpu', compute_type='int8', cpu_threads=4)
+for n in 'ABCDE':
+    P = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', f'/tmp/{n}.mp3', '-ac', '1', '-ar', '16000', '-f', 's16le', '-'], capture_output=True, check=True).stdout
+    for l in ('sa', 'hi'):
+        S, _ = M.transcribe(np.frombuffer(P, '<i2').astype('float32') / 32768, language=l, beam_size=5, condition_on_previous_text=False)
+        print('WH', n, l, ' '.join(s.text for s in S))
