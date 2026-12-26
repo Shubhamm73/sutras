@@ -22744,5 +22744,372 @@
 "chunk": "071-r1-move",
 "fail": []
 }
+},
+"h058": {
+"h058.1": {
+"heard": "On your back, knees bent, band across your hips.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.86,
+"speech_sec": 4.68,
+"wpm": 115,
+"wpm_no_pauses": 130,
+"pauses": [
+0.52
+],
+"pitch": 179,
+"peak_db": -3.700000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "072-r1-move",
+"fail": []
+}
+},
+"h059": {
+"h059.1": {
+"heard": "Your hands hold it down.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.97,
+"speech_sec": 2.62,
+"wpm": 115,
+"wpm_no_pauses": 115,
+"pauses": [],
+"pitch": 205,
+"peak_db": -6.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "072-r1-move",
+"fail": []
+}
+},
+"h060": {
+"h060.1": {
+"heard": "Drive your hips up and squeeze,",
+"match": 1.0,
+"misses": 0,
+"sec": 4.46,
+"speech_sec": 3.92,
+"wpm": 92,
+"wpm_no_pauses": 113,
+"pauses": [
+0.36,
+0.38
+],
+"pitch": 188,
+"peak_db": -8.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "072-r1-move",
+"fail": []
+}
+},
+"h061": {
+"h061.1": {
+"heard": "ribs down.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.68,
+"speech_sec": 1.5,
+"wpm": 80,
+"wpm_no_pauses": 80,
+"pauses": [],
+"pitch": 174,
+"peak_db": -9.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "072-r1-move",
+"fail": []
+}
+},
+"h062": {
+"h062.1": {
+"heard": "Inner thigh raise,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.01,
+"speech_sec": 1.98,
+"wpm": 91,
+"wpm_no_pauses": 115,
+"pauses": [
+0.42
+],
+"pitch": 234,
+"peak_db": -5.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "072-r1-move",
+"fail": []
+}
+},
+"h063": {
+"h063.1": {
+"heard": "lie on your left side, right foot flat in front of you.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.17,
+"speech_sec": 4.74,
+"wpm": 152,
+"wpm_no_pauses": 166,
+"pauses": [
+0.4
+],
+"pitch": 188,
+"peak_db": -4.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "072-r1-move",
+"fail": []
+}
+},
+"h064": {
+"h064.1": {
+"heard": "Now lie on your right side.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.48,
+"speech_sec": 1.94,
+"wpm": 186,
+"wpm_no_pauses": 186,
+"pauses": [],
+"pitch": 178,
+"peak_db": -4.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "072-r1-move",
+"fail": []
+}
+},
+"h065": {
+"h065.1": {
+"heard": "Lift your bottom leg, knee straight.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.3,
+"speech_sec": 3.58,
+"wpm": 101,
+"wpm_no_pauses": 134,
+"pauses": [
+0.36,
+0.54
+],
+"pitch": 198,
+"peak_db": -6.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "072-r1-move",
+"fail": []
+}
+},
+"h066": {
+"h066.1": {
+"heard": "Small and slow,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.69,
+"speech_sec": 1.54,
+"wpm": 117,
+"wpm_no_pauses": 117,
+"pauses": [],
+"pitch": 207,
+"peak_db": -9.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "072-r1-move",
+"fail": []
+}
+},
+"h067": {
+"h067.1": {
+"heard": "feel it inside your thigh.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.86,
+"speech_sec": 2.46,
+"wpm": 122,
+"wpm_no_pauses": 122,
+"pauses": [],
+"pitch": 231,
+"peak_db": -8.899999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "072-r1-move",
+"fail": [
+"pitch"
+]
+}
+},
+"h068": {
+"h068.1": {
+"heard": "Seated calf press,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.63,
+"speech_sec": 2.54,
+"wpm": 71,
+"wpm_no_pauses": 87,
+"pauses": [
+0.46
+],
+"pitch": 238,
+"peak_db": -6.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "072-r1-move",
+"fail": []
+}
+},
+"h069": {
+"h069.1": {
+"heard": "legs long, band around your left foot.",
+"match": 0.857,
+"misses": 2,
+"sec": 3.31,
+"speech_sec": 3.1,
+"wpm": 135,
+"wpm_no_pauses": 154,
+"pauses": [
+0.38
+],
+"pitch": 176,
+"peak_db": -7.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "072-r1-move",
+"fail": []
+}
+},
+"h070": {
+"h070.1": {
+"heard": "Point your toes away against the band.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.53,
+"speech_sec": 4.06,
+"wpm": 103,
+"wpm_no_pauses": 103,
+"pauses": [],
+"pitch": 178,
+"peak_db": -6.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "072-r1-move",
+"fail": []
+}
+},
+"h071": {
+"h071.1": {
+"heard": "Let them come back slowly.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.39,
+"speech_sec": 1.78,
+"wpm": 169,
+"wpm_no_pauses": 169,
+"pauses": [],
+"pitch": 216,
+"peak_db": -8.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "072-r1-move",
+"fail": []
+}
+},
+"h072": {
+"h072.1": {
+"heard": "Leg raises.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.37,
+"speech_sec": 1.06,
+"wpm": 113,
+"wpm_no_pauses": 113,
+"pauses": [],
+"pitch": 175,
+"peak_db": -7.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "072-r1-move",
+"fail": []
+}
+},
+"h073": {
+"h073.1": {
+"heard": "On your back, legs straight up, arms by your sides.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.93,
+"speech_sec": 5.2,
+"wpm": 115,
+"wpm_no_pauses": 141,
+"pauses": [
+0.46,
+0.48
+],
+"pitch": 186,
+"peak_db": -1.899999976158142,
+"clicks": 0,
+"cut_off": false,
+"chunk": "072-r1-move",
+"fail": []
+}
+},
+"h074": {
+"h074.1": {
+"heard": "Your lower back stays down.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.75,
+"speech_sec": 1.98,
+"wpm": 152,
+"wpm_no_pauses": 152,
+"pauses": [],
+"pitch": 194,
+"peak_db": -5.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "072-r1-move",
+"fail": []
+}
+},
+"h075": {
+"h075.1": {
+"heard": "Only as low as you can hold it.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.25,
+"speech_sec": 2.12,
+"wpm": 226,
+"wpm_no_pauses": 226,
+"pauses": [],
+"pitch": 220,
+"peak_db": -6.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "072-r1-move",
+"fail": [
+"pace"
+]
+}
+},
+"h076": {
+"h076.1": {
+"heard": "Front neck press.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.64,
+"speech_sec": 2.2,
+"wpm": 82,
+"wpm_no_pauses": 132,
+"pauses": [
+0.84
+],
+"pitch": 194,
+"peak_db": -1.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "072-r1-move",
+"fail": []
+}
 }
 }

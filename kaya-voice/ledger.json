@@ -1,7 +1,7 @@
 {
- "spent_usd": 1.00436,
- "calls": 149,
- "audio_tokens": 110850,
+ "spent_usd": 1.0187,
+ "calls": 150,
+ "audio_tokens": 112432,
  "done": {
   "s2-Sulafat-A-med1.1": 0.00033,
   "s2-Sulafat-A-med1.2": 0.00044,
@@ -85,7 +85,8 @@
   "068-r3-reminder": 0.00099,
   "069-r1-move": 0.0145,
   "070-r1-move": 0.01693,
-  "071-r1-move": 0.01365
+  "071-r1-move": 0.01365,
+  "072-r1-move": 0.01434
  },
  "lost": {
   "usd": 0.04855,
@@ -5616,12 +5617,105 @@
    "takes": 1,
    "ok": true,
    "best": "h057.1"
+  },
+  "h058": {
+   "takes": 1,
+   "ok": true,
+   "best": "h058.1"
+  },
+  "h059": {
+   "takes": 1,
+   "ok": true,
+   "best": "h059.1"
+  },
+  "h060": {
+   "takes": 1,
+   "ok": true,
+   "best": "h060.1"
+  },
+  "h061": {
+   "takes": 1,
+   "ok": true,
+   "best": "h061.1"
+  },
+  "h062": {
+   "takes": 1,
+   "ok": true,
+   "best": "h062.1"
+  },
+  "h063": {
+   "takes": 1,
+   "ok": true,
+   "best": "h063.1"
+  },
+  "h064": {
+   "takes": 1,
+   "ok": true,
+   "best": "h064.1"
+  },
+  "h065": {
+   "takes": 1,
+   "ok": true,
+   "best": "h065.1"
+  },
+  "h066": {
+   "takes": 1,
+   "ok": true,
+   "best": "h066.1"
+  },
+  "h067": {
+   "takes": 1,
+   "ok": false
+  },
+  "h068": {
+   "takes": 1,
+   "ok": true,
+   "best": "h068.1"
+  },
+  "h069": {
+   "takes": 1,
+   "ok": true,
+   "best": "h069.1"
+  },
+  "h070": {
+   "takes": 1,
+   "ok": true,
+   "best": "h070.1"
+  },
+  "h071": {
+   "takes": 1,
+   "ok": true,
+   "best": "h071.1"
+  },
+  "h072": {
+   "takes": 1,
+   "ok": true,
+   "best": "h072.1"
+  },
+  "h073": {
+   "takes": 1,
+   "ok": true,
+   "best": "h073.1"
+  },
+  "h074": {
+   "takes": 1,
+   "ok": true,
+   "best": "h074.1"
+  },
+  "h075": {
+   "takes": 1,
+   "ok": false
+  },
+  "h076": {
+   "takes": 1,
+   "ok": true,
+   "best": "h076.1"
   }
  },
  "day_calls": {
-  "2026-12-25": 71
+  "2026-12-25": 72
  },
- "seq": 71,
+ "seq": 72,
  "probe": {
   "pitch": 172.5,
   "wpm": 188.0,
