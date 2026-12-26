@@ -110,7 +110,7 @@ Make 20 posts. The first 15 are the day for a new reader: **one of every kind, a
 ## Telling it aloud
 The briefing is the owner's favourite part, and the page is not its script. A friend who has read a lot tells the story: what happened, what it means, another way to see it, where you've met it yourself. Nothing vague, nothing left hanging. When it ends, the listener has understood it whole.
 - **Not the page's words.** Bring at least one true thing the post hasn't got, from a page you opened, and put that page's words in `tell.proof`. Every name and number the voice says stands in the post or in a proof.
-- **Time by need.** Banana toffee takes half a minute, a shloka a minute and a half. The 20 come to about 2,900 words; the checker counts seconds, 1,100 at most. Sad news is short, and stops.
+- **Time by need.** Banana toffee takes half a minute, a shloka a minute and a half. The 20 come to about 3,700 words, 20 minutes for a reader's 15; the checker counts seconds, 1,000 to 1,320. Sad news is short, and stops.
 - **How people here talk.** English and Hindi inside one sentence, about 60 to 40 over the day, Hindi in Devanagari. Numbers, years, dates and money stay English, in words: "fifteen years", "eighteen forty-one", never “fifteen साल”. Everyday words stay as they are said: phone, message, interview.
 - **A verse is explained whole,** nearly all in Hindi. The lines first, word for word, a shloka's in a paragraph of its own. Then what they say, piece by piece, who says it to whom, the question it leaves in the listener's mind and its answer, and one moment of this week where it helps. A life lesson is told as whole as that.
 - **tone** is how the voice tells it: verse, poem, sad, news, friend, play (it laughs) or story. The checker says which fits.
@@ -133,9 +133,9 @@ Put the day on main as inbox/daily-reels-TODAY.json:
 4. Google Drive, for a tool signed in to the owner's account that can't reach GitHub: save it in the folder "Daily reels inbox" (https://drive.google.com/drive/folders/1P26X1FVUrgY979Cxv_HeG7wsgtW0L2Z5) as daily-reels-TODAY.json before 6:55 AM, touch nothing else there, and stop.
 5. None of these: hand the file to the person, to upload at https://github.com/Shubhamm73/sutras/upload/main/inbox.
 
-The workflow "Import today's feed" checks the day again, opens every source, and puts it live. A post that fails is left out, as long as 14 are left. A telling that fails costs that story its sound, not its place. Then "Make the spoken briefing" records the day, once, with the owner's free key; the paid one reads only what the free one can't.
+The workflow "Import today's feed" checks the day again, opens every source, and puts it live. A post that fails is left out, as long as 14 are left. A telling that fails costs that story its sound, not its place. Then "Make the spoken briefing" records the day, once, and the run holds the day for it, 20 minutes at most, so that both go live together: a run that seems to stand still is waiting, never push again for that.
 Watch it: https://api.github.com/repos/Shubhamm73/sutras/actions/runs?head_sha=YOUR_COMMIT_SHA (no sign-in needed). If it fails, .../check-runs/JOB_ID/annotations lists the reasons. Fix the file and push again, three times at most.
-**When it is live, open data/day-TODAY.json on main and read `made.bar`.** "passed" means it will be recorded. Anything else is a list of what's missing: the day has no recording until you put that right and push the whole file again, the same way, today.
+**When data/day-TODAY.json is on main, a few minutes after your push, read its `made.bar`.** "passed" means it will be recorded. Anything else is a list of what's missing: the day has no recording until you put that right and push the whole file again, the same way, today.
 All well: say nothing. Otherwise one short line: what was left out or failed, and whether there is a recording.
 
 ## Rehearsal

@@ -13,6 +13,8 @@
 # A rehearsal never comes here: rehearsal/daily-reels-*.json runs "Rehearse a day", which publishes nothing.
 # It changes only files under data/ (and removes the inbox file from main), never overwrites a past day,
 # and publishes nothing that fails the checker. Whichever way brings the day first wins; the other then stops.
+# The day and its spoken briefing go live together (the owner, 26 Dec 2026): when the day is on main this starts "Make the spoken briefing" and
+# holds the site back for the recording, 20 minutes at most (scripts/together.py). Without a recording the day goes live all the same.
 name: Import today's feed
 
 on:
@@ -56,7 +58,7 @@ jobs:
     # A push of the inbox file always runs: someone chose to publish that day.
     if: github.event_name != 'schedule' || vars.DAILY_FEED_PAUSED != 'yes'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 65
     steps:
       - uses: actions/checkout@v4
 
@@ -210,6 +212,26 @@ jobs:
             git diff --cached --quiet || { git commit -q -m "Inbox: $D is published" && put; } || { echo "::notice::The inbox file changed again; its own run looks after it."; git reset -q --hard FETCH_HEAD; }
           fi
 
+      - name: Wait for its voice, so that both go live together
+        if: steps.go.outputs.go == 'yes' && steps.imp.outputs.ok != 'no' && steps.imp.outputs.fmt == '3'
+        continue-on-error: true
+        timeout-minutes: 25
+        env:
+          D: ${{ steps.day.outputs.date }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/together.py "$D"
+
+      - name: Published, but not on the site?
+        # a run that broke off between main and the site: the next scheduled one puts that right
+        if: steps.day.outputs.done == 'yes' && github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          D: ${{ steps.day.outputs.date }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          L=$(curl -fsSL "https://sutras.singh-shubhamm73.workers.dev/data/latest.json?t=$(date +%s)" | python3 -c "import json,sys;print(json.load(sys.stdin)['date'])")
+          if [[ "$L" < "$D" ]]; then echo "::warning::The site still shows $L. It is brought up to $D now."; gh workflow run deploy.yml --ref main; else echo "The site shows $L."; fi
+
       - name: Confirm the live site shows the day
         if: steps.go.outputs.go == 'yes' && steps.imp.outputs.ok != 'no'
         env:
@@ -220,8 +242,8 @@ jobs:
           # itself, so it starts "Deploy to Cloudflare" and waits for the day to show there
           URL="https://sutras.singh-shubhamm73.workers.dev/data/latest.json"
           gh workflow run deploy.yml --ref main
-          for i in $(seq 1 20); do
-            sleep 30
+          for i in $(seq 1 40); do
+            sleep 15
             if curl -fsSL "$URL?t=$(date +%s)" | python3 -c "import json,sys;sys.exit(0 if json.load(sys.stdin).get('date')=='$D' else 1)"; then echo "Live: latest.json shows $D"; exit 0; fi
           done
           echo "::error::latest.json on the live site still does not show $D after 10 minutes."; exit 1

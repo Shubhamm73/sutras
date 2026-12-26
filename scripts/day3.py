@@ -17,7 +17,7 @@ from datetime import date, datetime, timedelta, timezone
 import check_day as C
 import voice as V
 
-RULES = '4.0'               # goes up with every change to the writing rules or this file; written into the day as `made`
+RULES = '4.1'               # goes up with every change to the writing rules or this file; written into the day as `made`
 SUBS = ('shloka', 'shastra', 'man', 'shayari', 'poem', 'book', 'saying', 'people', 'ai', 'sport', 'power', 'news', 'world')
 OLD_SUBS = {'thinkers': 'book', 'science': 'world', 'cricket': 'sport'}   # 24 December 2026 only
 SHOWN = {**{s: 1 for s in SUBS}, 'world': 3}      # the first 15: the day for someone new
@@ -38,7 +38,7 @@ N_POSTS, MIN_LIVE = (18, 20), 14
 HAND_IN = 26                  # the first 20 are the day; what comes after them waits in data/bank.json, when it never ages
 TONES = ('verse', 'poem', 'sad', 'news', 'friend', 'play', 'story')   # how a story is told; scripts/make_talk.py says each to the voice in a few words
 TELL_ONE = 135                # seconds: the longest one story may take
-TELL_DAY = (560, 1100)        # seconds of talk in the whole day, its silences not counted. 1100 comes to about 21 minutes recorded, and to ₹28 if the paid key must read all of it
+TELL_DAY = (1000, 1320)       # seconds of talk in the whole day, its silences not counted. 1300 is 26 December's: 25 minutes recorded, about 20 for a reader's fifteen, his choice
 TELL_MIN = 14                 # stories that can be told, or the day waits for its recording
 COPIED = []                  # sentences the last look at the sources found on their pages, word for word, and not marked as quotes
 OPENED = {}                  # what the last look at the sources could open: {'ok': n, 'of': n}

@@ -3,6 +3,7 @@ name: Deploy to Cloudflare
 # visitors need, minified, and wrangler deploys it. Runs on every push to main and by hand; "Import today's feed" and "Make the
 # spoken briefing" start it after their own pushes (which start no workflow by themselves). Until the repository has the two secrets
 # CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID it does nothing and says so; GitHub Pages keeps serving the site meanwhile.
+# A push while the morning's day waits for its recording is not deployed by itself: it goes out with the day, minutes later (import-day.yml).
 # Undo for a bad deploy: run this by hand with plain set to true (readable code), or roll back in Cloudflare's dashboard.
 on:
   push:
@@ -15,6 +16,7 @@ on:
         default: 'false'
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: deploy-cloudflare
   cancel-in-progress: true
@@ -28,9 +30,22 @@ jobs:
     steps:
       - name: Secrets present?
         id: ok
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          waits() {   # today's day is on main without its recording, the site shows an older one, and the run that brings both is still at it
+            day='import json,sys;print(json.load(sys.stdin)["date"])'
+            D=$(gh api -H 'Accept: application/vnd.github.raw' "repos/$GITHUB_REPOSITORY/contents/data/latest.json" | python3 -c "$day") || return 1
+            [ "$D" = "$(TZ=Asia/Kolkata date +%F)" ] || return 1
+            gh api --silent "repos/$GITHUB_REPOSITORY/contents/data/audio/brief-$D.json" 2>/dev/null && return 1
+            L=$(curl -fsSL "https://sutras.singh-shubhamm73.workers.dev/data/latest.json?t=$(date +%s)" | python3 -c "$day") || return 1
+            [[ "$L" < "$D" ]] || return 1
+            [ "$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/import-day.yml/runs?status=in_progress&per_page=1" --jq .total_count)" -gt 0 ]
+          }
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
             echo "::notice::No Cloudflare secrets yet, so nothing is deployed (GitHub Pages still serves the site)."; echo "go=no" >> "$GITHUB_OUTPUT"
+          elif [ "$GITHUB_EVENT_NAME" = push ] && waits; then
+            echo "::notice::Today's edition is waiting for its recording. This change goes live with it, in a few minutes."; echo "go=no" >> "$GITHUB_OUTPUT"
           else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
         if: steps.ok.outputs.go == 'yes'

@@ -302,7 +302,9 @@ def morning_of(answers, paid_answers=(True,), run='1', fresh=True, tier='flex'):
     calls, paid_in = [], False
     with contextlib.redirect_stdout(io.StringIO()):
         google(answers); stop = T.read(ds) or 'none'; calls += asked
-        if T.payable(ds)[0] and stop in ('spent', 'busy'):
+        with contextlib.redirect_stdout(io.StringIO()) as said:   # the workflow's own question, not a copy of it
+            os.environ['STOP'] = stop; T.main([ds, '--left'])
+        if "'pay': 'yes'" in said.getvalue():
             os.environ['GEMINI_API_KEY'] = 'paid'
             google(paid_answers, tier)
             T.read(ds, True); ok(not asked, 'the paid key is asked before anything is written down')
@@ -312,12 +314,18 @@ def morning_of(answers, paid_answers=(True,), run='1', fresh=True, tier='flex'):
     return stop, paid_in, len(T.missing(ds)), calls
 n_us = len(T.units(T.talk(ds)))
 real_groups, T.READ_SEC = T.READ_SEC, 70   # several readings, as on a real morning
+side_by_side, T.AT_ONCE = T.AT_ONCE, 1        # one after the other, so that the order of the answers means something
 stop, paid_in, left, calls = morning_of([True])
 ok((stop, paid_in, left) == ('none', False, 0) and {c[0] for c in calls} == {'free'} and len(calls) > 2, f'a good morning: {stop, paid_in, left, len(calls)}')
 n_calls = len(calls)
 ok(morning_of([True], fresh=False)[3] == [], 'a later run reads again what is there')
 stop, paid_in, left, calls = morning_of([minute, busy, minute, True])
 ok((stop, paid_in, left) == ('none', False, 0) and {c[0] for c in calls} == {'free'}, 'a busy free key is not waited for')
+os.environ['SUTRAS_WAIT'] = '0'   # still failing at the end of the waiting: the paid key reads what is missing, and only that
+stop, paid_in, left, calls = morning_of([True, busy]); ok((stop, paid_in, left) == ('busy', True, 0) and sum(len(c[2]) for c in calls if c[0] == 'paid') < sum(len(u['parts']) for u in T.units(T.talk(ds))), f'a morning busy to the end: {stop, paid_in, left}')
+stop, paid_in, left, calls = morning_of([lambda: TimeoutError('The read operation timed out')]); ok(paid_in and left == 0, 'a free key that never answers')
+T.tally(M.OUT, {ds: {}, '2027-01-02': {}}); ok(f'| 2026-12 | 1 | 0 | 1 (26) | {n_us} |' in open(M.OUT + '/KEYS.md').read() and '| 2027-01 | 1 | 1 | 0 | 0 | ₹0 |' in open(M.OUT + '/KEYS.md').read(), 'the month is counted wrong: ' + open(M.OUT + '/KEYS.md').read())
+os.environ.pop('SUTRAS_WAIT')
 stop, paid_in, left, calls = morning_of([True, daily])
 paid_calls = [c for c in calls if c[0] == 'paid']
 ok((stop, paid_in, left) == ('spent', True, 0) and all(c[1] == 'flex' for c in paid_calls) and paid_calls, 'when the free day is used up, the rest is not read at half price')
@@ -335,11 +343,21 @@ ok(sum(c[0] == 'paid' for c in calls) == 1, 'the paid key goes on after an answe
 rich, T.MAX_RUPEES = T.MAX_RUPEES, 2
 stop, paid_in, left, calls = morning_of([daily]); ok(paid_in and left > 0 and M.ledger()[ds][0]['rupees'] <= 2, 'the limit for a day is passed')
 T.MAX_RUPEES = rich
-ok(D.TELL_DAY[1] * T.RUPEES <= T.MAX_RUPEES, 'the longest day the checker allows costs more than his limit')
-morning_of([True]); T.READ_SEC = real_groups
+ok(D.TELL_DAY[1] * .8 * T.RUPEES <= T.MAX_RUPEES, 'the first fifteen of a long day cost more than his limit')
+us_ = [{'key': k, 'id': k, 'says': ['एक दो ' * 100]} for k in ['hello', *map(str, range(20)), 'bye']]
+real_missing, T.missing = T.missing, lambda ds: us_
+real_sec, T.sec = T.sec, lambda us: sum(5 if u['key'] in ('hello', 'bye') else 65 for u in us)
+# a whole day of twenty long stories: hello, bye and the first fifteen, then spares, never more than the limit
+os.path.exists(M.LEDGER) and os.remove(M.LEDGER)
+can_, rs_ = T.payable(ds); T.missing, T.sec = real_missing, real_sec
+ok([u['key'] for u in can_[:17]] == ['hello', 'bye', *map(str, range(15))] and rs_ <= T.MAX_RUPEES and len(can_) < 22, f'the paid key reads {[u["key"] for u in can_]} for ₹{rs_}')
+T.AT_ONCE = side_by_side
+stop, paid_in, left, calls = morning_of([True]); ok((stop, left, len(calls)) == ('none', 0, n_calls), 'side by side a reading is asked for twice, or not at all')
+stop, paid_in, left, calls = morning_of([daily]); ok(left == 0 and sum(c[0] == 'free' for c in calls) <= T.AT_ONCE, 'side by side a used-up key is asked again and again')
+T.READ_SEC = real_groups
 ok(all(T.request([u], True)['service_tier'] == 'flex' and 'service_tier' not in T.request([u]) for u in T.units(T.talk(ds))[:2]), 'the paid key can be asked at full price')
 ok(any(s == T.RECITE and D._deva(t) == D._deva(' '.join(next(p for p in pick if p['sub'] == 'shloka')['verse']['lines'])) for u in T.units(T.talk(ds)) for s, t in u['parts']), 'the shloka is not recited from the post’s own letters')
-print('the keys: ten kinds of morning tried')
+print('the keys: thirteen kinds of morning tried')
 # 9c. what the voice did with it: an added sentence goes, a stage direction between two stories goes, a story with a hole in it is found
 us = [{'key': 'a', 'tone': 'news', 'turn': 1, 'verse': 0, 'says': ['बस में बहुत भीड़ थी, और conductor चिल्ला रहा था।', 'Then the driver stopped the bus and bought everyone tea.'], 'id': 'a', 'parts': []},
       {'key': 'b', 'tone': 'news', 'turn': 1, 'verse': 0, 'says': ['सुबह से बारिश हो रही थी, और छत टपक रही थी।', 'So my grandmother put a steel plate under it and called it music.'], 'id': 'b', 'parts': []}]
@@ -393,6 +411,56 @@ with contextlib.redirect_stdout(io.StringIO()):
     I.keep_recording(one, ds); a = len(json.load(open(f'{M.OUT}/brief-{ds}.json'))['parts'])
     I.keep_recording(face, ds); b = [p.get('to') for p in json.load(open(f'{M.OUT}/brief-{ds}.json'))['parts']]
 ok(a == len(pick) + 1 and len(b) == a - 1 and pick[1]['key'] not in b, 'a told recording loses a story whose post stands, or keeps one whose post changed')
+# 9d. eight machines hear a share each, and together they heard what one would have
+import types
+real_p, real_u, real_a, T.pieces, T.unflac, T.again = T.pieces, T.unflac, T.again, lambda pcm: [(i, i + 1) for i in range(23)], lambda f, sr=24000: b'\0\0' * sr * 24, lambda ds, r, W, listen, end: W
+heard = []
+class Ear:
+    def transcribe(self, x, **k):
+        heard.append(len(x)); return [types.SimpleNamespace(words=[types.SimpleNamespace(start=0, end=.5, word=f'w{len(x)}')])], None
+def fresh_raw():
+    shutil.rmtree(T.RAW, ignore_errors=True); os.makedirs(T.RAW)
+    for n in ('fa', 'fb'):
+        open(f'{T.RAW}/raw-{n}.flac', 'wb').close(); T.keep({'name': n, 'has': []})
+T.RAW = tmp + '/raw'
+with contextlib.redirect_stdout(io.StringIO()):
+    fresh_raw(); T.hear(ds, Ear()); alone = {n: r['words'] for n, r in T.kept().items()}
+    fresh_raw(); heard.clear()
+    for k in range(8):
+        T.hear(ds, Ear(), (k, 8))
+    n_shared = len(heard); T.hear(ds, None); shared = {n: r['words'] for n, r in T.kept().items()}
+    fresh_raw()
+    for k in (0, 1, 2, 4, 5, 6, 7):   # one machine never came back
+        T.hear(ds, Ear(), (k, 8))
+    heard.clear(); T.hear(ds, Ear()); hole = {n: r['words'] for n, r in T.kept().items()}
+ok(alone == shared == hole and n_shared == 46 and len(alone['fa']) == 23 and 0 < len(heard) < 9, f'the shares do not add up: {n_shared, len(heard)}')
+T.pieces, T.unflac, T.again = real_p, real_u, real_a
+# 9e. the day waits for its voice, never for long, and nothing in the waiting can keep it from the reader
+import together as W2
+clk = [0.0]
+W2.time = types.SimpleNamespace(time=lambda: clk[0], sleep=lambda x: clk.__setitem__(0, clk[0] + x))
+def boom(*a): raise OSError('no answer')
+def waits(ready=None, ends=None, begins=1, starts=lambda ds: None, held=()):
+    """ready, ends, begins: the minute the recording is on main, the run ends, the run shows itself"""
+    clk[0] = 0.0
+    now = lambda: clk[0] / 60
+    W2.start = starts
+    W2.there = lambda ds: ready is not None and now() >= ready
+    W2.run_of = lambda since: None if begins is None or now() < begins else ('completed', 'failure') if ends is not None and now() >= ends else ('in_progress', None)
+    return W2.wait(ds, list(held)), now()
+x, m = waits(ready=11, ends=12); ok('with its recording' in x and 11 <= m < 11.5, f'an ordinary morning: {x, m}')
+x, m = waits(); ok('joins the day' in x and W2.LIMIT <= m < W2.LIMIT + .5, f'Google is busy: {x, m}')
+x, m = waits(ends=3); ok('brought none' in x and m < 3.5, f'the limit is used up and the paid key brought nothing, or the recording failed: {x, m}')
+x, m = waits(begins=None); ok('never started' in x and m < W2.START + .5, f'the briefing never starts: {x, m}')
+x, m = waits(held=['the day did not pass whole']); ok('without waiting' in x and m == 0, f'a day that gets no recording waits: {x, m}')
+W2.there = boom
+def later_gone(ds): W2.there = boom
+x, m = waits(starts=later_gone); ok('does not answer' in x and m < 3, f'GitHub is away: {x, m}')
+was_held, M.held = M.held, boom
+with contextlib.redirect_stdout(io.StringIO()):
+    ok(W2.main([ds]) == 0, 'a slip in the waiting stops the day')
+M.held = was_held
+print('the day and its voice: seven kinds of waiting tried')
 # 10. what tomorrow's path was tried with on 25 December: a whole morning in a folder of its own. Only the voice and the terms are left out
 real_run, subprocess.run = subprocess.run, lambda *a, **b: None
 home, C_DATA = tempfile.mkdtemp(), C.DATA
