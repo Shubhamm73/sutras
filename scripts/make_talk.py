@@ -24,7 +24,7 @@ TONES = {
     'play': 'light and playful, with a grin',
     'story': 'a storyteller, drawing you in',
 }
-EARS = ('gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-2.5-flash')   # they listen back, on the same free key; the next one when one is busy
+EARS = ('gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash')   # they listen back, on the same free key; the next one when one is busy
 
 
 def talk(ds):
@@ -80,7 +80,7 @@ def listen_back(mp3, key):
         try:
             j, _ = ask(B.ENDPOINT.format(ear), body, key, 170)
             t = ''.join(p.get('text', '') for p in j['candidates'][0]['content']['parts'])
-            if '[0:0' in t:
+            if re.search(r'\[\d+:\d\d', t):
                 return t + f'\n(heard by {ear})'
             no.append(f'{ear}: no times')
         except urllib.error.HTTPError as e:
@@ -96,6 +96,32 @@ def listen_back(mp3, key):
             return got[0]
         time.sleep(20)
     return ''
+
+
+def hear(mp3, key, chunk=170):
+    """a long recording is heard in pieces of up to three minutes, cut in its longest pauses: a short ask is answered when a long one is not"""
+    pcm = unflac(mp3)
+    dur, (sil, _, _), cut = len(pcm) / 48000, B.pauses(pcm, 24000), [0]
+    for i in range(1, max(1, round(dur / chunk))):
+        want = dur * i / round(dur / chunk)
+        a, z = max((q for q in sil if abs(q[0] - want) < 25), key=lambda q: q[1] - q[0])
+        cut.append((a + z) / 2)
+    cut.append(dur)
+    piece = [f'{mp3[:-4]}-{i}.mp3' for i in range(len(cut) - 1)]
+    for f, a, z in zip(piece, cut, cut[1:]):
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 's16le', '-ar', '24000', '-ac', '1', '-i', '-', '-b:a', '64k', f], input=pcm[int(a * 24000) * 2:int(z * 24000) * 2], check=True)
+    said, notes = [], []
+    for f, a in zip(piece, cut):
+        t = listen_back(f, key)
+        os.remove(f)
+        if not t:
+            return ''
+        w, _, c = t.partition('=====')
+        for m, x, y in re.findall(r'\[(\d+):(\d\d(?:\.\d+)?)\]\s*([^\n]*)', w):
+            q = int(m) * 60 + float(x) + a
+            said.append(f'[{int(q // 60)}:{q % 60:05.2f}] {y}')
+        notes.append(f'(from {int(a // 60)}:{int(a % 60):02d}) {c.strip()}')
+    return '\n'.join(said) + '\n=====\n' + '\n\n'.join(notes)
 
 
 def flac(pcm, sr, out):
@@ -139,7 +165,7 @@ def read(askf):
             subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f, '-b:a', '64k', mp3], check=True)
             r['sec'] = round(len(unflac(f)) / 48000, 1)
             if A.get('listen', True):   # what was heard before is asked for again by naming the reading once more
-                r['heard'] = listen_back(mp3, key)
+                r['heard'] = hear(mp3, key)
         else:
             bad = 1
         rep[name] = {'keys': keys, **r}
@@ -185,7 +211,7 @@ def words(t):
 
 def heard_words(h):
     """[(word, about when)] from lines like [m:ss] words; the time inside a line is shared out by letters"""
-    L = [(int(m) * 60 + int(s), x) for m, s, x in re.findall(r'\[(\d+):(\d\d)(?:\.\d+)?\]\s*([^\n]*)', h.split('=====')[0])]
+    L = [(int(m) * 60 + float(s), x) for m, s, x in re.findall(r'\[(\d+):(\d\d(?:\.\d+)?)\]\s*([^\n]*)', h.split('=====')[0])]
     out = []
     for i, (t, x) in enumerate(L):
         W, end = words(x), L[i + 1][0] if i + 1 < len(L) else t + 3
@@ -308,7 +334,7 @@ def proof(ds):
     for n, C in enumerate(cut):
         f, a, z = os.path.join('talk', 'out', f'proof-{n}.mp3'), max(0, C[0]['t0'] - .3), C[-1]['t1'] + .3
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', str(a), '-i', mp3, '-t', str(z - a), '-c', 'copy', f], check=True)
-        h, U = listen_back(f, key), units(d, [p.get('to') or p['ch'] for p in C])
+        h, U = hear(f, key), units(d, [p.get('to') or p['ch'] for p in C])
         os.remove(f)
         r = {'from': a, 'keys': [u[0] for u in U], 'heard': h}
         if h:
