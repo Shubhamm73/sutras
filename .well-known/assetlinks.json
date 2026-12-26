@@ -1,0 +1,1 @@
+[{"relation": ["delegate_permission/common.handle_all_urls"], "target": {"namespace": "android_app", "package_name": "app.sutras.shell", "sha256_cert_fingerprints": ["82:09:56:F0:45:CD:A9:C5:EB:62:0B:41:FE:2C:24:6D:25:D5:EC:FD:A6:81:0A:AC:BA:48:0E:4B:DA:F5:03:B6"]}}]

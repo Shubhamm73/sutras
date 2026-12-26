@@ -15,9 +15,9 @@ const fail = m => { console.error('ERROR ' + m); process.exit(1); };
 if (relative(root, out).startsWith('..') || out === root) fail('--out must be a folder inside the repository');
 
 /* exactly what visitors get; anything not named here is never published */
-const FILES = ['index.html', 'sw.js', 'manifest.webmanifest', 'privacy.html', 'icon.svg',
+const FILES = ['index.html', 'sw.js', 'manifest.webmanifest', 'privacy.html', 'signed-in.html', 'icon.svg',
   ...readdirSync(root).filter(f => /^icon[-a-z0-9]*\.png$/.test(f))];
-const FOLDERS = ['fonts', 'data', 'lib', 'art'];
+const FOLDERS = ['fonts', 'data', 'lib', 'art', 'downloads', '.well-known'];
 for (const f of [...FILES, ...FOLDERS]) if (!existsSync(join(root, f))) fail('missing ' + f);
 
 rmSync(out, {recursive: true, force: true}); mkdirSync(out, {recursive: true});
@@ -46,11 +46,21 @@ for (const f of readdirSync(join(root, 'data')).filter(f => /^day-\d{4}-\d\d-\d\
   }
 }
 
+/* what the Android app reads to know whether today's edition is in, and which lines it may show in a notification (android/, Daily.kt). `at` is
+   when this copy of the day was made. The app writes down which day it has told, so a corrected day never tells twice */
+{
+  const f = readdirSync(join(root, 'data')).filter(f => /^day-\d{4}-\d\d-\d\d\.json$/.test(f)).sort().pop(), day = f && JSON.parse(readFileSync(join(root, 'data', f), 'utf8'));
+  if (day && day.fmt === 3) {
+    const P = (day.posts || []).filter(p => /^[a-z0-9-]+$/.test(p.key || '') && p.top), brief = join(root, 'data/audio/brief-' + day.date), rec = existsSync(brief + '.mp3') && existsSync(brief + '.json');
+    writeFileSync(join(out, 'data/today.json'), JSON.stringify({date: day.date, at: day.made && day.made.at || day.updated || '', rec, top: P[0] ? P[0].top : '', posts: P.map(p => ({key: p.key, top: p.top, mood: p.mood || ''}))}) + '\n');
+  }
+}
+
 /* fresh copies of the page, the worker and the day files on every visit, as GitHub Pages gave them (max 10 minutes there);
    the app's own offline copy (sw.js) is what makes it open without the network */
 writeFileSync(join(out, '_headers'), [
-  '/', '/index.html', '/sw.js', '/manifest.webmanifest', '/data/*', '/lib/*', '/s/*'
-].map(p => p + '\n  Cache-Control: no-cache').join('\n') + '\n/art/*\n  Cache-Control: public, max-age=604800\n/fonts/*\n  Cache-Control: public, max-age=2592000\n');
+  '/', '/index.html', '/sw.js', '/manifest.webmanifest', '/data/*', '/lib/*', '/s/*', '/signed-in'
+].map(p => p + '\n  Cache-Control: no-cache').join('\n') + '\n/downloads/*\n  Cache-Control: no-store\n/downloads/sutras-android.apk\n  Content-Type: application/vnd.android.package-archive\n/.well-known/*\n  Cache-Control: no-store\n/art/*\n  Cache-Control: public, max-age=604800\n/fonts/*\n  Cache-Control: public, max-age=2592000\n');
 
 if (!plain) {
   let esbuild;

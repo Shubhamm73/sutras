@@ -15,6 +15,10 @@ Nothing goes live that misses this: every tap, swipe, screen and transition, inc
 - [x] "It never ever happens again in daily edition Antigravity runs": rules 3.5. A slip in a file no longer costs the morning or its recording, a refused file is tried again, a day that waits for its recording can be finished by a second push, and nothing pays twice (scripts/test_day3.py, 10). Repeats, promises, market holidays, copied sentences and proofs about something else are looked for (11).
 - [x] "I want permanent solution", and no second reader ("This solution will increase cost"): rules 3.6 let the writer do its best in one go. Each idea gets a four-line card before a word is written (who, you, really?, last), four real pairs of 25 December show fine beside strong, and what proved nothing is gone (read, raised, cut, five spare drafts). Finished posts wait in the reserve for a weak one, two a day at most.
 
+## 25 Dec 2026: the Android app (his ask of 25 Dec)
+- [x] Built and tried on Android 14 and 15: the same site in a full-screen app, listening with the screen off, sign-in, Send and save, two notifications, updates from inside it, and the row in Settings. docs/ANDROID.md.
+- [x] Published, on his yes of 26 Dec.
+- [ ] On his S23: install, sign in, one listen with the screen off, one notification tap.
 ## 25 Dec 2026: the app (his asks of 24 Dec, 10:48 PM, to 25 Dec, 12:03 PM IST)
 - [x] Home flickered on his phone and was jerky on laptop and tablet. A picture's whole turn was tied to about 150 dots of scroll, so a quick swipe ran it in 50 ms, and Chrome's address bar moved it again. Now a turn takes two thirds of a second at least, and the bar moves nothing.
 - [x] The thread broke at each swipe on laptop and tablet. It is one line now, down the gutter beside the words, with a loop thrown round the thing in each picture.
@@ -121,7 +125,7 @@ Root cause, from the Gansu quake story: every part (headline, hook, text, number
 - No owl mascot.
 - Poems keep Roman script.
 - Test the part, then the whole (his rule, 18 Dec): while fixing, run only the checks for the part changed ([part: ...] in the commit message, or a workflow's inputs); run everything once at the end, and only that full run counts for main (AGENTS.md).
-- No notifications, ever: no push, reminder, badge or permission prompt (Shubham, 20 Dec 2026).
+- No streaks, badges or unread counts. The website never asks to send notifications. The Android app may send today's edition and a quick story (docs/ANDROID.md). Corrected 25 Dec 2026: "no notifications, ever" was Shubham speaking of Claude's own messages, not of Sutras.
 - No read-aloud of single cards; the spoken briefing is the only audio (Shubham, 20 Dec 2026).
 - Today is 12 new posts plus up to 3 review cards (Shubham, 20 Dec 2026).
 
@@ -390,7 +394,7 @@ Audit of main 0141b0a (sutras-audit in the project folder). Each finding checked
 - [ ] C2. Not tested on his S23 or a real iPhone: the real back gesture and the installed iOS edge swipe.
 
 ## 25 upgrades (20 Dec 2026, owner-approved)
-- [x] R0. Standing rules recorded: no notifications ever, no single-card read-aloud, Today = 12 new + up to 3 review cards.
+- [x] R0. Standing rules recorded: no notifications ever (corrected 25 Dec 2026, see Standing rules), no single-card read-aloud, Today = 12 new + up to 3 review cards.
 - [x] R1–R2, R4, R15. Finite 12+3 Today (`today`, `TODAY_FROM`), max 3 review/carried cards under "Back for review" (no count), zero unread counts/rings, World now folded into News.
 - [x] R5. Feed holds still: deterministic daily shuffle, bounded preload, no post-paint redraws or timers.
 - [x] R3, R6–R10. Hook first (`HOOK_FROM`), story words on first screen (compact level switch, capped hero media, no duplicate steps), 6 varied looks (`look`, `ba`), picture+`see` on every lesson/timeless (`PIC_ALL_FROM`), unified Guess first (`GUESS_FROM`), one `mkCard` design everywhere.

@@ -276,6 +276,7 @@ def markets(src, ds):
 def keep_recording(d, ds):
     """a paid recording outlives a correction: the parts whose words are still the day's stay, the others leave the list, and
     the app passes over a post that has no part"""
+    import day3
     import make_briefing as M
     jp = os.path.join(DATA, 'audio', f'brief-{ds}.json')
     if not os.path.exists(jp):
@@ -286,6 +287,9 @@ def keep_recording(d, ds):
         k = (p['ch'], p.get('to'))
         now[k] = f'{now[k]} {p["say"]}' if k in now else p['say']
     parts = [p for p in j.get('parts') or [] if p.get('ch') in ('hello', 'bye') or now.get((p.get('ch'), p.get('to'))) == p.get('say')]
+    if j.get('src') == 'talk':   # told in words of its own (scripts/make_talk.py): a story goes when the post it tells has changed
+        face = {p.get('key'): day3.face_mark(p) for p in day3.posts_of(d)}
+        parts = [p for p in j.get('parts') or [] if p.get('ch') in ('hello', 'bye') or p.get('of') == face.get(p.get('to'), '')]
     gone = [p.get('to') or p.get('ch') for p in j.get('parts') or [] if p not in parts]
     if gone:
         j['parts'] = parts

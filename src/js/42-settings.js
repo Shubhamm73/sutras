@@ -1,8 +1,11 @@
 /* ---------- settings: light mode, text size, sign-in, install, a copy of the book, a fresh install ---------- */
 const SET=Object.assign({lt:false},obj(ls.get('dr_set',{})));
-function themeSet(on){SET.lt=!!on;ls.set('dr_set',{...obj(ls.get('dr_set',{})),lt:SET.lt});const f=()=>{document.documentElement.classList.toggle('lt',SET.lt);const m=$('meta[name=theme-color]');if(m)m.content=SET.lt?'#ffffff':'#000000'};
+function themeSet(on){SET.lt=!!on;ls.set('dr_set',{...obj(ls.get('dr_set',{})),lt:SET.lt});const f=()=>{document.documentElement.classList.toggle('lt',SET.lt);const m=$('meta[name=theme-color]');if(m)m.content=SET.lt?'#ffffff':'#000000';if(APP.on)APP.bars(SET.lt)};
  /* the pictures are drawn for the page they stand on: near ones are drawn again */
- const again=()=>$$('.box').forEach(b=>{const h=b.closest('.post,.sk,.story');if(b._on&&b._o){const o=b._o;b._o=null;fill(b,o)}});const re=()=>{again();CLOTH.redo()};if(document.startViewTransition&&!RM.matches)document.startViewTransition(f).finished.then(re,re);else{f();re()}}
+ const again=()=>$$('.box').forEach(b=>{const h=b.closest('.post,.sk,.story');if(b._on&&b._o){const o=b._o;b._o=null;fill(b,o)}});const re=()=>{again();CLOTH.redo()};
+ /* in the Android app the browser's own way holds the old picture still for seconds, so the page goes through its new colour instead */
+ if(APP.on&&!RM.matches){const v=el('thv');v.style.background=SET.lt?'#fff':'#000';document.body.append(v);const a=v.animate([{opacity:0},{opacity:1}],{duration:130,easing:'ease-out',fill:'both'});a.onfinish=()=>{f();re();requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=v.animate([{opacity:1},{opacity:0}],{duration:240,easing:'ease-out',fill:'both'});b.onfinish=()=>v.remove()}))}}
+ else if(document.startViewTransition&&!RM.matches)document.startViewTransition(f).finished.then(re,re);else{f();re()}}
 const TSZ={s:'Smaller',m:'Standard',l:'Larger',x:'Largest'};const tszOf=()=>{const v=ls.get('dr_tsz','m');return TSZ[v]?v:'m'};const tszApply=()=>{document.documentElement.dataset.tsz=tszOf()};tszApply();
 const standalone=()=>['standalone','fullscreen','minimal-ui'].some(m=>matchMedia('(display-mode: '+m+')').matches)||navigator.standalone===true;
 let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e});addEventListener('appinstalled',()=>{bip=null;ls.set('dr_inst',1);tally('install');toast('Installed. Open Sutras from your apps.')});
@@ -14,6 +17,7 @@ async function freshInstall(){try{ls.set('dr_fresh',Date.now());if('serviceWorke
 function exportBook(){const K=keptList(),o=['# My Sutras','','## Kept',''];for(const k of K)o.push('> '+lineOf(k.s),'',(k.s.top||k.s.t||'')+(k.s.d?' ('+k.s.d+')':''),'');const N=Object.values(ST.notes).filter(n=>n&&n._note);if(N.length){o.push('## Written','');for(const n of N)o.push('- '+n._note+' ('+(n.top||n.t||'')+')')}
  const H=Object.values(ST.hl).filter(s=>isObj(s)&&Array.isArray(s._hl));if(H.length){o.push('','## Marked','');for(const s of H)for(const h of s._hl)o.push('- '+(typeof h=='string'?h:h&&(h.t||h.x)||'')+' ('+(s.t||s.top||'')+')')}
  const W=Object.entries(ST.words).filter(([,v])=>v&&v.m);if(W.length){o.push('','## Words','');for(const[w,v]of W)o.push('- '+(v.t||w)+': '+v.m)}
+ if(APP.on){APP.ask('text',{name:'my-sutras.md',text:o.join('\n')}).then(r=>{if(r.ok)toast('Your book is saved.');else if(!r.left)toast('It couldn’t be saved there.')});return}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([o.join('\n')],{type:'text/markdown'}));a.download='my-sutras.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 /* a small sample of a post stands at the top, and every choice shows on it at once */
 const RATES={s:'Slower',m:'Normal',f:'Faster'};
@@ -25,7 +29,8 @@ function setOpen(){const e=layer('older setv',null,{label:'Settings'}),p=LIST.fi
  ${grp('Reading',`<div class="set"><div><b>Text size</b></div><p class="tzs">${Object.entries(TSZ).map(([k,n],i)=>`<button data-tsz="${k}" class="${k==tszOf()?'on':''}" aria-pressed="${k==tszOf()}" aria-label="${n}"><span style="font-size:${[16,20,25,31][i]}px">A</span></button>`).join('')}</p></div>`)}
  ${grp('Listening',sw('bell','A bell between posts','And a few words on what comes next.',SET.bell!==false)+`<div class="set"><div><b>Voice</b></div><p class="seg">${Object.entries(RATES).map(([k,n])=>`<button data-rate="${k}" class="${k==(SET.rate||'m')?'on':''}" aria-pressed="${k==(SET.rate||'m')}">${n}</button>`).join('')}</p></div>`)}
  ${acBox()?grp('Your account',acBox()):''}
- ${grp('The app',(standalone()?'':row('inst','Install Sutras','Opens full screen, like any other app.'))+row('exp','Save a copy of your book','One text file.')+row('fresh','Fresh install','The newest version. Everything you saved stays.')+`<a class="set" href="privacy.html"><div><b>Privacy</b></div></a>`)}
+ ${noteGroup()}
+ ${grp('The app',appRow()+row('exp','Save a copy of your book','One text file.')+row('fresh','Fresh install','The newest version. Everything you saved stays.')+`<a class="set" href="privacy.html"><div><b>Privacy</b></div></a>`)}
  <p class="tip">Press and hold any post to write a note, or to see fewer like it.</p></div>`;
  {const b=$('.ssm .box',e);b._p=p;COL(b.parentNode,o);setTimeout(()=>fill(b,o),RM.matches?0:380)}
  e.append(el('bk',ic('back'),'button'));$('.bk',e).setAttribute('aria-label','Back');$('.bk',e).onclick=back;let arm=0;

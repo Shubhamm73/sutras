@@ -24,6 +24,12 @@ Setting it up from nothing (about 20 minutes)
 4. Supabase, SQL Editor: run supabase/schema.sql (safe to run again).
 5. Open the app, You, Sign in with Google. You should come back signed in with "Last synced" under the box.
 
+In the Android app
+Google doesn't allow its sign-in inside an app's own page, so the app opens it in a browser tab over itself. The way back carries only a
+one-time code (PKCE: acSignInApp and acBackApp in src/js/50-accounts.js), never a token, and is worth nothing without the secret the app
+kept. It lands on /signed-in, which Android gives straight to the app (.well-known/assetlinks.json); if the phone doesn't, that page
+shows "Open Sutras". The redirect URL in step 3 already covers it. The website's own sign-in is as it was.
+
 If sign-in stops working
 - "redirect_uri_mismatch" from Google: the redirect URI in step 2 does not match the Supabase project exactly.
 - Back in the app with "Sign-in did not finish": the redirect URL in step 3 is missing, or Google is off in Supabase.

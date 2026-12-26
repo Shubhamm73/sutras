@@ -1,0 +1,7 @@
+<resources>
+    <!-- black from the first frame, with the same mark in the same place until the page has drawn: no white flash -->
+    <style name="Sutras" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@drawable/splash</item><item name="android:colorAccent">@color/thread</item><item name="android:statusBarColor">@android:color/transparent</item><item name="android:navigationBarColor">@android:color/transparent</item><item name="android:windowLightStatusBar">false</item>
+    </style>
+    <style name="SutrasLight" parent="Sutras" />
+</resources>
