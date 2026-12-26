@@ -9,6 +9,8 @@ data/audio/talk-DATE.json: {date, hello, bye, posts: [{key, tone, turn, say: [pa
 paragraph where the page opens. TONES holds the ways of speaking: a few words each, one voice, never an accent.
 GEMINI_API_KEY here is the repository secret GEMINI_API_KEY_FREE, from a Google project with no billing. A refusal is a stop: nothing
 falls back to a paid key. A reading that was made is kept (raw-NAME.flac) and never asked for again.
+The readings and what was heard in them (talk/), and the workflows that ran this (talk.yml, hear.yml), are on the branch claude/project-thread-9kchqk.
+Word check: two listeners, since one alone missed a "long pause" read aloud and nobody asked for the sentence the voice once added (talk/cuts.json).
 """
 import base64, json, os, re, subprocess, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
