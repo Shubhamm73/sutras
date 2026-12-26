@@ -204,13 +204,14 @@ if (PARTS.includes('saved')) {
     for (const e of new Set(p.errs)) P(w, 'error ' + e); note.push('old phone: everything saved is there and opens'); await p.context().close(); S.close(); }]);
   const nextSun = (() => { const d = new Date(DAY + 'T00:00:00Z'); do d.setUTCDate(d.getUTCDate() + 1); while (d.getUTCDay()); return d.toISOString().slice(0, 10); })();
   const plus = n => new Date(Date.parse(DAY + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+  const least = plus(1) === nextSun ? 3 : 8; /* the morning after a Saturday's edition is a Sunday, whose page is short */
   /* name, options, extra files, what must be true */
   const CASES = [
     ['empty book', {}, {}, async (p, w) => { await p.locator('[data-nav=book]').click(); await wait(700); if (!(await p.locator('.bke .line').count())) P(w, 'says nothing'); }],
     ['Sunday, nothing kept', {day: nextSun}, {}, async (p, w) => { if (await p.locator('#home article.post').count() < 3) P(w, 'the Sunday page is empty'); }],
     ['Sunday, with keeps', {day: nextSun, store: old}, {}, async (p, w) => { if (await p.locator('#home .sun').count() < 1 || await p.locator('#home article.post').count() < 3) P(w, 'the Sunday page is empty'); }],
-    ['no file this morning, 8 am', {day: plus(1)}, {}, async (p, w) => { if (await p.locator('#home article.post').count() < 8) P(w, 'the page is empty'); }],
-    ['no file this morning, noon', {day: plus(1), hour: 12}, {}, async (p, w) => { if (await p.locator('#home article.post').count() < 8) P(w, 'the page is empty'); }],
+    ['no file this morning, 8 am', {day: plus(1)}, {}, async (p, w) => { if (await p.locator('#home article.post').count() < least) P(w, 'the page is empty'); }],
+    ['no file this morning, noon', {day: plus(1), hour: 12}, {}, async (p, w) => { if (await p.locator('#home article.post').count() < least) P(w, 'the page is empty'); }],
     ['today’s file is broken', {}, {'/data/latest.json': '{"date":"' + DAY + '","posts":[{"top"'}, async (p, w) => { if (await p.locator('#home article.post').count() < 8) P(w, 'the page is empty'); }],
     ['no day file at all', {}, {'/data/latest.json': null, '/data/index.json': null, ['/data/day-' + DAY + '.json']: null}, async (p, w) => { if (await p.locator('#home article.post').count() < 8) P(w, 'the reserve posts do not show'); }],
     ['odd posts in the file', {}, {'/data/latest.json': JSON.stringify({...DAYJ, posts: [null, 7, {top: 'no key'}, {key: 'x', top: 'Only an opening line.'}, ...(DAYJ.posts || [])]})}, async (p, w) => { if (await p.locator('#home article.post').count() < 8) P(w, 'the page is empty'); }],
@@ -275,6 +276,8 @@ if (PARTS.includes('saved') && DAYJ.fmt === 3) jobs.push(['a quick swipe and the
   note.push(`${w}: a turn takes ${said.join(', ')} ms, and the bar moves nothing`); S.close(); }]);
 /* a day made better after the reader opened it: the places of posts that have left it are filled with posts not shown before, and stay so */
 if (PARTS.includes('saved') && DAYJ.fmt === 3) jobs.push(['the edition changed at noon', async () => { const w = 'the edition changed at noon', S = await site(), p = await page(412, 915), ids = () => p.evaluate(() => [...document.querySelectorAll('#home article.post')].map(a => a.dataset.id)); await open(p, S.url); const a = await ids();
+  /* its own page is left first: while it stood open it could write its list of seen posts over the one put here */
+  await p.goto(S.url + 'privacy.html');
   const left = [0, 3, 4, a.length - 1], away = DAYJ.posts.map(q => 'p:' + q.key).filter(i => !a.includes(i)); await p.evaluate(([left, seen]) => { const d = JSON.parse(localStorage.dr_day3); for (const i of left) d.ids[i] = 'p:a-post-that-has-left-' + i; localStorage.dr_day3 = JSON.stringify(d); if (seen) { const s = JSON.parse(localStorage.dr_seen || '{}'); s[seen] = Date.now(); localStorage.dr_seen = JSON.stringify(s); } }, [left, away.length > 4 ? away[0] : '']);
   await open(p, S.url); const b = await ids(); if (b.length !== a.length) P(w, `${b.length} posts in place of ${a.length}`); if (new Set(b).size !== b.length) P(w, 'a post stands twice'); if (a.some((x, i) => !left.includes(i) && b[i] !== x)) P(w, 'a post that stayed has moved'); if (away.length > 4 && b.includes(away[0])) P(w, 'a place went to a post already seen'); if ((DAYJ.posts.find(q => 'p:' + q.key === b[0]) || {}).mood === 'grim') P(w, 'it opens on a sad post');
   await open(p, S.url); if (JSON.stringify(await ids()) !== JSON.stringify(b)) P(w, 'the next open chose again'); for (const e of new Set(p.errs)) P(w, 'error ' + e); note.push(`${w}: ${left.length} empty places filled`); await p.context().close(); S.close(); }]);
