@@ -1,12 +1,37 @@
 {
  "date": "2026-12-26",
- "why": "the three stories he said yes to: key, voice and tones",
+ "why": "the other seventeen stories of the day, hello and bye: four readings",
  "readings": {
-  "test1": [
-   "gita-2-47-akarmani",
-   "meghalaya-rat-hole-blast",
-   "unexpected-text-check-in"
+  "r1": [
+   "hello",
+   "trump-gcc-review-india-silent",
+   "naluvedapathy-trees-tsunami",
+   "nz-adelaide-fisher-law-student",
+   "health-insurance-room-rent-xray"
+  ],
+  "r2": [
+   "khayyam-moving-finger",
+   "meta-muse-glimmer-64gb-demo",
+   "alexis-st-martin-silk-string",
+   "brihadaranyaka-da-da-da"
+  ],
+  "r3": [
+   "care-killed-the-cat",
+   "men-shock-button-alone",
+   "premchand-idgah-chimta",
+   "friendly-floatees-pacific-gyre"
+  ],
+  "r4": [
+   "john-clare-i-am",
+   "jaipur-pink-before-1876",
+   "rbi-upi-auto-100-penalty",
+   "kumble-broken-jaw-joke",
+   "banana-candy-jargonelle-pear",
+   "bye"
   ]
  },
- "keep": []
+ "keep": [
+  51920045845
+ ],
+ "wait": 60
 }
