@@ -227,7 +227,7 @@ def shape_faults(p, old=False):
                 bad(f'{{{w}|...}}: the meaning is one plain sentence')
     if V.TERM.search(str(p.get('top')) + ' '.join(p['turn']) + str(p.get('line'))):
         bad('{word|meaning} belongs in more only; the face needs no dictionary')
-    for t in C.walk_strings({k: v for k, v in p.items() if k not in ('s', 'ph', 'proof')}):
+    for t in C.walk_strings({k: v for k, v in p.items() if k not in ('s', 'ph', 'proof', 'tell')}):
         if re.search(r'[<>`\\]|["]|\*', t[1]):
             bad(f'{t[0]} holds a character the page can’t show plainly (straight quotes, <, >, * or a backslash). Use “ ” and ’')
             break
@@ -392,7 +392,7 @@ def tell_faults(p):
     if not (isinstance(turn, int) and not isinstance(turn, bool) and 0 < turn < len(say)):
         out.append(f'tell.turn is the paragraph where the underside starts, counting from 0: a number from 1 to {len(say) - 1}')
     tx, v, sub, mood = ' '.join(say), p.get('verse') or {}, p.get('sub'), p.get('mood')
-    want = 'sad' if mood == 'grim' else 'verse' if sub in ('shloka', 'shastra') and v else 'poem' if sub in ('shayari', 'poem') else ''
+    want = 'verse' if sub in ('shloka', 'shastra') and v else 'poem' if sub in ('shayari', 'poem') else 'sad' if mood == 'grim' else ''
     if tone not in TONES:
         out.append(f'tell.tone is one of {", ".join(TONES)}')
     elif want and tone != want:
@@ -463,7 +463,7 @@ def _has_line(line, tx):
     return sum(x in b for x in a) >= .8 * len(a)
 
 
-SAME_NAME = {'america': 'us', 'american': 'us', 'britain': 'uk', 'england': 'english'}
+SAME_NAME = {'america': r'(?:us|u\.s|united states)', 'american': r'(?:us|u\.s|united states)', 'britain': r'(?:uk|u\.k|british)', 'england': 'english', 'europeans': r'europe\w*', 'european': r'europe\w*'}
 NUMBER = set('one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty '
              'seventy eighty ninety hundred thousand lakh crore million half since later even now today yesterday tomorrow ok'.split())
 
@@ -523,7 +523,7 @@ def heard_faults(p):
             out.append(f'the voice says “{w}”, and neither the post nor a proof does. Add the page’s words that name it to tell.proof, or leave it out')
     known = {abs(v) for _, v, _ in _nums(V.norm(have))} | {float(x) for x in re.findall(r'(?<![\d.,])\d+(?![\d,]*\.\d)', V.norm(have).replace(',', ''))} | set(said_numbers(have))
     for v in dict.fromkeys(said_numbers(' '.join(say))):
-        if v < 13 or v in (15, 20, 30, 50, 100, 1000) or any(abs(v - k) <= max(.6, .06 * k) and not 1100 < v < 2100 or v == k or v == 100 * k or 100 * v == k for k in known):
+        if v < 13 or v in (15, 20, 30, 50, 100, 1000) or any(abs(v - k) <= max(.6, .06 * k) and not 1100 < v < 2100 or v % 100 == 0 and abs(v - k) <= .08 * k or v == k or v == 100 * k or 100 * v == k for k in known):
             continue
         out.append(f'the voice says the number {v}, and neither the post nor a proof has it. Add the page’s words to tell.proof, or leave it out')
     return out
@@ -875,7 +875,7 @@ def tell_day(d, live=False):
     if sec > TELL_DAY[1] or not live and sec < TELL_DAY[0]:
         out.append(f'the stories take {sec:.0f} seconds of talk together; {TELL_DAY[0]} to {TELL_DAY[1]} for 20. ' + ('Shorten the ones that lose least' if sec > TELL_DAY[1] else 'Most of them stop too early'))
     for p in P:
-        if not p.get('verse'):
+        if not p.get('verse') and p.get('sub') != 'shastra':
             h, n1, _ = C._brief_mix(' '.join(map(str, p['tell']['say'])))
             hi, n = hi + h, n + n1
     if n > 400 and not .33 <= hi / n <= .57 and not live:

@@ -26,7 +26,7 @@ One JSON file: UTF-8, plain text only, curly quotes “ ” ’, no HTML, no * o
 | turn | a list of 1 to 3 paragraphs, about 40 to 90 words together |
 | line | the sutra, up to 115 characters |
 | more | a list of 2 to 5 paragraphs, about 90 to 180 words together. One may be a question the reader taps: {"q": "...", "a": "..."}, never on a grim post or one with a verse. At most two hard words, explained like this: {fiscal deficit\|What the government spends beyond what it earns.} |
-| say | ["the ordinary side", "the turn and the line"], spoken, about 40 words together, 50 at most (62 with a verse) |
+| tell | the story told aloud. Below |
 | s | 1 to 4 pages you opened: ["Publisher", "https://the exact page"]. News: two different sites |
 | proof | [[1, "the page's own words"], ...] where 1 means the first page in s. Copy exactly, 3 to 60 words, the sentence your turn stands on, and every figure on the face must be in one (or be a year in the page's address). Write an everyday number in words: "a one-rupee coin", "at thirty-six" |
 | scene | how the post opens: docs/SCENES.md |
@@ -47,7 +47,14 @@ One JSON file: UTF-8, plain text only, curly quotes “ ” ’, no HTML, no * o
 For a shloka: {"by": "Bhagavad Gita", "at": "6.35", "lines", "roman", "en"} and no years; `en` is our own plain words.
 Readers see top, the verse, turn, line, do. Hindi and Urdu lines are in Devanagari with `roman`; English poems have none. `year` is when the lines were first published, or the poet's last year, and must be before 1929. A translated verse has `tr`: "Edward FitzGerald, 1859" (also before 1929) or "Sutras" for our own. Print the wording of that year: many sites show a translator's later correction. End where the thought ends, never on a comma in mid-sentence.
 Find the lines on two different sites under this name and follow the better page letter by letter. For a poet marked NO LINES, write lines of our own on their idea, set `own`: true, and say in more that the lines are ours.
-In `say`, a Hindi, Urdu or Sanskrit verse is spoken word for word. Of an English poem, speak at least the line the post rests on.
+In `tell.say`, a Hindi, Urdu or Sanskrit verse is spoken word for word, a shloka's lines in a paragraph of their own: the voice recites that paragraph as Sanskrit. Of an English poem, speak at least the line the post rests on.
+
+## Told aloud
+```json
+{"tone": "friend", "turn": 1, "say": ["first paragraph", "second", "..."],
+ "s": [["Publisher", "https://a page opened only for this"]], "proof": [[1, "the page's own words"], [3, "..."]]}
+```
+`say`: 2 to 9 short paragraphs, no digits, no quote marks but “ ”. `turn`: the paragraph where the underside starts, counting from 0; the app's picture opens there. `s`: up to two more pages, or leave it out. In `proof` the pages are counted through the post's `s` and on into this one: with two pages in the post, 3 is the first here. tone: verse for a shloka, poem for every shayari and poem, sad for any other grim post, play only when mood is light.
 
 ## A photo
 Look on Wikimedia Commons for the thing itself (the person, the ground, the street), never a stand-in.

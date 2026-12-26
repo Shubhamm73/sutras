@@ -4,6 +4,15 @@
 "Always make sure polished, refined, and smooth like butter experience across all app is a must have and non-negotiable."
 Nothing goes live that misses this: every tap, swipe, screen and transition, including older parts that a change touches, is checked on screen at phone, tablet landscape and laptop sizes and timed for smoothness (scripts/feel_check.mjs and scripts/scroll_perf.mjs) before it is pushed.
 
+## 26 Dec 2026: the spoken briefing becomes a wise friend (his asks, 12:24 to 3:45 PM IST), rules 4.0
+"It should feel like a friend talking to you, but a very wise and knowledgeable friend." "Dynamically allocated time for each post based on their topic, their intensity."
+- [x] 26 December told again in the new way on his free key. He heard it at 3:45 PM: "Everything looks fine."
+- [x] Every morning: the writer tells each story in `tell`, in other words than the page and with one more true thing (DAILY-EDITION.md, Telling it aloud; docs/GOLD.md, Told aloud). The checker looks at length, Hindi, numbers, names, proofs and the verse. A telling that fails costs the story its sound, never its place.
+- [x] "The paid key only been used if there is no other option": the free key reads first and waits up to 40 minutes. Then the paid one, only for what is missing, half price only, ₹28 a day at most. recorded.json says which key read each day. The paid way is untried: Google's half-price page doesn't name this voice.
+- [x] "The pronunciation need to be very native to Sanskrit": a shloka is read from its own letters as a part of its own, recited slowly, every short a sounded. Five ways were tried; this one came first.
+- [x] "Whenever there is a sad news, this following news never should be very happily or very funny": two calm or warm posts after a sad one, in the file and in every reader's own 15 (scripts/test_order.mjs), and a longer quiet before the next.
+- [ ] His ear: the shloka of the first morning made this way.
+
 ## 25 Dec 2026: Gemini's first edition, read (his ask, 11:37 AM IST)
 - [x] All 20 posts read against the rules and their sources. Strong. Corrected: a line copied whole from its source page, two of Rumi's lines in a later wording than 1926, "failure" for "death" in Gita 3.35, SpaceX's state, a cell's "wall", a bamboo flute, and four claims a little too strong.
 - [x] Rules 3.3 from it: your words and never the page's (checked), the small words are facts too, no shop's blog as proof, no picture twice in a day (checked), one of the two poets is lesser known every day (checked), `do` is one act, India first.

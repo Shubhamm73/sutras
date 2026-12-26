@@ -21,22 +21,6 @@ Bold is `top`, italic is `line`. docs/gold.json holds these and more, whole: loo
 
 Why it works: It looks hard at one word, and the comfort is in that word.
 
-> **It’s past one in the morning, and you’re watching a video about discipline.**
->
-> नात्यश्नतस्तु योगोऽस्ति न चैकान्तमनश्नतः।  
-> न चातिस्वप्नशीलस्य जाग्रतो नैव चार्जुन॥  
-> (Bhagavad Gita 6.16)
->
-> You’d think a holy book would be proud of the man who starves himself and never sleeps. This one puts him in the same list as the man who can’t stop eating and the man who won’t get up.
->
-> And it’s being said to a soldier, on the field, before a war. If there was ever a day for skipping dinner and pushing through, it was that one.
->
-> *Some of what you call willpower is only sleep.*
->
-> Do: Tonight, put the phone in another room at the hour you’d tell a younger brother to.
-
-Why it works: The verse surprises the reader, and nobody is scolded.
-
 ## Shastra
 
 > **You’ve been meaning to go and see someone. After this project, you said. After Holi.**
@@ -135,42 +119,6 @@ Why it works: The line keeps its beauty, and the reader gets a use for it.
 
 Why it works: Everybody has done this, and nobody is told off. The textbook word is nowhere on the face.
 
-## AI
-
-> **Ask an AI something odd and it answers like a professor. Then you check, and it’s wrong.**
->
-> Think of it as sitting an exam. These models are mostly scored the way we were at school: a right answer gets a mark, a blank gets nothing, and a confident guess costs you nothing.
->
-> So it learned what every student learns. Never leave a blank.
->
-> *It never learned to say “pata nahin”. Nobody gave marks for it.*
-
-Why it works: A hard idea explained by an exam the reader has sat through.
-
-## Sport
-
-> **Everybody came to watch Sachin’s cover drive.**
->
-> In Sydney, in January 2004, he didn’t play it. He’d had a miserable series, with two ducks and a habit of getting caught behind. The shot he loved was the one getting him out.
->
-> So he left it alone. For more than ten hours he let those balls go by and scored everywhere else. He made 241 not out, with 33 fours, and not one of them was a cover drive.
->
-> *Some months, the bravest thing you can do is leave your best shot at home.*
-
-Why it works: It’s about cricket until the last line, then it’s about you, and it never says so.
-
-## Power and money
-
-> **Your ₹10 biscuit packet still costs ₹10.**
->
-> There’s just less biscuit in it. A report this month says the ₹10 Parle-G has shrunk by 11%, Good Day Cashew by 12% and Bourbon by 17%.
->
-> Sugar costs about 30% more than last year, and wheat is up too. A packet at ₹11 would start an argument at the shop. A lighter one goes home without a word.
->
-> *Everyone reads the price. Hardly anyone reads the grams.*
-
-Why it works: Not a word about inflation. Two people at a shop counter carry it.
-
 ## News
 
 > **Kenya’s Ebola outbreak ended this week. You probably never heard that it had begun.**
@@ -195,11 +143,34 @@ Why it works: The news is inside “nothing happened”, and each figure means s
 
 Why it works: The joke is in the facts. Nobody added a joke.
 
-## The voice
-`say` for the gym-bag post. English and Hindi inside the same thought, and a breath between the two parts:
-> “भाई, gym चल। सारा गुस्सा निकल जाएगा।”
+## Told aloud
+He heard these two on 26 December 2026 and said yes. Sad news, a friend's story and more are under `told` in docs/gold.json. Never tell the page again: look what each one adds.
+
+A shloka (the post above it says only that the verse shuts the lazy exit):
+> कर्मण्येवाधिकारस्ते मा फलेषु कदाचन। मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि।
 >
-> नहीं निकलता। Researchers looked at a hundred and fifty-four studies. Hitting things didn’t help, और jogging से गुस्सा बढ़ भी सकता है। What worked was slow breathing.
+> यह श्लोक हमने इतनी बार सुना है कि अब ठीक से सुनाई ही नहीं देता। और मतलब हम एक ही निकालते हैं, काम करो, result की चिंता छोड़ो।
+>
+> पर इसमें चार बातें हैं। ज़रा धीरे-धीरे चलते हैं।
+>
+> पहली, आपका अधिकार काम पर है। अधिकार मतलब आपका हिस्सा, जो सच में आपके हाथ में है। दूसरी, फल पर वह हक़ कभी नहीं था। Interview की तैयारी आपकी है, selection आपका नहीं। तीसरी, फल को काम की वजह मत बनाइए, वरना जिस दिन फल नहीं दिखेगा, उस दिन काम भी रुक जाएगा।
+>
+> और चौथी, काम न करने से भी मत चिपकिए। यह बात उस आदमी से कही जा रही है, जो मैदान के बीच में धनुष रखकर बैठ गया है।
+>
+> यहाँ शंकराचार्य ने हमारे मन का सवाल पकड़ा। अगर फल चाहना ही नहीं है, तो इतनी तकलीफ़ वाला काम करें ही क्यों? बस यही चोर दरवाज़ा है। हम कहते हैं, I’m detached, मुझे फ़र्क़ नहीं पड़ता। और कई बार बात बस इतनी होती है कि डर लग रहा है।
+>
+> तो क्या result के बारे में सोचें ही नहीं? गांधीजी ने गीता पर लिखते हुए साफ़ कहा, ऐसा नहीं है। काम से पहले पता होना चाहिए कि उससे क्या निकलेगा, वह कैसे होगा, और हममें उतनी ताक़त है या नहीं। पर जो हर वक़्त result को ही देखता रहता है, काम के बीच में उसी की हिम्मत टूटती है।
+>
+> अब उस एक मुश्किल message को याद कीजिए, जो आप टाल रहे हैं। क्या लिखना है, यह आपका है। Send दबाना आपका है। जवाब क्या आएगा, कब आएगा, आएगा भी या नहीं, वह आपका था ही नहीं। इसमें एक relief है ना? आधा बोझ तो उस चीज़ का था, जो आपकी थी ही नहीं।
+
+Why it works: All four parts are said in words a tired person can use, with an interview and a message in them. It asks the question the listener is asking, twice, and lets Shankaracharya and Gandhi answer. The page has neither.
+
+A small thing, in half a minute:
+> Banana toffee never really tastes like a banana, है ना?
+>
+> अब मज़ेदार बात सुनिए। In America, the fake one came first. In eighteen seventy-six, at a big fair in Philadelphia, people paid ten cents for a real banana, और बहुतों के लिए वह नई चीज़ थी। By then, the fake flavour had already been on sale for about ten years.
+>
+> यानी toffee ने पहले ही बता दिया था कि केला कैसा होता है। Then the real one turned up, और नक़ल से मेल ही नहीं खाया।
 
 ## Fine, and strong
 These pairs are from the edition of 25 December 2026. Every “fine” one passed the checker and was true. Every “strong” one is the same story, from the moment somebody does something.
@@ -214,12 +185,7 @@ Its card. *who:* an AI agent that wants to pass, changing names in work it copie
 *Strong:* Everybody saw Ishan Kishan’s 82 in Cuttack on Thursday, and how his back locked up before the end. / Three Decembers ago he told the Indian team that his mind was worn out, and he went home. When the board made its next list of contracts, his name wasn’t on it. So he played for Jharkhand, and led them to a cup they had never won. / **It took him 785 days to get back from saying he was tired.**
 The first is the scorecard. The second starts where the reader’s own news stopped.
 
-**3. The poem explained, and the poem looked at**
-*Fine:* Someone asks how you’ve been, and then talks about their own week. / Everyone in the room loves the flute’s music, and everyone hears their own mood in it. That’s why you can sit with friends and still walk out feeling unseen. / **Most people don’t meet you. They meet the version of you that fits their day.**  
-*Strong:* The same top. / The one complaining in these lines is a flute. It was cut from a reed bed, it wants to go home, and it has told everybody. They all love the music, and each of them is sure the song is about him. Not one of them asks the flute what’s wrong. / **And the first word of the whole book is “listen”.**
-The first line is a poster, and could end any post. The second belongs to this one alone.
-
-**4. The rule, and somebody under it**
+**3. The rule, and somebody under it**
 *Fine:* In a modern war, an army’s drones can stop working because a private company enforces its terms of service. / SpaceX put an 80 mph limit on Starlink dishes. / **When one firm owns the sky’s cables, a contract clause becomes a battlefield order.**  
 *Strong:* Somewhere in your phone plan there’s a page about what the SIM isn’t allowed to be used for. You’ve never read it. / Ukraine’s army has a plan like that. This week SpaceX said it was for land and sea only, so it had put a speed limit on it. Go faster and the connection drops. / **There was nothing wrong with the drones. Their plan didn’t include the sky.**
 

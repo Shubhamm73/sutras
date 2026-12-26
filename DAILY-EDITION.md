@@ -25,7 +25,7 @@ The reader is one person in India with a phone and a cup of chai, twelve minutes
 **turn, the underside.** What is really going on there, in one to three short paragraphs. Give it away here. Never tease.
 **line, the sutra.** The one line they'd remember at lunch.
 **more, behind a tap.** Two to five short paragraphs for someone who said "wait, really?". How we know, and where it stops being true.
-**say.** The same post, spoken in about 40 words.
+**tell.** The same story, told aloud by a wise friend, in other words and with more in it (Telling it aloud).
 
 ### How it should sound
 1. **One person talking to one person.** Say it aloud before you write it. If you'd never say it to a friend, it's wrong.
@@ -75,7 +75,7 @@ Make 20 posts. The first 15 are the day for a new reader: **one of every kind, a
 
 - **The three with `do`** (shloka, shastra, man) are for living, and the reader wants to use them. Start in their week and end in it. `do` is one small act for today, not three: "Ring that one person before lunch", never "be patient". Copy Sanskrit letter by letter from a good edition and check it on a second. Say plainly what the text says, the hard part too: if the verse says death, so does `en`. Never preach.
 - If ai, sport, power or news has nothing real today, another kind takes its place, two at most. A truly big news day may have a second.
-- Put the posts in reading order. Never two of a kind side by side, at least two others between shloka, shastra, shayari and poem, something light after something heavy, the first one easy to love, short on top (95 characters) and never grim, the fifteenth quiet.
+- Put the posts in reading order. Never two of a kind side by side, at least two others between shloka, shastra, shayari and poem, the first one easy to love, short on top (95 characters) and never grim, the fifteenth quiet. **After a sad story the day comes back slowly:** a calm or warm post, then another, and nothing light or funny before that. So mark `mood` honestly (a poem about a lost child is grim too), two grim posts at most, and with one sad story at least seven posts are calm or warm (nine with two), because the app picks each reader's 15.
 - The reader lives in India. Look here first: a fare from Kanpur beats a study in Chicago.
 - No two posts share an idea, a figure or a picture. No post mentions another, because every reader gets a different 15.
 - Nothing is told twice, ever. A story that has moved on may continue: `after` names the earlier post, and you tell only what changed.
@@ -99,7 +99,7 @@ Make 20 posts. The first 15 are the day for a new reader: **one of every kind, a
 
 **5. Write the faces.** Look at the pairs at the end of docs/GOLD.md again. Then write straight from the cards: `top` is **who** or **you** (six at most open on "you"), `turn` is **really?**, `line` is **last**. Keep **last** out of the turn, or the line has nothing left to give. Say it aloud, write it as you said it, then cut.
 
-**6. Read it once as somebody else**, all 20 in a row, as the tired person with the chai. Where did you stop? Cover each line: if nothing is lost, it only said the turn again. Don't polish a weak post. Go back to its story for another moment, or take a finished one that nobody has seen: `python3 scripts/check_day.py --shelf KIND` (two a day at most; copy it whole, with its key). When the faces stand, write more and say.
+**6. Read it once as somebody else**, all 20 in a row, as the tired person with the chai. Where did you stop? Cover each line: if nothing is lost, it only said the turn again. Don't polish a weak post. Go back to its story for another moment, or take a finished one that nobody has seen: `python3 scripts/check_day.py --shelf KIND` (two a day at most; copy it whole, with its key, and write its tell). When the faces stand, write more. Then read "Told aloud" in docs/GOLD.md and tell all 20, one after another, saying each aloud.
 
 **7. Pictures and markets.** docs/SCENES.md: choose how each post opens. News and sport get a real photo when a free one exists. Then `mkt`, five last closes, every day: leave out only a figure you can’t confirm, never the table.
 
@@ -107,10 +107,14 @@ Make 20 posts. The first 15 are the day for a new reader: **one of every kind, a
 
 **9. Publish**, watch it go live, by 8 AM if you can. Late beats dull.
 
-## The spoken part
-Each reader hears their own 15, and a bell and the kind's name come before each one, so no post says "next", "finally" or "as we heard".
-`say` is two parts: the ordinary side, then the turn with the line. About 40 words in all and never over 50 (62 with a verse, which is read out whole), because every word is paid for. Trim the set-up first. Never finish or mend a poet's line.
-Talk the way friends here do, about 60% English and 40% Hindi, with the Hindi in Devanagari and the mix inside the sentences. Verses and what they mean are about 90% Hindi, not counting lines quoted in English. Numbers in words. `hello` and `bye` are one warm sentence each and name no post.
+## Telling it aloud
+The briefing is the owner's favourite part, and the page is not its script. A friend who has read a lot tells the story: what happened, what it means, another way to see it, where you've met it yourself. Nothing vague, nothing left hanging. When it ends, the listener has understood it whole.
+- **Not the page's words.** Bring at least one true thing the post hasn't got, from a page you opened, and put that page's words in `tell.proof`. Every name and number the voice says stands in the post or in a proof.
+- **Time by need.** Banana toffee takes half a minute, a shloka a minute and a half. The 20 come to about 2,900 words; the checker counts seconds, 1,100 at most. Sad news is short, and stops.
+- **How people here talk.** English and Hindi inside one sentence, near half and half over the day, Hindi in Devanagari. Numbers, years, dates and money stay English, in words: "fifteen years", "eighteen forty-one", never “fifteen साल”. Everyday words stay as they are said: phone, message, interview.
+- **A verse is explained whole,** nearly all in Hindi. The lines first, word for word, a shloka's in a paragraph of its own. Then what they say, piece by piece, who says it to whom, the question it leaves in the listener's mind and its answer, and one moment of this week where it helps. The same for a life lesson.
+- **tone** is how the voice tells it: verse, poem, sad, news, friend, play (it laughs) or story. The checker says which fits.
+- Short sentences, a question now and then. No stage directions. Never finish or mend a poet's line. Each reader hears their own 15 with a bell between, so no story says "next" or "as we heard". `hello` and `bye` are one warm sentence each and name no post.
 
 ## Ground rules
 - Never invent a number, a quote, a date, a name, a scene or a feeling.
@@ -129,7 +133,7 @@ Put the day on main as inbox/daily-reels-TODAY.json:
 4. Google Drive, for a tool signed in to the owner's account that can't reach GitHub: save it in the folder "Daily reels inbox" (https://drive.google.com/drive/folders/1P26X1FVUrgY979Cxv_HeG7wsgtW0L2Z5) as daily-reels-TODAY.json before 6:55 AM, touch nothing else there, and stop.
 5. None of these: hand the file to the person, to upload at https://github.com/Shubhamm73/sutras/upload/main/inbox.
 
-The workflow "Import today's feed" checks the day again, opens every source, and puts it live. A post that fails is left out, as long as 14 are left. Then "Make the spoken briefing" records the day, once: every reading is paid for.
+The workflow "Import today's feed" checks the day again, opens every source, and puts it live. A post that fails is left out, as long as 14 are left. A telling that fails costs that story its sound, not its place. Then "Make the spoken briefing" records the day, once, with the owner's free key; the paid one reads only what the free one can't.
 Watch it: https://api.github.com/repos/Shubhamm73/sutras/actions/runs?head_sha=YOUR_COMMIT_SHA (no sign-in needed). If it fails, .../check-runs/JOB_ID/annotations lists the reasons. Fix the file and push again, three times at most.
 **When it is live, open data/day-TODAY.json on main and read `made.bar`.** "passed" means it will be recorded. Anything else is a list of what's missing: the day has no recording until you put that right and push the whole file again, the same way, today.
 All well: say nothing. Otherwise one short line: what was left out or failed, and whether there is a recording.
