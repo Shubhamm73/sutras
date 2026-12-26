@@ -3,7 +3,7 @@
 broken posts are refused for the right reason. Run it after any change to scripts/day3.py, scripts/voice.py or docs/gold.json:
   python3 scripts/test_day3.py
 """
-import copy, glob, json, os, sys
+import re, copy, glob, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_day as C
 import day3 as D
@@ -362,6 +362,26 @@ p_, W_ = voice(A, B1, C1, 'उन्होंने कई कविताएं
 ok(len(J3['b']['cut']) == 1 and not J3['b']['why'] and 3.1 < J3['b']['cut'][0][1] - J3['b']['cut'][0][0] < 4, f'an added sentence stays: {J3["b"]}')
 p_, W_ = voice(A, 'Then', C1, D1); ok(T.judge(p_, us, W_)['a']['why'], 'a story with a hole in it passes')
 M.DATA, M.OUT, M.LEDGER, I.DATA, D.faults, T.RAW, T.ask, clock.sleep, T.flac = keep
+# a listener that passed over a few lines of English hears that place once more, in English
+real_talk, T.talk = T.talk, lambda ds: {'hello': 'सुप्रभात दोस्त।', 'bye': 'बस, इतना ही।', 'posts': [{'key': 'k', 'tone': 'poem', 'turn': 1, 'say': ['The Moving Finger writes and having writ moves on nor all thy piety nor wit shall lure it back to cancel half a line', 'एक उँगली लिख रही है और आगे बढ़ जाती है']}]}
+us_ = T.units(T.talk(''))
+W_, t_ = [], 0.0
+for x in us_:
+    for p_ in x['says']:
+        for w_ in p_.split():
+            t_ += .4
+            W_.append([round(t_ - .3, 2), round(t_, 2), w_])
+hole = [w for w in W_ if not re.search('[A-Za-z]', w[2])]
+langs = []
+def listen_(a, z, lang='hi', beam=2):
+    langs.append(lang)
+    return [w for w in W_ if a <= w[0] and w[1] <= z] if lang == 'en' else []
+with contextlib.redirect_stdout(io.StringIO()):
+    back = T.again('', {'has': [[u['key'], u['id']] for u in us_]}, list(hole), listen_, t_ + 1)
+    silent = T.again('', {'has': [[u['key'], u['id']] for u in us_]}, list(hole), lambda *a: [], t_ + 1)
+T.talk = real_talk
+ok([w[2] for w in back] == [w[2] for w in W_] and langs[0] == 'en', f'the place passed over is not heard again: {[w[2] for w in back][:8]} {langs}')
+ok(silent == hole, 'a sentence that really is missing must stay missing')
 print('the ear: added words go, holes are found')
 M.DATA, M.OUT, M.LEDGER, I.DATA = tmp, tmp + '/audio', tmp + '/audio/paid.json', tmp
 shutil.rmtree(tmp + '/audio'); os.makedirs(tmp + '/audio')

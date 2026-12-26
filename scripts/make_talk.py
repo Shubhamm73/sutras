@@ -264,13 +264,50 @@ def hear(ds, ear=None):
             ear = WhisperModel('large-v3-turbo', device='cpu', compute_type='int8', cpu_threads=os.cpu_count() or 4)
         pcm, t0 = unflac(os.path.join(RAW, f'raw-{r["name"]}.flac')), time.time()
         lo, out = np.frombuffer(unflac(os.path.join(RAW, f'raw-{r["name"]}.flac'), 16000), '<i2').astype('float32') / 32768, []
+        def listen(a, z, lang='hi', beam=2):
+            S, _ = ear.transcribe(lo[int(a * 16000):int(z * 16000)], language=lang, word_timestamps=True, beam_size=beam, condition_on_previous_text=False, without_timestamps=False)
+            return [[round(w.start + a, 2), round(w.end + a, 2), w.word.strip()] for s in S for w in s.words or []]
         for a, z in pieces(pcm):
-            S, _ = ear.transcribe(lo[int(a * 16000):int(z * 16000)], language='hi', word_timestamps=True, beam_size=2, condition_on_previous_text=False, without_timestamps=False)
-            out += [[round(w.start + a, 2), round(w.end + a, 2), w.word.strip()] for s in S for w in s.words or []]
-        r['words'] = out
+            out += listen(a, z)
+        r['words'] = again(ds, r, out, listen, len(pcm) / 48000)
+        out = r['words']
+        for n in range(0, len(out), 14):   # what was heard stays in the run's own words, for whoever betters judge()
+            print(f'  {out[n][0]:6.1f}  ' + ' '.join(w[2] for w in out[n:n + 14]))
         keep(r)
         print(f'{r["name"]}: {len(out)} words heard in {time.time() - t0:.0f} s', flush=True)
     return 0
+
+
+def again(ds, r, W, listen, end):
+    """a listener told to expect Hindi can pass over a few lines of English, or the other way round. Where a sentence seems to be missing, that
+    place alone is heard once more, in the language it was written in, before anyone says the voice left it out"""
+    import difflib
+    all_ = {u['id']: u for u in units(talk(ds))}
+    U = [all_[i] for _, i in r['has'] if i in all_]
+    if len(U) < len(r['has']) or not W:
+        return W
+    a, ia, b, ib, ops = match(U, W)
+    for i, j, c, d in reversed(regions(ops)):
+        if j - i - (d - c) < GONE * .6:
+            continue
+        u, q, _ = ia[i]
+        if q == U[u]['verse'] - 1:
+            continue
+        lost = a[i:j]
+        text = ' '.join(U[u]['says'][q:ia[j - 1][1] + 1 if ia[j - 1][0] == u else None])
+        lang = 'en' if len(re.findall('[A-Za-z]', text)) > len(re.findall('[\u0900-\u097f]', text)) else 'hi'
+        p, n = ib[c - 1] + 1 if c else 0, ib[d] if d < len(ib) else len(W)   # the words heard in between, and the time around them
+        t0, t1 = W[p - 1][1] if p else 0, W[n][0] if n < len(W) else end
+        if not 1 < t1 - t0 < 60 or n < p:
+            continue
+        say = lambda ws: ''.join(bones(y) for w in ws for y in words(w[2]))
+        same = lambda x: difflib.SequenceMatcher(None, lost, x, autojunk=False).ratio()
+        old, mid = W[p:n], (t0 + t1) / 2
+        tries = [listen(t0, t1, k, 5) if t1 - t0 < 28 else listen(t0, mid, k, 5) + listen(mid, t1, k, 5) for k in (lang, 'hi' if lang == 'en' else 'en')]
+        best = max([old, *tries], key=lambda ws: same(say(ws)))
+        print(f'  heard again, {t0:.0f} to {t1:.0f} s: “{" ".join(w[2] for w in best)[:200]}”', flush=True)
+        W = W[:p] + best + W[n:]
+    return W
 
 
 _ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
@@ -419,6 +456,7 @@ def judge(pcm, U, W, sr=24000):
         if p and r and r[0] > p[1] and r[0] - p[1] < t1 - t0 + 1.2:
             for y in out.values():
                 if 'a' in y and y['a'] - 1.5 <= t0 <= y['z'] + 1.5:
+                    y.setdefault('added', []).append(' '.join(W[k][2] for k in run))
                     y['cut'].append((round(float((p[0] + p[1]) / 2), 3), round(float((r[0] + r[1]) / 2), 3)))
         elif sum(len(say[y]) for y in run) >= 2 * EXTRA:
             x['why'] = x['why'] or f'the voice added “{" ".join(W[y][2] for y in run)}” and it can’t be cut out'
@@ -531,7 +569,7 @@ def join(ds, outdir=None):
     log = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
     paid = sum(x.get('rupees', 0) for x in B.ledger().get(ds) or [] if x.get('ids'))
     log[ds] = {'key': 'free' if not by['paid'] else 'paid' if not by['free'] else 'free and paid', 'stories': by, 'rupees_at_most': paid, 'minutes': round(info['dur'] / 60, 1),
-               'heard': min(best[got[k][3]['id']][2]['same'] for k in order), 'cut_out': sum(len(best[got[k][3]['id']][2]['cut']) for k in order), 'left_out': left, 'at': now()}
+               'heard': min(best[got[k][3]['id']][2]['same'] for k in order), 'cut_out': {k: best[got[k][3]['id']][2]['added'] for k in order if best[got[k][3]['id']][2].get('added')}, 'left_out': left, 'at': now()}
     with open(f, 'w', encoding='utf-8') as g:
         g.write(json.dumps(dict(sorted(log.items())[-60:]), ensure_ascii=False, indent=1) + '\n')
     B.prune()
