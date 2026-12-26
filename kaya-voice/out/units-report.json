@@ -21636,5 +21636,343 @@
 "chunk": "066-r1-reminder",
 "fail": []
 }
+},
+"h000": {
+"h000.1": {
+"heard": "Push -ups.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.44,
+"speech_sec": 1.08,
+"wpm": 111,
+"wpm_no_pauses": 111,
+"pauses": [],
+"pitch": 203,
+"peak_db": -4.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "069-r1-move",
+"fail": []
+}
+},
+"h001": {
+"h001.1": {
+"heard": "Hands a little wider than your shoulders. Body in one long line.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.73,
+"speech_sec": 6.14,
+"wpm": 117,
+"wpm_no_pauses": 129,
+"pauses": [
+0.54
+],
+"pitch": 190,
+"peak_db": -5.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "069-r1-move",
+"fail": []
+}
+},
+"h002": {
+"h002.1": {
+"heard": "Lower your chest toward the floor.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.44,
+"speech_sec": 2.72,
+"wpm": 132,
+"wpm_no_pauses": 132,
+"pauses": [],
+"pitch": 185,
+"peak_db": -5.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "069-r1-move",
+"fail": []
+}
+},
+"h003": {
+"h003.1": {
+"heard": "Knees down is fine.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.79,
+"speech_sec": 1.86,
+"wpm": 129,
+"wpm_no_pauses": 129,
+"pauses": [],
+"pitch": 176,
+"peak_db": -6.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "069-r1-move",
+"fail": []
+}
+},
+"h004": {
+"h004.1": {
+"heard": "Band Lap Pull.",
+"match": 0.667,
+"misses": 2,
+"sec": 2.86,
+"speech_sec": 1.56,
+"wpm": 115,
+"wpm_no_pauses": 115,
+"pauses": [],
+"pitch": 180,
+"peak_db": -4.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "069-r1-move",
+"fail": [
+"words"
+]
+}
+},
+"h005": {
+"h005.1": {
+"heard": "Hold the band overhead, arms long.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.94,
+"speech_sec": 3.76,
+"wpm": 96,
+"wpm_no_pauses": 107,
+"pauses": [
+0.38
+],
+"pitch": 182,
+"peak_db": -4.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "069-r1-move",
+"fail": []
+}
+},
+"h006": {
+"h006.1": {
+"heard": "Pull out and down to the top of your chest.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.46,
+"speech_sec": 3.84,
+"wpm": 156,
+"wpm_no_pauses": 156,
+"pauses": [],
+"pitch": 192,
+"peak_db": -1.7999999523162842,
+"clicks": 0,
+"cut_off": false,
+"chunk": "069-r1-move",
+"fail": []
+}
+},
+"h007": {
+"h007.1": {
+"heard": "Squeeze your back, then go up slowly.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.26,
+"speech_sec": 3.38,
+"wpm": 124,
+"wpm_no_pauses": 152,
+"pauses": [
+0.62
+],
+"pitch": 195,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "069-r1-move",
+"fail": []
+}
+},
+"h008": {
+"h008.1": {
+"heard": "Band Row.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.07,
+"speech_sec": 1.3,
+"wpm": 92,
+"wpm_no_pauses": 92,
+"pauses": [],
+"pitch": 196,
+"peak_db": -3.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "069-r1-move",
+"fail": []
+}
+},
+"h009": {
+"h009.1": {
+"heard": "Sit with your legs long and wrap the band around your feet.",
+"match": 0.917,
+"misses": 2,
+"sec": 4.54,
+"speech_sec": 4.38,
+"wpm": 164,
+"wpm_no_pauses": 164,
+"pauses": [],
+"pitch": 173,
+"peak_db": -1.7999999523162842,
+"clicks": 0,
+"cut_off": false,
+"chunk": "069-r1-move",
+"fail": []
+}
+},
+"h010": {
+"h010.1": {
+"heard": "Pull your elbows back close to your ribs.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.05,
+"speech_sec": 3.48,
+"wpm": 138,
+"wpm_no_pauses": 138,
+"pauses": [],
+"pitch": 189,
+"peak_db": -4.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "069-r1-move",
+"fail": []
+}
+},
+"h011": {
+"h011.1": {
+"heard": "Stay tall.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.8,
+"speech_sec": 0.9,
+"wpm": 133,
+"wpm_no_pauses": 133,
+"pauses": [],
+"pitch": 187,
+"peak_db": -3.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "069-r1-move",
+"fail": []
+}
+},
+"h012": {
+"h012.1": {
+"heard": "Let your arms go long slowly.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.64,
+"speech_sec": 2.66,
+"wpm": 135,
+"wpm_no_pauses": 135,
+"pauses": [],
+"pitch": 182,
+"peak_db": -1.7000000476837158,
+"clicks": 0,
+"cut_off": false,
+"chunk": "069-r1-move",
+"fail": []
+}
+},
+"h013": {
+"h013.1": {
+"heard": "Band Lateral Raise.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.9,
+"speech_sec": 2.8,
+"wpm": 64,
+"wpm_no_pauses": 83,
+"pauses": [
+0.62
+],
+"pitch": 175,
+"peak_db": -3.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "069-r1-move",
+"fail": []
+}
+},
+"h014": {
+"h014.1": {
+"heard": "Stand on the band, one end in each hand.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.38,
+"speech_sec": 3.92,
+"wpm": 138,
+"wpm_no_pauses": 152,
+"pauses": [
+0.36
+],
+"pitch": 182,
+"peak_db": -2.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "069-r1-move",
+"fail": []
+}
+},
+"h015": {
+"h015.1": {
+"heard": "Lift your arms out wide to shoulder height.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.38,
+"speech_sec": 3.28,
+"wpm": 146,
+"wpm_no_pauses": 162,
+"pauses": [
+0.32
+],
+"pitch": 183,
+"peak_db": -3.700000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "069-r1-move",
+"fail": []
+}
+},
+"h016": {
+"h016.1": {
+"heard": "Lower them slowly.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.24,
+"speech_sec": 1.34,
+"wpm": 134,
+"wpm_no_pauses": 134,
+"pauses": [],
+"pitch": 182,
+"peak_db": -3.299999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "069-r1-move",
+"fail": []
+}
+},
+"h017": {
+"h017.1": {
+"heard": "Shoulders stay down.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.05,
+"speech_sec": 1.64,
+"wpm": 110,
+"wpm_no_pauses": 110,
+"pauses": [],
+"pitch": 190,
+"peak_db": -2.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "069-r1-move",
+"fail": []
+}
 }
 }
