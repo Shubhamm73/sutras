@@ -1205,8 +1205,8 @@ let SENT=null;
 /* where an opened post stands: its scene right at the top, so no end of the thread shows above it, and the turn just under it */
 const openY=a=>{const m=$('.mk',a),s=$('.stage',a);return scrollY+m.getBoundingClientRect().top-(WIDE()?THR.svh()*.27:s.offsetHeight)};
 const goTop=a=>scrollY+a.getBoundingClientRect().top-(a._i===0?200:0);
-let glideT=0;/* a slow, even glide (the browser's own smooth scroll is too quick for the turn); a touch ends it */
-function glide(y,ms=1100){cancelAnimationFrame(glideT);y=Math.max(0,y);if(RM.matches){scrollTo(0,y);return}const y0=scrollY,d=y-y0,t0=performance.now();if(Math.abs(d)>innerHeight*3){scrollTo(0,y);return}const f=t=>{const k=Math.min(1,(t-t0)/ms),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;scrollTo(0,y0+d*e);if(k<1)glideT=requestAnimationFrame(f)};glideT=requestAnimationFrame(f)}
+let glideT=0;/* a slow, even glide (the browser's own smooth scroll is too quick for the turn); a touch ends it. The time counts from its own first frame: counted from the call, a late frame gave a time before the start, and the page shot the other way */
+function glide(y,ms=1100){cancelAnimationFrame(glideT);y=Math.max(0,y);if(RM.matches){scrollTo(0,y);return}const y0=scrollY,d=y-y0;let t0=0;if(Math.abs(d)>innerHeight*3){scrollTo(0,y);return}const f=t=>{if(!t0)t0=t;const k=Math.min(1,(t-t0)/ms),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;scrollTo(0,y0+d*e);if(k<1)glideT=requestAnimationFrame(f)};glideT=requestAnimationFrame(f)}
 for(const e of['touchstart','wheel','keydown'])addEventListener(e,()=>cancelAnimationFrame(glideT),{passive:true});
 /* ---------- layers over Home (a story, Explore, your book, older posts): each has its own scroll, so Home never moves.
    Back, Escape and a swipe from the left all close the top one ---------- */
