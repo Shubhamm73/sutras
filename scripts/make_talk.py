@@ -11,6 +11,7 @@ GEMINI_API_KEY here is the repository secret GEMINI_API_KEY_FREE, from a Google 
 falls back to a paid key. A reading that was made is kept (raw-NAME.flac) and never asked for again.
 """
 import base64, json, os, re, subprocess, sys, time, urllib.error, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 import make_briefing as B
 
@@ -74,10 +75,10 @@ def listen_back(mp3, key):
          'swallowed, doubled or cut, with its time and what you heard; (3) any moment where it sounds like a different person, a different accent, a glitch, a click or noise, with its time.')
     body = {'contents': [{'role': 'user', 'parts': [{'inlineData': {'mimeType': 'audio/mp3', 'data': base64.b64encode(open(mp3, 'rb').read()).decode()}}, {'text': q}]}]}
     no = []
-    for n in range(7):
-        ear = EARS[n % len(EARS)]
+
+    def one(ear):
         try:
-            j, _ = ask(B.ENDPOINT.format(ear), body, key, 300)
+            j, _ = ask(B.ENDPOINT.format(ear), body, key, 170)
             t = ''.join(p.get('text', '') for p in j['candidates'][0]['content']['parts'])
             if '[0:0' in t:
                 return t + f'\n(heard by {ear})'
@@ -86,8 +87,14 @@ def listen_back(mp3, key):
             no.append(f'{ear}: {e.code} {why(e)[:120]}')
         except Exception as e:
             no.append(f'{ear}: {str(e)[:120]}')
-        time.sleep(15)
-    print('not heard:', no)
+        return ''
+    for n in range(4):   # all are asked at once, since any of them can be busy; the first that heard it whole is believed, in this order
+        with ThreadPoolExecutor() as X:
+            got = [t for t in X.map(one, EARS) if t]
+        print('ears:', len(got), no[-3:], flush=True)
+        if got:
+            return got[0]
+        time.sleep(20)
     return ''
 
 
