@@ -321,10 +321,10 @@ n_calls = len(calls)
 ok(morning_of([True], fresh=False)[3] == [], 'a later run reads again what is there')
 stop, paid_in, left, calls = morning_of([minute, busy, minute, True])
 ok((stop, paid_in, left) == ('none', False, 0) and {c[0] for c in calls} == {'free'}, 'a busy free key is not waited for')
-os.environ['SUTRAS_WAIT'] = '0'   # busy to the end of the waiting: the paid key stays out, and a later run of the day goes on with the free one
-stop, paid_in, left, calls = morning_of([True, busy]); ok((stop, paid_in) == ('busy', False) and left and {c[0] for c in calls} == {'free'}, f'a busy morning reaches the paid key: {stop, paid_in, left}')
-stop, paid_in, left, calls = morning_of([True], run='2', fresh=False); ok((stop, paid_in, left) == ('none', False, 0) and {c[0] for c in calls} == {'free'}, 'a later run does not finish a busy morning with the free key')
-stop, paid_in, left, calls = morning_of([lambda: TimeoutError('The read operation timed out')]); ok(not paid_in and left == n_us, 'a free key that never answers reaches the paid key')
+os.environ['SUTRAS_WAIT'] = '0'   # still failing at the end of the waiting: the paid key reads what is missing, and only that
+stop, paid_in, left, calls = morning_of([True, busy]); ok((stop, paid_in, left) == ('busy', True, 0) and sum(len(c[2]) for c in calls if c[0] == 'paid') < sum(len(u['parts']) for u in T.units(T.talk(ds))), f'a morning busy to the end: {stop, paid_in, left}')
+stop, paid_in, left, calls = morning_of([lambda: TimeoutError('The read operation timed out')]); ok(paid_in and left == 0, 'a free key that never answers')
+T.tally(M.OUT, {ds: {}, '2027-01-02': {}}); ok(f'| 2026-12 | 1 | 0 | 1 (26) | {n_us} |' in open(M.OUT + '/KEYS.md').read() and '| 2027-01 | 1 | 1 | 0 | 0 | ₹0 |' in open(M.OUT + '/KEYS.md').read(), 'the month is counted wrong: ' + open(M.OUT + '/KEYS.md').read())
 os.environ.pop('SUTRAS_WAIT')
 stop, paid_in, left, calls = morning_of([True, daily])
 paid_calls = [c for c in calls if c[0] == 'paid']
@@ -343,7 +343,14 @@ ok(sum(c[0] == 'paid' for c in calls) == 1, 'the paid key goes on after an answe
 rich, T.MAX_RUPEES = T.MAX_RUPEES, 2
 stop, paid_in, left, calls = morning_of([daily]); ok(paid_in and left > 0 and M.ledger()[ds][0]['rupees'] <= 2, 'the limit for a day is passed')
 T.MAX_RUPEES = rich
-ok(D.TELL_DAY[1] * T.RUPEES <= T.MAX_RUPEES, 'the longest day the checker allows costs more than his limit')
+ok(D.TELL_DAY[1] * .8 * T.RUPEES <= T.MAX_RUPEES, 'the first fifteen of a long day cost more than his limit')
+us_ = [{'key': k, 'id': k, 'says': ['एक दो ' * 100]} for k in ['hello', *map(str, range(20)), 'bye']]
+real_missing, T.missing = T.missing, lambda ds: us_
+real_sec, T.sec = T.sec, lambda us: sum(5 if u['key'] in ('hello', 'bye') else 65 for u in us)
+# a whole day of twenty long stories: hello, bye and the first fifteen, then spares, never more than the limit
+os.path.exists(M.LEDGER) and os.remove(M.LEDGER)
+can_, rs_ = T.payable(ds); T.missing, T.sec = real_missing, real_sec
+ok([u['key'] for u in can_[:17]] == ['hello', 'bye', *map(str, range(15))] and rs_ <= T.MAX_RUPEES and len(can_) < 22, f'the paid key reads {[u["key"] for u in can_]} for ₹{rs_}')
 T.AT_ONCE = side_by_side
 stop, paid_in, left, calls = morning_of([True]); ok((stop, left, len(calls)) == ('none', 0, n_calls), 'side by side a reading is asked for twice, or not at all')
 stop, paid_in, left, calls = morning_of([daily]); ok(left == 0 and sum(c[0] == 'free' for c in calls) <= T.AT_ONCE, 'side by side a used-up key is asked again and again')

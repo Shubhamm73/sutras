@@ -9,17 +9,19 @@ checker in data/audio/talk-DATE.json. .github/workflows/briefing.yml then runs, 
   python3 scripts/make_talk.py DATE --claim           writes down in data/audio/paid.json what will be paid for, before the key is in reach
   python3 scripts/make_talk.py DATE --read --paid     only what this run wrote down, at Google's half-price tier (Flex), never at full price
   python3 scripts/make_talk.py DATE --have            are there enough stories for a briefing (hear=yes)
-  python3 scripts/make_talk.py DATE --hear --share 2/8   every reading is heard by open speech-to-text: no key, no cost. Eight machines take a share each
+  python3 scripts/make_talk.py DATE --hear --share 2/12  every reading is heard by open speech-to-text: no key, no cost. Twelve machines take a share each
   python3 scripts/make_talk.py DATE --hear            puts the shares together, and hears what no machine brought
   python3 scripts/make_talk.py DATE --mend            FREE key: a story that wasn't read whole is asked for once more
   python3 scripts/make_talk.py DATE --join            data/audio/brief-DATE.mp3 and .json, and a line in data/audio/recorded.json: which key read it
 
-When the free key refuses. "Too fast" or "busy" is waited out: it is asked again for FREE_WAIT minutes, and again by every later run of the
-day, never with the paid key. Only "today's allowance is used up" and "this key is not valid" can't be waited out, and only they let the paid key in
-("make sure that the free tier key only shift to paid if the limit is not there. Otherwise it should try", 26 December 2026).
+When the free key refuses. "Too fast", "busy", an error or no answer is waited out: the free key is asked again for FREE_WAIT minutes. "Today's
+allowance is used up" and "this key is not valid" can't be waited out. After either, the paid key may read what is still missing ("first with the
+free key, and then if anything goes bad, then the paid key", 26 December 2026).
 Google counts its free day from midnight in California: 12:30 PM in India in summer, 1:30 PM in winter. A test in the afternoon takes from the next morning.
 A story that was read is kept (reading-*.json, raw-*.flac, for every later run of that day) and never asked for again. The paid key is asked once for
-a story, for at most MAX_RUPEES a day, and a story it lost is not paid for twice: the day goes out without it.
+a story, for at most MAX_RUPEES a day, and a story it lost is not paid for twice: the day goes out without it. A whole day of twenty stories would come
+to about ₹32 (from January 2027), so when it must read everything, it reads the first fifteen and as many spares as the limit holds.
+data/audio/KEYS.md counts for every month how often the paid key was used: he asked to see that.
 One voice, Kore, always. Each story is a part of one request with its own few words of tone, never an accent and never a name of an accent.
 A Sanskrit verse is a part of its own, taken from the post's verse letter by letter and recited (RECITE), so Hindi habits don't clip it: read in
 the friend's tone it lost its last short a (kadachan for kadachana). Five ways were tried on 26 December and two listeners put this one first.
@@ -40,8 +42,8 @@ TONES = {
 RECITE = 'a Sanskrit scholar reciting a verse slowly, every syllable sounded in full with its short final a, long vowels held, consonants crisp'
 RAW = os.environ.get('SUTRAS_RAW', '/tmp/raw')
 READ_SEC = 300        # seconds of talk in one reading, about: five to six minutes with its pauses. Google's limit is near eleven
-FREE_WAIT = 90        # minutes a busy free key is asked again and again, in one run. The day doesn't wait for it (scripts/together.py), and later runs go on
-AT_ONCE = 3           # readings asked for side by side: one takes 3 to 4 minutes, and Google's free key answers a few a minute
+FREE_WAIT = 40        # minutes a busy free key is asked again and again before the paid one may come in. The day doesn't wait that long (scripts/together.py)
+AT_ONCE = 4           # readings asked for side by side: one takes 3 to 4 minutes, and Google's free key answers a few a minute
 MAX_RUPEES, RUPEES = 28, 95 * 9 / 1e6 * 25 * 1.17   # his limit for a day; what a second of talk costs at half price: ₹ a dollar, $ a million, tokens a second, silences
 SAME = {'ये': 'यह', 'वो': 'वह', 'नहि': 'नहीं'}
 
@@ -227,7 +229,7 @@ def payable(ds):
     L = B.ledger().get(ds) or []
     was, left = {i for x in L for i in x.get('ids') or []}, MAX_RUPEES - sum(x.get('rupees', 0) for x in L)
     out, spend = [], 0
-    for u in missing(ds):   # in the day's order, so what falls out is a spare
+    for u in sorted(missing(ds), key=lambda u: u['key'] not in ('hello', 'bye')):   # then in the day's order: the first fifteen, and what falls out is a spare
         c = sec([u]) * RUPEES
         if u['id'] not in was and spend + c <= left:
             out.append(u)
@@ -607,13 +609,27 @@ def join(ds, outdir=None):
     log[ds] = {'key': 'free' if not by['paid'] else 'paid' if not by['free'] else 'free and paid', 'stories': by, 'rupees_at_most': paid, 'minutes': round(info['dur'] / 60, 1),
                'heard': min(best[got[k][3]['id']][2]['same'] for k in order), 'cut_out': {k: best[got[k][3]['id']][2]['added'] for k in order if best[got[k][3]['id']][2].get('added')}, 'left_out': left, 'at': now()}
     with open(f, 'w', encoding='utf-8') as g:
-        g.write(json.dumps(dict(sorted(log.items())[-60:]), ensure_ascii=False, indent=1) + '\n')
+        g.write(json.dumps(dict(sorted(log.items())[-400:]), ensure_ascii=False, indent=1) + '\n')
+    tally(outdir, log)
     B.prune()
     line = f'{ds}: {info["dur"] / 60:.1f} minutes, {len(order)} parts, read with the {log[ds]["key"]} key, ₹{paid} at most' + (f', without {", ".join(left)}' if left else '')
     print(line)
     if os.environ.get('GITHUB_STEP_SUMMARY'):
         open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write(line + '\n')
     return 0
+
+
+def tally(outdir, log):
+    """data/audio/KEYS.md: how often the paid key was used, month by month"""
+    L, rows = {d: [x for x in v if x.get('ids')] for d, v in B.ledger().items()}, []
+    for m in sorted({d[:7] for d in log} | {d[:7] for d, v in L.items() if v}, reverse=True):
+        days, paid = [d for d in log if d[:7] == m], sorted(d for d, v in L.items() if v and d[:7] == m)
+        rows.append(f'| {m} | {len(days)} | {len([d for d in days if d not in paid])} | {len(paid)}{" (" + ", ".join(str(int(d[8:])) for d in paid) + ")" if paid else ""} | '
+                    f'{sum(len(x["ids"]) for d in paid for x in L[d])} | ₹{round(sum(x.get("rupees", 0) for d in paid for x in L[d]), 1):g} |')
+    with open(os.path.join(outdir, 'KEYS.md'), 'w', encoding='utf-8') as f:
+        f.write('# How often the paid key was used\n\nCounted from 26 December 2026, when the free key took over. Written by scripts/make_talk.py with every recording; never by hand.\n\n'
+                '| month | mornings recorded | free key alone | days with the paid key | stories it was asked for | rupees, at most |\n|---|---|---|---|---|---|\n' + '\n'.join(rows)
+                + '\n\nBefore that the paid key read every morning, at full price (23 to 26 December 2026, five runs).\n')
 
 
 def tell_github(**k):
@@ -637,9 +653,9 @@ def main(argv):
     if '--left' in do:   # after the free key: is anything missing, and is there really no other way?
         us, (can, rs) = missing(ds), payable(ds)
         stop = os.environ.get('STOP', 'none')
-        tell_github(left=len(us), pay='yes' if can and stop == 'spent' else 'no')
+        tell_github(left=len(us), pay='yes' if can and stop in ('spent', 'busy', 'lost') else 'no')
         if us:
-            print(f'::warning title=The free key did not read everything ({stop})::{len(us)} stories are left. ' + (f'The paid key may be asked for {len(can)}, about ₹{rs}' if stop == 'spent' else 'The next run asks the free key again; the paid one is only for a day whose free limit is used up'))
+            print(f'::warning title=The free key did not read everything ({stop})::{len(us)} stories are left. The paid key may be asked for {len(can)}, about ₹{rs}')
         return 0
     if '--have' in do:   # is there enough to make a briefing of?
         n = len(units(talk(ds))) - len(missing(ds))

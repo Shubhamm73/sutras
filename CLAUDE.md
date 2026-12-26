@@ -16,7 +16,7 @@ Sutras turns an ordinary thing over and shows you the underside. Every post, pic
 | scripts/test_day3.py | proves the checker: gold passes, the old stiff cards are caught |
 | scripts/import_day.py | publishes a day; leaves out a post that fails |
 | scripts/make_talk.py, data/audio/talk-DATE.json | the recording: each story in its own words, length and tone, one voice (Kore). Read with the free key, heard back by open speech-to-text, mended, joined. Its head says how |
-| scripts/make_briefing.py, data/audio/paid.json, recorded.json | may a day be recorded; the list of what the paid key was asked for; which key read each morning |
+| scripts/make_briefing.py, data/audio/paid.json, recorded.json, KEYS.md | may a day be recorded; the list of what the paid key was asked for; which key read each morning; the paid key's use, month by month |
 | scripts/together.py | the day waits for its recording, 20 minutes at most, and both go live together |
 | scripts/test_order.mjs | the order real readers get: nothing funny after a sad story |
 | scripts/make_cues.py, data/audio/cues/ | the bell and the few words before each post in the briefing. Recorded once and kept; a new kind of post needs its words there |
@@ -41,7 +41,7 @@ Sutras turns an ordinary thing over and shows you the underside. Every post, pic
 ## Standing rules from the owner
 - Any AI on any account can make the day and upgrade the app from this repository alone. Nothing may need one provider's account, app, scheduler or key. What runs by itself runs in GitHub Actions; a secret lives only in the repository's secrets.
 - The secrets GEMINI_API_KEY_FREE and GEMINI_API_KEY are only for the spoken briefing. No workflow uses an AI key to write, check or publish.
-- **The free key reads every morning. The paid key is for when there is no other way** (his word, 26 December): the free one says its day is used up, or Google refuses the key itself. Busy, slow or an error is no reason: the free key is asked again, for 90 minutes and by every later run. Then only for the stories still missing, at Google's half-price tier, ₹28 a day at most, never at full price. A test in the afternoon uses up the free allowance of the next morning.
+- **The free key reads every morning. The paid key is for when there is no other way** (his word, 26 December): the free one says its day is used up, or is refused, or still fails after 40 minutes of asking again. Then only for the stories still missing, at Google's half-price tier, ₹28 a day at most (the first fifteen stories before any spare), never at full price. data/audio/KEYS.md counts its use for every month. A test in the afternoon uses up the free allowance of the next morning.
 - **The day and its briefing go live together** ("It should not hold for too much longer", 26 December): the import holds the site for the recording, 20 minutes at most (scripts/together.py), and no fault of a recording ever keeps the day back.
 - **No paid second reader, by any route.** He turned it down on 25 December: "This solution will increase cost." The rules must let the writer do its best in one go.
 - **Nothing is paid for twice.** "I don't want to spend once by Gemini and then one to you to fix it." Only a published day starts the recording, and what the paid key is asked for is written into paid.json before it is in reach. A text corrected later never remakes a recording. A second reading needs his own word for that day, then `again`; never fill that in on your own judgement, and never take a check away to get a recording.

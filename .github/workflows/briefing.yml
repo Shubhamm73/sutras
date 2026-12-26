@@ -2,15 +2,15 @@
 #   1. "Import today's feed" starts it when the day is on main, and holds the day back from the site for it, 20 minutes at most
 #      (scripts/together.py). Every later run of that workflow starts it once more: a day that has no recording yet gets another try.
 #   2. "May this day be recorded?" uses no key: the day has no recording yet, the published posts are the very ones that passed the checker.
-#   3. The FREE key (secret GEMINI_API_KEY_FREE, a Google project with no billing) reads the stories, three readings side by side. When Google is
-#      busy, slow or answers with an error, the free key is asked again, for 90 minutes and by every later run.
-#   4. Only when the free key says its day is used up, or Google refuses the key itself: what is still missing is written into data/audio/paid.json on
+#   3. The FREE key (secret GEMINI_API_KEY_FREE, a Google project with no billing) reads the stories, side by side. When Google is busy,
+#      slow or answers with an error, it is asked again for 40 minutes.
+#   4. Only when the free key says its day is used up, is refused, or still fails after that: what is missing is written into data/audio/paid.json on
 #      main, and then the paid key (secret GEMINI_API_KEY) is asked for exactly that, at Google's half-price tier, for at most 28 rupees a day
 #      (the owner, 26 December 2026). Never at full price, and no story twice.
-#   5. Every reading is heard by open speech-to-text (no key, no cost), eight machines a share each. What the voice added is cut out; a story it
+#   5. Every reading is heard by open speech-to-text (no key, no cost), twelve machines a share each. What the voice added is cut out; a story it
 #      didn't read whole is asked for once more, with the free key, or left out.
 #   6. Whatever was read is kept with the run (artifact raw-DATE), and every later run of that day goes on from there: nothing is read twice.
-# data/audio/recorded.json says for every morning which key read it. The same line is on the run's own page.
+# data/audio/recorded.json says for every morning which key read it, KEYS.md counts the paid key's use by month.
 # A second reading of a day: by hand with `again` = the same date, only on the owner's own word.
 # Started by hand on a claude/ branch it reads that branch's day and commits the sound there; the list on main still counts what was paid.
 # No recording for any reason: the day is live all the same, and the app shows no briefing for it.
@@ -216,7 +216,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        share: [0, 1, 2, 3, 4, 5, 6, 7]
+        share: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -239,7 +239,7 @@ jobs:
         env:
           D: ${{ needs.read.outputs.date }}
         run: |
-          python3 scripts/make_talk.py "$D" --hear --share ${{ matrix.share }}/8
+          python3 scripts/make_talk.py "$D" --hear --share ${{ matrix.share }}/12
           mkdir -p /tmp/heard; cp /tmp/raw/heard-*.json /tmp/heard/ 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         with:
