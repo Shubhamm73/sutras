@@ -21729,6 +21729,24 @@
 "fail": [
 "words"
 ]
+},
+"h004.2": {
+"heard": "Band lat pull,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.74,
+"speech_sec": 1.88,
+"wpm": 96,
+"wpm_no_pauses": 118,
+"pauses": [
+0.36
+],
+"pitch": 177,
+"peak_db": -5.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "076-r2-move",
+"fail": []
 }
 },
 "h005": {
@@ -22280,6 +22298,22 @@
 "fail": [
 "words"
 ]
+},
+"h033.2": {
+"heard": "pike push -ups,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.95,
+"speech_sec": 1.42,
+"wpm": 127,
+"wpm_no_pauses": 127,
+"pauses": [],
+"pitch": 218,
+"peak_db": -6.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "076-r2-move",
+"fail": []
 }
 },
 "h034": {
@@ -22437,6 +22471,27 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "071-r1-move",
+"fail": [
+"words"
+]
+},
+"h041.2": {
+"heard": "open slowly, elbow soft,",
+"match": 0.75,
+"misses": 2,
+"sec": 4.91,
+"speech_sec": 4.54,
+"wpm": 53,
+"wpm_no_pauses": 70,
+"pauses": [
+0.4,
+0.72
+],
+"pitch": 160,
+"peak_db": -6.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "076-r2-move",
 "fail": [
 "words"
 ]
@@ -22937,6 +22992,24 @@
 "fail": [
 "pitch"
 ]
+},
+"h067.2": {
+"heard": "feel it inside your thigh,",
+"match": 1.0,
+"misses": 0,
+"sec": 4.18,
+"speech_sec": 2.96,
+"wpm": 101,
+"wpm_no_pauses": 120,
+"pauses": [
+0.46
+],
+"pitch": 183,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "076-r2-move",
+"fail": []
 }
 },
 "h068": {
@@ -23090,6 +23163,22 @@
 "fail": [
 "pace"
 ]
+},
+"h075.2": {
+"heard": "only as low as you can hold it.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.89,
+"speech_sec": 2.76,
+"wpm": 174,
+"wpm_no_pauses": 174,
+"pauses": [],
+"pitch": 186,
+"peak_db": -4.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "076-r2-move",
+"fail": []
 }
 },
 "h076": {
@@ -23790,6 +23879,24 @@
 "fail": [
 "words"
 ]
+},
+"h111.2": {
+"heard": "Wall to be Alice raise,",
+"match": 0.5,
+"misses": 4,
+"sec": 2.65,
+"speech_sec": 2.36,
+"wpm": 76,
+"wpm_no_pauses": 76,
+"pauses": [],
+"pitch": 162,
+"peak_db": -7.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "076-r2-move",
+"fail": [
+"words"
+]
 }
 },
 "h112": {
@@ -23871,6 +23978,22 @@
 "fail": [
 "pace"
 ]
+},
+"h115.2": {
+"heard": "you'll feel it in your shins.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.53,
+"speech_sec": 2.38,
+"wpm": 176,
+"wpm_no_pauses": 176,
+"pauses": [],
+"pitch": 170,
+"peak_db": -9.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "076-r2-move",
+"fail": []
 }
 }
 }
