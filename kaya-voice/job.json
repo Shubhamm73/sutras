@@ -1,21 +1,15 @@
 {
- "about": "Dec 25 evening: Shubham's yes (\"Yes sure\", 9:13 PM IST) to 29 reworded reminder lines (kaya/voice/reminder-lines.md), same voice and settings as the first set; his limit $0.10 in all.",
- "run": 4,
+ "about": "Dec 26: Shubham's yes (Dec 25, 11:20 PM IST) to record the home workout lines, same voice and settings as before; $0.25 at most in all.",
+ "run": 5,
  "model": "gemini-3.8-flash-tts",
  "voice": "Sulafat",
  "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
  "join": " <long pause> ",
- "units": "units-r2.json",
+ "units": "units-home.json",
  "order": [
-  "reminder"
+  "move"
  ],
- "probe": [
-  "s0000",
-  "s0015",
-  "s0034",
-  "s0592",
-  "s0593"
- ],
+ "probe": [],
  "probe_extra": 45,
  "ref": {
   "pitch": 190,
@@ -42,12 +36,13 @@
  },
  "min_match": 0.92,
  "pitch_tol": 0.2,
- "day_calls_max": 72,
+ "day_calls_max": 80,
  "gap_s": 8,
- "cap_usd": 1.02053,
- "minutes": 40,
+ "cap_usd": 1.19428,
+ "minutes": 60,
  "recogniser": "small.en",
  "pace_min_words": 7,
  "pitch_min_words": 5,
- "first_retake": []
+ "first_retake": [],
+ "not_before": "2026-12-26T02:10:00Z"
 }

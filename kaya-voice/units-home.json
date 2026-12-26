@@ -1,0 +1,582 @@
+[
+{
+"id": "h000",
+"text": "Push-ups.",
+"group": "move"
+},
+{
+"id": "h001",
+"text": "Hands a little wider than your shoulders, body in one long line.",
+"group": "move"
+},
+{
+"id": "h002",
+"text": "Lower your chest toward the floor.",
+"group": "move"
+},
+{
+"id": "h003",
+"text": "Knees down is fine.",
+"group": "move"
+},
+{
+"id": "h004",
+"text": "Band lat pull.",
+"group": "move"
+},
+{
+"id": "h005",
+"text": "Hold the band overhead, arms long.",
+"group": "move"
+},
+{
+"id": "h006",
+"text": "Pull out and down, to the top of your chest.",
+"group": "move"
+},
+{
+"id": "h007",
+"text": "Squeeze your back, then go up slowly.",
+"group": "move"
+},
+{
+"id": "h008",
+"text": "Band row.",
+"group": "move"
+},
+{
+"id": "h009",
+"text": "Sit with your legs long, and wrap the band round your feet.",
+"group": "move"
+},
+{
+"id": "h010",
+"text": "Pull your elbows back, close to your ribs.",
+"group": "move"
+},
+{
+"id": "h011",
+"text": "Stay tall.",
+"group": "move"
+},
+{
+"id": "h012",
+"text": "Let your arms go long, slowly.",
+"group": "move"
+},
+{
+"id": "h013",
+"text": "Band lateral raise.",
+"group": "move"
+},
+{
+"id": "h014",
+"text": "Stand on the band, one end in each hand.",
+"group": "move"
+},
+{
+"id": "h015",
+"text": "Lift your arms out wide, to shoulder height.",
+"group": "move"
+},
+{
+"id": "h016",
+"text": "Lower them slowly.",
+"group": "move"
+},
+{
+"id": "h017",
+"text": "Shoulders stay down.",
+"group": "move"
+},
+{
+"id": "h018",
+"text": "Band shrug.",
+"group": "move"
+},
+{
+"id": "h019",
+"text": "Stand on the band, arms long by your sides.",
+"group": "move"
+},
+{
+"id": "h020",
+"text": "Lift your shoulders to your ears, and hold.",
+"group": "move"
+},
+{
+"id": "h021",
+"text": "Arms stay straight.",
+"group": "move"
+},
+{
+"id": "h022",
+"text": "Let them down slowly.",
+"group": "move"
+},
+{
+"id": "h023",
+"text": "Band curl.",
+"group": "move"
+},
+{
+"id": "h024",
+"text": "Stand on the band, palms facing forward.",
+"group": "move"
+},
+{
+"id": "h025",
+"text": "Elbows stay by your ribs.",
+"group": "move"
+},
+{
+"id": "h026",
+"text": "Curl up.",
+"group": "move"
+},
+{
+"id": "h027",
+"text": "Lower all the way, slowly.",
+"group": "move"
+},
+{
+"id": "h028",
+"text": "Overhead triceps.",
+"group": "move"
+},
+{
+"id": "h029",
+"text": "Stand on the band, and hold it behind your head, elbows up.",
+"group": "move"
+},
+{
+"id": "h030",
+"text": "Stretch your arms up tall.",
+"group": "move"
+},
+{
+"id": "h031",
+"text": "Elbows stay still.",
+"group": "move"
+},
+{
+"id": "h032",
+"text": "Only your hands move.",
+"group": "move"
+},
+{
+"id": "h033",
+"text": "Pike push-ups.",
+"group": "move"
+},
+{
+"id": "h034",
+"text": "Hands and feet on the floor, hips high.",
+"group": "move"
+},
+{
+"id": "h035",
+"text": "Lower your head toward the floor.",
+"group": "move"
+},
+{
+"id": "h036",
+"text": "Push back up.",
+"group": "move"
+},
+{
+"id": "h037",
+"text": "Keep your hips high.",
+"group": "move"
+},
+{
+"id": "h038",
+"text": "Band fly.",
+"group": "move"
+},
+{
+"id": "h039",
+"text": "Band round your back, one end in each hand, arms out wide.",
+"group": "move"
+},
+{
+"id": "h040",
+"text": "Bring your hands together in front of you.",
+"group": "move"
+},
+{
+"id": "h041",
+"text": "Open slowly, elbows soft.",
+"group": "move"
+},
+{
+"id": "h042",
+"text": "Hammer curl.",
+"group": "move"
+},
+{
+"id": "h043",
+"text": "Stand on the band, palms facing each other.",
+"group": "move"
+},
+{
+"id": "h044",
+"text": "Curl up, thumbs to your shoulders.",
+"group": "move"
+},
+{
+"id": "h045",
+"text": "Don't swing.",
+"group": "move"
+},
+{
+"id": "h046",
+"text": "Lower slowly.",
+"group": "move"
+},
+{
+"id": "h047",
+"text": "Close push-ups.",
+"group": "move"
+},
+{
+"id": "h048",
+"text": "Hands close together, under your chest.",
+"group": "move"
+},
+{
+"id": "h049",
+"text": "Lower slowly, body in one line.",
+"group": "move"
+},
+{
+"id": "h050",
+"text": "Push up strong.",
+"group": "move"
+},
+{
+"id": "h051",
+"text": "Reverse lunge.",
+"group": "move"
+},
+{
+"id": "h052",
+"text": "Hands on your hips.",
+"group": "move"
+},
+{
+"id": "h053",
+"text": "Step your right foot back, and sink.",
+"group": "move"
+},
+{
+"id": "h054",
+"text": "Now step the left foot back.",
+"group": "move"
+},
+{
+"id": "h055",
+"text": "Back knee close to the floor.",
+"group": "move"
+},
+{
+"id": "h056",
+"text": "Push through your front heel to stand.",
+"group": "move"
+},
+{
+"id": "h057",
+"text": "Glute bridge.",
+"group": "move"
+},
+{
+"id": "h058",
+"text": "On your back, knees bent, band across your hips.",
+"group": "move"
+},
+{
+"id": "h059",
+"text": "Your hands hold it down.",
+"group": "move"
+},
+{
+"id": "h060",
+"text": "Drive your hips up, and squeeze.",
+"group": "move"
+},
+{
+"id": "h061",
+"text": "Ribs down.",
+"group": "move"
+},
+{
+"id": "h062",
+"text": "Inner thigh raise.",
+"group": "move"
+},
+{
+"id": "h063",
+"text": "Lie on your left side, right foot flat in front of you.",
+"group": "move"
+},
+{
+"id": "h064",
+"text": "Now lie on your right side.",
+"group": "move"
+},
+{
+"id": "h065",
+"text": "Lift your bottom leg, knee straight.",
+"group": "move"
+},
+{
+"id": "h066",
+"text": "Small and slow.",
+"group": "move"
+},
+{
+"id": "h067",
+"text": "Feel it inside your thigh.",
+"group": "move"
+},
+{
+"id": "h068",
+"text": "Seated calf press.",
+"group": "move"
+},
+{
+"id": "h069",
+"text": "Legs long, band round your left foot.",
+"group": "move"
+},
+{
+"id": "h070",
+"text": "Point your toes away, against the band.",
+"group": "move"
+},
+{
+"id": "h071",
+"text": "Let them come back slowly.",
+"group": "move"
+},
+{
+"id": "h072",
+"text": "Leg raises.",
+"group": "move"
+},
+{
+"id": "h073",
+"text": "On your back, legs straight up, arms by your sides.",
+"group": "move"
+},
+{
+"id": "h074",
+"text": "Your lower back stays down.",
+"group": "move"
+},
+{
+"id": "h075",
+"text": "Only as low as you can hold it.",
+"group": "move"
+},
+{
+"id": "h076",
+"text": "Front neck press.",
+"group": "move"
+},
+{
+"id": "h077",
+"text": "One hand on your forehead.",
+"group": "move"
+},
+{
+"id": "h078",
+"text": "Nod into your hand, gently.",
+"group": "move"
+},
+{
+"id": "h079",
+"text": "Back neck press.",
+"group": "move"
+},
+{
+"id": "h080",
+"text": "One hand behind your head.",
+"group": "move"
+},
+{
+"id": "h081",
+"text": "Press your head back into your hand.",
+"group": "move"
+},
+{
+"id": "h082",
+"text": "Side neck press.",
+"group": "move"
+},
+{
+"id": "h083",
+"text": "Left hand above your left ear.",
+"group": "move"
+},
+{
+"id": "h084",
+"text": "Right hand, above your right ear.",
+"group": "move"
+},
+{
+"id": "h085",
+"text": "Tilt into your hand.",
+"group": "move"
+},
+{
+"id": "h086",
+"text": "Easy, no forcing.",
+"group": "move"
+},
+{
+"id": "h087",
+"text": "Skipping rope.",
+"group": "move"
+},
+{
+"id": "h088",
+"text": "Small, soft hops, just high enough for the rope.",
+"group": "move"
+},
+{
+"id": "h089",
+"text": "Turn it from your wrists, elbows close.",
+"group": "move"
+},
+{
+"id": "h090",
+"text": "Land lightly on the balls of your feet.",
+"group": "move"
+},
+{
+"id": "h091",
+"text": "Band squat.",
+"group": "move"
+},
+{
+"id": "h092",
+"text": "Stand on the band, feet shoulder width, and loop it over your shoulders.",
+"group": "move"
+},
+{
+"id": "h093",
+"text": "Sit deep, and keep your chest tall.",
+"group": "move"
+},
+{
+"id": "h094",
+"text": "Drive up through your whole foot.",
+"group": "move"
+},
+{
+"id": "h095",
+"text": "Slow on the way down.",
+"group": "move"
+},
+{
+"id": "h096",
+"text": "Split squat.",
+"group": "move"
+},
+{
+"id": "h097",
+"text": "Left foot forward, right foot back, hands on your hips.",
+"group": "move"
+},
+{
+"id": "h098",
+"text": "Now the right foot forward.",
+"group": "move"
+},
+{
+"id": "h099",
+"text": "Drop straight down, back knee close to the floor.",
+"group": "move"
+},
+{
+"id": "h100",
+"text": "Push up through your front heel.",
+"group": "move"
+},
+{
+"id": "h101",
+"text": "Don't rush.",
+"group": "move"
+},
+{
+"id": "h102",
+"text": "Band deadlift.",
+"group": "move"
+},
+{
+"id": "h103",
+"text": "Stand on the band, one end in each hand, knees soft.",
+"group": "move"
+},
+{
+"id": "h104",
+"text": "Squeeze your glutes, and stand tall.",
+"group": "move"
+},
+{
+"id": "h105",
+"text": "Feel the stretch behind your legs.",
+"group": "move"
+},
+{
+"id": "h106",
+"text": "One-leg calf raise.",
+"group": "move"
+},
+{
+"id": "h107",
+"text": "Face the wall, one hand on it, and stand on your left foot.",
+"group": "move"
+},
+{
+"id": "h108",
+"text": "Now the right foot.",
+"group": "move"
+},
+{
+"id": "h109",
+"text": "All the way up, and hold for a second.",
+"group": "move"
+},
+{
+"id": "h110",
+"text": "Lower slowly, heel to the floor.",
+"group": "move"
+},
+{
+"id": "h111",
+"text": "Wall tibialis raise.",
+"group": "move"
+},
+{
+"id": "h112",
+"text": "Back against the wall, feet a step in front of you.",
+"group": "move"
+},
+{
+"id": "h113",
+"text": "Lift your toes high.",
+"group": "move"
+},
+{
+"id": "h114",
+"text": "Heels stay down.",
+"group": "move"
+},
+{
+"id": "h115",
+"text": "You'll feel it in your shins.",
+"group": "move"
+}
+]
