@@ -1,0 +1,31 @@
+# A second listener for the told briefing on a work branch: open speech-to-text on GitHub's own machine. No key, no cost; what it heard is in the log.
+name: Hear (work branch)
+on:
+  push:
+    branches: ['claude/project-thread-9kchqk']
+    paths: ['talk/hear.json']
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      f: ${{ steps.f.outputs.f }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: f
+        run: echo "f=$(python3 -c "import json;print(json.dumps(json.load(open('talk/hear.json'))['files']))")" >> "$GITHUB_OUTPUT"
+  hear:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        f: ${{ fromJSON(needs.plan.outputs.f) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q faster-whisper
+      - env:
+          F: ${{ matrix.f }}
+        run: python3 talk/hear.py "$F"
