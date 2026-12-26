@@ -24033,5 +24033,178 @@
 "chunk": "076-r2-move",
 "fail": []
 }
+},
+"g083a": {
+"g083a.1": {
+"heard": "left hand above your left ear",
+"match": 1.0,
+"misses": 0,
+"sec": 3.25,
+"speech_sec": 3.14,
+"wpm": 115,
+"wpm_no_pauses": 115,
+"pauses": [],
+"pitch": 200,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "078-r1-move",
+"fail": []
+}
+},
+"g041a": {
+"g041a.1": {
+"heard": "open slowly with soft elbows",
+"match": 1.0,
+"misses": 0,
+"sec": 5.04,
+"speech_sec": 4.7,
+"wpm": 64,
+"wpm_no_pauses": 78,
+"pauses": [
+0.3,
+0.56
+],
+"pitch": 183,
+"peak_db": -4.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "078-r1-move",
+"fail": []
+}
+},
+"g111a": {
+"g111a.1": {
+"heard": "wall tibialis raise",
+"match": 1.0,
+"misses": 0,
+"sec": 3.26,
+"speech_sec": 2.66,
+"wpm": 68,
+"wpm_no_pauses": 77,
+"pauses": [
+0.32
+],
+"pitch": 186,
+"peak_db": -4.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "078-r1-move",
+"fail": []
+}
+},
+"g083b": {
+"g083b.1": {
+"heard": "left hand above your left ear",
+"match": 1.0,
+"misses": 0,
+"sec": 4.08,
+"speech_sec": 3.36,
+"wpm": 107,
+"wpm_no_pauses": 107,
+"pauses": [],
+"pitch": 186,
+"peak_db": -3.9000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "078-r1-move",
+"fail": []
+}
+},
+"g041b": {
+"g041b.1": {
+"heard": "open slowly with soft elbows",
+"match": 1.0,
+"misses": 0,
+"sec": 4.75,
+"speech_sec": 3.7,
+"wpm": 81,
+"wpm_no_pauses": 97,
+"pauses": [
+0.6
+],
+"pitch": 189,
+"peak_db": -3.299999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "078-r1-move",
+"fail": []
+}
+},
+"g111b": {
+"g111b.1": {
+"heard": "wall tibialis raise",
+"match": 1.0,
+"misses": 0,
+"sec": 3.22,
+"speech_sec": 3.1,
+"wpm": 58,
+"wpm_no_pauses": 58,
+"pauses": [],
+"pitch": 183,
+"peak_db": -4.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "078-r1-move",
+"fail": []
+}
+},
+"g083c": {
+"g083c.1": {
+"heard": "left hand above your left ear",
+"match": 1.0,
+"misses": 0,
+"sec": 4.24,
+"speech_sec": 3.8,
+"wpm": 95,
+"wpm_no_pauses": 95,
+"pauses": [],
+"pitch": 190,
+"peak_db": -5.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "078-r1-move",
+"fail": []
+}
+},
+"g041c": {
+"g041c.1": {
+"heard": "open slowly with soft elbows",
+"match": 1.0,
+"misses": 0,
+"sec": 4.42,
+"speech_sec": 3.5,
+"wpm": 86,
+"wpm_no_pauses": 94,
+"pauses": [
+0.32
+],
+"pitch": 188,
+"peak_db": -3.0999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "078-r1-move",
+"fail": []
+}
+},
+"g111c": {
+"g111c.1": {
+"heard": "wall tibialis raise",
+"match": 1.0,
+"misses": 0,
+"sec": 3.09,
+"speech_sec": 2.56,
+"wpm": 70,
+"wpm_no_pauses": 88,
+"pauses": [
+0.52
+],
+"pitch": 182,
+"peak_db": -3.299999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "078-r1-move",
+"fail": []
+}
 }
 }
