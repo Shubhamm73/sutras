@@ -27,7 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: The checker knows good from bad, and the reserve passes it
-        run: python3 scripts/test_day3.py && python3 scripts/day3.py --reserve
+        run: (python3 -c 'import numpy' 2>/dev/null || python3 -m pip install -q --break-system-packages numpy) && python3 scripts/test_day3.py && python3 scripts/day3.py --reserve
       - name: The example posts
         run: python3 scripts/day3.py --pages docs/gold.json
       - name: The reserve

@@ -36,7 +36,7 @@ jobs:
       - name: Every day passes the day checker
         run: python3 scripts/check_day.py --all
       - name: The checker still knows good writing from bad (the gold posts pass, the old stiff cards are caught)
-        run: python3 scripts/test_day3.py
+        run: python3 -c 'import numpy' 2>/dev/null || python3 -m pip install -q --break-system-packages numpy; python3 scripts/test_day3.py
       - name: The reserve passes its checker
         run: python3 scripts/day3.py --reserve
       - name: The timeless library passes its checker
