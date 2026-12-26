@@ -5,7 +5,7 @@ const natPos=()=>NAT.pos+(NAT.play?(performance.now()-NAT.at)*NAT.rate:0);
 /* what 34 asks of its own player, answered by the phone's */
 const NATA={get currentTime(){const s=PL.seg[PL.i],q=NAT.parts[PL.i];return s&&q?s.t0+Math.max(0,natPos()-q.gap)/1000:0},set currentTime(v){},get playbackRate(){return NAT.rate},set playbackRate(v){NAT.pos=natPos();NAT.at=performance.now();NAT.rate=v;APP.say('ear',{do:'rate',rate:v})},play(){APP.say('ear',{do:'play'});return Promise.resolve()},pause(){APP.say('ear',{do:'pause'})}};
 function natParts(S,C){PL.used={};return S.map((s,i)=>{const p=s.n>=0&&s.n<LIST.length?LIST[s.n]:null,first=!S.slice(0,i).some(x=>x.n>=0),o={key:p?p.key:'',title:p?p.top:s.n<0?'Good morning':'Until tomorrow',kind:p?kindName(p):'Today’s briefing',t0:s.t0,t1:s.t1,cue:'',cueDur:0,before:0,after:0};
-  if(!i)return{...o,gap:0};if(SET.bell===false||!p){o.before=p?1200:900}else{const x=first?{f:'bell.mp3',dur:2.2}:cueFor(C,p,s.n);if(!x||!C)o.before=1500;else{o.before=600;o.after=350;o.cue=CUEDIR+x.f;o.cueDur=+x.dur||3}}
+  if(!i)return{...o,gap:0};if(SET.bell===false||!p){o.before=p?1200:900}else{const x=first?{f:'bell.mp3',dur:2.2}:cueFor(C,p,s.n);if(!x||!C)o.before=1500;else{o.before=600;o.after=350;o.cue=CUEDIR+x.f;o.cueDur=+x.dur||3}}o.before+=easeOf(S,i);
   return{...o,gap:o.before+o.after+o.cueDur*1000}})}
 const natUrl=(d,J)=>'data/audio/brief-'+d+'.mp3'+(+J.size||+J.dur?'?v='+(+J.size||+J.dur):'');
 const natOn=d=>{PL.nat=true;PL.on=true;PL.play=true;PL.gap=0;PL.d=d;PL.D=0;PL.i=0;PL.seg=[];PL.open=-1;PL.wait=true;PL.a=NATA;NAT.rung=-1;NAT.play=false;NAT.pos=0;NAT.rate=rateOf()};

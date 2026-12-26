@@ -1,19 +1,26 @@
 #!/usr/bin/env python3
-"""The briefing as a wise friend tells it: every story in its own words, time and tone (Shubham, 26 Dec 2026). Not the daily
-recorder yet: scripts/make_briefing.py still makes every morning's, until he has heard this one.
+"""The day's briefing, told by a wise friend: every story in its own words, length and tone (Shubham, 26 Dec 2026: "Everything looks
+fine. So we should switch this to free key every morning, and the backup would be the paid one").
 
-  python3 scripts/make_talk.py read talk/ask.json      one call for each reading in the ask, with the FREE key only
-  python3 scripts/make_talk.py join DATE RAWDIR        the kept readings, cut into stories: data/audio/brief-DATE.mp3 and .json
+The writer hands the telling in with the day (`tell`, docs/FORMAT.md). scripts/import_day.py keeps the stories whose telling passed the
+checker in data/audio/talk-DATE.json. .github/workflows/briefing.yml then runs, in this order:
+  python3 scripts/make_talk.py DATE --read            the stories that no reading holds yet, with the FREE key. Four or five calls a morning
+  python3 scripts/make_talk.py DATE --left            what is still not read, and whether the paid key may be asked (pay=yes)
+  python3 scripts/make_talk.py DATE --claim           writes down in data/audio/paid.json what will be paid for, before the key is in reach
+  python3 scripts/make_talk.py DATE --read --paid     only what this run wrote down, at Google's half-price tier (Flex), never at full price
+  python3 scripts/make_talk.py DATE --hear            every reading is heard by open speech-to-text on this machine: no key, no cost
+  python3 scripts/make_talk.py DATE --mend            FREE key: a story that wasn't read whole is asked for once more
+  python3 scripts/make_talk.py DATE --join            data/audio/brief-DATE.mp3 and .json, and a line in data/audio/recorded.json: which key read it
 
-data/audio/talk-DATE.json: {date, hello, bye, posts: [{key, tone, turn, say: [paragraphs], s: [[name, url]]}]}. `turn` is the
-paragraph where the page opens. TONES holds the ways of speaking: a few words each, one voice, never an accent.
-GEMINI_API_KEY here is the repository secret GEMINI_API_KEY_FREE, from a Google project with no billing. A refusal is a stop: nothing
-falls back to a paid key. A reading that was made is kept (raw-NAME.flac) and never asked for again.
-The readings and what was heard in them (talk/), and the workflows that ran this (talk.yml, hear.yml), are on the branch claude/project-thread-9kchqk.
-Word check: two listeners, since one alone missed a "long pause" read aloud and nobody asked for the sentence the voice once added (talk/cuts.json).
+When the free key refuses. "Too fast" or "busy" is waited out, for FREE_WAIT minutes in all. "Today's allowance is used up" and "this key
+is not valid" can't be waited out in a morning, and only they, or a service still busy at the end of that time, open the way to the paid key.
+Google counts its free day from midnight in California: 12:30 PM in India in summer, 1:30 PM in winter. A test in the afternoon takes from the next morning.
+A story that was read is kept (reading-*.json, raw-*.flac, for every later run of that day) and never asked for again. The paid key is asked once for
+a story, for at most MAX_RUPEES a day, and a story it lost is not paid for twice: the day goes out without it.
+One voice, Kore, always. Each story is a part of one request with its own few words of tone, never an accent and never a name of an accent.
+A Sanskrit verse is a part of its own, taken from the post's verse letter by letter and recited (RECITE), so Hindi habits don't clip it.
 """
-import base64, json, os, re, subprocess, sys, time, urllib.error, urllib.request
-from concurrent.futures import ThreadPoolExecutor
+import base64, glob, hashlib, io, json, os, re, subprocess, sys, time, urllib.error, urllib.request, wave
 
 import make_briefing as B
 
@@ -26,107 +33,208 @@ TONES = {
     'play': 'light and playful, with a grin',
     'story': 'a storyteller, drawing you in',
 }
-EARS = ('gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash')   # they listen back, on the same free key; the next one when one is busy
+RECITE = 'a Sanskrit scholar reciting a verse slowly, every syllable sounded in full with its short final a, long vowels held, consonants crisp'
+RAW = os.environ.get('SUTRAS_RAW', '/tmp/raw')
+READ_SEC = 300        # seconds of talk in one reading, about: five to six minutes with its pauses. Google's limit is near eleven
+FREE_WAIT = 40        # minutes a busy free key is waited for, over the whole morning
+MAX_RUPEES, RUPEES = 28, 95 * 9 / 1e6 * 25 * 1.17   # his limit for a day; what a second of talk costs at half price: ₹ a dollar, $ a million, tokens a second, silences
+SAME = {'ये': 'यह', 'वो': 'वह', 'नहि': 'नहीं'}
+
+
+# ---------- what is to be told ----------
+def path(ds):
+    return os.path.join(B.OUT, f'talk-{ds}.json')
 
 
 def talk(ds):
-    return json.load(open(os.path.join(B.OUT, f'talk-{ds}.json'), encoding='utf-8'))
+    return json.load(open(path(ds), encoding='utf-8')) if os.path.exists(path(ds)) else {}
 
 
-def units(d, keys):
-    """[(key, tone, [paragraphs], turn)] in the order asked for; hello and bye are units too"""
-    by = {p['key']: (p['key'], p['tone'], p['say'], p.get('turn', 1)) for p in d['posts']}
-    by.update(hello=('hello', 'friend', [d['hello']], 0), bye=('bye', 'friend', [d['bye']], 0))
-    return [by[k] for k in keys]
+def write_talk(d):
+    """from the day as it was handed in: the stories that may be told, in the day's order. The app never opens this file"""
+    import day3
+    P = [{'key': p['key'], 'of': day3.face_mark(p), **{k: p['tell'][k] for k in ('tone', 'turn', 'say')},
+          **({'verse': day3.verse_para(p), 'lines': p['verse']['lines']} if p['sub'] in ('shloka', 'shastra') and day3.verse_para(p) else {})}
+         for p in day3.posts_of(d) if isinstance(p.get('tell'), dict)]
+    os.makedirs(B.OUT, exist_ok=True)
+    with open(path(d['date']), 'w', encoding='utf-8') as f:
+        f.write(json.dumps({'date': d['date'], 'hello': d.get('hello'), 'bye': d.get('bye'), 'posts': P}, ensure_ascii=False, indent=1))
 
 
+def units(d):
+    """every story with the parts the voice gets: {key, tone, turn, parts: [(style, text)], says: [paragraphs], id}. hello and bye are two more"""
+    out = []
+    for p in [{'key': 'hello', 'tone': 'friend', 'say': [d.get('hello')]}, *(d.get('posts') or []), {'key': 'bye', 'tone': 'friend', 'say': [d.get('bye')]}]:
+        say, v = [B.plain(re.sub('[“”]', '', x or '')) for x in p['say']], p.get('verse') or 0
+        if not any(say):
+            continue
+        cut = [say[:v - 1], say[v - 1:v], say[v:]] if v else [say]
+        parts = [(RECITE if v and i == 1 else TONES[p['tone']], recited(p['lines']) if v and i == 1 else ' <short pause> '.join(x)) for i, x in enumerate(cut) if x]
+        out.append({'key': p['key'], 'tone': p['tone'], 'turn': p.get('turn') or 0, 'says': say, 'verse': v, 'parts': parts,
+                    'id': hashlib.sha256(json.dumps(parts, ensure_ascii=False).encode()).hexdigest()[:12]})
+    return out
+
+
+def recited(lines):
+    return ' '.join(B.plain(x) for x in lines)
+
+
+def sec(us):
+    return sum(B.likely_sec(' '.join(u['says'])) for u in us)
+
+
+# ---------- the readings that exist: raw-NAME.flac, the sound; reading-NAME.json, what is in it, which key read it, what was heard ----------
+def kept():
+    out = {}
+    for f in sorted(glob.glob(os.path.join(RAW, 'reading-*.json'))):
+        r = json.load(open(f, encoding='utf-8'))
+        if os.path.exists(os.path.join(RAW, f'raw-{r["name"]}.flac')):
+            out[r['name']] = r
+    return out
+
+
+def keep(r):
+    with open(os.path.join(RAW, f'reading-{r["name"]}.json'), 'w', encoding='utf-8') as f:
+        json.dump(r, f, ensure_ascii=False)
+
+
+def missing(ds):
+    have = {i for r in kept().values() for _, i in r['has']}
+    return [u for u in units(talk(ds)) if u['id'] not in have]
+
+
+def grouped(us):
+    """stories side by side in readings of about READ_SEC each"""
+    n = max(1, round(sec(us) / READ_SEC))
+    out, tot, run = [[] for _ in range(n)], sec(us) or 1, 0
+    for u in us:
+        out[min(n - 1, int(n * (run + sec([u]) / 2) / tot))].append(u)
+        run += sec([u])
+    return [x for x in out if x]
+
+
+# ---------- asking ----------
 def ask(url, body, key, timeout=900):
     req = urllib.request.Request(url, data=json.dumps(body).encode(), method='POST', headers={'Content-Type': 'application/json', 'x-goog-api-key': key})
     with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.load(r), {k.lower(): v for k, v in r.headers.items() if k.lower().startswith('x-')}
+        return json.load(r), {k.lower(): v for k, v in r.headers.items()}
 
 
-def why(e):
+def verdict(e):
+    """(what a refusal means, Google's words): 'spent' today's free allowance is gone or the key is no good; 'busy' waiting may help; 'wrong' the request itself is refused"""
+    if not isinstance(e, urllib.error.HTTPError):
+        return ('lost' if isinstance(e, (TimeoutError, OSError)) and 'timed out' in str(e) else 'busy'), str(e)[:200]
     try:
-        return json.load(e).get('error', {}).get('message', '')[:600]
+        x = json.loads(e.read().decode())['error']
     except Exception:
-        return str(e)
+        x = {}
+    say, more = str(x.get('message', e))[:300], json.dumps(x.get('details', ''))
+    if e.code in (401, 403) or 'API_KEY_INVALID' in more or 'API key not valid' in say:
+        return 'spent', say
+    if e.code == 429:
+        return ('spent' if re.search(r'per ?day', more + say, re.I) else 'busy'), say
+    return ('busy' if e.code >= 500 else 'wrong'), say
 
 
-def read_one(U, key):
-    """one reading: every story is a part of its own with its own tone, in the one voice"""
-    parts = [{'text': ' <short pause> '.join(B.plain(x) for x in say) + ('\n' if i < len(U) - 1 else ''),
-              'speech_metadata': {'style': TONES[tone]}} for i, (_, tone, say, _) in enumerate(U)]
-    body = {'contents': [{'role': 'user', 'parts': parts}],
+def request(us, flex=False):
+    body = {'contents': [{'role': 'user', 'parts': [{'text': t + '\n', 'speech_metadata': {'style': s}} for u in us for s, t in u['parts']]}],
             'generationConfig': {'responseModalities': ['AUDIO'], 'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': B.VOICE}}}}}
-    j, head = ask(B.ENDPOINT.format(B.MODEL), body, key)
+    return {**body, 'service_tier': 'flex'} if flex else body
+
+
+def sound(j):
+    """the sound in an answer: 24,000 samples a second, or nothing when the voice stopped before its end"""
     c = (j.get('candidates') or [{}])[0]
     data = b''.join(base64.b64decode(p['inlineData']['data']) for p in (c.get('content') or {}).get('parts') or [] if p.get('inlineData'))
     if data[:4] == b'RIFF':
-        import io, wave
         with wave.open(io.BytesIO(data)) as w:
             data = w.readframes(w.getnframes())
-    return data, {'finish': c.get('finishReason'), 'usage': j.get('usageMetadata'), 'head': head}
+    return data if c.get('finishReason') in ('STOP', None) else b''
 
 
-def listen_back(mp3, key):
-    """what an ear that has not seen the script hears"""
-    q = ('Listen to this recording of one person speaking Hinglish. Write down exactly what is said, word for word: Hindi words in Devanagari, English words in '
-         'English letters, numbers as spoken. Do not correct, skip or tidy anything. Start a new line at each longer pause, with its time as [m:ss]. After the '
-         'words, write a line ===== and then, briefly: (1) for each separate story, its start time and the mood and pace you hear; (2) any word said wrongly, '
-         'swallowed, doubled or cut, with its time and what you heard; (3) any moment where it sounds like a different person, a different accent, a glitch, a click or noise, with its time.')
-    body = {'contents': [{'role': 'user', 'parts': [{'inlineData': {'mimeType': 'audio/mp3', 'data': base64.b64encode(open(mp3, 'rb').read()).decode()}}, {'text': q}]}]}
-    no = []
-
-    def one(ear):
-        try:
-            j, _ = ask(B.ENDPOINT.format(ear), body, key, 170)
-            t = ''.join(p.get('text', '') for p in j['candidates'][0]['content']['parts'])
-            if re.search(r'\[\d+:\d\d', t):
-                return t + f'\n(heard by {ear})'
-            no.append(f'{ear}: no times')
-        except urllib.error.HTTPError as e:
-            no.append(f'{ear}: {e.code} {why(e)[:120]}')
-        except Exception as e:
-            no.append(f'{ear}: {str(e)[:120]}')
+def read(ds, paid=False, only=None, tag=''):
+    """ask for what no reading holds yet. Returns why it stopped: '' when nothing is missing"""
+    key = os.environ.get('GEMINI_API_KEY', '').strip()
+    us = only if only is not None else missing(ds)
+    if paid:
+        mine = {i for x in B.ledger().get(ds) or [] if x.get('run') == run_id() for i in x.get('ids') or []}
+        us = [u for u in us if u['id'] in mine]
+    if not us:
         return ''
-    for n in range(4):   # all are asked at once, since any of them can be busy; the first that heard it whole is believed, in this order
-        with ThreadPoolExecutor() as X:
-            got = [t for t in X.map(one, EARS) if t]
-        print('ears:', len(got), no[-3:], flush=True)
-        if got:
-            return got[0]
-        time.sleep(20)
-    return ''
+    if not key:
+        return 'spent'
+    os.makedirs(RAW, exist_ok=True)
+    stop, end = '', time.time() + 60 * float(os.environ.get('SUTRAS_WAIT', FREE_WAIT if not paid else 45))
+    for g in grouped(us):
+        for n in range(4 if paid else 12):
+            what = '?'
+            try:
+                j, h = ask(B.ENDPOINT.format(B.MODEL), request(g, paid), key, 1200 if paid else 600)
+                pcm, tier = sound(j), str((j.get('usageMetadata') or {}).get('serviceTier') or h.get('x-gemini-service-tier') or '')
+                if len(pcm) > 48000 * .6 * sec(g):
+                    name = f'{"p" if paid else "f"}{tag}{int(time.time()) % 10 ** 7}'
+                    flac(pcm, os.path.join(RAW, f'raw-{name}.flac'))
+                    keep({'name': name, 'by': 'paid' if paid else 'free', 'tier': tier, 'has': [[u['key'], u['id']] for u in g], 'sec': round(len(pcm) / 48000, 1), 'at': now()})
+                    print(f'read with the {"paid key, " + (tier or "tier not told") if paid else "free key"}: {", ".join(u["key"] for u in g)} ({len(pcm) / 48000:.0f} s)', flush=True)
+                    if paid and tier and tier.lower() != 'flex':
+                        print('::error::The paid key was answered at another tier than Flex. Nothing more is asked of it.')
+                        return 'wrong'
+                    what = ''
+                    break
+                what, say = 'lost' if paid else 'busy', f'only {len(pcm) / 48000:.0f} s of sound came back'
+            except Exception as e:
+                what, say = verdict(e)
+            print(f'{"paid" if paid else "free"} key: {what}: {say}', flush=True)
+            if what in ('spent', 'wrong', 'lost') and not (what == 'lost' and not paid):
+                break
+            nap = 60 * (n + 1) if paid else min(300, 30 * 2 ** n)
+            if time.time() + nap > end:
+                break
+            time.sleep(nap)
+        if what:
+            stop = what
+            if what in ('spent', 'wrong') or time.time() > end:
+                break
+    return stop
 
 
-def hear(mp3, key, chunk=170):
-    """a long recording is heard in pieces of up to three minutes, cut in its longest pauses: a short ask is answered when a long one is not"""
-    pcm = unflac(mp3)
-    dur, (sil, _, _), cut = len(pcm) / 48000, B.pauses(pcm, 24000), [0]
-    for i in range(1, max(1, round(dur / chunk))):
-        want = dur * i / round(dur / chunk)
-        a, z = max((q for q in sil if abs(q[0] - want) < 25), key=lambda q: q[1] - q[0])
-        cut.append((a + z) / 2)
-    cut.append(dur)
-    piece = [f'{mp3[:-4]}-{i}.mp3' for i in range(len(cut) - 1)]
-    for f, a, z in zip(piece, cut, cut[1:]):
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 's16le', '-ar', '24000', '-ac', '1', '-i', '-', '-b:a', '64k', f], input=pcm[int(a * 24000) * 2:int(z * 24000) * 2], check=True)
-    said, notes = [], []
-    for f, a in zip(piece, cut):
-        t = listen_back(f, key)
-        os.remove(f)
-        if not t:
-            return ''
-        w, _, c = t.partition('=====')
-        for m, x, y in re.findall(r'\[(\d+):(\d\d(?:\.\d+)?)\]\s*([^\n]*)', w):
-            q = int(m) * 60 + float(x) + a
-            said.append(f'[{int(q // 60)}:{q % 60:05.2f}] {y}')
-        notes.append(f'(from {int(a // 60)}:{int(a % 60):02d}) {c.strip()}')
-    return '\n'.join(said) + '\n=====\n' + '\n\n'.join(notes)
+def run_id():
+    return os.environ.get('GITHUB_RUN_ID', 'by hand')
 
 
-def flac(pcm, sr, out):
+def now():
+    import day3
+    return day3.datetime.now(day3.IST).isoformat(timespec='seconds')
+
+
+# ---------- the paid key: only for what the free one could not read, written down first ----------
+def payable(ds):
+    """the stories the paid key may be asked for now: not read, not paid for before, together within his limit for a day"""
+    L = B.ledger().get(ds) or []
+    was, left = {i for x in L for i in x.get('ids') or []}, MAX_RUPEES - sum(x.get('rupees', 0) for x in L)
+    out, spend = [], 0
+    for u in missing(ds):   # in the day's order, so what falls out is a spare
+        c = sec([u]) * RUPEES
+        if u['id'] not in was and spend + c <= left:
+            out.append(u)
+            spend += c
+    return out, round(spend, 1)
+
+
+def claim(ds):
+    us, rs = payable(ds)
+    if not us:
+        return 1
+    L = B.ledger()
+    L.setdefault(ds, []).append({'at': now(), 'run': run_id(), 'tier': 'flex', 'rupees': rs, 'ids': [u['id'] for u in us], 'stories': [u['key'] for u in us]})
+    with open(B.LEDGER, 'w', encoding='utf-8') as f:
+        f.write(json.dumps(dict(sorted(L.items())), indent=1, ensure_ascii=False) + '\n')
+    print(f'{ds}: {len(us)} stories written down for the paid key, about ₹{rs} at the most')
+    return 0
+
+
+# ---------- hearing ----------
+def flac(pcm, out, sr=24000):
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 's16le', '-ar', str(sr), '-ac', '1', '-i', '-', out], input=pcm, check=True)
 
 
@@ -134,71 +242,46 @@ def unflac(f, sr=24000):
     return subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', f, '-ac', '1', '-ar', str(sr), '-f', 's16le', '-'], capture_output=True, check=True).stdout
 
 
-def read(askf):
-    key, A = os.environ.get('GEMINI_API_KEY', '').strip(), json.load(open(askf))
-    if not key:
-        print('::error::GEMINI_API_KEY_FREE is not there: nothing was asked of Google.')
-        return 1
-    d, raw, out, rep = talk(A['date']), os.environ.get('SUTRAS_RAW', '/tmp/raw'), os.path.join('talk', 'out'), {}
-    os.makedirs(raw, exist_ok=True); os.makedirs(out, exist_ok=True)
-    bad = 0
-    for name, keys in A['readings'].items():
-        f, r = os.path.join(raw, f'raw-{name}.flac'), {}
-        U = units(d, keys)
-        if not os.path.exists(f):
-            for n in range(2):
-                try:
-                    pcm, r = read_one(U, key)
-                    if not pcm:
-                        raise RuntimeError(f'no sound came back ({r})')
-                    flac(pcm, 24000, f)
-                    break
-                except urllib.error.HTTPError as e:
-                    r = {'refused': e.code, 'says': why(e)}
-                    print(f'{name}: {r}')
-                    if e.code not in (500, 503) or n:
-                        break
-                    time.sleep(40)
-                except Exception as e:   # it may have counted: it is not asked for again by itself
-                    r = {'failed': str(e)[:300]}
-                    break
-        if os.path.exists(f):
-            mp3 = os.path.join(out, f'{name}.mp3')
-            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f, '-b:a', '64k', mp3], check=True)
-            r['sec'] = round(len(unflac(f)) / 48000, 1)
-            old = os.path.join(out, f'{name}.json')
-            was = json.load(open(old, encoding='utf-8')).get('heard') if os.path.exists(old) else ''
-            if was and not A.get('again'):
-                r['heard'] = was
-            else:
-                r['heard'] = hear(mp3, key)
-        else:
-            bad = 1
-        rep[name] = {'keys': keys, **r}
-        with open(os.path.join(out, f'{name}.json'), 'w', encoding='utf-8') as g:
-            json.dump(rep[name], g, ensure_ascii=False, indent=1)
-        print(name, {k: v for k, v in rep[name].items() if k != 'heard'})
-        if r.get('refused') == 429:
-            print('::warning::The free allowance said no. What was made is kept; the rest was not asked for.')
-            break
-        time.sleep(A.get('wait', 25))
-    return bad
+def pieces(pcm, most=24):
+    """a reading cut in its pauses into bits of up to `most` seconds: a listener that gets more at once leaves sentences out"""
+    sil, a, z = B.pauses(pcm, 24000, .25)
+    cut = [max(0, a - .1)]
+    while z - cut[-1] > most:
+        c = [(x + y) / 2 for x, y in sil if cut[-1] + 6 < (x + y) / 2 <= cut[-1] + most] or [cut[-1] + most]
+        cut.append(c[-1])
+    return list(zip(cut, cut[1:] + [min(len(pcm) / 48000, z + .2)]))
 
 
-# ---------- where each story and each turn starts, from what the ear wrote down ----------
-SAME = {'ये': 'यह', 'वो': 'वह', 'नहि': 'नहीं'}
+def hear(ds, ear=None):
+    """[[second it starts, second it ends, word]] for every reading that nobody has listened to"""
+    import numpy as np
+    for r in kept().values():
+        if r.get('words'):
+            continue
+        if ear is None:
+            from faster_whisper import WhisperModel
+            ear = WhisperModel('large-v3-turbo', device='cpu', compute_type='int8', cpu_threads=os.cpu_count() or 4)
+        pcm, t0 = unflac(os.path.join(RAW, f'raw-{r["name"]}.flac')), time.time()
+        lo, out = np.frombuffer(unflac(os.path.join(RAW, f'raw-{r["name"]}.flac'), 16000), '<i2').astype('float32') / 32768, []
+        for a, z in pieces(pcm):
+            S, _ = ear.transcribe(lo[int(a * 16000):int(z * 16000)], language='hi', word_timestamps=True, beam_size=2, condition_on_previous_text=False, without_timestamps=False)
+            out += [[round(w.start + a, 2), round(w.end + a, 2), w.word.strip()] for s in S for w in s.words or []]
+        r['words'] = out
+        keep(r)
+        print(f'{r["name"]}: {len(out)} words heard in {time.time() - t0:.0f} s', flush=True)
+    return 0
 
 
-ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
-TENS = '- - twenty thirty forty fifty sixty seventy eighty ninety'.split()
+_ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
+_TENS = '- - twenty thirty forty fifty sixty seventy eighty ninety'.split()
 
 
 def number(n):
     """a figure the ear wrote, as it is spoken; a year before 2000 goes in two halves"""
     if n < 20:
-        return ONES[n]
+        return _ONES[n]
     if n < 100:
-        return TENS[n // 10] + (' ' + ONES[n % 10] if n % 10 else '')
+        return _TENS[n // 10] + (' ' + _ONES[n % 10] if n % 10 else '')
     if 1100 < n < 2000 and n % 100:
         return number(n // 100) + ' ' + number(n % 100)
     for k, w in ((10 ** 7, 'crore'), (10 ** 5, 'lakh'), (1000, 'thousand'), (100, 'hundred')):
@@ -209,68 +292,154 @@ def number(n):
 def words(t):
     """the words of a text in a form two spellings share: no nukta or marks, small letters, a number word by word"""
     t = re.sub(r'(?<=\d),(?=\d)', '', t)
-    t = re.sub(r'(\d+)(?:st|nd|rd|th|%)?', lambda m: f' {number(int(m.group(1)))} ' if m.start() == 0 or t[m.start() - 1] not in 'hH-' else m.group(0), t)
+    t = re.sub(r'(\d+)(?:st|nd|rd|th|%)?', lambda m: f' {number(int(m.group(1)[:9]))} ', t)
     t = re.sub(r'<[^>]+>', ' ', t).lower().replace('’', "'").replace('\u093c', '').replace('ँ', 'ं').replace('-', ' ')
     t = re.sub('[\u0958-\u095f]', lambda m: 'कखगजडढफय'[ord(m.group(0)) - 0x958], t)
     return [SAME.get(w, w) for w in re.findall(r"[a-z0-9']+|[\u0900-\u0963\u0970-\u097f]+", t)]
 
 
-def heard_words(h):
-    """[(word, about when)] from lines like [m:ss] words; the time inside a line is shared out by letters"""
-    L = [(int(m) * 60 + float(s), x) for m, s, x in re.findall(r'\[(\d+):(\d\d(?:\.\d+)?)\]\s*([^\n]*)', h.split('=====')[0])]
-    out = []
-    for i, (t, x) in enumerate(L):
-        W, end = words(x), L[i + 1][0] if i + 1 < len(L) else t + 3
-        n, k = sum(map(len, W)) or 1, 0
-        for w in W:
-            out.append((w, t + (end - t) * .85 * k / n))
-            k += len(w)
-    return out
+_DEVA = {c: b for b, cs in {'k': 'कखगघ', 'n': 'ङञणन', 's': 'चछजझशषस', 't': 'टठडढतथदध', 'p': 'पफबभव', 'm': 'म', 'r': 'र', 'l': 'लळ'}.items() for c in cs}
+_LAT = (('tion', 'sn'), ('sion', 'sn'), ('ture', 'sr'), ('ch', 's'), ('sh', 's'), ('ph', 'p'), ('th', 't'), ('gh', ''), ('ck', 'k'), ('wh', 'p'), ('qu', 'kp'), ('x', 'ks'), ('ce', 's'), ('ci', 's'), ('cy', 's'),
+        ('ge', 's'), ('kn', 'n'), ('wr', 'r'))
 
 
-def compare(U, h):
-    """what the script says and the ear did not write down in the same words: [(kind, script words, heard words, when)]"""
+def bones(w):
+    """the hard sounds of a word, the same for a word written in either script: “doctor” and “डॉक्टर” are both tktr"""
+    if re.search('[\u0900-\u097f]', w):
+        o = ''.join(_DEVA.get(c, 'n' if c == 'ं' else '') for c in w)
+    else:
+        w = re.sub('[^a-z]', '', w)
+        for a, b in _LAT:
+            w = w.replace(a, b)
+        o = re.sub('[aeiouyh]', '', w).translate(str.maketrans('cqgwvfzjdb', 'kkkpppsstp'))
+    return re.sub(r'(.)\1+', r'\1', o)
+
+
+def match(U, W):
+    """the script and what was heard, sound against sound: (sounds of the script with (unit, paragraph, word no.), sounds heard with their word, the blocks that differ)"""
     import difflib
-    S, H = [w for _, _, say, _ in U for x in say for w in words(x)], heard_words(h)
-    M = difflib.SequenceMatcher(None, S, [w for w, _ in H], autojunk=False)
-    return S, H, M, [(k, ' '.join(S[a:b]), ' '.join(w for w, _ in H[c:d]), round(H[min(c, len(H) - 1)][1], 1)) for k, a, b, c, d in M.get_opcodes() if k != 'equal']
+    a, ia, b, ib, n = '', [], '', [], 0
+    for u, x in enumerate(U):
+        for q, para in enumerate(x['says']):
+            for w in words(para):
+                s = bones(w)
+                a, ia = a + s, ia + [(u, q, n)] * len(s)
+                n += 1
+    for i, (_, _, w) in enumerate(W):
+        for y in words(w):
+            s = bones(y)
+            b, ib = b + s, ib + [i] * len(s)
+    return a, ia, b, ib, difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes()
 
 
-def align(pcm, sr, U, h):
-    """[(key, start, turn, end)] in seconds. Each boundary is the longest pause near where the ear heard the next words begin"""
-    S, H, M, _ = compare(U, h)
-    at, prev = {}, 0
-    for a, b, n in M.get_matching_blocks():
-        for i in range(n):
-            at[a + i] = H[b + i][1]
+EXTRA, GONE = 7, 26   # sounds in a row: that many heard and not written is something the voice added; that many written and not heard is a sentence it left out
+
+
+def judge(pcm, U, W, sr=24000):
+    """{key: {a, t, z: seconds where it starts, turns and ends, cut: [(from, to)] what the voice added, same: how much was heard, why: what is wrong with it}}"""
+    a, ia, b, ib, ops = match(U, W)
+    sil, first, last = B.pauses(pcm, sr, .2)
+    at = {}
+    for k, i, j, c, d in ops:
+        if k == 'equal' and j - i >= 3:
+            for x in range(j - i):
+                at.setdefault(ia[i + x][2], W[ib[c + x]][0])
+    starts, n = [], 0   # word number where each paragraph of each unit begins
+    for u, x in enumerate(U):
+        for q, para in enumerate(x['says']):
+            starts.append((u, q, n))
+            n += len(words(para))
     def when(i):
-        for d in range(6):   # the word itself, or one just after it, a little earlier
+        for d in range(9):
             if i + d in at:
-                return at[i + d] - .25 * d
-        raise RuntimeError(f'the start of “{" ".join(S[i:i + 5])}” was not heard')
-    sil, a, z = B.pauses(pcm, sr, .2)
-    def snap(t):
-        c = [p for p in sil if -2.2 <= p[1] - t <= 2.2]
-        if not c:
-            raise RuntimeError(f'no pause near {t:.1f} s')
-        return max(c, key=lambda p: min(p[1] - p[0], 1.6) - .28 * abs(p[1] - t))
-    out, i = [], 0
-    for n, (key, _, say, turn) in enumerate(U):
-        k0 = i
-        kt = i + sum(len(words(x)) for x in say[:turn])
-        i += sum(len(words(x)) for x in say)
-        p = (0, a) if n == 0 else snap(when(k0))
-        q = snap(when(kt)) if turn else p
-        if out:   # something said between two stories that nobody wrote (a stage direction read aloud) belongs to neither
-            extra = [c for k, a0, b0, c, e in M.get_opcodes() if k in ('insert', 'replace') and a0 == k0 and e - c > b0 - a0 + 1]
-            out[-1][3] = snap(H[extra[0]][1])[0] if extra else p[0]
-        out.append([key, p[1], q[1] if turn else None, z, q[0] if turn else None])
+                return at[i + d] - .28 * d
+        return None
+    def snap(t, reach=2.6):
+        c = [p for p in sil if -reach <= p[1] - t <= reach]
+        return max(c, key=lambda p: min(p[1] - p[0], 1.6) - .28 * abs(p[1] - t)) if c else None
+    out = {x['key']: {'same': 0, 'cut': [], 'why': ''} for x in U}
+    edge = {}
+    for u, q, i in starts:
+        if q in (0, U[u]['turn']):
+            t = when(i)
+            edge[u, q] = (0.0, float(first)) if (u, q) == (0, 0) else snap(t) if t is not None else None
+    for u, x in enumerate(U):
+        o, p, t, z = out[x['key']], edge.get((u, 0)), edge.get((u, x['turn'])), edge.get((u + 1, 0)) if u + 1 < len(U) else (float(last), 0)
+        if not p or not z or x['turn'] and not t:
+            o['why'] = 'its edges were not found'
+            continue
+        o.update(a=float(p[1]), z=float(z[0]), t=float(t[1]) if x['turn'] else None)
+    tot, got = {}, {}
+    for u, _, _ in ia:
+        tot[u] = tot.get(u, 0) + 1
+    for k, i, j, c, d in ops:
+        if k == 'equal':
+            for x in range(i, j):
+                got[ia[x][0]] = got.get(ia[x][0], 0) + 1
+            continue
+        here = ia[min(i, len(ia) - 1)]
+        x = out[U[here[0]]['key']]
+        if j - i - (d - c) >= GONE and here[1] != U[here[0]]['verse'] - 1:
+            x['why'] = x['why'] or f'about {(j - i) // 3} words were not heard near “{" ".join(words(U[here[0]]["says"][here[1]])[:4])}”'
+        if (d - c) - (j - i) >= EXTRA and j - i <= .4 * (d - c) and here[1] != U[here[0]]['verse'] - 1:
+            s, e = W[ib[c]][0], W[ib[d - 1]][1]   # what the voice said by itself stands between two pauses: it goes, and one pause stays
+            p = min((p for p in sil if abs(p[1] - s) < .9), key=lambda p: abs(p[1] - s), default=None)
+            r = min((r for r in sil if abs(r[0] - e) < .9), key=lambda r: abs(r[0] - e), default=None)
+            who = [y for y in out.values() if 'a' in y and y['a'] - 1.5 <= s <= y['z'] + 1.5]
+            if p and r and r[0] > p[1]:
+                for y in who:
+                    y['cut'].append((round(float((p[0] + p[1]) / 2), 3), round(float((r[0] + r[1]) / 2), 3)))
+            elif d - c >= 2 * EXTRA:
+                x['why'] = x['why'] or f'the voice added “{" ".join(w[2] for w in W[ib[c]:ib[d - 1] + 1])}” and it can’t be cut out'
+    for u, x in enumerate(U):
+        o = out[x['key']]
+        o['same'] = round(got.get(u, 0) / max(1, tot.get(u, 1)), 3)
+        if not o['why'] and o['same'] < .72:
+            o['why'] = f'only {o["same"]:.0%} of it was heard as written'
+        if 'a' in o:   # an added bit at the very edge moves the edge, one in the middle is cut out
+            for p, r in list(o['cut']):
+                if r > o['z'] - .05 and p < o['z']:
+                    o['z'] = max(s[0] for s in sil if s[0] <= p + .01); o['cut'].remove((p, r))
+                elif p < o['a'] + .05 and r > o['a']:
+                    o['a'] = min(s[1] for s in sil if s[1] >= r - .01); o['cut'].remove((p, r))
+                elif r <= o['a'] or p >= o['z']:
+                    o['cut'].remove((p, r))
     return out
+
+
+def judged(ds):
+    """({id: (reading, unit, what was judged)}, the best reading of each story; [units no reading holds whole])"""
+    U, best = {u['id']: u for u in units(talk(ds))}, {}
+    for r in kept().values():
+        us = [U[i] for _, i in r['has'] if i in U]
+        if len(us) < len(r['has']) or not r.get('words'):   # the day's words changed after this was read: the old text is kept with the reading for that
+            us = r.get('units') and [dict(x) for x in r['units']] or us
+        if not us or not r.get('words'):
+            continue
+        J = judge(unflac(os.path.join(RAW, f'raw-{r["name"]}.flac')), us, r['words'])
+        for u in us:
+            o = J[u['key']]
+            if u['id'] in U and (u['id'] not in best or (bool(o['why']), -o['same']) < (bool(best[u['id']][2]['why']), -best[u['id']][2]['same'])):
+                best[u['id']] = (r, u, o)
+    return best, [u for i, u in U.items() if i not in best or best[i][2]['why']]
+
+
+def mend(ds):
+    """a story that was read, but not whole, is read once more, with the free key only"""
+    best, bad = judged(ds)
+    bad = [u for u in bad if u['id'] in best]
+    for u in bad:
+        print(f'{u["key"]}: {best[u["id"]][2]["why"]}')
+    if bad and not any(r['name'].startswith('fagain') for r in kept().values()):
+        os.environ.setdefault('SUTRAS_WAIT', '6')
+        read(ds, only=bad, tag='again')
+    return 0
 
 
 # ---------- one recording out of the readings ----------
 LEVEL = {'sad': -18.0, 'poem': -17.3, 'verse': -17.0}   # dB of the talk itself; everything else -16.5. A quiet story stays a little quieter
 GAP = .9
+ENOUGH = 11                                             # stories, or it is no briefing yet
 
 
 def level(x):
@@ -279,71 +448,103 @@ def level(x):
     return 20 * np.log10(np.sqrt((loud ** 2).mean()) / 32768)
 
 
-def join(ds, raw, outdir=None):
-    """data/audio/brief-DATE.mp3 and .json from talk/out/*.json (what was heard) and the raw readings"""
-    import glob, numpy as np
-    d, sr, got, outdir = talk(ds), 24000, {}, outdir or B.OUT
-    tone, day = {p['key']: p['tone'] for p in d['posts']}, json.load(open(os.path.join(B.DATA, f'day-{ds}.json'), encoding='utf-8'))
-    f = os.path.join('talk', 'cuts.json')
-    cuts, drops = json.load(open(f)) if os.path.exists(f) else ({}, {})
-    say = {k: ' '.join(x) for k, _, x, _ in units(d, ['hello', *tone, 'bye'])}
-    for f in sorted(glob.glob(os.path.join('talk', 'out', '*.json'))):
-        r, name = json.load(open(f, encoding='utf-8')), os.path.basename(f)[:-5]
-        src = os.path.join(raw, f'raw-{name}.flac')
-        if not r.get('heard') or not os.path.exists(src):
-            continue
-        pcm = bytearray(unflac(src))
-        for a, z in cuts.get(name, []):   # a stage direction the voice read aloud, found by ear: silence instead
-            pcm[int(a * sr) * 2:int(z * sr) * 2] = bytes((int(z * sr) - int(a * sr)) * 2)
-        pcm = bytes(pcm)
-        for key, a, t, z, te in align(pcm, sr, units(d, r['keys']), r['heard']):
-            if key in (r.get('not') or []):
-                continue
-            x, at0 = np.frombuffer(pcm[2 * int(max(0, a - .05) * sr):2 * int((z + .09) * sr)], '<i2').astype('float64'), max(0, a - .05)
-            for p, q in drops.get(name, []):   # a sentence the voice added by itself, taken out inside a pause on both sides
-                if a < p < q < z:
-                    i, j = int((p - at0) * sr), int((q - at0) * sr)
-                    x = np.concatenate([x[:i], x[j:]])
-                    t = t - (q - p) if t and t > q else t
-            n = int(.012 * sr)   # soft edges: no click where a story was cut out
-            x[:n] *= np.linspace(0, 1, n)
-            if (z + .09) * sr * 2 > len(pcm):   # the last word of a reading has no silence after it
-                n *= 5
-            x[-n:] *= np.linspace(1, 0, n)
-            g = min(4, max(-4, LEVEL.get(tone.get(key), -16.5) - level(x)))
-            x = x * 10 ** (g / 20)
-            top = 32768 * 10 ** (-1 / 20)
-            over = np.abs(x) > top * .8   # the few peaks above bend instead of breaking
-            x[over] = np.sign(x[over]) * (top * .8 + top * .2 * np.tanh((np.abs(x[over]) - top * .8) / (top * .2)))
-            got[key] = (x, t - a + .05 if t else None, round(float(g), 1), name)
-    order = ['hello', *tone, 'bye']
-    miss = [k for k in order if k not in got]
-    if miss:
-        raise RuntimeError(f'not read yet: {", ".join(miss)}')
+def join(ds, outdir=None):
+    import numpy as np
     import day3
-    mark = {p['key']: day3.face_mark(p) for p in day3.posts_of(day)}
+    outdir, sr = outdir or B.OUT, 24000
+    best, bad = judged(ds)
+    day = json.load(open(os.path.join(B.DATA, f'day-{ds}.json'), encoding='utf-8'))
+    mark, told = {p['key']: day3.face_mark(p) for p in day3.posts_of(day)}, {p['key']: p.get('of') for p in talk(ds)['posts']}
+    got, pcms, left = {}, {}, {u['key']: best[u['id']][2]['why'] if u['id'] in best else 'not read' for u in bad}
+    for r, u, o in best.values():
+        if o['why'] or u['key'] in told and told[u['key']] not in (None, mark.get(u['key'])):
+            continue
+        pcm = pcms.setdefault(r['name'], unflac(os.path.join(RAW, f'raw-{r["name"]}.flac')))
+        a0 = max(0, o['a'] - .05)
+        x, t = np.frombuffer(pcm[2 * int(a0 * sr):2 * int((o['z'] + .09) * sr)], '<i2').astype('float64'), o.get('t')
+        for p, q in sorted(o['cut'], reverse=True):
+            i, j = int((p - a0) * sr), int((q - a0) * sr)
+            x, t = np.concatenate([x[:i], x[j:]]), t - (q - p) if t and t > p else t
+        n = int(.012 * sr)   # soft edges: no click where a story was cut out
+        x[:n] *= np.linspace(0, 1, n)
+        n *= 5 if (o['z'] + .09) * sr * 2 > len(pcm) else 1   # the last word of a reading has no silence after it
+        x[-n:] *= np.linspace(1, 0, n)
+        g = min(4, max(-4, LEVEL.get(u['tone'], -16.5) - level(x)))
+        x, top = x * 10 ** (g / 20), 32768 * 10 ** (-1 / 20)
+        over = np.abs(x) > top * .8   # the few peaks above bend instead of breaking
+        x[over] = np.sign(x[over]) * (top * .8 + top * .2 * np.tanh((np.abs(x[over]) - top * .8) / (top * .2)))
+        got[u['key']] = (x, t - a0 if t else None, r, u)
+    order = [u['key'] for u in units(talk(ds)) if u['key'] in got]
+    for k, why in left.items():
+        print(f'::warning title=Not in the briefing: {k}::{why}')
+    if sum(k in mark for k in order) < ENOUGH:
+        print(f'::error::Only {sum(k in mark for k in order)} stories are whole. No briefing is made of them; what was read is kept, and the next run goes on from there.')
+        return 1
     out, meta, at = [], [], 0.0
     for k in order:
-        x, t, g, name = got[k]
+        x, t, r, u = got[k]
         gap = .3 if not meta else GAP
         out += [np.zeros(int(gap * sr)), x]
         at += int(gap * sr) / sr
-        m = {'ch': k if k in ('hello', 'bye') else 'post', **({'to': k} if k in mark else {}), 't0': round(at + .03, 2)}
-        if t:
-            m['tt'] = round(at + t, 2)
+        meta.append({'ch': 'post' if k in mark else k, **({'to': k} if k in mark else {}), 't0': round(at + .03, 2), **({'tt': round(at + t, 2)} if t else {}),
+                     't1': round(at + len(x) / sr - .02, 2), 'say': ' '.join(u['says']), **({'of': mark[k]} if k in mark else {})})
         at += len(x) / sr
-        meta.append({**m, 't1': round(at - .02, 2), 'say': say[k], **({'of': mark[k]} if k in mark else {})})
     pcm = np.clip(np.concatenate(out + [np.zeros(int(.6 * sr))]), -32767, 32767).astype('<i2').tobytes()
     mp3 = os.path.join(outdir, f'brief-{ds}.mp3')
     B.to_mp3(pcm, sr, mp3, f'Sutras briefing, {ds}')
-    info = {'date': ds, 'dur': round(len(pcm) / 2 / sr, 2), 'voice': B.VOICE, 'model': B.MODEL, 'speed': 1.0, 'src': 'talk', 'size': os.path.getsize(mp3), 'parts': meta}
-    json.dump(info, open(os.path.join(outdir, f'brief-{ds}.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    print(f'{ds}: {info["dur"]:.0f} s, {len(meta)} parts, {info["size"] // 1024} KB; gains {({k: v[2] for k, v in got.items()})}')
+    by = {w: sum(got[k][2]['by'] == w for k in order) for w in ('free', 'paid')}
+    info = {'date': ds, 'dur': round(len(pcm) / 2 / sr, 2), 'voice': B.VOICE, 'model': B.MODEL, 'speed': 1.0, 'src': 'talk', 'by': by, 'size': os.path.getsize(mp3), 'parts': meta}
+    with open(os.path.join(outdir, f'brief-{ds}.json'), 'w', encoding='utf-8') as f:
+        json.dump(info, f, ensure_ascii=False, separators=(',', ':'))
+    f = os.path.join(outdir, 'recorded.json')
+    log = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
+    paid = sum(x.get('rupees', 0) for x in B.ledger().get(ds) or [] if x.get('ids'))
+    log[ds] = {'key': 'free' if not by['paid'] else 'paid' if not by['free'] else 'free and paid', 'stories': by, 'rupees_at_most': paid, 'minutes': round(info['dur'] / 60, 1),
+               'heard': min(best[got[k][3]['id']][2]['same'] for k in order), 'cut_out': sum(len(best[got[k][3]['id']][2]['cut']) for k in order), 'left_out': left, 'at': now()}
+    with open(f, 'w', encoding='utf-8') as g:
+        g.write(json.dumps(dict(sorted(log.items())[-60:]), ensure_ascii=False, indent=1) + '\n')
+    B.prune()
+    line = f'{ds}: {info["dur"] / 60:.1f} minutes, {len(order)} parts, read with the {log[ds]["key"]} key, ₹{paid} at most' + (f', without {", ".join(left)}' if left else '')
+    print(line)
+    if os.environ.get('GITHUB_STEP_SUMMARY'):
+        open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write(line + '\n')
     return 0
 
 
+def tell_github(**k):
+    print(k)
+    if os.environ.get('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+            f.write(''.join(f'{a}={b}\n' for a, b in k.items()))
+
+
+def main(argv):
+    ds, do = argv[0], argv[1:]
+    if not talk(ds):
+        print(f'no telling for {ds}: {path(ds)} is not there')
+        return 1
+    if '--claim' in do:
+        return claim(ds)
+    if '--read' in do:
+        why = read(ds, '--paid' in do)
+        tell_github(stop=why or 'none')
+        return 0
+    if '--left' in do:   # after the free key: is anything missing, and is there really no other way?
+        us, (can, rs) = missing(ds), payable(ds)
+        stop = os.environ.get('STOP', 'none')
+        tell_github(left=len(us), pay='yes' if can and stop in ('spent', 'busy') else 'no')
+        if us:
+            print(f'::warning title=The free key did not read everything ({stop})::{len(us)} stories are left; the paid key may be asked for {len(can)}, about ₹{rs}')
+        return 0
+    if '--hear' in do:
+        return hear(ds)
+    if '--mend' in do:
+        return mend(ds)
+    if '--join' in do:
+        return join(ds)
+    print(__doc__)
+    return 2
+
+
 if __name__ == '__main__':
-    if sys.argv[1] == 'read':
-        sys.exit(read(sys.argv[2]))
-    if sys.argv[1] == 'join':
-        sys.exit(join(*sys.argv[2:5]))
+    sys.exit(main(sys.argv[1:]))

@@ -13,14 +13,15 @@ async function cuesReady(C){PL.C=C;if(!C)return;PL.cue=PL.seg.map(s=>s.n>=0&&s.n
 function cueFor(C,p,n){if(!C||!p)return null;const L=C['world/'+p.corner]&&p.sub=='world'?C['world/'+p.corner]:C[p.sub]||C[Object.keys(WASSUB).find(o=>WASSUB[o]==p.sub)];if(!Array.isArray(L)||!L.length)return null;const u=PL.used||(PL.used={});let k=(hash(PL.d+'|'+p.sub)+n)%L.length;if(L.length>1&&u[p.sub]===k)k=(k+1)%L.length;u[p.sub]=k;const x=L[k];return x&&typeof x.f=='string'&&/^[\w-]+\.(mp3|ogg|m4a)$/.test(x.f)?x:null}
 const later2=(f,ms)=>{const g=PL.gap;PL.w=setTimeout(()=>{if(PL.on&&PL.gap===g&&g)f()},ms)};
 let gapN=0;
-/* from one part to the next */
+/* from one part to the next. After a sad one the quiet is longer, before the bell says anything */
+const easeOf=(S,i)=>{const q=S[i-1],p=q&&q.n>=0&&q.n<LIST.length&&LIST[q.n];return p&&p.mood=='grim'?1800:0};
 function nextPart(i){const n=PL.seg[i];if(!n){stop();return}clearTimeout(PL.w);clearTimeout(PL.z);PL.z=0;PL.gap=++gapN;PL.held=0;PL.to=i;PL.a.pause();PL.i=i;PL.open=-1;const p=n.n>=0&&n.n<LIST.length?LIST[n.n]:null,first=!PL.seg.slice(0,i).some(x=>x.n>=0);
  follow(n,0);bar();media();pp();
- const go=()=>{PL.gap=0;PL.a.currentTime=n.t0;PL.a.playbackRate=rateOf();PL.a.play().catch(()=>{PL.play=false;pp()})},bead=()=>{ring(i)};PL.go=go;
- if(SET.bell===false||!p){later2(()=>{if(p)bead();go()},p?1200:900);return}
- const x=first?{f:'bell.mp3',dur:2.2}:PL.cue&&PL.cue[i]||cueFor(PL.C,p,n.n);if(!x||!PL.C){later2(()=>{bead();later2(go,850)},650);return}
+ const go=()=>{PL.gap=0;PL.a.currentTime=n.t0;PL.a.playbackRate=rateOf();PL.a.play().catch(()=>{PL.play=false;pp()})},bead=()=>{ring(i)},ease=easeOf(PL.seg,i);PL.go=go;
+ if(SET.bell===false||!p){later2(()=>{if(p)bead();go()},(p?1200:900)+ease);return}
+ const x=first?{f:'bell.mp3',dur:2.2}:PL.cue&&PL.cue[i]||cueFor(PL.C,p,n.n);if(!x||!PL.C){later2(()=>{bead();later2(go,850)},650+ease);return}
  const c=PL.c||(PL.c=new Audio);c.src=CUEB[x.f]||CUEDIR+x.f;c.muted=false;c.playbackRate=rateOf();let done=0;const end=()=>{if(done)return;done=1;c.onended=c.onerror=null;later2(go,350)};
- later2(()=>{bead();c.onended=end;c.onerror=end;const pr=c.play();if(pr)pr.catch(end);/* a clip that hangs never stops the reading */later2(end,((+x.dur||3)+2.5)*1000/rateOf())},600)}
+ later2(()=>{bead();c.onended=end;c.onerror=end;const pr=c.play();if(pr)pr.catch(end);/* a clip that hangs never stops the reading */later2(end,((+x.dur||3)+2.5)*1000/rateOf())},600+ease)}
 const rateOf=()=>[.88,1,1.15][{s:0,f:2}[SET.rate]??1];
 /* the bead lights: on the player's thread, and on the page */
 function ring(i){const b=$$('.pb',player)[i];if(b){b.classList.add('on');if(!RM.matches)b.animate([{transform:'scale(.4)'},{transform:'scale(2.3)',offset:.3},{transform:'none'}],{duration:900,easing:'ease-out'})}const s=PL.seg[i],a=s&&s.n>=0&&artOf(s.n);if(a&&!RM.matches){const t=$('.top',a);t.animate([{opacity:.45},{opacity:1}],{duration:900,easing:'ease-out'})}buzz(5)}

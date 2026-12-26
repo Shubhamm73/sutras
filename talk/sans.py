@@ -1,7 +1,8 @@
 """One free call: the same Sanskrit in five ways, to hear which is said most truly. talk/out/sans.mp3 and sans.json (what two ears made of each)"""
 import json, os, sys, urllib.error, base64, re, subprocess
 sys.path.insert(0, 'scripts')
-import make_talk as T, make_briefing as B
+sys.path.insert(0, 'talk')
+import make_talk_26dec as T, make_briefing as B
 KN = str.maketrans({chr(c): chr(c + 0x380) for c in range(0x0900, 0x0970) if c not in (0x0964, 0x0965)})
 V = ['कर्मण्येवाधिकारस्ते मा फलेषु कदाचन। मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥', 'दाम्यत, दत्त, दयध्वम्।']
 CH = 'a Sanskrit scholar reciting a Vedic verse slowly, every syllable sounded in full with its short final a, long vowels held, consonants crisp'
@@ -32,13 +33,14 @@ for n, (a, z) in zip('ABCDE', CUTS):
     f = f'/tmp/{n}.mp3'
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', str(a), '-i', out + '/sans.mp3', '-t', str(z - a), f], check=True)
     parts += [{'text': f'Clip {n}'}, {'inlineData': {'mimeType': 'audio/mp3', 'data': base64.b64encode(open(f, 'rb').read()).decode()}}]
-for ear in T.EARS:
-    for k in range(2):
-        try:
-            j, _ = T.ask(B.ENDPOINT.format(ear), {'contents': [{'role': 'user', 'parts': parts + [{'text': q}]}]}, key, 170)
-            print('EAR', ear, '\n' + ''.join(p.get('text', '') for p in j['candidates'][0]['content']['parts'])); break
-        except Exception as e:
-            print('EAR', ear, str(e)[:200])
+def one(ear):
+    try:
+        j, _ = T.ask(B.ENDPOINT.format(ear), {'contents': [{'role': 'user', 'parts': parts + [{'text': q}]}]}, key, 170)
+        return f'EAR {ear}\n' + ''.join(p.get('text', '') for p in j['candidates'][0]['content']['parts'])
+    except Exception as e:
+        return f'EAR {ear} {str(e)[:200]}'
+from concurrent.futures import ThreadPoolExecutor
+X = ThreadPoolExecutor(); F = [X.submit(one, e) for e in ('gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash')]
 from faster_whisper import WhisperModel
 import numpy as np
 M = WhisperModel('large-v3-turbo', device='cpu', compute_type='int8', cpu_threads=4)
@@ -47,3 +49,5 @@ for n in 'ABCDE':
     for l in ('sa', 'hi'):
         S, _ = M.transcribe(np.frombuffer(P, '<i2').astype('float32') / 32768, language=l, beam_size=5, condition_on_previous_text=False)
         print('WH', n, l, ' '.join(s.text for s in S))
+for f in F:
+    print(f.result(), flush=True)
