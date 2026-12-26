@@ -17,7 +17,7 @@ Nothing goes live that misses this: every tap, swipe, screen and transition, inc
 
 ## 25 Dec 2026: the Android app (his ask of 25 Dec)
 - [x] Built and tried on Android 14 and 15: the same site in a full-screen app, listening with the screen off, sign-in, Send and save, two notifications, updates from inside it, and the row in Settings. docs/ANDROID.md.
-- [ ] Published, on his yes.
+- [x] Published, on his yes of 26 Dec.
 - [ ] On his S23: install, sign in, one listen with the screen off, one notification tap.
 ## 25 Dec 2026: the app (his asks of 24 Dec, 10:48 PM, to 25 Dec, 12:03 PM IST)
 - [x] Home flickered on his phone and was jerky on laptop and tablet. A picture's whole turn was tied to about 150 dots of scroll, so a quick swipe ran it in 50 ms, and Chrome's address bar moved it again. Now a turn takes two thirds of a second at least, and the bar moves nothing.
