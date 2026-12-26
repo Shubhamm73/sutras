@@ -38,6 +38,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.BackEventCompat
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.ActivityResultLauncher
@@ -53,10 +54,14 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.webkit.JavaScriptReplyProxy
 import androidx.webkit.ScriptHandler
+import androidx.webkit.ServiceWorkerClientCompat
+import androidx.webkit.ServiceWorkerControllerCompat
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
+import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
+import java.lang.ref.WeakReference
 import kotlin.concurrent.thread
 
 const val SITE = "https://sutras.singh-shubhamm73.workers.dev"
@@ -75,7 +80,7 @@ class MainActivity : ComponentActivity() {
     private var page: JavaScriptReplyProxy? = null
     private var early: ScriptHandler? = null
     private var ready = false
-    private var go: String? = null // what a tapped notification asks for: DATE, or DATE.KEY
+    private var go: String? = null // what a tapped notification, a widget, a sent link or the icon's menu asks for: DATE, DATE.KEY, listen, book or look
     private var signIn: JSONObject? = null
     private var top = 0f
     private var bottom = 0f
@@ -88,7 +93,8 @@ class MainActivity : ComponentActivity() {
     private var sharing = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
+        super.onCreate(savedInstanceState); here = WeakReference(this)
+        fromIcon = intent?.action == Intent.ACTION_MAIN && intent.hasCategory(Intent.CATEGORY_LAUNCHER)
         askNotes = registerForActivityResult(ActivityResultContracts.RequestPermission()) { Daily.plan(this); tellNotes() }
         saveText = registerForActivityResult(object : ActivityResultContracts.CreateDocument("text/markdown") {}) { u ->
             val (id, text) = textToSave ?: return@registerForActivityResult; textToSave = null
@@ -135,22 +141,23 @@ class MainActivity : ComponentActivity() {
 
         if (savedInstanceState != null) intent?.removeExtra("go") // opened again by Android: what you tapped back then is done
         take(intent)
-        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) { override fun handleOnBackPressed() = backed() })
+        onBackPressedDispatcher.addCallback(this, back); backs()
         Ear.told = { o -> tell("ear", o); awake(o.optBoolean("play")) }
         Daily.channels(this); Daily.plan(this)
-        Updater.tidy(this)
+        Updater.tidy(this); worker()
     }
     private var chosen: BroadcastReceiver? = null
 
     override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); setIntent(intent); take(intent); hand() }
     override fun onRestart() { super.onRestart(); still.show() }
+    override fun onStart() { super.onStart(); visible = true; Soft.front(this) }
     override fun onResume() {
         super.onResume(); still.front(); Updater.resume(this) { tell("update", it) }
-        Daily.opened(this); tellNotes()
+        Daily.opened(this); tellNotes(); tellKept(); fresh()
         if (lost != null) open()
     }
     override fun onPause() { still.take(); super.onPause() }
-    override fun onStop() { still.stopped(); super.onStop() }
+    override fun onStop() { visible = false; still.stopped(); Soft.away(this); super.onStop() }
     override fun onDestroy() {
         chosen?.let { unregisterReceiver(it) }; netOff(); Ear.told = null; if (isFinishing) Ear.stop()
         web?.destroy(); web = null; super.onDestroy()
@@ -159,10 +166,11 @@ class MainActivity : ComponentActivity() {
     /** From a tapped notification, or back from Google. Each counts once. */
     private fun take(i: Intent?) {
         if (i == null || i.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return
-        i.getStringExtra("go")?.let { if (Regex("\\d{4}-\\d\\d-\\d\\d(\\.[a-z0-9-]+)?").matches(it)) go = it; i.removeExtra("go") }
+        i.getStringExtra("go")?.let { if (GO.matches(it)) go = it; i.removeExtra("go") }
         val u = i.data ?: return
         val back = (u.scheme == "https" && u.host == Uri.parse(SITE).host && u.path?.startsWith("/signed-in") == true) || (u.scheme == "sutras" && u.host == "signed-in")
         if (back) signIn = JSONObject().put("code", u.getQueryParameter("code") ?: "").put("error", u.getQueryParameter("error") ?: "")
+        sent(u)?.let { go = it }
         i.data = null
     }
     /** Gives the page what is waiting for it, once it can take it. */
@@ -205,9 +213,10 @@ class MainActivity : ComponentActivity() {
             override fun shouldOverrideUrlLoading(view: WebView, r: WebResourceRequest): Boolean {
                 val u = r.url; val own = "${u.scheme}://${u.host}" == SITE && u.port == -1
                 if (own && (u.path.isNullOrEmpty() || u.path == "/" || u.path == "/index.html")) return false
-                if (r.isForMainFrame) outside(u)
+                if (r.isForMainFrame) { val s = if (own) sent(u) else null; if (s != null) { go = s; hand() } else outside(u) }
                 return r.isForMainFrame
             }
+            override fun shouldInterceptRequest(view: WebView, r: WebResourceRequest): WebResourceResponse? = Kept.serve(applicationContext, r.url, r.method)
             override fun onReceivedError(view: WebView, r: WebResourceRequest, e: WebResourceError) { if (r.isForMainFrame && view === web) noNet() }
             override fun onReceivedHttpError(view: WebView, r: WebResourceRequest, e: WebResourceResponse) { if (r.isForMainFrame && view === web && e.statusCode >= 400) noNet() }
             // a wrong clock, or a network that wants a sign-in of its own first: never opened, and said the same way
@@ -227,8 +236,22 @@ class MainActivity : ComponentActivity() {
         if (!WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) return
         early?.remove()
         val o = JSONObject().put("build", BuildConfig.VERSION_CODE).put("version", BuildConfig.VERSION_NAME).put("top", top.toDouble()).put("bot", bottom.toDouble()).put("go", go ?: "")
-        early = WebViewCompat.addDocumentStartJavaScript(w, "if(window===top){window.SutrasApp=$o;(function f(){var r=document.documentElement;if(!r)return setTimeout(f,0);r.classList.add('app');r.style.setProperty('--sat','${top}px');r.style.setProperty('--sab','${bottom}px')})()}", setOf(SITE))
+        val day = Kept.edition(this)?.let { "window.SutrasApp.day=$it;" } ?: ""
+        early = WebViewCompat.addDocumentStartJavaScript(w, "if(window===top){window.SutrasApp=$o;$day(function f(){var r=document.documentElement;if(!r)return setTimeout(f,0);r.classList.add('app');r.style.setProperty('--sat','${top}px');r.style.setProperty('--sab','${bottom}px')})()}", setOf(SITE))
     }
+    /** The offline worker of the page asks for pictures too, and is answered the same way. */
+    private fun worker() {
+        if (!WebViewFeature.isFeatureSupported(WebViewFeature.SERVICE_WORKER_BASIC_USAGE) || !WebViewFeature.isFeatureSupported(WebViewFeature.SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST)) return
+        val a = applicationContext; ServiceWorkerControllerCompat.getInstance().setServiceWorkerClient(object : ServiceWorkerClientCompat() { override fun shouldInterceptRequest(r: WebResourceRequest): WebResourceResponse? = Kept.serve(a, r.url, r.method) })
+    }
+    /** Opened before the morning's look came round: the day is brought now, for the widget and for later. And a page left open since yesterday gets the day that is here. */
+    private fun fresh() {
+        val a = applicationContext; val n = SystemClock.elapsedRealtime(); if (n - freshAt > 10 * 60_000L || freshAt == 0L) { val first = freshAt == 0L; freshAt = n; thread { try { Kept.bring(a); if (first) Today.draw(a) } catch (_: Exception) {} } }
+        if (ready && pageDay.isNotEmpty() && pageDay < Kept.today()) Kept.edition(this)?.let { tell("day", JSONObject().put("day", JSONObject(it))) }
+    }
+    private var freshAt = 0L
+    private var pageDay = ""
+    fun tellKept() { val l = Daily.kept(this); if (ready && l.isNotEmpty()) tell("kept", JSONObject().put("list", JSONArray(l))) }
 
     private fun tell(t: String, o: JSONObject) { val p = page ?: return; val s = o.put("t", t).toString(); runOnUiThread { try { p.postMessage(s) } catch (_: Exception) {} } }
     private fun answer(id: Int, o: JSONObject) = tell("re", o.put("id", id))
@@ -237,10 +260,13 @@ class MainActivity : ComponentActivity() {
     private fun heard(m: JSONObject) {
         val id = m.optInt("id")
         when (m.optString("t")) {
-            "hi" -> { ready = true; go?.let { if (m.optString("go") == it) { go = null; early() } }; tellNotes(); Ear.state()?.let { tell("ear", it.put("again", true)) }; if (keys > 0) tell("keys", JSONObject().put("h", keys.toDouble())); hand() }
+            "hi" -> { ready = true; tellKept(); go?.let { if (m.optString("go") == it) { go = null; early() } }; tellNotes(); Ear.state()?.let { tell("ear", it.put("again", true)) }; if (keys > 0) tell("keys", JSONObject().put("h", keys.toDouble())); hand() }
             "ready" -> uncover()
-            "bars" -> { val l = m.optBoolean("light"); prefs(this).edit().putBoolean("light", l).apply(); bars(l); splash(l) }
-            "seen" -> Daily.seen(this, m.optString("d"))
+            "bars" -> { val l = m.optBoolean("light"); val was = light(); prefs(this).edit().putBoolean("light", l).apply(); bars(l); splash(l); if (l != was) thread { try { Today.draw(applicationContext) } catch (_: Exception) {} } }
+            "seen" -> { pageDay = m.optString("d"); Daily.seen(this, pageDay) }
+            "depth" -> { depth = m.optInt("n"); backs() }
+            "feel" -> Touch.feel(this, m.optJSONArray("p"))
+            "keptOk" -> m.optJSONArray("list")?.let { a -> Daily.keptOk(this, (0 until a.length()).map { a.optString(it) }.toSet()) }
             "tab" -> outside(Uri.parse(m.optString("u")))
             "copy" -> { (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Sutras", m.optString("text"))); answer(id, JSONObject().put("ok", true)) }
             "share" -> share(id, m)
@@ -248,9 +274,30 @@ class MainActivity : ComponentActivity() {
             "text" -> { textToSave = id to m.optString("text"); try { saveText.launch(m.optString("name", "my-sutras.md")) } catch (_: Exception) { textToSave = null; answer(id, JSONObject().put("ok", false)) } }
             "ear" -> Ear.heard(this, m)
             "notes" -> notes(m)
-            "update" -> Updater.run(this, m.optString("sha256"), m.optInt("build")) { tell("update", it) }
+            "pin" -> { val w = android.appwidget.AppWidgetManager.getInstance(this); if (!w.isRequestPinAppWidgetSupported || !w.requestPinAppWidget(android.content.ComponentName(this, TodayWide::class.java), null, null)) Toast.makeText(this, "Hold an empty spot on your home screen, then choose Widgets.", Toast.LENGTH_LONG).show() }
+            "update" -> Updater.run(this, m.optString("sha256"), m.optInt("build"), m.optBoolean("hold")) { tell("update", it) }
+            "updateOpen" -> Updater.open(this) { tell("update", it) }
         }
     }
+
+    /**
+     * The gesture for Back. While something is open the page is told where the finger is and moves with it (52-app-more.js). With nothing open Android has it
+     * to itself, and shows the home screen behind Sutras as the finger goes (Android 13 and later, and only when Sutras was opened from its icon:
+     * otherwise Android would close Sutras instead of putting it away).
+     */
+    private val back = object : OnBackPressedCallback(true) {
+        var x0 = 0f; var left = true; var on = false
+        override fun handleOnBackStarted(e: BackEventCompat) {
+            on = depth > 0 && ready && keys == 0f && !e.touchX.isNaN(); if (!on) return
+            x0 = e.touchX; left = e.swipeEdge == BackEventCompat.EDGE_LEFT; tell("back", JSONObject().put("s", "start"))
+        }
+        override fun handleOnBackProgressed(e: BackEventCompat) { if (on && !e.touchX.isNaN()) tell("back", JSONObject().put("s", "move").put("x", (((if (left) e.touchX - x0 else x0 - e.touchX).coerceAtLeast(0f)) / resources.displayMetrics.density).toDouble())) }
+        override fun handleOnBackCancelled() { if (on) { on = false; tell("back", JSONObject().put("s", "cancel")) } }
+        override fun handleOnBackPressed() { if (on) { on = false; tell("back", JSONObject().put("s", "done")) }; backed() }
+    }
+    private var depth = 0
+    private var fromIcon = false
+    private fun backs() { back.isEnabled = Build.VERSION.SDK_INT < 33 || depth > 0 || !fromIcon }
 
     private fun backed() {
         // With the keyboard open, Back only closes it. The gesture starts with a touch at the edge, which the page takes as a tap outside:
@@ -399,6 +446,11 @@ class MainActivity : ComponentActivity() {
 
     companion object {
         const val CHOSEN = "app.sutras.shell.CHOSEN"
+        @Volatile var visible = false
+        var here: WeakReference<MainActivity>? = null
+        private val GO = Regex("listen|book|look|\\d{4}-\\d\\d-\\d\\d(\\.[a-z0-9-]+)?")
+        /** A link somebody sent: /s/DATE.KEY */
+        private fun sent(u: Uri): String? = if (u.scheme == "https" && u.host == Uri.parse(SITE).host) Regex("/s/(\\d{4}-\\d\\d-\\d\\d\\.[a-z0-9-]+?)(\\.html)?").matchEntire(u.path ?: "")?.groupValues?.get(1) else null
         fun prefs(c: Context) = c.getSharedPreferences("sutras", Context.MODE_PRIVATE)!!
     }
 }

@@ -230,7 +230,7 @@ html:not(.wide) .post:not(.end)>.stage{margin-bottom:calc(15svh - 20px)}html:not
 .layer{position:fixed;inset:0;z-index:10;background:var(--bg);will-change:transform;touch-action:pan-y}.layer.st0,.layer.older{z-index:30}.dim{position:fixed;inset:0;z-index:30;background:#000;opacity:0;pointer-events:none}
 /* a post opened from its own picture (32-story.js): Home stays under it until the words have changed */
 .layer.step,.step .stage{background:none}.bgk{position:absolute;inset:0;background:var(--bg)}
-.scr{position:absolute;inset:0;overflow-y:auto;overflow-x:clip;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:var(--sat) 0 calc(var(--nav) + 30px)}.scr>*{position:relative}
+.scr{position:absolute;inset:0;overflow-y:auto;overflow-x:clip;touch-action:pan-y;/* said again here: the layer's own word does not reach into a scroller, and the browser took the sideways swipe for itself */overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:var(--sat) 0 calc(var(--nav) + 30px)}.scr>*{position:relative}
 .bk{position:absolute;z-index:4;left:6px;top:calc(6px + var(--sat));width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--ink);background:color-mix(in srgb,var(--bg) 55%,transparent)}
 .story .stage{position:relative}.story .stage::after{display:none}.bk{transition:transform .24s var(--e),opacity .2s}.bk.off{opacity:0;transform:translate3d(0,-56px,0);pointer-events:none}.bk:active{transform:scale(.9)}.txt{padding:0 var(--side) 12svh;max-width:660px;margin:0 auto}.txt .top{padding:6px 0 0}.txt .turn{margin-top:16px}.txt .verse{margin-top:18px}
 .rom{margin-top:18px;color:var(--mut);font:italic 400 var(--t3)/1.6 var(--serif)}.en{margin-top:14px}.en span{color:var(--mut)}
@@ -351,10 +351,14 @@ table{width:100%;border-collapse:collapse;margin-top:.7em;font-size:var(--t2);fo
 .app body{-webkit-user-select:none;user-select:none}.app :is(.txt,.words,.line,input,textarea){-webkit-user-select:text;user-select:text}
 /* the sheets of the app, and the one that offers it */
 .ah{font:400 var(--t4)/1.3 var(--serif)}.ap{color:var(--mut);font-size:var(--t2);line-height:1.5;margin-top:8px}.am{color:var(--mut);font-size:var(--t1);line-height:1.5;margin-top:10px}.sr a.go{min-height:46px;padding:0 22px;display:flex;align-items:center;font-size:var(--t2)}.sr button:disabled{opacity:.35}
-.upd .ap:empty,.upd .aw{display:none}.upd.slow .aw{display:block;color:var(--mut);font-size:var(--t1);margin-top:8px}.upd .upt{display:none}.upd:is(.run,.allow,.open) .upt{display:block}
-.upt{position:relative;height:30px;margin:16px 52px 0 6px}.upt i,.upf{position:absolute;left:0;right:0;top:8px;height:14px}.upf{overflow:hidden}.upf i{top:0}.upt i{background:#F6D3A0;-webkit-mask:var(--yarn) 0 0/320px 14px repeat-x;mask:var(--yarn) 0 0/320px 14px repeat-x}.upt .up0{opacity:.2}.lt .upt i{background:#8A5418}
-.upt b{position:absolute;left:-6px;top:9px;width:12px;height:12px;background:#F4C98A;-webkit-mask:var(--bd0);mask:var(--bd0);-webkit-mask-size:100% 100%;mask-size:100% 100%}.lt .upt b{background:#8A5418}.upt span{position:absolute;right:-52px;top:5px;width:44px;text-align:right;font-size:var(--t2);font-variant-numeric:tabular-nums;color:var(--mut)}
 .thv{position:fixed;inset:0;z-index:95;pointer-events:none}
+/* the new Sutras, woven (51, 52): the whole screen */
+#sheet.full .sbk{background:var(--bg)}#sheet.full .sbx,.app #sheet.full .sbx{inset:0;max-width:none;max-height:none;padding:0;border-radius:0;background:var(--bg);overflow:hidden;box-shadow:none;translate:none;will-change:opacity}
+.upv{position:absolute;inset:0}.upc{position:absolute;inset:0;perspective:900px}.upc canvas{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 60px}
+.upw{position:absolute;left:24px;right:24px;bottom:calc(28px + var(--sab));height:216px;text-align:center}.upv.side .upw{left:54%;right:24px;bottom:0;top:0;height:auto}
+.upg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;opacity:0;visibility:hidden;translate:0 10px;transition:opacity .16s,translate .3s var(--e),visibility 0s .16s}.upg.on{opacity:1;visibility:visible;translate:0;transition:opacity .45s .17s,translate .6s .17s var(--e),visibility 0s}.upv.side .upg,.upg.run,.upg:is([data-p=open],[data-p=soft],[data-p=woven],[data-p=fin]){justify-content:center}
+.upg h2{font:400 clamp(24px,7.2vw,28px)/1.25 var(--serif)}.upg p{color:var(--mut);font-size:var(--t2);line-height:1.5;margin-top:8px;max-width:330px}.upg p:empty{display:none}.upg small{color:var(--mut);font-size:var(--t1);margin-top:6px}.upg .bt{display:flex;gap:10px;margin-top:20px;justify-content:center}.upg .bt:empty{display:none}.upg button{min-height:52px;padding:0 24px;border-radius:26px;color:var(--sf);font-size:16px}.upg button[data-k=later]:not(.go){margin-left:-22px}.upg .go{background:var(--sf);color:#1a1208;font-weight:550;min-width:168px;text-align:center}.lt .upg .go{color:#fff}
+.upn{font:400 92px/1 var(--serif);font-variant-numeric:tabular-nums;letter-spacing:-.04em}.upn b{font-weight:400}.upn sup{font-size:.36em;vertical-align:.98em;letter-spacing:0;color:var(--mut);margin-left:.1em}.upg.run p{margin-top:10px}
 </style></head>
 <body>
 <noscript><p style="padding:24px;color:#f3efe8">Sutras needs JavaScript turned on.</p></noscript>
@@ -373,7 +377,7 @@ const isObj=x=>!!x&&typeof x=='object'&&!Array.isArray(x);
 const obj=x=>isObj(x)?x:{};
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const idle=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:1500}):setTimeout(f,60);
-const buzz=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
+const buzz=n=>{/* the Android app has finer touches than a browser's hum */if(self.APP2){APP2(n);return}try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
 /* the day is India's day, wherever the phone is */
 const IST=t=>new Date((t||Date.now())+(330+new Date().getTimezoneOffset())*6e4);
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -486,7 +490,7 @@ wideCheck();addEventListener('resize',wideCheck,{passive:true});
    false and nothing below or in 35 and 52 does anything ---------- */
 const APP=(()=>{const n=window.SutrasNative,i=window.SutrasApp;if(!n||!i||typeof n.postMessage!='function')return{on:false,go:''};
  const H={},late={},W=new Map();let k=0;
- const o={on:true,build:+i.build||0,version:String(i.version||''),go:String(i.go||''),kb:0,say:(t,x)=>{try{n.postMessage(JSON.stringify({...x,t}))}catch(e){}},
+ const o={on:true,build:+i.build||0,version:String(i.version||''),go:String(i.go||''),day:i.day||null,kb:0,say:(t,x)=>{try{n.postMessage(JSON.stringify({...x,t}))}catch(e){}},
   /* a question that gets an answer */
   ask:(t,x)=>new Promise(y=>{const id=++k;W.set(id,y);o.say(t,{...x,id})}),
   when:(t,f)=>{H[t]=f;(late[t]||[]).forEach(f);delete late[t]}};
@@ -496,6 +500,7 @@ const APP=(()=>{const n=window.SutrasNative,i=window.SutrasApp;if(!n||!i||typeof
  /* the page keeps its size when the keyboard comes; what stands at the foot moves up by itself, once, as the keyboard starts */
  o.when('keys',m=>{o.kb=m.h;S.style.setProperty('--kb',m.h+'px');S.classList.toggle('kbd',m.h>0)});
  o.bars=lt=>o.say('bars',{light:!!lt});o.bars(S.classList.contains('lt'));
+ if(o.build>=2)window.APP2=n=>o.say('feel',{p:Array.isArray(n)?n:[n]});
  return o})();
 const dataUrl=b=>new Promise((y,n)=>{const r=new FileReader;r.onload=()=>y(r.result);r.onerror=n;r.readAsDataURL(b)});
 /* every thing in art/p: width, height, left edge and foot in its own units. Made by tools/things.mjs; names in lib/scenes.json */
@@ -730,7 +735,7 @@ const LK='dailyreels-latest';
 const NET=FAKE?getJ('data/day-'+FAKE+'.json').catch(()=>null).then(j=>j||getJ('data/latest.json')):getJ('data/latest.json?t='+Date.now(),{cache:'no-store'}).then(async j=>{if(j&&norm(j))return j;
   const ix=await getJ('data/index.json?t='+Date.now(),{cache:'no-store'}),ds=((ix&&ix.days)||[]).map(x=>x&&x.date).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x||'')).sort().reverse();
   for(const d of ds.slice(0,4)){const x=await getJ('data/day-'+d+'.json');if(x&&norm(x))return x}return null}).then(j=>{if(j)try{localStorage.setItem(LK,JSON.stringify(j))}catch(e){}return j});
-const LOCAL=FAKE?null:norm(ls.get(LK,null));
+const LOCAL=FAKE?null:(l=>{/* the Android app may have brought the day before it was opened */const k=APP.on&&APP.day?norm(APP.day):null;if(!k||l&&(l.date>k.date||l.date==k.date&&(l.updated||'')>=(k.updated||'')))return l;ls.set(LK,APP.day);return k})(norm(ls.get(LK,null)));
 let INDEX=null;const index=()=>INDEX||(INDEX=getJ('data/index.json').then(j=>((j&&j.days)||[]).filter(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.date)).map(x=>x.date).filter(d=>d<=(FAKE||'9999')).sort().reverse()).then(a=>{if(!a.length)INDEX=null;return a}));
 const DAYP={};const loadDay=d=>DAYF[d]?Promise.resolve(DAYF[d]):DAYP[d]||(DAYP[d]=getJ('data/day-'+d+'.json').then(j=>{const n=norm(j);delete DAYP[d];if(n)DAYF[d]=n;return n}));
 let RESV=null;const reserve=()=>RESV||(RESV=getJ('lib/reserve.json').then(j=>{const P=((j&&j.posts)||[]).map(p=>norm3(p,'reserve')).filter(Boolean);if(!P.length)RESV=null;return P}));
@@ -1282,7 +1287,7 @@ nav.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(!b)re
 const sheet=$('#sheet');const sheetOn=()=>!sheet.hidden;
 function sheetUp(html,fn){$('#toast').classList.remove('on');sheet.innerHTML=`<div class="sbk"></div><div class="sbx" role="dialog" aria-modal="true">${html}</div>`;sheet.hidden=false;history.pushState({l:LAY.length,s:1},'');const b=$('.sbx',sheet);if(!RM.matches){b.animate([{transform:'translate3d(0,100%,0)'},{transform:'none'}],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'});$('.sbk',sheet).animate([{opacity:0},{opacity:1}],{duration:200})}fn&&fn(b)}
 const sheetOff=()=>{if(sheetOn())history.back()};
-function sheetClose(fast){if(sheet.hidden)return;sentOff();const b=$('.sbx',sheet),f=()=>{sheet.hidden=true;sheet.innerHTML=''};if(fast||RM.matches||!b)return f();const a=b.animate([{transform:'none'},{transform:'translate3d(0,100%,0)'}],{duration:190,easing:'ease-in',fill:'both'});$('.sbk',sheet).animate([{opacity:1},{opacity:0}],{duration:190,fill:'both'});a.onfinish=f;setTimeout(()=>{if(b.isConnected)f()},320)}
+function sheetClose(fast){if(sheet.hidden)return;sentOff();const b=$('.sbx',sheet),f=()=>{sheet.hidden=true;sheet.innerHTML=''};if(fast||RM.matches||!b)return f();const full=sheet.classList.contains('full'),a=b.animate(full?[{opacity:b.style.opacity||1},{opacity:0}]:[{transform:b.style.transform||'none'},{transform:'translate3d(0,100%,0)'}],{duration:full?300:190,easing:'ease-in',fill:'both'});$('.sbk',sheet).animate([{opacity:1},{opacity:0}],{duration:190,fill:'both'});a.onfinish=f;setTimeout(()=>{if(b.isConnected)f()},320)}
 sheet.addEventListener('click',e=>{if(e.target.classList.contains('sbk'))sheetOff()});
 /* ---------- the fuller story, one tap away. It opens where the post stopped: the picture already opened, then everything there is to say ---------- */
 const terms=t=>esc(t).replace(/\{([^{}|]{1,80})\|([^{}]{1,400})\}/g,(m,w,x)=>`<button class="tm" data-m="${x}">${w}</button>`);
@@ -1400,9 +1405,9 @@ function sentLine(b){sentOff();keptOff();if(RM.matches)return;const host=b.close
   return t<end+30})}
 /* the card: the ordinary side small, the line that stays large, on the opened picture. A grim post sends its first words and its source, nothing more */
 const wrap=(x,t,w)=>{const o=[];let l='';for(const q of t.split(/\s+/)){const n=l?l+' '+q:q;if(x.measureText(n).width>w&&l){o.push(l);l=q}else l=n}if(l)o.push(l);return o};
-async function flatScene(st,x,X,Y,W){/* draws an opened scene from its layers; each stands where its last keyframe leaves it */
+async function flatScene(st,x,X,Y,W,melt){/* draws an opened scene from its layers; each stands where its last keyframe leaves it. melt: the wall fades out before its foot, a reflection just under its thing, and what stands there stays */
  const host=el('flat');host.style.width=W+'px';host.style.height=Math.round(W*360/412)+'px';host.append(st);document.body.append(host);const R=host.getBoundingClientRect();
- const walk=(e,o)=>{for(const k of e.children){const s=getComputedStyle(k),a=o*+s.opacity;if(a<.01||s.display=='none')continue;const ln=k.matches('.ln,.lr'),hu=k.matches('.hush');if(k.tagName=='CANVAS'||k.tagName=='IMG'||ln||hu){const M=[];let q=k;while(q&&q!==host){M.unshift(q);q=q.offsetParent&&host.contains(q.offsetParent)?q.offsetParent:q.parentElement}
+ const walk=(e,o)=>{for(const k of e.children){const s=getComputedStyle(k),a=o*+s.opacity;if(a<.01||s.display=='none'||melt&&k.matches('.ln,.lr'))continue;const ln=k.matches('.ln,.lr'),hu=k.matches('.hush');if(k.tagName=='CANVAS'||k.tagName=='IMG'||ln||hu){const M=[];let q=k;while(q&&q!==host){M.unshift(q);q=q.offsetParent&&host.contains(q.offsetParent)?q.offsetParent:q.parentElement}
     x.save();x.globalAlpha=a;if(s.mixBlendMode!='normal')x.globalCompositeOperation=s.mixBlendMode;let m=x.getTransform();for(const n of M){const c=getComputedStyle(n),q=n.parentElement,pc=q&&getComputedStyle(q),d=pc?parseFloat(pc.perspective):NaN;
       if(d){const[u,v]=pc.perspectiveOrigin.split(' ').map(parseFloat),P=new DOMMatrix;P.m34=-1/d;m=m.translate(u,v).multiply(P).translate(-u,-v)}m=m.translate(n.offsetLeft,n.offsetTop);
       if(c.transform!='none'){const[ox,oy]=c.transformOrigin.split(' ').map(parseFloat);m=m.translate(ox,oy).multiply(new DOMMatrix(c.transform)).translate(-ox,-oy)}
@@ -1410,7 +1415,7 @@ async function flatScene(st,x,X,Y,W){/* draws an opened scene from its layers; e
     const w=k.offsetWidth,h=k.offsetHeight;try{if(hu){/* the dark that closes in on a photo: the same light as .hush in the styles */x.setTransform(m.a,m.b,m.c,m.d,m.e,m.f);x.beginPath();x.rect(0,0,w,h);x.clip();x.translate(w*.5,h*.46);x.scale(w*.38,h*.34);const g=x.createRadialGradient(0,0,0,0,0,1);g.addColorStop(.4,'#0000');g.addColorStop(1,'#000000d9');x.fillStyle=g;x.fillRect(-4,-4,8,8)}
      else if(ln){/* a line of light is a style, not a picture */x.setTransform(m.a,m.b,m.c,m.d,m.e,m.f);k.style.color='color-mix(in oklab,var(--c2) 60%,#fff)';const c=getComputedStyle(k).color,g=x.createLinearGradient(0,0,w>h?w:0,w>h?0:h),l=k.classList.contains('lr');k.style.color='';g.addColorStop(0,l?s.getPropertyValue('--c1').trim():'#0000');g.addColorStop(.3,c);g.addColorStop(.7,c);g.addColorStop(1,l?c:'#0000');x.shadowColor=s.getPropertyValue('--c2').trim();x.shadowBlur=l?0:14*Math.hypot(m.a,m.b);x.fillStyle=g;x.fillRect(0,0,w,h)}
      else if(k.tagName=='IMG'){x.setTransform(m.a,m.b,m.c,m.d,m.e,m.f);const r=Math.max(w/k.naturalWidth,h/k.naturalHeight),sw=w/r,sh=h/r,[px,py]=s.objectPosition.split(' ').map(v=>parseFloat(v)/100),at=[(k.naturalWidth-sw)*px,(k.naturalHeight-sh)*py,sw,sh];if(!k.closest('.ph2'))x.drawImage(k,...at,0,0,w,h);else{/* the photo whose lower half melts away: the same slope as .ph2 */const z=Math.min(3,Math.hypot(m.a,m.b)),c=document.createElement('canvas'),q=c.getContext('2d'),g=q.createLinearGradient(0,0,0,c.height=Math.round(h*z));c.width=Math.round(w*z);q.imageSmoothingQuality='high';q.drawImage(k,...at,0,0,c.width,c.height);q.globalCompositeOperation='destination-in';g.addColorStop(.38,'#000');g.addColorStop(.74,'#0000');q.fillStyle=g;q.fillRect(0,0,c.width,c.height);x.drawImage(c,0,0,w,h)}}
-     else if(Math.abs(m.m14)<1e-7&&Math.abs(m.m24)<1e-7){x.setTransform(m.a,m.b,m.c,m.d,m.e,m.f);x.drawImage(k,0,0,w,h)}
+     else if(Math.abs(m.m14)<1e-7&&Math.abs(m.m24)<1e-7){x.setTransform(m.a,m.b,m.c,m.d,m.e,m.f);let i=k;if(melt&&k.matches('.b,.fr,.rf')){const rf=k.matches('.rf');i=document.createElement('canvas');i.width=k.width;i.height=k.height;const q=i.getContext('2d'),z=k.height/h,t=(k.getBoundingClientRect().top-R.top)*z,g=rf?q.createLinearGradient(0,-R.height*z*.04,0,R.height*z*.08):q.createLinearGradient(0,R.height*z*.28-t,0,R.height*z*.585-t);q.drawImage(k,0,0);for(const[u,v]of[[0,1],[.25,.85],[.5,.5],[.75,.15],[1,0]])g.addColorStop(u,`rgba(0,0,0,${v})`);q.globalCompositeOperation='destination-in';q.fillStyle=g;q.fillRect(0,0,i.width,i.height)}x.drawImage(i,0,0,w,h)}
      else{/* a door that stands open is seen at a slant: drawn as upright strips */const N=36,at=(u,v)=>{const z=m.transformPoint(new DOMPoint(u,v));return[z.x/z.w,z.y/z.w]};for(let i=0;i<N;i++){const u=w*i/N,g=w/N,A=at(u,0),B=at(u+g,0),C=at(u,h),e=Math.min(1.5,w-u-g);x.setTransform((B[0]-A[0])/g,(B[1]-A[1])/g,(C[0]-A[0])/h,(C[1]-A[1])/h,A[0],A[1]);x.drawImage(k,u/w*k.width,0,(g+e)/w*k.width,k.height,0,0,g+e,h)}}}catch(z){}x.restore()}else walk(k,a)}};
  x.save();x.translate(X,Y);const k=1;x.scale(k,k);x.beginPath();x.rect(0,0,W,W*360/412);x.clip();walk(host,1);x.restore();host.remove()}
 async function cardFor(p){const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),lt=isLt(),ink=lt?'#17130E':'#F3EFE8',mut=lt?'#6B645A':'#9A948A',bg=lt?'#fff':'#000',grim=p.mood=='grim';x.fillStyle=bg;x.fillRect(0,0,W,H);
@@ -1430,7 +1435,9 @@ async function sideFor(p){const W=1200,H=630,c=document.createElement('canvas');
  const o=sceneOf(p.ph?{...p,ph:null}:p),w=721;try{const st=await SCN.draw(o);st.classList.add('fix','shut');COL(st,o);await flatScene(st,x,W-w,0,w)}catch(e){}
  const g=x.createLinearGradient(W-w,0,W-w+260,0);g.addColorStop(0,'#000');g.addColorStop(1,'#0000');x.fillStyle=g;x.fillRect(W-w,0,260,H);x.fillStyle='#F3EFE8';let s=62,L;for(;s>34;s-=2){x.font=`400 ${s}px "NS",Georgia,serif`;L=wrap(x,p.top,540);if(L.length*s*1.3<400)break}
  x.textBaseline='middle';const y=H/2-(L.length-1)*s*.65;x.shadowColor='#000';x.shadowBlur=18;L.forEach((l,i)=>x.fillText(l,64,y+i*s*1.3));x.shadowBlur=0;x.fillStyle='#9A948A';x.font='500 26px DI,Inter,sans-serif';x.fillText('Sutras',64,H-52);return c.toDataURL('image/jpeg',.86)}
-if(navigator.webdriver)window.SUTRAS={side:async(id,d)=>{const p=await byId(id,d);return p?sideFor(p):null},card:async(id,d)=>{const p=await byId(id,d);if(!p)return null;const b=await cardFor(p);return new Promise(y=>{const r=new FileReader;r.onload=()=>y(r.result);r.readAsDataURL(b)})},post:id=>byId(id),sceneFor:async p=>{const o=sceneOf({...p,ph:null}),st=await SCN.draw(o);COL(st,o);return st},list:()=>LIST.map(p=>p.id)};
+/* the ordinary side alone, for the Android app's widget and notifications, and the names of the pictures a day's scenes are made of */
+async function shutFor(p,melt){const W=720,H=Math.round(W*360/412),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle=isLt()?'#fff':'#000';x.fillRect(0,0,W,H);const o=sceneOf(p.ph?{...p,ph:null}:p),st=await SCN.draw(o);st.classList.add('fix','shut');COL(st,o);await flatScene(st,x,0,0,W,melt);return c.toDataURL('image/webp',.82)}
+if(navigator.webdriver)window.SUTRAS={shut:async(id,d,lt,melt)=>{const p=await byId(id,d);document.documentElement.classList.toggle('lt',!!lt);return p?shutFor(p,melt):null},art:async(ids,d)=>{const U=new Set;for(const i of ids){const p=await byId(i,d);if(!p)continue;const o=sceneOf(p.ph?{...p,ph:null}:p),w=o.how=='counts'?'space':o.place;for(const x of[o.a,o.b])if(x)U.add('p/'+x+'.webp');U.add('bk-'+w+'.webp');U.add('fr-'+w+'.webp')}return[...U]},side:async(id,d)=>{const p=await byId(id,d);return p?sideFor(p):null},card:async(id,d)=>{const p=await byId(id,d);if(!p)return null;const b=await cardFor(p);return new Promise(y=>{const r=new FileReader;r.onload=()=>y(r.result);r.readAsDataURL(b)})},post:id=>byId(id),sceneFor:async p=>{const o=sceneOf({...p,ph:null}),st=await SCN.draw(o);COL(st,o);return st},list:()=>LIST.map(p=>p.id)};
 /* the link shows the ordinary side in WhatsApp, and opens on the post, about to turn (tools/publish.mjs makes the page s/…) */
 const APPURL=location.origin+location.pathname.replace(/index\.html$/,'');
 const linkFor=p=>p.id.startsWith('p:')&&/^\d{4}-/.test(p.d)?APPURL+'s/'+p.d+'.'+p.key:APPURL+'?p='+encodeURIComponent((/^\d{4}-/.test(p.d)?p.d:'')+'~'+p.id);
@@ -1858,7 +1865,7 @@ function setOpen(){const e=layer('older setv',null,{label:'Settings'}),p=LIST.fi
  {const b=$('.ssm .box',e);b._p=p;COL(b.parentNode,o);setTimeout(()=>fill(b,o),RM.matches?0:380)}
  e.append(el('bk',ic('back'),'button'));$('.bk',e).setAttribute('aria-label','Back');$('.bk',e).onclick=back;let arm=0;
  e.addEventListener('click',v=>{const t=v.target.closest('button[data-tsz]');/* the page itself carries data-tsz too */if(t){ls.set('dr_tsz',t.dataset.tsz);/* the button answers in the next frame; the whole app is set in the new size right behind it */requestAnimationFrame(()=>setTimeout(tszApply,0));bookFresh();$$('[data-tsz]',e).forEach(b=>{b.classList.toggle('on',b===t);b.setAttribute('aria-pressed',b===t)});buzz(5);return}const rt=v.target.closest('[data-rate]');if(rt){setSave('rate',rt.dataset.rate);$$('[data-rate]',e).forEach(b=>{b.classList.toggle('on',b===rt);b.setAttribute('aria-pressed',b===rt)});if(PL.a)PL.a.playbackRate=rateOf();buzz(5);return}const b=v.target.closest('button[data-s]');if(!b)return;buzz(6);const k=b.dataset.s;if(k=='inst')install();else if(k=='exp')exportBook();else if(k=='fresh'){if(Date.now()<arm)freshInstall();else{arm=Date.now()+4000;$('span',b).textContent='Tap again to start.';setTimeout(()=>{if(b.isConnected)$('span',b).textContent='The newest version. Everything you saved stays.'},4100)}}});
- e.addEventListener('change',v=>{const k=v.target.dataset.s;buzz(5);v.target.setAttribute('aria-checked',v.target.checked);if(k=='lt')themeSet(v.target.checked);else if(k=='bell')setSave('bell',v.target.checked)})}
+ e.addEventListener('change',v=>{const k=v.target.dataset.s;buzz(v.target.checked?8:4);v.target.setAttribute('aria-checked',v.target.checked);if(k=='lt')themeSet(v.target.checked);else if(k=='bell')setSave('bell',v.target.checked)})}
 /* ---------- accounts (docs/ACCOUNTS.md). Google sign-in through Supabase, so likes, saves,
    notes, highlights, what was read and the mix follow a reader to every device. Plain fetch, no SDK. Open to anyone
    with the link; the app works the same signed out and keeps everything on the device.
@@ -1967,7 +1974,96 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ac]');if(!
  else if(k=='out'){acSignOut();acPaint();toast('Signed out. Everything stays on this device.')}
  else if(k=='del'){if(b.dataset.sure){b.textContent='Deleting';acDelete().then(ok=>{toast(ok?'The online copy is deleted. This device keeps everything.':'Couldn’t delete it just now.');if(ok)acSignOut();acPaint()}).catch(()=>{toast('Couldn’t delete it just now.');acPaint()})}
   else{b.dataset.sure='1';b.textContent='Tap again to delete it';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Delete the online copy'}},4000)}}});
-/* ---------- the Android app: Back, a tapped notification, its two notifications, a newer app. And, in a browser on Android, the way to get it ---------- */
+/* ---------- the new Sutras comes in as a cloth (the Android app only; 52 uses it). Bare threads hang from a string; as the file arrives a shuttle
+   weaves it in, row by row, with सूत्र in the ground's own colour. When the last row is in, the word takes the light. The cloth and the number are
+   one value, and it never passes what has truly arrived. The same loom as the day's cloth (24): a worker draws it once, the page only uncovers it ---------- */
+function LOOMW(){
+ const hash=(i,j)=>((i*73856093^j*19349663)>>>0)%97/97;
+ onmessage=async e=>{const m=e.data;try{const{nx,ny,p,dp,lt,tw:TW,th:TH,rows,split,wh,ww,bx,by}=m,W=nx*p,H=ny*p;
+  const fig=await Promise.all(m.imgs.map(async u=>{const b=await createImageBitmap(await(await fetch(u)).blob()),c=new OffscreenCanvas(TW,TH),q=c.getContext('2d',{willReadFrequently:true}),k=Math.min((TW-9)/b.width,(TH-9)/b.height),w=b.width*k,h=b.height*k;q.imageSmoothingQuality='high';q.drawImage(b,(TW-w)/2,(TH-h)/2,w,h);const d=q.getImageData(0,0,TW,TH).data,a=new Float32Array(TW*TH),l=new Float32Array(TW*TH);for(let i=0;i<a.length;i++){a[i]=d[i*4+3]/255;l[i]=d[i*4]/255}return{a,l}}));
+  /* the word, as threads */
+  const wc=new OffscreenCanvas(ww,wh),wq=wc.getContext('2d',{willReadFrequently:true});wq.drawImage(m.word,0,0,ww,wh);const wa=wq.getImageData(0,0,ww,wh).data,wx=Math.round((nx-ww)/2),wy=by+split*TH;
+  const at=[],dots=[],in0=bx+3,inw=nx-2*in0;let k=0;rows.forEach((n,r)=>{const y=by+r*TH+(r>=split?wh:0);for(let c=0;c<n;c++)at.push({x:Math.round(in0+inw*(c+.5)/n-TW/2),y,f:fig[k++]});if(r!=split-1&&r<rows.length-1)for(let c=1;c<n;c++)dots.push([Math.round(in0+inw*c/n),y+TH])});
+  const G=lt?[184,116,22]:[255,212,142],K=lt?[250,241,224]:[74,54,32],R=lt?[170,116,48]:[214,162,88],P=[];for(let i=0;i<p;i++){const t=(i+.5)/p*2-1;P.push(Math.sqrt(Math.max(0,1-t*t*.84)))}
+  const pick=(i,j)=>{for(const t of at)if(j>=t.y&&j<t.y+TH&&i>=t.x&&i<t.x+TW)return t};
+  const paint=lit=>{const o=new Uint8ClampedArray(W*H*4);
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const h=hash(i,j),ex=Math.min(i,nx-1-i),ey=Math.min(j,ny-1-j);let c=K,l=lt?.93+h*.045:.46+h*.09,weft=(i+j)%2;
+   const inW=i>=wx&&i<wx+ww&&j>=wy&&j<wy+wh,wv=inW?wa[((j-wy)*ww+i-wx)*4+3]/255:0;
+   if(ex<bx||ey<by-3){const z=Math.min(ex,ey),along=ex<ey?j:i;if(z==1||z==bx-2){c=G;l=.86+h*.1;weft=1}else if(z>2&&z<bx-3){const q=Math.abs((along%8)-4),s=Math.abs(z-(bx-1)/2);if(q+s<2.3){c=R;l=.84+h*.12;weft=1}}}
+   else if(wv>.46){/* the word: in the ground's own colour until the last row is in, then gold */
+    if(lit){c=G;l=lt?.86+h*.05:1.16+h*.08;weft=(i+2*j)%5?1:0}else{l=lt?.80+h*.03:.80+h*.08;weft=1}}
+   else{const t=pick(i,j),x=t?i-t.x:0,y=t?j-t.y:0,a=t&&t.f?t.f.a[y*TW+x]:0;
+    if(a>.42){c=G;const v=t.f.l[y*TW+x];l=(.80+Math.min(.30,v*.7)+.08*(1-y/TH))*(.95+h*.07);if(lt)l=1.06-.32*v+h*.05;weft=(i+2*j)%5?1:0}
+    else if(dots.some(d=>Math.abs(i-d[0])+Math.abs(j-d[1])<2)){c=R;l=.7;weft=1}}
+   const x0=i*p,y0=j*p;for(let y=0;y<p;y++)for(let x=0;x<p;x++){const f=lt?(c==K?.9+.1*(weft?P[y]:P[x]):weft?.58+.42*P[y]:.66+.34*P[x]):weft?(c==K?P[y]:.3+.7*P[y])*(.86+.14*P[x]):P[x]*(.8+.2*P[y])*(c==G?.62:.5),q=((y0+y)*W+x0+x)*4,g=l*f;o[q]=c[0]*g;o[q+1]=c[1]*g;o[q+2]=c[2]*g;o[q+3]=255}}
+   const C=new OffscreenCanvas(W,H);C.getContext('2d').putImageData(new ImageData(o,W,H),0,0);return C.transferToImageBitmap()};
+  const a=paint(0),b=paint(1);postMessage({a,b,wy:wy*p,wh:wh*p},[a,b])}catch(x){postMessage({err:String(x&&x.stack||x)})}}}
+
+/* o: el, its canvas, lt, sat (the clock's height), rm (no movement), tick(x,stage), done() when the last row is in */
+const LOOM=(()=>{
+ const TAU=Math.PI*2,cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>1-Math.pow(1-cl(t),3),io=t=>{t=cl(t);return t*t*(3-2*t)};
+ let S=null;
+ const FIG='temple elephant lantern anchor butterfly kettle key quill trophy candle bell gift crown cup hourglass scooter'.split(' ');
+ function mount(o){
+  const el=o.el,cv=el.querySelector('canvas'),W=el.clientWidth,H=el.clientHeight,dp=Math.min(3,Math.max(1,devicePixelRatio||1)),p=Math.max(2,Math.round(1.4*dp)),lt=!!o.lt;
+  /* the words stand below, or beside on a low screen; the cloth takes what is left */
+  const side=H<560,cwid=side?Math.min(W*.42,380):Math.min(W-56,420),bx=9,by=12,per=4,top=o.sat+34,room=side?H-top-44:H-top-262-o.sab;let nx=Math.floor(cwid*dp/p),TW,TH,wh,ww,R;
+  for(;;){TW=Math.min(74,Math.floor((nx-2*bx-6)/per));TH=Math.round(TW*.9);wh=Math.round(nx*.42);ww=Math.round(nx*.8);R=cl(Math.floor((room*dp/p-wh-2*by)/TH),2,4)&~1;if((TH*R+wh+2*by)*p/dp<=room||nx<130)break;nx=Math.floor(nx*.94)}
+  const rows=Array(R).fill(per),split=R/2,ny=TH*R+wh+2*by,cw=nx*p/dp,ch=ny*p/dp,cx=side?W*.27-cw/2:(W-cw)/2;
+  cv.width=Math.round(W*dp);cv.height=Math.round(H*dp);
+  const N=Math.round(cw/5.2),rnd=i=>{const v=Math.sin(i*127.1+3.7)*43758.5;return v-Math.floor(v)};
+  const me=S={o,cv,x:cv.getContext('2d'),dp,W,H,p,lt,top,cx,cw,ch,a:null,b:null,side,
+   warp:Array.from({length:N+1},(_,i)=>({x:i*cw/N,a:rnd(i),b:rnd(i+99),c:rnd(i+500)})),
+   t0:performance.now(),st:'ready',tt:0,x_:0,v:0,to:0,beat:0,fell:0,lit:0,fin:0,raf:0,born:0};
+  go();let w=null;(async()=>{
+   await document.fonts.load('600 100px DV','सूत्र');
+  const wc=new OffscreenCanvas(ww*4,wh*4),q=wc.getContext('2d');let fs=wh*4*.62;q.font=`600 ${fs}px DV`;let m=q.measureText('सूत्र');const k=Math.min(ww*4*.96/m.width,wh*4*.80/(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent));fs*=k;q.font=`600 ${fs}px DV`;m=q.measureText('सूत्र');q.fillText('सूत्र',(ww*4-m.width)/2,(wh*4+m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2);
+  const word=wc.transferToImageBitmap();w=new Worker(URL.createObjectURL(new Blob(['('+LOOMW.toString()+')()'],{type:'text/javascript'})));
+  const r=await new Promise((y,n)=>{w.onmessage=e=>e.data.err?n(e.data.err):y(e.data);w.postMessage({nx,ny,p,dp,lt,tw:TW,th:TH,rows,split,wh,ww,bx,by,imgs:FIG.slice(0,R*per).map(n=>new URL('art/p/'+n+'.webp',location.href.split(/[?#]/)[0]).href),word},[word])});
+   if(S!==me){w.terminate();return}Object.assign(S,{a:r.a,b:r.b});go()})().catch(()=>{if(S===me){S.no=1;go()}});
+  return{side,set,to:v=>{S.to=Math.max(S.to,v);go()},stop:()=>{/* not before: on Android the pictures a worker made go with it */if(w)w.terminate();cancelAnimationFrame(me.raf);if(S===me)S=null;for(const b of[me.a,me.b])b&&b.close&&b.close()}}}
+ /* one loop; it stops by itself when nothing moves */
+ const go=()=>{if(S&&!S.raf){S.last=0;S.raf=requestAnimationFrame(frame)}};
+ function set(st){S.st=st;S.tt=performance.now();if(st=='run'){S.pk=-1;S.x_=S.v=S.to=0;S.lit=0;S.fin=0}/* what was woven before: it hangs there, finished */if(st=='hung'){S.st='done';S.x_=100;S.lit=1;S.fin=-1e5}go()}
+ /* the number and the cloth are one value: it follows what has truly arrived, never passes it, and never goes faster than an eye can follow */
+ function step(d){if(S.st!='run'||!S.a&&!S.no)return;if(S.o.rm)S.x_=S.to;const top=S.to>=100?40:46,want=Math.min(top,(S.to-S.x_)*(S.to>=100?3.2:2.2)+(S.to>S.x_?1.5:0));S.v+=(want-S.v)*Math.min(1,d*5);S.x_=Math.min(S.to,S.x_+Math.max(0,S.v)*d);if(S.to>=100&&S.x_>99.85){S.x_=100;S.st='done';S.fin=S.tt=performance.now();if(S.o.rm){S.lit=1;S.fin=-1e5}S.o.done&&S.o.done()}}
+ function frame(n){S.raf=0;const d=S.last?Math.min(.05,(n-S.last)/1000):0;S.last=n;step(d);S.beat+=d*(S.st=='run'?1.15+Math.min(1,S.v/40)*.75:0);const me=S,busy=draw(n,S.o.rm);S.o.tick&&S.o.tick(S.x_,S.st);if(S!==me)return;if(S&&busy)S.raf=requestAnimationFrame(frame)}
+ function draw(n,still){const{x,dp,W,H,lt,top,cx,cw,ch,p}=S,age=(n-S.t0)/1000,ts=(n-S.tt)/1000,f=S.x_/100,run=S.st=='run',done=S.st=='done'&&f>=1,slack=S.st=='ready'||S.st=='bad';
+  x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,S.cv.width,S.cv.height);x.setTransform(dp,0,0,dp,0,0);
+  const inn=still?1:ease(age/1.1),fin=S.fin?(n-S.fin)/1000:-1,tight=slack?(S.st=='bad'?1-io(ts/.9):0):io(ts/.45)*.9,tw=run||S.st=='done'?Math.exp(-ts*5)*Math.sin(ts*46)*1.6:0;
+  /* light behind the cloth */
+  const gl=.10*inn+.10*f+(done?.16*ease(fin/1.2):0),gy=top+ch*(.12+.8*f-(done?.42*io(fin/1.2):0));let g=x.createRadialGradient(W/2,gy,0,W/2,gy,cw*.95);const gc=lt?'214,150,60':'214,146,62';g.addColorStop(0,`rgba(${gc},${gl*(lt?.8:1)})`);g.addColorStop(1,`rgba(${gc},0)`);x.fillStyle=g;x.fillRect(0,0,W,H);
+  const px=v=>Math.round(v*dp)/dp,y0=px(top),X0=px(cx),yf=y0+ch*f,end=y0+ch+Math.max(26,S.side?0:(H-248-S.o.sab-(y0+ch))*.9),th=lt?'138,90,30':'233,197,144';
+  /* the string it hangs from */
+  x.lineCap='round';for(let i=0;i<3;i++){x.beginPath();x.strokeStyle=`rgba(${lt?'138,84,24':'246,211,160'},${[.95,.7,.5][i]*inn})`;x.lineWidth=[1.5,1.1,.8][i];const L=W*inn;for(let q=0;q<=L;q+=6){const Y=y0-9+Math.sin(q/27+i*2.4)*[.7,1,1.6][i]*(.6+.4*Math.sin(q/61))+(i?0:0);q?x.lineTo(q,Y):x.moveTo(q,Y)}x.stroke()}
+  const pass=S.beat,pk=Math.floor(pass),u=pass-pk,right=pk%2==0,sx=cx+cw*(right?u:1-u),band=run&&!still?Math.min(15,2+S.v*.36)*Math.min(1,f*14)*Math.min(1,(1-f)*14):0,_=(S.pk!==pk&&!still?(S.pk=pk,S.flip=yf):0),lo_=still?yf-band:Math.min(yf,Math.max(S.flip||0,yf-band)),fellAt=X=>run&&(right?X>sx:X<sx)?lo_:yf;
+  /* the bare threads. They hang a little loose until the weaving starts, and are pulled straight then */
+  for(const w of S.warp){const drop=still?1:ease((age-.25-w.a*.35)/1.0);if(drop<=0)continue;const Xw=cx+w.x,a=(1-tight)*(1.6+w.b*3.4)*(w.c>.5?1:-1),len=(end-y0+(1-tight)*(w.a-.5)*34)*drop,yb=y0+len,ys=Math.min(yb,Math.max(y0-9,f>0?fellAt(Xw)-1:0)),br=still?0:Math.sin(n/2600+w.b*6)*(1-tight)*.8;
+   x.beginPath();x.moveTo(Xw,ys);const m1=(yb-ys)/3;x.bezierCurveTo(Xw+a+br+tw*(w.b-.5)*2,ys+m1,Xw-a*.8-br-tw*(w.b-.5)*2,ys+2*m1,Xw+(1-tight)*(w.c-.5)*3+br,yb);x.lineWidth=.8;
+   const fade=x.createLinearGradient(0,y0,0,end+8);const al=(.24+.3*w.a)*(done?Math.max(0,1-fin/.6):1);fade.addColorStop(0,`rgba(${th},${al*1.25})`);fade.addColorStop(Math.min(.9,(ch+4)/(end+8-y0)),`rgba(${th},${al*.8})`);fade.addColorStop(1,`rgba(${th},0)`);x.strokeStyle=fade;x.stroke();
+   /* its loop over the string */
+   if(w.c>.0&&age>.2){x.beginPath();x.moveTo(Xw-1.3,y0+1);x.quadraticCurveTo(Xw-1.8,y0-10,Xw,y0-11);x.quadraticCurveTo(Xw+1.8,y0-10,Xw+1.2,y0+1);x.strokeStyle=`rgba(${th},${.55*drop})`;x.stroke()}}
+  /* the cloth so far. The shuttle lays each band: behind it the row is in, ahead of it not yet */
+  if(f>0){x.save();x.beginPath();x.moveTo(X0-1,y0);x.lineTo(X0+cw+1,y0);
+   if(run){const hi=yf,lo=lo_;x.lineTo(X0+cw+1,right?lo:hi);x.lineTo(sx,right?lo:hi);x.lineTo(sx,right?hi:lo);x.lineTo(X0-1,right?hi:lo)}else{x.lineTo(X0+cw+1,yf);x.lineTo(X0-1,yf)}x.closePath();x.clip();
+   x.imageSmoothingEnabled=false;if(S.a)x.drawImage(S.a,X0,y0,cw,ch);
+   /* the word takes the light, from one side to the other */
+   if(done||S.lit){const l=S.lit||cl((fin-.12)/1.05),sk=cw*.35,E=-sk+(cw+2*sk)*io(l);x.save();x.beginPath();x.moveTo(X0,y0);x.lineTo(X0+E+sk/2,y0);x.lineTo(X0+E-sk/2,y0+ch);x.lineTo(X0,y0+ch);x.closePath();x.clip();if(S.b)x.drawImage(S.b,X0,y0,cw,ch);x.restore();
+    if(l<1){x.globalCompositeOperation=lt?'overlay':'lighter';const G=x.createLinearGradient(X0+E-46,y0,X0+E+34,y0+22);G.addColorStop(0,'rgba(255,214,150,0)');G.addColorStop(.6,'rgba(255,220,160,.42)');G.addColorStop(1,'rgba(255,214,150,0)');x.fillStyle=G;x.save();x.transform(1,0,-sk/ch,1,sk/ch*(y0+ch/2),0);x.fillRect(X0-60,y0,cw+120,ch);x.restore();x.globalCompositeOperation='source-over'}}
+   /* the rows that have just gone in are still warm */
+   if(run){x.globalCompositeOperation=lt?'multiply':'lighter';const G=x.createLinearGradient(0,yf-30,0,yf);G.addColorStop(0,'rgba(255,190,110,0)');G.addColorStop(1,lt?'rgba(240,190,110,.4)':'rgba(255,190,110,.20)');x.fillStyle=G;x.fillRect(X0,yf-30,cw,30);x.globalCompositeOperation='source-over'}
+   x.restore();
+   if(run&&f<1&&!still){/* the shuttle and its thread */
+    const sy=(yf+lo_)/2,dir=right?1:-1,vis=Math.min(1,Math.sin(Math.PI*cl(u))*4);const G=x.createRadialGradient(sx,sy,0,sx,sy,24);G.addColorStop(0,`rgba(255,214,150,${(lt?.28:.30)*vis})`);G.addColorStop(1,'rgba(255,200,120,0)');x.fillStyle=G;x.fillRect(sx-36,sy-36,72,72);
+    x.beginPath();const edge=right?X0:X0+cw;x.moveTo(edge,yf);x.quadraticCurveTo((edge+sx)/2,yf+1.5,sx-dir*13,sy+2);x.strokeStyle=lt?'rgba(138,84,24,.9)':'rgba(255,226,180,.95)';x.lineWidth=1.3;x.stroke();
+    x.save();x.translate(sx,sy);x.scale(dir,1);x.globalAlpha=Math.max(.25,vis);const B=x.createLinearGradient(0,-4,0,4);B.addColorStop(0,lt?'#B97A32':'#FFE9C6');B.addColorStop(1,lt?'#6E430F':'#C98C3F');x.fillStyle=B;x.beginPath();x.moveTo(-15,0);x.quadraticCurveTo(-6,-4.6,4,-3.6);x.quadraticCurveTo(11,-2.4,17,0);x.quadraticCurveTo(11,2.4,4,3.6);x.quadraticCurveTo(-6,4.6,-15,0);x.fill();x.fillStyle=lt?'rgba(255,240,215,.75)':'rgba(70,42,10,.7)';x.beginPath();x.ellipse(-1,0,5.5,1.3,0,0,TAU);x.fill();x.restore()}
+   /* the fringe, knotted once the last row is in */
+   if(done){const T=Math.round(cw/11),t=cw/T,e=ease(fin/.7);x.lineWidth=.95;for(let i=0;i<T;i++){const c=cx+(i+.5)*t,Y=y0+ch,kn=Y+6.5*e;for(let q=-2;q<=2;q++){x.strokeStyle=`rgba(${th},${[.95,.75,.9,.7,.95][q+2]*e})`;x.beginPath();x.moveTo(c+q*t*.2,Y-1);x.quadraticCurveTo(c+q*t*.16,Y+3,c+q*.35,kn);x.quadraticCurveTo(c+q*.9,kn+4*e,c+q*1.5+Math.sin(i*7+q)*.8,Y+(17+Math.sin(i*5+q*3)*2)*e);x.stroke()}x.fillStyle=`rgba(${th},${e})`;x.beginPath();x.ellipse(c,kn,1.9,2,0,0,TAU);x.fill()}}}
+  /* the loose end, alight, that asks to be pulled */
+  if(slack||(run&&ts<.5)){const go_=slack?0:ease(ts/.5),drop=still?1:ease((age-.7)/1.2),ph=still?1:n/1500,Lx=W/2,Y1=y0-9,Y2=Y1+(ch+48)*drop*(1-go_);if(Y2>Y1+2){const sw=Math.sin(ph)*5;x.beginPath();x.moveTo(Lx,Y1);x.bezierCurveTo(Lx-7+sw*.2,Y1+(Y2-Y1)*.35,Lx+9+sw*.6,Y1+(Y2-Y1)*.7,Lx+sw,Y2-14);x.bezierCurveTo(Lx+sw-3,Y2-5,Lx+sw-1,Y2+3,Lx+sw+6,Y2+7);x.lineWidth=5;x.strokeStyle=lt?'rgba(214,150,60,.16)':'rgba(244,163,64,.16)';x.stroke();x.lineWidth=1.7;x.strokeStyle=lt?'#9A5A10':'#FFD79A';x.stroke()}}
+  return run||!still&&(slack||(done?fin<2.6:ts<3)||age<1.4)}
+ return{mount}})();
+/* ---------- the Android app: Back, a tapped notification, a widget or a menu of the icon, its two notifications, a newer app. And, in a browser on Android, the way to get it ---------- */
 const ANDR=!APP.on&&/Android/.test(navigator.userAgent);
 /* when the sheet that is up goes away, however it goes */
 const sheetGone=f=>addEventListener('popstate',f,{once:true});
@@ -1979,16 +2075,16 @@ if(APP.on){
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){appSeen();upLook()}})}
 /* this day's edition is in front of the reader: no notification is needed for it */
 function appSeen(){if(!document.hidden&&DAY&&DAYF[DAY.date])APP.say('seen',{d:DAY.date})}
-/* DATE: Home, on that day's edition. DATE.KEY: that post, over Home, so Back goes to Home. Nothing is loaded again */
-async function appGo(to){const d=to.slice(0,10),key=to.slice(11),n=LAY.length+(sheetOn()?1:0);
+/* listen, book, look: from the icon's menu, the widget or a notification. DATE: Home, on that day's edition. DATE.KEY: that post, over Home, so Back goes to Home. Nothing is loaded again */
+async function appGo(to){const word=/^(listen|book|look)$/.test(to)?to:'',d=word?today():to.slice(0,10),key=word?'':to.slice(11),n=LAY.length+(sheetOn()?1:0);
  if(n){SWIPED=true;const w=new Promise(r=>addEventListener('popstate',()=>setTimeout(r,30),{once:true}));history.go(-n);await Promise.race([w,new Promise(r=>setTimeout(r,700))])}
  if(DAWN.off)DAWN.off();
  if(!DAY||DAY.date<d){const F=norm(await Promise.race([getJ('data/latest.json?full=1&t='+Date.now(),{cache:'no-store'}),new Promise(r=>setTimeout(r,6000))]));if(F&&(!DAY||F.date>DAY.date)){PEND=null;scrollTo(0,0);await open1(F)}}
- if(!key){scrollTo(0,0);navShow(true);return}
+ if(word=='book'||word=='look'){pageOn(word,1);return}if(word){if(!PL.on)listen();else if(!PL.play)toggle();return}if(!key){scrollTo(0,0);navShow(true);return}
  const p=await Promise.race([byId('p:'+key,d),new Promise(r=>setTimeout(r,6000))]);if(!p){toast('That story needs the internet.');return}
  opening=-1e4;storyOpen(p)}
 /* the page stands: what was tapped is opened first, then the app takes its cover away */
-async function appReady(){APP.say('hi',{go:APP.go});appSeen();const g=APP.go;if(g)try{await appGo(g)}catch(e){}APP.go='';requestAnimationFrame(()=>requestAnimationFrame(()=>APP.say('ready')));
+async function appReady(){APP.say('hi',{go:APP.go});appSeen();const g=APP.go;upFin();if(g)try{await appGo(g)}catch(e){}APP.go='';requestAnimationFrame(()=>requestAnimationFrame(()=>APP.say('ready')));
  const a=obj(ls.get('dr_app',{}));ls.set('dr_app',{...a,n:(+a.n||0)+1});setTimeout(()=>{upLook();whenCalm(()=>!NT.s||NT.s.asked||!(+obj(ls.get('dr_app',{})).n>1||Object.keys(ST.read).length)?'later':UP.shown?'no':'yes',noteAsk)},g?9000:3500)}
 /* a question waits for a quiet moment on Home: never over a story, the first light or the briefing, nor under a moving finger */
 let touchAt=0;for(const t of['pointerdown','pointermove','scroll'])addEventListener(t,()=>touchAt=performance.now(),{passive:true,capture:true});
@@ -2004,32 +2100,60 @@ function noteRows(){const s=NT.s;if(!s)return '';const e=s.edition&&s.allowed&&s
  return swRow('nt_edition','Today’s edition','Once, when the day’s Sutras is in.',e)+swRow('nt_story','A quick story','On a day you haven’t opened Sutras.',q)+(shut?btnRow('ntphone','Your phone is holding them back','Open the phone’s own setting.'):'')}
 const noteGroup=()=>APP.on?`<section class="sg"><h2>Notifications</h2><div class="ntg">${noteRows()}</div></section>`:'';
 /* the first row of "The app" in Settings: what it says depends on where Sutras is open */
-const appRow=()=>APP.on?btnRow('upd','Check for updates','Version '+esc(APP.version)+'.'):ANDR?btnRow('apk','Get the Android app','Full screen, and the briefing plays on with the screen off.'):standalone()?'':btnRow('inst','Install Sutras','Opens full screen, like any other app.');
-document.addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const k=b.dataset.s;if(k=='upd')upLook(1);else if(k=='apk')apkSheet();else if(k=='ntphone')APP.say('notes',{do:'phone'})});
+const appRow=()=>APP.on?btnRow('upd','Check for updates','Version '+esc(APP.version)+'.')+(NEWAPP?btnRow('pin','Today on your home screen','The day’s first line and its picture, as a widget.'):''):ANDR?btnRow('apk','Get the Android app','Full screen, and the briefing plays on with the screen off.'):standalone()?'':btnRow('inst','Install Sutras','Opens full screen, like any other app.');
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const k=b.dataset.s;if(k=='upd')upLook(1);else if(k=='pin'){buzz(6);APP.say('pin')}else if(k=='apk')apkSheet();else if(k=='ntphone')APP.say('notes',{do:'phone'})});
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.s;if(k&&k.startsWith('nt_'))APP.say('notes',{do:'set',k:k.slice(3),on:e.target.checked})});
 
-/* ---- a newer app. The number and the thread don't jump with the reports of the download: they follow the last one with a soft spring that takes its
-   pace from how often reports come. It is never ahead of what has arrived, never goes back, and says 100 only when the whole file is here ---- */
-const UP={j:null,at:'ready',say:'',x:0,v:0,to:0,gap:300,k:.2,seen:0,live:false,last:0,el:null,f:0,t:0,end:null,slow:false,shown:false},mbOf=j=>+j.size?(Math.max(1,Math.round(j.size/1e5))/10).toFixed(1)+' MB':'';
+/* ---- a newer app: a screen of its own, where the file that arrives is woven into a cloth (51). Android's question waits until the last row is in.
+   The first version (build 1) asks as soon as it has the file, so for that one the page brings the file first and weaves by that ---- */
+const UP={j:null,at:'ready',say:'',live:false,last:0,el:null,w:null,to:0,seen:0,slow:0,got:false,shown:false,wait:0},mbOf=j=>+j.size?(Math.max(1,Math.round(j.size/1e5))/10).toFixed(1)+' MB':'',NEWAPP=APP.on&&APP.build>=2;
 const appJson=async()=>{const r=await fetch('downloads/sutras-android.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(!(+j.build>0))throw 0;return j};
 async function upLook(by){if(!APP.on)return;if(by&&UP.live){upSheet();return}if(!by&&(performance.now()-UP.last<20000&&UP.last||navigator.onLine===false))return;UP.last=performance.now();let j;try{j=await appJson()}catch(e){if(by)toast('Couldn’t look just now. Try again with the internet on.');return}
  if(!(+j.build>APP.build)){if(by)toast('You have the newest Sutras.');return}UP.j=j;if(!UP.live)UP.at='ready';if(by){if(!sheetOn())upSheet();return}
  const l=obj(ls.get('dr_uplater',{}));if(l.b==j.build&&Date.now()-l.t<864e5||UP.wait||UP.shown)return;UP.wait=1;whenCalm(()=>'yes',()=>{UP.wait=0;UP.shown=true;upSheet()})}
-function upSheet(){ls.set('dr_uplater',{b:UP.j.build,t:Date.now()});sheetUp('<div class="upd"></div>',b=>{UP.el=$('.upd',b);sheetGone(()=>{UP.el=null;cancelAnimationFrame(UP.f);UP.f=0});UP.el.onclick=e=>{const k=e.target.closest('[data-k]');if(!k)return;buzz(6);k.dataset.k=='go'?upGo():sheetOff()};upDraw()})}
-function upDraw(){const e=UP.el;if(!e)return;const a=UP.at,j=UP.j,run=a=='run';e.className='upd '+a;
- const T={ready:'A new Sutras is ready',run:'Bringing it in',allow:'Let Sutras install it',open:'Tap Update on Android’s screen',bad:UP.say}[a],D={ready:j.new||'',run:'',allow:'Turn on “Allow from this source”, then come back. It carries on by itself.',open:'It goes in over this one.',bad:''}[a];
- e.innerHTML=`<h2 class="ah">${esc(T)}</h2><p class="ap">${esc(D)}</p><p class="am"><span>Version ${esc(j.version)}${mbOf(j)?', '+mbOf(j):''}. Everything you kept, and your sign-in, stay.</span></p><div class="upt" aria-hidden="true"><i class="up0"></i><div class="upf"><i></i></div><b></b><span></span></div><p class="aw">The internet is slow just now. Sutras keeps trying.</p><div class="sr"><button data-k="later">${run?'Hide':'Later'}</button><button data-k="go" class="go"${run?' disabled':''}>${{ready:'Install',run:'Install',allow:'Carry on',open:'Open it again',bad:'Try again'}[a]}</button></div>`;upPut();if(run)upRun()}
-function upPut(){const e=UP.el;if(!e)return;const x=Math.max(0,Math.min(100,UP.x)),w=$('.upt',e).clientWidth,f=$('.upf',e);f.style.transform=`translate3d(${(x-100).toFixed(3)}%,0,0)`;f.firstChild.style.transform=`translate3d(${(100-x).toFixed(3)}%,0,0)`;$('.upt b',e).style.transform=`translate3d(${(w*x/100).toFixed(2)}px,0,0)`;const n=Math.floor(x+.001)+'%',s=$('.upt span',e);if(s.textContent!=n)s.textContent=n}
-function upStep(t){UP.f=0;if(!UP.el||UP.at!='run')return;const n=performance.now(),d=Math.min(.1,Math.max(0,(t-(UP.t||t))/1000));UP.t=t;const full=UP.to>=100,aim=full?.09:Math.max(.2,Math.min(4,UP.gap*.00055));UP.k=full?aim:UP.k+(aim-UP.k)*Math.min(1,d*3);
- const w=1/UP.k,e=UP.x-UP.to,c=Math.min(0,UP.v+w*e),q=Math.exp(-w*d);UP.x=Math.min(UP.to,UP.to+(e+c*d)*q);UP.v=Math.max(0,(c-w*(e+c*d))*q);if(full&&UP.x>99.7)UP.x=100;if(RM.matches)UP.x=UP.to;upPut();
- const slow=!full&&n-UP.seen>Math.max(8000,3*UP.gap);if(slow!=UP.slow){UP.slow=slow;UP.el.classList.toggle('slow',slow)}if(UP.x>=100&&UP.end){setTimeout(UP.end,90);return}UP.f=requestAnimationFrame(upStep)}
-const upRun=()=>{if(!UP.f&&UP.at=='run'&&UP.el){UP.t=0;UP.f=requestAnimationFrame(upStep)}};
-function upGo(){if(UP.live)return;UP.live=true;UP.end=null;UP.seen=performance.now();UP.gap=300;UP.k=.2;UP.slow=false;if(UP.at=='ready'||UP.at=='bad'){UP.x=UP.v=UP.to=0;UP.at='run';upDraw()}APP.say('update',{sha256:String(UP.j.sha256||''),build:+UP.j.build})}
-function upStage(a,say){cancelAnimationFrame(UP.f);UP.f=0;UP.at=a;UP.say=say||'';upDraw()}
-if(APP.on)APP.when('update',o=>{const n=performance.now();if(!UP.j)return;
- if(o.pct!=null){if(UP.at!='run'){UP.x=UP.v=UP.to=0;UP.at='run';upDraw()}if(o.pct>UP.to){UP.gap=UP.gap*.6+Math.min(n-UP.seen,UP.gap*2.5+300)*.4;UP.to=Math.min(100,o.pct)}UP.seen=n;upRun()}
- if(o.error){UP.live=false;upStage('bad',{download:'The download stopped. Check the internet and try again.',damaged:'The file didn’t arrive whole, so it wasn’t opened.',other:'That file isn’t a newer Sutras, so it was left alone.'}[o.error]||'That didn’t work.')}
- if(o.allow||o.opened){UP.live=false;const end=()=>{if(UP.end!==end)return;UP.end=null;UP.x=100;upStage(o.allow?'allow':'open')};UP.end=end;if(UP.at!='run'||!UP.el||document.hidden)return end();UP.to=100;upRun();setTimeout(end,1600)}});
+const upPage=(k,h,p,b,s)=>`<div class="upg" data-p="${k}"><h2>${h}</h2><p>${p}</p>${s?`<small>${s}</small>`:''}<div class="bt">${b}</div></div>`,upGoB=t=>`<button data-k="go" class="go">${t}</button>`,upLater='<button data-k="later">Later</button>';
+/* the whole screen, on the layer of the sheets, so Back closes it like one */
+function weaveUp(html,o){sheetUp(`<div class="upv"><div class="upc"><canvas></canvas></div><div class="upw">${html}</div></div>`,b=>{sheet.classList.add('full');b.getAnimations().forEach(a=>a.cancel());if(!RM.matches)b.animate([{opacity:0},{opacity:1}],{duration:420,easing:'ease-out'});const el=$('.upv',b),css=getComputedStyle(document.documentElement),px=k=>parseFloat(css.getPropertyValue(k))||0;let W=0;
+  const make=()=>{W=innerWidth+'x'+innerHeight;const x=UP.w;UP.hung=false;UP.w=LOOM.mount({el,lt:isLt(),sat:px('--sat'),sab:px('--sab'),rm:RM.matches,tick:o.tick,done:o.done});el.classList.toggle('side',UP.w.side);if(x)x.stop()};UP.el=el;make();
+  const turned=()=>{if(UP.el!==el)return removeEventListener('resize',turned);if(W==innerWidth+'x'+innerHeight)return;make();upStage(UP.at)};addEventListener('resize',turned);
+  sheetGone(()=>{UP.el=null;if(UP.w)UP.w.stop();UP.w=null;setTimeout(()=>{if(!UP.el)sheet.classList.remove('full')},330);if(o.gone)o.gone()});el.onclick=e=>{const k=e.target.closest('[data-k]');if(!k)return;buzz(6);o.tap(k.dataset.k)}})}
+function upSheet(){const j=UP.j,v=`Version ${esc(j.version)}${mbOf(j)?', '+mbOf(j):''}. Everything you kept stays.`;ls.set('dr_uplater',{b:j.build,t:Date.now()});
+ weaveUp(upPage('ready','A new Sutras is ready',esc(j.new||''),upLater+upGoB('Install'),v)+`<div class="upg run" data-p="run"><div class="upn"><b>0</b><sup>%</sup></div><p>Weaving in the new Sutras</p></div>`+upPage('woven','It’s woven','One moment.','')+
+  upPage('allow','Let Sutras install it','Turn on “Allow from this source”, then come back. It carries on by itself.',upLater+upGoB('Carry on'))+upPage('open','It’s woven','Tap Update on Android’s screen.',upLater+upGoB('Open it again'))+
+  upPage('soft','It’s woven','It goes in by itself after you leave Sutras. Nothing to tap.','<button data-k="later" class="go">Good</button>')+upPage('bad','The thread went slack','',upLater+upGoB('Try again')),
+  {tick:x=>{const b=UP.el&&$('.upn b',UP.el),n=String(Math.floor(x+.001));if(b&&b.textContent!=n)b.textContent=n;const slow=UP.at=='run'&&UP.to<99&&performance.now()-UP.seen>8000;if(slow!=UP.slow&&UP.el){UP.slow=slow;$('.run p',UP.el).textContent=slow?'The internet is slow just now. Sutras keeps trying.':'Weaving in the new Sutras'}},
+   done:()=>{UP.hung=true;buzz(14);sway();setTimeout(()=>{if(UP.at=='run')upStage('woven')},500);setTimeout(upAsk,1500)},gone:()=>{if(UP.live&&UP.got)upAsk()},tap:k=>k=='go'?upGo():sheetOff()});upStage(UP.at)}
+/* the finished cloth swings once from its string */
+const sway=()=>{const c=UP.el&&$('canvas',UP.el);if(!c||RM.matches)return;const K=[];for(let i=0;i<=60;i++){const s=2.4*i/60;K.push({transform:`rotateX(${i==60?0:(-5*Math.exp(-1.9*s)*Math.sin(5.6*s)).toFixed(2)}deg)`})}c.animate(K,{duration:2400})};
+/* the words change; the cloth hangs where it is */
+function upStage(a,say){UP.at=a;if(say!=null)UP.say=say;const e=UP.el;if(!e)return;$$('.upg',e).forEach(x=>{const on=x.dataset.p==a;x.classList.toggle('on',on);x.inert=!on});if(a=='bad')$('[data-p=bad] p',e).textContent=UP.say;
+ const w=UP.w;if(a=='run'){w.set('run');w.to(UP.to)}else if(a=='ready'||a=='bad')w.set(a);else if(!UP.hung){w.set('hung');UP.hung=true}}
+function upGo(){if(UP.live)return;UP.live=true;UP.got=UP.asked=false;UP.seen=performance.now();UP.slow=0;if(UP.at=='ready'||UP.at=='bad'){UP.to=0;upStage('run')}else UP.got=true;
+ ls.set('dr_upgo',{b:+UP.j.build,v:UP.j.version,n:UP.j.new||'',t:Date.now()});const m={sha256:String(UP.j.sha256||''),build:+UP.j.build};if(NEWAPP)APP.say('update',{...m,hold:true});else if(UP.got){UP.asked=true;APP.say('update',m)}else upFetch()}
+const upPct=v=>{if(v>UP.to){UP.to=v;UP.seen=performance.now()}if(UP.w&&UP.at=='run')UP.w.to(UP.to)};
+const upBad=k=>{UP.live=false;upStage('bad',{download:'The download stopped. Check the internet and try again.',damaged:'The file didn’t arrive whole, so it wasn’t opened.',other:'That file isn’t a newer Sutras, so it was left alone.'}[k]||'That didn’t work.')};
+/* the file is here and whole: the last rows may go in. With nobody looking there is nothing to wait for */
+function upGot(){UP.got=true;UP.to=100;if(!UP.el||UP.at!='run'){upAsk();return}upPct(100);UP.w.to(100)}
+function upAsk(){if(!UP.live||!UP.got||UP.asked)return;UP.asked=true;if(NEWAPP)APP.say('updateOpen');else APP.say('update',{sha256:String(UP.j.sha256||''),build:+UP.j.build})}
+async function upFetch(){try{const r=await fetch('downloads/sutras-android.apk?b='+UP.j.build,{cache:'no-store'});if(!r.ok||!r.body)throw 0;const all=+UP.j.size||+r.headers.get('content-length')||0,q=r.body.getReader();let n=0;for(;;){const{done,value}=await q.read();if(done)break;n+=value.length;if(all)upPct(Math.min(99,n/all*100))}if(all&&n<all)throw 0;upGot()}catch(e){upBad('download')}}
+if(APP.on)APP.when('update',o=>{if(!UP.j){if(o.soft||o.opened)UP.live=false;return}
+ if(o.pct!=null){if(!UP.asked)upPct(Math.min(99,o.pct))}if(o.got)upGot();if(o.error)upBad(o.error);
+ if(o.allow||o.opened||o.soft){UP.live=false;upStage(o.allow?'allow':o.soft?'soft':'open')}});
+/* the first opening of the new one: the cloth hangs there, finished, and says what is new. Once */
+function upFin(){const g=obj(ls.get('dr_upgo',{}));if(!+g.b||APP.build<+g.b)return;ls.set('dr_upgo',{});if(Date.now()-g.t>6048e5||APP.go)return;UP.at='fin';weaveUp(upPage('fin','You’re on the new Sutras',esc(g.n||''),'<button data-k="later" class="go">Open today</button>','Version '+esc(APP.version)+'.'),{tap:()=>sheetOff(),gone:()=>{UP.at='ready'}});upStage('fin')}
+
+/* ---- the second version of the app and later: what is open, so Back can follow the finger; the touch under it; what was kept from a notification ---- */
+if(NEWAPP){let was=-1;const n=()=>LAY.length+(sheetOn()?1:0),say=()=>{const k=n();if(k!=was){was=k;APP.say('depth',{n:k})}},soon=()=>{setTimeout(say,0);setTimeout(say,420)},push=history.pushState.bind(history);history.pushState=(...a)=>{push(...a);soon()};addEventListener('popstate',soon);soon();
+ /* the page goes with the finger, from either edge, and comes back if the finger does */
+ let B=null;const put=(e,x)=>{e.style.transform=x?`translate3d(${x}px,0,0)`:''},dimOf=e=>{const m=e.previousElementSibling;return m&&m.classList.contains('dim')?m:null};
+ APP.when('back',m=>{if(m.s=='start'){const L=LAY[LAY.length-1];B=RM.matches?null:sheetOn()?{k:'sheet',e:$('.sbx',sheet),full:sheet.classList.contains('full')}:!L?null:L.tab?{k:'tab',e:L.e}:L.e._x.step?{k:'step',e:L.e}:{k:'lay',e:L.e};if(!B||!B.e){B=null;return}B.d=0;B.e.getAnimations().forEach(a=>a.cancel());if(B.k=='tab'){B.e.classList.add('drag');pdim.classList.add('drag')}}
+  if(!B)return;const e=B.e,W=innerWidth;
+  if(m.s=='move'){const d=B.d=Math.max(0,Math.min(W,m.x));if(B.k=='sheet'){if(B.full)e.style.opacity=1-d/W*.6;else e.style.transform=`translate3d(0,${(d*.45).toFixed(1)}px,0)`}else if(B.k=='step')e._x.step.drag(d);else{put(e,d);if(B.k=='tab')pdim.style.opacity=.6*(1-d/W);else{e.dataset.x=d;const q=dimOf(e);if(q){q.getAnimations().forEach(a=>a.cancel());q.style.opacity=.6*(1-d/W)}}}return}
+  if(m.s=='cancel'){const d=B.d,o={duration:240,easing:'cubic-bezier(.2,.8,.2,1)'};if(B.k=='step')e._x.step.rest(d);else if(B.k=='tab'){e.offsetWidth;e.classList.remove('drag');pdim.classList.remove('drag');pdim.style.opacity='';put(e,0)}else if(B.k=='sheet'){const t=e.style.transform,p=e.style.opacity;e.style.transform=e.style.opacity='';e.animate([{transform:t||'none',opacity:p||1},{transform:'none',opacity:1}],o)}else{put(e,0);e.dataset.x=0;e.animate([{transform:`translate3d(${d}px,0,0)`},{transform:'none'}],o);const q=dimOf(e);if(q)q.style.opacity=.6}B=null}
+  else if(m.s=='done'){if(B.k=='tab'){e.offsetWidth;e.classList.remove('drag');pdim.classList.remove('drag');pdim.style.opacity='';put(e,0)}B=null}});
+ /* left open since yesterday, and the day is already on the phone */
+ APP.when('day',m=>take(norm(m.day)));
+ APP.when('kept',async m=>{const ok=[];for(const x of m.list||[]){const p=await Promise.race([byId('p:'+x.slice(11),x.slice(0,10)),new Promise(r=>setTimeout(r,6000))]);if(!p)continue;ok.push(x);if(!kept(p.id)){learnPosts([p]);keepSet(p,true);$$('[data-id]').forEach(h=>{if(h._p&&h._p.id==p.id)$$('[data-keep]',h).forEach(k=>{k.classList.add('on');k.setAttribute('aria-pressed',true);$('span',k).textContent='Kept'})})}}if(ok.length)APP.say('keptOk',{list:ok})})}
 
 /* ---- in a browser on Android: the app, in three steps. Add to Home screen stays as the smaller choice ---- */
 async function apkSheet(){let j;try{j=await appJson()}catch(e){if(standalone())toast('Couldn’t reach it just now.');else install();return}if(sheetOn())return;

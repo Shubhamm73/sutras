@@ -4,6 +4,12 @@
 "Always make sure polished, refined, and smooth like butter experience across all app is a must have and non-negotiable."
 Nothing goes live that misses this: every tap, swipe, screen and transition, including older parts that a change touches, is checked on screen at phone, tablet landscape and laptop sizes and timed for smoothness (scripts/feel_check.mjs and scripts/scroll_perf.mjs) before it is pushed.
 
+## 26 Dec 2026: the Android app 1.1 (his word: "I build all ten as 1.1, Listen button included, and ask before publishing")
+- [x] Built and tried on Android 14 and 15, from the live 1.0: the woven update screen; later updates without Android's question; the day brought before he wakes; two widgets; sent links open in the app; notifications with the picture and Keep or Listen; the earphones' button goes on after the app was closed or the phone restarted; Back follows the finger; finer touches; Listen, Your book and Explore on the icon. docs/ANDROID.md.
+- [x] Seen on the way: a sideways swipe across a story didn't close it in Chrome and on Android, in the browser too. The scroller inside a layer took the swipe for itself. It closes now.
+- [x] Also found: on Android 15 the earphones' button after a restart stayed silent. It plays now.
+- [ ] On his S23: the update itself, the widgets, a notification's button, and the earphones.
+
 ## 26 Dec 2026: the spoken briefing becomes a wise friend (his asks, 12:24 to 3:45 PM IST), rules 4.0
 "It should feel like a friend talking to you, but a very wise and knowledgeable friend." "Dynamically allocated time for each post based on their topic, their intensity."
 - [x] 26 December told again in the new way on his free key. He heard it at 3:45 PM: "Everything looks fine."

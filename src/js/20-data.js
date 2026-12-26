@@ -71,7 +71,7 @@ const LK='dailyreels-latest';
 const NET=FAKE?getJ('data/day-'+FAKE+'.json').catch(()=>null).then(j=>j||getJ('data/latest.json')):getJ('data/latest.json?t='+Date.now(),{cache:'no-store'}).then(async j=>{if(j&&norm(j))return j;
   const ix=await getJ('data/index.json?t='+Date.now(),{cache:'no-store'}),ds=((ix&&ix.days)||[]).map(x=>x&&x.date).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x||'')).sort().reverse();
   for(const d of ds.slice(0,4)){const x=await getJ('data/day-'+d+'.json');if(x&&norm(x))return x}return null}).then(j=>{if(j)try{localStorage.setItem(LK,JSON.stringify(j))}catch(e){}return j});
-const LOCAL=FAKE?null:norm(ls.get(LK,null));
+const LOCAL=FAKE?null:(l=>{/* the Android app may have brought the day before it was opened */const k=APP.on&&APP.day?norm(APP.day):null;if(!k||l&&(l.date>k.date||l.date==k.date&&(l.updated||'')>=(k.updated||'')))return l;ls.set(LK,APP.day);return k})(norm(ls.get(LK,null)));
 let INDEX=null;const index=()=>INDEX||(INDEX=getJ('data/index.json').then(j=>((j&&j.days)||[]).filter(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.date)).map(x=>x.date).filter(d=>d<=(FAKE||'9999')).sort().reverse()).then(a=>{if(!a.length)INDEX=null;return a}));
 const DAYP={};const loadDay=d=>DAYF[d]?Promise.resolve(DAYF[d]):DAYP[d]||(DAYP[d]=getJ('data/day-'+d+'.json').then(j=>{const n=norm(j);delete DAYP[d];if(n)DAYF[d]=n;return n}));
 let RESV=null;const reserve=()=>RESV||(RESV=getJ('lib/reserve.json').then(j=>{const P=((j&&j.posts)||[]).map(p=>norm3(p,'reserve')).filter(Boolean);if(!P.length)RESV=null;return P}));

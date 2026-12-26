@@ -9,8 +9,15 @@ import android.content.Context
 import android.content.Intent
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.RectF
 import android.net.Uri
 import android.util.Log
+import android.view.View
+import android.widget.RemoteViews
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.work.BackoffPolicy
@@ -83,7 +90,8 @@ object Daily {
             if (h < SEVEN) times += at(SEVEN) else if (h < NOON || (h < LAST_LOOK && q.getString("firstDay", "") == d)) times += n.plusMinutes(15)
         }
         if (on(c, "story") && q.getString("opened", "") != d) { if (h < NOONSTORY) times += at(NOONSTORY); if (h < EVENING) times += at(EVENING) }
-        times += day.plusDays(1).atTime(SEVEN).atZone(INDIA)
+        if (Kept.due(c) || h < Kept.FIRST) { if (h < Kept.FIRST) times += at(Kept.FIRST) else if (h < NOON) times += n.plusMinutes(15) }
+        times += day.plusDays(1).atTime(Kept.FIRST).atZone(INDIA)
         val next = times.min()
         val i = PendingIntent.getBroadcast(c, 1, Intent(c, DailyAlarm::class.java), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         c.getSystemService(AlarmManager::class.java).setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next.toInstant().toEpochMilli(), i)
@@ -93,10 +101,12 @@ object Daily {
     /** An alarm or a restart: look now, or as soon as there is internet. */
     fun wake(c: Context, done: () -> Unit) {
         thread {
-            try { if (!online(c) || !look(c)) whenOnline(c) } catch (e: Exception) { Log.w(TAG, "look failed", e); whenOnline(c) }
+            try { if (!online(c) || !turn(c)) whenOnline(c) } catch (e: Exception) { Log.w(TAG, "look failed", e); whenOnline(c) }
             plan(c); done()
         }
     }
+    /** The day comes to the phone first, then the look: a notification opens onto something that is already here. */
+    fun turn(c: Context): Boolean { val a = Kept.bring(c); val b = look(c); return a && b }
     private fun online(c: Context): Boolean { val m = c.getSystemService(ConnectivityManager::class.java); return m.getNetworkCapabilities(m.activeNetwork)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true }
     private fun whenOnline(c: Context) {
         Log.i(TAG, "waits for the internet")
@@ -125,7 +135,7 @@ object Daily {
             }
             if (j.optBoolean("rec") || System.currentTimeMillis() - q.getLong("firstAt", 0) >= 45 * 60_000L) {
                 q.edit().putString("told", d).commit()
-                note(c, "edition", "Today’s Sutras is in", j.optString("top"), d)
+                note(c, "edition", "Today’s Sutras is in", j.optString("top"), d, posts.optJSONObject(0), j.optBoolean("rec"))
             }
             return true
         }
@@ -137,7 +147,7 @@ object Daily {
         if (best.isEmpty()) return true
         val x = best[Math.floorMod((d + slot).hashCode(), best.size)]
         q.edit().putString("storyDay", d).putInt("storySlot", slot).putStringSet("storyKeys", had + x.optString("key")).commit()
-        note(c, "story", "A quick story", x.optString("top"), d + "." + x.optString("key"))
+        note(c, "story", "A quick story", x.optString("top"), d + "." + x.optString("key"), x)
         return true
     }
 
@@ -147,26 +157,52 @@ object Daily {
         if (u.responseCode == 200) JSONObject(u.inputStream.use { it.readBytes().decodeToString() }) else if (u.responseCode == 404) JSONObject() else null
     } catch (e: Exception) { Log.i(TAG, "no answer: ${e.message}"); null }
 
-    private fun note(c: Context, k: String, title: String, text: String, go: String) {
+    private fun note(c: Context, k: String, title: String, text: String, go: String, post: JSONObject? = null, rec: Boolean = false) {
         channels(c)
-        val i = Intent(c, MainActivity::class.java).setAction("open.$go").putExtra("go", go).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        val tap = PendingIntent.getActivity(c, 2, i, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-        val b = NotificationCompat.Builder(c, k).setSmallIcon(R.drawable.ic_note).setColor(0xFFF4A340.toInt()).setContentTitle(title).setContentText(text)
-            .setStyle(NotificationCompat.BigTextStyle().bigText(text)).setContentIntent(tap).setAutoCancel(true).setCategory(NotificationCompat.CATEGORY_RECOMMENDATION).setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-        val m = NotificationManagerCompat.from(c)
-        try { m.cancel(NOTE); m.notify(NOTE, b.build()); Log.i(TAG, "sent $k $go") } catch (e: SecurityException) { Log.w(TAG, "not allowed") }
+        val b = plain(c, k, title, text, Today.open(c, go, 2)).setCategory(NotificationCompat.CATEGORY_RECOMMENDATION)
+        val pic = if (post != null && post.optBoolean("pic")) try { Kept.picture(c, go.take(10), post.optString("key")) } catch (_: Exception) { null } else null
+        if (pic != null) {
+            val w = minOf(900, pic.width)
+            val big = RemoteViews(c.packageName, R.layout.note).apply { setTextViewText(R.id.title, title); setTextViewText(R.id.text, text); setImageViewBitmap(R.id.pic, round(Kept.cut(pic, 2f), w, w / 2, 14f * w / 330)); setViewVisibility(R.id.pic, View.VISIBLE) }
+            b.setLargeIcon(round(Kept.cut(pic, 1f), 192, 192, 30f)).setCustomBigContentView(big).setStyle(NotificationCompat.DecoratedCustomViewStyle())
+        } else b.setStyle(NotificationCompat.BigTextStyle().bigText(text))
+        if (k == "story") b.addAction(0, "Keep", PendingIntent.getBroadcast(c, 8, Intent(c, KeepTap::class.java).putExtra("go", go), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
+        else if (rec) b.addAction(0, "Listen", Today.open(c, "listen", 22))
+        post(c, b, true); Log.i(TAG, "sent $k $go${if (pic != null) " with its picture" else ""}")
     }
+    private fun plain(c: Context, k: String, title: String, text: String, tap: PendingIntent) = NotificationCompat.Builder(c, k).setSmallIcon(R.drawable.ic_note).setColor(0xFFF4A340.toInt()).setContentTitle(title).setContentText(text)
+        .setContentIntent(tap).setAutoCancel(true).setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+    private fun post(c: Context, b: NotificationCompat.Builder, new: Boolean) { val m = NotificationManagerCompat.from(c); try { if (new) m.cancel(NOTE); m.notify(NOTE, b.build()) } catch (e: SecurityException) { Log.w(TAG, "not allowed") } }
+    private fun round(b: Bitmap, w: Int, h: Int, r: Float): Bitmap {
+        val o = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888); val a = RectF(0f, 0f, w.toFloat(), h.toFloat()); val c = Canvas(o)
+        c.clipPath(Path().apply { addRoundRect(a, r, r, Path.Direction.CW) }); c.drawBitmap(b, null, a, Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG)); return o
+    }
+
+    // ---- Keep, tapped on a notification. The book lives in the page, so it waits here until the page has put it there ----
+
+    fun keep(c: Context, go: String) {
+        if (!Regex("\\d{4}-\\d\\d-\\d\\d\\.[a-z0-9-]+").matches(go)) return
+        p(c).edit().putStringSet("kept", kept(c) + go).commit()
+        // the same notification, for a moment, saying what the tap did
+        post(c, plain(c, "story", "Kept", "It’s in your book.", Today.open(c, "book", 23)).setSilent(true).setOnlyAlertOnce(true).setTimeoutAfter(5000), false)
+        MainActivity.here?.get()?.tellKept()
+    }
+    fun kept(c: Context): Set<String> = p(c).getStringSet("kept", emptySet())!!.toSet()
+    fun keptOk(c: Context, l: Set<String>) { p(c).edit().putStringSet("kept", kept(c) - l).apply() }
 }
+
+class KeepTap : BroadcastReceiver() { override fun onReceive(c: Context, i: Intent) { Daily.keep(c.applicationContext, i.getStringExtra("go") ?: "") } }
 
 class DailyAlarm : BroadcastReceiver() { override fun onReceive(c: Context, i: Intent) { val r = goAsync(); Daily.wake(c.applicationContext) { r.finish() } } }
 
 class DailyAgain : BroadcastReceiver() {
     override fun onReceive(c: Context, i: Intent) {
         if (i.action !in setOf(Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_MY_PACKAGE_REPLACED, Intent.ACTION_TIME_CHANGED, Intent.ACTION_TIMEZONE_CHANGED)) return
-        val r = goAsync(); Daily.wake(c.applicationContext) { r.finish() }
+        val r = goAsync(); val a = c.applicationContext; if (i.action == Intent.ACTION_MY_PACKAGE_REPLACED) Soft.drop(a) // the new one is in
+        thread { try { Today.draw(a) } catch (_: Exception) {}; Daily.wake(a) { r.finish() } }
     }
 }
 
 class DailyWork(c: Context, w: WorkerParameters) : Worker(c, w) {
-    override fun doWork(): Result = if (Daily.look(applicationContext)) { Daily.plan(applicationContext); Result.success() } else Result.retry()
+    override fun doWork(): Result = if (Daily.turn(applicationContext)) { Daily.plan(applicationContext); Result.success() } else Result.retry()
 }

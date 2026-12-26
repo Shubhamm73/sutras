@@ -1,6 +1,7 @@
 package app.sutras.shell
 
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
@@ -17,18 +18,18 @@ import kotlin.concurrent.thread
 
 /**
  * Updates Sutras from inside Sutras. The new file comes only from Sutras' own site, and it is opened only if it is Sutras, signed with the same
- * key as this app, and newer. Android then shows its own "Update this app?" question.
+ * key as this app, and newer. The page weaves its cloth by the reports, and says when the last row is in (open). Then the file goes in by itself
+ * after the reader leaves (Soft), or Android shows its own "Update this app?" question.
  */
 object Updater {
     @Volatile private var busy = false
 
-    fun run(a: Activity, sha256: String, build: Int, tell: (JSONObject) -> Unit) {
+    fun run(a: Activity, sha256: String, build: Int, hold: Boolean, tell: (JSONObject) -> Unit) {
         if (busy) return
         busy = true
         thread {
             try {
-                val dir = File(a.cacheDir, "update").apply { mkdirs() }
-                val f = File(dir, "sutras.apk")
+                val f = file(a).apply { parentFile!!.mkdirs() }
                 if (!(f.exists() && sha256.isNotEmpty() && sha(f) == sha256)) {
                     val c = URL("$SITE/downloads/sutras-android.apk?b=$build").openConnection() as HttpURLConnection
                     c.connectTimeout = 15000; c.readTimeout = 20000; c.useCaches = false
@@ -50,16 +51,28 @@ object Updater {
                 }
                 if (sha256.isEmpty() || sha(f) != sha256) { f.delete(); tell(err("damaged")); return@thread }
                 if (!ours(a, f)) { f.delete(); tell(err("other")); return@thread }
-                a.runOnUiThread {
-                    if (!a.packageManager.canRequestPackageInstalls()) {
-                        // Some phones close an app when this switch is turned on, so what was waiting is written down.
-                        MainActivity.prefs(a).edit().putLong("waiting", System.currentTimeMillis()).commit()
-                        tell(JSONObject().put("allow", true))
-                        try { a.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + a.packageName))) } catch (_: Exception) {}
-                    } else { open(a, f); tell(JSONObject().put("opened", true)) }
-                }
+                if (hold) tell(JSONObject().put("got", true)) else open(a, tell) // a page from before the cloth doesn't ask
             } catch (_: Exception) { tell(err("download")) } finally { busy = false }
         }
+    }
+
+    /** The cloth is woven: the file that was checked goes in. */
+    fun open(a: Activity, tell: (JSONObject) -> Unit) {
+        thread {
+            val f = file(a); if (!f.exists() || !ours(a, f)) { tell(err("damaged")); return@thread }
+            val sha = sha(f)
+            a.runOnUiThread {
+                if (!a.packageManager.canRequestPackageInstalls()) {
+                    // Some phones close an app when this switch is turned on, so what was waiting is written down.
+                    MainActivity.prefs(a).edit().putLong("waiting", System.currentTimeMillis()).commit()
+                    tell(JSONObject().put("allow", true))
+                    try { a.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + a.packageName))) } catch (_: Exception) {}
+                } else put(a, f, sha, tell)
+            }
+        }
+    }
+    private fun put(a: Activity, f: File, sha: String, tell: (JSONObject) -> Unit) {
+        if (Soft.can(a)) { Soft.ready(a, sha); tell(JSONObject().put("soft", true)) } else { show(a, f); tell(JSONObject().put("opened", true)) }
     }
 
     /** Back from Android's "Allow from this source" switch: carry on with the file that is already here. */
@@ -67,14 +80,18 @@ object Updater {
         val p = MainActivity.prefs(a); val t = p.getLong("waiting", 0); if (t == 0L) return
         if (!a.packageManager.canRequestPackageInstalls()) { if (System.currentTimeMillis() - t > 30 * 60_000L) p.edit().remove("waiting").apply(); return }
         p.edit().remove("waiting").apply()
-        val f = File(File(a.cacheDir, "update"), "sutras.apk")
-        if (System.currentTimeMillis() - t < 30 * 60_000L && f.exists() && ours(a, f)) { open(a, f); tell(JSONObject().put("opened", true)) }
+        val f = file(a); if (System.currentTimeMillis() - t < 30 * 60_000L && f.exists() && ours(a, f)) put(a, f, sha(f), tell)
     }
 
-    /** The file of an update that is already in goes. */
-    fun tidy(a: Activity) { thread { val f = File(File(a.cacheDir, "update"), "sutras.apk"); if (f.exists() && !busy && !ours(a, f)) f.delete() } }
+    fun file(c: Context) = File(File(c.cacheDir, "update"), "sutras.apk")
+    fun good(c: Context, sha: String): Boolean { val f = file(c); return f.exists() && sha(f) == sha && ours(c, f) }
+    /** Android wanted to ask after all. */
+    fun ask(a: Activity) { val f = file(a); if (f.exists() && ours(a, f)) show(a, f) }
 
-    private fun open(a: Activity, f: File) {
+    /** The file of an update that is already in goes. */
+    fun tidy(a: Activity) { thread { val f = file(a); if (f.exists() && !busy && !ours(a, f)) f.delete() } }
+
+    private fun show(a: Activity, f: File) {
         val uri = FileProvider.getUriForFile(a, a.packageName + ".files", f)
         try {
             a.startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(uri, "application/vnd.android.package-archive")
@@ -93,7 +110,7 @@ object Updater {
         val all = if (s.hasMultipleSigners()) s.apkContentsSigners else s.signingCertificateHistory
         return (all ?: emptyArray()).map { c -> MessageDigest.getInstance("SHA-256").digest(c.toByteArray()).joinToString("") { b -> "%02x".format(b) } }.toSet()
     }
-    private fun ours(a: Activity, f: File): Boolean {
+    private fun ours(a: Context, f: File): Boolean {
         val pm = a.packageManager
         val next = pm.getPackageArchiveInfo(f.path, PackageManager.GET_SIGNING_CERTIFICATES) ?: return false
         val mine = pm.getPackageInfo(a.packageName, PackageManager.GET_SIGNING_CERTIFICATES)
