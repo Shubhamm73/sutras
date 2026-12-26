@@ -8,10 +8,23 @@
   "rupees_at_most": 0,
   "minutes": 23.0,
   "heard": 0.952,
-  "cut_out": 0,
+  "cut_out": {
+   "naluvedapathy-trees-tsunami": [
+    "Long boss."
+   ],
+   "nz-adelaide-fisher-law-student": [
+    "Long boss."
+   ],
+   "meta-muse-glimmer-64gb-demo": [
+    "लॉंग बॉस"
+   ],
+   "alexis-st-martin-silk-string": [
+    "लॉंग बॉस"
+   ]
+  },
   "left_out": {
    "khayyam-moving-finger": "about 21 words were not heard near “the moving finger writes”"
   },
-  "at": "2026-12-26T16:19:49+05:30"
+  "at": "2026-12-26T16:24:36+05:30"
  }
 }
