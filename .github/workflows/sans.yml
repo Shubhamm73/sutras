@@ -1,20 +1,22 @@
-name: Sanskrit test (work branch)
+name: Seed (work branch)
 on:
   push:
     branches: ['claude/project-thread-9kchqk']
-    paths: ['talk/sans.py']
+    paths: ['talk/seed/**']
 permissions:
-  contents: write
+  contents: read
+  actions: write
 jobs:
-  sans:
+  seed:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: "(command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)) >/dev/null; python3 -c 'import numpy' || python3 -m pip install -q --break-system-packages numpy; python3 -m pip install -q --break-system-packages faster-whisper"
       - env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_FREE }}
-        run: python3 talk/sans.py
-      - run: |
-          git config user.name "daily-reels-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f talk/out/sans.mp3 && git commit -q -m "Sanskrit, five ways [part: none]" || exit 0; true && git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"
+          GH_TOKEN: ${{ github.token }}
+        run: mkdir -p /tmp/raw && gh run download 51927060618 -n raw-talk -D /tmp/raw && cp talk/seed/* /tmp/raw/ && ls -la /tmp/raw
+      - uses: actions/upload-artifact@v4
+        with: {name: raw-2026-12-26, path: /tmp/raw/, retention-days: 2}
+      - run: gh workflow run briefing.yml --ref "$GITHUB_REF_NAME" -f date=2026-12-26 -f nokey=yes
+        env:
+          GH_TOKEN: ${{ github.token }}

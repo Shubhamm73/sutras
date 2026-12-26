@@ -332,7 +332,20 @@ def match(U, W):
     return a, ia, b, ib, difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes()
 
 
-EXTRA, GONE = 7, 26   # sounds in a row: that many heard and not written is something the voice added; that many written and not heard is a sentence it left out
+def regions(ops, bridge=3):
+    """the places where the two differ, joined when only a sound or three between them agree by chance: (from, to) in the script, (from, to) in what was heard"""
+    out = []
+    for n, (k, i, j, c, d) in enumerate(ops):
+        if k == 'equal':
+            continue
+        if out and i - out[-1][1] <= bridge:
+            out[-1] = [out[-1][0], j, out[-1][2], d]
+        else:
+            out.append([i, j, c, d])
+    return out
+
+
+EXTRA, GONE = 7, 26   # sounds in a row: that many heard (three between two stories) and not written is something the voice added; that many written and not heard is a sentence it left out
 
 
 def judge(pcm, U, W, sr=24000):
@@ -376,21 +389,38 @@ def judge(pcm, U, W, sr=24000):
         if k == 'equal':
             for x in range(i, j):
                 got[ia[x][0]] = got.get(ia[x][0], 0) + 1
+    for i, j, c, d in regions(ops):
+        here, x = ia[min(i, len(ia) - 1)], None
+        u = U[here[0]]
+        if here[1] == u['verse'] - 1:   # Sanskrit is written down by the listener as best it can
             continue
-        here = ia[min(i, len(ia) - 1)]
-        x = out[U[here[0]]['key']]
-        if j - i - (d - c) >= GONE and here[1] != U[here[0]]['verse'] - 1:
-            x['why'] = x['why'] or f'about {(j - i) // 3} words were not heard near “{" ".join(words(U[here[0]]["says"][here[1]])[:4])}”'
-        if (d - c) - (j - i) >= EXTRA and j - i <= .4 * (d - c) and here[1] != U[here[0]]['verse'] - 1:
-            s, e = W[ib[c]][0], W[ib[d - 1]][1]   # what the voice said by itself stands between two pauses: it goes, and one pause stays
-            p = min((p for p in sil if abs(p[1] - s) < .9), key=lambda p: abs(p[1] - s), default=None)
-            r = min((r for r in sil if abs(r[0] - e) < .9), key=lambda r: abs(r[0] - e), default=None)
-            who = [y for y in out.values() if 'a' in y and y['a'] - 1.5 <= s <= y['z'] + 1.5]
-            if p and r and r[0] > p[1]:
-                for y in who:
+        x = out[u['key']]
+        if j - i - (d - c) >= GONE:
+            x['why'] = x['why'] or f'about {(j - i) // 3} words were not heard near “{" ".join(words(u["says"][here[1]])[:4])}”'
+        if d - c <= j - i:
+            continue
+        # what was heard and not written: the run of words without which the rest fits the script best
+        between = any(ia[max(0, y - 1)][0] != ia[min(len(ia) - 1, y)][0] for y in range(max(1, i), min(len(ia), j + 1)))
+        ws = sorted(set(ib[c:d]))
+        ws = [y for y in range(ws[0], ws[-1] + 1)]
+        say = {y: ''.join(bones(z) for z in words(W[y][2])) for y in ws}
+        import difflib
+        fit = lambda run: difflib.SequenceMatcher(None, a[i:j], ''.join(say[y] for y in ws if y not in run), autojunk=False).ratio() if j > i or len(run) < len(ws) else 1
+        runs = [range(p, q + 1) for p in ws for q in ws if q >= p and sum(len(say[y]) for y in range(p, q + 1)) >= (3 if between else EXTRA)]
+        run = max(runs, key=lambda r: (round(fit(r), 2), -len(r)), default=None) if len(ws) < 60 else None
+        if not run or fit(run) < max(.6, fit(()) + .1):
+            if d - c - (j - i) >= 2 * EXTRA:
+                x['why'] = x['why'] or f'something else was heard: “{" ".join(W[y][2] for y in ws[:12])}”'
+            continue
+        t0, t1 = W[run[0]][0], W[run[-1]][1]   # what the voice said by itself stands between two pauses: it goes, and one pause stays
+        p = min((p for p in sil if abs(p[1] - t0) < .9), key=lambda p: abs(p[1] - t0), default=None)
+        r = min((r for r in sil if abs(r[0] - t1) < .9 and r[0] > t0), key=lambda r: abs(r[0] - t1), default=None)
+        if p and r and r[0] > p[1] and r[0] - p[1] < t1 - t0 + 1.2:
+            for y in out.values():
+                if 'a' in y and y['a'] - 1.5 <= t0 <= y['z'] + 1.5:
                     y['cut'].append((round(float((p[0] + p[1]) / 2), 3), round(float((r[0] + r[1]) / 2), 3)))
-            elif d - c >= 2 * EXTRA:
-                x['why'] = x['why'] or f'the voice added “{" ".join(w[2] for w in W[ib[c]:ib[d - 1] + 1])}” and it can’t be cut out'
+        elif sum(len(say[y]) for y in run) >= 2 * EXTRA:
+            x['why'] = x['why'] or f'the voice added “{" ".join(W[y][2] for y in run)}” and it can’t be cut out'
     for u, x in enumerate(U):
         o = out[x['key']]
         o['same'] = round(got.get(u, 0) / max(1, tot.get(u, 1)), 3)
@@ -399,9 +429,9 @@ def judge(pcm, U, W, sr=24000):
         if 'a' in o:   # an added bit at the very edge moves the edge, one in the middle is cut out
             for p, r in list(o['cut']):
                 if r > o['z'] - .05 and p < o['z']:
-                    o['z'] = max(s[0] for s in sil if s[0] <= p + .01); o['cut'].remove((p, r))
+                    o['z'] = float(max(s[0] for s in sil if s[0] <= p + .01)); o['cut'].remove((p, r))
                 elif p < o['a'] + .05 and r > o['a']:
-                    o['a'] = min(s[1] for s in sil if s[1] >= r - .01); o['cut'].remove((p, r))
+                    o['a'] = float(min(s[1] for s in sil if s[1] >= r - .01)); o['cut'].remove((p, r))
                 elif r <= o['a'] or p >= o['z']:
                     o['cut'].remove((p, r))
     return out

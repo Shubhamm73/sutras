@@ -1058,6 +1058,20 @@ def live_faults(d, fetch=None):
     return by, f'{len(urls)} pages: {ok} opened, {sum(1 for s, _ in res.values() if s == "unknown")} could not be read from here; {seen} of {checked} proofs found word for word'
 
 
+def tell_live(p, fetch=None):
+    """the proofs of the telling, looked for on their pages"""
+    t, out = p.get('tell') or {}, []
+    pages = [u for _, u in (p.get('s') or []) + (t.get('s') or [])]
+    for n, q in t.get('proof') or []:
+        st, h = (fetch or C.fetch_page)(pages[n - 1])
+        if st == 'gone':
+            out.append(f'tell: the page {pages[n - 1]} does not open')
+        elif st == 'ok' and not h.lstrip().startswith('%PDF') and _has_story(h) and _flat(q) not in _flat(h) and _flat(q) not in _raw(h):
+            near = _nearest(q, h)
+            out.append(f'tell.proof is not on the page word for word: “{q[:110]}”' + (f'. The page says: “{near[:200]}”' if near else ''))
+    return out
+
+
 # ---------- for check_day.py ----------
 def check(D, published=False):
     """published: a day already in data/, as the import left it (posts may have been left out, and later rules may differ)"""
@@ -1087,6 +1101,9 @@ def check(D, published=False):
 def check_live(D):
     by, note = live_faults(D.d)
     print('Sources: ' + note)
+    for p in posts_of(D.d):
+        for x in tell_live(p) if p.get('tell') and not tell_faults(p) else []:
+            D.bad(str(p.get('key')), x)
     for k, f in by.items():
         for x in f:
             D.bad(k, x)

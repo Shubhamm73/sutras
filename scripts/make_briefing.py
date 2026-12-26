@@ -1,42 +1,17 @@
 #!/usr/bin/env python3
-"""Make the day's spoken briefing for listen mode.
+"""What the recording needs that isn't the telling itself: may this day be recorded, the list of what was paid for, one long sound cut
+at its pauses, and the MP3. scripts/make_talk.py makes every morning's briefing; scripts/make_cues.py the bell and its few words.
 
-Usage:
-  python3 scripts/make_briefing.py 2026-12-15            # data/day-2026-12-15.json -> data/audio/brief-2026-12-15.{mp3,json}
-  python3 scripts/make_briefing.py 2026-12-15 --script   # print the script and its estimated length, make no audio
+  python3 scripts/make_briefing.py DATE --may [--again DATE]     # may this day be recorded? No key, no cost
 
-The script comes from the day's "listen" field (DATA-SPEC section 12), written by the morning routine. From 23 Dec
-(Shubham) it talks in Hinglish, 60% English and 40% Hindi, and reads poems, shayari and the shloka 90% in Hindi.
-A day without it gets a plainer script built from its cards. The shloka itself is always read from the verse card,
-slowly, so its words are never retyped.
-
-Format 3 (from 25 Dec, docs/FORMAT.md): the script is every post's `say`, in two halves with a beat between them. All 20 are
-recorded once; the app plays each reader their own 12. Each part carries t0, tt (where the turn starts) and t1.
-
-Voice: Gemini text-to-speech (Google's Gemini API), Shubham's choice on 15 Dec. The key comes only from the
-environment variable GEMINI_API_KEY (a GitHub repository secret); it is sent in a request header, never printed,
-never written to a file. Without the key the script says so and exits 0, so the day still publishes.
-One person from start to end, every day (Shubham, 23 Dec: he heard the voice and accent change inside one briefing). Until
-22 Dec every part was a call of its own, with a different style line per chapter, some of them naming an accent. Google's guide
-says that long or changing style text and accents in it are what make a voice drift, so now the whole briefing is read in ONE
-call, with one short style (STYLE) that never changes and never names an accent, and the parts are found again afterwards by
-the long pauses between them (split_parts). If its pauses can't be placed, nothing is read again: the raw reading is kept and
-can be cut again for nothing (recut in the workflow). check_voice measures the pitch of every part and writes the
-spread into the chapter file (check). Never give a chapter its own style or voice again.
-Cost (Google's price page, 15 Dec 2026): 25 audio tokens a second; gemini-3.8-flash-tts output is $9 per million
-audio tokens until 31 Dec 2026 and $18 from 1 Jan 2027. A 6-minute briefing is about 9,000 tokens, so about
-8 US cents a day now and 16 cents a day from January. MAX_CHARS caps what one day can ever send.
-Output: a small mono MP3 and a JSON list of chapters with start and end times, which the app uses to light up the
-card being read. The briefing is kept to 6 minutes: it drops the last news items before speaking if the script
-looks too long, and plays a little faster (up to 1.1x) if the voice still runs over.
-
-A day is paid for once (Shubham, 25 Dec: "I don't want to spend once by Gemini and then one to you to fix it"):
-  python3 scripts/make_briefing.py DATE --may            # may this day be recorded? No key, no cost: the list data/audio/paid.json,
-                                                         # the checker on the published posts, its bar (made.bar), the script
-  python3 scripts/make_briefing.py DATE --claim          # the same, and writes the run into the list. Without it nothing is read
-  ... --again DATE                                       # a second reading of a day, only on the owner's own word; three in all at most
-  python3 scripts/make_briefing.py --samples             # three short voice samples into data/audio/samples/
-Only the last KEEP days of MP3 stay in data/audio (the chapter files stay); a day's own card file is never touched.
+Voice: Gemini text-to-speech, Kore, Shubham's choice of 15 Dec. One person every day (he heard it change inside one briefing on 22 Dec). A key
+comes only from the environment variable GEMINI_API_KEY; it is sent in a request header, never printed, never written to a file.
+The free key (the repository secret GEMINI_API_KEY_FREE) reads every day. The paid one (GEMINI_API_KEY) reads only what the free one could not, at
+Google's half-price tier, for at most ₹28 a day (Shubham, 26 Dec). Whatever is paid for is written into data/audio/paid.json on main before the
+key is in reach, and no story is ever paid for twice (25 Dec: "I don't want to spend once by Gemini and then one to you to fix it").
+Google's price, 26 Dec 2026: 25 audio tokens a second; gemini-3.8-flash-tts is $9 per million until 31 Dec 2026 and $18 from 1 Jan 2027, half that
+at the Flex tier. Only the last KEEP days of MP3 stay in data/audio (the lists of parts stay).
+Until 26 December 2026 the whole briefing was one paid reading of each post's `say`; script() still says what those recordings hold.
 """
 import base64, glob, http.client, io, json, os, re, socket, subprocess, sys, tempfile, time, urllib.error, urllib.request, wave
 from datetime import date
@@ -46,16 +21,11 @@ DATA = os.path.join(ROOT, 'data')
 OUT = os.path.join(DATA, 'audio')
 VOICE = os.environ.get('SUTRAS_VOICE', 'Kore')   # Shubham's pick on 15 Dec (firm), from the three samples
 MODEL = os.environ.get('SUTRAS_TTS_MODEL', 'gemini-3.8-flash-tts')
-SAMPLE_VOICES = ['Sulafat', 'Charon', 'Kore']   # warm, informative, firm (Google's own words for them)
-MAX_CHARS = 8000   # hard cap on text sent in one run (a briefing is about 5,000), so a run is one reading and never two
+MAX_CHARS = 8000   # the most text one run of Voice may send (the bell's words, scripts/make_cues.py)
 ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent'
-MAX_SEC = 360
 RAW = os.environ.get('SUTRAS_RAW', '')   # a folder that keeps each paid reading, and uses it again instead of paying twice
 FREE = os.environ.get('SUTRAS_FREE') == 'yes'   # cut a kept reading again: the key is never used
 KEEP = 7
-ORDER = ['open', 'news', 'markets', 'world', 'lessons', 'poems', 'verse', 'close']
-GAP_PART, GAP_CH = 0.55, 1.1
-WPS = 2.3  # words a second, the measured pace of the voice (15 and 16 Dec)
 
 HI_DAY = ['सोमवार', 'मंगलवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार', 'रविवार']
 HI_MON = ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर']
@@ -128,22 +98,7 @@ def verse_lines(d, key):
     return []
 
 
-def words(t):
-    return len(re.findall(r'[\wऀ-ॿ]+', t))
-
-
-def estimate(P, d, speed=1.0):  # seconds
-    s = 0.0
-    for p in P:
-        n = words(p['say']) + (words(' '.join(verse_lines(d, p.get('to')))) * 1.4 if p['ch'] == 'verse' else 0)
-        s += n / WPS / speed + GAP_PART
-    return s
-
-
 STYLE = 'warm, calm and clear, like a friend telling you the morning news; natural and unhurried'   # one, for every word, every day
-GAP_TURN = 0.85   # format 3: the breath before the turn (gaps between posts are GAP_CH)
-MAX_SEC3 = 480    # format 3 holds all 20 posts; a reader hears 15, about 5 minutes
-BLOCKS = (('open', 'news'), ('markets', 'world', 'lessons'), ('poems', 'verse', 'close'))   # only if the one call fails
 PAUSE = ' <long pause> '
 
 
@@ -230,17 +185,6 @@ class Voice:
                     wait = min(wait * 2, 60)
                     continue
                 raise RuntimeError(f'could not reach Gemini: {e}') from None
-
-
-def silence(sr, sec):
-    return b'\x00\x00' * int(sr * sec)
-
-
-def spoken(d, p):
-    """what the voice reads for one part: the shloka from its card first, then say; the marks around a poem's lines are not read"""
-    say = re.sub('[“”]', '', plain(p['say']))
-    lines = verse_lines(d, p.get('to')) if p['ch'] == 'verse' else []
-    return ' <short pause> '.join([*lines, say])
 
 
 # ---------- finding each part again in one long reading ----------
@@ -374,17 +318,6 @@ def split_parts(pcm, sr, texts, chs=None):
     return None if len(out) != len(texts) or max(off) > .5 or sum(o > .3 for o in off) > max(1, len(off) // 9) else out
 
 
-def read_block(V, texts, chs):
-    """one reading of several parts, cut into them: [(pcm)] per part, or None"""
-    pcm = V.say(PAUSE.join(texts), STYLE)
-    cut = split_parts(pcm, V.sr, texts, chs)
-    if cut is None:
-        return None
-    pad = .06  # keep the soft edges of the first and last sound
-    n = len(pcm) // 2 / V.sr
-    return [pcm[2 * int(max(0, s0 - pad) * V.sr):2 * int(min(n, e + pad) * V.sr)] for s0, e in cut]
-
-
 def pitch(pcm, sr):
     """the middle pitch of a stretch of speech in Hz (autocorrelation), or 0"""
     import numpy as np
@@ -407,124 +340,6 @@ def pitch(pcm, sr):
     return float(np.median(sr / (first[ok] + lo))) if ok.sum() > 10 else 0.0
 
 
-def check_voice(parts, sr):
-    """how alike the parts sound: the middle pitch, and how far the parts stray from it in semitones (standard deviation, worst)"""
-    import math
-    hz = [h for h in (pitch(p, sr) for p in parts) if h]
-    if not hz:
-        return {}
-    mid = sorted(hz)[len(hz) // 2]
-    st = [12 * math.log2(h / mid) for h in hz]
-    return {'hz': round(mid), 'sd': round((sum(x * x for x in st) / len(st)) ** .5, 2), 'worst': round(max(map(abs, st)), 1)}
-
-
-def halves(pcm, sr, a, b):
-    """(end of the ordinary side, start of the turn) in seconds inside one post's reading: the pause that fits the words best"""
-    sil, x, z = pauses(pcm, sr, .18)
-    if not sil:
-        return None
-    want = likely_sec(a) / (likely_sec(a) + likely_sec(b))
-    def score(p):
-        before = (p[0] - x) / max(.1, z - x)
-        return abs(before - want) - .35 * min(p[1] - p[0], 1.2)
-    p = min(sil, key=score)
-    return p
-
-
-def render3(d, P, voice=VOICE):
-    """A format 3 day: one reading of everything, cut into hello, the posts (each with its turn) and bye. The cut is tried on
-    the same reading twice, by half posts and by whole posts, before anything is paid for again."""
-    V = Voice(voice)
-    texts = [p['say'] for p in P]
-    chs = [('verse' if p.get('sans') else 'poems') if p.get('verse') and p.get('half') else 'talk' for p in P]
-    pcm = V.say(PAUSE.join(texts), STYLE)
-    calls, how, pad = 1, 'halves', .06
-    n = len(pcm) // 2 / V.sr
-    grab = lambda x, y, src=None: (src or pcm)[2 * int(max(0, x - pad) * V.sr):2 * int(min(len(src or pcm) // 2 / V.sr, y + pad) * V.sr)]
-    cut = split_parts(pcm, V.sr, texts, chs)
-    if cut:
-        parts = [grab(x, y) for x, y in cut]
-    else:
-        units = [[i] for i, p in enumerate(P) if p['ch'] != 'post']
-        for i, p in enumerate(P):
-            if p['ch'] == 'post' and p['half'] == 0:
-                units.append([i, i + 1] if i + 1 < len(P) and P[i + 1].get('to') == p['to'] else [i])
-        units.sort()
-        T = [PAUSE.join(texts[i] for i in u) for u in units]
-        K = [('verse' if P[u[0]].get('sans') else 'poems') if any(P[i].get('verse') for i in u) else 'talk' for u in units]
-        whole = split_parts(pcm, V.sr, [t.replace(PAUSE, ' ') for t in T], K)
-        how = 'whole posts'
-        if whole:
-            whole = [grab(x, y) for x, y in whole]
-        else:
-            raise RuntimeError('the reading could not be cut into its posts, and it is not paid for twice. The raw reading is kept with this '
-                               'run: better the cutting, then run the workflow by hand with recut = this run\'s number')
-        parts = [b''] * len(P)
-        for u, w in zip(units, whole):
-            if len(u) == 1:
-                parts[u[0]] = w
-                continue
-            h = halves(w, V.sr, texts[u[0]], texts[u[1]])
-            e = len(w) // 2 / V.sr
-            a, b = (h if h else (e * likely_sec(texts[u[0]]) / (likely_sec(texts[u[0]]) + likely_sec(texts[u[1]])),) * 2)
-            parts[u[0]], parts[u[1]] = grab(0, a, w), grab(b, e, w)
-    out, meta, t = [], [], 0.0
-    for p, a in zip(P, parts):
-        gap = .3 if not meta else GAP_TURN if p.get('half') else GAP_CH
-        out += [silence(V.sr, gap), a]
-        t0 = t + gap
-        t = t0 + len(a) // 2 / V.sr
-        if p.get('half') and meta and meta[-1].get('to') == p['to']:
-            meta[-1].update(tt=round(t0, 2), t1=round(t, 2), say=meta[-1]['say'] + ' ' + p['say'])
-        else:
-            meta.append({**{k: p[k] for k in ('ch', 'to') if p.get(k)}, 't0': round(t0, 2), 't1': round(t, 2), 'say': p['say']})
-    out.append(silence(V.sr, 0.6))
-    info = {'calls': calls, 'cut': how, **check_voice(parts, V.sr)}
-    return b''.join(out), V.sr, meta, round(t + 0.6, 2), V.sent, info
-
-
-def render(d, P, voice=VOICE):
-    if d.get('fmt') == 3:
-        return render3(d, P, voice)
-    V = Voice(voice)
-    texts = [spoken(d, p) for p in P]
-    parts, calls = read_block(V, texts, [p['ch'] for p in P]), 1
-    if parts is None:
-        print('The one long reading could not be cut into its parts; reading it in three long calls with the same voice.', file=sys.stderr)
-        parts = []
-        for block in BLOCKS:
-            T = [t for t, p in zip(texts, P) if p['ch'] in block]
-            if not T:
-                continue
-            got = read_block(V, T, [p['ch'] for p in P if p['ch'] in block])
-            calls += 1
-            if got is None:  # still no clear cut: this block part by part, the same voice and style
-                got = [V.say(t, STYLE) for t in T]
-                calls += len(T)
-            parts += got
-    pcm, meta, t, prev = [], [], 0.0, None
-    for p, a in zip(P, parts):
-        gap = (GAP_CH if prev != p['ch'] else GAP_PART) if prev else 0.3
-        pcm += [silence(V.sr, gap), a]
-        t0 = t + gap
-        t = t0 + len(a) // 2 / V.sr
-        meta.append({**{k: p[k] for k in ('ch', 'to') if p.get(k)}, 't0': round(t0, 2), 't1': round(t, 2), 'say': p['say']})
-        prev = p['ch']
-    pcm.append(silence(V.sr, 0.6))
-    info = {'calls': calls, **check_voice(parts, V.sr)}
-    return b''.join(pcm), V.sr, meta, round(t + 0.6, 2), V.sent, info
-
-
-def fit(d, P):
-    """Drop the last news items until the planned length fits in MAX_SEC (before any audio is paid for)."""
-    while d.get('fmt') != 3 and estimate(P, d) > MAX_SEC * 1.1:  # to_mp3 plays up to 1.1x
-        news = [i for i, p in enumerate(P) if p['ch'] == 'news']
-        if len(news) <= 3:
-            break
-        P.pop(news[-1])
-    return P
-
-
 def to_mp3(pcm, sr, out, title, tempo=1.0):
     with tempfile.TemporaryDirectory() as tmp:
         wav = os.path.join(tmp, 'b.wav')
@@ -535,22 +350,6 @@ def to_mp3(pcm, sr, out, title, tempo=1.0):
                         '-b:a', '40k', '-metadata', f'title={title}', '-metadata', 'artist=Sutras', out], check=True)
 
 
-def samples():
-    """About 40 seconds in each of three voices, from 15 Dec's script, for Shubham to pick one."""
-    d = json.load(open(os.path.join(DATA, 'day-2026-12-15.json'), encoding='utf-8'))
-    P = [p for p in d['listen']['parts'] if p['ch'] in ('open', 'verse') or p.get('to') in ('gansu-quake', 'kabir-dhai-akhar')]
-    od = os.path.join(OUT, 'samples')
-    os.makedirs(od, exist_ok=True)
-    for v in SAMPLE_VOICES:
-        f = os.path.join(od, f'voice-{v}.mp3')
-        if os.path.exists(f):
-            continue
-        pcm, sr, meta, dur, n, _ = render(d, [dict(p) for p in P], v)
-        to_mp3(pcm, sr, f, f'Sutras voice sample: {v}')
-        print(f'Sample {v}: {dur:.0f} s, {n} characters sent')
-    return 0
-
-
 def prune():
     mp3 = sorted(glob.glob(os.path.join(OUT, 'brief-*.mp3')))
     for f in mp3[:-KEEP]:
@@ -558,130 +357,54 @@ def prune():
 
 
 # ---------- a day is paid for once ----------
-LEDGER = os.environ.get('SUTRAS_LEDGER') or os.path.join(OUT, 'paid.json')   # {date: [one line for every paid run]}; written on main before the key is used
-MAX_RUNS = 3   # the first and two more in all, each of those with --again DATE
+LEDGER = os.environ.get('SUTRAS_LEDGER') or os.path.join(OUT, 'paid.json')   # {date: [one line for every time the paid key was let in: when, which run, which stories, ₹ at most]}
 
 
 def ledger():
     return json.load(open(LEDGER, encoding='utf-8')) if os.path.exists(LEDGER) else {}
 
 
-def paid_runs(ds):
-    """how many times a day was paid for: the list, or one when only the recording itself is there"""
-    return max(len(ledger().get(ds) or []), int(os.path.exists(os.path.join(OUT, f'brief-{ds}.json'))))
-
-
-def script_faults(d):
-    """does the script say what the published posts say? [] when it does. Read from the day file as it stands, before any money"""
-    import day3
-    out, P = [], day3.posts_of(d)
-    for p in P:
-        out += [f'{p.get("key")}: {x}' for x in day3.say_faults(p) + day3.voice_names(p)]
-    said = [p.get('to') for p in script(d) if p['ch'] == 'post' and p.get('half')]
-    if said != [p.get('key') for p in P]:
-        out.append('the script does not hold every post once, in order')
-    return out
+def recorded(ds):
+    return os.path.exists(os.path.join(OUT, f'brief-{ds}.json'))
 
 
 def held(ds, again=''):
-    """why this day may not be recorded now; [] when it may. Nothing here needs the key or costs anything"""
+    """why this day may not be recorded now; [] when it may. Nothing here needs a key or costs anything"""
     import day3
+    import make_talk
     f = os.path.join(DATA, f'day-{ds}.json')
     if not os.path.exists(f):
         return [f'no day file for {ds}']
-    d, out, n = json.load(open(f, encoding='utf-8')), [], paid_runs(ds)
-    if n >= MAX_RUNS:
-        return [f'{ds} was paid for {n} times; there is no further one']
-    if n and again != ds:
-        return [f'{ds} was recorded already, and a day is paid for once. Another is made only on the owner\'s own word, by hand with again = {ds}']
-    if n and any(x.get('run') == os.environ.get('GITHUB_RUN_ID', '') for x in ledger().get(ds) or []):
-        return ['this very run was paid for already; starting it again pays for nothing']
-    m = d.get('made') or {}
-    if d.get('fmt') != 3 or not m.get('text'):
-        return ['this day was published before a recording needed its checks (rules 3.4)']
+    d, out = json.load(open(f, encoding='utf-8')), []
+    if recorded(ds) and again != ds:
+        return [f'{ds} was recorded already. Another is made only on the owner\'s own word, by hand with again = {ds}']
+    if os.environ.get('GITHUB_EVENT_NAME') == 'workflow_run' and ds != str(day3.datetime.now(day3.IST).date()):
+        return [f'{ds} is not today: an older day is recorded only by hand, so it never takes from this morning\'s free allowance']
+    m, t = d.get('made') or {}, make_talk.talk(ds)
+    if d.get('fmt') != 3 or not m.get('text') or not t:
+        return ['this day has no telling of its stories (rules 4.0)']
     if m.get('bar') != 'passed':
         out += [f'the day did not pass whole: {x}' for x in m.get('bar') or ['not recorded in made']]
     if m['text'] != day3.script_hash(d):
         out.append('the posts are not the ones that passed the checker: bring the day in through scripts/import_day.py')
-    by, day = day3.faults(d, live=True, published=True)
+    by, _ = day3.faults(d, live=True, published=True)
     out += [f'{k}: {x}' for k, v in by.items() for x in v]
-    return out + script_faults(d)
-
-
-def claim(ds, again=''):
-    """write the paid run down first. The workflow puts this on main before it goes on, so whatever happens next, it counts"""
-    why = held(ds, again)
-    if why:
-        return why
-    L = ledger()
-    import day3
-    d = json.load(open(os.path.join(DATA, f'day-{ds}.json'), encoding='utf-8'))
-    L.setdefault(ds, []).append({'at': day3.datetime.now(day3.IST).isoformat(timespec='seconds'), 'run': os.environ.get('GITHUB_RUN_ID', 'by hand'),
-                                 'text': day3.script_hash(d)})
-    with open(LEDGER, 'w', encoding='utf-8') as f:
-        f.write(json.dumps(dict(sorted(L.items())), indent=1) + '\n')
-    return []
-
-
-def claimed(ds, d):
-    """is the newest line of the list this very run, for these very words?"""
-    import day3
-    x = (ledger().get(ds) or [{}])[-1]
-    return x.get('run') == os.environ.get('GITHUB_RUN_ID', 'by hand') and x.get('text') == day3.script_hash(d)
+    mark = {p['key']: day3.face_mark(p) for p in day3.posts_of(d)}
+    n = sum(mark.get(p['key']) == p.get('of') for p in t['posts'])
+    if n < day3.TELL_MIN:
+        out.append(f'only {n} stories can be told aloud; {day3.TELL_MIN} at least')
+    return out
 
 
 def main(argv):
-    if '--samples' in argv:
-        try:
-            return samples()
-        except NoKey:
-            print('No GEMINI_API_KEY: no samples made.')
-            return 0
-    ds = argv[0]
-    d = json.load(open(os.path.join(DATA, f'day-{ds}.json'), encoding='utf-8'))
-    P = fit(d, script(d))
-    again = (argv[argv.index('--again') + 1:] or [''])[0] if '--again' in argv else ''
-    if '--may' in argv or '--claim' in argv:
-        why = (claim if '--claim' in argv else held)(ds, again)
-        for x in why:
-            print(f'::warning title=No recording for {ds}::{x}')
-        if '--may' in argv and os.environ.get('GITHUB_OUTPUT'):
-            with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
-                f.write(f'go={"no" if why else "yes"}\n')
-        print(f'{ds}: ' + ('not recorded' if why else 'may be recorded' if '--may' in argv else 'written down as paid'))
-        return 1 if why and '--claim' in argv else 0
-    if '--script' in argv:
-        for p in P:
-            print(f"[{p['ch']}{' ' + p['to'] if p.get('to') else ''}] {p['say']}")
-        print(f'estimated {estimate(P, d):.0f} s')
-        return 0
-    if not FREE and not claimed(ds, d):
-        print('Nothing was written down for this run, so nothing is paid for: --claim comes first (.github/workflows/briefing.yml).')
-        return 1
-    try:
-        pcm, sr, meta, dur, sent, same = render(d, P)
-    except NoKey:
-        print('No GEMINI_API_KEY set: skipping the spoken briefing. The day is published without one.')
-        return 0
-    tempo = 1.0
-    top = MAX_SEC3 if d.get('fmt') == 3 else MAX_SEC
-    if dur > top:  # the voice ran long: play a little faster, never more than 1.1x
-        tempo = round(min(1.1, dur / top), 3)
-        for m in meta:
-            for k in ('t0', 'tt', 't1'):
-                if k in m:
-                    m[k] = round(m[k] / tempo, 2)
-        dur = round(dur / tempo, 2)
-    os.makedirs(OUT, exist_ok=True)
-    mp3 = os.path.join(OUT, f'brief-{ds}.mp3')
-    to_mp3(pcm, sr, mp3, f'Sutras briefing, {ds}', tempo)
-    info = {'date': ds, 'dur': dur, 'voice': VOICE, 'model': MODEL, 'speed': tempo, 'src': 'posts' if d.get('fmt') == 3 else 'listen' if d.get('listen') else 'auto',
-            'size': os.path.getsize(mp3), 'check': same, 'parts': meta}
-    with open(os.path.join(OUT, f'brief-{ds}.json'), 'w', encoding='utf-8') as f:
-        f.write(json.dumps(info, ensure_ascii=False, separators=(',', ':')))
-    prune()
-    print(f'Briefing for {ds}: {dur:.0f} s, {len(meta)} parts, {info["size"] // 1024} KB, {sent} characters sent, voice {VOICE}, '
-          f'one style; same voice check {same}')
+    ds, again = argv[0], (argv[argv.index('--again') + 1:] or [''])[0] if '--again' in argv else ''
+    why = held(ds, again)
+    for x in why:
+        print(f'::warning title=No recording for {ds}::{x}')
+    if os.environ.get('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+            f.write(f'go={"no" if why else "yes"}\n')
+    print(f'{ds}: ' + ('not recorded' if why else 'may be recorded'))
     return 0
 
 

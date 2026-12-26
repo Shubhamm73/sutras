@@ -1,13 +1,16 @@
-# Records the day's spoken briefing after the day is published: data/audio/brief-DATE.mp3 and its list of parts.
-# It costs the owner money (Gemini text-to-speech, the repository secret GEMINI_API_KEY, never printed), so a day is paid for once:
+# Records the day's spoken briefing after the day is published: data/audio/brief-DATE.mp3 and its list of parts. scripts/make_talk.py says how.
 #   1. By itself it starts only when "Import today's feed" has put a day live. No push starts it.
-#   2. "May this day be recorded?" uses no key: the day is not in data/audio/paid.json, the published posts pass the checker and are
-#      the very ones that passed at import, the writer's second read was whole (made.bar), and the script says what the posts say.
-#   3. The run is written into paid.json on main before the key is used. If that can't be pushed, nothing is recorded.
-#   4. One reading, one call. If it can't be cut into its posts it is kept with this run (artifact "raw-reading") and not paid for
-#      again: start this by hand with recut = that run's number, which never uses the key.
-# A second reading of a day: by hand with `again` = the same date, only on the owner's own word, three in all at most.
-# Started by hand on a claude/ branch it reads that branch's day and commits the sound there; the list on main still counts it.
+#   2. "May this day be recorded?" uses no key: the day has no recording yet, the published posts are the very ones that passed the checker.
+#   3. The FREE key (secret GEMINI_API_KEY_FREE, a Google project with no billing) reads the stories. A busy answer is waited out.
+#   4. Only when the free key says its day is used up, or is refused outright, or stays busy for 40 minutes: what is still missing is written into
+#      data/audio/paid.json on main, and then the paid key (secret GEMINI_API_KEY) is asked for exactly that, at Google's half-price tier, for at
+#      most 28 rupees a day (the owner, 26 December 2026). Never at full price, and no story twice.
+#   5. Every reading is heard by open speech-to-text on this machine (no key, no cost). What the voice added is cut out; a story it didn't read whole is
+#      asked for once more, with the free key, or left out.
+#   6. Whatever was read is kept with the run (artifact raw-DATE), and every later run of that day goes on from there: nothing is read twice.
+# data/audio/recorded.json says for every morning which key read it. The same line is on the run's own page.
+# A second reading of a day: by hand with `again` = the same date, only on the owner's own word.
+# Started by hand on a claude/ branch it reads that branch's day and commits the sound there; the list on main still counts what was paid.
 # No recording for any reason: the day is live all the same, and the app shows no briefing for it.
 name: Make the spoken briefing
 
@@ -21,15 +24,15 @@ on:
         description: 'Day to record (YYYY-MM-DD). Empty means the newest published day.'
         required: false
       again:
-        description: 'PAID. The same date once more, to record a day that has a recording. Only on the owner''s word.'
+        description: 'The same date once more, to read a day that has a recording again from the start. Only on the owner''s word.'
         required: false
         default: ''
-      recut:
-        description: 'The number of a run whose raw reading is kept: cut it again, for nothing.'
+      nokey:
+        description: 'yes: no key is used at all. What earlier runs of the day kept is heard and joined again.'
         required: false
         default: ''
       cues:
-        description: 'PAID. yes: make the missing clips of the bell and words between posts (scripts/make_cues.py), and no briefing'
+        description: 'yes: make the missing clips of the bell and words between posts (scripts/make_cues.py), and no briefing'
         required: false
         default: ''
 
@@ -45,11 +48,11 @@ jobs:
   brief:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 170
     env:
       BR: ${{ github.event_name == 'workflow_dispatch' && github.ref_name || 'main' }}
       AGAIN: ${{ github.event.inputs.again }}
-      RECUT: ${{ github.event.inputs.recut }}
+      NOKEY: ${{ github.event.inputs.nokey }}
       SUTRAS_RAW: /tmp/raw
       SUTRAS_LEDGER: /tmp/main/data/audio/paid.json
       GH_TOKEN: ${{ github.token }}
@@ -76,77 +79,144 @@ jobs:
         if: github.event.inputs.cues != 'yes'
         env:
           D: ${{ steps.day.outputs.date }}
-          HAS_KEY: ${{ secrets.GEMINI_API_KEY != '' && 'yes' || 'no' }}
-        run: |
-          if [ -n "$RECUT" ]; then echo "Cutting run $RECUT again, for nothing."; echo "go=recut" >> "$GITHUB_OUTPUT"
-          elif [ "$HAS_KEY" = no ]; then echo "::notice::No GEMINI_API_KEY secret, so no spoken briefing."; echo "go=no" >> "$GITHUB_OUTPUT"
-          else python3 scripts/make_briefing.py "$D" --may --again "$AGAIN"; fi
+        run: python3 scripts/make_briefing.py "$D" --may --again "$([ "$NOKEY" = yes ] && echo "$D" || echo "$AGAIN")"
 
       - name: Set up the encoder
-        if: steps.may.outputs.go == 'yes' || steps.may.outputs.go == 'recut' || github.event.inputs.cues == 'yes'
+        if: steps.may.outputs.go == 'yes' || github.event.inputs.cues == 'yes'
         run: |
           command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
           ffmpeg -hide_banner -version | head -1
           python3 -c "import numpy" 2>/dev/null || python3 -m pip install -q --break-system-packages numpy   # finds the parts in one long reading
-
-      - name: Write the paid run down, on main, first
-        if: steps.may.outputs.go == 'yes'
-        env:
-          D: ${{ steps.day.outputs.date }}
-        run: |
-          for i in 1 2 3; do
-            git -C /tmp/main fetch -q origin main && git -C /tmp/main reset -q --hard FETCH_HEAD
-            python3 scripts/make_briefing.py "$D" --claim --again "$AGAIN" || exit 1
-            git -C /tmp/main add data/audio/paid.json && git -C /tmp/main commit -q -m "Recording of $D: one paid run written down"
-            git -C /tmp/main push -q origin HEAD:main && exit 0
-            sleep 5
-          done
-          echo "::error::The paid run could not be written down, so nothing was recorded."; exit 1
+          mkdir -p /tmp/raw
 
       - name: The bell and the words between posts
         if: github.event.inputs.cues == 'yes'
         continue-on-error: true
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_FREE }}
           SUTRAS_RAW: /tmp/raw/cues
         run: python3 scripts/make_cues.py
 
-      - name: Read the day aloud
-        id: read
+      - name: What earlier runs of this day have read
         if: steps.may.outputs.go == 'yes'
+        env:
+          D: ${{ steps.day.outputs.date }}
+        run: |
+          [ -n "$AGAIN" ] && { echo "A second reading, on the owner's word: it starts from nothing."; exit 0; }
+          for id in $(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=raw-$D&per_page=20" --jq '.artifacts[]|select(.expired|not)|.id'); do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > /tmp/a.zip && unzip -qn /tmp/a.zip -d /tmp/raw || echo "::warning::a kept reading could not be fetched"
+          done; ls -la /tmp/raw
+
+      - name: The free key is another key than the paid one
+        id: two
+        if: steps.may.outputs.go == 'yes' && env.NOKEY != 'yes'
+        env:
+          FREE: ${{ secrets.GEMINI_API_KEY_FREE }}
+          PAID: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          a=$(printf %s "$FREE" | tr -d '[:space:]'); b=$(printf %s "$PAID" | tr -d '[:space:]')
+          if [ -z "$a" ]; then echo "::error::The secret GEMINI_API_KEY_FREE is missing."; elif [ "$a" = "$b" ]; then echo "::error::GEMINI_API_KEY_FREE holds the paid key, so it is not used as a free one."; else echo "ok=yes" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Read with the free key
+        id: free
+        if: steps.two.outputs.ok == 'yes'
+        env:
+          D: ${{ steps.day.outputs.date }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_FREE }}
+        run: python3 scripts/make_talk.py "$D" --read
+
+      - name: Is there no other way than the paid key?
+        id: left
+        if: steps.may.outputs.go == 'yes' && env.NOKEY != 'yes'
+        env:
+          D: ${{ steps.day.outputs.date }}
+          STOP: ${{ steps.free.outputs.stop || 'spent' }}
+        run: |
+          git -C /tmp/main fetch -q origin main && git -C /tmp/main reset -q --hard FETCH_HEAD
+          python3 scripts/make_talk.py "$D" --left
+
+      - name: Keep what the free key read
+        if: always() && steps.left.outputs.pay == 'yes'
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw-${{ steps.day.outputs.date }}
+          path: /tmp/raw/
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Write down what will be paid for, on main, first
+        id: claim
+        if: steps.left.outputs.pay == 'yes'
+        env:
+          D: ${{ steps.day.outputs.date }}
+        run: |
+          for i in 1 2 3; do
+            git -C /tmp/main fetch -q origin main && git -C /tmp/main reset -q --hard FETCH_HEAD
+            python3 scripts/make_talk.py "$D" --claim || exit 0
+            git -C /tmp/main add data/audio/paid.json && git -C /tmp/main commit -q -m "Recording of $D: what the paid key is asked for, written down"
+            git -C /tmp/main push -q origin HEAD:main && { echo "ok=yes" >> "$GITHUB_OUTPUT"; exit 0; }
+            sleep 5
+          done
+          echo "::warning::It could not be written down, so the paid key was not used."
+
+      - name: Read the rest with the paid key, at half price
+        if: steps.claim.outputs.ok == 'yes'
         continue-on-error: true
         env:
           D: ${{ steps.day.outputs.date }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python3 scripts/make_briefing.py "$D"
+        run: python3 scripts/make_talk.py "$D" --read --paid
 
-      - name: Cut a kept reading again
-        if: steps.may.outputs.go == 'recut'
+      - name: Keep the listener for tomorrow
+        if: steps.may.outputs.go == 'yes'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: listener-large-v3-turbo-1
+
+      - name: Listen to every reading
+        if: steps.may.outputs.go == 'yes'
         env:
           D: ${{ steps.day.outputs.date }}
-          SUTRAS_FREE: 'yes'
         run: |
-          gh run download "$RECUT" -n raw-reading -D /tmp/raw
-          python3 scripts/make_briefing.py "$D"
+          python3 -m pip install -q --break-system-packages "faster-whisper>=1.1,<2" || python3 -m pip install -q faster-whisper
+          python3 scripts/make_talk.py "$D" --hear || { sleep 60; python3 scripts/make_talk.py "$D" --hear; }
 
-      - name: Keep the raw reading
+      - name: A story that wasn't read whole is asked for once more
+        if: steps.may.outputs.go == 'yes'
+        continue-on-error: true
+        env:
+          D: ${{ steps.day.outputs.date }}
+          GEMINI_API_KEY: ${{ steps.two.outputs.ok == 'yes' && secrets.GEMINI_API_KEY_FREE || '' }}
+        run: python3 scripts/make_talk.py "$D" --mend && python3 scripts/make_talk.py "$D" --hear
+
+      - name: Keep the readings
         if: always() && steps.may.outputs.go == 'yes'
         uses: actions/upload-artifact@v4
         with:
-          name: raw-reading
+          name: raw-${{ steps.day.outputs.date }}
           path: /tmp/raw/
           if-no-files-found: ignore
-          retention-days: 14
+          retention-days: 7
+          overwrite: true
+
+      - name: One recording out of the readings
+        id: join
+        if: steps.may.outputs.go == 'yes'
+        env:
+          D: ${{ steps.day.outputs.date }}
+        run: python3 scripts/make_talk.py "$D" --join
 
       - name: Commit and push
-        if: steps.may.outputs.go == 'yes' || steps.may.outputs.go == 'recut' || github.event.inputs.cues == 'yes'
+        if: steps.join.outcome == 'success' || github.event.inputs.cues == 'yes'
         env:
           D: ${{ steps.day.outputs.date }}
         run: |
           git add -A data/audio/
           if git diff --cached --name-only | grep -qv '^data/audio/'; then echo "::error::Refusing to commit anything outside data/audio/."; exit 1; fi
           git diff --cached --quiet && { echo "Nothing new."; exit 0; }
-          git commit -q -m "Spoken briefing for $D"
+          W=$(python3 -c "import json;x=json.load(open('data/audio/recorded.json')).get('$D') or {};print(': read with the '+x['key']+' key' if x else '')" 2>/dev/null || true)
+          git commit -q -m "Spoken briefing for $D$W"
           for i in 1 2 3 4; do
             git pull -q --rebase origin "$BR"
             if [ -f "data/day-$D.json" ]; then   # posts changed while the voice was reading: their parts leave the list
@@ -154,15 +224,9 @@ jobs:
               git diff --quiet -- data/audio || git commit -q -m "Spoken briefing for $D: only what the posts still say" -- data/audio
             fi
             git push -q origin "HEAD:$BR" && break
-            [ "$i" = 4 ] && { echo "::error::The recording could not be put on $BR. It is kept with this run: start this by hand with recut."; exit 1; }
+            [ "$i" = 4 ] && { echo "::error::The recording could not be put on $BR. It is kept with this run: start this by hand with nokey = yes."; exit 1; }
             sleep 5
           done
           [ "$BR" = main ] || exit 0
           # a push made by this workflow starts no other workflow by itself: put the briefing on the live site
           gh workflow run deploy.yml --ref main
-
-      - name: Say so when a paid reading gave no recording
-        if: steps.read.outcome == 'failure'
-        run: |
-          echo "::error::This reading was started and gave no recording. It won't be paid for again by itself. If this run kept a raw-reading, better the cutting and start this by hand with recut = $GITHUB_RUN_ID, which is free."
-          exit 1
