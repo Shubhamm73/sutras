@@ -1,7 +1,7 @@
 # Gold
 
 Read this the way you’d listen to somebody’s voice before you do an impression of them. Then forget the words and keep the voice. Never reuse a gold post: the checker refuses its idea, picture and line.
-Bold is `top`, italic is `line`. docs/gold.json holds these and more, whole: look up one there when you want to see how `more` goes.
+Bold is `top`, italic is `line`. docs/gold.json holds these and more, whole, with `more`. Before you write AI, sport or power, read `ai-great-idea`, `sachin-no-cover-drive` and `google-pays-apple` there.
 
 ## Shloka
 
