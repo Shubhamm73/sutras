@@ -114,8 +114,9 @@ def bank():
 
 
 
-def clean3(d, live):
-    """(the day without the posts that fail, the lines to report)"""
+def clean3(d, live, old=None):
+    """(the day without the posts that fail, the lines to report). With `old` it is a correction of that published day: its order, its recording and what
+    it was made with stay"""
     import day3
     left_out, note, posts, broken = [], 'sources not opened', [], []
     for i, p in enumerate(day3.posts_of(d)):
@@ -187,7 +188,7 @@ def clean3(d, live):
         for x in f:
             print(f'::warning title=Left out: {k}::{x}')
     quiet = []   # a telling that fails costs the story its sound, never the post its place
-    for p in day3.posts_of(d):
+    for p in day3.posts_of(d) if old is None else []:
         f = day3.tell_faults(p) + (day3.tell_live(p, fetch) if live and p.get('tell') and p.get('key') not in by else [])
         if f and p.get('key') not in by:
             quiet.append([p['key'], f[0]])
@@ -212,6 +213,13 @@ def clean3(d, live):
         fail(f'only {len(keep)} posts pass, and a day needs {day3.MIN_LIVE}; nothing was written, and readers keep the day before')
     d = {k: v for k, v in d.items() if k not in ('cut', 'made', 'read', 'raised', 'dropped')}
     d['posts'] = keep
+    if old is not None:
+        if left_out:
+            fail('a corrected post does not pass (above); the published day stays as it is')
+        d['made'] = {**(old.get('made') or {}), 'at': datetime.now(IST).replace(microsecond=0).isoformat(), 'text': day3.script_hash(d)}
+        d['mkt'] = old.get('mkt') or d.get('mkt')   # the table has its own way in (--markets)
+        print(f'PASS {d["date"]}: corrected, rules {d["made"].get("rules")}')
+        return d
     if day3.order_faults(keep):   # the order is the easiest thing to put right, so it never costs a morning
         d['posts'] = day3.arrange(keep)
     day = day3.day_faults(d, live=True)
@@ -476,13 +484,9 @@ def main(argv):
             d['updated'] = cand.isoformat()
     fmt3 = d.get('fmt') == 3
     if fmt3:
-        d = clean3(d, '--live' in argv)
+        d = clean3(d, '--live' in argv, old if correct else None)
         if finish and (d['made']['bar'] != 'passed' or len(d['posts']) < len(old['posts'])):
             fail('this day is live, and the new file is no better: a fault is still there, or it has fewer posts. The live day stays as it is')
-        if correct:   # a published day keeps the rules it was made under
-            d['made']['rules'] = (old.get('made') or {}).get('rules') or d['made']['rules']
-            if (old.get('made') or {}).get('bar') == 'passed':   # one corrected fact doesn't undo that
-                d['made']['bar'] = 'passed'
     else:
         text = compact(d)
         D = check_day.check(out, text)
@@ -497,7 +501,8 @@ def main(argv):
             make_talk.write_talk(d)
         for p in d['posts']:
             p.pop('tell', None)
-            p.pop('say', None)
+            if not correct:   # the recordings before rules 4.0 are held against `say`
+                p.pop('say', None)
     put(d, ds, redo or correct)
     if fmt3 and not correct:
         bank()
