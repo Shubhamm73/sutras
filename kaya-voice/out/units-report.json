@@ -22378,5 +22378,371 @@
 "chunk": "070-r1-move",
 "fail": []
 }
+},
+"h039": {
+"h039.1": {
+"heard": "Band around your back, one end in each hand, arms out wide.",
+"match": 0.917,
+"misses": 2,
+"sec": 5.78,
+"speech_sec": 5.7,
+"wpm": 126,
+"wpm_no_pauses": 133,
+"pauses": [
+0.3
+],
+"pitch": 178,
+"peak_db": -5.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "071-r1-move",
+"fail": []
+}
+},
+"h040": {
+"h040.1": {
+"heard": "Bring your hands together in front of you.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.59,
+"speech_sec": 4.06,
+"wpm": 118,
+"wpm_no_pauses": 129,
+"pauses": [
+0.34
+],
+"pitch": 201,
+"peak_db": -7.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "071-r1-move",
+"fail": []
+}
+},
+"h041": {
+"h041.1": {
+"heard": "Open slowly, elbow soft.",
+"match": 0.75,
+"misses": 2,
+"sec": 4.73,
+"speech_sec": 3.7,
+"wpm": 65,
+"wpm_no_pauses": 93,
+"pauses": [
+0.4,
+0.72
+],
+"pitch": 187,
+"peak_db": -5.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "071-r1-move",
+"fail": [
+"words"
+]
+}
+},
+"h042": {
+"h042.1": {
+"heard": "Hammer curl.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.2,
+"speech_sec": 1.22,
+"wpm": 98,
+"wpm_no_pauses": 98,
+"pauses": [],
+"pitch": 183,
+"peak_db": -5.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "071-r1-move",
+"fail": []
+}
+},
+"h043": {
+"h043.1": {
+"heard": "Stand on the band, palms facing each other.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.19,
+"speech_sec": 3.18,
+"wpm": 151,
+"wpm_no_pauses": 188,
+"pauses": [
+0.62
+],
+"pitch": 185,
+"peak_db": -2.9000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "071-r1-move",
+"fail": []
+}
+},
+"h044": {
+"h044.1": {
+"heard": "Curl up, thumbs to your shoulders.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.68,
+"speech_sec": 2.86,
+"wpm": 126,
+"wpm_no_pauses": 159,
+"pauses": [
+0.6
+],
+"pitch": 199,
+"peak_db": -6.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "071-r1-move",
+"fail": []
+}
+},
+"h045": {
+"h045.1": {
+"heard": "Don't swing,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.71,
+"speech_sec": 0.84,
+"wpm": 214,
+"wpm_no_pauses": 214,
+"pauses": [],
+"pitch": 209,
+"peak_db": -8.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "071-r1-move",
+"fail": []
+}
+},
+"h046": {
+"h046.1": {
+"heard": "lower slowly.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.33,
+"speech_sec": 1.22,
+"wpm": 98,
+"wpm_no_pauses": 98,
+"pauses": [],
+"pitch": 169,
+"peak_db": -7.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "071-r1-move",
+"fail": []
+}
+},
+"h047": {
+"h047.1": {
+"heard": "Close push -ups,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.41,
+"speech_sec": 1.56,
+"wpm": 115,
+"wpm_no_pauses": 115,
+"pauses": [],
+"pitch": 198,
+"peak_db": -6.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "071-r1-move",
+"fail": []
+}
+},
+"h048": {
+"h048.1": {
+"heard": "hands close together under your chest.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.59,
+"speech_sec": 2.9,
+"wpm": 124,
+"wpm_no_pauses": 151,
+"pauses": [
+0.52
+],
+"pitch": 193,
+"peak_db": -6.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "071-r1-move",
+"fail": []
+}
+},
+"h049": {
+"h049.1": {
+"heard": "Lower slowly, body in one line.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.53,
+"speech_sec": 3.38,
+"wpm": 107,
+"wpm_no_pauses": 140,
+"pauses": [
+0.8
+],
+"pitch": 183,
+"peak_db": -4.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "071-r1-move",
+"fail": []
+}
+},
+"h050": {
+"h050.1": {
+"heard": "Push -up strong.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.89,
+"speech_sec": 1.48,
+"wpm": 122,
+"wpm_no_pauses": 155,
+"pauses": [
+0.32
+],
+"pitch": 203,
+"peak_db": -7.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "071-r1-move",
+"fail": []
+}
+},
+"h051": {
+"h051.1": {
+"heard": "Reverse lunge,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.5,
+"speech_sec": 1.52,
+"wpm": 79,
+"wpm_no_pauses": 79,
+"pauses": [],
+"pitch": 186,
+"peak_db": -6.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "071-r1-move",
+"fail": []
+}
+},
+"h052": {
+"h052.1": {
+"heard": "hands on your hips.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.48,
+"speech_sec": 1.12,
+"wpm": 214,
+"wpm_no_pauses": 214,
+"pauses": [],
+"pitch": 194,
+"peak_db": -6.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "071-r1-move",
+"fail": []
+}
+},
+"h053": {
+"h053.1": {
+"heard": "Step your right foot back and sink.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.14,
+"speech_sec": 3.24,
+"wpm": 130,
+"wpm_no_pauses": 169,
+"pauses": [
+0.32,
+0.44
+],
+"pitch": 190,
+"peak_db": -4.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "071-r1-move",
+"fail": []
+}
+},
+"h054": {
+"h054.1": {
+"heard": "Now step the left foot back.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.54,
+"speech_sec": 1.84,
+"wpm": 196,
+"wpm_no_pauses": 196,
+"pauses": [],
+"pitch": 190,
+"peak_db": -6.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "071-r1-move",
+"fail": []
+}
+},
+"h055": {
+"h055.1": {
+"heard": "Back knee close to the floor.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.79,
+"speech_sec": 1.82,
+"wpm": 198,
+"wpm_no_pauses": 198,
+"pauses": [],
+"pitch": 195,
+"peak_db": -5.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "071-r1-move",
+"fail": []
+}
+},
+"h056": {
+"h056.1": {
+"heard": "Push through your front heel to stand.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.25,
+"speech_sec": 2.54,
+"wpm": 165,
+"wpm_no_pauses": 165,
+"pauses": [],
+"pitch": 188,
+"peak_db": -4.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "071-r1-move",
+"fail": []
+}
+},
+"h057": {
+"h057.1": {
+"heard": "Glute bridge.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.86,
+"speech_sec": 1.4,
+"wpm": 86,
+"wpm_no_pauses": 113,
+"pauses": [
+0.34
+],
+"pitch": 189,
+"peak_db": -5.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "071-r1-move",
+"fail": []
+}
 }
 }
