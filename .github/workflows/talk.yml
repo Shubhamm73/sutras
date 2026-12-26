@@ -1,0 +1,59 @@
+# The new kind of briefing, tried out on a work branch (scripts/make_talk.py). It runs only when talk/ask.json changes on that branch, and
+# only with the free key (GEMINI_API_KEY_FREE, a Google project with no billing). The paid key is never given to a step that calls Google.
+name: Talk (work branch)
+on:
+  push:
+    branches: ['claude/project-thread-9kchqk']
+    paths: ['talk/ask.json']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: talk
+  cancel-in-progress: false
+jobs:
+  talk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: The free key is there, and is not the paid one
+        env:
+          FREE: ${{ secrets.GEMINI_API_KEY_FREE }}
+          PAID: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          [ -n "$FREE" ] || { echo "::error::There is no secret named GEMINI_API_KEY_FREE."; exit 1; }
+          [ "$(printf %s "$FREE" | tr -d '[:space:]')" != "$(printf %s "$PAID" | tr -d '[:space:]')" ] || { echo "::error::GEMINI_API_KEY_FREE holds the same key as GEMINI_API_KEY. Nothing was asked of Google."; exit 1; }
+          echo "The free key is there, and it is another key than the paid one."
+      - name: Encoder
+        run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
+          python3 -c "import numpy" 2>/dev/null || python3 -m pip install -q --break-system-packages numpy
+      - name: What was made before is not made again
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/raw
+          for r in $(python3 -c "import json;print(*json.load(open('talk/ask.json')).get('keep',[]))"); do gh run download "$r" -n raw-talk -D "/tmp/k$r" && cp -n /tmp/k$r/* /tmp/raw/; done; ls -la /tmp/raw
+      - name: Read
+        id: read
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_FREE }}
+          SUTRAS_RAW: /tmp/raw
+        run: python3 scripts/make_talk.py read talk/ask.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw-talk
+          path: /tmp/raw/
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Put what was heard on the work branch
+        if: always()
+        run: |
+          git config user.name "daily-reels-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "$GITHUB_RUN_ID" > talk/out/run.txt 2>/dev/null || { mkdir -p talk/out; echo "$GITHUB_RUN_ID" > talk/out/run.txt; }
+          git add -f talk/out && git commit -q -m "What was read in run $GITHUB_RUN_ID [part: none]" && for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 4; done
+      - if: steps.read.outcome == 'failure'
+        run: exit 1
