@@ -5980,8 +5980,8 @@
   "quota: our share for 2026-12-25 (40 requests) is used; leaving the rest for the briefing"
  ],
  "summary": {
-  "units": 116,
-  "passed": 114,
+  "units": 9,
+  "passed": 9,
   "pitch_median": 186.0
  }
 }
