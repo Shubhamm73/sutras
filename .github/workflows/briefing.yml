@@ -1,12 +1,14 @@
-# Records the day's spoken briefing after the day is published: data/audio/brief-DATE.mp3 and its list of parts. scripts/make_talk.py says how.
-#   1. By itself it starts only when "Import today's feed" has put a day live. No push starts it.
+# Records the day's spoken briefing: data/audio/brief-DATE.mp3 and its list of parts. scripts/make_talk.py says how.
+#   1. "Import today's feed" starts it when the day is on main, and holds the day back from the site for it, 20 minutes at most
+#      (scripts/together.py). Every later run of that workflow starts it once more: a day that has no recording yet gets another try.
 #   2. "May this day be recorded?" uses no key: the day has no recording yet, the published posts are the very ones that passed the checker.
-#   3. The FREE key (secret GEMINI_API_KEY_FREE, a Google project with no billing) reads the stories. A busy answer is waited out.
-#   4. Only when the free key says its day is used up, or is refused outright, or stays busy for 40 minutes: what is still missing is written into
-#      data/audio/paid.json on main, and then the paid key (secret GEMINI_API_KEY) is asked for exactly that, at Google's half-price tier, for at
-#      most 28 rupees a day (the owner, 26 December 2026). Never at full price, and no story twice.
-#   5. Every reading is heard by open speech-to-text on this machine (no key, no cost). What the voice added is cut out; a story it didn't read whole is
-#      asked for once more, with the free key, or left out.
+#   3. The FREE key (secret GEMINI_API_KEY_FREE, a Google project with no billing) reads the stories, three readings side by side. When Google is
+#      busy, slow or answers with an error, the free key is asked again, for 90 minutes and by every later run.
+#   4. Only when the free key says its day is used up, or Google refuses the key itself: what is still missing is written into data/audio/paid.json on
+#      main, and then the paid key (secret GEMINI_API_KEY) is asked for exactly that, at Google's half-price tier, for at most 28 rupees a day
+#      (the owner, 26 December 2026). Never at full price, and no story twice.
+#   5. Every reading is heard by open speech-to-text (no key, no cost), eight machines a share each. What the voice added is cut out; a story it
+#      didn't read whole is asked for once more, with the free key, or left out.
 #   6. Whatever was read is kept with the run (artifact raw-DATE), and every later run of that day goes on from there: nothing is read twice.
 # data/audio/recorded.json says for every morning which key read it. The same line is on the run's own page.
 # A second reading of a day: by hand with `again` = the same date, only on the owner's own word.
@@ -31,6 +33,10 @@ on:
         description: 'yes: no key is used at all. What earlier runs of the day kept is heard and joined again.'
         required: false
         default: ''
+      listener:
+        description: 'yes: only fetch the open listener and keep it for the mornings. No key, no briefing'
+        required: false
+        default: ''
       cues:
         description: 'yes: make the missing clips of the bell and words between posts (scripts/make_cues.py), and no briefing'
         required: false
@@ -44,18 +50,22 @@ concurrency:
   group: briefing
   cancel-in-progress: false
 
+env:
+  BR: ${{ github.event_name == 'workflow_dispatch' && github.ref_name || 'main' }}
+  AGAIN: ${{ github.event.inputs.again }}
+  NOKEY: ${{ github.event.inputs.nokey }}
+  SUTRAS_RAW: /tmp/raw
+  SUTRAS_LEDGER: /tmp/main/data/audio/paid.json
+  GH_TOKEN: ${{ github.token }}
+
 jobs:
-  brief:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+  read:
+    if: (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') && github.event.inputs.listener != 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 170
-    env:
-      BR: ${{ github.event_name == 'workflow_dispatch' && github.ref_name || 'main' }}
-      AGAIN: ${{ github.event.inputs.again }}
-      NOKEY: ${{ github.event.inputs.nokey }}
-      SUTRAS_RAW: /tmp/raw
-      SUTRAS_LEDGER: /tmp/main/data/audio/paid.json
-      GH_TOKEN: ${{ github.token }}
+    outputs:
+      date: ${{ steps.day.outputs.date }}
+      hear: ${{ steps.have.outputs.hear }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -167,30 +177,14 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python3 scripts/make_talk.py "$D" --read --paid
 
-      - name: Keep the listener for tomorrow
-        if: steps.may.outputs.go == 'yes'
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/huggingface
-          key: listener-large-v3-turbo-1
-
-      - name: Listen to every reading
+      - name: Enough for a briefing?
+        id: have
         if: steps.may.outputs.go == 'yes'
         env:
           D: ${{ steps.day.outputs.date }}
-        run: |
-          python3 -m pip install -q --break-system-packages "faster-whisper>=1.1,<2" || python3 -m pip install -q faster-whisper
-          python3 scripts/make_talk.py "$D" --hear || { sleep 60; python3 scripts/make_talk.py "$D" --hear; }
+        run: python3 scripts/make_talk.py "$D" --have
 
-      - name: A story that wasn't read whole is asked for once more
-        if: steps.may.outputs.go == 'yes'
-        continue-on-error: true
-        env:
-          D: ${{ steps.day.outputs.date }}
-          GEMINI_API_KEY: ${{ steps.two.outputs.ok == 'yes' && secrets.GEMINI_API_KEY_FREE || '' }}
-        run: python3 scripts/make_talk.py "$D" --mend && python3 scripts/make_talk.py "$D" --hear
-
-      - name: Keep the readings
+      - name: Hand the readings on, and keep them for a later run
         if: always() && steps.may.outputs.go == 'yes'
         uses: actions/upload-artifact@v4
         with:
@@ -200,17 +194,125 @@ jobs:
           retention-days: 7
           overwrite: true
 
+      - name: Too little was read
+        if: steps.have.outputs.hear == 'no'
+        run: exit 1
+
+      - name: Put the new clips on the branch
+        if: github.event.inputs.cues == 'yes'
+        run: |
+          git add -A data/audio/cues
+          git diff --cached --quiet && { echo "Nothing new."; exit 0; }
+          git commit -q -m "The bell and the words between posts"
+          git pull -q --rebase origin "$BR" && git push -q origin "HEAD:$BR"
+          [ "$BR" = main ] && gh workflow run deploy.yml --ref main || true
+
+  hear:
+    needs: read
+    if: needs.read.outputs.hear == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    continue-on-error: true   # a machine that fails costs nothing: its share is heard in the next job
+    strategy:
+      fail-fast: false
+      matrix:
+        share: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.ref_name || 'main' }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw-${{ needs.read.outputs.date }}
+          path: /tmp/raw
+      - name: The open listener, kept from the day before
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/huggingface
+          key: listener-large-v3-turbo-1
+      - name: The listener and the decoder
+        run: |
+          ( command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; } ) &
+          python3 -m pip install -q --break-system-packages "faster-whisper>=1.1,<2" numpy
+          wait
+      - name: Listen to this share
+        env:
+          D: ${{ needs.read.outputs.date }}
+        run: |
+          python3 scripts/make_talk.py "$D" --hear --share ${{ matrix.share }}/8
+          mkdir -p /tmp/heard; cp /tmp/raw/heard-*.json /tmp/heard/ 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: heard-${{ needs.read.outputs.date }}-${{ matrix.share }}
+          path: /tmp/heard/
+          if-no-files-found: ignore
+          retention-days: 1
+          overwrite: true
+
+  finish:
+    needs: [read, hear]
+    if: always() && needs.read.outputs.hear == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      D: ${{ needs.read.outputs.date }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.ref_name || 'main' }}
+      - name: The list of paid runs lives on main, whatever the branch
+        run: |
+          git config --global user.name "daily-reels-bot"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch -q origin main && git worktree add -q --detach /tmp/main FETCH_HEAD
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw-${{ needs.read.outputs.date }}
+          path: /tmp/raw
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: heard-${{ needs.read.outputs.date }}-*
+          path: /tmp/raw
+          merge-multiple: true
+      - name: Keep the listener for tomorrow
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: listener-large-v3-turbo-1
+      - name: The listener and the decoder
+        run: |
+          ( command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; } ) &
+          python3 -m pip install -q --break-system-packages "faster-whisper>=1.1,<2" numpy
+          wait
+      - name: Put the shares together, and hear again what seems to be missing
+        run: python3 scripts/make_talk.py "$D" --hear || { sleep 30; python3 scripts/make_talk.py "$D" --hear; }
+
+      - name: A story that wasn't read whole is asked for once more
+        continue-on-error: true
+        env:
+          FREE: ${{ secrets.GEMINI_API_KEY_FREE }}
+          PAID: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          a=$(printf %s "$FREE" | tr -d '[:space:]'); b=$(printf %s "$PAID" | tr -d '[:space:]'); unset FREE PAID
+          [ "$NOKEY" = yes ] || [ "$a" = "$b" ] && a=""
+          GEMINI_API_KEY="$a" python3 scripts/make_talk.py "$D" --mend && python3 scripts/make_talk.py "$D" --hear
+
+      - name: Keep the readings
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw-${{ needs.read.outputs.date }}
+          path: /tmp/raw/
+          if-no-files-found: ignore
+          retention-days: 7
+          overwrite: true
+
       - name: One recording out of the readings
         id: join
-        if: steps.may.outputs.go == 'yes'
-        env:
-          D: ${{ steps.day.outputs.date }}
         run: python3 scripts/make_talk.py "$D" --join
 
       - name: Commit and push
-        if: steps.join.outcome == 'success' || github.event.inputs.cues == 'yes'
-        env:
-          D: ${{ steps.day.outputs.date }}
         run: |
           git add -A data/audio/
           if git diff --cached --name-only | grep -qv '^data/audio/'; then echo "::error::Refusing to commit anything outside data/audio/."; exit 1; fi
@@ -230,3 +332,16 @@ jobs:
           [ "$BR" = main ] || exit 0
           # a push made by this workflow starts no other workflow by itself: put the briefing on the live site
           gh workflow run deploy.yml --ref main
+
+  listener:
+    if: github.event.inputs.listener == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: listener-large-v3-turbo-1
+      - run: |
+          python3 -m pip install -q --break-system-packages "faster-whisper>=1.1,<2"
+          python3 -c "from faster_whisper import WhisperModel; WhisperModel('large-v3-turbo', device='cpu', compute_type='int8'); print('the listener is here')"

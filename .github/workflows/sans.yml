@@ -1,4 +1,4 @@
-name: Seed (work branch)
+name: Trial of the morning (work branch)
 on:
   push:
     branches: ['claude/project-thread-9kchqk']
@@ -7,16 +7,20 @@ permissions:
   contents: read
   actions: write
 jobs:
-  seed:
+  trial:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SUTRAS_REF: claude/project-thread-9kchqk
     steps:
       - uses: actions/checkout@v4
-      - env:
-          GH_TOKEN: ${{ github.token }}
-        run: mkdir -p /tmp/raw && gh run download 51927060618 -n raw-talk -D /tmp/raw && cp talk/seed/* /tmp/raw/ && ls -la /tmp/raw
+      - name: Nothing was read, so the briefing fails
+        run: python3 scripts/together.py 2026-12-26
+      - run: mkdir -p /tmp/raw && gh run download 51927060618 -n raw-talk -D /tmp/raw && cp talk/seed/* /tmp/raw/
       - uses: actions/upload-artifact@v4
         with: {name: raw-2026-12-26, path: /tmp/raw/, retention-days: 2}
-      - run: gh workflow run briefing.yml --ref "$GITHUB_REF_NAME" -f date=2026-12-26 -f nokey=yes
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: It takes longer than the day may wait
+        run: SUTRAS_LIMIT=2 python3 scripts/together.py 2026-12-26
+      - name: And the recording joins the day by itself
+        run: python3 scripts/together.py 2026-12-26

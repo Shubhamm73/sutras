@@ -8,12 +8,15 @@ checker in data/audio/talk-DATE.json. .github/workflows/briefing.yml then runs, 
   python3 scripts/make_talk.py DATE --left            what is still not read, and whether the paid key may be asked (pay=yes)
   python3 scripts/make_talk.py DATE --claim           writes down in data/audio/paid.json what will be paid for, before the key is in reach
   python3 scripts/make_talk.py DATE --read --paid     only what this run wrote down, at Google's half-price tier (Flex), never at full price
-  python3 scripts/make_talk.py DATE --hear            every reading is heard by open speech-to-text on this machine: no key, no cost
+  python3 scripts/make_talk.py DATE --have            are there enough stories for a briefing (hear=yes)
+  python3 scripts/make_talk.py DATE --hear --share 2/8   every reading is heard by open speech-to-text: no key, no cost. Eight machines take a share each
+  python3 scripts/make_talk.py DATE --hear            puts the shares together, and hears what no machine brought
   python3 scripts/make_talk.py DATE --mend            FREE key: a story that wasn't read whole is asked for once more
   python3 scripts/make_talk.py DATE --join            data/audio/brief-DATE.mp3 and .json, and a line in data/audio/recorded.json: which key read it
 
-When the free key refuses. "Too fast" or "busy" is waited out, for FREE_WAIT minutes in all. "Today's allowance is used up" and "this key
-is not valid" can't be waited out in a morning, and only they, or a service still busy at the end of that time, open the way to the paid key.
+When the free key refuses. "Too fast" or "busy" is waited out: it is asked again for FREE_WAIT minutes, and again by every later run of the
+day, never with the paid key. Only "today's allowance is used up" and "this key is not valid" can't be waited out, and only they let the paid key in
+("make sure that the free tier key only shift to paid if the limit is not there. Otherwise it should try", 26 December 2026).
 Google counts its free day from midnight in California: 12:30 PM in India in summer, 1:30 PM in winter. A test in the afternoon takes from the next morning.
 A story that was read is kept (reading-*.json, raw-*.flac, for every later run of that day) and never asked for again. The paid key is asked once for
 a story, for at most MAX_RUPEES a day, and a story it lost is not paid for twice: the day goes out without it.
@@ -37,7 +40,8 @@ TONES = {
 RECITE = 'a Sanskrit scholar reciting a verse slowly, every syllable sounded in full with its short final a, long vowels held, consonants crisp'
 RAW = os.environ.get('SUTRAS_RAW', '/tmp/raw')
 READ_SEC = 300        # seconds of talk in one reading, about: five to six minutes with its pauses. Google's limit is near eleven
-FREE_WAIT = 40        # minutes a busy free key is waited for, over the whole morning
+FREE_WAIT = 90        # minutes a busy free key is asked again and again, in one run. The day doesn't wait for it (scripts/together.py), and later runs go on
+AT_ONCE = 3           # readings asked for side by side: one takes 3 to 4 minutes, and Google's free key answers a few a minute
 MAX_RUPEES, RUPEES = 28, 95 * 9 / 1e6 * 25 * 1.17   # his limit for a day; what a second of talk costs at half price: ₹ a dollar, $ a million, tokens a second, silences
 SAME = {'ये': 'यह', 'वो': 'वह', 'नहि': 'नहीं'}
 
@@ -165,12 +169,15 @@ def read(ds, paid=False, only=None, tag=''):
     if not key:
         return 'spent'
     os.makedirs(RAW, exist_ok=True)
-    stop, end = '', time.time() + 60 * float(os.environ.get('SUTRAS_WAIT', FREE_WAIT if not paid else 45))
-    for g in grouped(us):
-        for n in range(4 if paid else 12):
-            what = '?'
+    end, off = time.time() + 60 * float(os.environ.get('SUTRAS_WAIT', FREE_WAIT if not paid else 45)), []   # off: an answer that ends the asking for everybody
+
+    def one(g):
+        what = ''
+        for n in range(4 if paid else 60):
+            if off:
+                return off[0]
             try:
-                j, h = ask(B.ENDPOINT.format(B.MODEL), request(g, paid), key, 1200 if paid else 600)
+                j, h = ask(B.ENDPOINT.format(B.MODEL), request(g, paid), key, 1200 if paid else 420)
                 pcm, tier = sound(j), str((j.get('usageMetadata') or {}).get('serviceTier') or h.get('x-gemini-service-tier') or '')
                 if len(pcm) > 48000 * .6 * sec(g):
                     name = f'{"p" if paid else "f"}{tag}{int(time.time()) % 10 ** 7}{g[0]["id"][:3]}'
@@ -179,24 +186,30 @@ def read(ds, paid=False, only=None, tag=''):
                     print(f'read with the {"paid key, " + (tier or "tier not told") if paid else "free key"}: {", ".join(u["key"] for u in g)} ({len(pcm) / 48000:.0f} s)', flush=True)
                     if paid and tier and tier.lower() != 'flex':
                         print('::error::The paid key was answered at another tier than Flex. Nothing more is asked of it.')
+                        off.append('wrong')
                         return 'wrong'
-                    what = ''
-                    break
+                    return ''
                 what, say = 'lost' if paid else 'busy', f'only {len(pcm) / 48000:.0f} s of sound came back'
             except Exception as e:
                 what, say = verdict(e)
             print(f'{"paid" if paid else "free"} key: {what}: {say}', flush=True)
-            if what in ('spent', 'wrong', 'lost') and not (what == 'lost' and not paid):
-                break
-            nap = 60 * (n + 1) if paid else min(300, 30 * 2 ** n)
+            if what in ('spent', 'wrong'):
+                off.append(what)
+                return what
+            if what == 'lost' and paid:
+                return what
+            nap = 60 * (n + 1) if paid else min(180, 30 * 2 ** n)
             if time.time() + nap > end:
-                break
+                return what
             time.sleep(nap)
-        if what:
-            stop = what
-            if what in ('spent', 'wrong') or time.time() > end:
-                break
-    return stop
+        return what
+    from concurrent.futures import ThreadPoolExecutor
+    todo, ends = grouped(us), []
+    if paid:   # the first answer shows whether it really is half price; only then the rest
+        ends.append(one(todo.pop(0)))
+    with ThreadPoolExecutor(AT_ONCE) as pool:
+        ends += pool.map(one, todo)
+    return next((x for x in ('wrong', 'spent', 'busy', 'lost') if x in ends), '')
 
 
 def run_id():
@@ -253,22 +266,38 @@ def pieces(pcm, most=24):
     return list(zip(cut, cut[1:] + [min(len(pcm) / 48000, z + .2)]))
 
 
-def hear(ds, ear=None):
-    """[[second it starts, second it ends, word]] for every reading that nobody has listened to"""
+def hear(ds, ear=None, share=None):
+    """[[second it starts, second it ends, word]] for every reading that nobody has listened to.
+    share (k, n): this machine hears every n-th piece from the k-th on, and writes heard-NAME-PIECE.json; without it the shares are put together,
+    a piece that no machine brought is heard here, and the places that seem to be missing are heard again"""
     import numpy as np
+    ear, count = [ear] if ear else [], 0
     for r in kept().values():
         if r.get('words'):
             continue
-        if ear is None:
-            from faster_whisper import WhisperModel
-            ear = WhisperModel('large-v3-turbo', device='cpu', compute_type='int8', cpu_threads=os.cpu_count() or 4)
         pcm, t0 = unflac(os.path.join(RAW, f'raw-{r["name"]}.flac')), time.time()
         lo, out = np.frombuffer(unflac(os.path.join(RAW, f'raw-{r["name"]}.flac'), 16000), '<i2').astype('float32') / 32768, []
         def listen(a, z, lang='hi', beam=2):
-            S, _ = ear.transcribe(lo[int(a * 16000):int(z * 16000)], language=lang, word_timestamps=True, beam_size=beam, condition_on_previous_text=False, without_timestamps=False)
+            if not ear:
+                from faster_whisper import WhisperModel
+                ear.append(WhisperModel('large-v3-turbo', device='cpu', compute_type='int8', cpu_threads=os.cpu_count() or 4))
+            S, _ = ear[0].transcribe(lo[int(a * 16000):int(z * 16000)], language=lang, word_timestamps=True, beam_size=beam, condition_on_previous_text=False, without_timestamps=False)
             return [[round(w.start + a, 2), round(w.end + a, 2), w.word.strip()] for s in S for w in s.words or []]
-        for a, z in pieces(pcm):
-            out += listen(a, z)
+        for i, (a, z) in enumerate(pieces(pcm)):
+            f, count = os.path.join(RAW, f'heard-{r["name"]}-{i}.json'), count + 1
+            if share and count % share[1] != share[0] % share[1]:
+                continue
+            if os.path.exists(f):
+                out += json.load(open(f, encoding='utf-8'))
+                continue
+            w = listen(a, z)
+            out += w
+            if share:
+                with open(f, 'w', encoding='utf-8') as g:
+                    json.dump(w, g, ensure_ascii=False)
+        if share:
+            print(f'{r["name"]}: a share of {len(out)} words heard in {time.time() - t0:.0f} s', flush=True)
+            continue
         r['words'] = again(ds, r, out, listen, len(pcm) / 48000)
         out = r['words']
         for n in range(0, len(out), 14):   # what was heard stays in the run's own words, for whoever betters judge()
@@ -608,12 +637,19 @@ def main(argv):
     if '--left' in do:   # after the free key: is anything missing, and is there really no other way?
         us, (can, rs) = missing(ds), payable(ds)
         stop = os.environ.get('STOP', 'none')
-        tell_github(left=len(us), pay='yes' if can and stop in ('spent', 'busy') else 'no')
+        tell_github(left=len(us), pay='yes' if can and stop == 'spent' else 'no')
         if us:
-            print(f'::warning title=The free key did not read everything ({stop})::{len(us)} stories are left; the paid key may be asked for {len(can)}, about ₹{rs}')
+            print(f'::warning title=The free key did not read everything ({stop})::{len(us)} stories are left. ' + (f'The paid key may be asked for {len(can)}, about ₹{rs}' if stop == 'spent' else 'The next run asks the free key again; the paid one is only for a day whose free limit is used up'))
+        return 0
+    if '--have' in do:   # is there enough to make a briefing of?
+        n = len(units(talk(ds))) - len(missing(ds))
+        tell_github(have=n, hear='yes' if n >= ENOUGH else 'no')
+        if n < ENOUGH:
+            print(f'::error::Only {n} stories are read so far, too few for a briefing. What was read is kept with this run, and the next run of the day goes on from there.')
         return 0
     if '--hear' in do:
-        return hear(ds)
+        k = (do[do.index('--share') + 1:] or [''])[0] if '--share' in do else ''
+        return hear(ds, share=tuple(int(x) for x in k.split('/')) if k else None)
     if '--mend' in do:
         return mend(ds)
     if '--join' in do:

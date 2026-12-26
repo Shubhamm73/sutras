@@ -133,9 +133,9 @@ Put the day on main as inbox/daily-reels-TODAY.json:
 4. Google Drive, for a tool signed in to the owner's account that can't reach GitHub: save it in the folder "Daily reels inbox" (https://drive.google.com/drive/folders/1P26X1FVUrgY979Cxv_HeG7wsgtW0L2Z5) as daily-reels-TODAY.json before 6:55 AM, touch nothing else there, and stop.
 5. None of these: hand the file to the person, to upload at https://github.com/Shubhamm73/sutras/upload/main/inbox.
 
-The workflow "Import today's feed" checks the day again, opens every source, and puts it live. A post that fails is left out, as long as 14 are left. A telling that fails costs that story its sound, not its place. Then "Make the spoken briefing" records the day, once, with the owner's free key; the paid one reads only what the free one can't.
+The workflow "Import today's feed" checks the day again, opens every source, and puts it live. A post that fails is left out, as long as 14 are left. A telling that fails costs that story its sound, not its place. Then "Make the spoken briefing" records the day, once, and the run holds the day for it, 20 minutes at most, so that both go live together: a run that seems to stand still is waiting, never push again for that.
 Watch it: https://api.github.com/repos/Shubhamm73/sutras/actions/runs?head_sha=YOUR_COMMIT_SHA (no sign-in needed). If it fails, .../check-runs/JOB_ID/annotations lists the reasons. Fix the file and push again, three times at most.
-**When it is live, open data/day-TODAY.json on main and read `made.bar`.** "passed" means it will be recorded. Anything else is a list of what's missing: the day has no recording until you put that right and push the whole file again, the same way, today.
+**When data/day-TODAY.json is on main, a few minutes after your push, read its `made.bar`.** "passed" means it will be recorded. Anything else is a list of what's missing: the day has no recording until you put that right and push the whole file again, the same way, today.
 All well: say nothing. Otherwise one short line: what was left out or failed, and whether there is a recording.
 
 ## Rehearsal

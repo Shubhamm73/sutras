@@ -11,6 +11,9 @@ Nothing goes live that misses this: every tap, swipe, screen and transition, inc
 - [x] "The paid key only been used if there is no other option": the free key reads first and waits up to 40 minutes. Then the paid one, only for what is missing, half price only, ₹28 a day at most. recorded.json says which key read each day. The paid way is untried: Google's half-price page doesn't name this voice.
 - [x] "The pronunciation need to be very native to Sanskrit": a shloka is read from its own letters as a part of its own, recited slowly, every short a sounded. Five ways were tried; this one came first.
 - [x] "Whenever there is a sad news, this following news never should be very happily or very funny": two calm or warm posts after a sad one, in the file and in every reader's own 15 (scripts/test_order.mjs), and a longer quiet before the next.
+- [x] His word, 5:25 PM: the paid key only when the free limit is used up, "otherwise it should try". Busy or slow now means the free key is asked again, for 90 minutes and by every later run.
+- [x] "All the things should go live together. It should not hold for too much longer": the day waits for its recording, 20 minutes at most. Three readings side by side and eight listeners make the recording in about half the time.
+- [x] The Durant post of 25 December: LeBron was rested that night.
 - [ ] His ear: the shloka of the first morning made this way.
 
 ## 26 Dec 2026: the thread off its picture (his ask, 3:45 PM IST, with a screenshot: "make sure this should never happen again")
