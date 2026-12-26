@@ -439,21 +439,28 @@ def judge(pcm, U, W, sr=24000):
             continue
         # what was heard and not written: the run of words without which the rest fits the script best
         between = any(ia[max(0, y - 1)][0] != ia[min(len(ia) - 1, y)][0] for y in range(max(1, i), min(len(ia), j + 1)))
-        ws = sorted(set(ib[c:d]))
-        ws = [y for y in range(ws[0], ws[-1] + 1)]
+        heard = sorted(set(ib[c:d]))
+        ws = list(range(max(0, heard[0] - 4), min(len(W), heard[-1] + 5)))   # a few words around it too: a sentence that begins like the real one is matched one word late
         say = {y: ''.join(bones(z) for z in words(W[y][2])) for y in ws}
-        import difflib
-        fit = lambda run: difflib.SequenceMatcher(None, a[i:j], ''.join(say[y] for y in ws if y not in run), autojunk=False).ratio() if j > i or len(run) < len(ws) else 1
-        runs = [range(p, q + 1) for p in ws for q in ws if q >= p and sum(len(say[y]) for y in range(p, q + 1)) >= (3 if between else EXTRA)]
-        run = max(runs, key=lambda r: (round(fit(r), 2), -len(r)), default=None) if len(ws) < 60 else None
-        if not run or fit(run) < max(.6, fit(()) + .1):
+        import bisect, difflib
+        script = a[max(0, i - (c - bisect.bisect_left(ib, ws[0]))):j + bisect.bisect_right(ib, ws[-1]) - d]
+        fit = lambda run: difflib.SequenceMatcher(None, script, ''.join(say[y] for y in ws if y not in run), autojunk=False).ratio()
+        def ends(run):   # what the voice said by itself stands between two pauses: it goes, and one pause stays
+            t0, t1 = W[run[0]][0], W[run[-1]][1]
+            p = min((p for p in sil if abs(p[1] - t0) < .9), key=lambda p: abs(p[1] - t0), default=None)
+            r = min((r for r in sil if abs(r[0] - t1) < .9 and r[0] > t0), key=lambda r: abs(r[0] - t1), default=None)
+            return (t0, t1, p, r) if p and r and r[0] > p[1] and r[0] - p[1] < t1 - t0 + 1.2 else (t0, t1, None, None)
+        runs = [range(p, q + 1) for p in ws for q in ws if q >= p and sum(len(say[y]) for y in range(p, q + 1)) >= (3 if between else EXTRA)] if len(ws) < 70 else []
+        runs = sorted(((round(fit(r), 3), -len(r), r) for r in runs), key=lambda x: x[:2], reverse=True)
+        whole = fit(())
+        runs = [r for r in runs if r[0] >= max(.8 if between else .9, whole + .03)]   # what is left must be the script again: a listener that turned a Hindi line into English is no added sentence
+        run = next((r[2] for r in runs if r[0] >= runs[0][0] - .06 and ends(r[2])[2]), runs[0][2] if runs else None)
+        if not run:
             if d - c - (j - i) >= 2 * EXTRA:
-                x['why'] = x['why'] or f'something else was heard: “{" ".join(W[y][2] for y in ws[:12])}”'
+                x['why'] = x['why'] or f'something else was heard: “{" ".join(W[y][2] for y in heard[:12])}”'
             continue
-        t0, t1 = W[run[0]][0], W[run[-1]][1]   # what the voice said by itself stands between two pauses: it goes, and one pause stays
-        p = min((p for p in sil if abs(p[1] - t0) < .9), key=lambda p: abs(p[1] - t0), default=None)
-        r = min((r for r in sil if abs(r[0] - t1) < .9 and r[0] > t0), key=lambda r: abs(r[0] - t1), default=None)
-        if p and r and r[0] > p[1] and r[0] - p[1] < t1 - t0 + 1.2:
+        t0, t1, p, r = ends(run)
+        if p:
             for y in out.values():
                 if 'a' in y and y['a'] - 1.5 <= t0 <= y['z'] + 1.5:
                     y.setdefault('added', []).append(' '.join(W[k][2] for k in run))

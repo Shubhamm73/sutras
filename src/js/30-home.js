@@ -20,23 +20,30 @@ const foot=new IntersectionObserver(E=>{for(const e of E)if(e.isIntersecting){co
 document.addEventListener('visibilitychange',()=>{if(!CUR)return;if(document.hidden){const p=CUR._p;time.set(p.id,(time.get(p.id)||0)+(performance.now()-curT))}curT=performance.now()});
 const LIVE=new Set();
 const vis=new IntersectionObserver(E=>{for(const e of E)e.isIntersecting?LIVE.add(e.target):LIVE.delete(e.target);step()},{rootMargin:'20% 0px 20% 0px'});
-function watch(a){a._hold=p=>turned(a,p);/* a check can hold a picture anywhere in its turn */near.observe(a);vis.observe(a);if(a._p){eye.observe(a);const f=$('.acts',a);if(f)foot.observe(f)}}
+function watch(a){a._hold=p=>turned(a,p>0?Math.min(1,p):-LEAD);/* a check can hold a picture anywhere in its turn; 0 is shut */a._at=open=>open?openY(a):goTop(a);/* where the briefing stands with it */near.observe(a);vis.observe(a);if(a._p){eye.observe(a);const f=$('.acts',a);if(f)foot.observe(f)}}
 /* the turn follows the scroll and never runs ahead of the eye. Where the post stands says how far its picture should have turned; the picture
    goes there evenly, and takes at least TFULL for the whole of it. A slow finger turns it by hand; a quick swipe sees it turn at its own
    pace, where it used to be over in a few frames. The heights are those of the small viewport (svh), so an address bar that comes or goes
    changes nothing. Only the post on the screen costs anything, and only while it moves */
 const WIDE=()=>document.documentElement.classList.contains('wide'),TFULL=640,TLAG=70;
 const clamp1=x=>x<0?0:x>1?1:x,mkOf=a=>a._mk||(a._mk=$('.mk',a)),stOf=a=>a._st||(a._st=$('.stage',a));
-let gapV=0;const gapOf=a=>{if(a._gv!==gapV){a._gv=gapV;a._g=parseFloat(getComputedStyle(mkOf(a)).marginTop)||0}return a._g};
-const goalOf=(a,sv,w)=>{const y=mkOf(a).getBoundingClientRect().top,sh=stOf(a).offsetHeight,y0=w?sv*.53:sh+gapOf(a)+36,y1=w?sv*.28:sh+22;return clamp1((y0-y)/Math.max(60,y0-y1))};
+/* a turn runs from -LEAD to 1. In the lead, before anything in the picture moves, the thread lets go of the thing it outlines; so wherever the
+   page stops, by a finger or while the briefing moves it, no outline is ever beside its picture */
+const LEAD=.16;let gapV=0;const gapOf=a=>{if(a._gv!==gapV){a._gv=gapV;a._g=parseFloat(getComputedStyle(mkOf(a)).marginTop)||0}return a._g};
+/* where the turn begins (y0) and ends (y1). A post that stands with its first words at the top of the screen is always shut: the briefing
+   rests there, for as long as it reads them */
+const spanOf=(a,sv,w,m)=>{const sh=stOf(a).offsetHeight,y1=w?sv*.28:sh+22;return[Math.max(y1+40,Math.min(w?sv*.57:sh+gapOf(a)+50,m-a.getBoundingClientRect().top-5)),y1]};
+const goalOf=(a,sv,w)=>{const y=mkOf(a).getBoundingClientRect().top,[y0,y1]=spanOf(a,sv,w,y);return clamp1((y0-y)/(y0-y1))*(1+LEAD)-LEAD};
 /* a scene is taken away when its post is far off, and made again on the way back: the new one opens as far as the old one was, at once */
 const bxOf=a=>{const b=$('.box',a);b._in=()=>{const v=a._v;if(v!=null){a._v=undefined;turned(a,v)}};return b};
-const turned=(a,p)=>{if(a._v===p)return;a._v=p;const b=a._bx||(a._bx=bxOf(a)),t=a._s2&&a._s2.isConnected?a._s2:a._s2=$('.tS',stOf(a)),w=WIDE();/* a scene that has just come in reads --p; after that its movements are set by hand, which costs a third of styling it again */
- const st=b.firstElementChild;if(st&&st===a._an0)for(const n of a._an)n.currentTime=(p-a._p0)*1000;else{b.style.setProperty('--p',p.toFixed(4));if(st){a._an0=st;a._p0=+p.toFixed(4);a._an=st.getAnimations({subtree:true}).filter(n=>n.animationName)}}
- /* beside an open page the loop gives way to the straight thread, both in their places, so there is never a loose piece */if(w){if(a._tm){const k=1-clamp1((p-.04)/.36);a._tm.style.opacity=k.toFixed(3);if(t)t.style.opacity=k.toFixed(3)}}else if(t)t.style.setProperty('--v',clamp1((p-.08)/.6).toFixed(3))};
+const turned=(a,q)=>{if(a._v===q)return;const p=Math.max(0,q),same=a._v!=null&&a._p1===p,b=a._bx||(a._bx=bxOf(a)),T=a._th;
+ /* the outline while the picture is shut; the plain thread while it turns; beside the words alone once it is open. Beside an open page the straight thread is in the gutter all along, under a cover */
+ if(T){/* a scene that stands in for a photo is not what the thread was laid round: the plain thread then */const k=b._alt?0:clamp1(-q/LEAD),o=T.o?k:0;if(T.o)T.o.style.opacity=k.toFixed(3);if(T.c)T.c.style.opacity=k.toFixed(3);if(T.v)T.v.style.opacity=Math.min(1-o,1-clamp1((p-.74)/.26)).toFixed(3)}
+ a._v=q;if(same)return;a._p1=p;/* a scene that has just come in reads --p; after that its movements are set by hand, which costs a third of styling it again */
+ const st=b.firstElementChild;if(st&&st===a._an0)for(const n of a._an)n.currentTime=(p-a._p0)*1000;else{b.style.setProperty('--p',p.toFixed(4));if(st){a._an0=st;a._p0=+p.toFixed(4);a._an=st.getAnimations({subtree:true}).filter(n=>n.animationName)}}};
 const turnRun=set=>{let q=0,last=0;const f=t=>{q=0;const dt=Math.min(40,last?t-last:8),sv=THR.svh(),w=WIDE(),J=[];last=t;let more=false;
   for(const a of set){if(!mkOf(a)||!stOf(a))continue;const g=goalOf(a,sv,w),r=stOf(a).getBoundingClientRect(),seen=r.bottom>0&&r.top<innerHeight,v=a._v;let p=g;
-   if(RM.matches)p=g>.5?1:0;else if(seen&&v!=null&&Math.abs(g-v)>.0006){const d=(g-v)*(1-Math.exp(-dt/TLAG)),m=dt/TFULL;p=v+(d>m?m:d<-m?-m:d);more=true}
+   if(RM.matches)p=g>.5?1:-LEAD;else if(seen&&v!=null&&Math.abs(g-v)>.0006){const d=(g-v)*(1-Math.exp(-dt/TLAG)),m=dt/TFULL;p=v+(d>m?m:d<-m?-m:d);more=true}
    J.push([a,p])}
   for(const[a,p]of J)turned(a,p);if(more)go();else last=0};
  const go=()=>{if(!q)q=requestAnimationFrame(f)};return go};
@@ -60,8 +67,8 @@ function paint(){for(const o of[near,eye,foot,vis])o.disconnect();LIVE.clear();C
  LIST.forEach((p,i)=>{const a=postEl(p);a._i=i;f.append(a);if(i==5&&rid)f.append(retEl(rid))});f.append(endEl());home.replaceChildren(f);DAWN.veil($('article.post',home));step();THR.lay()}
 const onPost=i=>{if(i>=2)tally('r3');if(i>=5)tally('r6');if(i>=8)tally('r9')};
 let SENT=null;
-/* where an opened post stands: its scene at the top, the turn just under it */
-const openY=a=>{const m=$('.mk',a),s=$('.stage',a);return scrollY+m.getBoundingClientRect().top-(WIDE()?innerHeight*.27:s.offsetHeight+18)};
+/* where an opened post stands: its scene right at the top, so no end of the thread shows above it, and the turn just under it */
+const openY=a=>{const m=$('.mk',a),s=$('.stage',a);return scrollY+m.getBoundingClientRect().top-(WIDE()?THR.svh()*.27:s.offsetHeight)};
 const goTop=a=>scrollY+a.getBoundingClientRect().top-(a._i===0?200:0);
 let glideT=0;/* a slow, even glide (the browser's own smooth scroll is too quick for the turn); a touch ends it */
 function glide(y,ms=1100){cancelAnimationFrame(glideT);y=Math.max(0,y);if(RM.matches){scrollTo(0,y);return}const y0=scrollY,d=y-y0,t0=performance.now();if(Math.abs(d)>innerHeight*3){scrollTo(0,y);return}const f=t=>{const k=Math.min(1,(t-t0)/ms),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;scrollTo(0,y0+d*e);if(k<1)glideT=requestAnimationFrame(f)};glideT=requestAnimationFrame(f)}
