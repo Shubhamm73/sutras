@@ -23791,5 +23791,86 @@
 "words"
 ]
 }
+},
+"h112": {
+"h112.1": {
+"heard": "Back against the wall, feet a step in front of you.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.65,
+"speech_sec": 5.02,
+"wpm": 131,
+"wpm_no_pauses": 158,
+"pauses": [
+0.84
+],
+"pitch": 211,
+"peak_db": -1.600000023841858,
+"clicks": 0,
+"cut_off": false,
+"chunk": "075-r1-move",
+"fail": []
+}
+},
+"h113": {
+"h113.1": {
+"heard": "Lift your toes high,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.63,
+"speech_sec": 3.08,
+"wpm": 78,
+"wpm_no_pauses": 90,
+"pauses": [
+0.4
+],
+"pitch": 183,
+"peak_db": -6.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "075-r1-move",
+"fail": []
+}
+},
+"h114": {
+"h114.1": {
+"heard": "heels stay down.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.33,
+"speech_sec": 2.32,
+"wpm": 78,
+"wpm_no_pauses": 108,
+"pauses": [
+0.36,
+0.3
+],
+"pitch": 188,
+"peak_db": -7.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "075-r1-move",
+"fail": []
+}
+},
+"h115": {
+"h115.1": {
+"heard": "You'll feel it in your shins.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.9,
+"speech_sec": 1.62,
+"wpm": 259,
+"wpm_no_pauses": 259,
+"pauses": [],
+"pitch": 176,
+"peak_db": -3.700000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "075-r1-move",
+"fail": [
+"pace"
+]
+}
 }
 }
