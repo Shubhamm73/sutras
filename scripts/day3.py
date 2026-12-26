@@ -17,7 +17,7 @@ from datetime import date, datetime, timedelta, timezone
 import check_day as C
 import voice as V
 
-RULES = '4.0'               # goes up with every change to the writing rules or this file; written into the day as `made`
+RULES = '4.1'               # goes up with every change to the writing rules or this file; written into the day as `made`
 SUBS = ('shloka', 'shastra', 'man', 'shayari', 'poem', 'book', 'saying', 'people', 'ai', 'sport', 'power', 'news', 'world')
 OLD_SUBS = {'thinkers': 'book', 'science': 'world', 'cricket': 'sport'}   # 24 December 2026 only
 SHOWN = {**{s: 1 for s in SUBS}, 'world': 3}      # the first 15: the day for someone new
