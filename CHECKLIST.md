@@ -19,6 +19,7 @@ Nothing goes live that misses this: every tap, swipe, screen and transition, inc
 - [x] Seen on the way: outlines that ran back along the ground (a village, a truck, a factory, 20 in all), a loop on the laptop that cut across a standing person's legs and through the people in a count, a window whose corner was cut, a thread left behind when a laptop’s window was made lower, and the gap a post left in the thread when it was taken away with Not for me.
 - [x] Never again: every edition, before it goes live, has its thread looked at in every picture, by hand and with the briefing moving the page, at phone, tablet and laptop size. An outline that doesn't fit gets the plain thread. All 258 things the app can draw passed.
 - [ ] On his S23, MacBook and tablet, with the briefing on.
+- [x] Seen in the live app the same day: when a frame came late, the page shot to the top or the end of the day before it glided to the next post. The glide counts from its own first frame now, and the check plays the briefing with late frames.
 
 ## 25 Dec 2026: Gemini's first edition, read (his ask, 11:37 AM IST)
 - [x] All 20 posts read against the rules and their sources. Strong. Corrected: a line copied whole from its source page, two of Rumi's lines in a later wording than 1926, "failure" for "death" in Gita 3.35, SpaceX's state, a cell's "wall", a bamboo flute, and four claims a little too strong.
