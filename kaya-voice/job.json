@@ -1,11 +1,11 @@
 {
- "about": "Dec 26: Shubham's yes (Dec 25, 11:20 PM IST) to record the home workout lines, same voice and settings as before; $0.25 at most in all.",
- "run": 5,
+ "about": "Dec 26: three home workout lines read again where the check heard another word; inside the same $0.25.",
+ "run": 6,
  "model": "gemini-3.8-flash-tts",
  "voice": "Sulafat",
  "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
  "join": " <long pause> ",
- "units": "units-home.json",
+ "units": "units-home2.json",
  "order": [
   "move"
  ],
@@ -19,7 +19,7 @@
  "batch_chars": 2000,
  "fallback_chars": 800,
  "retake_chars": 600,
- "max_takes": 3,
+ "max_takes": 1,
  "wpm_band": {
   "calm": [
    70,
@@ -39,10 +39,9 @@
  "day_calls_max": 80,
  "gap_s": 8,
  "cap_usd": 1.19428,
- "minutes": 60,
- "recogniser": "small.en",
+ "minutes": 20,
+ "recogniser": "medium.en",
  "pace_min_words": 7,
  "pitch_min_words": 5,
- "first_retake": [],
- "not_before": "2026-12-26T02:10:00Z"
+ "first_retake": []
 }
