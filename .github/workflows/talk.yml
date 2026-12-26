@@ -49,11 +49,19 @@ jobs:
           path: /tmp/raw/
           if-no-files-found: ignore
           retention-days: 14
+      - name: One recording out of the readings, and the app with it
+        id: join
+        if: steps.read.outcome == 'success'
+        run: |
+          D=$(python3 -c "import json;a=json.load(open('talk/ask.json'));print(a['date'] if a.get('join') else '')"); [ -n "$D" ] || exit 0
+          python3 scripts/make_talk.py join "$D" /tmp/raw
+          npm i --no-save --no-audit --no-fund playwright-core esbuild@0.24 >/dev/null && node tools/build.mjs --check && node tools/publish.mjs
+          node talk/ear.mjs "$D" 2>&1 | tee talk/out/ear.txt; exit ${PIPESTATUS[0]}
       - name: Put what was heard on the work branch
         if: always()
         run: |
           git config user.name "daily-reels-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           echo "$GITHUB_RUN_ID" > talk/out/run.txt 2>/dev/null || { mkdir -p talk/out; echo "$GITHUB_RUN_ID" > talk/out/run.txt; }
-          git add -f talk/out && git commit -q -m "What was read in run $GITHUB_RUN_ID [part: none]" && for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 4; done
+          git add -f talk/out data/audio && git commit -q -m "What was read in run $GITHUB_RUN_ID [part: none]" && for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 4; done
       - if: steps.read.outcome == 'failure'
         run: exit 1

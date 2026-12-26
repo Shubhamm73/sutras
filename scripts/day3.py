@@ -606,6 +606,11 @@ def bar_faults(d):
     return [f'{len(took)} posts come from the reserve; {FROM_SHELF} at most, so it is still there on a morning that needs it: {", ".join(took)}'] if len(took) > FROM_SHELF else []
 
 
+def face_mark(p):
+    """the face of one post as a short mark. A told recording (scripts/make_talk.py) has words of its own: it goes when this changes"""
+    return hashlib.sha256(json.dumps([p.get('top'), p.get('turn'), p.get('line')], ensure_ascii=False).encode()).hexdigest()[:12]
+
+
 def script_hash(d):
     """the words the voice will read, as one short mark: made.text, and scripts/make_briefing.py compares it before it pays"""
     w = [d.get('hello'), d.get('bye')] + [[p.get('key'), p.get('top'), p.get('turn'), p.get('line'), p.get('say')] for p in posts_of(d)]

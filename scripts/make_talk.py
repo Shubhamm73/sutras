@@ -139,6 +139,132 @@ def read(askf):
     return bad
 
 
+# ---------- where each story and each turn starts, from what the ear wrote down ----------
+SAME = {'ये': 'यह', 'वो': 'वह', 'नहि': 'नहीं'}
+
+
+def words(t):
+    """the words of a text in a form two spellings share: no nukta or marks, small letters, a number word by word"""
+    t = re.sub(r'<[^>]+>', ' ', t).lower().replace('’', "'").replace('\u093c', '').replace('ँ', 'ं').replace('-', ' ')
+    t = re.sub('[\u0958-\u095f]', lambda m: 'कखगजडढफय'[ord(m.group(0)) - 0x958], t)
+    return [SAME.get(w, w) for w in re.findall(r"[a-z0-9']+|[\u0900-\u0963\u0970-\u097f]+", t)]
+
+
+def heard_words(h):
+    """[(word, about when)] from lines like [m:ss] words; the time inside a line is shared out by letters"""
+    L = [(int(m) * 60 + int(s), x) for m, s, x in re.findall(r'\[(\d+):(\d\d)(?:\.\d+)?\]\s*([^\n]*)', h.split('=====')[0])]
+    out = []
+    for i, (t, x) in enumerate(L):
+        W, end = words(x), L[i + 1][0] if i + 1 < len(L) else t + 3
+        n, k = sum(map(len, W)) or 1, 0
+        for w in W:
+            out.append((w, t + (end - t) * .85 * k / n))
+            k += len(w)
+    return out
+
+
+def compare(U, h):
+    """what the script says and the ear did not write down in the same words: [(kind, script words, heard words, when)]"""
+    import difflib
+    S, H = [w for _, _, say, _ in U for x in say for w in words(x)], heard_words(h)
+    M = difflib.SequenceMatcher(None, S, [w for w, _ in H], autojunk=False)
+    return S, H, M, [(k, ' '.join(S[a:b]), ' '.join(w for w, _ in H[c:d]), round(H[min(c, len(H) - 1)][1], 1)) for k, a, b, c, d in M.get_opcodes() if k != 'equal']
+
+
+def align(pcm, sr, U, h):
+    """[(key, start, turn, end)] in seconds. Each boundary is the longest pause near where the ear heard the next words begin"""
+    S, H, M, _ = compare(U, h)
+    at, prev = {}, 0
+    for a, b, n in M.get_matching_blocks():
+        for i in range(n):
+            at[a + i] = H[b + i][1]
+    def when(i):
+        for d in range(6):   # the word itself, or one just after it, a little earlier
+            if i + d in at:
+                return at[i + d] - .25 * d
+        raise RuntimeError(f'the start of “{" ".join(S[i:i + 5])}” was not heard')
+    sil, a, z = B.pauses(pcm, sr, .2)
+    def snap(t):
+        c = [p for p in sil if -2.2 <= p[1] - t <= 2.2]
+        if not c:
+            raise RuntimeError(f'no pause near {t:.1f} s')
+        return max(c, key=lambda p: min(p[1] - p[0], 1.6) - .28 * abs(p[1] - t))
+    out, i = [], 0
+    for n, (key, _, say, turn) in enumerate(U):
+        k0 = i
+        kt = i + sum(len(words(x)) for x in say[:turn])
+        i += sum(len(words(x)) for x in say)
+        p = (0, a) if n == 0 else snap(when(k0))
+        q = snap(when(kt)) if turn else p
+        if out:
+            out[-1][3] = p[0]
+        out.append([key, p[1], q[1] if turn else None, z, q[0] if turn else None])
+    return out
+
+
+# ---------- one recording out of the readings ----------
+LEVEL = {'sad': -18.0, 'poem': -17.3, 'verse': -17.0}   # dB of the talk itself; everything else -16.5. A quiet story stays a little quieter
+GAP = .9
+
+
+def level(x):
+    import numpy as np
+    loud = x[np.abs(x) > 200]
+    return 20 * np.log10(np.sqrt((loud ** 2).mean()) / 32768)
+
+
+def join(ds, raw, outdir=None):
+    """data/audio/brief-DATE.mp3 and .json from talk/out/*.json (what was heard) and the raw readings"""
+    import glob, numpy as np
+    d, sr, got, outdir = talk(ds), 24000, {}, outdir or B.OUT
+    tone, day = {p['key']: p['tone'] for p in d['posts']}, json.load(open(os.path.join(B.DATA, f'day-{ds}.json'), encoding='utf-8'))
+    say = {k: ' '.join(x) for k, _, x, _ in units(d, ['hello', *tone, 'bye'])}
+    for f in sorted(glob.glob(os.path.join('talk', 'out', '*.json'))):
+        r, name = json.load(open(f, encoding='utf-8')), os.path.basename(f)[:-5]
+        src = os.path.join(raw, f'raw-{name}.flac')
+        if not r.get('heard') or not os.path.exists(src):
+            continue
+        pcm = unflac(src)
+        for key, a, t, z, te in align(pcm, sr, units(d, r['keys']), r['heard']):
+            if key in (r.get('not') or []):
+                continue
+            x = np.frombuffer(pcm[2 * int(max(0, a - .05) * sr):2 * int((z + .09) * sr)], '<i2').astype('float64')
+            n = int(.012 * sr)   # soft edges: no click where a story was cut out
+            x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n)
+            g = min(4, max(-4, LEVEL.get(tone.get(key), -16.5) - level(x)))
+            x = x * 10 ** (g / 20)
+            top = 32768 * 10 ** (-1 / 20)
+            over = np.abs(x) > top * .8   # the few peaks above bend instead of breaking
+            x[over] = np.sign(x[over]) * (top * .8 + top * .2 * np.tanh((np.abs(x[over]) - top * .8) / (top * .2)))
+            got[key] = (x, t - a + .05 if t else None, round(float(g), 1), name)
+    order = ['hello', *tone, 'bye']
+    miss = [k for k in order if k not in got]
+    if miss:
+        raise RuntimeError(f'not read yet: {", ".join(miss)}')
+    import day3
+    mark = {p['key']: day3.face_mark(p) for p in day3.posts_of(day)}
+    out, meta, at = [], [], 0.0
+    for k in order:
+        x, t, g, name = got[k]
+        gap = .3 if not meta else GAP
+        out += [np.zeros(int(gap * sr)), x]
+        at += int(gap * sr) / sr
+        m = {'ch': k if k in ('hello', 'bye') else 'post', **({'to': k} if k in mark else {}), 't0': round(at + .03, 2)}
+        if t:
+            m['tt'] = round(at + t, 2)
+        at += len(x) / sr
+        meta.append({**m, 't1': round(at - .02, 2), 'say': say[k], **({'of': mark[k]} if k in mark else {})})
+    pcm = np.clip(np.concatenate(out + [np.zeros(int(.6 * sr))]), -32767, 32767).astype('<i2').tobytes()
+    mp3 = os.path.join(outdir, f'brief-{ds}.mp3')
+    B.to_mp3(pcm, sr, mp3, f'Sutras briefing, {ds}')
+    info = {'date': ds, 'dur': round(len(pcm) / 2 / sr, 2), 'voice': B.VOICE, 'model': B.MODEL, 'speed': 1.0, 'src': 'talk', 'size': os.path.getsize(mp3), 'parts': meta}
+    json.dump(info, open(os.path.join(outdir, f'brief-{ds}.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print(f'{ds}: {info["dur"]:.0f} s, {len(meta)} parts, {info["size"] // 1024} KB; gains {({k: v[2] for k, v in got.items()})}')
+    return 0
+
+
 if __name__ == '__main__':
     if sys.argv[1] == 'read':
         sys.exit(read(sys.argv[2]))
+    if sys.argv[1] == 'join':
+        sys.exit(join(*sys.argv[2:5]))
