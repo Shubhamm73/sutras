@@ -23111,5 +23111,350 @@
 "chunk": "072-r1-move",
 "fail": []
 }
+},
+"h077": {
+"h077.1": {
+"heard": "One hand on your forehead,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.68,
+"speech_sec": 2.58,
+"wpm": 116,
+"wpm_no_pauses": 116,
+"pauses": [],
+"pitch": 184,
+"peak_db": -7.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "073-r1-move",
+"fail": []
+}
+},
+"h078": {
+"h078.1": {
+"heard": "nod into your hand gently,",
+"match": 1.0,
+"misses": 0,
+"sec": 4.17,
+"speech_sec": 3.62,
+"wpm": 83,
+"wpm_no_pauses": 107,
+"pauses": [
+0.5,
+0.32
+],
+"pitch": 178,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "073-r1-move",
+"fail": []
+}
+},
+"h079": {
+"h079.1": {
+"heard": "back neck press,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.63,
+"speech_sec": 2.36,
+"wpm": 76,
+"wpm_no_pauses": 110,
+"pauses": [
+0.72
+],
+"pitch": 170,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "073-r1-move",
+"fail": []
+}
+},
+"h080": {
+"h080.1": {
+"heard": "one hand behind your head,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.63,
+"speech_sec": 3.44,
+"wpm": 87,
+"wpm_no_pauses": 97,
+"pauses": [
+0.34
+],
+"pitch": 196,
+"peak_db": -7.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "073-r1-move",
+"fail": []
+}
+},
+"h081": {
+"h081.1": {
+"heard": "press your head back into your hand,",
+"match": 1.0,
+"misses": 0,
+"sec": 4.5,
+"speech_sec": 3.88,
+"wpm": 108,
+"wpm_no_pauses": 141,
+"pauses": [
+0.9
+],
+"pitch": 175,
+"peak_db": -8.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "073-r1-move",
+"fail": []
+}
+},
+"h082": {
+"h082.1": {
+"heard": "side neck press,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.56,
+"speech_sec": 2.22,
+"wpm": 81,
+"wpm_no_pauses": 97,
+"pauses": [
+0.36
+],
+"pitch": 183,
+"peak_db": -5.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "073-r1-move",
+"fail": []
+}
+},
+"h083": {
+"h083.1": {
+"heard": "left hand above your right ear,",
+"match": 0.833,
+"misses": 2,
+"sec": 3.03,
+"speech_sec": 2.7,
+"wpm": 133,
+"wpm_no_pauses": 133,
+"pauses": [],
+"pitch": 189,
+"peak_db": -5.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "073-r1-move",
+"fail": []
+}
+},
+"h084": {
+"h084.1": {
+"heard": "right hand above your right ear,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.36,
+"speech_sec": 3.18,
+"wpm": 113,
+"wpm_no_pauses": 113,
+"pauses": [],
+"pitch": 162,
+"peak_db": -8.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "073-r1-move",
+"fail": []
+}
+},
+"h085": {
+"h085.1": {
+"heard": "tilt into your hand,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.76,
+"speech_sec": 2.3,
+"wpm": 104,
+"wpm_no_pauses": 104,
+"pauses": [],
+"pitch": 169,
+"peak_db": -6.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "073-r1-move",
+"fail": []
+}
+},
+"h086": {
+"h086.1": {
+"heard": "easy, no forcing,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.16,
+"speech_sec": 1.92,
+"wpm": 94,
+"wpm_no_pauses": 117,
+"pauses": [
+0.38
+],
+"pitch": 166,
+"peak_db": -8.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "073-r1-move",
+"fail": []
+}
+},
+"h087": {
+"h087.1": {
+"heard": "skipping rope,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.71,
+"speech_sec": 2.36,
+"wpm": 51,
+"wpm_no_pauses": 51,
+"pauses": [],
+"pitch": 189,
+"peak_db": -6.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "073-r1-move",
+"fail": []
+}
+},
+"h088": {
+"h088.1": {
+"heard": "small soft hops just high enough for the rope,",
+"match": 1.0,
+"misses": 0,
+"sec": 6.09,
+"speech_sec": 5.64,
+"wpm": 96,
+"wpm_no_pauses": 107,
+"pauses": [
+0.3,
+0.3
+],
+"pitch": 185,
+"peak_db": -5.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "073-r1-move",
+"fail": []
+}
+},
+"h089": {
+"h089.1": {
+"heard": "turn it from your wrists, elbows close,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.61,
+"speech_sec": 3.5,
+"wpm": 120,
+"wpm_no_pauses": 120,
+"pauses": [],
+"pitch": 179,
+"peak_db": -6.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "073-r1-move",
+"fail": []
+}
+},
+"h090": {
+"h090.1": {
+"heard": "land lightly on the balls of your feet,",
+"match": 1.0,
+"misses": 0,
+"sec": 4.39,
+"speech_sec": 3.94,
+"wpm": 122,
+"wpm_no_pauses": 155,
+"pauses": [
+0.36,
+0.48
+],
+"pitch": 166,
+"peak_db": -4.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "073-r1-move",
+"fail": []
+}
+},
+"h091": {
+"h091.1": {
+"heard": "band squat,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.33,
+"speech_sec": 1.78,
+"wpm": 67,
+"wpm_no_pauses": 86,
+"pauses": [
+0.38
+],
+"pitch": 177,
+"peak_db": -3.5999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "073-r1-move",
+"fail": []
+}
+},
+"h092": {
+"h092.1": {
+"heard": "stand on the band, feet shoulder width and loop it over your shoulders,",
+"match": 1.0,
+"misses": 0,
+"sec": 5.92,
+"speech_sec": 5.36,
+"wpm": 146,
+"wpm_no_pauses": 146,
+"pauses": [],
+"pitch": 175,
+"peak_db": -5.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "073-r1-move",
+"fail": []
+}
+},
+"h093": {
+"h093.1": {
+"heard": "sit deep and keep your chest tall,",
+"match": 1.0,
+"misses": 0,
+"sec": 4.45,
+"speech_sec": 3.86,
+"wpm": 109,
+"wpm_no_pauses": 109,
+"pauses": [],
+"pitch": 165,
+"peak_db": -5.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "073-r1-move",
+"fail": []
+}
+},
+"h094": {
+"h094.1": {
+"heard": "drive up through your whole foot.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.61,
+"speech_sec": 2.32,
+"wpm": 155,
+"wpm_no_pauses": 155,
+"pauses": [],
+"pitch": 179,
+"peak_db": -4.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "073-r1-move",
+"fail": []
+}
 }
 }
