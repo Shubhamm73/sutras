@@ -164,7 +164,11 @@ def read(askf):
             mp3 = os.path.join(out, f'{name}.mp3')
             subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f, '-b:a', '64k', mp3], check=True)
             r['sec'] = round(len(unflac(f)) / 48000, 1)
-            if A.get('listen', True):   # what was heard before is asked for again by naming the reading once more
+            old = os.path.join(out, f'{name}.json')
+            was = json.load(open(old, encoding='utf-8')).get('heard') if os.path.exists(old) else ''
+            if was and not A.get('again'):
+                r['heard'] = was
+            else:
                 r['heard'] = hear(mp3, key)
         else:
             bad = 1
