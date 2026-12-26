@@ -17,7 +17,7 @@ from datetime import date, datetime, timedelta, timezone
 import check_day as C
 import voice as V
 
-RULES = '3.6'               # goes up with every change to the writing rules or this file; written into the day as `made`
+RULES = '4.0'               # goes up with every change to the writing rules or this file; written into the day as `made`
 SUBS = ('shloka', 'shastra', 'man', 'shayari', 'poem', 'book', 'saying', 'people', 'ai', 'sport', 'power', 'news', 'world')
 OLD_SUBS = {'thinkers': 'book', 'science': 'world', 'cricket': 'sport'}   # 24 December 2026 only
 SHOWN = {**{s: 1 for s in SUBS}, 'world': 3}      # the first 15: the day for someone new
@@ -30,19 +30,22 @@ OLD_WORDS = ('shloka', 'shastra', 'shayari', 'poem')   # spread out, never bunch
 SHELVES = ('self-help', 'novel', 'biography', 'ideas')
 CORNERS = ('physics', 'chemistry', 'biology', 'body', 'animals', 'plants', 'oceans', 'space', 'environment', 'maths', 'made things', 'cities')
 MOODS = ('light', 'warm', 'calm', 'tense', 'grim')
+GENTLE = ('calm', 'warm')     # what may follow a sad story; nothing light until one of these has been told
 FIELDS = {'key', 'sub', 'side', 'idea', 'mood', 'top', 'turn', 'line', 'more', 'say', 's', 'proof', 'ph', 'scene', 'after', 'new',
-          'kept', 'verse', 'who', 'work', 'at', 'do', 'corner', 'shelf'}
+          'kept', 'verse', 'who', 'work', 'at', 'do', 'corner', 'shelf', 'tell'}   # say: only in posts finished before 27 December 2026; nothing reads it
 DAY_FIELDS = {'fmt', 'date', 'updated', 'posts', 'tomorrow', 'hello', 'bye', 'mkt', 'made', 'dropped', 'cut', 'read', 'raised'}   # the last three: older files. Nothing reads them any more
 N_POSTS, MIN_LIVE = (18, 20), 14
 HAND_IN = 26                  # the first 20 are the day; what comes after them waits in data/bank.json, when it never ages
-SAY_POST, SAY_POEM = 50, 62   # spoken words: a shloka, a shayari or a poem has more, because its verse is read out whole
+TONES = ('verse', 'poem', 'sad', 'news', 'friend', 'play', 'story')   # how a story is told; scripts/make_talk.py says each to the voice in a few words
+TELL_ONE = 135                # seconds: the longest one story may take
+TELL_DAY = (560, 1100)        # seconds of talk in the whole day, its silences not counted. 1100 comes to about 21 minutes recorded, and to ₹28 if the paid key must read all of it
+TELL_MIN = 14                 # stories that can be told, or the day waits for its recording
 COPIED = []                  # sentences the last look at the sources found on their pages, word for word, and not marked as quotes
 OPENED = {}                  # what the last look at the sources could open: {'ok': n, 'of': n}
 FLIPS, YOU_OPEN, SAME_OPEN, ASK_OPEN, NO_TURNS, STUDIES = 3, 6, 3, 2, 7, 7
 FMT3 = '2026-12-24'             # the first day told this way
 FROM_SHELF = 2                 # finished posts a day may take from the reserve
 FIRST_TOP = 95                 # characters: the first screen of a small phone holds this, the picture and the first words of the turn
-SAY_DAY = (560, 950)        # spoken words in the whole day: about 4 to 6 minutes and what a morning's recording costs today
 KEY = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
 FIG = re.compile(r'(?<![\w.])[₹$€£]?\d[\d,]*(?:\.\d+)?%?')
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -133,13 +136,13 @@ def past_days3(before):
 
 # ---------- one post ----------
 KINDS = {str: ('key', 'sub', 'mood', 'idea', 'top', 'line', 'corner', 'do', 'after', 'new', 'who', 'work', 'at', 'shelf'),
-         list: ('turn', 'more', 'say', 's', 'proof'), dict: ('ph', 'scene', 'verse')}
+         list: ('turn', 'more', 's', 'proof'), dict: ('ph', 'scene', 'verse')}
 
 
 def kind_faults(p):
     """a field that isn't even the right kind of thing: nothing else about such a post can be judged"""
     return [f'{f} is {"text" if t is str else "a list" if t is list else "an object {...}"} (docs/FORMAT.md)' for t, fs in KINDS.items() for f in fs
-            if p.get(f) is not None and not isinstance(p[f], t)] + [f'{f} holds something that is not text' for f in ('turn', 'more', 'say') if isinstance(p.get(f), list)
+            if p.get(f) is not None and not isinstance(p[f], t)] + [f'{f} holds something that is not text' for f in ('turn', 'more') if isinstance(p.get(f), list)
             and not all(isinstance(x, str) or f == 'more' and isinstance(x, dict) and all(isinstance(y, str) for y in x.values()) for x in p[f])] + ([] if p.get('key') else ['key is missing'])
 
 
@@ -224,7 +227,7 @@ def shape_faults(p, old=False):
                 bad(f'{{{w}|...}}: the meaning is one plain sentence')
     if V.TERM.search(str(p.get('top')) + ' '.join(p['turn']) + str(p.get('line'))):
         bad('{word|meaning} belongs in more only; the face needs no dictionary')
-    for t in C.walk_strings({k: v for k, v in p.items() if k not in ('s', 'ph', 'proof')}):
+    for t in C.walk_strings({k: v for k, v in p.items() if k not in ('s', 'ph', 'proof', 'tell')}):
         if re.search(r'[<>`\\]|["]|\*', t[1]):
             bad(f'{t[0]} holds a character the page can’t show plainly (straight quotes, <, >, * or a backslash). Use “ ” and ’')
             break
@@ -370,33 +373,88 @@ def _deva(t):
     return re.sub(r'[^\u0900-\u0963]', '', str(t)).replace('ः', '').replace('म्', 'ं')
 
 
-def say_faults(p):
-    s = p.get('say')
-    if not (isinstance(s, list) and len(s) == 2 and all(isinstance(x, str) and x.strip() for x in s)):
-        return ['say is two spoken parts: [the ordinary side, the underside with the line]']
-    out, tx = [], ' '.join(s)
-    hi, n, _ = C._brief_mix(tx)
-    top = SAY_POEM if p.get('verse') else SAY_POST
-    if not 22 <= n <= top:
-        out.append(f'say is {n} words; about 40 is right and {top} is the most (each word is paid for, and the listener is making chai)')
-    if re.search(r'\d', tx):
-        out.append('say has digits; write numbers as they are spoken (seventeen percent, दस रुपये)')
-    if p.get('verse'):
-        q = tx   # lines quoted in English don't count: the talk around them is Hindi
-        for x in (p.get('verse') or {}).get('lines') or []:
-            if not C.DEVA.search(str(x)):
-                q = re.sub(r'\W+'.join(map(re.escape, re.findall(r'\w+', str(x)))), ' ', q, flags=re.I)
+def talk_sec(t):
+    """about how long the voice speaks for a text, without its silences (make_briefing.likely_sec)"""
+    import make_briefing
+    return make_briefing.likely_sec(re.sub('[“”]', '', t))
+
+
+def tell_faults(p):
+    """the story as it is told aloud. Its faults cost the story its sound, never the post its place (import_day.py)"""
+    t = p.get('tell')
+    if not isinstance(t, dict):
+        return ['tell is missing: the story told aloud, {"tone", "turn", "say", "s", "proof"} (docs/FORMAT.md)']
+    out, say, turn, tone = [], t.get('say'), t.get('turn'), t.get('tone')
+    if set(t) - {'tone', 'turn', 'say', 's', 'proof'}:
+        out.append('tell has only tone, turn, say, s and proof')
+    if not (isinstance(say, list) and 2 <= len(say) <= 9 and all(isinstance(x, str) and x.strip() for x in say)):
+        return out + ['tell.say is a list of 2 to 9 spoken paragraphs']
+    if not (isinstance(turn, int) and not isinstance(turn, bool) and 0 < turn < len(say)):
+        out.append(f'tell.turn is the paragraph where the underside starts, counting from 0: a number from 1 to {len(say) - 1}')
+    tx, v, sub, mood = ' '.join(say), p.get('verse') or {}, p.get('sub'), p.get('mood')
+    want = 'verse' if sub in ('shloka', 'shastra') and v else 'poem' if sub in ('shayari', 'poem') else 'sad' if mood == 'grim' else ''
+    if tone not in TONES:
+        out.append(f'tell.tone is one of {", ".join(TONES)}')
+    elif want and tone != want:
+        out.append(f'tell.tone is {want} here: {"somebody died in it" if want == "sad" else "it carries a verse"}')
+    elif not want and (tone == 'sad' or tone == 'verse' and sub != 'shastra') or tone == 'play' and mood != 'light' or tone == 'friend' and mood == 'tense':
+        out.append(f'tell.tone {tone} does not fit a post whose mood is {mood}: play only for light, sad only for grim, verse only for a shloka or a shastra')
+    m = re.search(r'\d|[<>\[\]{}*_#|"]', tx)
+    if m:
+        out.append(f'tell.say holds “{m.group(0)}”: numbers are written as they are spoken (eighteen forty-one, fifteen years), and nothing but words and stops goes to the voice')
+    m = re.search(r'\b(long|short|medium) pause\b', tx, re.I)
+    if m:
+        out.append('tell.say holds a stage direction; the voice would read it out')
+    m = SAAL.search(tx)
+    if m:
+        out.append(f'“{m.group(0)}” is not how anyone says it. Numbers, years, dates and money stay English: “fifteen years”, “five hundred rupees”')
+    sec = talk_sec(tx)
+    if not 14 <= sec <= TELL_ONE:
+        out.append(f'the telling would take {sec:.0f} seconds; a small story needs half a minute, a verse a minute and a half, and {TELL_ONE} is the most')
+    lines = [str(x) for x in v.get('lines') or []]
+    deva = any(C.DEVA.search(x) for x in lines)
+    if deva:
+        miss = [x for x in lines if not _has_line(x, tx)]
+        if miss:
+            out.append(f'the verse is spoken word for word; missing from tell.say: {miss[0][:40]}')
+        elif want == 'verse' and not verse_para(p):
+            out.append('the Sanskrit stands in a paragraph of its own in tell.say, copied from verse.lines and nothing else in it: the voice recites that paragraph as Sanskrit')
+    if want in ('verse', 'poem'):
+        q = tx
+        for x in lines if not deva else []:
+            q = re.sub(r'\W+'.join(map(re.escape, re.findall(r'\w+', x))), ' ', q, flags=re.I)
         hi, n, _ = C._brief_mix(q)
-        if n and hi / n < .8:
-            out.append(f'say is {round(100 * hi / n)}% Hindi; a verse and its meaning are spoken about 90% in Hindi')
-        v = p.get('verse') or {}
-        if any(C.DEVA.search(str(x)) for x in v.get('lines') or []):
-            miss = [x for x in v['lines'] if not _has_line(x, tx)]
-            if miss:
-                out.append(f'the verse is spoken word for word; missing from say: {miss[0][:40]}')
-    elif n and not .22 <= hi / n <= .62:
-        out.append(f'say is {round(100 * hi / n)}% Hindi (Devanagari); the talking is about 60% English and 40% Hindi')
-    return out
+        if n and hi / n < .66:
+            out.append(f'tell.say is {round(100 * hi / n)}% Hindi; a verse and what it means are told about 90% in Hindi, names and numbers apart')
+    word = lambda x: re.findall(r"[^\W_]+", V.norm(x).lower())
+    face = [word(x) for x in (p.get('top') or '', *(p.get('turn') or []), *(x for x in p.get('more') or [] if isinstance(x, str)))]
+    quoted = {tuple(w[i:i + 9]) for x in re.findall(r'“([^”]+)”', ' '.join([text_of(p), tx])) + lines + [str(p.get('line') or '')] for w in [word(x)] for i in range(len(w) - 8)}
+    runs = {tuple(w[i:i + 9]) for w in face for i in range(len(w) - 8)} - quoted
+    w = word(tx)
+    hit = next((w[i:i + 9] for i in range(len(w) - 8) if tuple(w[i:i + 9]) in runs), None)
+    if hit:
+        out.append(f'tell.say reads the page aloud: “{" ".join(hit)}”. The listener has the page. Tell it another way (the line may be said as it stands)')
+    s, pr = t.get('s') or [], t.get('proof') or []
+    if not (isinstance(s, list) and len(s) <= 2 and all(isinstance(x, list) and len(x) == 2 and all(isinstance(y, str) for y in x) and re.match(r'^https://[^\s/]+\.[^\s/]+/\S*$', x[1]) for x in s)):
+        return out + ['tell.s is up to 2 more pages you opened for the telling: ["Publisher", "https://the exact page"], or leave it out']
+    n = len(p.get('s') or []) + len(s)
+    if not (isinstance(pr, list) and all(isinstance(x, list) and len(x) == 2 and isinstance(x[0], int) and 1 <= x[0] <= n and isinstance(x[1], str) and 3 <= len(x[1].split()) <= 60 for x in pr)):
+        return out + [f'tell.proof is [[page, "the page’s own words"], ...], 3 to 60 words each, where pages 1 to {n} are those in s and then those in tell.s']
+    if not pr and mood != 'grim' and sec > 40:
+        out.append('tell.proof is empty: the telling brings one true thing the page hasn’t got. Copy the words it stands on, from a page in s or a new one in tell.s')
+    return out + heard_faults(p)
+
+
+SAAL = re.compile(r"\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|(?:thir|four|fif|six|seven|eigh|nine)teen|(?:twen|thir|for|fif|six|seven|eigh|nine)ty(?:[- ]\w+)?|hundred|thousand) (?:साल|रुपये|रुपए)")
+
+
+def verse_para(p):
+    """which paragraph of tell.say is the Sanskrit and nothing else (its number + 1), 0 when there is none"""
+    want = _deva(''.join(str(x) for x in (p.get('verse') or {}).get('lines') or []))
+    for i, x in enumerate((p.get('tell') or {}).get('say') or []):
+        if want and difflib.SequenceMatcher(None, _deva(x), want, autojunk=False).ratio() > .93:
+            return i + 1
+    return 0
 
 
 def _has_line(line, tx):
@@ -405,24 +463,74 @@ def _has_line(line, tx):
     return sum(x in b for x in a) >= .8 * len(a)
 
 
-SAME_NAME = {'america': 'us', 'american': 'us', 'britain': 'uk', 'england': 'english'}
+SAME_NAME = {'america': r'(?:us|u\.s|united states)', 'american': r'(?:us|u\.s|united states)', 'britain': r'(?:uk|u\.k|british)', 'england': 'english', 'europeans': r'europe\w*', 'european': r'europe\w*'}
 NUMBER = set('one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty '
              'seventy eighty ninety hundred thousand lakh crore million half since later even now today yesterday tomorrow ok'.split())
 
 
-def voice_names(p):
-    """a name the voice says is a name the post has: the spoken words are written apart, and the posts change after them"""
-    text = V.norm(' '.join(t for _, t in C.walk_strings({k: v for k, v in p.items() if k not in ('say', 's', 'proof', 'ph', 'scene')}))).lower()
-    out = []
-    for t in p.get('say') or []:
-        for w in dict.fromkeys(re.findall(r"\b[A-Z][A-Za-z\u00C0-\u024F-]+", re.sub(r"[’'](?:s|re|ve|ll|d|m)\b", '', V.norm(t)))):
-            x = w.lower()
-            if x in V.SMALL or x in V.LINK or x in NUMBER or x in text or re.search(rf"\b{SAME_NAME.get(x, x)}\b", text):
-                continue
-            if re.search(rf"(?:^|[.?!।:“]\s*){w}\b", V.norm(t)) and not re.search(rf"[^.?!।:“\s]\s+{w}\b", V.norm(t)):
-                continue   # it only begins a sentence
-            out.append(f'the voice says “{w}”, and the post never does: the spoken words are from an older version, or the post left it out')
+_ONES = {w: i for i, w in enumerate('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split())}
+_TENS = {w: 10 * i for i, w in enumerate('- - twenty thirty forty fifty sixty seventy eighty ninety'.split()) if i > 1}
+_BIG = {'thousand': 10 ** 3, 'lakh': 10 ** 5, 'million': 10 ** 6, 'crore': 10 ** 7, 'billion': 10 ** 9}
+
+
+def said_numbers(t):
+    """the numbers a text says in English words: eighteen forty-one is 1841, eighty thousand two hundred and four is 80204"""
+    out, run = [], []
+    def close():
+        groups, tot, cur = [], 0, None   # groups: two-digit numbers said one after the other, as in a year
+        for w in run:
+            if w in _ONES or w in _TENS:
+                v = _ONES.get(w, _TENS.get(w, 0))
+                if cur is not None and (cur % 10 == 0 and cur % 100 and v < 10 or cur % 100 == 0 and cur):
+                    cur += v
+                else:
+                    groups += [cur] if cur is not None else []
+                    cur = v
+            elif w == 'hundred':
+                cur = (cur or 1) * 100
+            elif w in _BIG:
+                tot, cur = tot + (cur or 1) * _BIG[w], None
+        groups += [cur] if cur is not None else []
+        if tot:
+            out.append(tot + sum(groups))
+        elif len(groups) == 2 and 10 <= groups[0] <= 20 and 10 <= groups[1] < 100:
+            out.append(groups[0] * 100 + groups[1])
+        else:
+            out.extend(groups)
+    for w in re.findall(r"[a-z]+|[^\sa-z-]", V.norm(t).lower()) + ['.']:
+        if w in _ONES or w in _TENS or w in _BIG or w == 'hundred' or w == 'and' and run and run[-1] in (*_BIG, 'hundred'):
+            run.append(w)
+        elif run:
+            close()
+            run = []
     return out
+
+
+def heard_faults(p):
+    """a name or a number the voice says stands in the post or in a proof: whatever is told aloud is as true as what is printed"""
+    t = p.get('tell') or {}
+    have = ' '.join([*(x for _, x in C.walk_strings({k: v for k, v in p.items() if k not in ('say', 'tell', 'ph', 'scene', 's')})), *(x[1] for x in t.get('proof') or []), *(' '.join(x) for x in (p.get('s') or []) + (t.get('s') or []))])
+    text, out = V.norm(have).lower(), []
+    say = [x for i, x in enumerate(t.get('say') or [])]
+    for x_ in say:
+        x_ = re.sub(r"[’'](?:s|re|ve|ll|d|m)\b", '', V.norm(x_))
+        for w in dict.fromkeys(re.findall(r"\b[A-Z][A-Za-z\u00C0-\u024F-]+", x_)):
+            x = w.lower()
+            if x in V.SMALL or x in V.LINK or x in NUMBER or x in KNOWN or x in text or re.search(rf"\b{SAME_NAME.get(x, x)}\b", text):
+                continue
+            if re.search(rf"(?:^|[.?!।:“,]\s*){w}\b", x_) and not re.search(rf"[^.?!।:“,\s]\s+{w}\b", x_):
+                continue   # it only begins a sentence
+            out.append(f'the voice says “{w}”, and neither the post nor a proof does. Add the page’s words that name it to tell.proof, or leave it out')
+    known = {abs(v) for _, v, _ in _nums(V.norm(have))} | {float(x) for x in re.findall(r'(?<![\d.,])\d+(?![\d,]*\.\d)', V.norm(have).replace(',', ''))} | set(said_numbers(have))
+    for v in dict.fromkeys(said_numbers(' '.join(say))):
+        if v < 13 or v in (15, 20, 30, 50, 100, 1000) or any(abs(v - k) <= max(.6, .06 * k) and not 1100 < v < 2100 or v % 100 == 0 and abs(v - k) <= .08 * k or v == k or v == 100 * k or 100 * v == k for k in known):
+            continue
+        out.append(f'the voice says the number {v}, and neither the post nor a proof has it. Add the page’s words to tell.proof, or leave it out')
+    return out
+
+
+KNOWN = set('hindi english urdu sanskrit persian phone whatsapp upi atm india indian monday tuesday wednesday thursday friday saturday sunday january february march april may june july '
+            'august september october november december sutras google ok tv ac am pm'.split())
 
 
 def science_faults(p):
@@ -470,7 +578,7 @@ def post_faults(p, ctx):
     out = shape_faults(p)
     if not isinstance(p.get('turn'), list) or not all(isinstance(x, str) for x in p.get('turn') or ['']):
         return out
-    out += V.face_faults(p) + V.all_faults(p) + science_faults(p) + proof_faults(p) + borrowed_faults(p) + say_faults(p) + verse_faults(p, ctx['W'], ctx['printed'], ctx['no'])
+    out += V.face_faults(p) + V.all_faults(p) + science_faults(p) + proof_faults(p) + borrowed_faults(p) + verse_faults(p, ctx['W'], ctx['printed'], ctx['no'])
     key, idea = p.get('key'), stems(p.get('idea'))
     if key in ctx['keys']:
         out.append(f'the key {key} was used before')
@@ -510,8 +618,11 @@ def order_faults(P):
     for a, b in zip(P, P[1:]):
         if a.get('sub') == b.get('sub'):
             out.append(f'{a.get("key")} and {b.get("key")} are both {a.get("sub")} and stand side by side')
-        if a.get('mood') == 'grim' and b.get('mood') in ('grim', 'tense'):
-            out.append(f'{b.get("key")} is heavy right after a grim post; put something light or calm between them')
+        if a.get('mood') == 'grim' and b.get('mood') not in GENTLE:
+            out.append(f'{b.get("key")} is {b.get("mood")} right after a sad story. Nobody goes from a funeral to a joke: a calm or warm post comes next')
+    for a, _, b in zip(P, P[1:], P[2:]):
+        if a.get('mood') == 'grim' and b.get('mood') == 'light':
+            out.append(f'{b.get("key")} is light, and a sad story was only one post before it; let two calm or warm ones pass first')
     w = [i for i, p in enumerate(head) if p.get('sub') in OLD_WORDS]
     for i, j in zip(w, w[1:]):
         if j - i < 3:
@@ -520,9 +631,20 @@ def order_faults(P):
         out.append('the first post is heavy; open the day with the one a sleepy person would smile or stop at')
     if len(P) > 13 and all(p.get('mood') == 'grim' for p in P[-2:]):
         out.append('the day ends on two sad posts; put a lighter one last')
-    if sum(p.get('mood') == 'grim' for p in head) > 2:
-        out.append(f'more than two grim posts among the first {HEAD}')
+    sad, soft = (sum(p.get('mood') in m for p in P) for m in (('grim',), GENTLE))
+    if sad > 2:
+        out.append('more than two grim posts in a day')
+    elif len(P) >= N_POSTS[0] and sad and soft < len(P) - HEAD + 2 * sad:   # the app picks 15 of 20 for each reader, and there must always be gentle ones left to stand after the sad one
+        out.append(f'{soft} posts are calm or warm; with {sad} sad, at least {len(P) - HEAD + 2 * sad} of {len(P)}, so that every reader’s 15 has some to follow it')
     return out
+
+
+def after_sad(p, last, before):
+    """what it costs to put a post here, when the one before it (or the one before that) was sad. The app counts the same way (22-choose.js)"""
+    m = p.get('mood')
+    if last and last.get('mood') == 'grim':
+        return {'calm': 0, 'warm': 8}.get(m, 90)
+    return 60 if before and before.get('mood') == 'grim' and m == 'light' else 0
 
 
 def arrange(P):
@@ -546,7 +668,8 @@ def arrange(P):
             def cost(p):
                 same = sum(x.get('sub') == p.get('sub') for x in left)   # the kind with most posts left goes first, so none is stranded
                 f = [(V.words(str((x or {}).get('top') or '')) or [''])[0].lower() for x in (last, p)]   # two that both begin with You
-                return (100 * bool(last and last.get('sub') == p.get('sub')) + 30 * (f[0] == f[1] and f[0] not in ('', 'the', 'a')) + 50 * (p.get('mood') in ('grim', 'tense') and (not last or last.get('mood') == 'grim'))
+                return (100 * bool(last and last.get('sub') == p.get('sub')) + 30 * (f[0] == f[1] and f[0] not in ('', 'the', 'a')) + 50 * (p.get('mood') in ('grim', 'tense') and not last)
+                        + after_sad(p, last, out[-2] if len(out) > 1 else None) + (p.get('mood') == 'grim') * (40 if len(out) + (prev is not None) * 9 < 3 or sum(x.get('mood') in GENTLE for x in left) < 2 else -15)
                         - 6 * same + left.index(p) * .1)
             p = min(k or left, key=cost)
             left.remove(p)
@@ -612,8 +735,8 @@ def face_mark(p):
 
 
 def script_hash(d):
-    """the words the voice will read, as one short mark: made.text, and scripts/make_briefing.py compares it before it pays"""
-    w = [d.get('hello'), d.get('bye')] + [[p.get('key'), p.get('top'), p.get('turn'), p.get('line'), p.get('say')] for p in posts_of(d)]
+    """the faces of the day as one short mark: made.text, and scripts/make_briefing.py compares it before anything is read"""
+    w = [d.get('hello'), d.get('bye')] + [[p.get('key'), p.get('top'), p.get('turn'), p.get('line')] for p in posts_of(d)]
     return hashlib.sha256(json.dumps(w, ensure_ascii=False).encode()).hexdigest()[:16]
 
 
@@ -725,19 +848,7 @@ def day_faults(d, live=False):
         less = [x for q in poets(str(d.get('date')), W)[1].values() for x in q[:HIS_TURN]]
         if got and set(got) <= {x['id'] for x in W if x.get('his')}:
             out.append('both poets are famous; one of the two goes to a writer who should be better known: ' + ', '.join(x['n'] for x in less))
-    # spoken
-    tot = hi = n_ = 0
-    for p in P[:N_POSTS[1]]:
-        s = p.get('say')
-        if isinstance(s, list):
-            h, n1, _ = C._brief_mix(' '.join(map(str, s)))
-            tot += n1
-            if not p.get('verse'):
-                hi, n_ = hi + h, n_ + n1
-    if not SAY_DAY[0] * (.7 if live else 1) <= tot <= SAY_DAY[1]:
-        out.append(f'the spoken parts come to {tot} words; {SAY_DAY[0]} to {SAY_DAY[1]} in all, about 40 a post')
-    if n_ and not .33 <= hi / n_ <= .47:
-        out.append(f'the talking is {round(100 * hi / n_)}% Hindi over the day; about 40% (Devanagari), the rest English')
+    out += tell_day(d, live)
     for f in ('hello', 'bye'):
         x = d.get(f)
         if not (isinstance(x, str) and 4 <= len(C.BRIEF_TOKEN.findall(x)) <= 34 and not re.search(r'\d', x)):
@@ -751,6 +862,24 @@ def day_faults(d, live=False):
         out.append('mkt is missing: the last closes of the five markets, each row by itself ({"rows": []} when you could confirm none)')
     else:
         out += [f'mkt {k}: {x}' if k else f'mkt {x}' for k, x in mkt_faults(d['mkt'], d.get('date')).items()]
+    return out
+
+
+def tell_day(d, live=False):
+    """the telling over the whole day: how long, and how much of it is Hindi"""
+    P = [p for p in posts_of(d)[:N_POSTS[1]] if isinstance(p.get('tell'), dict) and isinstance(p['tell'].get('say'), list)]
+    out, hi, n = [], 0, 0
+    if not P:
+        return out
+    sec = sum(talk_sec(' '.join(map(str, p['tell']['say']))) for p in P)
+    if sec > TELL_DAY[1] or not live and sec < TELL_DAY[0]:
+        out.append(f'the stories take {sec:.0f} seconds of talk together; {TELL_DAY[0]} to {TELL_DAY[1]} for 20. ' + ('Shorten the ones that lose least' if sec > TELL_DAY[1] else 'Most of them stop too early'))
+    for p in P:
+        if not p.get('verse') and p.get('sub') != 'shastra':
+            h, n1, _ = C._brief_mix(' '.join(map(str, p['tell']['say'])))
+            hi, n = hi + h, n + n1
+    if n > 400 and not .33 <= hi / n <= .57 and not live:
+        out.append(f'the talk is {round(100 * hi / n)}% Hindi over the day, verses apart; 40 to 50% is how people here speak (Hindi words in Devanagari)')
     return out
 
 
@@ -929,6 +1058,20 @@ def live_faults(d, fetch=None):
     return by, f'{len(urls)} pages: {ok} opened, {sum(1 for s, _ in res.values() if s == "unknown")} could not be read from here; {seen} of {checked} proofs found word for word'
 
 
+def tell_live(p, fetch=None):
+    """the proofs of the telling, looked for on their pages"""
+    t, out = p.get('tell') or {}, []
+    pages = [u for _, u in (p.get('s') or []) + (t.get('s') or [])]
+    for n, q in t.get('proof') or []:
+        st, h = (fetch or C.fetch_page)(pages[n - 1])
+        if st == 'gone':
+            out.append(f'tell: the page {pages[n - 1]} does not open')
+        elif st == 'ok' and not h.lstrip().startswith('%PDF') and _has_story(h) and _flat(q) not in _flat(h) and _flat(q) not in _raw(h):
+            near = _nearest(q, h)
+            out.append(f'tell.proof is not on the page word for word: “{q[:110]}”' + (f'. The page says: “{near[:200]}”' if near else ''))
+    return out
+
+
 # ---------- for check_day.py ----------
 def check(D, published=False):
     """published: a day already in data/, as the import left it (posts may have been left out, and later rules may differ)"""
@@ -939,8 +1082,9 @@ def check(D, published=False):
         return D
     by, day = faults(D.d, live=published, published=published)
     for p in posts_of(D.d) if not published else []:
-        if not kind_faults(p) and voice_names(p):
-            by.setdefault(str(p.get('key')), []).extend(voice_names(p))
+        f = [] if kind_faults(p) or posts_of(D.d).index(p) >= N_POSTS[1] and not p.get('tell') else tell_faults(p)
+        if f:
+            by.setdefault(str(p.get('key')), []).extend(f)
     for k, f in by.items():
         for x in f:
             D.bad(k, x)
@@ -957,6 +1101,9 @@ def check(D, published=False):
 def check_live(D):
     by, note = live_faults(D.d)
     print('Sources: ' + note)
+    for p in posts_of(D.d):
+        for x in tell_live(p) if p.get('tell') and not tell_faults(p) else []:
+            D.bad(str(p.get('key')), x)
     for k, f in by.items():
         for x in f:
             D.bad(k, x)
@@ -1077,7 +1224,7 @@ def reserve_problems():
     P = json.load(open(os.path.join(C.ROOT, 'lib', 'reserve.json'), encoding='utf-8'))['posts']
     W, no, out, seen = C.roster()['writers'], C.roster()['no'], [], {}
     for p in P:
-        f = (say_faults(p) + voice_names(p) if p.get('say') else []) + shape_faults({**p, 'say': 'x'}) + V.face_faults(p) + V.all_faults(p) + science_faults(p) + proof_faults(p) + borrowed_faults(p) + scene_faults(p)
+        f = shape_faults(p) + V.face_faults(p) + V.all_faults(p) + science_faults(p) + proof_faults(p) + borrowed_faults(p) + scene_faults(p)
         f += [x for x in verse_faults(p, W, {}, no) if 'say' not in x]
         f += C.photo_problems(p['ph']) if p.get('ph') is not None else []
         out += [f'{p.get("key")}: {x}' for x in f]

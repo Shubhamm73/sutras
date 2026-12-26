@@ -11,11 +11,11 @@ It refuses, and changes nothing, when:
 - the date is not today or yesterday in India (IST), so a stale or future file never goes out.
 --redo (a planned redo, DAILY-EDITION "Redo of today"): replaces the day only when it is today in India and the
 newest published day. Its old entries leave data/index.json and data/history-YYYY-MM.json. A past day is still never replaced.
-The recording costs the owner money, so a changed day never makes it again: it stays, without the parts whose words changed
-(scripts/make_briefing.py: a day is recorded once). A post that leaves the day this way is kept in data/history-told.json.
---finish: the same for a day that is live but was never recorded, because a fault of style was left.
+A changed day never makes the recording again: it stays, without the stories whose posts changed (scripts/make_briefing.py: a day is
+recorded once). A post that leaves the day this way is kept in data/history-told.json.
+--finish: the same for a day that is live but was never recorded, because a fault was left.
 The new file must be whole. --way DATE [pushed] [redo] says which of these a run does (import-day.yml); it never says finish for a day
-that was paid for.
+that has its recording.
 --correct (AGENTS.md "If something breaks": a published day with a wrong fact): replaces any published day,
 past or today, only when run by hand on the person's own ask, never by a workflow or the daily run. The corrected
 day keeps every key the published day had (later days link to them), must pass the checker by its own date's
@@ -186,6 +186,14 @@ def clean3(d, live):
         left_out.append([k, f[0]])
         for x in f:
             print(f'::warning title=Left out: {k}::{x}')
+    quiet = []   # a telling that fails costs the story its sound, never the post its place
+    for p in day3.posts_of(d):
+        f = day3.tell_faults(p) + (day3.tell_live(p, fetch) if live and p.get('tell') and p.get('key') not in by else [])
+        if f and p.get('key') not in by:
+            quiet.append([p['key'], f[0]])
+            print(f'::warning title=Not told aloud: {p["key"]}::' + '; '.join(f))
+        if f:
+            p.pop('tell', None)
     keep = []
     for p in day3.posts_of(d):   # of two posts that tell one idea, or share a key, the later one goes
         twin = next((q for q in keep if q['key'] == p['key'] or day3.same_idea(day3.stems(q.get('idea')), day3.stems(p.get('idea')))), None)
@@ -211,6 +219,9 @@ def clean3(d, live):
     day = [x for x in day if x not in off]
     for x in off:
         print('::warning::' + x)
+    for x in day3.tell_day(d, live=True):   # too long only means that the spares at the end are told last, and first left out if money is needed
+        print('::warning::' + x)
+        day = [y for y in day if y != x]
     day = [x for x in day if not x.startswith('mkt')]   # a figure never costs the day, nor the other figures
     fill_mkt(d)
     # leaving a post out, and putting the rest in order, can set two alike side by side. That is ours, not the writer's, and never costs the day
@@ -220,9 +231,12 @@ def clean3(d, live):
         print('::warning::after leaving a post out: ' + x)
     bar = bar + [x for x in day if not day3.HARD.match(x)]   # a fault of style never costs the morning, only the recording, until the writer puts it right
     day = [x for x in day if day3.HARD.match(x)]
+    n = sum('tell' in p for p in d['posts'])
+    if n < min(day3.TELL_MIN, len(d['posts'])):
+        bar.append(f'only {n} of {len(d["posts"])} stories can be told aloud. ' + '; '.join(f'{k}: {x}' for k, x in quiet[:8]))
     d['made'] = {'rules': day3.RULES, 'at': datetime.now(IST).replace(microsecond=0).isoformat(),
                  'checks': ['format', 'voice', 'proofs copied', 'no repeats'] + ([note] if live else []),
-                 'left_out': left_out, 'bar': bar or 'passed', 'text': day3.script_hash(d)}
+                 'left_out': left_out, 'untold': quiet, 'bar': bar or 'passed', 'text': day3.script_hash(d)}
     for x in bar:
         print(f'::warning title=Not recorded until this is put right and the file is pushed again (DAILY-EDITION.md, Publish)::{x}')
     if day:
@@ -379,13 +393,13 @@ def told(old, d, ds):
 
 def way(ds, pushed, redo):
     """what a run does with a day: 'new', 'done' (it is live and stays), 'redo' (the owner's word), or 'finish': the day is live, but its
-    file had a fault, so it was never recorded, and the writer sends it again, whole. A day that was paid for is never 'finish'"""
+    file had a fault, so it was never recorded, and the writer sends it again, whole. A day that has its recording is never 'finish'"""
     import make_briefing as M
     if not os.path.exists(os.path.join(DATA, f'day-{ds}.json')):
         return 'new'
     if not pushed:
         return 'done'
-    return 'redo' if redo else 'finish' if not M.paid_runs(ds) and M.held(ds) else 'done'
+    return 'redo' if redo else 'finish' if not M.recorded(ds) and M.held(ds) else 'done'
 
 
 def main(argv):
@@ -477,6 +491,13 @@ def main(argv):
 
     if redo and fmt3:
         told(old, d, ds)
+    if fmt3:   # the telling is for the voice (data/audio/talk-DATE.json); a reader's phone doesn't fetch it
+        import make_talk
+        if not correct:
+            make_talk.write_talk(d)
+        for p in d['posts']:
+            p.pop('tell', None)
+            p.pop('say', None)
     put(d, ds, redo or correct)
     if fmt3 and not correct:
         bank()

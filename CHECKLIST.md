@@ -4,6 +4,15 @@
 "Always make sure polished, refined, and smooth like butter experience across all app is a must have and non-negotiable."
 Nothing goes live that misses this: every tap, swipe, screen and transition, including older parts that a change touches, is checked on screen at phone, tablet landscape and laptop sizes and timed for smoothness (scripts/feel_check.mjs and scripts/scroll_perf.mjs) before it is pushed.
 
+## 26 Dec 2026: the spoken briefing becomes a wise friend (his asks, 12:24 to 3:45 PM IST), rules 4.0
+"It should feel like a friend talking to you, but a very wise and knowledgeable friend." "Dynamically allocated time for each post based on their topic, their intensity."
+- [x] 26 December told again in the new way on his free key. He heard it at 3:45 PM: "Everything looks fine."
+- [x] Every morning: the writer tells each story in `tell`, in other words than the page and with one more true thing (DAILY-EDITION.md, Telling it aloud; docs/GOLD.md, Told aloud). The checker looks at length, Hindi, numbers, names, proofs and the verse. A telling that fails costs the story its sound, never its place.
+- [x] "The paid key only been used if there is no other option": the free key reads first and waits up to 40 minutes. Then the paid one, only for what is missing, half price only, ₹28 a day at most. recorded.json says which key read each day. The paid way is untried: Google's half-price page doesn't name this voice.
+- [x] "The pronunciation need to be very native to Sanskrit": a shloka is read from its own letters as a part of its own, recited slowly, every short a sounded. Five ways were tried; this one came first.
+- [x] "Whenever there is a sad news, this following news never should be very happily or very funny": two calm or warm posts after a sad one, in the file and in every reader's own 15 (scripts/test_order.mjs), and a longer quiet before the next.
+- [ ] His ear: the shloka of the first morning made this way.
+
 ## 26 Dec 2026: the thread off its picture (his ask, 3:45 PM IST, with a screenshot: "make sure this should never happen again")
 - [x] He saw it only while the briefing moved the page. The briefing rested on a post with its picture already up to a quarter open: the thing had moved, the outline round it had not, and the thread's start was already pulled away. So it was on 16 of that day's 20 posts on a phone. By hand the same moment was over in a blink.
 - [x] The outline now lets go before the picture moves, and a plain thread runs down the margin and along the foot in its place, whole, until the picture is open. The briefing rests only where a picture is shut or open.

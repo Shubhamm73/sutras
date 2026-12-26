@@ -17,11 +17,13 @@ function choose(P,seed,want=wantOf(P),cnt=cntOf(P)){const rnd=i=>(hash(seed+'|'+
  if(any&&rest.length){const S=rest.filter(p=>out.some(q=>q.sub==p.sub&&!must(q))).sort((a,b)=>likes(a)-likes(b)||rnd(a.id)-rnd(b.id));odd=S[0];if(odd){const q=out.filter(x=>x.sub==odd.sub&&!must(x)).sort((a,b)=>fit(a)-fit(b))[0];out[out.indexOf(q)]=odd}}
  return order(out.slice(0,want),pos)}
 /* reading order: the file's own order as far as it goes, and: the first is never grim, no kind twice in a row, verses and shastras apart
-   from each other, a light one after a heavy one. Two posts change places while that makes the day better */
+   from each other. After a sad one the day comes back slowly: a calm one, then a calm or a warm one, and nothing light until two have
+   passed (scripts/day3.py counts the same way). Two posts change places while that makes the day better */
+const after=(q,p,z)=>q=='grim'?{calm:0,warm:25,tense:220}[p]??400:z=='grim'?{light:260,tense:30,grim:60}[p]||0:0;
 const VERSY=/^(shloka|shastra|shayari|poem)$/;
 function order(L,pos){const o=L.slice().sort((a,b)=>pos.get(a.id)-pos.get(b.id)),at=new Map(o.map((p,i)=>[p.id,i]));
- const cost=o=>{let c=0;o.forEach((p,i)=>{c+=Math.abs(i-at.get(p.id))*1.6;const q=o[i-1],z=o[i-2];if(!q){c+=p.mood=='grim'?400:HEAVY[p.mood]*3;return}if(p.sub==q.sub)c+=100;if(z&&p.sub==z.sub)c+=8;if(VERSY.test(p.sub)&&(VERSY.test(q.sub)||z&&VERSY.test(z.sub)))c+=50;if(HEAVY[q.mood]>=2&&HEAVY[p.mood]>=1)c+=HEAVY[p.mood]*7;if(p.mood=='grim'&&(i==o.length-1||i<4))c+=30});return c};
- let best=cost(o);for(let r=0;r<8;r++){let d=0;for(let i=0;i<o.length;i++)for(let j=i+1;j<o.length;j++){[o[i],o[j]]=[o[j],o[i]];const c=cost(o);if(c<best-1e-6){best=c;d=1}else[o[i],o[j]]=[o[j],o[i]]}if(!d)break}
+ const cost=o=>{let c=0;o.forEach((p,i)=>{c+=Math.abs(i-at.get(p.id))*1.6;const q=o[i-1],z=o[i-2];if(!q){c+=p.mood=='grim'?400:HEAVY[p.mood]*3;return}if(p.sub==q.sub)c+=100;if(z&&p.sub==z.sub)c+=8;if(VERSY.test(p.sub)&&(VERSY.test(q.sub)||z&&VERSY.test(z.sub)))c+=50;c+=after(q.mood,p.mood,z&&z.mood);if(q.mood=='tense'&&HEAVY[p.mood]>=2)c+=HEAVY[p.mood]*7;if(p.mood=='grim'&&(i==o.length-1||i<4))c+=30});return c};
+ let best=cost(o);for(let r=0;r<12;r++){let d=0;for(let i=0;i<o.length;i++)for(let j=i+1;j<o.length;j++){[o[i],o[j]]=[o[j],o[i]];const c=cost(o);if(c<best-1e-6){best=c;d=1}else[o[i],o[j]]=[o[j],o[i]]}if(!d)break}
  return o}
 const followed=k=>['p:'+k,'x:'+k,'t:'+k].some(i=>ST.read[i]||ST.saved[i]||ST.seen[i])||Object.keys(ST.read).some(i=>i.endsWith(':'+k));
 /* the reader's day */

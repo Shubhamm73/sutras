@@ -788,11 +788,13 @@ function choose(P,seed,want=wantOf(P),cnt=cntOf(P)){const rnd=i=>(hash(seed+'|'+
  if(any&&rest.length){const S=rest.filter(p=>out.some(q=>q.sub==p.sub&&!must(q))).sort((a,b)=>likes(a)-likes(b)||rnd(a.id)-rnd(b.id));odd=S[0];if(odd){const q=out.filter(x=>x.sub==odd.sub&&!must(x)).sort((a,b)=>fit(a)-fit(b))[0];out[out.indexOf(q)]=odd}}
  return order(out.slice(0,want),pos)}
 /* reading order: the file's own order as far as it goes, and: the first is never grim, no kind twice in a row, verses and shastras apart
-   from each other, a light one after a heavy one. Two posts change places while that makes the day better */
+   from each other. After a sad one the day comes back slowly: a calm one, then a calm or a warm one, and nothing light until two have
+   passed (scripts/day3.py counts the same way). Two posts change places while that makes the day better */
+const after=(q,p,z)=>q=='grim'?{calm:0,warm:25,tense:220}[p]??400:z=='grim'?{light:260,tense:30,grim:60}[p]||0:0;
 const VERSY=/^(shloka|shastra|shayari|poem)$/;
 function order(L,pos){const o=L.slice().sort((a,b)=>pos.get(a.id)-pos.get(b.id)),at=new Map(o.map((p,i)=>[p.id,i]));
- const cost=o=>{let c=0;o.forEach((p,i)=>{c+=Math.abs(i-at.get(p.id))*1.6;const q=o[i-1],z=o[i-2];if(!q){c+=p.mood=='grim'?400:HEAVY[p.mood]*3;return}if(p.sub==q.sub)c+=100;if(z&&p.sub==z.sub)c+=8;if(VERSY.test(p.sub)&&(VERSY.test(q.sub)||z&&VERSY.test(z.sub)))c+=50;if(HEAVY[q.mood]>=2&&HEAVY[p.mood]>=1)c+=HEAVY[p.mood]*7;if(p.mood=='grim'&&(i==o.length-1||i<4))c+=30});return c};
- let best=cost(o);for(let r=0;r<8;r++){let d=0;for(let i=0;i<o.length;i++)for(let j=i+1;j<o.length;j++){[o[i],o[j]]=[o[j],o[i]];const c=cost(o);if(c<best-1e-6){best=c;d=1}else[o[i],o[j]]=[o[j],o[i]]}if(!d)break}
+ const cost=o=>{let c=0;o.forEach((p,i)=>{c+=Math.abs(i-at.get(p.id))*1.6;const q=o[i-1],z=o[i-2];if(!q){c+=p.mood=='grim'?400:HEAVY[p.mood]*3;return}if(p.sub==q.sub)c+=100;if(z&&p.sub==z.sub)c+=8;if(VERSY.test(p.sub)&&(VERSY.test(q.sub)||z&&VERSY.test(z.sub)))c+=50;c+=after(q.mood,p.mood,z&&z.mood);if(q.mood=='tense'&&HEAVY[p.mood]>=2)c+=HEAVY[p.mood]*7;if(p.mood=='grim'&&(i==o.length-1||i<4))c+=30});return c};
+ let best=cost(o);for(let r=0;r<12;r++){let d=0;for(let i=0;i<o.length;i++)for(let j=i+1;j<o.length;j++){[o[i],o[j]]=[o[j],o[i]];const c=cost(o);if(c<best-1e-6){best=c;d=1}else[o[i],o[j]]=[o[j],o[i]]}if(!d)break}
  return o}
 const followed=k=>['p:'+k,'x:'+k,'t:'+k].some(i=>ST.read[i]||ST.saved[i]||ST.seen[i])||Object.keys(ST.read).some(i=>i.endsWith(':'+k));
 /* the reader's day */
@@ -1457,14 +1459,15 @@ async function cuesReady(C){PL.C=C;if(!C)return;PL.cue=PL.seg.map(s=>s.n>=0&&s.n
 function cueFor(C,p,n){if(!C||!p)return null;const L=C['world/'+p.corner]&&p.sub=='world'?C['world/'+p.corner]:C[p.sub]||C[Object.keys(WASSUB).find(o=>WASSUB[o]==p.sub)];if(!Array.isArray(L)||!L.length)return null;const u=PL.used||(PL.used={});let k=(hash(PL.d+'|'+p.sub)+n)%L.length;if(L.length>1&&u[p.sub]===k)k=(k+1)%L.length;u[p.sub]=k;const x=L[k];return x&&typeof x.f=='string'&&/^[\w-]+\.(mp3|ogg|m4a)$/.test(x.f)?x:null}
 const later2=(f,ms)=>{const g=PL.gap;PL.w=setTimeout(()=>{if(PL.on&&PL.gap===g&&g)f()},ms)};
 let gapN=0;
-/* from one part to the next */
+/* from one part to the next. After a sad one the quiet is longer, before the bell says anything */
+const easeOf=(S,i)=>{const q=S[i-1],p=q&&q.n>=0&&q.n<LIST.length&&LIST[q.n];return p&&p.mood=='grim'?1800:0};
 function nextPart(i){const n=PL.seg[i];if(!n){stop();return}clearTimeout(PL.w);clearTimeout(PL.z);PL.z=0;PL.gap=++gapN;PL.held=0;PL.to=i;PL.a.pause();PL.i=i;PL.open=-1;const p=n.n>=0&&n.n<LIST.length?LIST[n.n]:null,first=!PL.seg.slice(0,i).some(x=>x.n>=0);
  follow(n,0);bar();media();pp();
- const go=()=>{PL.gap=0;PL.a.currentTime=n.t0;PL.a.playbackRate=rateOf();PL.a.play().catch(()=>{PL.play=false;pp()})},bead=()=>{ring(i)};PL.go=go;
- if(SET.bell===false||!p){later2(()=>{if(p)bead();go()},p?1200:900);return}
- const x=first?{f:'bell.mp3',dur:2.2}:PL.cue&&PL.cue[i]||cueFor(PL.C,p,n.n);if(!x||!PL.C){later2(()=>{bead();later2(go,850)},650);return}
+ const go=()=>{PL.gap=0;PL.a.currentTime=n.t0;PL.a.playbackRate=rateOf();PL.a.play().catch(()=>{PL.play=false;pp()})},bead=()=>{ring(i)},ease=easeOf(PL.seg,i);PL.go=go;
+ if(SET.bell===false||!p){later2(()=>{if(p)bead();go()},(p?1200:900)+ease);return}
+ const x=first?{f:'bell.mp3',dur:2.2}:PL.cue&&PL.cue[i]||cueFor(PL.C,p,n.n);if(!x||!PL.C){later2(()=>{bead();later2(go,850)},650+ease);return}
  const c=PL.c||(PL.c=new Audio);c.src=CUEB[x.f]||CUEDIR+x.f;c.muted=false;c.playbackRate=rateOf();let done=0;const end=()=>{if(done)return;done=1;c.onended=c.onerror=null;later2(go,350)};
- later2(()=>{bead();c.onended=end;c.onerror=end;const pr=c.play();if(pr)pr.catch(end);/* a clip that hangs never stops the reading */later2(end,((+x.dur||3)+2.5)*1000/rateOf())},600)}
+ later2(()=>{bead();c.onended=end;c.onerror=end;const pr=c.play();if(pr)pr.catch(end);/* a clip that hangs never stops the reading */later2(end,((+x.dur||3)+2.5)*1000/rateOf())},600+ease)}
 const rateOf=()=>[.88,1,1.15][{s:0,f:2}[SET.rate]??1];
 /* the bead lights: on the player's thread, and on the page */
 function ring(i){const b=$$('.pb',player)[i];if(b){b.classList.add('on');if(!RM.matches)b.animate([{transform:'scale(.4)'},{transform:'scale(2.3)',offset:.3},{transform:'none'}],{duration:900,easing:'ease-out'})}const s=PL.seg[i],a=s&&s.n>=0&&artOf(s.n);if(a&&!RM.matches){const t=$('.top',a);t.animate([{opacity:.45},{opacity:1}],{duration:900,easing:'ease-out'})}buzz(5)}
@@ -1518,7 +1521,7 @@ const natPos=()=>NAT.pos+(NAT.play?(performance.now()-NAT.at)*NAT.rate:0);
 /* what 34 asks of its own player, answered by the phone's */
 const NATA={get currentTime(){const s=PL.seg[PL.i],q=NAT.parts[PL.i];return s&&q?s.t0+Math.max(0,natPos()-q.gap)/1000:0},set currentTime(v){},get playbackRate(){return NAT.rate},set playbackRate(v){NAT.pos=natPos();NAT.at=performance.now();NAT.rate=v;APP.say('ear',{do:'rate',rate:v})},play(){APP.say('ear',{do:'play'});return Promise.resolve()},pause(){APP.say('ear',{do:'pause'})}};
 function natParts(S,C){PL.used={};return S.map((s,i)=>{const p=s.n>=0&&s.n<LIST.length?LIST[s.n]:null,first=!S.slice(0,i).some(x=>x.n>=0),o={key:p?p.key:'',title:p?p.top:s.n<0?'Good morning':'Until tomorrow',kind:p?kindName(p):'Today’s briefing',t0:s.t0,t1:s.t1,cue:'',cueDur:0,before:0,after:0};
-  if(!i)return{...o,gap:0};if(SET.bell===false||!p){o.before=p?1200:900}else{const x=first?{f:'bell.mp3',dur:2.2}:cueFor(C,p,s.n);if(!x||!C)o.before=1500;else{o.before=600;o.after=350;o.cue=CUEDIR+x.f;o.cueDur=+x.dur||3}}
+  if(!i)return{...o,gap:0};if(SET.bell===false||!p){o.before=p?1200:900}else{const x=first?{f:'bell.mp3',dur:2.2}:cueFor(C,p,s.n);if(!x||!C)o.before=1500;else{o.before=600;o.after=350;o.cue=CUEDIR+x.f;o.cueDur=+x.dur||3}}o.before+=easeOf(S,i);
   return{...o,gap:o.before+o.after+o.cueDur*1000}})}
 const natUrl=(d,J)=>'data/audio/brief-'+d+'.mp3'+(+J.size||+J.dur?'?v='+(+J.size||+J.dur):'');
 const natOn=d=>{PL.nat=true;PL.on=true;PL.play=true;PL.gap=0;PL.d=d;PL.D=0;PL.i=0;PL.seg=[];PL.open=-1;PL.wait=true;PL.a=NATA;NAT.rung=-1;NAT.play=false;NAT.pos=0;NAT.rate=rateOf()};
