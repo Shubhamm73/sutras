@@ -254,6 +254,14 @@ with contextlib.redirect_stdout(io.StringIO()):
     I.keep_recording(one, ds); a = len(json.load(open(f'{M.OUT}/brief-{ds}.json'))['parts'])
     I.keep_recording(new, ds); b = [p.get('to') for p in json.load(open(f'{M.OUT}/brief-{ds}.json'))['parts']]
 ok(a == len(parts) and len(b) == a - 1 and pick[2]['key'] not in b, 'a correction loses the recording, or keeps a part that no longer fits')
+# a told recording (scripts/make_talk.py) says it in its own words: a story goes only when the face of its post changed
+json.dump({'src': 'talk', 'parts': [{'ch': 'hello', 'say': 'x'}] + [{'ch': 'post', 'to': p['key'], 'say': 'told another way', 'of': D.face_mark(p)} for p in pick]}, open(f'{M.OUT}/brief-{ds}.json', 'w'))
+face = copy.deepcopy(new)
+face['posts'][1]['line'] += ' And so on.'
+with contextlib.redirect_stdout(io.StringIO()):
+    I.keep_recording(new, ds); a = len(json.load(open(f'{M.OUT}/brief-{ds}.json'))['parts'])
+    I.keep_recording(face, ds); b = [p.get('to') for p in json.load(open(f'{M.OUT}/brief-{ds}.json'))['parts']]
+ok(a == len(pick) + 1 and len(b) == a - 1 and pick[1]['key'] not in b, 'a told recording loses a story whose post stands, or keeps one whose post changed')
 M.render = real
 # 10. what tomorrow's path was tried with on 25 December: a whole morning in a folder of its own. Only the voice and the terms are left out
 import shutil, subprocess
