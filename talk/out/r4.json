@@ -7,31 +7,6 @@
   "banana-candy-jargonelle-pear",
   "bye"
  ],
- "finish": "STOP",
- "usage": {
-  "promptTokenCount": 1191,
-  "candidatesTokenCount": 7978,
-  "totalTokenCount": 9169,
-  "promptTokensDetails": [
-   {
-    "modality": "TEXT",
-    "tokenCount": 1191
-   }
-  ],
-  "candidatesTokensDetails": [
-   {
-    "modality": "AUDIO",
-    "tokenCount": 7978
-   }
-  ],
-  "serviceTier": "standard"
- },
- "head": {
-  "x-gemini-service-tier": "standard",
-  "x-xss-protection": "0",
-  "x-frame-options": "SAMEORIGIN",
-  "x-content-type-options": "nosniff"
- },
  "sec": 319.1,
- "heard": "(not heard: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.)"
+ "heard": ""
 }
