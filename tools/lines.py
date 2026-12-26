@@ -48,8 +48,12 @@ def line(f):
     c = ~grow(~grow(m, 3), 3); m = c | m                       # small gaps closed, so spokes and strings don't break the line
     foot = max(1, round(h * .035)); ys = np.nonzero(m.any(1))[0].max(); xs = np.nonzero(m[ys - foot:ys + 1].any(0))[0]
     if xs[-1] - xs[0] > 0: m[ys - 1:ys + 1, xs[0]:xs[-1] + 1] = True  # the ground between two feet
+    for x in range(xs[0], xs[-1] + 1):                        # a base drawn at a slant leaves a slit above that ground: closed
+        up = np.nonzero(m[ys - 2 * foot:ys - 1, x])[0]
+        if len(up): m[ys - 2 * foot + up[0]:ys, x] = True
     o = np.array(walk(largest(m)), float)[:, ::-1]
-    yb = o[:, 1].max(); low = o[o[:, 1] >= yb - foot]; L = low[low[:, 0].argmin()]; R = low[low[:, 0].argmax()]
+    # the two feet: the corners furthest down and out, so the thread goes straight up from the ground and never runs back along it
+    L = o[(2.5 * o[:, 1] - o[:, 0]).argmax()]; R = o[(2.5 * o[:, 1] + o[:, 0]).argmax()]
     i, j = (int(np.hypot(*(o - q).T).argmin()) for q in (L, R)); q = o[i:j+1] if i < j else np.vstack([o[i:], o[:j+1]])  # clockwise: left foot, over the top, right foot
     if len(q) < 5: q = o
     s = np.array([np.convolve(np.pad(q[:, n], 2, mode='edge'), np.ones(5) / 5, 'valid') for n in (0, 1)]).T; s[0], s[-1] = q[0], q[-1]

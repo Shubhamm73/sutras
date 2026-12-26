@@ -172,10 +172,11 @@ jobs:
           retention-days: 14
 
       - name: Every picture of the day through its whole turn
-        # one that goes blank, stays shut or jumps is swapped for a safe one (scripts/app_check.mjs, part scenes). It never holds a day back
+        # one that goes blank, stays shut or jumps is swapped for a safe one (scripts/app_check.mjs, part scenes), and
+        # a thread that doesn't fit its picture gives way to the plain one. It never holds a day back
         if: steps.go.outputs.go == 'yes' && steps.imp.outputs.ok != 'no'
         continue-on-error: true
-        timeout-minutes: 5
+        timeout-minutes: 8
         env:
           D: ${{ steps.day.outputs.date }}
         run: |
