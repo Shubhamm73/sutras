@@ -23456,5 +23456,340 @@
 "chunk": "073-r1-move",
 "fail": []
 }
+},
+"h095": {
+"h095.1": {
+"heard": "Slow on the way down,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.89,
+"speech_sec": 2.38,
+"wpm": 126,
+"wpm_no_pauses": 126,
+"pauses": [],
+"pitch": 171,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "074-r1-move",
+"fail": []
+}
+},
+"h096": {
+"h096.1": {
+"heard": "split squat,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.12,
+"speech_sec": 1.54,
+"wpm": 78,
+"wpm_no_pauses": 103,
+"pauses": [
+0.38
+],
+"pitch": 200,
+"peak_db": -4.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "074-r1-move",
+"fail": []
+}
+},
+"h097": {
+"h097.1": {
+"heard": "left foot forward, right foot back, hands on your hips,",
+"match": 1.0,
+"misses": 0,
+"sec": 5.72,
+"speech_sec": 5.46,
+"wpm": 110,
+"wpm_no_pauses": 138,
+"pauses": [
+0.48,
+0.62
+],
+"pitch": 193,
+"peak_db": -4.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "074-r1-move",
+"fail": []
+}
+},
+"h098": {
+"h098.1": {
+"heard": "now the right foot forward.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.03,
+"speech_sec": 4.32,
+"wpm": 69,
+"wpm_no_pauses": 69,
+"pauses": [],
+"pitch": 188,
+"peak_db": -10.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "074-r1-move",
+"fail": []
+}
+},
+"h099": {
+"h099.1": {
+"heard": "Drop straight down, back knee close to the floor.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.87,
+"speech_sec": 4.6,
+"wpm": 117,
+"wpm_no_pauses": 154,
+"pauses": [
+1.1
+],
+"pitch": 178,
+"peak_db": -7.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "074-r1-move",
+"fail": []
+}
+},
+"h100": {
+"h100.1": {
+"heard": "Push up through your front heel.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.9,
+"speech_sec": 2.68,
+"wpm": 134,
+"wpm_no_pauses": 134,
+"pauses": [],
+"pitch": 183,
+"peak_db": -6.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "074-r1-move",
+"fail": []
+}
+},
+"h101": {
+"h101.1": {
+"heard": "Don't rush.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.49,
+"speech_sec": 2.12,
+"wpm": 85,
+"wpm_no_pauses": 99,
+"pauses": [
+0.3
+],
+"pitch": 192,
+"peak_db": -11.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "074-r1-move",
+"fail": []
+}
+},
+"h102": {
+"h102.1": {
+"heard": "Band deadlift.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.29,
+"speech_sec": 2.26,
+"wpm": 53,
+"wpm_no_pauses": 62,
+"pauses": [
+0.34
+],
+"pitch": 188,
+"peak_db": -7.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "074-r1-move",
+"fail": []
+}
+},
+"h103": {
+"h103.1": {
+"heard": "Stand on the band, one end in each hand, knees soft.",
+"match": 1.0,
+"misses": 0,
+"sec": 7.03,
+"speech_sec": 5.96,
+"wpm": 111,
+"wpm_no_pauses": 155,
+"pauses": [
+0.54,
+0.3,
+0.86
+],
+"pitch": 189,
+"peak_db": -3.700000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "074-r1-move",
+"fail": []
+}
+},
+"h104": {
+"h104.1": {
+"heard": "Squeeze your glutes and stand tall.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.9,
+"speech_sec": 2.96,
+"wpm": 122,
+"wpm_no_pauses": 122,
+"pauses": [],
+"pitch": 192,
+"peak_db": -5.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "074-r1-move",
+"fail": []
+}
+},
+"h105": {
+"h105.1": {
+"heard": "Feel the stretch behind your legs.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.58,
+"speech_sec": 2.4,
+"wpm": 150,
+"wpm_no_pauses": 150,
+"pauses": [],
+"pitch": 185,
+"peak_db": -5.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "074-r1-move",
+"fail": []
+}
+},
+"h106": {
+"h106.1": {
+"heard": "One leg calf raise.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.92,
+"speech_sec": 2.5,
+"wpm": 96,
+"wpm_no_pauses": 138,
+"pauses": [
+0.76
+],
+"pitch": 189,
+"peak_db": -6.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "074-r1-move",
+"fail": []
+}
+},
+"h107": {
+"h107.1": {
+"heard": "Face the wall, one hand on it and stand on your left foot.",
+"match": 1.0,
+"misses": 0,
+"sec": 7.43,
+"speech_sec": 5.98,
+"wpm": 130,
+"wpm_no_pauses": 197,
+"pauses": [
+0.4,
+0.62,
+1.0
+],
+"pitch": 178,
+"peak_db": -6.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "074-r1-move",
+"fail": []
+}
+},
+"h108": {
+"h108.1": {
+"heard": "Now the right foot.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.84,
+"speech_sec": 2.76,
+"wpm": 87,
+"wpm_no_pauses": 141,
+"pauses": [
+0.7,
+0.36
+],
+"pitch": 175,
+"peak_db": -10.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "074-r1-move",
+"fail": []
+}
+},
+"h109": {
+"h109.1": {
+"heard": "All the way up and hold for a second.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.3,
+"speech_sec": 3.12,
+"wpm": 173,
+"wpm_no_pauses": 173,
+"pauses": [],
+"pitch": 199,
+"peak_db": -7.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "074-r1-move",
+"fail": []
+}
+},
+"h110": {
+"h110.1": {
+"heard": "Lower slowly, heel to the floor.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.96,
+"speech_sec": 3.62,
+"wpm": 99,
+"wpm_no_pauses": 122,
+"pauses": [
+0.3,
+0.38
+],
+"pitch": 178,
+"peak_db": -7.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "074-r1-move",
+"fail": []
+}
+},
+"h111": {
+"h111.1": {
+"heard": "Wall to be Alice raise.",
+"match": 0.5,
+"misses": 4,
+"sec": 3.43,
+"speech_sec": 2.44,
+"wpm": 74,
+"wpm_no_pauses": 74,
+"pauses": [],
+"pitch": 186,
+"peak_db": -6.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "074-r1-move",
+"fail": [
+"words"
+]
+}
 }
 }
