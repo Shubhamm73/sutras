@@ -13,7 +13,7 @@ const thingOK=n=>typeof n=='string'&&THINGS[n];
 /* a wide thing (a crowd, a train) is a smudge inside somebody's chest: it is their shadow instead */
 const insideWay=o=>{const t=THINGS[o.b];return!INSIDE.has(o.a)?'opens':t&&t[0]/t[1]>2.25?'shadow':'inside'};
 function sceneOf(p){const s=isObj(p.scene)?p.scene:null,k=pickScene(p),L=n=>LIGHTS[n]?n:null;let o;
- if(p.ph){const g=p.mood=='grim';o={how:!g&&s&&thingOK(s.b)?'lift':'look',b:s&&s.b,light:L(s&&s.light)||k.light,light2:L(s&&s.light2)||k.light2,focus:!g&&s&&Array.isArray(s.focus)&&s.focus.every(x=>+x>=0&&+x<=100)?s.focus.map(Number):[50,p.ph.h>p.ph.w*1.05?22:42],u:p.ph.u,alt:p.ph.alt}}
+ if(p.ph){const g=p.mood=='grim';o={how:!g&&s&&thingOK(s.b)?'lift':'look',b:s&&s.b,light:L(s&&s.light)||k.light,light2:L(s&&s.light2)||k.light2,focus:!g&&s&&Array.isArray(s.focus)&&s.focus.every(x=>+x>=0&&+x<=100)?s.focus.map(Number):[50,p.ph.h>p.ph.w*1.05?22:42],at:!g&&!!s&&Array.isArray(s.focus)&&s.focus.every(x=>+x>=0&&+x<=100),u:p.ph.u,alt:p.ph.alt}}
  else if(p.mood=='grim')o={how:'still',a:s&&thingOK(s.a)?s.a:k.a,light:'grey',light2:'grey',place:s&&PLACES.includes(s.place)?s.place:'hills'};
  else if(s&&HOWS.includes(s.how)&&thingOK(s.a)&&(thingOK(s.b)||s.how=='counts'||s.how=='still'))o={how:s.how,a:s.a,b:s.b,n:Math.max(0,+s.n|0)||1,of:Math.min(20,Math.max(2,+s.of|0||10)),light:L(s.light)||k.light,light2:L(s.light2)||L(s.light)||k.light2,place:PLACES.includes(s.place)?s.place:'table'};
  else o={...k,...(s&&thingOK(s.a)?{a:s.a}:{}),...(s&&thingOK(s.b)?{b:s.b}:{}),light:L(s&&s.light)||k.light,light2:L(s&&s.light2)||k.light2};
@@ -24,7 +24,7 @@ const SDA=CSS.supports('animation-timeline:view()')&&CSS.supports('timeline-scop
 document.documentElement.classList.add(SDA?'sda':'nosda');
 const COL=(e,o)=>{e.style.setProperty('--c1',LIGHTS[o.light]||'#8E8B86');e.style.setProperty('--c2',LIGHTS[o.light2]||LIGHTS[o.light]||'#8E8B86')};
 /* fills one stage. o: the scene; the box keeps its size before, during and after, so nothing ever jumps */
-async function fill(box,o){if(box._o===o&&(box._on||box._busy))return;box._o=o;box._busy=1;const mine=box._n=(box._n||0)+1;
+async function fill(box,o){if(box._o===o&&(box._on||box._busy))return;box._o=o;box._busy=1;box._alt=0;const mine=box._n=(box._n||0)+1;
  try{let st;
   if(o.u){st=o.how=='lift'?await SCN.draw(o,box):el('st w-look');const w=el('sl ph'),m=new Image;m.alt=o.alt||'';m.decoding='async';m.draggable=false;m.referrerPolicy='no-referrer';w.style.setProperty('--fx',o.focus[0]+'%');w.style.setProperty('--fy',o.focus[1]+'%');m.style.objectPosition=o.focus[0]+'% '+o.focus[1]+'%';w.append(m);
    const ok=new Promise((y,n)=>{m.onload=y;m.onerror=n});m.src=o.u;
@@ -33,8 +33,8 @@ async function fill(box,o){if(box._o===o&&(box._on||box._busy))return;box._o=o;b
    st.append(w,el('sl hush'));
    const real=st,ro=o;
    try{await Promise.race([ok,new Promise((_,n)=>setTimeout(n,1500))]);if(m.decode)await m.decode()}catch(e){/* no photo, or a slow one: the scene the app would have drawn stands in. A late photo takes its place only while nobody is looking */
-    ok.then(()=>m.decode?m.decode():0).then(()=>{const put=()=>{if(mine!==box._n||!box.isConnected)return;const r=box.getBoundingClientRect();if(box._un?box._un():r.bottom<0||r.top>innerHeight){COL(box.closest('[data-id]')||box,ro);box.replaceChildren(real);box._in&&box._in();box._re&&box._re()}else setTimeout(put,900)};put()}).catch(()=>{});
-    o={...pickScene(box._p||{sub:'news',top:''}),seed:1};if(thingOK(ro.b)){o.b=ro.b;o.light2=ro.light2;if(o.how=='counts'||o.how=='still')o.how='over'}if(o.how=='inside')o.how=insideWay(o);COL(box.closest('[data-id]')||box,o);st=await SCN.draw(o,box)}}
+    ok.then(()=>m.decode?m.decode():0).then(()=>{const put=()=>{if(mine!==box._n||!box.isConnected)return;const r=box.getBoundingClientRect();if(box._un?box._un():r.bottom<0||r.top>innerHeight){COL(box.closest('[data-id]')||box,ro);box._alt=0;box.replaceChildren(real);box._in&&box._in();box._re&&box._re()}else setTimeout(put,900)};put()}).catch(()=>{});
+    o={...pickScene(box._p||{sub:'news',top:''}),seed:1};if(thingOK(ro.b)){o.b=ro.b;o.light2=ro.light2;if(o.how=='counts'||o.how=='still')o.how='over'}if(o.how=='inside')o.how=insideWay(o);COL(box.closest('[data-id]')||box,o);st=await SCN.draw(o,box);if(mine===box._n)box._alt=1}}
   else st=await SCN.draw(o,box);
   if(mine!==box._n)return;box.replaceChildren(st);box._in&&box._in();box._on=1;st.animate&&!RM.matches&&st.animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease-out'})}
  catch(e){if(mine===box._n){box.replaceChildren(el('st w-none'));box._on=1}}

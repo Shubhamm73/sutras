@@ -1,7 +1,8 @@
 /* ---------- सूत्र: the thread. It starts as the line the word hangs from, runs through every post and is tied off at the end.
    Between two posts it draws a figure of its own; in a scene it is the ground, and then the outline of the thing standing on it
-   (art/lines.json, made by tools/lines.py); as the scene opens it is pulled through and hangs beside the words, with one bead a post.
-   Its path comes from the date and the posts, so no two are alike. Pieces:  hd (from the word), G (between posts), S (in a scene),
+   (art/lines.json, made by tools/lines.py). The outline is there only while the picture is shut: it lets go before the thing moves, and
+   the thread hangs in the margin and along the foot instead, whole, until the picture is open. Beside the words it has one bead a post.
+   Its path comes from the date and the posts, so no two are alike. Pieces:  hd (from the word), G (between posts), S (in a scene: the outline o, the plain thread v),
    W (beside the words), bead, end (the knot). 25-thread.css moves them: only a dash along a small drawing, a scale and an opacity. ---------- */
 const THR=(()=>{const AB=Array.from({length:92},(_,i)=>String.fromCharCode(35+i)).filter(c=>c!='\\').slice(0,90).join('');
  let J=null,JP=null,over=null,W=0,vh=0,ON=[],HD=null,SV=0;/* how far down the screen it is drawn: --ty in 25-thread.css */const tipY=()=>WIDE()?.8:.72;
@@ -75,24 +76,33 @@ const THR=(()=>{const AB=Array.from({length:92},(_,i)=>String.fromCharCode(35+i)
  /* where the thing stands while the scene is shut: x, y, w, h in the frame of 412 by 360, and the ground under it (10-scene-worker.js) */
  const fit=(n,w,h)=>{const m=THINGS[n],k=Math.min(w/m[0],h/m[1]);return[m[0]*k,m[1]*k]},LID=/^(cooker|gift|clay-pot|pot|tiffin|kettle|ballot-box)$/;
  const stands=o=>{const at=(w,h,cx,b)=>{const[a,c]=fit(o.a,w,h);return{x:cx-a/2,y:b-c,w:a,h:c,g:b}};switch(o.how){case'over':return at(300,176,206,218);case'shadow':return at(150,118,116,242);case'opens':return at(290,LID.test(o.a)?170:250,206,260);case'under':return at(220,112,206,218);case'behind':{const b=at(170,104,206,260);return{x:206-b.w*.95,y:259-(259-b.y)*1.9,w:b.w*1.9,h:b.h*1.9,g:261}}case'inside':{const b=at(300,300,206,334);return{x:206-b.w*.47,y:216-(216-b.y)*.94,w:b.w*.94,h:b.h*.94,g:327}}case'reaches':return at(150,130,92,218);default:return at(300,190,206,218)}};
+ /* the plain thread of a scene: down the margin and across under the picture's foot, from the one side to the other. It touches nothing that moves */
+ const plain=(xa,xb,k,h,r)=>{const q=xa<xb?1:-1,w=Math.abs(xb-xa),a=r(.945,.955),b=r(.975,.99);return soft([[xa,0],[xa,h*.4],[xa+q*r(-1,2),h*.7],[xa+q*3*k,h*.86],[xa+q*16*k,h*(a-.02)],[xa+q*52*k,h*a],[xa+q*w*.4,h*b],[xa+q*w*.7,h*(b-.004)],[xb-q*46*k,h*(a+.012)],[xb-q*13*k,h*(a+.018)],[xb-q*1.5*k,h*(a+.032)],[xb,h*.995],[xb,h]])};
+ /* a count stands in rows (10-scene-worker.js) */
+ const grid=o=>{const N=o.of,cols=N<=5?N:N<=10?5:N<=12?4:N<=15?5:7,rows=Math.ceil(N/cols),cw=340/cols,ch=Math.min(cw*2.3,240/rows);return{cols,rows,cw,ch,y0:190-ch*rows/2,x0:206-cw*cols/2,w:cw*cols,h:ch*rows}};
+ /* how low the loop beside the words must reach to go round all of it */
+ const lowOf=o=>o.u?0:o.how=='counts'?grid(o).y0+grid(o).h+28:outline(o.a)?stands(o).g+19:0;
  /* S: in at the top (xa), down to the ground, over the thing, along the ground, out at the foot (xb). k and ox put the frame on the page */
  let FT=null;const inside=(o,p,xa,xb,k,ox,h,r)=>{FT=null;const T=(x,y)=>[ox+x*k,y*k],q=xa<xb?1:-1;let P,g;
-  if(o.u||p.mood=='grim'||o.how=='counts'||!outline(o.a)){
-   if(o.u&&p.mood!='grim'){/* a photo: once round what everyone missed */const c=T(o.focus[0]*4.12,Math.min(78,Math.max(26,o.focus[1]))*3.6),a=r(58,74)*k,b=a*r(.72,.9);P=[[xa,0],[xa,h*.03],[xa+q*10*k,h*.07]];for(let i=0;i<=60;i++){const t=i/60,u=-Math.PI*.7+t*TAU*1.42,e=(.94+.2*t)*(1+.05*S2(t*9));P.push([c[0]+q*C2(u)*a*e,c[1]+S2(u)*b*e])}P.push([xb-q*34*k,h*.8],[xb-q*4*k,h*.88],[xb,h*.95],[xb,h]);return soft(P)}
-   if(o.how=='counts'&&p.mood!='grim'){const N=o.of,cols=N<=5?N:N<=10?5:N<=12?4:N<=15?5:7,rows=Math.ceil(N/cols),cw=340/cols,ch=Math.min(cw*2.3,240/rows),y0=190-ch*rows/2,x0=206-cw*cols/2;P=[[xa,0],[xa,T(0,y0+ch*.6)[1]]];let s=q;for(let j=0;j<rows;j++){const y=y0+(j+1)*ch+3,a=T(s>0?x0+cw*.1:412-x0-cw*.1,y),b=T(s>0?412-x0-cw*.1:x0+cw*.1,y);P.push(a,[a[0]+(b[0]-a[0])*.33,a[1]+1],[a[0]+(b[0]-a[0])*.66,a[1]-1],b);if(j<rows-1)P.push([b[0]+s*cw*.34*k,b[1]+ch*.5*k]);s=-s}if(s==q)P.push([P[P.length-1][0],T(0,316)[1]]);P.push([xb,h*.95],[xb,h]);return soft(P)}
+  if(o.u||p.mood=='grim'||o.how=='counts'){
+   if(o.u&&p.mood!='grim'){/* a photo: once round what everyone missed, when the writer has said where that is */if(!o.at)return'';const c=T(o.focus[0]*4.12,Math.min(78,Math.max(26,o.focus[1]))*3.6),a=r(58,74)*k,b=a*r(.72,.9);P=[[xa,0],[xa,h*.03],[xa+q*10*k,h*.07]];for(let i=0;i<=60;i++){const t=i/60,u=-Math.PI*.7+t*TAU*1.42,e=(.94+.2*t)*(1+.05*S2(t*9));P.push([c[0]+q*C2(u)*a*e,c[1]+S2(u)*b*e])}P.push([xb-q*34*k,h*.8],[xb-q*4*k,h*.88],[xb,h*.95],[xb,h]);return soft(P)}
+   if(o.how=='counts'&&p.mood!='grim'){const{cols,rows,cw,ch,y0,x0}=grid(o);P=[[xa,0],[xa,T(0,y0+ch*.6)[1]]];let s=q;for(let j=0;j<rows;j++){const y=y0+(j+1)*ch+3,a=T(s>0?x0+cw*.1:412-x0-cw*.1,y),b=T(s>0?412-x0-cw*.1:x0+cw*.1,y);P.push(a,[a[0]+(b[0]-a[0])*.33,a[1]+1],[a[0]+(b[0]-a[0])*.66,a[1]-1],b);if(j<rows-1)P.push([b[0]+s*cw*.34*k,b[1]+ch*.5*k]);s=-s}if(s==q)P.push([P[P.length-1][0],T(0,316)[1]]);P.push([xb,h*.95],[xb,h]);return soft(P)}
    g=216*k;return`M${f1(xa)} 0C${f1(xa)} ${f1(g*.8)} ${f1(xa+q*30*k)} ${f1(g)} ${f1(xa+q*96*k)} ${f1(g)}L${f1(xb-q*96*k)} ${f1(g)}C${f1(xb-q*30*k)} ${f1(g)} ${f1(xb)} ${f1(g*1.12)} ${f1(xb)} ${f1(h)}`}
-  const b=stands(o);P=outline(o.a).map(z=>T(b.x+z[0]*b.w,b.y+z[1]*b.h));if(q<0)P.reverse();g=b.g*k;
+  const out=outline(o.a);if(!out)return'';const b=stands(o);P=out.map(z=>T(b.x+z[0]*b.w,b.y+z[1]*b.h));if(q<0)P.reverse();g=b.g*k;
   const a=P[0],z=P[P.length-1];FT=[a[0],g];const c1=Math.min(60*k,Math.abs(a[0]-xa)*.7),c2=Math.min(60*k,Math.abs(xb-z[0])*.7);
   return`M${f1(xa)} 0C${f1(xa)} ${f1(g*.62)} ${f1(xa)} ${f1(g)} ${f1(xa+q*c1)} ${f1(g)}L${f1(a[0])} ${f1(g)}L${ln(P)}L${f1(z[0])} ${f1(g)}L${f1(xb-q*c2)} ${f1(g)}C${f1(xb)} ${f1(g)} ${f1(xb)} ${f1(g+(h-g)*.4)} ${f1(xb)} ${f1(h)}`};
+ /* a long straight side gets points of its own, or the curve would cut its corners */
+ const close=(P,d)=>P.flatMap((p,i)=>{const z=P[i-1],n=z?Math.ceil(Math.hypot(p[0]-z[0],p[1]-z[1])/d):1;return Array.from({length:n},(_,j)=>{const t=(j+1)/n;return z?[z[0]+(p[0]-z[0])*t,z[1]+(p[1]-z[1])*t]:p})});
  /* in a scene beside the words: a loop thrown from the gutter round the thing, and back to the gutter below. x: the gutter; from y0 to y1.
    k and ox put the frame of 412 by 360 on the page */
- const lasso=(o,x,y0,y1,k,ox,r)=>{FT=null;const T=(a,b)=>[ox+a*k,b*k],lim=y1-10*k,out=o.a&&!o.u&&o.how!='counts'&&outline(o.a);let P;
-  if(!out){/* once round what everyone missed, round the whole count, or round a thing that has no outline of its own */const B=!o.u&&o.a&&o.how!='counts'&&stands(o),c=o.u?T(o.focus[0]*4.12,Math.min(70,Math.max(30,o.focus[1]))*3.6):B?T(B.x+B.w/2,B.y+B.h*.52):T(206,186),a=(o.u?r(60,74):B?Math.max(44,B.w*.66):150)*k,b=o.u?a*r(.72,.9):(B?Math.max(38,B.h*.62):102)*k;P=[[x,y0],[x,y0+10*k],[x-7*k,y0+22*k],[x-34*k,y0+(c[1]-b-y0)*.5+12*k],[c[0]+a*.75,c[1]-b*1.02]];
-   for(let i=0;i<=100;i++){const t=i/100,u=-1.15-t*(TAU+3.15),e=(.94+.14*t)*(1+.03*S2(t*9));/* in over the top, round, and out along the foot: no corner anywhere */P.push([c[0]+C2(u)*a*e,Math.min(lim,c[1]+S2(u)*b*e)])}
+ const lasso=(o,x,y0,y1,k,ox,r)=>{FT=null;if(o.u&&!o.at)return'';const T=(a,b)=>[ox+a*k,b*k],lim=y1-10*k,out=o.a&&!o.u&&o.how!='counts'&&outline(o.a);let P;
+  if(!out){/* once round what everyone missed, or round the whole count, close about it. A thing that has no outline of its own gets none */if(!o.u&&o.how!='counts')return'';
+   const G=!o.u&&grid(o),c=o.u?T(o.focus[0]*4.12,Math.min(70,Math.max(30,o.focus[1]))*3.6):T(206,G.y0+G.h/2),a=o.u?r(60,74)*k:(G.w/2+17)*k,b=o.u?a*r(.72,.9):(G.h/2+14)*k,xp=o.u?1:.27,R=v=>Math.sign(v)*Math.abs(v)**xp;P=[[x,y0],[x,y0+10*k],[x-7*k,y0+22*k],[x-34*k,y0+Math.max(20*k,(c[1]-b-y0)*.5+12*k)],[c[0]+a*.75,c[1]-b*1.02]];
+   for(let i=0;i<=(o.u?100:200);i++){const t=i/(o.u?100:200),u=-1.15-t*(TAU+3.15),e=o.u?(.94+.14*t)*(1+.03*S2(t*9)):.985+.03*t;/* in over the top, round, and out along the foot: no corner anywhere */P.push([c[0]+R(C2(u))*a*e,Math.min(lim,c[1]+R(S2(u))*b*e)])}
    const z=P[P.length-1];P.push([c[0]+a*.9,Math.min(lim,c[1]+b*1.1)],[x-24*k,Math.min(lim,Math.max(c[1]+b*1.1,y1-34*k))],[x-2*k,y1-14*k],[x,y1-1],[x,y1]);return soft(P)}
   const b=stands(o),q=out.map(z=>T(b.x+z[0]*b.w,b.y+z[1]*b.h)).map(p=>[p[0],Math.min(lim-8*k,p[1])]),g=Math.min(lim-8*k,b.g*k),A=q[0],Z=q[q.length-1],l=Math.min(A[0],Z[0]),e=Math.max(A[0],Z[0]);if(A[0]>Z[0])q.reverse();FT=[l,g];
   /* down from the gutter, along the ground in front of the thing, up round its far side, over it, and out again under itself */
-  P=[[x,y0],[x,y0+(g-y0)*.3],[x-(x-e)*.34,y0+(g-y0)*.86],[e+(x-e)*.22,g+7*k],[e-6*k,g+8*k],[(l+e)/2,g+8.5*k],[l+4*k,g+7*k],[l-13*k,g+3*k],[l-9*k,g-4*k],...q,[e+7*k,g+1*k],[e+(x-e)*.4,g+3*k],[x-(x-e)*.2,Math.max(g,y1-26*k)],[x,y1-12*k],[x,y1]];return soft(P)};
+  P=[[x,y0],[x,y0+(g-y0)*.3],[x-(x-e)*.34,y0+(g-y0)*.86],[e+(x-e)*.22,g+7*k],[e-6*k,g+8*k],[(l+e)/2,g+8.5*k],[l+4*k,g+7*k],[l-13*k,g+3*k],[l-9*k,g-4*k],...close(q,7*k),[e+7*k,g+1*k],[e+(x-e)*.4,g+3*k],[x-(x-e)*.2,Math.max(g,y1-26*k)],[x,y1-12*k],[x,y1]];return soft(P)};
  /* the line the word hangs from. At its far end it already draws the figure of the first post, small */
  const headline=(x0,xe,h,rr,fig,r,from)=>{const end=xe-rr-6,P=[[x0,1.5]],F=fig&&(SHUT[fig]||FIG[fig]),wd=Math.min(96,end-from);if(!F||wd<50)return`M${f1(x0)} 1.5L${f1(xe-rr)} 1.5C${f1(xe-rr*.3)} 1.5 ${f1(xe)} ${f1(rr*.3)} ${f1(xe)} ${f1(rr)}L${f1(xe)} ${f1(h)}`;
   const f=F(r),shut=SHUT[fig],c=end-wd/2-r(0,Math.max(0,end-from-wd)*.5),R=shut?15:12;P.push([c-wd/2-20,1.5],[c-wd/2-6,1.5]);if(shut){let b=-9;for(let i=0;i<=40;i++)b=Math.max(b,f(i/40)[1]);const z=f(0),up=Math.min(0,.55-b);P.push([c-R*1.6,1.5]);for(let i=0;i<=110;i++){const o=f(i/110);P.push([c+o[0]*R,1.5+(o[1]+up)*R*env(i/110,.06)])}P.push([c+R*1.6,1.5])}
@@ -122,21 +132,23 @@ const THR=(()=>{const AB=Array.from({length:92},(_,i)=>String.fromCharCode(35+i)
   let was=null,D0=null;const out=[];
   L.forEach((m,i)=>{const p=m.a._p||{id:'end',mood:'calm',sub:'end'},o=m.a._o,r=rng(date+'|'+p.id+'|'+i),right=wide||(was?(SHUT[figs[i]]&&r()<.55?was.right:!was.right):true),k=m.bw/412,grim=p.mood=='grim';
    /* in at one side, out at the other */
-   const xa=side(m,right),xb=side(m,!right),ay=wide?Math.round(m.sh*.2):0,by=wide?Math.round(Math.min(m.sh*.86,SV*.8-(SV-m.sh)/2-10)):m.sh,y2=m.top+ay,ca=col(o.light),cb=col(o.light2,ca);
+   const xa=side(m,right),xb=side(m,!right),ay=wide?Math.round(m.sh*.2):0,bt=wide?Math.round(Math.min(m.sh*.86,SV*.8-(SV-m.sh)/2-10)):m.sh,by=wide&&!grim?Math.round(Math.max(bt,Math.min(m.sh*.985,lowOf(o)*k))):bt,y2=m.top+ay,ca=col(o.light),cb=col(o.light2,ca);
    if(was&&m.sk>was.y){const h=m.sk-was.y,e=strip(was.x,was.y,h,was.c,grim,r);out.push(e);ON.push({k:'W',e,y:was.y,h,x:was.x,c:was.c,gr:grim});was.y=m.sk}
    if(was){const y0=was.y,h=y2-y0,zone=Math.max(40,Math.min(h-10,m.tt-(wide?26:10)-y0)),x0=wide?xa-40:0,w=wide?m.wr-x0:W,e=svg('tG'+(grim?' gr':''),w,h,wide?beside(40,zone,h,grim?'':figs[i],r,w-6):between(was.x,xa,zone,h,grim?'':figs[i],r,9.5,W-9.5),was.c,ca,0,0,0,h,r);if(wide)e.style.left=f1(x0)+'px';e.style.top=f1(y0)+'px';e.style.setProperty('--h',f1(h)+'px');out.push(e);ON.push({k:'G',e,y:y0,h,c:was.c,c2:ca,gr:grim})}
    else if(hr){const x0=hr.left-H.left-2,y0=(bl?bl.getBoundingClientRect().bottom-parseFloat(getComputedStyle(hdw).fontSize)*SHI:hr.top)-H.top,h=y2-y0+2,xe=xa,rr=Math.min(26,h*.3),d=headline(x0,xe,h,rr,figs[0],r,mr?mr.right-H.left+10:hr.right-H.left+150);const e=svg('tG hdl',W,h,d,'#F4C98A',ca,0,0,0,h,r,.4);e.style.top=f1(y0-1.5)+'px';e.style.setProperty('--h',f1(h)+'px');out.push(e);HD={k:'G',e,y:y0-1.5,h,c:'#F4C98A',c2:ca}}
    /* in the scene */
-   if(!wide||!grim){const S=svg('tS'+(i?'':' first')+(grim?' gr':''),wide?Math.max(m.s.offsetWidth,xa-m.sl+10):m.s.offsetWidth,m.sh,wide?lasso(o,xa-m.sl,ay,by,k,m.bx-m.sl,r):inside(o,p,xa-m.sl,xb-m.sl,k,m.bx-m.sl,m.sh,r),ca,grim?ca:cb,0,ay,0,by,r,1.25);
-    /* while the loop is out, the gutter beside it is bare: the thread is in the picture. As the picture turns the gutter shows its thread again, and the loop is drawn in */
-    if(wide){const c=m.a._tm=el('tcv');c.style.cssText=`left:${f1(xa-m.sl-9)}px;top:${ay+1}px;height:${by-ay-2}px`;m.s.append(c)}
-    m.s.append(S);if(!i)D0=[S,S._d,FT];const tk=el('tk');tk.style.top=f1(y2-m.pt)+'px';m.a.append(tk);m.a.style.setProperty('--sh1',(by-ay)+'px');ON.push({k:'S',e:S,y:y2,h:by-ay,a:m.a,c:ca,c2:cb,gr:grim,s:m.s,fi:!i})}else m.a._tm=null;
-   const v0=m.a._v;m.a._v=undefined;if(v0!=null)turned(m.a,v0);
+   const Q=m.a._th={o:null,v:null,c:null};if(!wide||!grim){const sw=wide?Math.max(m.s.offsetWidth,xa-m.sl+10):m.s.offsetWidth,put=(cls,d,far)=>{const e=svg('tS '+cls+(i?'':' first')+(grim?' gr':''),sw,m.sh,d,ca,grim?ca:cb,0,ay,0,by,r,far);m.s.append(e);return e},
+     d=p.plain?'':wide?lasso(o,xa-m.sl,ay,by,k,m.bx-m.sl,r):inside(o,p,xa-m.sl,xb-m.sl,k,m.bx-m.sl,m.sh,r),ft=FT;
+    /* while the loop is out, the gutter beside it is bare: the thread is in the picture. Before the picture turns, the gutter shows its thread again */
+    if(wide&&d){const c=Q.c=el('tcv');c.style.cssText=`left:${f1(xa-m.sl-9)}px;top:${ay+1}px;height:${by-ay-2}px`;m.s.append(c)}
+    if(!wide)Q.v=put('tV',plain(xa-m.sl,xb-m.sl,k,m.sh,rng(date+'|v|'+p.id)),.7);if(d)Q.o=put('tO',d,1.25);const S=Q.o||Q.v;
+    if(!i&&S)D0=[S,S._d,ft];const tk=el('tk');tk.style.top=f1(y2-m.pt)+'px';m.a.append(tk);/* it is whole by the time the tip is at bt, also when it reaches lower */m.a.style.setProperty('--sh1',(bt-ay)+'px');if(S)ON.push({k:'S',e:S,e2:Q.o&&Q.v,y:y2,h:bt-ay,a:m.a,c:ca,c2:cb,gr:grim,s:m.s,fi:!i})}
+   const v0=m.a._v;m.a._v=undefined;turned(m.a,v0==null?-LEAD:v0);
    /* beside the words, down to where the next figure starts */
    const nx=L[i+1],y0=wide?y2:m.top+m.sh,y1=nx?wide?Math.min(nx.tt-90,Math.max(m.ac+14,nx.pt-m.sh+by+12)):Math.min(nx.pt-8,m.ac+14):0;
    if(nx){const e=strip(xb,y0,y1-y0,cb,grim,r,wide?ca:cb);if(!i)e.classList.add('wf');out.push(e);ON.push({k:'W',e,y:y0,h:y1-y0,x:xb,c:cb,gr:grim});if(m.ly){const b=el('tb'+(grim?' gr':''),'<i></i>');b.style.cssText=`left:${f1(xb)}px;top:${f1(m.ly)}px;--tc:${cb}`;out.push(b);ON.push({k:'b',e:b,y:m.ly,h:30})}was={x:xb,y:y1,c:cb,right:!right}}
    else knot(m,xb,cb,L,out,date,y0,wide,H)});
-  over.append(...out);home.prepend(over);tips();DAWN.go();if(!SDA||RM.matches)step3()};
+  over.append(...out);home.prepend(over);sig=place();watchPlace();fl0=fl0||performance.now();tips();DAWN.go();if(!SDA||RM.matches)step3()};
  /* the last post ties it off: one bead for each post turned over, wound from the thread itself */
  const knot=(m,xb,cb,L,out,date,y0,wide,H)=>{const w=$('.kn',m.a);if(!w)return;const q=w.getBoundingClientRect(),yk=q.top-H.top,x0=q.left-H.left,ww=q.width,hh=86,n=L.length-1,r=rng(date+'|knot'),from=xb<x0+ww/2?1:-1;
   const e=yk>y0&&strip(xb,y0,yk-y0,cb,false,r);if(e){out.push(e);ON.push({k:'W',e,y:y0,h:yk-y0,x:xb,c:cb})}
@@ -165,9 +177,12 @@ const THR=(()=>{const AB=Array.from({length:92},(_,i)=>String.fromCharCode(35+i)
   if(early||rp||Math.abs(sw)>.2||Math.abs(sv)>.1||d||y!=sy)sway()})};
  addEventListener('scroll',sway,{passive:true});
  /* browsers that can't tie a movement to the scroll, and readers who want none: the same thread, stepped */
- let sT=0;const step3=()=>{if(sT)return;sT=requestAnimationFrame(()=>{sT=0;const top=scrollY-home.offsetTop,tip=top+SV*tipY();for(const q of ON){const on=q.y<top+vh*1.3&&q.y+q.h>top-vh;let u=(tip-q.y)/q.h;u=u<0?0:u>1?1:u;if(RM.matches)u=1;if(q.k=='S'&&q.e.classList.contains('first'))u=1;if(!on||q.u===u)continue;q.u=u;q.e.style.setProperty('--u',u.toFixed(4))}})};
+ let sT=0;const step3=()=>{if(sT)return;sT=requestAnimationFrame(()=>{sT=0;const top=scrollY-home.offsetTop,tip=top+SV*tipY();for(const q of ON){const on=q.y<top+vh*1.3&&q.y+q.h>top-vh;let u=(tip-q.y)/q.h;u=u<0?0:u>1?1:u;if(RM.matches)u=1;if(q.k=='S'&&q.e.classList.contains('first'))u=1;if(!on||q.u===u)continue;q.u=u;q.e.style.setProperty('--u',u.toFixed(4));if(q.e2)q.e2.style.setProperty('--u',u.toFixed(4))}})};
  if(!SDA||RM.matches)addEventListener('scroll',step3,{passive:true});
  let lT=0;const later=(ms=0)=>{clearTimeout(lT);lT=setTimeout(()=>lines().then(()=>requestAnimationFrame(lay)),ms)};
  addEventListener('resize',()=>{SV=svh();if(home.clientWidth!=W||Math.abs(innerHeight-vh)>vh*.18){/* a tablet turned round: the thread is laid again, and stands there at once, without its first drawing */home.classList.add('relaid');later(160)}});
- return{wake:()=>{st0=performance.now();sy=scrollY;sway()},svh:()=>SV||(SV=svh()),lay:()=>{home.classList.remove('relaid');later()},lines,figures,between,rng,FN,inside,_t:(L,d)=>{const f=figures(L,d);return L.map((p,i)=>{const r=rng(d+'|'+p.id+'|'+i);r();return{f:f[i],d:between(i%2?9:403,i%2?403:9,110,190,p.mood=='grim'?'':f[i],r,9,403)}})}}})();
+ /* a window made lower, a size of text, a line that came late: when a post or its picture is not where it was, the thread is laid again there */
+ let sig='';const place=()=>{const s=$('.stage',home);if(!s)return'';const y=home.getBoundingClientRect().top;return[s.offsetWidth,s.offsetHeight,...$$('.post>.top,.post>.words>.acts',home).map(e=>Math.round(e.getBoundingClientRect().top-y))].join()};
+ let RO=null,fl0=0;const watchPlace=()=>{if(RO||!window.ResizeObserver)return;RO=new ResizeObserver(()=>{if(!over||!over.isConnected||!home.clientWidth)return;const p=place();if(p&&p!=sig){/* once the first drawing is over, without drawing it again */if(performance.now()-fl0>4500&&!home.classList.contains('waits'))home.classList.add('relaid');later(160)}});RO.observe(home)};
+ return{wake:()=>{st0=performance.now();sy=scrollY;sway()},svh:()=>SV||(SV=svh()),lay:()=>{fl0=0;home.classList.remove('relaid');later()},lines,figures,between,rng,FN,inside,_t:(L,d)=>{const f=figures(L,d);return L.map((p,i)=>{const r=rng(d+'|'+p.id+'|'+i);r();return{f:f[i],d:between(i%2?9:403,i%2?403:9,110,190,p.mood=='grim'?'':f[i],r,9,403)}})}}})();
 const SHI=.5985;/* the line a Devanagari word hangs from, above its baseline, in ems. Browsers place the baseline differently, so it is measured */

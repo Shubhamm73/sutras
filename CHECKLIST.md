@@ -4,6 +4,13 @@
 "Always make sure polished, refined, and smooth like butter experience across all app is a must have and non-negotiable."
 Nothing goes live that misses this: every tap, swipe, screen and transition, including older parts that a change touches, is checked on screen at phone, tablet landscape and laptop sizes and timed for smoothness (scripts/feel_check.mjs and scripts/scroll_perf.mjs) before it is pushed.
 
+## 26 Dec 2026: the thread off its picture (his ask, 3:45 PM IST, with a screenshot: "make sure this should never happen again")
+- [x] He saw it only while the briefing moved the page. The briefing rested on a post with its picture already up to a quarter open: the thing had moved, the outline round it had not, and the thread's start was already pulled away. So it was on 16 of that day's 20 posts on a phone. By hand the same moment was over in a blink.
+- [x] The outline now lets go before the picture moves, and a plain thread runs down the margin and along the foot in its place, whole, until the picture is open. The briefing rests only where a picture is shut or open.
+- [x] Seen on the way: outlines that ran back along the ground (a village, a truck, a factory, 20 in all), a loop on the laptop that cut across a standing person's legs and through the people in a count, a window whose corner was cut, and a thread left behind when a laptop's window was made lower.
+- [x] Never again: every edition, before it goes live, has its thread looked at in every picture, by hand and with the briefing moving the page, at phone, tablet and laptop size. An outline that doesn't fit gets the plain thread. All 258 things the app can draw passed.
+- [ ] On his S23, MacBook and tablet, with the briefing on.
+
 ## 25 Dec 2026: Gemini's first edition, read (his ask, 11:37 AM IST)
 - [x] All 20 posts read against the rules and their sources. Strong. Corrected: a line copied whole from its source page, two of Rumi's lines in a later wording than 1926, "failure" for "death" in Gita 3.35, SpaceX's state, a cell's "wall", a bamboo flute, and four claims a little too strong.
 - [x] Rules 3.3 from it: your words and never the page's (checked), the small words are facts too, no shop's blog as proof, no picture twice in a day (checked), one of the two poets is lesser known every day (checked), `do` is one act, India first.
