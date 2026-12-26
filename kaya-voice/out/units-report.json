@@ -21974,5 +21974,409 @@
 "chunk": "069-r1-move",
 "fail": []
 }
+},
+"h018": {
+"h018.1": {
+"heard": "Band shrug.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.81,
+"speech_sec": 1.5,
+"wpm": 80,
+"wpm_no_pauses": 80,
+"pauses": [],
+"pitch": 214,
+"peak_db": -3.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "070-r1-move",
+"fail": []
+}
+},
+"h019": {
+"h019.1": {
+"heard": "Stand on the band, arms long by your sides.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.55,
+"speech_sec": 4.38,
+"wpm": 123,
+"wpm_no_pauses": 145,
+"pauses": [
+0.66
+],
+"pitch": 188,
+"peak_db": -1.7999999523162842,
+"clicks": 0,
+"cut_off": false,
+"chunk": "070-r1-move",
+"fail": []
+}
+},
+"h020": {
+"h020.1": {
+"heard": "Lift your shoulders to your ears and hold.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.45,
+"speech_sec": 3.7,
+"wpm": 130,
+"wpm_no_pauses": 143,
+"pauses": [
+0.34
+],
+"pitch": 205,
+"peak_db": -2.700000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "070-r1-move",
+"fail": []
+}
+},
+"h021": {
+"h021.1": {
+"heard": "Arms stay straight.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.13,
+"speech_sec": 1.52,
+"wpm": 118,
+"wpm_no_pauses": 118,
+"pauses": [],
+"pitch": 178,
+"peak_db": -4.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "070-r1-move",
+"fail": []
+}
+},
+"h022": {
+"h022.1": {
+"heard": "Let them down slowly.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.04,
+"speech_sec": 2.7,
+"wpm": 89,
+"wpm_no_pauses": 102,
+"pauses": [
+0.34
+],
+"pitch": 175,
+"peak_db": -8.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "070-r1-move",
+"fail": []
+}
+},
+"h023": {
+"h023.1": {
+"heard": "Band curl.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.11,
+"speech_sec": 2.92,
+"wpm": 41,
+"wpm_no_pauses": 47,
+"pauses": [
+0.34
+],
+"pitch": 185,
+"peak_db": -7.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "070-r1-move",
+"fail": []
+}
+},
+"h024": {
+"h024.1": {
+"heard": "Stand on the band, palms facing forward.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.13,
+"speech_sec": 3.68,
+"wpm": 114,
+"wpm_no_pauses": 141,
+"pauses": [
+0.7
+],
+"pitch": 191,
+"peak_db": -1.7000000476837158,
+"clicks": 0,
+"cut_off": false,
+"chunk": "070-r1-move",
+"fail": []
+}
+},
+"h025": {
+"h025.1": {
+"heard": "Elbows stay by your ribs.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.17,
+"speech_sec": 1.9,
+"wpm": 158,
+"wpm_no_pauses": 158,
+"pauses": [],
+"pitch": 174,
+"peak_db": -7.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "070-r1-move",
+"fail": []
+}
+},
+"h026": {
+"h026.1": {
+"heard": "Curl up.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.38,
+"speech_sec": 2.34,
+"wpm": 51,
+"wpm_no_pauses": 94,
+"pauses": [
+0.64,
+0.42
+],
+"pitch": 158,
+"peak_db": -7.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "070-r1-move",
+"fail": []
+}
+},
+"h027": {
+"h027.1": {
+"heard": "Lower all the way, slowly.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.8,
+"speech_sec": 3.02,
+"wpm": 99,
+"wpm_no_pauses": 99,
+"pauses": [],
+"pitch": 176,
+"peak_db": -4.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "070-r1-move",
+"fail": []
+}
+},
+"h028": {
+"h028.1": {
+"heard": "Overhead triceps.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.6,
+"speech_sec": 1.52,
+"wpm": 79,
+"wpm_no_pauses": 79,
+"pauses": [],
+"pitch": 204,
+"peak_db": -4.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "070-r1-move",
+"fail": []
+}
+},
+"h029": {
+"h029.1": {
+"heard": "Stand on the band and hold it behind your head. Elbows up.",
+"match": 1.0,
+"misses": 0,
+"sec": 7.45,
+"speech_sec": 5.98,
+"wpm": 120,
+"wpm_no_pauses": 170,
+"pauses": [
+0.96,
+0.32,
+0.46
+],
+"pitch": 198,
+"peak_db": -5.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "070-r1-move",
+"fail": []
+}
+},
+"h030": {
+"h030.1": {
+"heard": "Stretch your arms up tall.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.71,
+"speech_sec": 2.32,
+"wpm": 129,
+"wpm_no_pauses": 129,
+"pauses": [],
+"pitch": 201,
+"peak_db": -3.0999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "070-r1-move",
+"fail": []
+}
+},
+"h031": {
+"h031.1": {
+"heard": "Elbows stay still.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.42,
+"speech_sec": 1.3,
+"wpm": 138,
+"wpm_no_pauses": 138,
+"pauses": [],
+"pitch": 162,
+"peak_db": -3.299999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "070-r1-move",
+"fail": []
+}
+},
+"h032": {
+"h032.1": {
+"heard": "Only your hands move.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.29,
+"speech_sec": 1.42,
+"wpm": 169,
+"wpm_no_pauses": 169,
+"pauses": [],
+"pitch": 212,
+"peak_db": -4.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "070-r1-move",
+"fail": []
+}
+},
+"h033": {
+"h033.1": {
+"heard": "Pike pushups.",
+"match": 0.4,
+"misses": 3,
+"sec": 2.13,
+"speech_sec": 1.34,
+"wpm": 134,
+"wpm_no_pauses": 134,
+"pauses": [],
+"pitch": 195,
+"peak_db": -4.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "070-r1-move",
+"fail": [
+"words"
+]
+}
+},
+"h034": {
+"h034.1": {
+"heard": "Hands and feet on the floor, hips high.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.03,
+"speech_sec": 3.68,
+"wpm": 130,
+"wpm_no_pauses": 180,
+"pauses": [
+0.4,
+0.62
+],
+"pitch": 181,
+"peak_db": -1.7999999523162842,
+"clicks": 0,
+"cut_off": false,
+"chunk": "070-r1-move",
+"fail": []
+}
+},
+"h035": {
+"h035.1": {
+"heard": "Lower your head toward the floor.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.91,
+"speech_sec": 2.42,
+"wpm": 149,
+"wpm_no_pauses": 173,
+"pauses": [
+0.34
+],
+"pitch": 185,
+"peak_db": -4.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "070-r1-move",
+"fail": []
+}
+},
+"h036": {
+"h036.1": {
+"heard": "Push back up.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.95,
+"speech_sec": 1.14,
+"wpm": 158,
+"wpm_no_pauses": 158,
+"pauses": [],
+"pitch": 198,
+"peak_db": -4.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "070-r1-move",
+"fail": []
+}
+},
+"h037": {
+"h037.1": {
+"heard": "Keep your hips high.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.54,
+"speech_sec": 1.06,
+"wpm": 226,
+"wpm_no_pauses": 226,
+"pauses": [],
+"pitch": 205,
+"peak_db": -4.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "070-r1-move",
+"fail": []
+}
+},
+"h038": {
+"h038.1": {
+"heard": "Band fly.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.13,
+"speech_sec": 3.08,
+"wpm": 39,
+"wpm_no_pauses": 71,
+"pauses": [
+1.38
+],
+"pitch": 215,
+"peak_db": -4.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "070-r1-move",
+"fail": []
+}
 }
 }
