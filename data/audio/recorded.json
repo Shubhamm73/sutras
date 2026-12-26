@@ -2,12 +2,12 @@
  "2026-12-26": {
   "key": "free",
   "stories": {
-   "free": 21,
+   "free": 22,
    "paid": 0
   },
   "rupees_at_most": 0,
-  "minutes": 23.0,
-  "heard": 0.952,
+  "minutes": 24.7,
+  "heard": 0.935,
   "cut_out": {
    "naluvedapathy-trees-tsunami": [
     "Long boss."
@@ -22,9 +22,7 @@
     "लॉंग बॉस"
    ]
   },
-  "left_out": {
-   "khayyam-moving-finger": "about 21 words were not heard near “the moving finger writes”"
-  },
-  "at": "2026-12-26T16:24:36+05:30"
+  "left_out": {},
+  "at": "2026-12-26T16:54:34+05:30"
  }
 }
