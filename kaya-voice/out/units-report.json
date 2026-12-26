@@ -22495,6 +22495,26 @@
 "fail": [
 "words"
 ]
+},
+"h041.3": {
+"heard": "open slowly, elbow soft,",
+"match": 0.75,
+"misses": 2,
+"sec": 4.93,
+"speech_sec": 4.16,
+"wpm": 58,
+"wpm_no_pauses": 73,
+"pauses": [
+0.86
+],
+"pitch": 196,
+"peak_db": -1.7999999523162842,
+"clicks": 0,
+"cut_off": false,
+"chunk": "077-r3-move",
+"fail": [
+"words"
+]
 }
 },
 "h042": {
@@ -23894,6 +23914,24 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "076-r2-move",
+"fail": [
+"words"
+]
+},
+"h111.3": {
+"heard": "wall tibialis phrase.",
+"match": 0.667,
+"misses": 2,
+"sec": 2.34,
+"speech_sec": 2.02,
+"wpm": 89,
+"wpm_no_pauses": 89,
+"pauses": [],
+"pitch": 186,
+"peak_db": -3.799999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "077-r3-move",
 "fail": [
 "words"
 ]
