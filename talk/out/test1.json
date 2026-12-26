@@ -1,0 +1,34 @@
+{
+ "keys": [
+  "gita-2-47-akarmani",
+  "meghalaya-rat-hole-blast",
+  "unexpected-text-check-in"
+ ],
+ "finish": "STOP",
+ "usage": {
+  "promptTokenCount": 958,
+  "candidatesTokenCount": 6726,
+  "totalTokenCount": 7684,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 958
+   }
+  ],
+  "candidatesTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 6726
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "head": {
+  "x-gemini-service-tier": "standard",
+  "x-xss-protection": "0",
+  "x-frame-options": "SAMEORIGIN",
+  "x-content-type-options": "nosniff"
+ },
+ "sec": 269.0,
+ "heard": "[0:00] कर्मण्येवाधिकारस्ते\n[0:02] मा फलेषु कदाचन\n[0:05] मा कर्मफलहेतुर्भूर्मा\n[0:07] ते सङ्गोऽस्त्वकर्मणि\n[0:10] ये श्लोक हमने इतनी बार सुना है\n[0:13] कि अब ठीक से सुनाई ही नहीं देता\n[0:16] और मतलब हम एक ही निकालते हैं\n[0:18] काम करो result की चिंता छोड़ो\n[0:21] पर इसमें चार बातें हैं\n[0:23] ज़रा धीरे-धीरे चलते हैं\n[0:26] पहली\n[0:27] आपका अधिकार काम पर है\n[0:30] अधिकार मतलब आपका हिस्सा\n[0:32] जो सच में आपके हाथ में है\n[0:34] दूसरी\n[0:35] फल पर वो हक़ कभी नहीं था\n[0:38] interview की तैयारी आपकी है\n[0:40] selection आपका नहीं\n[0:42] तीसरी\n[0:44] फल को काम की वजह मत बनाइए\n[0:46] वरना जिस दिन फल नहीं दिखेगा\n[0:48] उस दिन काम भी रुक जाएगा\n[0:51] और चौथी\n[0:52] काम न करने से भी मत चिपकिए\n[0:55] ये बात उस आदमी से कही जा रही है जो मैदान के बीच में धनुष रख कर बैठ गया है\n[1:01] यहाँ शंकराचार्य ने हमारे मन का सवाल पकड़ा\n[1:05] अगर फल चाहना ही नहीं है\n[1:07] तो इतनी तकलीफ वाला काम करें ही क्यों\n[1:10] बस\n[1:11] यही चोर दरवाज़ा है\n[1:13] हम कहते हैं\n[1:15] I'm detached मुझे फर्क नहीं पड़ता\n[1:18] और कई बार बात बस इतनी होती है कि डर लग रहा है\n[1:23] तो क्या result के बारे में सोचें ही नहीं\n[1:26] गांधी जी ने गीता पर लिखते हुए साफ़ कहा\n[1:29] ऐसा नहीं है\n[1:30] काम से पहले पता होना चाहिए कि उससे क्या निकलेगा\n[1:34] वो कैसे होगा\n[1:35] और हम में उतनी ताक़त है या नहीं\n[1:38] पर जो हर वक्त result को ही देखता रहता है\n[1:41] काम के बीच में उसी की हिम्मत टूटती है\n[1:44] अब उस एक मुश्किल message को याद कीजिए\n[1:47] जो आप टाल रहे हैं\n[1:49] क्या लिखना है ये आपका है\n[1:51] send दबाना आपका है\n[1:54] जवाब क्या आएगा कब आएगा\n[1:57] आएगा भी या नहीं\n[1:58] वो आपका था ही नहीं\n[2:00] इसमें एक relief है ना\n[2:02] आधा बोझ तो उस चीज़ का था जो आपकी थी ही नहीं\n\n[2:07] मेघालय से एक दुख की खबर है\n[2:09] On Thursday evening there was a blast in an illegal coal mine in the East Jaintia Hills.\n[2:15] Assam police say eight of their workers have died.\n[2:18] अंदर और कौन था ये अभी पक्का नहीं है\n[2:21] NDRF and SDRF teams are there searching.\n[2:25] इसे rat-hole mine कहते हैं\n[2:27] The tunnels are often just three or four feet high\n[2:31] और कोयला हाथ से निकाला जाता है\n[2:33] It has been banned since two thousand fourteen\n[2:37] फिर भी इसी फ़रवरी में in the same area another blast killed at least thirty people.\n[2:42] तो लोग जाते क्यों हैं\n[2:44] The workers there say a day's work pays eight hundred to fifteen hundred rupees\n[2:49] और दूसरी मज़दूरी में इतना नहीं मिलता\n[2:51] Five of the men who died were from Darrang.\n[2:54] They had left home only a week earlier काम ढूंढने\n\n[3:00] एक नाम सोचिए\n[3:01] Somebody you used to talk to every day\n[3:03] और अब years हो गए\n[3:05] लड़ाई नहीं हुई थी\n[3:06] work got busy, somebody changed cities\n[3:09] और एक दिन लगा कि अब message करना अजीब लगेगा\n[3:13] Two psychologists, one in Canada and one in the UK, tested exactly this.\n[3:19] They asked people to write a message to an old friend they'd be happy to hear from again\n[3:24] और जिसे उनसे सुनकर अच्छा लगेगा\n[3:27] The number was there.\n[3:28] The message was written.\n[3:30] फिर कहा अब भेज दीजिए\n[3:32] Not even one-third of them sent it.\n[3:36] In another test, people were no more willing to message that old friend than to talk to a stranger.\n[3:42] ज़रा सोचिए जिसे आपके घर का रास्ता पता था\n[3:46] वो अब अजनबी जितना दूर लगता है\n[3:48] और डर क्या था\n[3:50] Most of all, that maybe they don't want to hear from me.\n[3:53] हो सकता है phone के उस तरफ वो भी यही सोच रहा हो\n[3:57] अब अच्छी बात\n[3:58] Some people first spent three minutes messaging the friends they talk to these days,\n[4:03] बस warm-up.\n[4:04] The others spent those three minutes scrolling.\n[4:07] After the warm-up, fifty-three percent wrote to the old friend.\n[4:11] After scrolling, thirty-one percent did.\n[4:14] तो दिक्कत दोस्ती में नहीं है\n[4:16] you're just out of practice.\n[4:18] आज पहले किसी रोज़ वाले दोस्त को कुछ भेज दीजिए\n[4:22] and then, with the same hand, उस नाम को\n[4:25] It doesn't have to be long, बस इतना:\n[4:28] आज तुम्हारी याद आई\n\n=====\n\n**(1) Stories, Start Times, Mood, and Pace**\n* **Story 1 (0:00):** Reflection on the Bhagavad Gita verse (Karmanye Vadhikaraste). The mood is contemplative, thoughtful, and reassuring; the pace is unhurried, measured, and deliberate.\n* **Story 2 (2:07):** News report about an illegal coal mine explosion in Meghalaya. The mood is somber, serious, and journalistic; the pace is slightly faster and matter-of-fact.\n* **Story 3 (3:00):** Discussion on psychological research about reconnecting with old friends. The mood is gentle, empathetic, and encouraging; the pace is relaxed and conversational.\n\n**(2) Words Spoken Wrongly, Swallowed, Doubled, or Cut**\n* None. The diction and articulation are exceptionally crisp throughout. At 3:24, the phrasing *\"और जिसे उनसे सुनकर अच्छा लगेगा\"* is slightly unidiomatic in pronoun usage, but spoken clearly and deliberately without hesitation.\n\n**(3) Changes in Speaker, Accent, Glitches, or Audio Artifacts**\n* The same female speaker speaks throughout with consistent Indian English/Hindi pronunciation.\n* **2:58:** An audible deep breath/sigh is heard just before she transitions into Story 3.\n* No technical glitches, audio cuts, clicks, or background noises are present."
+}
