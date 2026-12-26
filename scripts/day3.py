@@ -427,13 +427,13 @@ def tell_faults(p):
         if n and hi / n < .66:
             out.append(f'tell.say is {round(100 * hi / n)}% Hindi; a verse and what it means are told about 90% in Hindi, names and numbers apart')
     word = lambda x: re.findall(r"[^\W_]+", V.norm(x).lower())
-    face = [word(x) for x in (p.get('top') or '', *(p.get('turn') or []), p.get('line') or '', *(x for x in p.get('more') or [] if isinstance(x, str)))]
-    quoted = {tuple(w[i:i + 8]) for x in re.findall(r'“([^”]+)”', ' '.join([text_of(p), tx])) + lines for w in [word(x)] for i in range(len(w) - 7)}
-    runs = {tuple(w[i:i + 8]) for w in face for i in range(len(w) - 7)} - quoted
+    face = [word(x) for x in (p.get('top') or '', *(p.get('turn') or []), *(x for x in p.get('more') or [] if isinstance(x, str)))]
+    quoted = {tuple(w[i:i + 9]) for x in re.findall(r'“([^”]+)”', ' '.join([text_of(p), tx])) + lines + [str(p.get('line') or '')] for w in [word(x)] for i in range(len(w) - 8)}
+    runs = {tuple(w[i:i + 9]) for w in face for i in range(len(w) - 8)} - quoted
     w = word(tx)
-    hit = next((w[i:i + 8] for i in range(len(w) - 7) if tuple(w[i:i + 8]) in runs), None)
+    hit = next((w[i:i + 9] for i in range(len(w) - 8) if tuple(w[i:i + 9]) in runs), None)
     if hit:
-        out.append(f'tell.say reads the page aloud: “{" ".join(hit)}”. The listener has the page. Tell it another way')
+        out.append(f'tell.say reads the page aloud: “{" ".join(hit)}”. The listener has the page. Tell it another way (the line may be said as it stands)')
     s, pr = t.get('s') or [], t.get('proof') or []
     if not (isinstance(s, list) and len(s) <= 2 and all(isinstance(x, list) and len(x) == 2 and all(isinstance(y, str) for y in x) and re.match(r'^https://[^\s/]+\.[^\s/]+/\S*$', x[1]) for x in s)):
         return out + ['tell.s is up to 2 more pages you opened for the telling: ["Publisher", "https://the exact page"], or leave it out']
@@ -445,7 +445,7 @@ def tell_faults(p):
     return out + heard_faults(p)
 
 
-SAAL = re.compile(r"\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|(?:thir|four|fif|six|seven|eigh|nine)teen|(?:twen|thir|for|fif|six|seven|eigh|nine)ty(?:[- ]\w+)?|hundred|thousand) (?:साल|रुपये|रुपए|लोग)")
+SAAL = re.compile(r"\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|(?:thir|four|fif|six|seven|eigh|nine)teen|(?:twen|thir|for|fif|six|seven|eigh|nine)ty(?:[- ]\w+)?|hundred|thousand) (?:साल|रुपये|रुपए)")
 
 
 def verse_para(p):

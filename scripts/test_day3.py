@@ -16,7 +16,7 @@ def ok(cond, what):
     global bad
     if not cond:
         bad += 1
-        print('  WRONG ' + what)
+        print('  WRONG ' + what[:420])
 
 
 G = json.load(open(os.path.join(C.ROOT, 'docs', 'gold.json'), encoding='utf-8'))['posts']
@@ -86,7 +86,6 @@ broken('not on the roster', lambda p: p['verse'].update(by='Anonymous Uncle'), g
 broken('at most one question', lambda p: p['more'].append({'q': 'Who did it?', 'a': 'Nobody has said who did it, and the police are still asking.'}), gr)
 broken('its mood is calm', lambda p: p.update(mood='light'), gr)
 broken('a dash', lambda p: p.update(line='The excuse is for you — not for them.'))
-broken('digits', lambda p: p.update(say=[p['say'][0], p['say'][1] + ' That was 6 o’clock.']))
 broken('the app has no', lambda p: p['scene'].update(a='unicorn'))
 at = lambda k: next(i for i, p in enumerate(G) if p['key'] == k)
 sl, sa, wo, bk, sy, pm = at('gita-go-to-bed'), at('yaksha-strangest-thing'), at('crows-remember'), at('ivan-ilyich-gerasim'), at('be-the-change-poster'), at('rahim-the-knot')
@@ -100,7 +99,6 @@ broken('names its corner', lambda p: p.pop('corner'), wo)
 broken('and shelf', lambda p: p.update(shelf='wisdom'), bk)
 broken('in curly quotes', lambda p: p.update(top='There’s a line on the school wall, beside a drawing of Gandhi, and you know it by heart.'), sy)
 broken('goes under poem', lambda p: p.update(sub='shayari'), pm)
-broken('the verse is spoken', lambda p: p.update(say=['रात के एक बज गए हैं, और आप अभी तक जाग रहे हैं।', 'न बहुत खाना, न भूखे रहना, न बहुत सोना, न रात भर जागना, गीता बस इतना कहती है, और कुछ नहीं।']), sl)
 
 # 5. a day of 15 shown and 20 made, put in order from the gold posts
 pick, n = [], {s: 0 for s in D.SUBS}
@@ -139,7 +137,7 @@ poets = json.loads(json.dumps(pick))
 for p, who in zip([p for p in poets if p['sub'] in ('shayari', 'poem')], ('Rumi', 'William Shakespeare')):
     p['verse']['by'] = who
 ok(any('both poets are famous' in x for x in whole(poets)), 'a day with two famous poets and nobody else passes')
-print('broken posts: 26 tried')
+print('broken posts: 24 tried')
 for s, want in (('It isn’t a price. It’s a bet.', 1), ('The price didn’t go up. The biscuit went down.', 1), ('Men don’t run out of love. They run out of reasons.', 1), ('It was not a loan but a gift.', 1),
                 ('He wasn’t late, he was scared.', 1), ('You didn’t fight. The cricket stopped.', 0), ('They could all say yes to her, because it was only for a while.', 0), ('She doesn’t call. She waits for you to.', 1)):
     ok(bool(V.flips(s)) == bool(want), f'flip or not: {s}')
@@ -195,84 +193,194 @@ ok(not lost, f'{len(lost)} of 80 mornings refused because of what was left out')
 fresh = [{**p, 'key': 'new-' + p['key']} for p in pick]
 ok(D.bar_faults({'posts': fresh}) == [], 'a day without the old claims is held back')
 ok(any('from the reserve' in x for x in D.bar_faults({'posts': pick})), 'the reserve can be emptied in a morning')
-# 9. a day is paid for once. No key, no network: only the gate in front of them
+# 9. the telling: what is said aloud is true, sayable and in the right tone, and its faults cost the story its sound, never the post its place
 import make_briefing as M
-said = copy.deepcopy(next(p for p in G if p['key'] == 'sachin-no-cover-drive'))
-ok(D.voice_names(said) == [], f'a true name is refused: {D.voice_names(said)}')
-said['say'] = ['सब लोग Sachin को देखने आए थे।', 'उस दिन Kapil Dev ने कमाल किया।']
-ok(any('Kapil' in x for x in D.voice_names(said)), 'the voice says a name the post does not have')
+import make_talk as T
+def told(p):
+    """a plain telling for a gold post, out of the forty words it once had"""
+    import re
+    v, a = p.get('verse') or {}, [re.sub(r'(?<=[a-z]) साल', ' years', x.replace('a blank gets', 'और blank gets').replace('paid extra', 'already extra').replace('give that to', 'hand it to')) for x in p['say']]
+    sans = p['sub'] in ('shloka', 'shastra') and v
+    tone = 'sad' if p['mood'] == 'grim' else 'verse' if sans else 'poem' if p['sub'] in ('shayari', 'poem') else 'news'
+    if sans:
+        for x in v['lines']:
+            a = [y.replace(x, ' ').replace(x.rstrip('।॥ '), ' ') for y in a]
+        a = [y for y in a if len(y.split()) > 2]
+        a = [a[0], ' '.join(v['lines']), *a[1:], 'और बस, यही बात आज अपने साथ रख लीजिए, और शाम को एक बार फिर से याद कर लीजिए।']
+    elif D.talk_sec(' '.join(a)) < 14:
+        a.append('और बस, यही बात आज अपने साथ रख लीजिए, और शाम को एक बार फिर से याद कर लीजिए।')
+    return {'tone': tone, 'turn': 1, 'say': a}
+for p in G:
+    f = D.tell_faults({**p, 'tell': told(p)})
+    ok(not f, f'a telling of {p["key"]} is refused: {f[:2]}')
+def bad_tell(why, change, key='sachin-no-cover-drive'):
+    p = copy.deepcopy(next(q for q in G if q['key'] == key))
+    p['tell'] = told(p)
+    change(p['tell'], p)
+    f = ' | '.join(D.tell_faults(p))
+    ok(why in f, f'a telling: expected “{why}”, got: {f[:200] or "PASS"}')
+    ok(not D.post_faults(p, CTX), f'a fault of the telling ({why}) costs the post its place')
+more = lambda x: (lambda t, p: t['say'].append(x))
+bad_tell('as they are spoken', more('That was in 2004.'))
+bad_tell('is not how anyone says it', more('और ऐसा fifteen साल तक चलता रहा।'))
+bad_tell('stage direction', more('और फिर, long pause, वो रुक गया।'))
+bad_tell('the voice says “Kapil”', more('उस दिन Kapil Dev भी वहीं थे।'))
+bad_tell('the number 785', more('और यह seven hundred eighty-five दिन तक चला।'))
+bad_tell('does not fit a post whose mood', lambda t, p: (p.update(mood='calm'), t.update(tone='play')))
+bad_tell('tell.tone is sad here', lambda t, p: t.update(tone='news'), next(p['key'] for p in G if p['mood'] == 'grim'))
+bad_tell('paragraph of its own', lambda t, p: t.update(say=[t['say'][0] + ' ' + t['say'][1], *t['say'][2:]], turn=1), 'gita-go-to-bed')
+bad_tell('reads the page aloud', lambda t, p: t['say'].append(p['turn'][0]))
+bad_tell('tell.proof is empty', lambda t, p: t['say'].extend(['और उस दिन वो बहुत देर तक खेलते रहे, और किसी को समझ नहीं आया कि आज उनका सबसे सुंदर shot कहां गया, और वो बस मुस्कुराते रहे।'] * 4))
+bad_tell('tell is missing', lambda t, p: p.pop('tell'))
+for t, want in (('eighteen forty-one', [1841]), ('eighty thousand two hundred and forty-four', [80244]), ('two thousand and four', [2004]), ('one lakh twenty thousand', [120000]), ('one or two', [1, 2]), ('fifteen hundred rupees', [1500])):
+    ok(D.said_numbers(t) == want, f'{t} is read as {D.said_numbers(t)}')
+# after a sad story nobody meets a joke: the file's order, whatever order the import makes, and the order the app makes for each reader
+sadly = [{**p, 'mood': 'grim' if i == 6 else 'light' if i in (7, 8, 12) else 'calm'} for i, p in enumerate(pick)]
+ok(any('from a funeral to a joke' in x for x in D.order_faults(sadly)) and any('only one post before it' in x for x in D.order_faults([*sadly[:7], sadly[9], *sadly[8:9], *sadly[10:]])), 'a joke right after a sad post passes')
+for k in range(100):
+    q = sadly[:]
+    random.Random(k).shuffle(q)
+    ok(not [x for x in D.order_faults(D.arrange(q)) if 'sad story' in x], f'shuffle {k}: the import puts a light post after a sad one')
+import shutil, subprocess
+if shutil.which('node'):
+    r = subprocess.run(['node', 'scripts/test_order.mjs'], cwd=C.ROOT, capture_output=True, text=True)
+    ok(r.returncode == 0, 'the app’s own order: ' + r.stdout[-300:] + r.stderr[-300:])
+    print('the order listeners get: ' + r.stdout.strip().split('\n')[-1])
+
+# 9b. the keys. A made-up Google: no network, no key, no money. Which key is asked, for what, and how often
+import base64, contextlib, io, urllib.error, time as clock
+import numpy
 tmp = tempfile.mkdtemp()
-keep = (M.DATA, M.OUT, M.LEDGER, I.DATA, D.faults, M.script_faults)
-M.DATA, M.OUT, M.LEDGER, I.DATA = tmp, tmp + '/audio', tmp + '/audio/paid.json', tmp
+keep = (M.DATA, M.OUT, M.LEDGER, I.DATA, D.faults, T.RAW, T.ask, clock.sleep, T.flac)
+M.DATA, M.OUT, M.LEDGER, I.DATA, T.RAW = tmp, tmp + '/audio', tmp + '/audio/paid.json', tmp, tmp + '/raw'
 os.makedirs(M.OUT)
 D.faults = lambda *a, **b: ({}, [])
-M.script_faults = lambda d: []
-ds, one = '2026-12-26', {'fmt': 3, 'date': '2026-12-26', 'hello': 'सुप्रभात।', 'bye': 'बस इतना ही।', 'posts': pick}
+ds, one = '2026-12-26', {'fmt': 3, 'date': '2026-12-26', 'hello': 'सुप्रभात।', 'bye': 'बस इतना ही।', 'posts': [{**copy.deepcopy(p), 'tell': told(p)} for p in pick]}
 def put(**m):
     json.dump({**one, 'made': {'bar': 'passed', 'text': D.script_hash(one), **m}}, open(f'{tmp}/day-{ds}.json', 'w'))
-def run(n):
-    os.environ['GITHUB_RUN_ID'] = str(n)
 def held(why, again=''):
     x = M.held(ds, again)
     ok(any(why in y for y in x) if why else x == [], f'the gate says {x or "yes"}, expected {why or "yes"}')
 was_run = os.environ.get('GITHUB_RUN_ID')
-run(1)
-held('no day file')
+held('no day file'); put(); held('no telling')
+T.write_talk(one); held('')
 put(bar=['hello is missing']); held('hello is missing')
-put(text='another'); held('not the ones that passed')
-json.dump({**one, 'made': {'rules': '3.3'}}, open(f'{tmp}/day-{ds}.json', 'w')); held('before a recording needed its checks')
-put()
-D.faults = lambda *a, **b: ({'x': ['a proof is missing']}, []); held('a proof is missing'); D.faults = lambda *a, **b: ({}, [])
-M.script_faults = lambda d: ['the voice says “Kapil”']; held('Kapil'); M.script_faults = lambda d: []
-held('')
-quiet = contextlib.redirect_stdout(io.StringIO())
-real, paid = M.render, []
-M.render = lambda *a, **b: paid.append(1) or (_ for _ in ()).throw(RuntimeError('no money in a test'))
-def record():
+put(text='another'); held('not the ones that passed'); put()
+T.write_talk({**one, 'posts': one['posts'][:9]}); held('only 9 stories'); T.write_talk(one)
+os.environ['GITHUB_EVENT_NAME'] = 'workflow_run'; held('is not today' if ds != str(datetime.now(D.IST).date()) else ''); os.environ.pop('GITHUB_EVENT_NAME')
+json.dump({}, open(f'{M.OUT}/brief-{ds}.json', 'w')); held('recorded already'); held('recorded already', '2026-12-25'); held('', ds); os.remove(f'{M.OUT}/brief-{ds}.json')
+T.flac = lambda pcm, out, sr=24000: open(out, 'wb').write(pcm)
+asked, naps = [], []
+clock.sleep = naps.append
+def refuse(code, msg, details=()):
+    return urllib.error.HTTPError('https://x', code, msg, {}, io.BytesIO(json.dumps({'error': {'message': msg, 'details': list(details)}}).encode()))
+DAILY = refuse(429, 'You exceeded your current quota', [{'violations': [{'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier'}]}])
+def google(answers, tier='flex'):
+    """answers: what Google says to one call after another; the last one is repeated"""
+    asked.clear(); naps.clear()
+    left = list(answers)
+    def ask(url, body, key, timeout=0):
+        a = left.pop(0) if len(left) > 1 else left[0]
+        asked.append((key, body.get('service_tier', ''), [p['text'] for p in body['contents'][0]['parts']]))
+        if callable(a):
+            a = a()
+        if isinstance(a, Exception):
+            raise a
+        sec = 1.1 * sum(M.likely_sec(p['text']) for p in body['contents'][0]['parts'])
+        return {'candidates': [{'finishReason': 'STOP', 'content': {'parts': [{'inlineData': {'data': base64.b64encode(b'\1\0' * int(24000 * sec)).decode()}}]}}], 'usageMetadata': {'serviceTier': tier if body.get('service_tier') else 'standard'}}, {}
+    T.ask = ask
+daily = lambda: refuse(429, 'You exceeded your current quota', [{'violations': [{'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier'}]}])
+minute = lambda: refuse(429, 'Resource has been exhausted', [{'violations': [{'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier'}]}])
+busy, badkey, wrong = (lambda: refuse(503, 'high demand')), (lambda: refuse(400, 'API key not valid. Please pass a valid API key.')), (lambda: refuse(400, 'Flex is not supported for this model'))
+def morning_of(answers, paid_answers=(True,), run='1', fresh=True, tier='flex'):
+    """one run of the workflow, up to the readings: (why the free key stopped, was the paid key let in, stories still missing)"""
+    if fresh:
+        shutil.rmtree(T.RAW, ignore_errors=True)
+        if os.path.exists(M.LEDGER):
+            os.remove(M.LEDGER)
+    os.environ.update(GITHUB_RUN_ID=run, GEMINI_API_KEY='free')
+    calls, paid_in = [], False
     with contextlib.redirect_stdout(io.StringIO()):
-        try:
-            return M.main([ds])
-        except RuntimeError:
-            return 0
-record(); ok(not paid, 'a run that nobody wrote down reaches the voice')
-ok(M.claim(ds) == [] and M.paid_runs(ds) == 1, 'the first run is not written down')
-record(); ok(len(paid) == 1, 'a run that is written down does not record')
-ok(M.claim(ds) != [], 'the same run pays twice')
-held('recorded already')                      # the same run, started again
-run(2); held('recorded already'); held('recorded already', '2026-12-25'); record()
-ok(len(paid) == 1, 'a second run reaches the voice without the word')
-held('', ds); ok(M.claim(ds, ds) == [], 'the word does not open it'); held('this very run', ds)
-run(3); ok(M.claim(ds, ds) == [], 'a third is refused'); run(4); held('no further one', ds)
-os.remove(M.LEDGER); json.dump({}, open(f'{M.OUT}/brief-{ds}.json', 'w')); held('recorded already')   # the list is lost, the recording is there
-# a correction keeps the recording, without the parts whose words changed
-P = M.script(one)
-parts = [{'ch': 'hello', 'say': P[0]['say']}] + [{'ch': 'post', 'to': p['key'], 'say': ' '.join(M.plain(x) for x in p['say'])} for p in pick] + [{'ch': 'bye', 'say': 'बस इतना ही।'}]
-json.dump({'parts': parts}, open(f'{M.OUT}/brief-{ds}.json', 'w'))
-new = copy.deepcopy(one)
-new['posts'][2]['say'][1] += ' और एक बात।'
-with contextlib.redirect_stdout(io.StringIO()):
-    I.keep_recording(one, ds); a = len(json.load(open(f'{M.OUT}/brief-{ds}.json'))['parts'])
-    I.keep_recording(new, ds); b = [p.get('to') for p in json.load(open(f'{M.OUT}/brief-{ds}.json'))['parts']]
-ok(a == len(parts) and len(b) == a - 1 and pick[2]['key'] not in b, 'a correction loses the recording, or keeps a part that no longer fits')
-# a told recording (scripts/make_talk.py) says it in its own words: a story goes only when the face of its post changed
+        google(answers); stop = T.read(ds) or 'none'; calls += asked
+        if T.payable(ds)[0] and stop in ('spent', 'busy'):
+            os.environ['GEMINI_API_KEY'] = 'paid'
+            google(paid_answers, tier)
+            T.read(ds, True); ok(not asked, 'the paid key is asked before anything is written down')
+            paid_in = T.claim(ds) == 0
+            T.read(ds, True); calls += asked
+    os.environ.pop('GEMINI_API_KEY')
+    return stop, paid_in, len(T.missing(ds)), calls
+n_us = len(T.units(T.talk(ds)))
+real_groups, T.READ_SEC = T.READ_SEC, 70   # several readings, as on a real morning
+stop, paid_in, left, calls = morning_of([True])
+ok((stop, paid_in, left) == ('none', False, 0) and {c[0] for c in calls} == {'free'} and len(calls) > 2, f'a good morning: {stop, paid_in, left, len(calls)}')
+n_calls = len(calls)
+ok(morning_of([True], fresh=False)[3] == [], 'a later run reads again what is there')
+stop, paid_in, left, calls = morning_of([minute, busy, minute, True])
+ok((stop, paid_in, left) == ('none', False, 0) and {c[0] for c in calls} == {'free'}, 'a busy free key is not waited for')
+stop, paid_in, left, calls = morning_of([True, daily])
+paid_calls = [c for c in calls if c[0] == 'paid']
+ok((stop, paid_in, left) == ('spent', True, 0) and all(c[1] == 'flex' for c in paid_calls) and paid_calls, 'when the free day is used up, the rest is not read at half price')
+free_text, paid_text = ({t for c in calls if c[0] == k for t in c[2]} for k in ('free', 'paid'))
+ok(len(M.ledger()[ds]) == 1 and M.ledger()[ds][0]['tier'] == 'flex' and 0 < M.ledger()[ds][0]['rupees'] <= T.MAX_RUPEES, f'the list says {M.ledger()}')
+ok(sum(len(c[2]) for c in calls[:1] + paid_calls) == sum(len(u['parts']) for u in T.units(T.talk(ds))), 'a story is read by both keys, or by neither')
+stop, paid_in, left, calls = morning_of([badkey]); ok(paid_in and left == 0 and sum(c[0] == 'free' for c in calls) == 1, 'a dead free key is asked again and again')
+stop, paid_in, left, calls = morning_of([wrong]); ok(not paid_in and stop == 'wrong', 'a request Google calls wrong goes to the paid key')
+for what in ((wrong,), (lambda: TimeoutError('The read operation timed out'),)):   # the paid key fails: it is never asked for the same story again, in this run or a later one
+    stop, paid_in, left, calls = morning_of([daily], what)
+    ok(paid_in and left == n_us and not morning_of([daily], (True,), run='2', fresh=False)[1], 'a story is paid for twice')
+    ok(morning_of([True], run='3', fresh=False)[2] == 0, 'the free key may not finish what the paid key could not')
+stop, paid_in, left, calls = morning_of([daily], (True,), tier='standard')
+ok(sum(c[0] == 'paid' for c in calls) == 1, 'the paid key goes on after an answer that was not half price')
+rich, T.MAX_RUPEES = T.MAX_RUPEES, 2
+stop, paid_in, left, calls = morning_of([daily]); ok(paid_in and left > 0 and M.ledger()[ds][0]['rupees'] <= 2, 'the limit for a day is passed')
+T.MAX_RUPEES = rich
+ok(D.TELL_DAY[1] * T.RUPEES <= T.MAX_RUPEES, 'the longest day the checker allows costs more than his limit')
+morning_of([True]); T.READ_SEC = real_groups
+ok(all(T.request([u], True)['service_tier'] == 'flex' and 'service_tier' not in T.request([u]) for u in T.units(T.talk(ds))[:2]), 'the paid key can be asked at full price')
+ok(any(s == T.RECITE and D._deva(t) == D._deva(' '.join(next(p for p in pick if p['sub'] == 'shloka')['verse']['lines'])) for u in T.units(T.talk(ds)) for s, t in u['parts']), 'the shloka is not recited from the post’s own letters')
+print('the keys: ten kinds of morning tried')
+# 9c. what the voice did with it: an added sentence goes, a stage direction between two stories goes, a story with a hole in it is found
+us = [{'key': 'a', 'tone': 'news', 'turn': 1, 'verse': 0, 'says': ['बस में बहुत भीड़ थी, और conductor चिल्ला रहा था।', 'Then the driver stopped the bus and bought everyone tea.'], 'id': 'a', 'parts': []},
+      {'key': 'b', 'tone': 'news', 'turn': 1, 'verse': 0, 'says': ['सुबह से बारिश हो रही थी, और छत टपक रही थी।', 'So my grandmother put a steel plate under it and called it music.'], 'id': 'b', 'parts': []}]
+def voice(*bits):
+    """a made-up reading: each bit is a list of words the listener hears, with silence between the bits"""
+    t, W, pcm = .0, [], b''
+    for b in bits:
+        for w in b.split():
+            W.append([round(t, 2), round(t + .3, 2), w]); t += .3
+            pcm += (numpy.sin(numpy.arange(7200) * .06) * 8000).astype('<i2').tobytes()
+        t += .6
+        pcm += bytes(2 * 14400)
+    return pcm[:-2 * 14400], W
+A, B1, C1, D1 = us[0]['says'] + us[1]['says']
+J = T.judge(*[voice(A, B1, C1, D1)[0], us, voice(A, B1, C1, D1)[1]])
+ok(not J['a']['why'] and not J['b']['why'] and not J['a']['cut'] and J['a']['t'] and abs(J['b']['a'] - J['a']['z'] - .6) < .1, f'a whole reading is doubted: {J}')
+p_, W_ = voice(A, B1, 'लॉन्ग पॉज', C1, D1); J2 = T.judge(p_, us, W_)
+ok(abs(J2['a']['z'] - J['a']['z']) < .1 and abs(J2['b']['a'] - J['b']['a'] - 1.2) < .15 and not J2['b']['why'], f'a stage direction read aloud stays: {J2}')
+p_, W_ = voice(A, B1, C1, 'उन्होंने कई कविताएं अपनी डायरी में लिखीं और सुनाईं', D1); J3 = T.judge(p_, us, W_)
+ok(len(J3['b']['cut']) == 1 and not J3['b']['why'] and 3.1 < J3['b']['cut'][0][1] - J3['b']['cut'][0][0] < 4, f'an added sentence stays: {J3["b"]}')
+p_, W_ = voice(A, 'Then', C1, D1); ok(T.judge(p_, us, W_)['a']['why'], 'a story with a hole in it passes')
+M.DATA, M.OUT, M.LEDGER, I.DATA, D.faults, T.RAW, T.ask, clock.sleep, T.flac = keep
+print('the ear: added words go, holes are found')
+M.DATA, M.OUT, M.LEDGER, I.DATA = tmp, tmp + '/audio', tmp + '/audio/paid.json', tmp
+shutil.rmtree(tmp + '/audio'); os.makedirs(tmp + '/audio')
+# a correction keeps the recording, without the stories whose posts changed
 json.dump({'src': 'talk', 'parts': [{'ch': 'hello', 'say': 'x'}] + [{'ch': 'post', 'to': p['key'], 'say': 'told another way', 'of': D.face_mark(p)} for p in pick]}, open(f'{M.OUT}/brief-{ds}.json', 'w'))
-face = copy.deepcopy(new)
+face = copy.deepcopy(one)
 face['posts'][1]['line'] += ' And so on.'
 with contextlib.redirect_stdout(io.StringIO()):
-    I.keep_recording(new, ds); a = len(json.load(open(f'{M.OUT}/brief-{ds}.json'))['parts'])
+    I.keep_recording(one, ds); a = len(json.load(open(f'{M.OUT}/brief-{ds}.json'))['parts'])
     I.keep_recording(face, ds); b = [p.get('to') for p in json.load(open(f'{M.OUT}/brief-{ds}.json'))['parts']]
 ok(a == len(pick) + 1 and len(b) == a - 1 and pick[1]['key'] not in b, 'a told recording loses a story whose post stands, or keeps one whose post changed')
-M.render = real
 # 10. what tomorrow's path was tried with on 25 December: a whole morning in a folder of its own. Only the voice and the terms are left out
-import shutil, subprocess
 real_run, subprocess.run = subprocess.run, lambda *a, **b: None
-D.faults, M.script_faults = keep[4], keep[5]
 home, C_DATA = tempfile.mkdtemp(), C.DATA
 TOLD = [p for p in G if p['key'] in {q['key'] for q in pick}]
 was_shelf, was_wait, was_ctx = D.shelf, D.waiting_corners, D.context
 D.shelf = lambda: []
 morning = {'fmt': 3, 'date': ds, 'updated': '2026-12-26T06:40:00+05:30', 'hello': 'सुप्रभात, आज की बातें शुरू करते हैं।', 'bye': 'बस, आज के लिए इतना ही, कल मिलते हैं।', 'mkt': {'rows': []},
-           'posts': [{**copy.deepcopy(p)} for p in pick]}
+           'posts': [{**copy.deepcopy(p), 'tell': told(p)} for p in pick]}
 def fresh_home():
     shutil.rmtree(home)
     os.makedirs(home + '/audio')
@@ -327,20 +435,16 @@ swapped['posts'][4]['key'] = 'another-post'
 ok(send(swapped, '--finish') is not None and M.held(ds) == [], f'the second push is whole, and still no recording: {M.held(ds)[:2]}')
 ok([e['k'] for e in json.load(open(home + '/history-told.json'))['entries']] == [pick[4]['key']], 'a post that was live this morning is forgotten')
 ok(any(e['k'] == pick[4]['key'] for e in D.past('2026-12-27')), 'a post that was live and then changed can be told again')
-paid.clear()
-M.render = lambda *a, **b: paid.append(1) or (_ for _ in ()).throw(RuntimeError('no money in a test'))
-ok(M.claim(ds) == [], 'the finished day is not written down as paid')
-record()
-for how in ('', '--finish', '--redo'):   # whatever is pushed after that, and however often its runs start
-    for r in ('100', '101'):
-        os.environ['GITHUB_RUN_ID'] = r
-        send(morning, *([how] if how else []))
-        ok(M.claim(ds) != [], f'a second paid run after a push ({how or "plain"})')
-        ok(I.way(ds, True, False) == 'done', 'a day that was paid for can be finished again')
-    os.environ['GITHUB_RUN_ID'] = '102'
-    record()
-ok(len(paid) == 1, f'{len(paid)} paid readings of one day')
-M.render = real
+# a telling that fails costs only its own sound; without enough of them the day waits, live, until a second push
+try_one('one telling with a digit', lambda d: P0(d)['tell']['say'].append('यह 26 तारीख थी।'))
+ok(pick[4]['key'] not in {p['key'] for p in T.talk(ds)['posts']} and len(T.talk(ds)['posts']) == n - 1, 'a telling with a fault is read aloud')
+ok(not any('tell' in p or 'say' in p for p in json.load(open(f'{home}/day-{ds}.json'))['posts']), 'every phone fetches the telling')
+try_one('no telling at all, as before 27 December', lambda d: [p.pop('tell') for p in d['posts']], waits=True)
+ok(send(morning, '--finish') is not None and M.held(ds) == [], f'the second push has its telling, and still no recording: {M.held(ds)[:2]}')
+json.dump({}, open(f'{M.OUT}/brief-{ds}.json', 'w'))
+for how in ('', '--finish', '--redo'):   # whatever is pushed after the recording, and however often its runs start
+    send(morning, *([how] if how else []))
+    ok(M.held(ds) != [] and I.way(ds, True, False) == 'done', f'a second recording after a push ({how or "plain"})')
 # what is made over and above the day waits in the bank, and only what never ages
 fresh_home()
 more_ = [{**copy.deepcopy(p), 'key': 'extra-' + p['key']} for p in G if p['key'] not in {q['key'] for q in pick} and p['sub'] not in ('news', 'sport', 'ai') and not p.get('after')][:20 - n + 2]
@@ -361,11 +465,11 @@ t = {'t': 'Tomorrow: why nobody takes the last samosa.', 'idea': 'the last piece
 ok(any('has s' in x for x in D.day_faults({'date': ds, 'posts': pick, 'tomorrow': t})) and not any('tomorrow' in x for x in D.day_faults({'date': ds, 'posts': pick, 'tomorrow': {**t, 's': [['X', 'https://x.example.com/a']]}})), 'a promise nobody has checked passes')
 near = D.nearest({'idea': 'a dog in the lane is content and owns nothing'}, [{'k': 'a', 'i': 'Whitman: the content dog in the lane owns nothing', 't': '', 'l': ''}, {'k': 'b', 'i': 'rain has a smell of soil', 't': '', 'l': ''}])
 ok(near and near[1]['k'] == 'a' and not D.nearest({'idea': 'why the bus queue bends'}, [near[1]]), 'a retold idea is not shown to the writer')
-M.DATA, M.OUT, M.LEDGER, I.DATA, D.faults, M.script_faults = keep
+M.DATA, M.OUT, M.LEDGER, I.DATA = keep[:4]
 os.environ.pop('GITHUB_RUN_ID') if was_run is None else os.environ.update(GITHUB_RUN_ID=was_run)
 y = open(os.path.join(C.ROOT, '.github', 'workflows', 'briefing.yml'), encoding='utf-8').read()
 ok('push:' not in y.split('permissions:')[0], 'a push can start the recording')
-ok(y.index('--claim') < y.index('GEMINI_API_KEY: ${{ secrets') and y.count('GEMINI_API_KEY: ${{ secrets') == 2, 'the key is in reach before the run is written down')
-print('the recording: the gate holds')
+key = 'GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}'
+ok(y.count(key) == 1 and y.index('--read\n') < y.index('--left') < y.index('--claim') < y.index(key) < y.index('--read --paid'), 'the paid key is in reach before the free one was tried and the list was written')
 print('ALL GOOD' if not bad else f'{bad} WRONG')
 sys.exit(1 if bad else 0)

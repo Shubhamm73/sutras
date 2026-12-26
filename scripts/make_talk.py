@@ -18,7 +18,8 @@ Google counts its free day from midnight in California: 12:30 PM in India in sum
 A story that was read is kept (reading-*.json, raw-*.flac, for every later run of that day) and never asked for again. The paid key is asked once for
 a story, for at most MAX_RUPEES a day, and a story it lost is not paid for twice: the day goes out without it.
 One voice, Kore, always. Each story is a part of one request with its own few words of tone, never an accent and never a name of an accent.
-A Sanskrit verse is a part of its own, taken from the post's verse letter by letter and recited (RECITE), so Hindi habits don't clip it.
+A Sanskrit verse is a part of its own, taken from the post's verse letter by letter and recited (RECITE), so Hindi habits don't clip it: read in
+the friend's tone it lost its last short a (kadachan for kadachana). Five ways were tried on 26 December and two listeners put this one first.
 """
 import base64, glob, hashlib, io, json, os, re, subprocess, sys, time, urllib.error, urllib.request, wave
 
@@ -172,7 +173,7 @@ def read(ds, paid=False, only=None, tag=''):
                 j, h = ask(B.ENDPOINT.format(B.MODEL), request(g, paid), key, 1200 if paid else 600)
                 pcm, tier = sound(j), str((j.get('usageMetadata') or {}).get('serviceTier') or h.get('x-gemini-service-tier') or '')
                 if len(pcm) > 48000 * .6 * sec(g):
-                    name = f'{"p" if paid else "f"}{tag}{int(time.time()) % 10 ** 7}'
+                    name = f'{"p" if paid else "f"}{tag}{int(time.time()) % 10 ** 7}{g[0]["id"][:3]}'
                     flac(pcm, os.path.join(RAW, f'raw-{name}.flac'))
                     keep({'name': name, 'by': 'paid' if paid else 'free', 'tier': tier, 'has': [[u['key'], u['id']] for u in g], 'sec': round(len(pcm) / 48000, 1), 'at': now()})
                     print(f'read with the {"paid key, " + (tier or "tier not told") if paid else "free key"}: {", ".join(u["key"] for u in g)} ({len(pcm) / 48000:.0f} s)', flush=True)
