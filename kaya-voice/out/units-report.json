@@ -32371,5 +32371,567 @@
 "pace"
 ]
 }
+},
+"c2-0398": {
+"c2-0398.1": {
+"heard": "Here's the first.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.73,
+"speech_sec": 1.32,
+"wpm": 182,
+"wpm_no_pauses": 182,
+"pauses": [],
+"pitch": 179,
+"peak_db": -5.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "101-r1-calm",
+"fail": []
+}
+},
+"c2-0399": {
+"c2-0399.1": {
+"heard": "Any picture will do,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.12,
+"speech_sec": 1.84,
+"wpm": 130,
+"wpm_no_pauses": 130,
+"pauses": [],
+"pitch": 195,
+"peak_db": -8.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "101-r1-calm",
+"fail": []
+}
+},
+"c2-0400": {
+"c2-0400.1": {
+"heard": "whichever one comes first.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.72,
+"speech_sec": 2.26,
+"wpm": 106,
+"wpm_no_pauses": 132,
+"pauses": [
+0.44
+],
+"pitch": 203,
+"peak_db": -7.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "101-r1-calm",
+"fail": []
+}
+},
+"c2-0402": {
+"c2-0402.1": {
+"heard": "A yellow umbrella,",
+"match": 1.0,
+"misses": 0,
+"sec": 4.23,
+"speech_sec": 3.18,
+"wpm": 57,
+"wpm_no_pauses": 122,
+"pauses": [
+0.78,
+0.92
+],
+"pitch": 202,
+"peak_db": -6.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "101-r1-calm",
+"fail": []
+}
+},
+"c2-0403": {
+"c2-0403.1": {
+"heard": "a mango,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.69,
+"speech_sec": 1.44,
+"wpm": 83,
+"wpm_no_pauses": 83,
+"pauses": [],
+"pitch": 178,
+"peak_db": -4.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "101-r1-calm",
+"fail": []
+}
+},
+"c2-0404": {
+"c2-0404.1": {
+"heard": "a paper boat,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.27,
+"speech_sec": 2.04,
+"wpm": 88,
+"wpm_no_pauses": 106,
+"pauses": [
+0.34
+],
+"pitch": 201,
+"peak_db": -7.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "101-r1-calm",
+"fail": []
+}
+},
+"c2-0405": {
+"c2-0405.1": {
+"heard": "a brass bell,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.83,
+"speech_sec": 2.22,
+"wpm": 81,
+"wpm_no_pauses": 127,
+"pauses": [
+0.5,
+0.3
+],
+"pitch": 177,
+"peak_db": -5.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "101-r1-calm",
+"fail": []
+}
+},
+"c2-0406": {
+"c2-0406.1": {
+"heard": "a sleeping cat,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.37,
+"speech_sec": 2.54,
+"wpm": 71,
+"wpm_no_pauses": 92,
+"pauses": [
+0.58
+],
+"pitch": 198,
+"peak_db": -5.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "101-r1-calm",
+"fail": []
+}
+},
+"c2-0407": {
+"c2-0407.1": {
+"heard": "a red bicycle,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.95,
+"speech_sec": 1.74,
+"wpm": 103,
+"wpm_no_pauses": 138,
+"pauses": [
+0.44
+],
+"pitch": 185,
+"peak_db": -6.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "101-r1-calm",
+"fail": []
+}
+},
+"c2-0408": {
+"c2-0408.1": {
+"heard": "a cup of chai,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.32,
+"speech_sec": 2.72,
+"wpm": 88,
+"wpm_no_pauses": 119,
+"pauses": [
+0.7
+],
+"pitch": 174,
+"peak_db": -3.799999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "101-r1-calm",
+"fail": []
+}
+},
+"c2-0409": {
+"c2-0409.1": {
+"heard": "a feather,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.53,
+"speech_sec": 0.7,
+"wpm": 171,
+"wpm_no_pauses": 171,
+"pauses": [],
+"pitch": 198,
+"peak_db": -8.399999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "101-r1-calm",
+"fail": []
+}
+},
+"c2-0410": {
+"c2-0410.1": {
+"heard": "an old key,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.67,
+"speech_sec": 1.26,
+"wpm": 143,
+"wpm_no_pauses": 143,
+"pauses": [],
+"pitch": 206,
+"peak_db": -6.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "101-r1-calm",
+"fail": []
+}
+},
+"c2-0411": {
+"c2-0411.1": {
+"heard": "a snail,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.74,
+"speech_sec": 0.76,
+"wpm": 158,
+"wpm_no_pauses": 158,
+"pauses": [],
+"pitch": 170,
+"peak_db": -3.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "101-r1-calm",
+"fail": []
+}
+},
+"c2-0412": {
+"c2-0412.1": {
+"heard": "a lighthouse,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.67,
+"speech_sec": 1.06,
+"wpm": 113,
+"wpm_no_pauses": 113,
+"pauses": [],
+"pitch": 178,
+"peak_db": -6.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "101-r1-calm",
+"fail": []
+}
+},
+"c2-0413": {
+"c2-0413.1": {
+"heard": "a kite,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.89,
+"speech_sec": 0.5,
+"wpm": 240,
+"wpm_no_pauses": 240,
+"pauses": [],
+"pitch": 212,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "101-r1-calm",
+"fail": []
+}
+},
+"c2-0414": {
+"c2-0414.1": {
+"heard": "a loaf of bread,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.85,
+"speech_sec": 2.68,
+"wpm": 90,
+"wpm_no_pauses": 203,
+"pauses": [
+1.5
+],
+"pitch": 186,
+"peak_db": -3.799999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "101-r1-calm",
+"fail": []
+}
+},
+"c2-0415": {
+"c2-0415.1": {
+"heard": "a wool sock,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.42,
+"speech_sec": 0.92,
+"wpm": 196,
+"wpm_no_pauses": 196,
+"pauses": [],
+"pitch": 184,
+"peak_db": -4.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "101-r1-calm",
+"fail": []
+}
+},
+"c2-0416": {
+"c2-0416.1": {
+"heard": "a lantern,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.5,
+"speech_sec": 2.26,
+"wpm": 53,
+"wpm_no_pauses": 130,
+"pauses": [
+1.34
+],
+"pitch": 202,
+"peak_db": -6.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "101-r1-calm",
+"fail": []
+}
+},
+"c2-0417": {
+"c2-0417.1": {
+"heard": "a pebble,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.77,
+"speech_sec": 1.36,
+"wpm": 88,
+"wpm_no_pauses": 182,
+"pauses": [
+0.7
+],
+"pitch": 209,
+"peak_db": -7.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "101-r1-calm",
+"fail": []
+}
+},
+"c2-0418": {
+"c2-0418.1": {
+"heard": "a wooden spoon,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.4,
+"speech_sec": 1.24,
+"wpm": 145,
+"wpm_no_pauses": 145,
+"pauses": [],
+"pitch": 200,
+"peak_db": -4.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "101-r1-calm",
+"fail": []
+}
+},
+"c2-0419": {
+"c2-0419.1": {
+"heard": "a peacock,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.05,
+"speech_sec": 1.84,
+"wpm": 65,
+"wpm_no_pauses": 65,
+"pauses": [],
+"pitch": 240,
+"peak_db": -9.899999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "101-r1-calm",
+"fail": []
+}
+},
+"c2-0420": {
+"c2-0420.1": {
+"heard": "a pillow,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.34,
+"speech_sec": 0.86,
+"wpm": 140,
+"wpm_no_pauses": 140,
+"pauses": [],
+"pitch": 209,
+"peak_db": -8.899999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "101-r1-calm",
+"fail": []
+}
+},
+"c2-0421": {
+"c2-0421.1": {
+"heard": "a ladder,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.61,
+"speech_sec": 0.84,
+"wpm": 143,
+"wpm_no_pauses": 143,
+"pauses": [],
+"pitch": 183,
+"peak_db": -4.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "101-r1-calm",
+"fail": []
+}
+},
+"c2-0422": {
+"c2-0422.1": {
+"heard": "a watermelon,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.57,
+"speech_sec": 1.06,
+"wpm": 113,
+"wpm_no_pauses": 113,
+"pauses": [],
+"pitch": 195,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "101-r1-calm",
+"fail": []
+}
+},
+"c2-0423": {
+"c2-0423.1": {
+"heard": "a violin,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.39,
+"speech_sec": 0.92,
+"wpm": 130,
+"wpm_no_pauses": 130,
+"pauses": [],
+"pitch": 189,
+"peak_db": -7.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "101-r1-calm",
+"fail": []
+}
+},
+"c2-0424": {
+"c2-0424.1": {
+"heard": "a rowing boat,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.08,
+"speech_sec": 1.16,
+"wpm": 155,
+"wpm_no_pauses": 155,
+"pauses": [],
+"pitch": 192,
+"peak_db": -4.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "101-r1-calm",
+"fail": []
+}
+},
+"c2-0425": {
+"c2-0425.1": {
+"heard": "a button,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.24,
+"speech_sec": 0.72,
+"wpm": 167,
+"wpm_no_pauses": 167,
+"pauses": [],
+"pitch": 195,
+"peak_db": -8.100000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "101-r1-calm",
+"fail": []
+}
+},
+"c2-0426": {
+"c2-0426.1": {
+"heard": "a tall tree,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.29,
+"speech_sec": 1.12,
+"wpm": 161,
+"wpm_no_pauses": 161,
+"pauses": [],
+"pitch": 202,
+"peak_db": -6.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "101-r1-calm",
+"fail": []
+}
+},
+"c2-0427": {
+"c2-0427.1": {
+"heard": "a pair of glasses,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.2,
+"speech_sec": 1.54,
+"wpm": 156,
+"wpm_no_pauses": 156,
+"pauses": [],
+"pitch": 195,
+"peak_db": -5.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "101-r1-calm",
+"fail": []
+}
+},
+"c2-0428": {
+"c2-0428.1": {
+"heard": "a snowman.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.92,
+"speech_sec": 0.92,
+"wpm": 130,
+"wpm_no_pauses": 130,
+"pauses": [],
+"pitch": 178,
+"peak_db": -4.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "101-r1-calm",
+"fail": []
+}
 }
 }
