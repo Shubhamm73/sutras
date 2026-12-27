@@ -1,13 +1,13 @@
 {
- "about": "Dec 26: three home workout lines read again where the check heard another word; inside the same $0.25.",
- "run": 6,
+ "about": "Dec 27: ten sample lines for Kaya's new meditation and wind down flows (kaya/voice/lines-calm-new.json). Shubham's yes 10:46 AM IST: about $0.55, never above $1 in all.",
+ "run": 7,
  "model": "gemini-3.8-flash-tts",
  "voice": "Sulafat",
  "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
  "join": " <long pause> ",
- "units": "units-home2.json",
+ "units": "units-calm2-sample.json",
  "order": [
-  "move"
+  "calm"
  ],
  "probe": [],
  "probe_extra": 45,
@@ -16,7 +16,7 @@
   "wpm": 115,
   "from": "early clip takes med2.2 116 wpm 198 Hz, med3.2 113 wpm 183 Hz, med4.1 190 Hz, yoga 178-179 Hz"
  },
- "batch_chars": 2000,
+ "batch_chars": 800,
  "fallback_chars": 800,
  "retake_chars": 600,
  "max_takes": 1,
@@ -38,8 +38,8 @@
  "pitch_tol": 0.2,
  "day_calls_max": 80,
  "gap_s": 8,
- "cap_usd": 1.19428,
- "minutes": 20,
+ "cap_usd": 1.12747,
+ "minutes": 40,
  "recogniser": "medium.en",
  "pace_min_words": 7,
  "pitch_min_words": 5,
