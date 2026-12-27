@@ -39,6 +39,8 @@ jobs:
         run: python3 -c 'import numpy' 2>/dev/null || python3 -m pip install -q --break-system-packages numpy; python3 scripts/test_day3.py
       - name: The reserve passes its checker
         run: python3 scripts/day3.py --reserve
+      - name: What may keep a day off the site, and what may not
+        run: python3 scripts/last_look.py --test
       - name: The timeless library passes its checker
         run: python3 scripts/check_library.py
       - name: The one dictionary of terms is up to date (scripts/terms.py, DATA-SPEC 3.26)

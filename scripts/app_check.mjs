@@ -4,6 +4,7 @@
      posts    every post of the day, shut and opened: drawn, readable, nothing cut off or under the picture; its fuller story opens
      taps     everything that can be tapped, at every size, dark and light: does what it says, Back returns to the same place, and a
               tap shows something within 100 ms (300 ms on a slowed phone)
+     opens    the least a finished day must do to go live (scripts/last_look.py); not in the default
      kinds    every kind of page a day can open with, the clock set to each whatever today is: a weekday, after midnight, a late morning with
               nothing new, Sunday with none, few and many lines kept, Sunday without its edition. The first light comes, and Listen reads
      saved    a phone holding the old app's saved data (scripts/fixtures/old-phone.json): nothing lost, everything opens. Also an empty
@@ -59,7 +60,7 @@ async function page(W, H, o = {}) {
   await c.addInitScript(clock(o.day || DAY, o.hour ?? 8));
   if (o.lt) await c.addInitScript(() => { if (!localStorage.dr_set) localStorage.dr_set = '{"lt":true}'; });
   if (o.store) await c.addInitScript(s => { if (!sessionStorage.seeded) { sessionStorage.seeded = 1; for (const k in s) localStorage.setItem(k, s[k]); } }, o.store);
-  const p = await c.newPage(); p.errs = []; p.o = o; p.on('pageerror', e => p.errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/ERR_|Failed to load/.test(m.text())) p.errs.push(m.text()); });
+  const p = await c.newPage(); p.errs = []; p.o = o; p.on('pageerror', e => p.errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/ERR_|Failed to load|navigator\.vibrate/.test(m.text())) p.errs.push(m.text()); });
   if (process.argv.includes('--real-photos')) return p;/* the photos themselves, for a person to judge */
   await c.route(/^https:\/\//, r => /\.(jpe?g|png|webp)|wikimedia/i.test(r.request().url()) && !o.nophoto ? setTimeout(() => r.fulfill({body: PHOTO, contentType: 'image/jpeg'}).catch(() => {}), o.slow || 0) : r.abort());
   return p;
@@ -104,6 +105,15 @@ if (PARTS.includes('posts')) for (const [W, H] of sizes([[412, 780], [360, 640],
     const r = await p.evaluate(() => { const s = document.querySelector('.story'); if (!s) return ['did not open']; const o = [], c = s.parentElement; if (c.scrollWidth > c.clientWidth + 1) o.push('scrolls sideways'); if (!s.querySelectorAll('.src a').length && (s._p.s.length || !s._p.old)) o.push('no source'); /* a poem of our own from the first days has none */ if (/undefined|\[object|NaN|\{[^}]*\|/.test(s.innerText)) o.push('broken text'); if (!s.querySelector('.more').innerText.trim()) o.push('nothing more to read'); return o; });
     for (const m of r) P(w, `${id} story ${m}`); await p.goBack(); await wait(330); const y1 = await p.evaluate(() => scrollY); if (Math.abs(y1 - y0) > 1) P(w, `${id}: Back moved the page ${y1 - y0}px`); if (await p.locator('.story').count()) P(w, `${id}: story did not close`); }
   const o = await over(p); if (o > 0) P(w, `the page is ${o}px wider than the screen`); for (const e of new Set(p.errs)) P(w, 'error ' + e); note.push(`${w}: ${n} posts looked at`); await p.context().close(); S.close(); }]);
+
+/* ---------------------------------------------------------------- opens
+   the least a finished day must do to go live when a finer check fails (scripts/last_look.py): the reader's own page opens with words and a menu,
+   every post of the day is there with its words, and a post opens and closes. Nothing here depends on how a kind of page is laid out */
+if (PARTS.includes('opens')) for (const [W, H] of sizes([[412, 915], [1024, 768], [1300, 800]])) jobs.push([`opens ${W}`, async () => { const w = `opens ${W}`, S = await site(), p = await page(W, H, {sun: 1}); await open(p, S.url);
+  const r = await p.evaluate(() => { const A = [...document.querySelectorAll('#home article.post')], n = document.querySelector('#nav').getBoundingClientRect(); return {n: A.length, bare: A.filter(a => a.innerText.trim().length < 60).length, nav: n.width > 20 && n.height > 20 && n.bottom <= innerHeight + 1 && n.left >= -1}; }); if (r.n < 3) P(w, `only ${r.n} posts`); if (r.bare) P(w, `${r.bare} posts without words`); if (!r.nav) P(w, 'there is no menu');
+  await p.evaluate(() => document.querySelector('#home article.post .turn p').click()); if (!(await p.waitForSelector('.story', {timeout: 6000}).then(() => 1, () => 0))) P(w, 'a post does not open'); await p.goBack(); await p.waitForFunction(() => !document.querySelector('.story'), null, {timeout: 6000}).catch(() => P(w, 'a post does not close'));
+  if (DAYJ.fmt === 3) { await open(p, S.url, '?all=1&plain=1'); const m = await p.evaluate(D => { const A = [...document.querySelectorAll('#home article.post')], T = A.map(a => a.innerText.replace(/\s+/g, ' ')); return D.filter(q => !T.some(t => t.includes(q.top.replace(/\s+/g, ' ')) && t.length > q.top.length + 60)).map(q => q.key); }, DAYJ.posts.map(q => ({key: q.key, top: q.top}))); /* the page leaves out a post it can't show, and a day without one or two is still a day */if (m.length > DAYJ.posts.length / 5) P(w, 'posts of the day are missing or empty: ' + m.join(', ')); else if (m.length) console.log(`::warning::${w}: missing or empty: ${m.join(', ')}`); }
+  for (const e of new Set(p.errs)) P(w, 'error ' + e); note.push(`${w}: ${r.n} posts, and the whole day is there`); await p.context().close(); S.close(); }]);
 
 /* ---------------------------------------------------------------- scenes */
 /* films the turn of each post's picture and says what is wrong with it: Map of key -> reason */

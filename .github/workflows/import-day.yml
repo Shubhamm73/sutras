@@ -158,7 +158,12 @@ jobs:
         run: |
           npm i --no-save --no-audit --no-fund --no-package-lock playwright-core >/dev/null
           look() { node scripts/app_check.mjs --part posts --day "$D" --size 412x915,1300x800 --looks-warn --out /tmp/render-check; }
-          look || { echo "::warning::The app check failed once; looking again."; look; }
+          look || { echo "::warning::The app check failed once; looking again."; look; } || {
+            # still wrong. When yesterday's posts, which are live, fail in the same way, the fault is the app's or the check's, and the day goes on
+            Y=$(ls data/day-*.json | sort | sed 's/.*day-\(.*\)\.json/\1/' | awk -v d="$D" '$0<d' | tail -1)
+            if node scripts/app_check.mjs --part posts --day "$Y" --size 412x915,1300x800 --looks-warn --out /tmp/render-before; then exit 1; fi
+            echo "::warning::$Y fails the same look, so this is not the day's own fault. The day goes on; the app or scripts/app_check.mjs needs putting right."
+          }
 
       - name: "Quality gate: every source page opens"
         # QUALITY-RULES 12: a page that is gone refuses the day; a blocked or slow page is never held against it

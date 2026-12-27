@@ -27,7 +27,8 @@ Nothing goes live that misses this: every tap, swipe, screen and transition, inc
 - [x] Listen said "There's no recording" on a Sunday, in the browser and in the Android app: it looked for the day's posts on Sunday's page. Now the day's own posts come up, and the page follows the voice.
 - [x] The finished edition of 27 December stayed off the site: the last check before the deploy measured Sunday's page as if it were a weekday's. The morning's look at the thread had seen Sunday's page instead of the new posts, too (?all).
 - [x] Never again, 1: the app check has a part `kinds`. It opens every kind of page a day can have, with the clock set to it, on every app change. It fails the version before in eleven places.
-- [ ] Never again, 2: a slip in a check, or in the app, can't keep a finished day off the site.
+- [x] Never again, 2: a slip in a check, or in the app, can't keep a finished day off the site (scripts/last_look.py). Rehearsed with that morning's wrong check, with a broken new app and with broken posts: the first two days go live, the third doesn't.
+- [x] Seen on the way: a long Sanskrit word stood out of the page on a tablet with the largest text.
 - [ ] On his S23, tablet and MacBook.
 
 ## 26 Dec 2026: the thread off its picture (his ask, 3:45 PM IST, with a screenshot: "make sure this should never happen again")
