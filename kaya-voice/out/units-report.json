@@ -29537,5 +29537,385 @@
 "pace"
 ]
 }
+},
+"c2-0240": {
+"c2-0240.1": {
+"heard": "Rest where it left you.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.02,
+"speech_sec": 1.6,
+"wpm": 188,
+"wpm_no_pauses": 188,
+"pauses": [],
+"pitch": 172,
+"peak_db": -1.7999999523162842,
+"clicks": 0,
+"cut_off": false,
+"chunk": "094-r1-calm",
+"fail": []
+}
+},
+"c2-0241": {
+"c2-0241.1": {
+"heard": "Nothing to add.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.15,
+"speech_sec": 1.12,
+"wpm": 161,
+"wpm_no_pauses": 161,
+"pauses": [],
+"pitch": 189,
+"peak_db": -7.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "094-r1-calm",
+"fail": []
+}
+},
+"c2-0242": {
+"c2-0242.1": {
+"heard": "This is an old question.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.04,
+"speech_sec": 1.86,
+"wpm": 161,
+"wpm_no_pauses": 161,
+"pauses": [],
+"pitch": 188,
+"peak_db": -2.799999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "094-r1-calm",
+"fail": []
+}
+},
+"c2-0243": {
+"c2-0243.1": {
+"heard": "You can carry it all day.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.81,
+"speech_sec": 3.06,
+"wpm": 118,
+"wpm_no_pauses": 176,
+"pauses": [
+0.32,
+0.34,
+0.36
+],
+"pitch": 169,
+"peak_db": -7.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "094-r1-calm",
+"fail": []
+}
+},
+"c2-0244": {
+"c2-0244.1": {
+"heard": "There will be one bell to begin, one in the middle, and three at the end.",
+"match": 1.0,
+"misses": 0,
+"sec": 7.15,
+"speech_sec": 6.62,
+"wpm": 145,
+"wpm_no_pauses": 255,
+"pauses": [
+1.18,
+1.0,
+0.68
+],
+"pitch": 179,
+"peak_db": -6.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "094-r1-calm",
+"fail": []
+}
+},
+"c2-0245": {
+"c2-0245.1": {
+"heard": "I'll be quiet now.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.6,
+"speech_sec": 1.32,
+"wpm": 227,
+"wpm_no_pauses": 227,
+"pauses": [],
+"pitch": 167,
+"peak_db": -5.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "094-r1-calm",
+"fail": []
+}
+},
+"c2-0246": {
+"c2-0246.1": {
+"heard": "Enjoy your sitting.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.73,
+"speech_sec": 1.1,
+"wpm": 164,
+"wpm_no_pauses": 164,
+"pauses": [],
+"pitch": 174,
+"peak_db": -7.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "094-r1-calm",
+"fail": []
+}
+},
+"c2-0247": {
+"c2-0247.1": {
+"heard": "We'll tighten one part at a time and then let it drop.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.14,
+"speech_sec": 3.78,
+"wpm": 206,
+"wpm_no_pauses": 244,
+"pauses": [
+0.58
+],
+"pitch": 182,
+"peak_db": -5.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "094-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"c2-0248": {
+"c2-0248.1": {
+"heard": "Half your strength is plenty.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.25,
+"speech_sec": 2.68,
+"wpm": 112,
+"wpm_no_pauses": 170,
+"pauses": [
+0.92
+],
+"pitch": 164,
+"peak_db": -2.700000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "094-r1-calm",
+"fail": []
+}
+},
+"c2-0249": {
+"c2-0249.1": {
+"heard": "If anything hurts or cramps, just leave it out.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.21,
+"speech_sec": 3.48,
+"wpm": 155,
+"wpm_no_pauses": 175,
+"pauses": [
+0.4
+],
+"pitch": 188,
+"peak_db": -1.899999976158142,
+"clicks": 0,
+"cut_off": false,
+"chunk": "094-r1-calm",
+"fail": []
+}
+},
+"c2-0250": {
+"c2-0250.1": {
+"heard": "Your feet.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.5,
+"speech_sec": 0.7,
+"wpm": 171,
+"wpm_no_pauses": 171,
+"pauses": [],
+"pitch": 185,
+"peak_db": -8.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "094-r1-calm",
+"fail": []
+}
+},
+"c2-0251": {
+"c2-0251.1": {
+"heard": "Curl your toes and gently squeeze.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.46,
+"speech_sec": 2.86,
+"wpm": 126,
+"wpm_no_pauses": 157,
+"pauses": [
+0.56
+],
+"pitch": 185,
+"peak_db": -2.9000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "094-r1-calm",
+"fail": []
+}
+},
+"c2-0252": {
+"c2-0252.1": {
+"heard": "And let go.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.06,
+"speech_sec": 0.62,
+"wpm": 290,
+"wpm_no_pauses": 290,
+"pauses": [],
+"pitch": 163,
+"peak_db": -8.399999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "094-r1-calm",
+"fail": []
+}
+},
+"c2-0253": {
+"c2-0253.1": {
+"heard": "Your calves.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.32,
+"speech_sec": 0.86,
+"wpm": 140,
+"wpm_no_pauses": 140,
+"pauses": [],
+"pitch": 163,
+"peak_db": -8.399999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "094-r1-calm",
+"fail": []
+}
+},
+"c2-0254": {
+"c2-0254.1": {
+"heard": "Draw your toes toward you",
+"match": 1.0,
+"misses": 0,
+"sec": 2.62,
+"speech_sec": 1.74,
+"wpm": 172,
+"wpm_no_pauses": 172,
+"pauses": [],
+"pitch": 182,
+"peak_db": -5.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "094-r1-calm",
+"fail": []
+}
+},
+"c2-0255": {
+"c2-0255.1": {
+"heard": "and let them drop.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.14,
+"speech_sec": 0.8,
+"wpm": 300,
+"wpm_no_pauses": 300,
+"pauses": [],
+"pitch": 166,
+"peak_db": -7.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "094-r1-calm",
+"fail": []
+}
+},
+"c2-0256": {
+"c2-0256.1": {
+"heard": "Press your knees down.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.31,
+"speech_sec": 1.36,
+"wpm": 176,
+"wpm_no_pauses": 176,
+"pauses": [],
+"pitch": 180,
+"peak_db": -4.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "094-r1-calm",
+"fail": []
+}
+},
+"c2-0257": {
+"c2-0257.1": {
+"heard": "Feel the difference.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.42,
+"speech_sec": 0.84,
+"wpm": 214,
+"wpm_no_pauses": 214,
+"pauses": [],
+"pitch": 178,
+"peak_db": -8.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "094-r1-calm",
+"fail": []
+}
+},
+"c2-0258": {
+"c2-0258.1": {
+"heard": "Now your hips and your seat.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.22,
+"speech_sec": 2.36,
+"wpm": 153,
+"wpm_no_pauses": 178,
+"pauses": [
+0.34
+],
+"pitch": 185,
+"peak_db": -6.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "094-r1-calm",
+"fail": []
+}
+},
+"c2-0259": {
+"c2-0259.1": {
+"heard": "And release.",
+"match": 1.0,
+"misses": 0,
+"sec": 0.93,
+"speech_sec": 0.64,
+"wpm": 188,
+"wpm_no_pauses": 188,
+"pauses": [],
+"pitch": 182,
+"peak_db": -8.899999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "094-r1-calm",
+"fail": []
+}
 }
 }
