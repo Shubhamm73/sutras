@@ -1,7 +1,7 @@
 {
- "spent_usd": 1.17934,
- "calls": 164,
- "audio_tokens": 130163,
+ "spent_usd": 1.19277,
+ "calls": 165,
+ "audio_tokens": 131643,
  "done": {
   "s2-Sulafat-A-med1.1": 0.00033,
   "s2-Sulafat-A-med1.2": 0.00044,
@@ -100,7 +100,8 @@
   "083-r1-calm": 0.01523,
   "084-r1-calm": 0.01595,
   "085-r1-calm": 0.01651,
-  "086-r1-calm": 0.01565
+  "086-r1-calm": 0.01565,
+  "087-r1-calm": 0.01342
  },
  "lost": {
   "usd": 0.04855,
@@ -6653,13 +6654,104 @@
    "takes": 1,
    "ok": true,
    "best": "c2-0094.1"
+  },
+  "c2-0095": {
+   "takes": 1,
+   "ok": false
+  },
+  "c2-0096": {
+   "takes": 1,
+   "ok": false
+  },
+  "c2-0097": {
+   "takes": 1,
+   "ok": true,
+   "best": "c2-0097.1"
+  },
+  "c2-0098": {
+   "takes": 1,
+   "ok": true,
+   "best": "c2-0098.1"
+  },
+  "c2-0099": {
+   "takes": 1,
+   "ok": true,
+   "best": "c2-0099.1"
+  },
+  "c2-0100": {
+   "takes": 1,
+   "ok": true,
+   "best": "c2-0100.1"
+  },
+  "c2-0101": {
+   "takes": 1,
+   "ok": true,
+   "best": "c2-0101.1"
+  },
+  "c2-0102": {
+   "takes": 1,
+   "ok": true,
+   "best": "c2-0102.1"
+  },
+  "c2-0103": {
+   "takes": 1,
+   "ok": true,
+   "best": "c2-0103.1"
+  },
+  "c2-0104": {
+   "takes": 1,
+   "ok": true,
+   "best": "c2-0104.1"
+  },
+  "c2-0105": {
+   "takes": 1,
+   "ok": true,
+   "best": "c2-0105.1"
+  },
+  "c2-0106": {
+   "takes": 1,
+   "ok": true,
+   "best": "c2-0106.1"
+  },
+  "c2-0107": {
+   "takes": 1,
+   "ok": true,
+   "best": "c2-0107.1"
+  },
+  "c2-0108": {
+   "takes": 1,
+   "ok": true,
+   "best": "c2-0108.1"
+  },
+  "c2-0109": {
+   "takes": 1,
+   "ok": true,
+   "best": "c2-0109.1"
+  },
+  "c2-0110": {
+   "takes": 1,
+   "ok": false
+  },
+  "c2-0111": {
+   "takes": 1,
+   "ok": false
+  },
+  "c2-0112": {
+   "takes": 1,
+   "ok": true,
+   "best": "c2-0112.1"
+  },
+  "c2-0113": {
+   "takes": 1,
+   "ok": true,
+   "best": "c2-0113.1"
   }
  },
  "day_calls": {
   "2026-12-25": 78,
-  "2026-12-26": 8
+  "2026-12-26": 9
  },
- "seq": 86,
+ "seq": 87,
  "probe": {
   "pitch": 172.5,
   "wpm": 188.0,
