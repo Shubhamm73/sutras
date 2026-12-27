@@ -25097,6 +25097,22 @@
 "fail": [
 "pace"
 ]
+},
+"c2-0001.2": {
+"heard": "You can stay right where you are.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.33,
+"speech_sec": 2.84,
+"wpm": 148,
+"wpm_no_pauses": 148,
+"pauses": [],
+"pitch": 182,
+"peak_db": -1.899999976158142,
+"clicks": 0,
+"cut_off": false,
+"chunk": "109-r2-calm",
+"fail": []
 }
 },
 "c2-0003": {
@@ -25212,6 +25228,24 @@
 "fail": [
 "words"
 ]
+},
+"c2-0008.2": {
+"heard": "And a long, easy sigh.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.46,
+"speech_sec": 4.3,
+"wpm": 70,
+"wpm_no_pauses": 75,
+"pauses": [
+0.32
+],
+"pitch": 162,
+"peak_db": -5.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "109-r2-calm",
+"fail": []
 }
 },
 "c2-0009": {
@@ -25313,6 +25347,22 @@
 "fail": [
 "pace"
 ]
+},
+"c2-0013.2": {
+"heard": "You can go back a little lighter.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.83,
+"speech_sec": 3.62,
+"wpm": 116,
+"wpm_no_pauses": 116,
+"pauses": [],
+"pitch": 201,
+"peak_db": -6.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "109-r2-calm",
+"fail": []
 }
 },
 "c2-0014": {
@@ -25527,6 +25577,22 @@
 "fail": [
 "pace"
 ]
+},
+"c2-0024.2": {
+"heard": "If your mind steps out of the square, that's all right.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.7,
+"speech_sec": 5.58,
+"wpm": 129,
+"wpm_no_pauses": 129,
+"pauses": [],
+"pitch": 189,
+"peak_db": -3.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "109-r2-calm",
+"fail": []
 }
 },
 "c2-0025": {
@@ -25931,6 +25997,22 @@
 "fail": [
 "pace"
 ]
+},
+"c2-0045.2": {
+"heard": "You don't have to fix it here.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.85,
+"speech_sec": 3.34,
+"wpm": 144,
+"wpm_no_pauses": 144,
+"pauses": [],
+"pitch": 190,
+"peak_db": -3.799999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "109-r2-calm",
+"fail": []
 }
 },
 "c2-0046": {
@@ -26119,6 +26201,24 @@
 "fail": [
 "pace"
 ]
+},
+"c2-0055.2": {
+"heard": "Rest a hand there if you like.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.16,
+"speech_sec": 3.88,
+"wpm": 108,
+"wpm_no_pauses": 123,
+"pauses": [
+0.46
+],
+"pitch": 179,
+"peak_db": -3.0999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "109-r2-calm",
+"fail": []
 }
 },
 "c2-0056": {
@@ -26772,6 +26872,25 @@
 "fail": [
 "pace"
 ]
+},
+"c2-0088.2": {
+"heard": "Hear the room as you pass through it.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.37,
+"speech_sec": 2.88,
+"wpm": 167,
+"wpm_no_pauses": 216,
+"pauses": [
+0.32,
+0.34
+],
+"pitch": 180,
+"peak_db": -5.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "109-r2-calm",
+"fail": []
 }
 },
 "c2-0089": {
@@ -26866,6 +26985,24 @@
 "fail": [
 "pace"
 ]
+},
+"c2-0093.2": {
+"heard": "Take this pace with you for the next few minutes.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.53,
+"speech_sec": 4.24,
+"wpm": 142,
+"wpm_no_pauses": 156,
+"pauses": [
+0.4
+],
+"pitch": 168,
+"peak_db": -4.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "109-r2-calm",
+"fail": []
 }
 },
 "c2-0094": {
@@ -26908,6 +27045,24 @@
 "fail": [
 "pace"
 ]
+},
+"c2-0095.2": {
+"heard": "Let's do it here first in your mind.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.57,
+"speech_sec": 4.68,
+"wpm": 115,
+"wpm_no_pauses": 125,
+"pauses": [
+0.36
+],
+"pitch": 164,
+"peak_db": -5.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "109-r2-calm",
+"fail": []
 }
 },
 "c2-0096": {
@@ -26928,6 +27083,25 @@
 "fail": [
 "pace"
 ]
+},
+"c2-0096.2": {
+"heard": "See the weight in front of you.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.03,
+"speech_sec": 2.88,
+"wpm": 146,
+"wpm_no_pauses": 196,
+"pauses": [
+0.3,
+0.44
+],
+"pitch": 178,
+"peak_db": -7.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "109-r2-calm",
+"fail": []
 }
 },
 "c2-0097": {
@@ -27192,6 +27366,22 @@
 "fail": [
 "pace"
 ]
+},
+"c2-0110.2": {
+"heard": "That is how it can go today.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.43,
+"speech_sec": 3.06,
+"wpm": 137,
+"wpm_no_pauses": 137,
+"pauses": [],
+"pitch": 189,
+"peak_db": -7.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "109-r2-calm",
+"fail": []
 }
 },
 "c2-0111": {
