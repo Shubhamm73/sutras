@@ -1,7 +1,7 @@
 {
- "spent_usd": 1.55418,
- "calls": 191,
- "audio_tokens": 171513,
+ "spent_usd": 1.56632,
+ "calls": 192,
+ "audio_tokens": 172853,
  "done": {
   "s2-Sulafat-A-med1.1": 0.00033,
   "s2-Sulafat-A-med1.2": 0.00044,
@@ -127,7 +127,8 @@
   "110-r2-calm": 0.01124,
   "111-r2-calm": 0.01379,
   "112-r2-calm": 0.01113,
-  "113-r2-calm": 0.00176
+  "113-r2-calm": 0.00176,
+  "114-r3-calm": 0.01214
  },
  "lost": {
   "usd": 0.04855,
@@ -6086,8 +6087,9 @@
    "best": "c2-0563.1"
   },
   "c2-0564": {
-   "takes": 2,
-   "ok": false
+   "takes": 3,
+   "ok": true,
+   "best": "c2-0564.3"
   },
   "c2-0565": {
    "takes": 1,
@@ -7195,7 +7197,7 @@
    "best": "c2-0197.1"
   },
   "c2-0198": {
-   "takes": 2,
+   "takes": 3,
    "ok": false
   },
   "c2-0199": {
@@ -7329,8 +7331,9 @@
    "best": "c2-0227.1"
   },
   "c2-0228": {
-   "takes": 2,
-   "ok": false
+   "takes": 3,
+   "ok": true,
+   "best": "c2-0228.3"
   },
   "c2-0229": {
    "takes": 2,
@@ -7623,7 +7626,7 @@
    "best": "c2-0287.1"
   },
   "c2-0288": {
-   "takes": 2,
+   "takes": 3,
    "ok": false
   },
   "c2-0289": {
@@ -7837,40 +7840,49 @@
    "best": "c2-0332.1"
   },
   "c2-0333": {
-   "takes": 2,
-   "ok": false
+   "takes": 3,
+   "ok": true,
+   "best": "c2-0333.3"
   },
   "c2-0334": {
-   "takes": 2,
-   "ok": false
+   "takes": 3,
+   "ok": true,
+   "best": "c2-0334.3"
   },
   "c2-0335": {
-   "takes": 2,
-   "ok": false
+   "takes": 3,
+   "ok": true,
+   "best": "c2-0335.3"
   },
   "c2-0336": {
-   "takes": 2,
-   "ok": false
+   "takes": 3,
+   "ok": true,
+   "best": "c2-0336.3"
   },
   "c2-0337": {
-   "takes": 2,
-   "ok": false
+   "takes": 3,
+   "ok": true,
+   "best": "c2-0337.3"
   },
   "c2-0338": {
-   "takes": 2,
-   "ok": false
+   "takes": 3,
+   "ok": true,
+   "best": "c2-0338.3"
   },
   "c2-0339": {
-   "takes": 2,
-   "ok": false
+   "takes": 3,
+   "ok": true,
+   "best": "c2-0339.3"
   },
   "c2-0340": {
-   "takes": 2,
-   "ok": false
+   "takes": 3,
+   "ok": true,
+   "best": "c2-0340.3"
   },
   "c2-0341": {
-   "takes": 2,
-   "ok": false
+   "takes": 3,
+   "ok": true,
+   "best": "c2-0341.3"
   },
   "c2-0342": {
    "takes": 2,
@@ -8113,7 +8125,7 @@
    "best": "c2-0389.1"
   },
   "c2-0390": {
-   "takes": 2,
+   "takes": 3,
    "ok": false
   },
   "c2-0391": {
@@ -8712,8 +8724,9 @@
    "best": "c2-0510.1"
   },
   "c2-0511": {
-   "takes": 2,
-   "ok": false
+   "takes": 3,
+   "ok": true,
+   "best": "c2-0511.3"
   },
   "c2-0512": {
    "takes": 1,
@@ -8926,8 +8939,9 @@
    "best": "c2-0554.1"
   },
   "c2-0555": {
-   "takes": 2,
-   "ok": false
+   "takes": 3,
+   "ok": true,
+   "best": "c2-0555.3"
   },
   "c2-0556": {
    "takes": 1,
@@ -9142,9 +9156,9 @@
  },
  "day_calls": {
   "2026-12-25": 78,
-  "2026-12-26": 35
+  "2026-12-26": 36
  },
- "seq": 113,
+ "seq": 114,
  "probe": {
   "pitch": 172.5,
   "wpm": 188.0,

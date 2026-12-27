@@ -24599,6 +24599,25 @@
 "fail": [
 "pace"
 ]
+},
+"c2-0564.3": {
+"heard": "Now I'll name the parts of your body.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.68,
+"speech_sec": 4.36,
+"wpm": 124,
+"wpm_no_pauses": 161,
+"pauses": [
+0.5,
+0.5
+],
+"pitch": 176,
+"peak_db": -7.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "114-r3-calm",
+"fail": []
 }
 },
 "c2-0565": {
@@ -29108,6 +29127,24 @@
 "fail": [
 "words"
 ]
+},
+"c2-0198.3": {
+"heard": "the center of your chest,",
+"match": 0.8,
+"misses": 2,
+"sec": 2.64,
+"speech_sec": 2.22,
+"wpm": 135,
+"wpm_no_pauses": 135,
+"pauses": [],
+"pitch": 224,
+"peak_db": -5.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "114-r3-calm",
+"fail": [
+"words"
+]
 }
 },
 "c2-0199": {
@@ -29684,6 +29721,26 @@
 "fail": [
 "pace"
 ]
+},
+"c2-0228.3": {
+"heard": "you are not looking for an answer.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.09,
+"speech_sec": 4.22,
+"wpm": 100,
+"wpm_no_pauses": 157,
+"pauses": [
+0.46,
+0.38,
+0.7
+],
+"pitch": 185,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "114-r3-calm",
+"fail": []
 }
 },
 "c2-0229": {
@@ -30901,6 +30958,24 @@
 "fail": [
 "pace"
 ]
+},
+"c2-0288.3": {
+"heard": "There's no more moving to do.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.71,
+"speech_sec": 2.32,
+"wpm": 181,
+"wpm_no_pauses": 181,
+"pauses": [],
+"pitch": 179,
+"peak_db": -9.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "114-r3-calm",
+"fail": [
+"pace"
+]
 }
 },
 "c2-0289": {
@@ -31757,6 +31832,25 @@
 "fail": [
 "not found"
 ]
+},
+"c2-0333.3": {
+"heard": "50,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.66,
+"speech_sec": 3.34,
+"wpm": 18,
+"wpm_no_pauses": 22,
+"pauses": [
+0.34,
+0.32
+],
+"pitch": 158,
+"peak_db": -7.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "114-r3-calm",
+"fail": []
 }
 },
 "c2-0334": {
@@ -31773,6 +31867,22 @@
 "fail": [
 "not found"
 ]
+},
+"c2-0334.3": {
+"heard": "49,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.74,
+"speech_sec": 3.64,
+"wpm": 33,
+"wpm_no_pauses": 33,
+"pauses": [],
+"pitch": 164,
+"peak_db": -9.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "114-r3-calm",
+"fail": []
 }
 },
 "c2-0335": {
@@ -31789,6 +31899,22 @@
 "fail": [
 "not found"
 ]
+},
+"c2-0335.3": {
+"heard": "48,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.63,
+"speech_sec": 3.36,
+"wpm": 36,
+"wpm_no_pauses": 36,
+"pauses": [],
+"pitch": 176,
+"peak_db": -6.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "114-r3-calm",
+"fail": []
 }
 },
 "c2-0336": {
@@ -31805,6 +31931,24 @@
 "fail": [
 "not found"
 ]
+},
+"c2-0336.3": {
+"heard": "47,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.47,
+"speech_sec": 2.04,
+"wpm": 59,
+"wpm_no_pauses": 70,
+"pauses": [
+0.32
+],
+"pitch": 173,
+"peak_db": -2.700000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "114-r3-calm",
+"fail": []
 }
 },
 "c2-0337": {
@@ -31821,6 +31965,22 @@
 "fail": [
 "not found"
 ]
+},
+"c2-0337.3": {
+"heard": "46,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.68,
+"speech_sec": 1.56,
+"wpm": 77,
+"wpm_no_pauses": 77,
+"pauses": [],
+"pitch": 167,
+"peak_db": -6.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "114-r3-calm",
+"fail": []
 }
 },
 "c2-0338": {
@@ -31837,6 +31997,22 @@
 "fail": [
 "not found"
 ]
+},
+"c2-0338.3": {
+"heard": "45,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.32,
+"speech_sec": 3.24,
+"wpm": 37,
+"wpm_no_pauses": 37,
+"pauses": [],
+"pitch": 170,
+"peak_db": -10.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "114-r3-calm",
+"fail": []
 }
 },
 "c2-0339": {
@@ -31853,6 +32029,22 @@
 "fail": [
 "not found"
 ]
+},
+"c2-0339.3": {
+"heard": "44,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.42,
+"speech_sec": 2.24,
+"wpm": 54,
+"wpm_no_pauses": 54,
+"pauses": [],
+"pitch": 183,
+"peak_db": -11.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "114-r3-calm",
+"fail": []
 }
 },
 "c2-0340": {
@@ -31869,6 +32061,22 @@
 "fail": [
 "not found"
 ]
+},
+"c2-0340.3": {
+"heard": "43,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.48,
+"speech_sec": 2.42,
+"wpm": 50,
+"wpm_no_pauses": 50,
+"pauses": [],
+"pitch": 182,
+"peak_db": -11.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "114-r3-calm",
+"fail": []
 }
 },
 "c2-0341": {
@@ -31885,6 +32093,24 @@
 "fail": [
 "not found"
 ]
+},
+"c2-0341.3": {
+"heard": "42.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.31,
+"speech_sec": 3.02,
+"wpm": 40,
+"wpm_no_pauses": 46,
+"pauses": [
+0.42
+],
+"pitch": 176,
+"peak_db": -7.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "114-r3-calm",
+"fail": []
 }
 },
 "c2-0342": {
@@ -32895,6 +33121,24 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "112-r2-calm",
+"fail": [
+"pace"
+]
+},
+"c2-0390.3": {
+"heard": "You're on this side of it,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.21,
+"speech_sec": 2.3,
+"wpm": 183,
+"wpm_no_pauses": 183,
+"pauses": [],
+"pitch": 170,
+"peak_db": -6.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "114-r3-calm",
 "fail": [
 "pace"
 ]
@@ -35207,6 +35451,24 @@
 "fail": [
 "words"
 ]
+},
+"c2-0511.3": {
+"heard": "far away, a little thunder.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.12,
+"speech_sec": 4.98,
+"wpm": 60,
+"wpm_no_pauses": 64,
+"pauses": [
+0.32
+],
+"pitch": 194,
+"peak_db": -9.100000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "114-r3-calm",
+"fail": []
 }
 },
 "c2-0512": {
@@ -36130,6 +36392,24 @@
 "fail": [
 "pace"
 ]
+},
+"c2-0555.3": {
+"heard": "Someone will wake you when we arrive.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.41,
+"speech_sec": 2.94,
+"wpm": 143,
+"wpm_no_pauses": 189,
+"pauses": [
+0.72
+],
+"pitch": 175,
+"peak_db": -7.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "114-r3-calm",
+"fail": []
 }
 },
 "c2-0556": {
