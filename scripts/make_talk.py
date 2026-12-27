@@ -275,7 +275,11 @@ def hear(ds, ear=None, share=None):
     import numpy as np
     ear, count = [ear] if ear else [], 0
     for r in kept().values():
+        L = os.path.join(RAW, f'heard-letters-{r["name"]}.json')
         if r.get('words'):
+            if not share and not r.get('letters') and os.path.exists(L):   # read and heard by an earlier run; the verse is new
+                r['words'], r['letters'] = verses(own(ds, r), r['words'], json.load(open(L, encoding='utf-8'))), True
+                keep(r)
             continue
         pcm, t0 = unflac(os.path.join(RAW, f'raw-{r["name"]}.flac')), time.time()
         lo, out = np.frombuffer(unflac(os.path.join(RAW, f'raw-{r["name"]}.flac'), 16000), '<i2').astype('float32') / 32768, []
@@ -301,6 +305,8 @@ def hear(ds, ear=None, share=None):
             print(f'{r["name"]}: a share of {len(out)} words heard in {time.time() - t0:.0f} s', flush=True)
             continue
         r['words'] = again(ds, r, out, listen, len(pcm) / 48000)
+        if os.path.exists(L) and own(ds, r):
+            r['words'], r['letters'] = verses(own(ds, r), r['words'], json.load(open(L, encoding='utf-8'))), True
         out = r['words']
         for n in range(0, len(out), 14):   # what was heard stays in the run's own words, for whoever betters judge()
             print(f'  {out[n][0]:6.1f}  ' + ' '.join(w[2] for w in out[n:n + 14]))
@@ -346,6 +352,12 @@ def letters(ds):
     return 0
 
 
+def own(ds, r):
+    """the stories a reading holds, or none when the day's words have changed since"""
+    all_ = {u['id']: u for u in units(talk(ds))}
+    return [all_[i] for _, i in r['has']] if all(i in all_ for _, i in r['has']) else []
+
+
 def verses(U, W, L):
     """W with the words around every Sanskrit verse taken from L (letters()), four words of the stories on either side with it. On 27 December 2026 the
     first listener wrote nothing for the verse, so its story was thought to begin one pause early, and the end of the story before was heard twice"""
@@ -372,9 +384,8 @@ def again(ds, r, W, listen, end):
     """a listener told to expect Hindi can pass over a few lines of English, or the other way round. Where a sentence seems to be missing, that
     place alone is heard once more, in the language it was written in, before anyone says the voice left it out"""
     import difflib
-    all_ = {u['id']: u for u in units(talk(ds))}
-    U = [all_[i] for _, i in r['has'] if i in all_]
-    if len(U) < len(r['has']) or not W:
+    U = own(ds, r)
+    if not U or not W:
         return W
     a, ia, b, ib, ops = match(U, W)
     for i, j, c, d in reversed(regions(ops)):
@@ -495,15 +506,23 @@ def judge(pcm, U, W, sr=24000):
             if i + d in at:
                 return at[i + d] - .28 * d
         return None
-    def snap(t, reach=2.6):
-        c = [p for p in sil if -reach <= p[1] - t <= reach]
+    said = {}   # when the last words of a story were surely heard: the next one can't begin before that
+    for k, i, j, c, d in ops:
+        if k == 'equal' and j - i >= 3:
+            w = W[ib[d - 1]]
+            said[ia[j - 1][0]] = (ia[j - 1][2], min(w[1], w[0] + 1.2))
+    ends_at = {u: n - 1 for (u, q, n) in [(starts[y + 1][0] - 1, 0, starts[y + 1][2]) for y in range(len(starts) - 1) if starts[y + 1][1] == 0]}   # each story's last word number
+    def snap(t, reach=2.6, after=-9):
+        c = [p for p in sil if -reach <= p[1] - t <= reach and p[1] > after] or [p for p in sil if p[1] > after][:1] * (after > 0)
         return max(c, key=lambda p: min(p[1] - p[0], 1.6) - .28 * abs(p[1] - t)) if c else None
     out = {x['key']: {'same': 0, 'cut': [], 'why': ''} for x in U}
     edge = {}
     for u, q, i in starts:
         if q in (0, U[u]['turn']):
             t = when(i)
-            edge[u, q] = (0.0, float(first)) if (u, q) == (0, 0) else snap(t) if t is not None else None
+            before = said.get(u - 1, (0, 0)) if q == 0 else (0, 0)
+            floor = before[1] - .15 if q == 0 and u and before[0] >= ends_at.get(u - 1, 1e9) - 2 else -9
+            edge[u, q] = (0.0, float(first)) if (u, q) == (0, 0) else snap(max(t, floor), after=floor) if t is not None else None
     for u, x in enumerate(U):
         o, p, t, z = out[x['key']], edge.get((u, 0)), edge.get((u, x['turn'])), edge.get((u + 1, 0)) if u + 1 < len(U) else (float(last), 0)
         if not p or not z or x['turn'] and not t:
@@ -520,10 +539,9 @@ def judge(pcm, U, W, sr=24000):
     for i, j, c, d in regions(ops):
         here, x = ia[min(i, len(ia) - 1)], None
         u = U[here[0]]
-        if here[1] == u['verse'] - 1:   # Sanskrit is written down by the listener as best it can
-            continue
+        sanskrit = here[1] == u['verse'] - 1
         x = out[u['key']]
-        if j - i - (d - c) >= GONE:
+        if j - i - (d - c) >= GONE and not sanskrit:
             x['why'] = x['why'] or f'about {(j - i) // 3} words were not heard near “{" ".join(words(u["says"][here[1]])[:4])}”'
         if d - c <= j - i:
             continue
@@ -543,10 +561,10 @@ def judge(pcm, U, W, sr=24000):
         runs = [range(p, q + 1) for p in ws for q in ws if q >= p and sum(len(say[y]) for y in range(p, q + 1)) >= (3 if between else EXTRA)] if len(ws) < 70 else []
         runs = sorted(((round(fit(r), 3), -len(r), r) for r in runs), key=lambda x: x[:2], reverse=True)
         whole = fit(())
-        runs = [r for r in runs if r[0] >= max(.8 if between else .9, whole + .03)]   # what is left must be the script again: a listener that turned a Hindi line into English is no added sentence
+        runs = [r for r in runs if r[0] >= (max(.7, whole + .06) if sanskrit else max(.8 if between else .9, whole + .03))]   # what is left must be the script again: a listener that turned a Hindi line into English is no added sentence
         run = next((r[2] for r in runs if r[0] >= runs[0][0] - .06 and ends(r[2])[2]), runs[0][2] if runs else None)
         if not run:
-            if d - c - (j - i) >= 2 * EXTRA:
+            if d - c - (j - i) >= 2 * EXTRA and not sanskrit:
                 x['why'] = x['why'] or f'something else was heard: “{" ".join(W[y][2] for y in heard[:12])}”'
             continue
         t0, t1, p, r = ends(run)
@@ -555,7 +573,7 @@ def judge(pcm, U, W, sr=24000):
                 if 'a' in y and y['a'] - 1.5 <= t0 <= y['z'] + 1.5:
                     y.setdefault('added', []).append(' '.join(W[k][2] for k in run))
                     y['cut'].append((round(float((p[0] + p[1]) / 2), 3), round(float((r[0] + r[1]) / 2), 3)))
-        elif sum(len(say[y]) for y in run) >= 2 * EXTRA:
+        elif sum(len(say[y]) for y in run) >= 2 * EXTRA and not sanskrit:
             x['why'] = x['why'] or f'the voice added “{" ".join(W[y][2] for y in run)}” and it can’t be cut out'
     for u, x in enumerate(U):
         o = out[x['key']]
