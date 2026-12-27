@@ -1,0 +1,1792 @@
+{
+  "fmt": 3,
+  "date": "2026-12-27",
+  "updated": "2026-12-27T06:11:00+05:30",
+  "hello": "Good morning, चाय लेकर आराम से बैठिए, आज भी कुछ पुरानी बातों को उलटकर देखते हैं।",
+  "bye": "आज इतना ही। Slow Sunday है, ख़ुद के साथ थोड़ी नरमी रखिएगा।",
+  "tomorrow": {
+    "t": "Tomorrow: in 1848 Pune, a teacher often carried a second sari to school, and it wasn’t for rain.",
+    "idea": "Savitribai Phule carried an extra sari to Pune girls school",
+    "s": [
+      [
+        "Wikipedia",
+        "https://en.wikipedia.org/wiki/Savitribai_Phule"
+      ]
+    ]
+  },
+  "mkt": {
+    "rows": [
+      {
+        "l": "Sensex",
+        "v": "82,179.20",
+        "ch": "−0.95%",
+        "d": "2026-12-24",
+        "s": [
+          "https://www.kotakneo.com/news/market-news/closing-bell-24-december-2026-sensex-and-nifty-50-tumble-ahead-of-christmas-close-in-negative-territory/",
+          "https://upstox.com/news/market-news/stocks/market-wrap-dec-24-nifty-50-sensex-decline-1-as-it-fmcg-stocks-extend-losses-tech-mahindra-top-loser/article-205622/"
+        ]
+      },
+      {
+        "l": "Nifty 50",
+        "v": "25,280.40",
+        "ch": "−0.96%",
+        "d": "2026-12-24",
+        "s": [
+          "https://www.kotakneo.com/news/market-news/closing-bell-24-december-2026-sensex-and-nifty-50-tumble-ahead-of-christmas-close-in-negative-territory/",
+          "https://upstox.com/news/market-news/stocks/market-wrap-dec-24-nifty-50-sensex-decline-1-as-it-fmcg-stocks-extend-losses-tech-mahindra-top-loser/article-205622/"
+        ]
+      },
+      {
+        "l": "USD/INR",
+        "v": "₹93.00",
+        "ch": "+0.23%",
+        "d": "2026-12-24",
+        "s": [
+          "https://primexbt.com/news/indian-rupee-closes-at-93-00-per-dollar-after-21-paise-drop/",
+          "https://freepresskashmir.news/2026/12/24/indian-rupee-closes-at-93-against-dollar-as-markets-weaken/"
+        ]
+      },
+      {
+        "l": "Gold",
+        "v": "$3,646.70",
+        "ch": "+0.78%",
+        "d": "2026-12-24",
+        "s": [
+          "https://www.barchart.com/futures/quotes/GC*0/futures-prices",
+          "https://www.ryt9.com/s/iq/12865013"
+        ]
+      },
+      {
+        "l": "Brent",
+        "v": "$90.80",
+        "ch": "+0.17%",
+        "d": "2026-12-24",
+        "s": [
+          "https://www.thestar.com.my/news/world/2026/12/25/crude-futures-settle-mixed",
+          "https://www.ryt9.com/s/iq/12865013"
+        ]
+      }
+    ]
+  },
+  "posts": [
+    {
+      "key": "milgram-subway-seat",
+      "sub": "people",
+      "mood": "light",
+      "idea": "Milgram and Sabini 1978 subway seat ask got 56% compliance",
+      "top": "A stranger asks for your train seat with no excuse at all. Just “May I please have your seat?”",
+      "turn": [
+        "You picture everyone staring straight ahead and pretending not to hear. Stanley Milgram and John Sabini tested that in 1978 by sending students onto New York City subway trains to ask riders that exact line, with no limp, no bag of groceries and no story.",
+        "Even with no reason given, 56% of riders stood up and handed over the seat. What shook the experiment was the people doing the asking."
+      ],
+      "line": "The hardest part of asking is getting the words out of your own throat.",
+      "more": [
+        "Milgram is famous for the obedience shocks in the lab, where people went further than anyone expected when told to keep going. This subway test showed something quieter about ordinary manners.",
+        "Most students hated the assignment so much that they froze on the train. As the Association for Psychological Science noted, the words often stuck in their throats and they had to step back. A few who did get a seat felt so awkward that they pretended to feel ill.",
+        {
+          "q": "Why do so many people say yes to a direct ask?",
+          "a": "Vanessa Bohns, who ran similar requests with over 14,000 strangers, points out that we picture the cost of helping and miss how awkward it feels to say no to someone’s face."
+        },
+        "So the next time you need a small favour, the room is probably kinder than your head expects."
+      ],
+      "s": [
+        [
+          "Association for Psychological Science",
+          "https://www.psychologicalscience.org/observer/teaching-current-directions-in-psychological-science-31"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "In one of Stanley Milgram's lesser-known experiments, he and John Sabini (1978) asked students to violate a simple social norm — to ask New York City subway riders for their seats (“Excuse me. May I please have your seat?”). To their and their students' surprise, even when no justification was given, 56% of riders complied."
+        ],
+        [
+          1,
+          "Often, the words got stuck in their throats, and they had to withdraw."
+        ],
+        [
+          1,
+          "by pretending to be (or actually being) sick. Years later, one student recalled being “afraid I was going to throw up” (Luo, 2004)."
+        ],
+        [
+          1,
+          "Vanessa Bohns (formerly Vanessa Lake) has likewise found a much-greater-than-expected compliance rate."
+        ]
+      ],
+      "scene": {
+        "how": "counts",
+        "a": "person-sit",
+        "b": "speech-bubble",
+        "light": "steel",
+        "light2": "sun",
+        "place": "street",
+        "n": 11,
+        "of": 20
+      },
+      "tell": {
+        "tone": "play",
+        "turn": 1,
+        "say": [
+          "You’re sitting on a crowded train, और एक अजनबी आकर बिना किसी वजह के पूछता है, “Excuse me, may I please have your seat?” कोई चोट नहीं, कोई भारी झोला नहीं, बस यही एक line।",
+          "हमें लगता है कि सब ignore कर देंगे। Nineteen seventy-eight में Stanley Milgram and John Sabini got students to try it on the New York subway. And fifty-six percent riders stood up and gave the seat. सुनने में अजीब है, पर ज़्यादातर लोग मान गए।",
+          "The funny part was the students who had to ask. उनके गले सूख गए, and many walked away without saying a word. One of them remembered years later being “afraid I was going to throw up.”",
+          "Columbia University में भी students से यही पूछा गया। How many strangers to get five people to fill a form? They guessed over twenty, और करीब दस में ही काम बन गया। दो blocks तक रास्ता दिखाने के लिए वे सात सोच रहे थे, बस दो-तीन में कोई साथ चल पड़ा।",
+          "हम सामने वाले की परेशानी गिनते हैं। We forget how awkward it feels to say no right to someone’s face."
+        ],
+        "proof": [
+          [
+            1,
+            "Some examples from Francis Flynn and Lake's (2008) studies with Columbia University students:"
+          ],
+          [
+            1,
+            "The average student estimated 20.5, but it took only half that many “asks” — 10.5."
+          ],
+          [
+            1,
+            "Students expected to ask 7.2 students to find someone willing to escort them the two blocks to within sight of the gym, but it only took 2.3."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "india-retractions-nirf-rule",
+      "sub": "news",
+      "mood": "calm",
+      "idea": "India on 19.4% of 2026 Retraction Watch entries as court upholds NIRF penalty",
+      "top": "Authors in India appear on 19.4% of 2026 notices in the Retraction Watch database so far.",
+      "turn": [
+        "That looks huge when you put it next to the 7.0% of all journal papers that India wrote in 2023. Wait before you take it as the last word, though, because these notices come in months late. Last year’s count grew 43% after Christmas.",
+        "Still, the timing hits close to home. On December 21, the Madras High Court let the college ranking keep cutting marks when papers from a school are pulled back."
+      ],
+      "line": "Colleges can lose marks for bad papers. The public still cannot see which ones did.",
+      "more": [
+        "CASRAI went through the open file from 24 December and saw 685 Indian notices out of 3,527 in the world so far. So India sits behind China at 43.78% and ahead of the US at 10.83%. Nearly a quarter of those pulled papers, 166 of 683, point to computer-made text, against 9% in the world.",
+        "You have to keep in mind that the count is not done yet. A year ago, India sat at 20.6% of 2025 notices, and late ones brought that down to 18.2%. Just two Springer Nature journals explain 175 of the Indian notices this year.",
+        "In Chennai, Justice K Surender turned down a faculty group’s plea and cleared four lists. The Centre said colleges get room for {up to 15 retracted articles|A three-year buffer meant to cover genuine editorial mistakes before deductions apply.} over three years.",
+        {
+          "q": "Can students check which colleges lost marks?",
+          "a": "No. When Careers360 asked for that list in an RTI, officials refused to share it. They cited two parts of the 2005 law, one on trade secrets and one on private data."
+        }
+      ],
+      "s": [
+        [
+          "CASRAI",
+          "https://casrai.org/news/india-share-retraction-watch-database-2026"
+        ],
+        [
+          "Education Post",
+          "https://educationpost.in/news/education/madras-hc-upholds-nirf-negative-marking-for-retracted-research-papers-dismisses-faculty-bodys-plea"
+        ]
+      ],
+      "ph": {
+        "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Madras_High_Court-3-North_fort_road-chennai-India.jpg/960px-Madras_High_Court-3-North_fort_road-chennai-India.jpg",
+        "w": 960,
+        "h": 561,
+        "by": "Yercaud-elango",
+        "lic": "CC BY 4.0",
+        "pg": "https://commons.wikimedia.org/wiki/File:Madras_High_Court-3-North_fort_road-chennai-India.jpg",
+        "alt": "Exterior view of the Madras High Court in Chennai, photographed in January 2026."
+      },
+      "proof": [
+        [
+          1,
+          "Authors based in India appear on 19.4% of the 2026 notices logged so far in the Retraction Watch database, second only to China"
+        ],
+        [
+          1,
+          "World Bank figures credit India with about 228,000 of the 3.27 million scientific and technical journal articles published in 2023, or 7.0%"
+        ],
+        [
+          1,
+          "The version generated on 24 December 2025 held 4,326 entries dated 2025. The current file holds 6,195 for the same year, 43% more."
+        ],
+        [
+          1,
+          "is attached to 166 of India's 683 retractions this year, or 24%, compared with 9% of retractions worldwide."
+        ],
+        [
+          2,
+          "The Madras High Court has dismissed a petition challenging the National Institutional Ranking Framework (NIRF) penalty for retracted research publications"
+        ],
+        [
+          2,
+          "defer publication of rankings in these categories until Dec 21, pending the outcome of the legal proceedings."
+        ],
+        [
+          2,
+          "The Centre also highlighted that the NIRF framework provides an allowance for up to 15 retracted research articles over three years to accommodate genuine editorial errors."
+        ],
+        [
+          2,
+          "List of Institutions that received negative marking along with details of negative marks assigned cannot be shared as per Section 8(1)(d) and 8(1)(j) of the RTI Act, 2005"
+        ]
+      ],
+      "scene": {
+        "b": "scales",
+        "light2": "brick"
+      },
+      "tell": {
+        "tone": "news",
+        "turn": 1,
+        "say": [
+          "रिसर्च पेपर्स पर एक नई report आई है। In the open Retraction Watch file for two thousand twenty-six, Indian authors appear on nineteen point four percent of all notices so far, second behind China.",
+          "पर इस number को आख़िरी मत मानिए। Last year’s file jumped forty-three percent after Christmas because notices arrive late. भारत का हिस्सा पिछले December में twenty point six था, जो बाद में घटकर eighteen point two रह गया। Still, India writes only about seven percent of the world’s papers, तो यह अंतर छोटा नहीं है।",
+          "और अभी कुछ दिन पहले Madras High Court ने साफ़ किया कि NIRF ranking में pulled papers पर negative marks लगते रहेंगे। One more fact: out of six hundred eighty-five Indian entries, two hundred eighty-one were written with foreign teams, और उनमें one hundred twenty Saudi Arabia के साथ थे।",
+          "अजीब बात बस एक है। जब RTI से पूछा गया कि किन colleges के marks कटे, तो अधिकारियों ने list देने से मना कर दिया।"
+        ],
+        "proof": [
+          [
+            1,
+            "In CASRAI's count, 404 of India's 685 entries for 2026 have authors in India only; the other 281 are international collaborations, 120 of them with Saudi Arabia."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "can-opener-chisel-hammer",
+      "sub": "world",
+      "corner": "made things",
+      "mood": "light",
+      "idea": "Tin cans arrived 45 years before the first patented can opener",
+      "top": "When Peter Durand patented the tin can in 1810, nobody had invented a can opener yet.",
+      "turn": [
+        "For about forty-five years, you had to break into your dinner with whatever was lying around. Early cans were thick, heavy iron coated in tin, so they often weighed more than the food inside them.",
+        "The label on those first cans did not leave you guessing. It told you straight out: “Cut round the top near the outer edge with a chisel and hammer.”"
+      ],
+      "line": "They figured out how to seal the food shut decades before they figured out how to open it.",
+      "more": [
+        "Bryan Donkin bought Durand’s patent in 1812 and opened the first canning factory in London a year later. Each can was made by hand, and workers could only turn out about six of them an hour.",
+        "So why did it take so long to build an opener? People already had hammers, chisels and knives at home or on ships, and those old tools worked well enough on thick iron. It was only when cans got thinner in the 1850s that Robert Yeates in England made the first claw-ended opener in 1855, followed by Ezra Warner in the US in 1858.",
+        "Even the twisty opener sitting in your kitchen drawer today took much longer. William Lyman thought up the cutting wheel in 1870, and a second wheel with teeth to grip the rim did not arrive until 1925."
+      ],
+      "s": [
+        [
+          "Wikipedia",
+          "https://en.wikipedia.org/wiki/Can_opener"
+        ],
+        [
+          "National Museum of Civil War Medicine",
+          "https://www.civilwarmed.org/in-the-can-civil-war-food-preservation/"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "Preservation of food in tin cans was patented by Peter Durand in 1810. That patent was acquired in 1812 by Bryan Donkin, who soon set up the world's first canning factory in London in 1813."
+        ],
+        [
+          1,
+          "The first cans were robust containers, which weighed more than the food they contained"
+        ],
+        [
+          1,
+          "The instruction on those cans read \"Cut round the top near the outer edge with a chisel and hammer.\""
+        ],
+        [
+          1,
+          "the first can openers were not patented until 1855 in England and 1858 in the United States."
+        ],
+        [
+          1,
+          "A more successful design came out in 1925 when a second, opposing wheel was added, with a serrated surface to grip the rim"
+        ],
+        [
+          2,
+          "each can had to be handmade and the maximum output was six cans an hour."
+        ]
+      ],
+      "scene": {
+        "how": "over",
+        "a": "pot",
+        "b": "key",
+        "light": "lamp",
+        "light2": "steel",
+        "place": "table"
+      },
+      "tell": {
+        "tone": "story",
+        "turn": 1,
+        "say": [
+          "सोचिए आज आप एक tin का डब्बा ख़रीदें, और उस पर लिखा हो कि हथौड़ा और छेनी लाकर खोलो। Eighteen ten में जब Peter Durand ने tin can का patent लिया, तब can opener बना ही नहीं था।",
+          "वे पुराने डब्बे मोटे लोहे के थे, कई बार अंदर के खाने से भी भारी। For forty-five years, लोग चाक़ू और हथौड़े से काम चलाते रहे। क्योंकि जब पहले से हथौड़ा घर में पड़ा हो, तो नया औज़ार कौन बनाए?",
+          "फिर eighteen fifty-five में, जब डब्बे पतले हुए, तब England के Robert Yeates ने पहला opener बनाया। Even the wheel opener in our drawers didn’t get its gripping wheel until nineteen twenty-five.",
+          "And those old sealed tins really did their job. In nineteen seventy-four, scientists opened cans pulled up from the steamboat Bertrand, which sank in eighteen sixty-five. एक सौ नौ साल बाद भी उस खाने में कोई germ नहीं मिला, और वह खाने लायक था।"
+        ],
+        "proof": [
+          [
+            2,
+            "In 1974, samples of canned food from the wreck of the Bertrand, a steamboat that sank in the Missouri River in 1865, were tested by the National Food Processors Association."
+          ],
+          [
+            2,
+            "there was no trace of microbial growth, and the 109-year-old food was determined to be still safe to eat."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "gita-2-14-titikshasva",
+      "sub": "shloka",
+      "mood": "calm",
+      "idea": "Bhagavad Gita 2.14 asks Arjuna to bear passing feelings like winter and summer",
+      "top": "One bad afternoon hits, and suddenly the whole week feels ruined.",
+      "turn": [
+        "We treat every sting of heat, anger or hurt as if it were the new weather for life. In verse 2.14 of the Bhagavad Gita, Krishna brings Arjuna right down to the body and calls those swings plain touches of the senses, like winter and summer.",
+        "The word he picks for how to meet them is titikshasva. Not pretend you feel nothing, and not fix it immediately. Just let the season pass through without losing your seat."
+      ],
+      "line": "Cold and heat do not ask your permission to arrive. They never stay either.",
+      "do": "Today, when one sharp annoyance hits, name it as weather and wait two slow breaths before you answer.",
+      "more": [
+        "The word right at the start, {matra-sparsha|The contact of our senses with what lies outside them: sound, sight, taste, smell and touch.}, sets the whole mood. Krishna does not say cold fails to hurt or praise feels empty. He says both come from touch, and anything that starts with touch comes and goes.",
+        "The next line calls those touches agamapayinah, things that show up and leave, and anityah, never lasting. Just as the same cup of cool water feels great in May and bothers you in January, a feeling shifts with the season around it.",
+        "That is why Sri Aurobindo wrote titikshasva as “learn to endure.” It asks for calm steadiness, not a tight jaw. Arjuna had just seen his own family across the field, and Krishna asks him to stay put while the heat and cold roll by."
+      ],
+      "verse": {
+        "by": "Bhagavad Gita",
+        "at": "2.14",
+        "lines": [
+          "मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः।",
+          "आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत॥"
+        ],
+        "roman": [
+          "Mātrā-sparśās tu kaunteya śītoṣṇa-sukha-duḥkhadāḥ",
+          "Āgamāpāyino ’nityās tāṁs titikṣasva bhārata"
+        ],
+        "en": "Touches of the senses, son of Kunti, bring cold and heat, pleasure and pain. They come and go and never last, so learn to bear them steadily."
+      },
+      "s": [
+        [
+          "Bhagavad Gita (Sri Aurobindo)",
+          "https://bhagavadgita.org.in/Chapters/2/14"
+        ],
+        [
+          "Holy Bhagavad Gita",
+          "https://www.holy-bhagavad-gita.org/chapter/2/verse/14/"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः। आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत"
+        ],
+        [
+          1,
+          "The material touches, O son of Kunti, giving cold and heat, pleasure and pain, things transient which come and go, these learn to endure, O Bharata."
+        ],
+        [
+          2,
+          "BG 2.14: Chapter 2, Verse 14"
+        ],
+        [
+          2,
+          "Although cool water provides pleasure in the summer, the same water gives distress in the winter."
+        ]
+      ],
+      "scene": {
+        "how": "inside",
+        "a": "cloud",
+        "b": "sun",
+        "light": "dawn",
+        "light2": "gold",
+        "place": "hills"
+      },
+      "tell": {
+        "tone": "verse",
+        "turn": 1,
+        "say": [
+          "मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः। आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत॥",
+          "कितना सीधा श्लोक है, फिर भी हम अक्सर इसका उल्टा कर बैठते हैं। थोड़ी सी तकलीफ़ आई नहीं, कि लगता है यही मौसम अब साल भर चलेगा।",
+          "ज़रा शब्दों को अलग करके सुनिए। मात्रास्पर्शाः मतलब इंद्रियों का बाहरी चीज़ों से छू जाना। शीत और उष्ण, यानी सर्दी और गर्मी। वही सुख और दुःख देते हैं। फिर कृष्ण अगले ही हिस्से में दो बात जोड़ते हैं। आगमापायिनः, ये आते हैं और चले जाते हैं। और अनित्याः, कोई भी टिकने वाला नहीं है।",
+          "सोचिए, वही ठंडा पानी गर्मियों में जान बचाता है, और जनवरी की सुबह हाथ को काटता है। पानी नहीं बदला, मौसम बदला। सुख और दुःख भी ठीक ऐसे ही मौसम हैं।",
+          "आख़िरी आज्ञा देखिए। तितिक्षस्व। यह नहीं कहा कि रोना बंद कर दो या पत्थर बन जाओ। बस कहा कि थोड़ा सह लो, थोड़ा थाम लो। अगली बार कोई चुभने वाला message या झल्लाहट आए, तो तुरंत जवाब मत दीजिए। दो धीमी साँसें लीजिए। वह भी आगमापायिनः है। आया है, चला भी जाएगा।"
+        ],
+        "proof": [
+          [
+            2,
+            "The human body houses five senses—the senses of sight, smell, taste, touch, and hearing—and these, in contact with their objects of perception, give rise to sensations of happiness and distress."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "shafali-verma-1000-t20i",
+      "sub": "sport",
+      "mood": "warm",
+      "idea": "Shafali Verma became first woman with 1000 T20I runs in a year after academies refused her",
+      "top": "Every cricket academy in Rohtak said no because she was a girl. On Saturday, she rewrote women’s T20 history.",
+      "turn": [
+        "When Shafali Verma was nine, her father cut her hair short and signed her up as a boy, dressed like her brother Sahil. He even let her play an under-12 event in Sahil’s place when he fell ill, and she won Player of the Tournament.",
+        "In Benoni on December 26, chasing 158 against South Africa with India stuck at 22 for two, she took a single in the fourth over. That made her the first woman to score 1,000 T20I runs in a calendar year."
+      ],
+      "line": "The gates shut her out at nine. At twenty-two, the record books had to make room.",
+      "more": [
+        "She did not stop at the milestone on Saturday. She finished unbeaten on 61 off 45 balls as India reached 159 for five with 15 balls to spare, taking Player of the Match.",
+        "It capped an astonishing week. Just four days earlier, on December 22, she made 131 not out in the third ODI against South Africa to become the youngest Indian with centuries in all three international formats, aged 22 years and 329 days, beating Shubman Gill’s mark.",
+        "Before the Benoni game, she had already hit 47 sixes in 27 T20Is in 2026, more than any other woman. It comes a year after she made 84 off 78 and took two wickets to win Player of the Match in the 2025 Women’s World Cup final.",
+        {
+          "q": "Who else in India has scored 1,000 T20I runs in a year?",
+          "a": "Only three men: Suryakumar Yadav in 2022, and Abhishek Sharma and Ishan Kishan in 2026."
+        }
+      ],
+      "s": [
+        [
+          "India Today",
+          "https://www.indiatoday.in/sports/cricket/story/shafali-verma-1000-womens-t20i-runs-india-ecord-south-africa-suryakumar-yadav-3069247-2026-12-26"
+        ],
+        [
+          "The Tribune",
+          "https://www.tribuneindia.com/news/sports/shafali-verma-scripts-indias-five-wicket-win-over-proteas-becomes-1st-woman-to-score-1000-t20-runs-in-a-calendar-year/"
+        ],
+        [
+          "Wikipedia",
+          "https://en.wikipedia.org/wiki/Shafali_Verma"
+        ]
+      ],
+      "ph": {
+        "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/2020_ICC_W_T20_WC_I_v_B_02-24_Verma_%2806%29.jpg/960px-2020_ICC_W_T20_WC_I_v_B_02-24_Verma_%2806%29.jpg",
+        "w": 960,
+        "h": 636,
+        "by": "Bahnfrend",
+        "lic": "CC BY-SA 4.0",
+        "pg": "https://commons.wikimedia.org/wiki/File:2020_ICC_W_T20_WC_I_v_B_02-24_Verma_(06).jpg",
+        "alt": "Shafali Verma batting for India against Bangladesh during the 2020 Women's T20 World Cup in Perth."
+      },
+      "proof": [
+        [
+          1,
+          "becoming the first-ever batter to score 1,000 runs in Women's T20 Internationals in a calendar year."
+        ],
+        [
+          1,
+          "leaving the visitors struggling at 22 for two after three overs."
+        ],
+        [
+          1,
+          "At 22 years and 329 days, she broke Shubman Gill's record, who had achieved the distinction at 23 years and 146 days."
+        ],
+        [
+          1,
+          "joining Suryakumar Yadav, Abhishek Sharma and Ishan Kishan."
+        ],
+        [
+          2,
+          "Chasing 158, India comfortably reached 159/5 in 17.3 overs, with Player of the Match Verma leading the way with an unbeaten 61 off 45 deliveries."
+        ],
+        [
+          3,
+          "Initially, all of the Rohtak academies refused to admit Verma, because she was a girl."
+        ],
+        [
+          3,
+          "Eventually, on her father's instructions, she cut her hair short"
+        ],
+        [
+          3,
+          "Shafali ... played the entire tournament as Sahil ... amazing knocks in the 10-overs-a-side matches and even won the Player of the Tournament award."
+        ]
+      ],
+      "scene": {
+        "b": "helmet",
+        "light2": "gold"
+      },
+      "tell": {
+        "tone": "story",
+        "turn": 1,
+        "say": [
+          "Saturday को Benoni के मैदान में Shafali Verma ने एक single लिया, और history बन गई। One thousand T twenty international runs in a single year, पहली बार किसी महिला क्रिकेटर ने यह पार किया।",
+          "पर उसकी असली शुरुआत Rohtak की एक academy से हुई थी। Every academy refused her because she was a girl. So her father cut her hair short and dressed her like her older brother Sahil. Later he smiled and said, “Nau saal ke umar mein saare bachche ek jaise hi lagte hain.”",
+          "Boys के ख़िलाफ़ खेलना आसान नहीं था। Balls hit her helmet again and again, और कई बार तो grill तक टूट गई। फिर भी वह नहीं रुकीं। Now she joins Suryakumar Yadav, Abhishek Sharma and Ishan Kishan.",
+          "India chased down the target with fifteen balls left, and Shafali stayed unbeaten on sixty-one. जिस शहर ने नौ साल की बच्ची को बाहर रखा था, आज वही नाम पूरी दुनिया के records पर है।"
+        ],
+        "proof": [
+          [
+            3,
+            "On a few occasions, the ball even smashed her helmet grill. I used to get worried but she never gave up."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "dual-mrp-new-can",
+      "sub": "power",
+      "mood": "calm",
+      "idea": "India banned dual MRP in 2018 yet airport brands and bigger cans charge more",
+      "top": "India banned printing two different MRPs on the same packaged bottle back in 2018.",
+      "turn": [
+        "That rule came in after people went to court over cinema halls that sold a ₹16 bottle of Aquafina for ₹30 inside. So from January 1, 2018, the law said you cannot put two prices on the same pack.",
+        "So sellers just moved around it. As Pushpa Girimaji writes, airports got new brand names that you only see inside them, with higher MRPs. And in July 2026, Coca-Cola put out a 330-ml Diet Coke can for ₹50 in place of the usual 300-ml one at ₹40."
+      ],
+      "line": "The law closed the double price tag. The packaging just changed its size and name.",
+      "more": [
+        "It all began with a case against Big Cinemas by a viewer named Manoj Kumar. In February 2016, the national consumer court made them pay a fine of five lakh rupees, and said there could not be two MRPs unless the law let you. So the government changed the rules in June 2017.",
+        "Still, that rule only covers the exact same pack. If you change the size a bit, a new price tag is allowed. With Diet Coke in July 2026, Reuters said the war in the Middle East hit the supply of 300-ml cans. So they brought in 330-ml cans from Southeast Asia, and the price per ml went up by 13.6%.",
+        {
+          "q": "Where can you get cheaper water at Indian airports?",
+          "a": "The aviation ministry and the Airports Authority of India started Udaan Yatri Cafe so travellers can buy affordable food and water, though it is not at every airport yet."
+        }
+      ],
+      "s": [
+        [
+          "The Tribune (2022)",
+          "https://www.tribuneindia.com/news/features/a-pre-packaged-product-cannot-have-two-mrps-369496/"
+        ],
+        [
+          "The Tribune (2025)",
+          "https://www.tribuneindia.com/news/comment/why-profit-looks-like-greed-as-airlines-jack-up-fares/"
+        ],
+        [
+          "ET Retail (Reuters, 2026)",
+          "https://retail.economictimes.indiatimes.com/news/food-entertainment/personal-care-pet-supplies-liquor/in-india-iran-war-forces-diet-coke-to-roll-out-a-bigger-can-heftier-price-tag/132601445"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "Rule 18 (2A) says: “Unless otherwise specifically provided under any other law, no manufacturer or packer or importer shall declare different maximum retail prices on an identical pre-packaged commodity"
+        ],
+        [
+          1,
+          "This came into effect from January 1, 2018."
+        ],
+        [
+          1,
+          "The MRP on the bottle of water was Rs30 at the cinema hall, while outside it was Rs16."
+        ],
+        [
+          1,
+          "ordered the petitioners to pay a fine of Rs5 lakh to the legal aid account of the commission."
+        ],
+        [
+          2,
+          "prohibited dual pricing with effect from January 1, 2018, and since then, new brand names specifically meant for airports are selling at high prices."
+        ],
+        [
+          3,
+          "Published On Jul 25, 2026 at 03:30 AM IST"
+        ],
+        [
+          3,
+          "Its most popular variant in India is the 300-milliliter can, priced at 40 Indian rupees"
+        ],
+        [
+          3,
+          "Coca-Cola has now rolled out 330-ml cans of Diet Coke in India for 50 Indian rupees"
+        ],
+        [
+          3,
+          "On a per-ml basis, the price increase translates to 13.6%."
+        ]
+      ],
+      "scene": {
+        "how": "behind",
+        "a": "price-tag",
+        "b": "packet",
+        "light": "ice",
+        "light2": "red",
+        "place": "street"
+      },
+      "tell": {
+        "tone": "friend",
+        "turn": 1,
+        "say": [
+          "अगली बार airport पर पानी की bottle उठाओ, तो उस पर MRP देखना। Sometimes it says forty rupees for water that costs way less outside.",
+          "हम सबको लगा था कि January two thousand eighteen में यह बंद हो गया। Big Cinemas got hit with a five lakh fine for selling sixteen-rupee Aquafina at thirty inside. तो फिर airport पर नया rate कैसे आता है?",
+          "Because the rule only stops two prices on an “identical” pack. Change the brand name just for airports, and you’re clear. And in July, Diet Coke did a version of that with size. When the Middle East conflict hit three hundred ml cans, Coca-Cola rolled out a three hundred thirty ml can at fifty rupees instead of forty. दस percent ज़्यादा drink, पर per ml rate तेरह पॉइंट छह percent महंगा।",
+          "एक और twist सुनिए। At least one Indian bottler even put Diet Coke in tiny two hundred ml glass bottles, जो cans से भी कहीं महंगी हैं।"
+        ],
+        "proof": [
+          [
+            3,
+            "At least one of the company's Indian bottlers has for a limited time started offering Diet Coke in small 200-ml glass bottles, though they are much more expensive than the canned drink"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "mah-laqa-chanda-diwan",
+      "sub": "shayari",
+      "kept": true,
+      "mood": "calm",
+      "idea": "Mah Laqa Bai Chanda gifted her 1798 Urdu diwan manuscript to Captain Malcolm",
+      "top": "In 1799, a Hyderabad poet and performer gifted her handwritten Urdu book to a British officer mid-dance.",
+      "turn": [
+        "Yesterday we promised you a manuscript sitting in the British Museum. Checking the catalogue turned up a small twist: it actually sits in the British Library in London, under shelfmark IO Islamic 2768. A note in English on its fly-leaf says Mah Laqa Bai Chanda gave it to Captain Malcolm on 18 October 1799.",
+        "Her couplet holds the poise of someone who saw court politics up close. Expect nothing from anyone but truth, she writes, yet among the people of the world, love is all I want."
+      ],
+      "line": "She kept her expectations with truth, and left only love for the crowd.",
+      "more": [
+        "She was born Chanda Bibi in 1768 and grew up in Hyderabad’s court, where a tawaif trained in poetry, song and gesture all at once. Her teacher was Sher Muhammad Khan, who wrote as Iman, and she chose the pen name Chanda. Later, Nizam Ali Khan gave her the title Mah Laqa, which means moon-faced.",
+        "Many websites call her the first woman Urdu poet. Scholars are a bit more careful, since Lutf-un-Nisa Imtiyaz of the Deccan put together a book in 1797, one year before the 1798 note in Chanda’s Diwan-e-Chanda. And the library notes that it is not sure whether the London copy is in her own handwriting.",
+        "Eighteen years after that evening, in July 1817, Malcolm met her again in Hyderabad and wrote of “my old friend Chandah.” By then she had high titles, rode an elephant and kept her own kettle-drum. Her collected ghazals, Gulzar-e-Mahlaqa, came out in 1824."
+      ],
+      "verse": {
+        "by": "Mah Laqa Bai Chanda",
+        "lines": [
+          "ब-जुज़ हक़ के नहीं है ग़ैर से हरगिज़ तवक़्क़ो कुछ",
+          "मगर दुनिया के लोगों में मुझे है प्यार से मतलब"
+        ],
+        "roman": [
+          "Ba-juz haq ke nahin hai ghair se hargiz tawaqqo kuchh",
+          "Magar duniya ke logon mein mujhe hai pyar se matlab"
+        ],
+        "en": "Apart from the truth, I expect nothing at all from anyone else; yet among the people of this world, all I ask for is love.",
+        "tr": "Sutras",
+        "year": 1824,
+        "years": "1768–1824"
+      },
+      "s": [
+        [
+          "Rekhta",
+          "https://www.rekhta.org/ghazals/na-gul-se-hai-garaz-tere-na-hai-gulzaar-se-matlab-mah-laqa-chanda-ghazals?lang=hi"
+        ],
+        [
+          "DNN24",
+          "https://dnn24.com/mah-laqa-chanda-warrior-poetess-who-conquered-hearts"
+        ],
+        [
+          "Nawab Raunaq Yar Khan archive",
+          "https://www.nizamraunaqyarkhan.com/heritage-legacy/mah-laqa-bai-chanda-diwan-john-malcolm/"
+        ],
+        [
+          "Rekhta profile",
+          "https://www.rekhta.org/poets/mah-laqa-chanda/profile"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "ब-जुज़ हक़ के नहीं है ग़ैर से हरगिज़ तवक़्क़ो कुछ"
+        ],
+        [
+          1,
+          "मगर दुनिया के लोगों में मुझे है प्यार से मतलब"
+        ],
+        [
+          2,
+          "ba-juz haq ke nahin hai ghair se hargiz tawaqqo kuchh magar duniya ke logon mein mujhe hai pyaar se matlab"
+        ],
+        [
+          3,
+          "Shelfmark IO Islamic 2768 in the British Library is a diwan, a poet's collected verse. It is titled Divan-i Chanda"
+        ],
+        [
+          3,
+          "I was gratified,” he wrote, “at meeting my old friend Chandah (Maleekha), the celebrated dancing-girl.”"
+        ],
+        [
+          4,
+          "It was signed and gifted to Captain Malcolm on 18 October 1799, during a dance performance at Mir Alam's residence."
+        ]
+      ],
+      "scene": {
+        "how": "reaches",
+        "a": "book-open",
+        "b": "diya",
+        "light": "dusk",
+        "light2": "gold",
+        "place": "hall"
+      },
+      "tell": {
+        "tone": "poem",
+        "turn": 1,
+        "say": [
+          "ब-जुज़ हक़ के नहीं है ग़ैर से हरगिज़ तवक़्क़ो कुछ। मगर दुनिया के लोगों में मुझे है प्यार से मतलब।",
+          "यह शेर अठारहवीं सदी की हैदराबाद की शायरा मह लक़ा बाई चंदा का है। और पहले एक छोटी सी दुरुस्ती। कल हमने कहा था कि उनकी किताब British Museum में रखी है। Catalogue जाँचने पर पता चला कि वह London की British Library में है।",
+          "शेर को धीरे से सुनिए। ब-जुज़ हक़ के, यानी सच के सिवा। मुझे किसी और से कोई तवक़्क़ो, कोई उम्मीद हरगिज़ नहीं है। फिर भी दुनिया के लोगों के बीच मुझे सिर्फ़ प्यार से मतलब है। न दरबार की शिकायत, न कोई बड़ा दावा।",
+          "उनकी ज़िंदगी देखिए तो यह बात और गहरी लगती है। Eighteen October seventeen ninety-nine को उन्होंने अपना दीवान Captain Malcolm को भेंट किया था। और ठीक अठारह साल बाद, July eighteen seventeen में Malcolm उनसे फिर मिले। तब चंदा के पास ऊँचे ख़िताब थे, हाथी था, नगाड़ा था। उन्होंने एक घंटे से ज़्यादा गाकर और नाचकर अपनी फ़ारसी और हिन्दुस्तानी ग़ज़लें सुनाईं।",
+          "Malcolm को लगा वे बूढ़ी हो गई हैं, उसने उनकी उम्र साठ से ऊपर आँक ली। पर अगर उनका जन्म seventeen sixty-eight में हुआ था, तो वे अभी सिर्फ़ forty-nine years की थीं। वक़्त से ज़्यादा, आदमी की नज़र जल्दी थक जाती है।"
+        ],
+        "proof": [
+          [
+            3,
+            "Malcolm records that she danced and sang for more than an hour, chanting “her Hindostanee and Persian odes”."
+          ],
+          [
+            3,
+            "If she was born in 1768, she was about 49."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "anthropic-blocks-llm-research",
+      "sub": "ai",
+      "mood": "light",
+      "idea": "Anthropic blocks Claude on LLM research while keeping internal models unrestricted",
+      "top": "Ask Anthropic’s next flagship Claude for help designing a new language model, and it will refuse you.",
+      "turn": [
+        "They are not shutting down all coding or machine learning. If you build fraud tools, finance models or recommendations, those keep working fine. On December 18, co-founder Sam McCandlish said the next Opus will block work on training new language models and send you back to an older Claude instead.",
+        "He also owns up that Anthropic’s own lab models do not have those limits. They say they can guard ideas inside their walls, while anything a public model gives out spreads fast."
+      ],
+      "line": "The lab is keeping the sharper knife in the kitchen and handing customers the duller one.",
+      "more": [
+        "McCandlish calls those clever shortcuts “compute multipliers.” Unlike computer chips, which you can track at a port, a good shortcut is just an idea. If you find three that each cut the computing you need in half, you cut the whole job by eight.",
+        "He also admitted to a slip from June 2026, when they put out a limit that quietly made Claude weaker without telling anyone. “Triggering the safeguard invisibly was the wrong choice,” he wrote. Now the newer limits are built right into how the model trains, so it knows less in those few areas instead of hiding a refusal.",
+        "Worries about moving too fast ran through AI all year. A week later, TechCrunch counted at least 16 researchers and engineers who left or were pushed out of top labs since February, many saying the race was running ahead of safety.",
+        {
+          "q": "Did Anthropic slow down its own training?",
+          "a": "Yes. It says it pushed back its next big training run by at least six weeks and is trying out a 14-day wait before letting new models help on research."
+        }
+      ],
+      "s": [
+        [
+          "Anthropic",
+          "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+        ],
+        [
+          "TechCrunch",
+          "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "Published Dec 18, 2026"
+        ],
+        [
+          1,
+          "Starting with our next Opus model, we will block work on LLM pretraining data, tokenizers, model architectures, optimizers, and scaling, at all model sizes."
+        ],
+        [
+          1,
+          "Our internal research models do not have these limits"
+        ],
+        [
+          1,
+          "in June, we launched a safeguard that weakened Claude's responses without telling users when it affected their requests."
+        ],
+        [
+          1,
+          "triggering the safeguard invisibly was the wrong choice."
+        ],
+        [
+          1,
+          "We delayed our next major pretraining run by at least six weeks"
+        ],
+        [
+          1,
+          "and we're testing a 14-day waiting period before we use new frontier models on capabilities research."
+        ],
+        [
+          2,
+          "Since February, at least 16 researchers and engineers have quit or been pushed out of some of the most sought-after jobs in tech"
+        ]
+      ],
+      "scene": {
+        "how": "opens",
+        "a": "lock",
+        "b": "servers",
+        "light": "steel",
+        "light2": "violet",
+        "place": "racks"
+      },
+      "tell": {
+        "tone": "friend",
+        "turn": 1,
+        "say": [
+          "अगली बार जब Anthropic का नया Opus model आए, तो उससे एक नया language model train करने का तरीक़ा पूछना। It will say no and hand you off to an older Claude.",
+          "At least this time they’re open about it. They admitted that in June, weakening replies without telling users was a mistake. पर मज़ेदार हिस्सा सुनिए। Anthropic’s own internal research models don’t have these limits. Their argument is simple: inside the lab, they can lock up a new discovery. Outside, a paper goes live in the morning and every lab copies it by afternoon.",
+          "इन्हें ये लोग compute multipliers कहते हैं। You can guard chips, पर ideas को रोकना मुश्किल है। Three ideas that each halve the chips you need divide the whole job by eight.",
+          "इसी साल AI labs में कई लोग इसी रफ़्तार को लेकर बाहर निकले। Mrinank Sharma, who led safeguards at Anthropic, left in February and wrote in December, “I felt complicit in something that I was not sure was good for the world.”"
+        ],
+        "proof": [
+          [
+            1,
+            "three multipliers that each halve compute demand would, together, divide it by eight."
+          ],
+          [
+            2,
+            "Mrinank Sharma — Sharma previously led safeguards research at Anthropic. He left in February because he lost confidence in Anthropic's ability to adhere to its safety commitments and responsibly manage catastrophic risks. In a personal statement published in December, he wrote: “I felt complicit in something that I was not sure was good for the world.”"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "kaprekar-6174-devlali",
+      "sub": "world",
+      "corner": "maths",
+      "mood": "warm",
+      "idea": "D R Kaprekar discovered 6174 constant as a Devlali schoolteacher mocked as trivial",
+      "top": "Pick almost any four-digit number, rearrange its digits high to low and low to high, and subtract.",
+      "turn": [
+        "Keep doing that with each new answer, and in at most seven rounds you land on 6174. Start with 1234. Take 1234 from 4321 and you get 3087, then 8352, and then 6174. Do it once more, 7641 minus 1467, and it stays stuck right there.",
+        "A schoolteacher in Devlali near Nashik, D. R. Kaprekar, found that trick in 1949. For years, Indian mathematicians did not take him seriously."
+      ],
+      "line": "They brushed off his hobby as small. Now the whole world calls 6174 by his name.",
+      "more": [
+        "Kaprekar was born in Dahanu in 1905 and taught at a government junior school in Devlali from 1930 to 1962. He never did postgraduate work, and he cycled around town giving private lessons and sitting by a river thinking up theorems.",
+        "Since big journals rarely printed his work, he sent it out to small ones or printed his own notes at home. World fame finally showed up in March 1975, when Martin Gardner wrote about him in Scientific American.",
+        "He also gave us harshad numbers, from the Sanskrit for giving joy, and self numbers that no other number can build by adding its own digits. If you want a fun check on your phone, try today’s year, 2026: it hits 6174 in six steps.",
+        {
+          "q": "Which four-digit numbers miss 6174?",
+          "a": "Only the nine where all four digits match, like 1111 or 7777, because the first subtraction gives zero."
+        }
+      ],
+      "s": [
+        [
+          "Wikipedia",
+          "https://en.wikipedia.org/wiki/D._R._Kaprekar"
+        ],
+        [
+          "Plus Magazine, Cambridge",
+          "https://plus.maths.org/content/mysterious-number-6174"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "In general, the operation converges in at most seven iterations."
+        ],
+        [
+          1,
+          "4321 − 1234 = 3087, then 8730 − 0378 = 8352, and 8532 − 2358 = 6174."
+        ],
+        [
+          1,
+          "Repeating from this point onward leaves the same number (7641 − 1467 = 6174)."
+        ],
+        [
+          1,
+          "He was a schoolteacher at the government junior school in Devlali, Maharashtra, India for his entire career (1930-1962)."
+        ],
+        [
+          1,
+          "Initially his ideas were not taken seriously by Indian mathematicians"
+        ],
+        [
+          1,
+          "when Martin Gardner wrote about Kaprekar in his March 1975 column of Mathematical Games for Scientific American."
+        ],
+        [
+          2,
+          "In 1949 the mathematician D. R. Kaprekar from Devlali, India, devised a process now known as Kaprekar's operation."
+        ]
+      ],
+      "scene": {
+        "how": "behind",
+        "a": "calculator",
+        "b": "compass",
+        "light": "paper",
+        "light2": "copper",
+        "place": "table"
+      },
+      "tell": {
+        "tone": "story",
+        "turn": 1,
+        "say": [
+          "कभी ख़ाली वक़्त हो, तो पेन उठाओ और कोई भी four-digit number लिख लो, बस सारे अंक एक जैसे न हों। Rearrange them biggest to smallest, smallest to biggest, and subtract.",
+          "Repeat that, and within seven steps you hit six thousand one hundred seventy-four every single time. Even two thousand twenty-six gets there in six steps. इस पैटर्न की खोज Devlali के एक schoolteacher, D. R. Kaprekar ने nineteen forty-nine में की थी।",
+          "बरसों तक बड़े गणितज्ञों ने उनकी बात को हल्के में लिया। So he cycled between tuition students, नदी के किनारे बैठकर theorems सोचते थे, और अपने papers ख़ुद छापते थे। दुनिया ने उन्हें तब जाना जब nineteen seventy-five में Scientific American के एक column में उनकी चर्चा हुई।",
+          "और एक ख़ास समूह का नाम उन्होंने Demlo numbers रखा, सिर्फ़ इसलिए कि उस train station पर गुज़रते हुए उन्हें इसका ख़याल आया था। उनके लिए गणित बड़ी labs में नहीं, आम सफ़र में इंतज़ार कर रहा था।"
+        ],
+        "proof": [
+          [
+            1,
+            "name of which was derived from the name of a train station Demlo (now called Dombivili) 30 miles from Bombay"
+          ],
+          [
+            2,
+            "For three digit numbers the same phenomenon occurs."
+          ],
+          [
+            2,
+            "The number 495 is the unique kernel for the operation on three digit numbers"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "satyakama-jabala-honesty",
+      "sub": "shastra",
+      "work": "Chandogya Upanishad",
+      "at": "4.4",
+      "mood": "calm",
+      "idea": "Satyakama Jabala tells a sage his mother does not know his father lineage",
+      "top": "A boy asks his mother what family name to give a teacher who will decide if he can study.",
+      "turn": [
+        "In chapter four of the Chandogya Upanishad, young Satyakama plans to ask sage Haridrumata Gautama for admission. His mother Jabala does not dress the past up. She tells him that in her youth she served in many households and does not know which lineage his father came from. Call yourself Satyakama Jabala, she says.",
+        "When the sage asks his family, the boy repeats her answer word for word. Gautama accepts him on the spot, saying only someone honest like that deserves to be called a true seeker."
+      ],
+      "line": "He had no famous surname to show at the gate, so he handed over the plain truth.",
+      "do": "Today, when someone asks a question you cannot answer, say “I do not know” plainly without dressing it up.",
+      "more": [
+        "The story refuses to turn into a neat lecture on pedigree. Gautama sends the boy out into the forest with 400 lean cows and tells him not to come back until the herd multiplies to 1,000.",
+        "Out there away from the classroom, his lessons do not come from scrolls. In the legend, a bull, a fire, a swan and a diver bird speak to him, pointing out that the same reality runs through directions, sky, light, breath, eye, ear and mind. When he finally returns with 1,000 cows, his teacher teaches him the rest.",
+        "Later tradition remembers Satyakama as a celebrated sage himself, with a whole Upanishad carrying the family name his mother gave him, Jabala, instead of a father’s name nobody knew."
+      ],
+      "s": [
+        [
+          "Wikipedia",
+          "https://en.wikipedia.org/wiki/Satyakama_Jabala"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "His mother tells him that she went about many places in her youth attending to different people devoted to their service and did not know his lineage."
+        ],
+        [
+          1,
+          "The teacher asks, \"My dear child, what family do you come from?\"."
+        ],
+        [
+          1,
+          "the sage declares that the boy's honesty is the mark of a \"Brāhmaṇa, true seeker of the knowledge of the Brahman\" and accepts him as a student in his school."
+        ],
+        [
+          1,
+          "The sage sends Satyakama to tend four hundred cows, and come back when they multiply into a thousand."
+        ],
+        [
+          1,
+          "Satyakāma's conversation with a bull, a fire, a swan (Haṃsa, हंस) and a diver bird (Madgu, मद्गु)"
+        ]
+      ],
+      "scene": {
+        "how": "shadow",
+        "a": "cow",
+        "b": "lantern",
+        "light": "dusk",
+        "light2": "lamp",
+        "place": "field"
+      },
+      "tell": {
+        "tone": "story",
+        "turn": 1,
+        "say": [
+          "बचपन से हमें लगता है कि बड़ा नाम या बड़ा गोत्र हो तो दरवाज़े जल्दी खुलते हैं। Chandogya Upanishad के चौथे अध्याय में एक छोटे से लड़के की कहानी बिल्कुल उल्टी बात कहती है।",
+          "Satyakama को गुरुकुल जाना था। उसने माँ जबाला से पूछा, गुरुजी मेरा गोत्र पूछेंगे तो क्या बताऊँ? माँ ने कोई कहानी नहीं गढ़ी। साफ़ कह दिया, जवानी में मैं बहुत घरों में सेवा करती रही, मुझे पता नहीं तुम्हारे पिता कौन थे। मेरा नाम जबाला है, तुम्हारा नाम सत्यकाम। ख़ुद को सत्यकाम जाबाल कह देना।",
+          "लड़का गुरु Haridrumata Gautama के पास गया और बिना डरे वही बात दोहरा दी। गुरु ने कहा, इतनी सच्चाई से बोलने वाला ही सच्चा जिज्ञासु है। उन्होंने उसे फ़ौरन स्वीकार किया, और चार सौ गायें देकर जंगल भेज दिया कि जब ये एक हज़ार हो जाएँ तब लौटना।",
+          "और सबसे प्यारी बात। आगे चलकर एक पूरा उपनिषद, Jabala Upanishad, उसी माँ के नाम से जाना गया। और खुद Satyakama के यहाँ Upakosala Kamalayana जैसे शिष्य पढ़े। जब झूठा पता न हो, तो सच ही सबसे अच्छा नाम है।"
+        ],
+        "proof": [
+          [
+            1,
+            "as is the influential ancient text Jābāla Upanishad"
+          ],
+          [
+            1,
+            "Upakosala Kamalayana was a student of Satyakama Jabala"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "spencer-survival-fittest",
+      "sub": "saying",
+      "who": "Herbert Spencer",
+      "work": "Principles of Biology, 1864",
+      "mood": "light",
+      "idea": "Herbert Spencer coined survival of the fittest not Charles Darwin",
+      "top": "People quote “survival of the fittest” and give the credit to Charles Darwin.",
+      "turn": [
+        "He did not make it up. It was Herbert Spencer who wrote it, five years after Darwin’s book came out in 1859. In 1866, Alfred Russel Wallace wrote to him and asked him to use it, so that people would not get his idea wrong.",
+        "So he put it into the fifth edition in 1869, right next to his own words, “natural selection.”"
+      ],
+      "line": "Darwin kept his own idea and borrowed someone else’s headline.",
+      "more": [
+        "Wallace’s letter pointed out why “natural selection” puzzled Victorian readers: it sounded as if a conscious hand inside nature were picking winners and losers like a farmer breeding sheep.",
+        "Darwin listened, added “survival of the fittest” in a few spots starting in 1869, and used it as a helper phrase rather than a replacement. In letters, he weighed both sides before agreeing to try it.",
+        "Another famous line often pasted under Darwin’s photo is even further from the truth. He never wrote “It is not the strongest of the species that survives, nor the most intelligent. It is the one that is most adaptable to change.” Cambridge’s Darwin Correspondence Project traces that one to later writers, long after his death."
+      ],
+      "s": [
+        [
+          "Darwin Correspondence Project, Cambridge",
+          "https://www.darwinproject.ac.uk/commentary/survival-fittest"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "The phrase 'survival of the fittest' is often incorrectly attributed to Darwin. In fact, it was coined by the philosopher Herbert Spencer in response to reading Origin of Species five years after the first edition was published."
+        ],
+        [
+          1,
+          "wrote to Darwin in 1866 with a lengthy criticism of Darwin's term 'natural selection' and pleaded with him to minimise confusion by adopting 'Survival of the fittest'."
+        ],
+        [
+          1,
+          "Darwin introduced the phrase in a few places in his works from 5th edition of Origin in 1869."
+        ],
+        [
+          1,
+          "It is not the strongest of the species that survives, nor the most intelligent that survives. It is the one that is most adaptable to change."
+        ]
+      ],
+      "scene": {
+        "how": "behind",
+        "a": "sprout",
+        "b": "books",
+        "light": "moss",
+        "light2": "paper",
+        "place": "field"
+      },
+      "tell": {
+        "tone": "play",
+        "turn": 1,
+        "say": [
+          "जब भी कोई “survival of the fittest” कहता है, तो हमें सीधा Charles Darwin याद आते हैं।",
+          "पर उन्होंने यह लाइन बनाई नहीं थी। Herbert Spencer wrote it five years after Origin of Species came out. Eighteen sixty-six में Alfred Russel Wallace ने Darwin को चिट्ठी लिखी, और यही नाम अपनाने को कहा।",
+          "So Darwin slipped Spencer’s phrase into the fifth edition in eighteen sixty-nine, just as a helper. पर उन्होंने natural selection कभी छोड़ा नहीं।",
+          "And that other line people love sharing on WhatsApp, about the “most adaptable to change” surviving? Cambridge’s archive says Darwin never wrote that either. कई बार लोग किसी की theory से ज़्यादा दूसरों की बनाई tagline याद रख लेते हैं।"
+        ],
+        "proof": [
+          [
+            1,
+            "None of the fake soundbites is more insidious than the first:"
+          ],
+          [
+            1,
+            "However, he never abandoned the term 'natural selection' and only saw 'survival of the fittest' as a synonym or auxiliary phrase to help make his meaning clear to his readers."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "men-apologize-threshold",
+      "sub": "man",
+      "mood": "calm",
+      "idea": "Schumann and Ross 2010 found men apologize less because they rate offenses milder",
+      "top": "When a man skips saying sorry, everyone assumes it is ego.",
+      "turn": [
+        "Karina Schumann and Michael Ross tested that idea with 33 men and 33 women at the University of Waterloo, who kept diaries for twelve nights. The women did offer 37% more apologies. They also wrote down 36% more things they felt deserved one.",
+        "So once the men saw they had crossed a line, they said sorry just as often as the women did, 80.6% versus 81.3%. The gap began earlier, in what counted as a hurt."
+      ],
+      "line": "He didn’t refuse to say sorry. He never saw anything to be sorry about.",
+      "do": "Today, when someone seems hurt by a small slip you brushed off, ask “Did that land badly?” before defending yourself.",
+      "more": [
+        "Across those twelve nights, the women wrote down 217 apologies for 267 offenses, and the men wrote down 158 for 196. It showed up the other way too: women said they had been wronged 48% more often than men did.",
+        "Two people who did not know who was a man and who was a woman then checked how each apology was written, looking for things like owning the blame or offering to fix it. They found no gap there at all.",
+        "In a second test with 120 students, men rated the same slights as milder than women did. It is a small Canadian student sample, so take it lightly. Diaries written at night miss plenty of things people shrug off before bed."
+      ],
+      "s": [
+        [
+          "PubMed (Psychol Sci 2010)",
+          "https://pubmed.ncbi.nlm.nih.gov/20855900/"
+        ],
+        [
+          "Language Log, UPenn",
+          "https://languagelog.ldc.upenn.edu/nll/?p=2698"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "Psychol Sci. 2010 Nov;21(11):1649-55."
+        ],
+        [
+          1,
+          "Women reported offering more apologies than men, but they also reported committing more offenses. There was no gender difference in the proportion of offenses that prompted apologies."
+        ],
+        [
+          1,
+          "As predicted, men rated the offenses as less severe than women did."
+        ],
+        [
+          2,
+          "of which the first was a diary study involving 33 female and 33 male students from the University of Waterloo"
+        ],
+        [
+          2,
+          "The women reported giving 37% more apologies than the men did (217 vs. 158). They also reported committing 36% more apology-worthy offenses than the men did (267 vs. 196), so that the men and women apologized for the same proportion of (what they reported to be) apology-worthy offenses (81.3% vs. 80.6%)."
+        ],
+        [
+          2,
+          "women reported getting 28% more apologies than the men did (142 vs. 111), and being the victim of 48% more offenses than the men (242 vs. 164)."
+        ]
+      ],
+      "scene": {
+        "how": "shadow",
+        "a": "two-talking",
+        "b": "door",
+        "light": "rain",
+        "light2": "lamp",
+        "place": "room"
+      },
+      "tell": {
+        "tone": "friend",
+        "turn": 1,
+        "say": [
+          "अक्सर लोग कहते हैं कि आदमी अपने ego की वजह से sorry नहीं बोलते।",
+          "Two thousand ten में Canada के दो psychologists ने thirty-three men और thirty-three women से बारह रातों तक diary लिखवाई। Women did apologize thirty-seven percent more, पर उन्हें लगा भी ज़्यादा बार कि ग़लती हुई है। Once men felt they had slipped up, उन्होंने भी करीब eighty-one percent बार sorry बोला।",
+          "सबसे बड़ा फ़र्क़ romantic relationships में दिखा। Out of the offenses women wrote down, over thirteen percent were with a partner, against only four percent for men. Sometimes a man isn’t being stubborn; he just didn’t clock that it stung.",
+          "अगर घर में कभी छोटी बात पर अनबन हो, तो पूछ लेना ही काफ़ी है, क्या मेरी वह बात चुभ गई?"
+        ],
+        "proof": [
+          [
+            1,
+            "Waterloo, Ontario, Canada"
+          ],
+          [
+            2,
+            "Women reported more [i.e. a higher proportion of] offenses occurring between them and a romantic partner (13.21%) than men reported (4.24%)"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "frederick-douglass-bread-reading",
+      "sub": "book",
+      "who": "Frederick Douglass",
+      "work": "Narrative of the Life of Frederick Douglass",
+      "shelf": "biography",
+      "mood": "warm",
+      "idea": "Frederick Douglass learned to read by trading bread after his owner forbade lessons",
+      "top": "In Baltimore, a boy heard his owner yell at his wife to stop teaching him the alphabet.",
+      "turn": [
+        "Sophia Auld had begun showing young Frederick Douglass the ABCs and short words until her husband, Hugh Auld, shut it down. If you teach him to read, Auld snapped, “It would forever unfit him to be a slave.” He meant it as a threat.",
+        "In his memoir, Douglass wrote that the warning handed him the whole map. From that day on, he slipped out on errands carrying a book and extra bread from the house, trading slices to poor white boys on Philpot Street for reading lessons."
+      ],
+      "line": "He handed over kitchen bread and walked back with what his master feared most.",
+      "more": [
+        "Douglass opened his account of Sophia Auld with real tenderness. Before marriage she had been a weaver and had never owned an enslaved person, so at first she treated him with smiles. Under Hugh’s pressure, though, she turned fiercer than him and rushed to snatch any newspaper she caught in Frederick’s hands.",
+        "Too late. “From that moment, I understood the pathway from slavery to freedom,” he wrote. He spent roughly seven years in that Baltimore household learning on the run.",
+        "In the book, Douglass admitted he badly wanted to print the names of the hungry neighbourhood boys who taught him near Durgin and Bailey’s shipyard, just to thank them. He left them out to keep them out of trouble, since teaching an enslaved person to read was treated as an unpardonable offense.",
+        {
+          "q": "What book sharpened his arguments next?",
+          "a": "Around age twelve, he got hold of The Columbian Orator, which held a dialogue where an enslaved man argues his owner into freeing him."
+        }
+      ],
+      "s": [
+        [
+          "Albert (annotated text)",
+          "https://www.albert.io/blog/narrative-of-frederick-douglass-chapter-vi-chapter-vii-annotated/"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "It would forever unfit him to be a slave."
+        ],
+        [
+          1,
+          "From that moment, I understood the pathway from slavery to freedom."
+        ],
+        [
+          1,
+          "This bread I used to bestow upon the hungry little urchins, who, in return, would give me that more valuable bread of knowledge."
+        ],
+        [
+          1,
+          "they lived on Philpot Street, very near Durgin and Bailey's ship-yard."
+        ],
+        [
+          1,
+          "She was by trade a weaver; and by constant application to her business, she had been in a good degree preserved from the blighting and dehumanizing effects of slavery."
+        ],
+        [
+          1,
+          "I was now about twelve years old, and the thought of being a slave for life began to bear heavily upon my heart. Just about this time, I got hold of a book entitled “The Columbian Orator.”"
+        ]
+      ],
+      "scene": {
+        "how": "reaches",
+        "a": "basket",
+        "b": "newspaper",
+        "light": "brick",
+        "light2": "dawn",
+        "place": "street"
+      },
+      "tell": {
+        "tone": "story",
+        "turn": 1,
+        "say": [
+          "Frederick Douglass की आत्मकथा में एक पल है, जब कोई दरवाज़ा बंद करने की कोशिश करता है, और अनजाने में चाबी थमा देता है।",
+          "His new mistress in Baltimore, Sophia Auld, kindly started teaching him his ABCs. Then her husband Hugh found out and shouted her down. पढ़ना सीख गया तो यह ग़ुलाम नहीं रहेगा। Douglass heard every word, and later wrote that he suddenly saw the path out of slavery.",
+          "तो जब भी वे काम से बाहर जाते, साथ में एक किताब और घर से एक्स्ट्रा bread रख लेते। Philpot Street के गरीब बच्चों को वे खाना देते, और बदले में पढ़ना सीखते।",
+          "He used to talk to them about growing up. “You will be free as soon as you are twenty-one, but I am a slave for life.” He refused to name them in his book so nobody could punish them. और अंत में लिखा कि सीखने में जितना हाथ मालकिन की दया का था, उतना ही मालिक के ग़ुस्से का भी।"
+        ],
+        "proof": [
+          [
+            1,
+            "You will be free as soon as you are twenty-one, but I am a slave for life!"
+          ],
+          [
+            1,
+            "In learning to read, I owe almost as much to the bitter opposition of my master, as to the kindly aid of my mistress."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "baudelaire-albatros-deck",
+      "sub": "poem",
+      "mood": "calm",
+      "idea": "Charles Baudelaire L Albatros shows giant wings turning clumsy on a ship deck",
+      "top": "At sea, a bird with huge white wings rides the storm effortlessly. On a ship’s deck, sailors laugh at it.",
+      "turn": [
+        "In his 1861 poem L’Albatros, Charles Baudelaire writes about sailors who trap these ocean birds just to pass the time. Once they pull one onto the planks, it looks ashamed and clumsy, dragging its white wings behind it like oars.",
+        "Then, in the last stanza, he turns the bird into the poet. Those same wide wings that carry it through a storm make it trip when it has to walk on a flat floor."
+      ],
+      "line": "The deck is the worst place to judge a creature built for open wind.",
+      "more": [
+        "These four lines come from the 1861 book Les Fleurs du mal, put out in Paris by Poulet-Malassis et de Broise, with the old spelling “Poëte.” The English lines below are our own plain take on them.",
+        "In the first part of the poem, the birds follow the ship over the deep water until the crew hauls them down. One sailor pokes at a bird’s beak with a pipe, and another limps around to mock the flier that used to be so graceful.",
+        "Notice that Baudelaire never tells the bird to fold its wings away just to fit the ship. What looks silly down on the planks is built for a much bigger sky."
+      ],
+      "verse": {
+        "by": "Charles Baudelaire",
+        "lines": [
+          "Le Poëte est semblable au prince des nuées",
+          "Qui hante la tempête et se rit de l’archer ;",
+          "Exilé sur le sol au milieu des huées,",
+          "Ses ailes de géant l’empêchent de marcher."
+        ],
+        "en": "The poet is like the prince of the clouds, who haunts the storm and laughs at the archer. Exiled on the ground amid the jeers, his giant wings keep him from walking.",
+        "tr": "Sutras",
+        "year": 1861,
+        "years": "1821–1867"
+      },
+      "s": [
+        [
+          "Wikisource (1861)",
+          "https://fr.wikisource.org/wiki/Les_Fleurs_du_mal_(1861)/L%E2%80%99Albatros"
+        ],
+        [
+          "LiederNet Archive",
+          "https://www.lieder.net/lieder/get_text.html?TextId=2231"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "Le Poëte est semblable au prince des nuées"
+        ],
+        [
+          1,
+          "Qui hante la tempête et se rit de l'archer ;"
+        ],
+        [
+          1,
+          "Exilé sur le sol au milieu des huées,"
+        ],
+        [
+          1,
+          "Ses ailes de géant l'empêchent de marcher."
+        ],
+        [
+          2,
+          "Confirmed with Charles Baudelaire, Les Fleurs du mal, Paris: Poulet-Malassis et de Broise, 1861"
+        ],
+        [
+          1,
+          "L'un agace son bec avec un brûle-gueule,"
+        ],
+        [
+          1,
+          "L'autre mime, en boitant, l'infirme qui volait !"
+        ]
+      ],
+      "scene": {
+        "how": "over",
+        "a": "birds",
+        "b": "steamer",
+        "light": "sea",
+        "light2": "moon",
+        "place": "water"
+      },
+      "tell": {
+        "tone": "poem",
+        "turn": 1,
+        "say": [
+          "Le Poëte est semblable au prince des nuées, Qui hante la tempête et se rit de l’archer ; Exilé sur le sol au milieu des huées, Ses ailes de géant l’empêchent de marcher.",
+          "यह फ़्रेंच कवि Charles Baudelaire की कविता L’Albatros का आख़िरी हिस्सा है, eighteen sixty-one से। मतलब सुनिए। कवि बादलों के उस राजकुमार जैसा है, जो तूफ़ान में उड़ता है और शिकारी पर हँसता है। पर जब उसे ज़मीन पर उतार दिया जाए, तो चारों तरफ़ की हँसी के बीच उसके वही बड़े पंख उसे चलने नहीं देते।",
+          "जहाज़ के मल्लाह बस मज़े के लिए इन बड़े सफ़ेद पक्षियों को पकड़ लेते हैं। आसमान के राजा लकड़ी के तख़्तों पर आकर भद्दे दिखने लगते हैं। एक मल्लाह उसकी चोंच को पाइप से छेड़ता है, दूसरा लँगड़ाकर चलने की नक़ल करता है।",
+          "कभी-कभी कोई इंसान किसी कमरे या दफ़्तर में अजीब और बेढंगा लगता है। ज़रा रुककर सोचिए। हो सकता है उसमें कोई कमी न हो, बस वह जहाज़ के फ़र्श के लिए नहीं, खुले तूफ़ान के लिए बना हो।"
+        ],
+        "proof": [
+          [
+            1,
+            "Comme des avirons traîner à côté d'eux."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "voyager-one-light-day",
+      "sub": "world",
+      "corner": "space",
+      "mood": "calm",
+      "idea": "Voyager 1 passed one light-day and resumed science data using 45-year-old notes",
+      "top": "When NASA sends a single command to Voyager 1 tonight, it waits a full day for the message just to arrive.",
+      "turn": [
+        "It is now past one light-day from us, around 25.9 billion kilometres out, and it still moves at 61,155 kilometres an hour. So when Kareem Badaruddin and his team ask it anything, they have to wait two full days for the answer.",
+        "On November 14, it went quiet and stopped sending data. His team pulled up notes from a similar trouble 45 years ago, got basic health checks back on December 8, and heard science data again on December 19."
+      ],
+      "line": "Out past one light-day, a forty-five-year-old notebook still brings it home.",
+      "more": [
+        "Voyager 1 left Earth in 1977 and stepped out into the space between stars in 2012. Even when it stopped talking in late 2026, its plain carrier radio tone kept humming, so big dishes on Earth knew where to look.",
+        "What wears it down is power. Its three {radioisotope generators|Power units that turn heat from slowly decaying plutonium into electricity.} lose about 4 watts each year and now make less than half of what they used to. In April 2026, NASA shut off its particle sensor so the last two tools could stay warm enough to keep going.",
+        "It is not quite out of the woods yet. Badaruddin says the team thinks a clock inside one computer may be out of step with another, and they plan to fix it early in 2027."
+      ],
+      "s": [
+        [
+          "NASA Voyager Blog",
+          "https://science.nasa.gov/blogs/voyager/2026/12/22/nasas-voyager-1-returns-science-data-to-earth-again/"
+        ],
+        [
+          "ScienceAlert",
+          "https://www.sciencealert.com/nasa-shuts-down-another-piece-of-voyager-1-to-extend-its-interstellar-mission"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "Voyager 1 is just over one light-day from Earth, the distance light travels in 24 hours (about 16.1 billion miles, or 25.9 billion kilometers)."
+        ],
+        [
+          1,
+          "Traveling about 38,000 mph (61,155 kph)"
+        ],
+        [
+          1,
+          "stopped sending both science and engineering data on Nov. 14"
+        ],
+        [
+          1,
+          "Engineering data, or telemetry, resumed on Dec. 8"
+        ],
+        [
+          1,
+          "Documentation from a similar episode 45 years ago helped guide the fix."
+        ],
+        [
+          1,
+          "and the first of that data reached NASA's Deep Space Network on Dec. 19."
+        ],
+        [
+          2,
+          "the power output of Voyager 1's RTGs has been declining by about 4 watts per year, and as of April 2026, they are producing less than half their original power."
+        ],
+        [
+          2,
+          "shut down the instrument on April 17th"
+        ]
+      ],
+      "scene": {
+        "how": "reaches",
+        "a": "satellite",
+        "b": "planet",
+        "light": "moon",
+        "light2": "ice",
+        "place": "space"
+      },
+      "tell": {
+        "tone": "story",
+        "turn": 1,
+        "say": [
+          "हमसे बहुत दूर, Voyager one अब one light-day पार कर चुका है। आज उसे एक message भेजो, तो वह कल पहुँचेगा, और जवाब परसों आएगा।",
+          "On fourteen November, it stopped sending both health checks and science data. Engineers pulled out old papers from a similar breakdown forty-five years ago. उसी की मदद से आठ December को health signal और nineteen December को science data वापस आ गया।",
+          "बिजली हर साल चार watt घट रही है, इसलिए April में NASA ने एक और पुराना sensor बंद कर दिया। Now only two science instruments are left: one listens to plasma waves, और दूसरा magnetic fields नापता है।",
+          "जब दो मिनट के लिए हमारा network चला जाता है तो हम चिढ़ जाते हैं। These folks waited two days between messages and still brought a nearly fifty-year-old probe back online."
+        ],
+        "proof": [
+          [
+            2,
+            "Voyager 1 still has two remaining operating science instruments – one that listens to plasma waves and one that measures magnetic fields."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "lord-acton-power-corrupts",
+      "sub": "saying",
+      "who": "Lord Acton",
+      "work": "Letter to Bishop Creighton, 1887",
+      "mood": "light",
+      "idea": "Lord Acton wrote power tends to corrupt in an 1887 letter about Popes and Kings",
+      "top": "Whenever a boss or leader breaks a rule, someone repeats “Power corrupts.”",
+      "turn": [
+        "Wait, he put a softer word in it, and a sharper line right after it. In a letter to Bishop Creighton in 1887, he wrote: “Power tends to corrupt and absolute power corrupts absolutely. Great men are almost always bad men.”",
+        "And he was not trying to make a line for a mug. He was saying that those who write about the past should not go easy on Popes and Kings."
+      ],
+      "line": "He wrote “tends to” because power pulls. It doesn’t excuse whoever gives in.",
+      "more": [
+        "Bishop Creighton had thought historians should judge Popes and Kings with a bit more kindness than regular folks. Acton would not hear of it. He said that if you tilt the scales at all, you should tilt them against the person holding power.",
+        "What angered him most was using a high office as a shield: “There is no worse heresy than that the office sanctifies the holder of it.” A nobody who kills goes to the gallows, he wrote, while a ruler who orders the same thing gets excused as history.",
+        "And notice how carefully he left that little hedge in there. Power “tends” to bend people, so it is not magic. When someone quotes only half of his line, the other half puts the blame right back on whoever sits in the chair."
+      ],
+      "s": [
+        [
+          "Online Library of Liberty",
+          "https://oll.libertyfund.org/quotes/lord-acton-writes-to-bishop-creighton-that-the-same-moral-standards-should-be-applied-to-all-men-political-and-religious-leaders-included-especially-since-power-tends-to-corrupt-and-absolute-power-corrupts-absolutely-1887"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "Power tends to corrupt and absolute power corrupts absolutely. Great men are almost always bad men"
+        ],
+        [
+          1,
+          "I cannot accept your canon that we are to judge Pope and King unlike other men, with a favourable presumption that they did no wrong."
+        ],
+        [
+          1,
+          "There is no worse heresy than that the office sanctifies the holder of it."
+        ],
+        [
+          1,
+          "You would hang a man of no position, like Ravaillac;"
+        ]
+      ],
+      "scene": {
+        "how": "shadow",
+        "a": "crown",
+        "b": "envelope",
+        "light": "plum",
+        "light2": "paper",
+        "place": "hall"
+      },
+      "tell": {
+        "tone": "friend",
+        "turn": 1,
+        "say": [
+          "जब भी कोई बड़ा आदमी नियम तोड़ता है, लोग झट से कह देते हैं, “Power corrupts.”",
+          "पर eighteen eighty-seven की चिट्ठी में Lord Acton ने “tends to corrupt” लिखा था। और ठीक आगे एक और तीखी बात जोड़ी: “Great men are almost always bad men.”",
+          "वे Bishop Creighton को बता रहे थे कि Popes और Kings को अलग पैमाने से मत नापो। You’d hang an ordinary killer like Ravaillac, पर Elizabeth या William जैसे शासकों को छोड़ दोगे। उसका गुस्सा इस बहाने पर था कि कुर्सी मिलते ही आदमी पवित्र हो जाता है।",
+          "Saying power “tends” to bend people leaves us a choice. कुर्सी खींचती ज़रूर है, पर गिरना अब भी इंसान का अपना फ़ैसला है।"
+        ],
+        "proof": [
+          [
+            1,
+            "then Elizabeth asked the gaoler to murder Mary, and William III ordered his Scots minister to extirpate a clan."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "taipei-101-steel-ball",
+      "sub": "world",
+      "corner": "cities",
+      "mood": "light",
+      "idea": "Taipei 101 hangs a 660-tonne steel ball inside to steady typhoon sway",
+      "top": "Between the 88th and 92nd floors of Taipei 101 hangs a giant steel ball painted bright gold.",
+      "turn": [
+        "It looks like art put there so visitors can take a selfie next to it. What it really is, though, is a 660-tonne steel ball made from 41 plates bolted into a sphere 5.5 metres across. When a storm pushes the tower, it swings the other way so the building moves up to 40% less.",
+        "In August 2015, Typhoon Soudelor hit the city and sent that giant ball swinging a full metre to one side."
+      ],
+      "line": "The top of the tower stays steady because it lets 660 tonnes swing against the wind.",
+      "more": [
+        "Taipei 101 is 508 metres tall and sits just 200 metres from a big fault line, where storms hit hard. Strong steel keeps it from falling, yet tall buildings still sway in wind, so the folks up top can feel sick.",
+        "So Motioneering made a {tuned mass damper|A heavy weight hung inside a building so it swings opposite the wind and absorbs the tower’s sway.} for about four million US dollars. They put two small six-tonne ones up in the spire too.",
+        "Rather than hide it behind concrete walls, the builders let everyone walk right up and watch it from the 88th floor. People loved it so much that the tower made a cute mascot for it called Damper Baby.",
+        {
+          "q": "Did the tower hold the height record?",
+          "a": "Yes. When it opened on 31 December 2004, it was the tallest building in the world until the Burj Khalifa took the crown."
+        }
+      ],
+      "s": [
+        [
+          "Wikipedia",
+          "https://en.wikipedia.org/wiki/Taipei_101"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "Motioneering designed a 660-metric-ton (728-short-ton)"
+        ],
+        [
+          1,
+          "steel pendulum that serves as a tuned mass damper, at a cost of NT$132 million (US$4 million)."
+        ],
+        [
+          1,
+          "Suspended from the 92nd to the 88th floor, the pendulum sways to offset movements in the building caused by strong gusts."
+        ],
+        [
+          1,
+          "It can reduce up to 40% of the tower's movements."
+        ],
+        [
+          1,
+          "consists of 41 circular steel plates of varying diameters, each 125 mm (4.92 in) thick, welded together to form a 5.5-meter-diameter (18 ft) ball."
+        ],
+        [
+          1,
+          "On 8 August 2015, strong winds from Typhoon Soudelor swayed the main damper by 1 meter (39 in)—the largest movement ever recorded by the damper."
+        ],
+        [
+          1,
+          "508-meter (1,667 ft), 101-story skyscraper"
+        ]
+      ],
+      "scene": {
+        "how": "inside",
+        "a": "skyline",
+        "b": "globe",
+        "light": "rain",
+        "light2": "steel",
+        "place": "city"
+      },
+      "tell": {
+        "tone": "story",
+        "turn": 1,
+        "say": [
+          "Taipei one hundred one के ऊपर एक बड़ा सुनहरा गोला लटका दिखता है, और ज़्यादातर tourists उसे बस सजावट समझ लेते हैं।",
+          "असल में वह six hundred sixty metric tons का लोहा है। जब तेज़ हवा या भूकंप आता है, तो यह गोला उल्टी तरफ़ झूलता है और इमारत का हिलना forty percent तक कम कर देता है। Typhoon Soudelor में यह पूरा एक metre झूल गया था।",
+          "और सिर्फ़ वह गोला ही नहीं, building की Toshiba lifts भी जब two thousand four में खुलीं तो पाँचवीं मंज़िल से सीधा ऊपर सिर्फ़ thirty-seven seconds में पहुँचती थीं। People loved the steel ball so much that Sanrio even designed a cartoon mascot for it called Damper Baby."
+        ],
+        "proof": [
+          [
+            1,
+            "The building's high-speed elevators were manufactured by Toshiba of Japan"
+          ],
+          [
+            1,
+            "transporting passengers from the 5th to the 89th floor in 37 seconds"
+          ],
+          [
+            1,
+            "the city contracted Sanrio to create a mascot: the Damper Baby."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "bapu-nadkarni-21-maidens",
+      "sub": "sport",
+      "mood": "warm",
+      "idea": "Bapu Nadkarni bowled 21 consecutive maiden overs in Madras 1964 practising on a coin",
+      "top": "On 12 January 1964, an Indian spinner bowled for nearly two hours against England without giving up a run.",
+      "turn": [
+        "For 21 straight overs in Madras, 131 balls in a row, Brian Bolus and Ken Barrington could do nothing except block Bapu Nadkarni back down the pitch. He ended the day on 29 overs, 26 maidens and just three runs, and finished the innings at 32-27-5-0.",
+        "No mystery turner built that spell. In the nets, Nadkarni used to lay a coin on the pitch and try to hit it ball after ball."
+      ],
+      "line": "He didn’t chase wickets that afternoon. He just hit the same coin 131 times.",
+      "more": [
+        "India had put 457 on the board before England began again on 63 for two. Nadkarni came on after the third wicket fell and gave them nothing loose to hit. Across all 41 of his Tests, he gave up less than two runs an over.",
+        "Later on, he was assistant manager of the team and helped guide Sunil Gavaskar. After Nadkarni died in January 2020, Gavaskar spoke about the line they all took from him: “Chhodo mat. You are playing for India.” It means hang in there.",
+        {
+          "q": "Is 131 dot balls the all-time Test record?",
+          "a": "No. Hugh Tayfield of South Africa bowled 137 in a row against England in Durban in 1956–57, over two innings with eight-ball overs."
+        }
+      ],
+      "s": [
+        [
+          "Wikipedia",
+          "https://en.wikipedia.org/wiki/Bapu_Nadkarni"
+        ],
+        [
+          "Sport360",
+          "https://sport360.com/article/other/more-sports/218266/on-this-day-january-121964-indias-bapu-nadkarni-bowls-a-record-21-consecutive-maiden-overs-in-a-test-against-england"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "against England in Madras on 12 January 1964."
+        ],
+        [
+          1,
+          "He finished with figures of 32-27-5-0 and bowled a record twenty one consecutive maiden overs (131 dot balls in a row) in a 114-minute bowling spell."
+        ],
+        [
+          1,
+          "he used to put a coin on the pitch when he practiced in the nets, and would practice hitting the coin with every delivery."
+        ],
+        [
+          1,
+          "He had a career economy rate of less than 2.00 runs per over."
+        ],
+        [
+          1,
+          "His favourite term from where we all learned from was 'chhodo mat',” Gavaskar said following his death. It means hang in there."
+        ],
+        [
+          2,
+          "After India had scored 457 in their first innings, England in response started day two on 63-2."
+        ],
+        [
+          2,
+          "At the end of the day, his figures read 29 overs, 26 maidens, 3 runs and no wickets."
+        ]
+      ],
+      "scene": {
+        "how": "over",
+        "a": "cricket-ball",
+        "b": "coin",
+        "light": "sun",
+        "light2": "copper",
+        "place": "field"
+      },
+      "tell": {
+        "tone": "story",
+        "turn": 1,
+        "say": [
+          "आजकल एक maiden over भी बड़ी बात मानी जाती है। पर twelve January nineteen sixty-four को Madras में Bapu Nadkarni ने लगातार twenty-one maiden overs डाले, मतलब one hundred thirty-one dot balls।",
+          "There was no fancy trick ball behind it. In the nets, he placed a coin on the pitch and tried to land every ball on top of it. For nearly two hours, Brian Bolus and Ken Barrington just blocked and blocked. शाम को उसके figures थे twenty-nine overs, twenty-six maidens, और सिर्फ़ तीन runs।",
+          "एक मज़ेदार बात जो कम लोग बताते हैं। In the very last Test of that series, इसी कंजूस bowler ने नाबाद one hundred twenty-two भी बनाए, जो उनका इकलौता Test century था।",
+          "सुनील गावस्कर ने बताया कि वे हमेशा एक बात कहते थे, “छोड़ो मत।” Just stay on your spot until the other side wears down."
+        ],
+        "proof": [
+          [
+            1,
+            "In the final Test of that series, Nadkarni hit 52* and 122*. It remained his only hundred in Test cricket."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "kleck-strenta-fake-scar",
+      "sub": "people",
+      "mood": "light",
+      "idea": "Kleck and Strenta 1980 fake scar wiped off before conversation still felt real",
+      "top": "A makeup artist paints a scar on your cheek, shows you the mirror, and sends you in to chat.",
+      "turn": [
+        "Before you walk into the next room, she adds a quick dab of “cream” to keep the makeup from drying. What she didn’t tell you is that the cream wiped the scar clean off your face.",
+        "In Robert Kleck and Angelo Strenta’s 1980 experiment, volunteers still came out convinced the stranger had been tenser, cooler and more distant because of the scar. Nobody was looking at a mark. There wasn’t one left."
+      ],
+      "line": "The scar vanished in the doorway. Your own head kept watching it all afternoon.",
+      "more": [
+        "Kleck and Strenta wanted to see how much our own expectations shape what we think we see in someone else’s face. So after a normal chat, they had every volunteer rate whether the stranger seemed tense, distant or short on eye contact.",
+        "Twenty years later, Thomas Gilovich, Victoria Medvec and Kenneth Savitsky gave this habit a name: the {spotlight effect|Our habit of assuming people notice our looks, slips and nerves far more than they actually do.}. Because you feel a stain or a typo so loudly, you forget that everyone else is wrapped up in their own day.",
+        "So the next time you leave a meeting sure everyone noticed one clumsy line, ask yourself if the scar is even still there."
+      ],
+      "s": [
+        [
+          "Wikipedia",
+          "https://en.wikipedia.org/wiki/Spotlight_effect"
+        ],
+        [
+          "PubMed (Gilovich et al., 2000)",
+          "https://pubmed.ncbi.nlm.nih.gov/10707330/"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "Kleck and Strenta (1980) examined how subjects perceived reactions to them having a physical disfigurement."
+        ],
+        [
+          1,
+          "volunteers had a cosmetic effect applied to their face which had the appearance of a prominent facial scar. The volunteer was shown the scar in a mirror."
+        ],
+        [
+          1,
+          "The makeup artist then applied a \"cream\" to \"prevent the scar from drying out\"."
+        ],
+        [
+          1,
+          "The results were that the volunteers perceived that they were treated significantly \"differently\" because of the scar. In reality, however, when the \"cream\" was applied before they entered the room, the scar was removed entirely by the makeup artist, without the volunteer realizing it."
+        ],
+        [
+          2,
+          "people overestimate the extent to which their actions and appearance are noted by others, a phenomenon dubbed the spotlight effect."
+        ]
+      ],
+      "scene": {
+        "how": "inside",
+        "a": "person-think",
+        "b": "mirror",
+        "light": "rose",
+        "light2": "lamp",
+        "place": "room"
+      },
+      "tell": {
+        "tone": "play",
+        "turn": 1,
+        "say": [
+          "शर्ट पर ज़रा सा coffee का दाग़ लग जाए, तो लगता है पूरा office बस उसी को देख रहा है।",
+          "Nineteen eighty में Kleck और Strenta ने volunteers के चेहरे पर एक नक़ली scar बनाया और शीशे में दिखाया। Then the artist put on a cream to keep it fresh, और चुपके से पूरा निशान पोंछ दिया।",
+          "They walked in, had a normal chat, and came out convinced the stranger had been tense, distant and staring at their mark. चेहरे पर कुछ था ही नहीं, फिर भी दिमाग़ वही देख रहा था।",
+          "Years later, Thomas Gilovich at Cornell University showed the same thing happens in group talks too. Everyone thinks their smart line or awkward slip stood out to the room. जब कि बाक़ी सब अपनी ही अगली line सोच रहे होते हैं।"
+        ],
+        "proof": [
+          [
+            2,
+            "Department of Psychology, Cornell University, Ithaca, New York 14853, USA."
+          ],
+          [
+            2,
+            "In Study 3, participants in a group discussion overestimated how prominent their positive and negative utterances were to their fellow discussants."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "medieval-stained-glass-solid",
+      "sub": "world",
+      "corner": "physics",
+      "mood": "calm",
+      "idea": "Old cathedral windows are thicker at bottom from crown glass not flowing liquid",
+      "top": "Stand inside an old European church and a guide might swear the glass is slowly melting downward.",
+      "turn": [
+        "If you look at it up close, the glass really is thicker near the bottom. Still, it is a solid and not a slow liquid, more like quartz than like syrup. Old bottles from Rome have kept their thin rims.",
+        "Those old panes came from hot glass blown on a pipe and spun into flat discs. They were not the same all the way across, so the builders just put the thick edge at the bottom."
+      ],
+      "line": "You aren’t watching gravity melt a window. You’re seeing a builder put the heavy end down.",
+      "more": [
+        "Experts Stephen Koob and Dr. Brill at the Corning Museum say glass cools so fast that its tiny bits get locked in a mess instead of neat lines like quartz. So under an X-ray it looks a bit like a liquid, yet it stays stiff as a rock.",
+        "If gravity really pulled old glass down to the floor, every pane would be fat at the bottom. Yet when folks fix up old churches, some panes have the thick edge up top or on the side, because a builder put it in the other way.",
+        "In 1998, Edgar Dutra Zanotto worked out the math in the American Journal of Physics and found ordinary window glass would take trillions of times longer than the age of the universe to sag. Perfectly flat panes only showed up in 1959, when glass was floated on hot tin."
+      ],
+      "s": [
+        [
+          "Newport Restoration Foundation",
+          "https://www.newportrestoration.org/glass-is-not-a-liquid-early-windows-glassmaking/"
+        ],
+        [
+          "Dagens",
+          "https://www.dagens.com/history/old-church-windows-are-thicker-at-the-bottom-and-it-has-nothing-to-do-with-liquid-glass"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "It is an amorphous solid, meaning that it does not have the more common crystalline structure of minerals; despite that difference, the material most chemically and physically similar to glass is quartz"
+        ],
+        [
+          1,
+          "The disk tapered from the center to the edges"
+        ],
+        [
+          1,
+          "Logically, the thicker edge of the glass is placed toward the bottom."
+        ],
+        [
+          1,
+          "Consider that old mirrors, bottles and other vessels do not change shape over time, and we know that window glass does not, either."
+        ],
+        [
+          1,
+          "in 1959 the float glass process was perfected, producing a continuous ribbon of glass floated on molten tin."
+        ],
+        [
+          2,
+          "he found that window glass would need well over ten to the thirty-second power years—trillions upon trillions of times longer than the current age of the universe—to sag visibly under the pull of Earth's gravity."
+        ],
+        [
+          2,
+          "routinely find panes that are thicker at the top or along one side"
+        ]
+      ],
+      "scene": {
+        "how": "opens",
+        "a": "window",
+        "b": "prism",
+        "light": "glass",
+        "light2": "violet",
+        "place": "hall"
+      },
+      "tell": {
+        "tone": "friend",
+        "turn": 1,
+        "say": [
+          "बचपन से हम यही सुनते आए हैं कि पुरानी खिड़कियाँ नीचे से मोटी होती हैं क्योंकि काँच धीरे-धीरे नीचे बह रहा है।",
+          "सुनने में अच्छा लगता है, पर यह सच नहीं है। Glass एक amorphous solid है; it cooled too fast to line up like a crystal, so it looks messy inside, पर बहता बिल्कुल नहीं।",
+          "Old panes are uneven because makers spun hot glass into big discs called crown glass. One edge was thicker than the other, and builders put the heavy part down so it would sit steady. कई बार कोई मिस्त्री उसे उल्टा भी लगा देता था, तो आज वह ऊपर से मोटा है।",
+          "And museum shelves settle it in a second: intact Roman and Egyptian glass vessels over three thousand years old still stand there with paper-thin rims, not a single puddle in sight."
+        ],
+        "proof": [
+          [
+            2,
+            "Intact Roman and Egyptian glass vessels more than three thousand years old tell the exact same story, standing on museum shelves with paper-thin rims that have never slumped into puddles."
+          ]
+        ]
+      }
+    }
+  ]
+}
