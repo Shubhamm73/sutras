@@ -35320,5 +35320,485 @@
 "chunk": "106-r1-calm",
 "fail": []
 }
+},
+"c2-0557": {
+"c2-0557.1": {
+"heard": "It's a long way yet.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.42,
+"speech_sec": 2.04,
+"wpm": 176,
+"wpm_no_pauses": 176,
+"pauses": [],
+"pitch": 174,
+"peak_db": -1.7000000476837158,
+"clicks": 0,
+"cut_off": false,
+"chunk": "107-r1-calm",
+"fail": []
+}
+},
+"c2-0591": {
+"c2-0591.1": {
+"heard": "The right shoulder blade,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.69,
+"speech_sec": 1.94,
+"wpm": 124,
+"wpm_no_pauses": 124,
+"pauses": [],
+"pitch": 169,
+"peak_db": -6.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "107-r1-calm",
+"fail": []
+}
+},
+"c2-0592": {
+"c2-0592.1": {
+"heard": "the left shoulder blade,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.34,
+"speech_sec": 1.7,
+"wpm": 141,
+"wpm_no_pauses": 141,
+"pauses": [],
+"pitch": 176,
+"peak_db": -3.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "107-r1-calm",
+"fail": []
+}
+},
+"c2-0593": {
+"c2-0593.1": {
+"heard": "the whole of the back,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.71,
+"speech_sec": 1.7,
+"wpm": 176,
+"wpm_no_pauses": 176,
+"pauses": [],
+"pitch": 205,
+"peak_db": -4.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "107-r1-calm",
+"fail": []
+}
+},
+"c2-0594": {
+"c2-0594.1": {
+"heard": "the top of the head,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.73,
+"speech_sec": 1.44,
+"wpm": 208,
+"wpm_no_pauses": 208,
+"pauses": [],
+"pitch": 178,
+"peak_db": -8.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "107-r1-calm",
+"fail": []
+}
+},
+"c2-0595": {
+"c2-0595.1": {
+"heard": "forehead,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.11,
+"speech_sec": 0.86,
+"wpm": 70,
+"wpm_no_pauses": 70,
+"pauses": [],
+"pitch": 164,
+"peak_db": -3.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "107-r1-calm",
+"fail": []
+}
+},
+"c2-0596": {
+"c2-0596.1": {
+"heard": "right eyebrow,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.81,
+"speech_sec": 1.5,
+"wpm": 80,
+"wpm_no_pauses": 80,
+"pauses": [],
+"pitch": 169,
+"peak_db": -6.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "107-r1-calm",
+"fail": []
+}
+},
+"c2-0597": {
+"c2-0597.1": {
+"heard": "left eyebrow,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.15,
+"speech_sec": 1.0,
+"wpm": 120,
+"wpm_no_pauses": 120,
+"pauses": [],
+"pitch": 166,
+"peak_db": -4.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "107-r1-calm",
+"fail": []
+}
+},
+"c2-0598": {
+"c2-0598.1": {
+"heard": "the space between,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.17,
+"speech_sec": 1.48,
+"wpm": 122,
+"wpm_no_pauses": 122,
+"pauses": [],
+"pitch": 180,
+"peak_db": -1.7000000476837158,
+"clicks": 0,
+"cut_off": false,
+"chunk": "107-r1-calm",
+"fail": []
+}
+},
+"c2-0599": {
+"c2-0599.1": {
+"heard": "right eye,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.09,
+"speech_sec": 1.66,
+"wpm": 72,
+"wpm_no_pauses": 115,
+"pauses": [
+0.62
+],
+"pitch": 170,
+"peak_db": -9.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "107-r1-calm",
+"fail": []
+}
+},
+"c2-0600": {
+"c2-0600.1": {
+"heard": "left eye,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.18,
+"speech_sec": 0.74,
+"wpm": 162,
+"wpm_no_pauses": 162,
+"pauses": [],
+"pitch": 169,
+"peak_db": -5.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "107-r1-calm",
+"fail": []
+}
+},
+"c2-0601": {
+"c2-0601.1": {
+"heard": "right cheek,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.49,
+"speech_sec": 0.98,
+"wpm": 122,
+"wpm_no_pauses": 122,
+"pauses": [],
+"pitch": 188,
+"peak_db": -4.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "107-r1-calm",
+"fail": []
+}
+},
+"c2-0602": {
+"c2-0602.1": {
+"heard": "left cheek,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.49,
+"speech_sec": 1.14,
+"wpm": 105,
+"wpm_no_pauses": 105,
+"pauses": [],
+"pitch": 203,
+"peak_db": -8.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "107-r1-calm",
+"fail": []
+}
+},
+"c2-0603": {
+"c2-0603.1": {
+"heard": "the nose,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.14,
+"speech_sec": 0.86,
+"wpm": 140,
+"wpm_no_pauses": 140,
+"pauses": [],
+"pitch": 163,
+"peak_db": -9.399999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "107-r1-calm",
+"fail": []
+}
+},
+"c2-0604": {
+"c2-0604.1": {
+"heard": "the lips,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.82,
+"speech_sec": 0.66,
+"wpm": 182,
+"wpm_no_pauses": 182,
+"pauses": [],
+"pitch": 174,
+"peak_db": -4.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "107-r1-calm",
+"fail": []
+}
+},
+"c2-0605": {
+"c2-0605.1": {
+"heard": "the chin,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.8,
+"speech_sec": 0.7,
+"wpm": 171,
+"wpm_no_pauses": 171,
+"pauses": [],
+"pitch": 195,
+"peak_db": -4.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "107-r1-calm",
+"fail": []
+}
+},
+"c2-0606": {
+"c2-0606.1": {
+"heard": "chest,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.27,
+"speech_sec": 0.62,
+"wpm": 97,
+"wpm_no_pauses": 97,
+"pauses": [],
+"pitch": 176,
+"peak_db": -3.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "107-r1-calm",
+"fail": []
+}
+},
+"c2-0607": {
+"c2-0607.1": {
+"heard": "navel,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.85,
+"speech_sec": 0.6,
+"wpm": 100,
+"wpm_no_pauses": 100,
+"pauses": [],
+"pitch": 171,
+"peak_db": -6.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "107-r1-calm",
+"fail": []
+}
+},
+"c2-0608": {
+"c2-0608.1": {
+"heard": "the whole right side,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.01,
+"speech_sec": 1.68,
+"wpm": 143,
+"wpm_no_pauses": 143,
+"pauses": [],
+"pitch": 180,
+"peak_db": -5.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "107-r1-calm",
+"fail": []
+}
+},
+"c2-0609": {
+"c2-0609.1": {
+"heard": "the whole left side,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.91,
+"speech_sec": 1.4,
+"wpm": 171,
+"wpm_no_pauses": 171,
+"pauses": [],
+"pitch": 175,
+"peak_db": -7.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "107-r1-calm",
+"fail": []
+}
+},
+"c2-0610": {
+"c2-0610.1": {
+"heard": "the whole body, together.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.7,
+"speech_sec": 2.42,
+"wpm": 99,
+"wpm_no_pauses": 145,
+"pauses": [
+0.76
+],
+"pitch": 200,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "107-r1-calm",
+"fail": []
+}
+},
+"c2-0611": {
+"c2-0611.1": {
+"heard": "Feel your body heavy,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.5,
+"speech_sec": 2.1,
+"wpm": 114,
+"wpm_no_pauses": 133,
+"pauses": [
+0.3
+],
+"pitch": 175,
+"peak_db": -7.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "107-r1-calm",
+"fail": []
+}
+},
+"c2-0612": {
+"c2-0612.1": {
+"heard": "as heavy as wet sand.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.18,
+"speech_sec": 2.8,
+"wpm": 107,
+"wpm_no_pauses": 133,
+"pauses": [
+0.54
+],
+"pitch": 168,
+"peak_db": -2.299999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "107-r1-calm",
+"fail": []
+}
+},
+"c2-0613": {
+"c2-0613.1": {
+"heard": "Now light,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.7,
+"speech_sec": 1.18,
+"wpm": 102,
+"wpm_no_pauses": 102,
+"pauses": [],
+"pitch": 189,
+"peak_db": -9.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "107-r1-calm",
+"fail": []
+}
+},
+"c2-0614": {
+"c2-0614.1": {
+"heard": "so light that it could float off the bed.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.38,
+"speech_sec": 2.88,
+"wpm": 188,
+"wpm_no_pauses": 188,
+"pauses": [],
+"pitch": 189,
+"peak_db": -4.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "107-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"c2-0615": {
+"c2-0615.1": {
+"heard": "Feel cool, as if a window were open.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.63,
+"speech_sec": 3.4,
+"wpm": 141,
+"wpm_no_pauses": 197,
+"pauses": [
+0.96
+],
+"pitch": 171,
+"peak_db": -4.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "107-r1-calm",
+"fail": []
+}
 }
 }
