@@ -28763,5 +28763,421 @@
 "chunk": "091-r1-calm",
 "fail": []
 }
+},
+"c2-0197": {
+"c2-0197.1": {
+"heard": "Feel your will quiet and ready.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.09,
+"speech_sec": 3.9,
+"wpm": 92,
+"wpm_no_pauses": 103,
+"pauses": [
+0.42
+],
+"pitch": 178,
+"peak_db": -4.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "092-r1-calm",
+"fail": []
+}
+},
+"c2-0198": {
+"c2-0198.1": {
+"heard": "The center of your chest,",
+"match": 0.8,
+"misses": 2,
+"sec": 3.2,
+"speech_sec": 2.4,
+"wpm": 125,
+"wpm_no_pauses": 125,
+"pauses": [],
+"pitch": 167,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "092-r1-calm",
+"fail": [
+"words"
+]
+}
+},
+"c2-0199": {
+"c2-0199.1": {
+"heard": "green and wide open.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.36,
+"speech_sec": 3.14,
+"wpm": 76,
+"wpm_no_pauses": 76,
+"pauses": [],
+"pitch": 177,
+"peak_db": -8.399999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "092-r1-calm",
+"fail": []
+}
+},
+"c2-0200": {
+"c2-0200.1": {
+"heard": "Breathe in there as if through a window.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.85,
+"speech_sec": 3.76,
+"wpm": 128,
+"wpm_no_pauses": 153,
+"pauses": [
+0.62
+],
+"pitch": 171,
+"peak_db": -10.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "092-r1-calm",
+"fail": []
+}
+},
+"c2-0201": {
+"c2-0201.1": {
+"heard": "Your throat,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.33,
+"speech_sec": 2.04,
+"wpm": 59,
+"wpm_no_pauses": 59,
+"pauses": [],
+"pitch": 200,
+"peak_db": -13.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "092-r1-calm",
+"fail": []
+}
+},
+"c2-0202": {
+"c2-0202.1": {
+"heard": "clear blue.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.49,
+"speech_sec": 1.1,
+"wpm": 109,
+"wpm_no_pauses": 109,
+"pauses": [],
+"pitch": 179,
+"peak_db": -11.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "092-r1-calm",
+"fail": []
+}
+},
+"c2-0203": {
+"c2-0203.1": {
+"heard": "What is true can pass here.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.77,
+"speech_sec": 2.66,
+"wpm": 135,
+"wpm_no_pauses": 135,
+"pauses": [],
+"pitch": 183,
+"peak_db": -10.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "092-r1-calm",
+"fail": []
+}
+},
+"c2-0205": {
+"c2-0205.1": {
+"heard": "Between your eyebrows,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.65,
+"speech_sec": 3.04,
+"wpm": 59,
+"wpm_no_pauses": 68,
+"pauses": [
+0.4
+],
+"pitch": 181,
+"peak_db": -9.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "092-r1-calm",
+"fail": []
+}
+},
+"c2-0206": {
+"c2-0206.1": {
+"heard": "dark blue, like the sky after sunset.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.67,
+"speech_sec": 4.36,
+"wpm": 96,
+"wpm_no_pauses": 109,
+"pauses": [
+0.5
+],
+"pitch": 180,
+"peak_db": -7.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "092-r1-calm",
+"fail": []
+}
+},
+"c2-0207": {
+"c2-0207.1": {
+"heard": "Look inward from there.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.63,
+"speech_sec": 1.38,
+"wpm": 174,
+"wpm_no_pauses": 174,
+"pauses": [],
+"pitch": 169,
+"peak_db": -7.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "092-r1-calm",
+"fail": []
+}
+},
+"c2-0208": {
+"c2-0208.1": {
+"heard": "Nothing to find.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.3,
+"speech_sec": 1.7,
+"wpm": 106,
+"wpm_no_pauses": 106,
+"pauses": [],
+"pitch": 179,
+"peak_db": -10.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "092-r1-calm",
+"fail": []
+}
+},
+"c2-0209": {
+"c2-0209.1": {
+"heard": "The top of your head.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.24,
+"speech_sec": 2.78,
+"wpm": 108,
+"wpm_no_pauses": 136,
+"pauses": [
+0.58
+],
+"pitch": 179,
+"peak_db": -6.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "092-r1-calm",
+"fail": []
+}
+},
+"c2-0210": {
+"c2-0210.1": {
+"heard": "White light with no edges.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.82,
+"speech_sec": 4.52,
+"wpm": 66,
+"wpm_no_pauses": 79,
+"pauses": [
+0.7
+],
+"pitch": 179,
+"peak_db": -10.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "092-r1-calm",
+"fail": []
+}
+},
+"c2-0211": {
+"c2-0211.1": {
+"heard": "All seven at once.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.15,
+"speech_sec": 1.66,
+"wpm": 145,
+"wpm_no_pauses": 145,
+"pauses": [],
+"pitch": 194,
+"peak_db": -3.5999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "092-r1-calm",
+"fail": []
+}
+},
+"c2-0212": {
+"c2-0212.1": {
+"heard": "One line of light, breathing.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.61,
+"speech_sec": 2.84,
+"wpm": 106,
+"wpm_no_pauses": 125,
+"pauses": [
+0.44
+],
+"pitch": 179,
+"peak_db": -4.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "092-r1-calm",
+"fail": []
+}
+},
+"c2-0213": {
+"c2-0213.1": {
+"heard": "And now slowly down.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.27,
+"speech_sec": 2.64,
+"wpm": 91,
+"wpm_no_pauses": 91,
+"pauses": [],
+"pitch": 170,
+"peak_db": -9.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "092-r1-calm",
+"fail": []
+}
+},
+"c2-0214": {
+"c2-0214.1": {
+"heard": "Head,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.47,
+"speech_sec": 2.12,
+"wpm": 28,
+"wpm_no_pauses": 35,
+"pauses": [
+0.42
+],
+"pitch": 169,
+"peak_db": -12.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "092-r1-calm",
+"fail": []
+}
+},
+"c2-0216": {
+"c2-0216.1": {
+"heard": "heart,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.27,
+"speech_sec": 0.54,
+"wpm": 111,
+"wpm_no_pauses": 111,
+"pauses": [],
+"pitch": 174,
+"peak_db": -7.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "092-r1-calm",
+"fail": []
+}
+},
+"c2-0218": {
+"c2-0218.1": {
+"heard": "ground.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.78,
+"speech_sec": 1.1,
+"wpm": 55,
+"wpm_no_pauses": 55,
+"pauses": [],
+"pitch": 166,
+"peak_db": -10.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "092-r1-calm",
+"fail": []
+}
+},
+"c2-0219": {
+"c2-0219.1": {
+"heard": "You are back and the lights stay on.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.84,
+"speech_sec": 2.94,
+"wpm": 163,
+"wpm_no_pauses": 192,
+"pauses": [
+0.44
+],
+"pitch": 169,
+"peak_db": -8.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "092-r1-calm",
+"fail": []
+}
+},
+"c2-0220": {
+"c2-0220.1": {
+"heard": "This time there is only one question.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.07,
+"speech_sec": 3.42,
+"wpm": 123,
+"wpm_no_pauses": 123,
+"pauses": [],
+"pitch": 173,
+"peak_db": -8.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "092-r1-calm",
+"fail": []
+}
+},
+"c2-0221": {
+"c2-0221.1": {
+"heard": "Listen to any sound at all.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.29,
+"speech_sec": 1.98,
+"wpm": 182,
+"wpm_no_pauses": 182,
+"pauses": [],
+"pitch": 178,
+"peak_db": -6.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "092-r1-calm",
+"fail": []
+}
 }
 }
