@@ -1102,7 +1102,8 @@ const CLOTH=(()=>{const S=t=>t.split(' '),
    flies up into the word and begins to draw. A swipe up brings the light at once. Two small canvases: the dark is drawn at a fifth of the
    size, since it is only soft edges, and the thread is one short chain of points ---------- */
 const DAWN=(()=>{let V=null;const S2=Math.sin,DPR=()=>Math.min(2,devicePixelRatio||1),Z=5;
- const can=a=>a&&!RM.matches&&!SENT&&!APP.go&&!(FAKE&&!Q.has('dawn'))&&!(a._p&&a._p.mood=='grim')&&ls.get('dr_lit','')!==today()&&scrollY<=40;
+ /* a morning begins at five: a look just after midnight still belongs to the day before, and leaves the new morning its light */const morn=()=>iso(new Date(+new Date(today()+'T12:00')-(hourNow()<5?864e5:0)));
+ const can=a=>a&&!RM.matches&&!SENT&&!PL.on&&!APP.go&&!(FAKE&&!Q.has('dawn'))&&!(a._p&&a._p.mood=='grim')&&ls.get('dr_lit','')!==morn()&&scrollY<=40;
  const stop=()=>{if(V){cancelAnimationFrame(V.q);clearTimeout(V.T);V.e.remove();V=null}home.classList.remove('waits')};
  const veil=(a,force)=>{stop();home.classList.remove('dawning');if(!force&&!can(a))return;const s=$('.stage',a);if(!s)return;
   const e=el('dawn','<canvas></canvas><canvas></canvas>');e.setAttribute('aria-hidden','true');document.body.append(e);home.classList.add('dawning','waits');const W=innerWidth,H=innerHeight,[d,r]=e.children,k=DPR();d.width=Math.ceil(W/Z);d.height=Math.ceil(H/Z);r.width=Math.round(W*k);r.height=Math.round(H*k);
@@ -1117,7 +1118,7 @@ const DAWN=(()=>{let V=null;const S2=Math.sin,DPR=()=>Math.min(2,devicePixelRati
   up=()=>{const v=V;if(!v||!v.f)return;const f=v.f;v.f=null;if(!v.lit&&(performance.now()-f[4]<260||Math.hypot(f[2]-f[0],f[3]-f[1])<14))tug();else if(!v.lit&&v.own){/* let go before it gave: it swings back, and then the light comes */clearTimeout(v.T);v.T=setTimeout(v.own,900)}};
  /* a tap, or nobody: the end dips by itself, as if somebody pulled it */
  const tug=()=>{const v=V;if(v&&v.on&&!v.lit&&!v.tg)v.tg=performance.now()};
- const light=(sp=1)=>{const v=V;if(!v||v.lit)return;if(!v.on){v.P=[[v.W/2,v.H*.4,0,0]];v.n=0;v.on=2;v.last=performance.now();v.hd=null;v.q=requestAnimationFrame(frame)}v.lit=performance.now();v.sp=sp;const z=v.P[v.n];v.c=[z[0],z[1]];ls.set('dr_lit',today());buzz(sp>1?6:[10,40,16]);
+ const light=(sp=1)=>{const v=V;if(!v||v.lit)return;if(!v.on){v.P=[[v.W/2,v.H*.4,0,0]];v.n=0;v.on=2;v.last=performance.now();v.hd=null;v.q=requestAnimationFrame(frame)}v.lit=performance.now();v.sp=sp;const z=v.P[v.n];v.c=[z[0],z[1]];ls.set('dr_lit',morn());buzz(sp>1?6:[10,40,16]);
   for(let i=0;i<(sp>1?0:22);i++){const a=Math.random()*6.283,q=30+Math.random()*190;v.M.push([z[0],z[1],Math.cos(a)*q,Math.sin(a)*q-40,Math.random(),1+Math.random()*1.6])}
   setTimeout(()=>{home.classList.remove('waits');THR.wake&&THR.wake()},sp>1?0:240);
   if(v.bx.animate)v.bx.animate([{transform:'scale(1.07)'},{transform:'none'}],{duration:1500/sp,easing:'cubic-bezier(.16,.8,.24,1)'})};
@@ -1139,7 +1140,7 @@ const DAWN=(()=>{let V=null;const S2=Math.sin,DPR=()=>Math.min(2,devicePixelRati
   if(v.lit&&v.M.length){const u=(t-v.lit)/1000;for(const m of v.M){const k=1-Math.exp(-u*2.1),a=Math.max(0,1-u/1.55)*(.5+.5*S2(u*9+m[4]*9));if(a<=0)continue;x.globalAlpha=a;x.fillStyle='#FFD79A';x.beginPath();x.arc(m[0]+m[2]*k+S2(u*3+m[4]*6)*5,m[1]+m[3]*k-u*16,m[5],0,7);x.fill()}x.globalAlpha=1}
   if(v.done&&(!v.M.length||t-v.lit>1550)){stop();return}if(v.done&&v.e.style.pointerEvents!='none')v.e.style.pointerEvents='none';v.q=requestAnimationFrame(frame)};
  /* a reader who goes on reading sees the dark go at once, and nothing more is drawn for it */addEventListener('scroll',()=>{const v=V;if(!v||scrollY<=24)return;if(!v.lit)light(1.7);if(v.z)return;v.z=1;v.e.style.pointerEvents='none';const a=v.e.animate([{opacity:1},{opacity:0}],{duration:260,easing:'ease-out',fill:'forwards'});v.zT=setTimeout(()=>{if(V===v)cancelAnimationFrame(v.q)},60);a.onfinish=()=>{if(V===v)stop()}},{passive:true});addEventListener('keydown',()=>{if(V&&!V.lit)light(1.7)});/* a phone that is turned round doesn't wait */addEventListener('resize',()=>{if(V&&!V.lit&&innerWidth!=V.W)light(1.7)});
- return{veil,go,off:stop}})();
+ return{veil,go,off:stop,runs:()=>!!(V&&V.lit)}})();
 /* ---------- Home: the first post, told in full, then the next. Nothing else on the page ---------- */
 const home=$('#home');let DAY=null,LIST=[],PEND=null;
 const paras=t=>t.map(x=>`<p>${esc(x)}</p>`).join('');
@@ -1491,7 +1492,7 @@ async function listen(){if(PL.on){toggle();return}
  /* the bell's own player is woken inside the same tap */
  if(!PL.c){PL.c=new Audio(CUEDIR+'bell.mp3');PL.c.preload='auto'}PL.c.muted=true;PL.c.onended=PL.c.onerror=null;{const q=PL.c.play();if(q)q.then(()=>{if(!PL.gap){PL.c.pause();PL.c.currentTime=0}}).catch(()=>{})}PL.d=d;PL.i=0;PL.seg=[];PL.open=-1;PL.wait=true;bar();navPaint();const pr=a.play();a.muted=true;if(pr)pr.catch(()=>{});
  const J=await briefOf(d);if(!PL.on)return;if(!J){stop();toast('There’s no recording for this one yet.');return}
- const S=segsOf(J);if(!S){stop();toast('There’s no recording for this one yet.');return}
+ dayUp();const S=segsOf(J);if(!S){stop();toast('There’s no recording for this one yet.');return}
  PL.seg=S;const base='data/audio/brief-'+d+'.mp3',url=base+(+J.size||+J.dur?'?v='+(+J.size||+J.dur):'');a.loop=false;a.src=url;{const q=a.play();if(q)q.catch(()=>{})}cuesOf().then(cuesReady).catch(()=>{});
  const go=()=>{a.muted=false;seg(0)};
  /* a server that can't serve parts of a file: take the whole recording first (it is kept for offline too) */
@@ -1532,7 +1533,7 @@ function natParts(S,C){PL.used={};return S.map((s,i)=>{const p=s.n>=0&&s.n<LIST.
   return{...o,gap:o.before+o.after+o.cueDur*1000}})}
 const natUrl=(d,J)=>'data/audio/brief-'+d+'.mp3'+(+J.size||+J.dur?'?v='+(+J.size||+J.dur):'');
 const natOn=d=>{PL.nat=true;PL.on=true;PL.play=true;PL.gap=0;PL.d=d;PL.D=0;PL.i=0;PL.seg=[];PL.open=-1;PL.wait=true;PL.a=NATA;NAT.rung=-1;NAT.play=false;NAT.pos=0;NAT.rate=rateOf()};
-async function appListen(d){natOn(d);bar();navPaint();pp();const no=NAT.no=(NAT.no||0)+1,J=await briefOf(d);if(!PL.on||no!=NAT.no)return;const S=J&&segsOf(J);if(!S){stop();toast('There’s no recording for this one yet.');return}
+async function appListen(d){natOn(d);bar();navPaint();pp();const no=NAT.no=(NAT.no||0)+1,J=await briefOf(d);if(!PL.on||no!=NAT.no)return;if(J)dayUp();const S=J&&segsOf(J);if(!S){stop();toast('There’s no recording for this one yet.');return}
  const C=await cuesOf().catch(()=>null);if(!PL.on||no!=NAT.no)return;PL.seg=S;NAT.parts=natParts(S,C);APP.say('ear',{do:'start',audio:natUrl(d,J),rate:rateOf(),parts:NAT.parts})}
 /* where the reading is, told by the phone at every change */
 function natHeard(m){if(m.done)for(const k of m.done){const p=LIST.find(x=>x.key===k);if(p)markRead(p)}
@@ -1542,7 +1543,7 @@ function natHeard(m){if(m.done)for(const k of m.done){const p=LIST.find(x=>x.key
  if(m.i!=was||wait){PL.i=m.i;PL.open=-1;NAT.rung=-1;const s=PL.seg[m.i];if(s)follow(s,0);bar()}
  natTick();$$('.pb',player).forEach((b,k)=>b.classList.toggle('on',k<m.i||k==m.i&&!PL.gap));pp()}
 /* the page was opened again while the reading ran on */
-async function natAgain(m){const d=(/brief-(\d{4}-\d\d-\d\d)/.exec(m.audio)||[])[1];if(!DAY||DAY.date!=d){APP.say('ear',{do:'stop'});return}natOn(d);const J=await briefOf(d),S=J&&segsOf(J),C=await cuesOf().catch(()=>null),P=S?natParts(S,C):[];
+async function natAgain(m){const d=(/brief-(\d{4}-\d\d-\d\d)/.exec(m.audio)||[])[1];if(!DAY||DAY.date!=d){APP.say('ear',{do:'stop'});return}natOn(d);const J=await briefOf(d);if(J)dayUp();const S=J&&segsOf(J),C=await cuesOf().catch(()=>null),P=S?natParts(S,C):[];
  if(!S||P.map(x=>x.key).join()!=m.keys.join()){stop();return}PL.seg=S;NAT.parts=P;navPaint();natHeard({...m,again:0})}
 function natTick(){const q=NAT.parts[PL.i];if(!q||PL.wait)return;const t=natPos(),g=t<q.gap?1:0;if(g!=PL.gap){PL.gap=g;player.classList.toggle('run',PL.play&&!g)}if(q.key&&NAT.rung!=PL.i&&t>=q.before){NAT.rung=PL.i;if(g)ring(PL.i)}}
 if(APP.on)APP.when('ear',natHeard);
@@ -1818,16 +1819,19 @@ let bfT=0;const bookFresh=()=>{const e=PAGES.book;if(!e)return;if(tabNow()=='boo
 async function histOpen(){const e=layer('older',`<header class="lh"><h1>What you’ve read</h1></header><div class="hs"></div>`,{label:'What you’ve read'});e.append(el('bk',ic('back'),'button'));$('.bk',e).setAttribute('aria-label','Back');$('.bk',e).onclick=back;await pile(()=>false);const R=Object.entries(ST.read).sort((a,b)=>b[1]-a[1]);let m='',h='';for(const[id,t]of R.slice(0,600)){const p=KNOW.get(id);if(!p)continue;const d=+t>1e12?iso(IST(+t)):'';if(d&&d!=m){m=d;h+=`<h2>${wday(d)}, ${dlong(d)}</h2>`}h+=row(p)}$('.hs',e).innerHTML=h||'<p class="nada">Posts you finish will be listed here.</p>'}
 /* ---- Sunday ---- */
 const isSunday=()=>wday(today())=='Sunday';
+/* Sunday has a page of its own, until the reader presses Listen: the day's own posts come up then, and the page follows the voice as on any day */
+let sunOut='';const sunPage=()=>isSunday()&&!SENT&&!Q.has('plain')&&!Q.has('all')&&sunOut!=today();
+function dayUp(){if(!DAY||!sunPage())return;sunOut=today();scrollTo(0,0);LIST=dayFor(DAY);paint();if(!RM.matches)home.animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease-out'})}
 function weekKeeps(){const t0=Date.now()-7*864e5;return keptList().filter(k=>k.at>=t0||(FAKE&&k.at))}
 async function sundayPaint(F){const K=weekKeeps();let P=[];if(K.length<5){const ds=[...new Set([F.date,...await index()])].filter(d=>ddiff(today(),d)<=7&&d!=today()).slice(0,7),pool=[];for(const d of ds){const x=d==F.date?F:await loadDay(d);if(x)pool.push(...x.posts.filter(p=>p.sub!='news'&&p.mood!='grim'&&p.kind!='meme'&&!ST.hid[p.id]&&!ST.saved[p.id]))}
    P=choose(pool.sort((a,b)=>(ST.read[a.id]?1:0)-(ST.read[b.id]?1:0)||hash(a.id)%97-hash(b.id)%97),'sun'+today(),7,{shloka:1,man:1,people:1,world:1,book:1,saying:1,shayari:1,ai:0,news:0,power:0,sport:0,poem:0,shastra:0})}
- LIST=P;for(const o of[near,eye,foot,vis])o.disconnect();LIVE.clear();CUR=null;const f=document.createDocumentFragment(),n=K.length;f.append(el('hd',greet(today())));
+ if(!sunPage())return;LIST=P;for(const o of[near,eye,foot,vis])o.disconnect();LIVE.clear();CUR=null;const f=document.createDocumentFragment(),n=K.length;f.append(el('hd',greet(today())));
  const W=['','one line','two lines','three lines','four lines','five lines','six lines','seven lines','eight lines','nine lines','ten lines'];
  f.append(el('sun',`<h2 class="top b">${n?`You kept ${W[n]||n+' lines'} this week.`:'Nothing new today. It’s Sunday.'}</h2><p>${n?P.length?'Read them again, slowly. A few you may have missed come after.':'Nothing new today. Read them again, slowly.':'Here’s what the week was worth keeping.'}</p>`,'section'));
  /* a kept line comes back as the whole post it was, in the same dress as any other day */
  for(const k of K){const p=await byId(k.id,k.s.d).catch(()=>null)||{id:k.id,key:k.id,d:k.s.d||'',top:k.s.top||k.s.t||lineOf(k.s),turn:k.s.turn||(k.s.b?[String(k.s.b).replace(/\*/g,'')]:[]),line:lineOf(k.s),sub:kindOfKept(k.s),mood:k.s.mood||'calm',idea:'',more:[],s:k.s.s||[],scene:k.s.scene,verse:k.s.verse,do:k.s.do};const a=postEl(p);a._i=null;f.append(a)}
  P.forEach((p,i)=>{const a=postEl(p);a._i=null;f.append(a)});
- f.append(endEl({top:'New posts come on Monday morning.',say:'Nothing to catch up on.',door:'Older posts'+(F.date==today()?', and today’s':'')}));home.replaceChildren(f);step();THR.lay()}
+ f.append(endEl({top:'New posts come on Monday morning.',say:'Nothing to catch up on.',door:'Older posts'+(F.date==today()?', and today’s':'')}));if(!sunPage())return;home.replaceChildren(f);DAWN.veil($('article.post',home));step();THR.lay()}
 /* ---------- settings: light mode, text size, sign-in, install, a copy of the book, a fresh install ---------- */
 const SET=Object.assign({lt:false},obj(ls.get('dr_set',{})));
 function themeSet(on){SET.lt=!!on;ls.set('dr_set',{...obj(ls.get('dr_set',{})),lt:SET.lt});const f=()=>{document.documentElement.classList.toggle('lt',SET.lt);const m=$('meta[name=theme-color]');if(m)m.content=SET.lt?'#ffffff':'#000000';if(APP.on)APP.bars(SET.lt)};
@@ -2166,12 +2170,12 @@ const tallyRead=()=>{if(LIST.length&&LIST.every(p=>ST.read[p.id]))tally('all')};
 /* ---------- start: the saved copy of today at once, the network's copy behind it ---------- */
 const later=(a,b)=>!a||!b?!!a:a.date>b.date||(a.date==b.date&&(a.updated||'')>(b.updated||''));
 async function open1(F){const t=today();DAYF[F.date]=F;DAY=F;if(APP.on)appSeen();learnPosts(F.posts);
- if(isSunday()&&!SENT&&!Q.has('plain')){await sundayPaint(F);return}
+ if(sunPage()){await sundayPaint(F);return}
  /* nothing new by ten: twelve they haven't seen. Before ten, yesterday's page stays as it was */
  if(F.date<t&&hourNow()>=10&&!FAKE||Q.has('late')){const L=await dayWithout(F,t).catch(()=>null);if(L&&L.length>5){LIST=L;DAY={...F,show:t,tomorrow:''};paint();return}}
  LIST=(Q.has('all')?F.posts:dayFor(F)).filter(p=>!SENT||p.id!=SENT.id);paint();if(APP.on)appSeen()}/* ?all shows every post of the day (the checks look at all of them) */
 const atRest=()=>scrollY<120&&!LAY.length&&!PL.on&&!sheetOn();
-async function take(F){if(!F)return;if(later(F,DAY&&{date:DAY.date,updated:DAYF[DAY.date]?DAYF[DAY.date].updated:''})){if(!DAY||atRest())await open1(F);else{PEND=F;if(F.date!=DAY.date)toast('Today’s posts are in.','Open',()=>{const P=PEND;PEND=null;if(!P)return;popTo(0,1);history.replaceState({l:0},'');scrollTo(0,0);open1(P)})}}}
+async function take(F){if(!F)return;/* a page that comes late waits until the first light has run, and never cuts it off */if(DAWN.runs()){setTimeout(()=>take(F),300);return}if(later(F,DAY&&{date:DAY.date,updated:DAYF[DAY.date]?DAYF[DAY.date].updated:''})){if(!DAY||atRest())await open1(F);else{PEND=F;if(F.date!=DAY.date)toast('Today’s posts are in.','Open',()=>{const P=PEND;PEND=null;if(!P)return;popTo(0,1);history.replaceState({l:0},'');scrollTo(0,0);open1(P)})}}}
 (async()=>{history.scrollRestoration='manual';if(history.state&&history.state.l)history.replaceState({l:0},'');else history.replaceState({l:0},'');
  const f=obj({v:ls.get('dr_first',null)}).v;if(typeof f!='string'){const has=Object.keys(localStorage).some(k=>/^(dr_|dailyreels-)/.test(k)&&!['dr_dev','dr_sm'].includes(k));ls.set('dr_first',has||navigator.webdriver?'2000-01-01':today())}
  /* a link someone sent: that post first, about to turn, then the reader's own day under it */
