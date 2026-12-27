@@ -26178,5 +26178,348 @@
 "chunk": "084-r1-calm",
 "fail": []
 }
+},
+"c2-0059": {
+"c2-0059.1": {
+"heard": "Is it tight or hot or hollow?",
+"match": 1.0,
+"misses": 0,
+"sec": 4.39,
+"speech_sec": 4.3,
+"wpm": 98,
+"wpm_no_pauses": 143,
+"pauses": [
+0.6,
+0.76
+],
+"pitch": 179,
+"peak_db": -1.2999999523162842,
+"clicks": 0,
+"cut_off": false,
+"chunk": "085-r1-calm",
+"fail": []
+}
+},
+"c2-0060": {
+"c2-0060.1": {
+"heard": "Look at it kindly.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.69,
+"speech_sec": 3.46,
+"wpm": 69,
+"wpm_no_pauses": 125,
+"pauses": [
+0.4,
+0.34,
+0.3,
+0.5
+],
+"pitch": 182,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "085-r1-calm",
+"fail": []
+}
+},
+"c2-0061": {
+"c2-0061.1": {
+"heard": "Breathe around it.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.2,
+"speech_sec": 2.88,
+"wpm": 63,
+"wpm_no_pauses": 86,
+"pauses": [
+0.3,
+0.48
+],
+"pitch": 187,
+"peak_db": -4.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "085-r1-calm",
+"fail": []
+}
+},
+"c2-0062": {
+"c2-0062.1": {
+"heard": "Make a little more space.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.19,
+"speech_sec": 2.1,
+"wpm": 143,
+"wpm_no_pauses": 143,
+"pauses": [],
+"pitch": 218,
+"peak_db": -5.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "085-r1-calm",
+"fail": []
+}
+},
+"c2-0063": {
+"c2-0063.1": {
+"heard": "What does it need to hear?",
+"match": 1.0,
+"misses": 0,
+"sec": 3.49,
+"speech_sec": 3.08,
+"wpm": 117,
+"wpm_no_pauses": 151,
+"pauses": [
+0.7
+],
+"pitch": 192,
+"peak_db": -3.9000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "085-r1-calm",
+"fail": []
+}
+},
+"c2-0064": {
+"c2-0064.1": {
+"heard": "Say that to yourself gently.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.49,
+"speech_sec": 3.64,
+"wpm": 82,
+"wpm_no_pauses": 144,
+"pauses": [
+1.22,
+0.34
+],
+"pitch": 192,
+"peak_db": -2.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "085-r1-calm",
+"fail": []
+}
+},
+"c2-0065": {
+"c2-0065.1": {
+"heard": "You would be gentle with a friend who felt this.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.34,
+"speech_sec": 3.74,
+"wpm": 160,
+"wpm_no_pauses": 181,
+"pauses": [
+0.42
+],
+"pitch": 185,
+"peak_db": -5.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "085-r1-calm",
+"fail": []
+}
+},
+"c2-0066": {
+"c2-0066.1": {
+"heard": "Feelings change.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.87,
+"speech_sec": 3.64,
+"wpm": 33,
+"wpm_no_pauses": 41,
+"pauses": [
+0.3,
+0.42
+],
+"pitch": 182,
+"peak_db": -6.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "085-r1-calm",
+"fail": []
+}
+},
+"c2-0067": {
+"c2-0067.1": {
+"heard": "Notice if this one has moved even slightly.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.59,
+"speech_sec": 4.44,
+"wpm": 108,
+"wpm_no_pauses": 133,
+"pauses": [
+0.4,
+0.44
+],
+"pitch": 185,
+"peak_db": -1.899999976158142,
+"clicks": 0,
+"cut_off": false,
+"chunk": "085-r1-calm",
+"fail": []
+}
+},
+"c2-0068": {
+"c2-0068.1": {
+"heard": "If it ever feels like too much, open your eyes and feel your feet on the ground.",
+"match": 1.0,
+"misses": 0,
+"sec": 9.95,
+"speech_sec": 6.44,
+"wpm": 158,
+"wpm_no_pauses": 177,
+"pauses": [
+0.68
+],
+"pitch": 188,
+"peak_db": -3.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "085-r1-calm",
+"fail": []
+}
+},
+"c2-0069": {
+"c2-0069.1": {
+"heard": "You sat with it.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.44,
+"speech_sec": 1.48,
+"wpm": 162,
+"wpm_no_pauses": 240,
+"pauses": [
+0.48
+],
+"pitch": 178,
+"peak_db": -4.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "085-r1-calm",
+"fail": []
+}
+},
+"c2-0070": {
+"c2-0070.1": {
+"heard": "That took some courage.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.04,
+"speech_sec": 1.84,
+"wpm": 130,
+"wpm_no_pauses": 158,
+"pauses": [
+0.32
+],
+"pitch": 189,
+"peak_db": -4.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "085-r1-calm",
+"fail": []
+}
+},
+"c2-0071": {
+"c2-0071.1": {
+"heard": "And if it stays for days, you could tell someone you trust.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.08,
+"speech_sec": 4.94,
+"wpm": 146,
+"wpm_no_pauses": 174,
+"pauses": [
+0.48,
+0.32
+],
+"pitch": 176,
+"peak_db": -3.9000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "085-r1-calm",
+"fail": []
+}
+},
+"c2-0072": {
+"c2-0072.1": {
+"heard": "When you're ready, stand up and slip your phone into your pocket.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.73,
+"speech_sec": 5.64,
+"wpm": 138,
+"wpm_no_pauses": 192,
+"pauses": [
+0.7,
+0.5,
+0.38
+],
+"pitch": 171,
+"peak_db": -3.700000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "085-r1-calm",
+"fail": []
+}
+},
+"c2-0073": {
+"c2-0073.1": {
+"heard": "Ten clear steps are enough.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.69,
+"speech_sec": 2.3,
+"wpm": 130,
+"wpm_no_pauses": 130,
+"pauses": [],
+"pitch": 202,
+"peak_db": -4.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "085-r1-calm",
+"fail": []
+}
+},
+"c2-0074": {
+"c2-0074.1": {
+"heard": "Feel both feet on the ground.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.6,
+"speech_sec": 1.9,
+"wpm": 189,
+"wpm_no_pauses": 189,
+"pauses": [],
+"pitch": 189,
+"peak_db": -4.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "085-r1-calm",
+"fail": []
+}
+},
+"c2-0075": {
+"c2-0075.1": {
+"heard": "Let your arms hang.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.11,
+"speech_sec": 1.46,
+"wpm": 164,
+"wpm_no_pauses": 164,
+"pauses": [],
+"pitch": 170,
+"peak_db": -3.5999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "085-r1-calm",
+"fail": []
+}
 }
 }
