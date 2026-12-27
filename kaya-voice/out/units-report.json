@@ -27404,6 +27404,22 @@
 "fail": [
 "pace"
 ]
+},
+"c2-0111.2": {
+"heard": "And if a weight feels wrong, going lighter is the strong choice.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.74,
+"speech_sec": 6.68,
+"wpm": 108,
+"wpm_no_pauses": 108,
+"pauses": [],
+"pitch": 170,
+"peak_db": -4.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "110-r2-calm",
+"fail": []
 }
 },
 "c2-0112": {
@@ -27772,6 +27788,22 @@
 "fail": [
 "pace"
 ]
+},
+"c2-0131.2": {
+"heard": "Back to the tip of the flame.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.97,
+"speech_sec": 3.88,
+"wpm": 108,
+"wpm_no_pauses": 108,
+"pauses": [],
+"pitch": 170,
+"peak_db": -5.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "110-r2-calm",
+"fail": []
 }
 },
 "c2-0132": {
@@ -27792,6 +27824,22 @@
 "fail": [
 "pace"
 ]
+},
+"c2-0132.2": {
+"heard": "Look as if you had never seen fire before.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.06,
+"speech_sec": 3.96,
+"wpm": 136,
+"wpm_no_pauses": 136,
+"pauses": [],
+"pitch": 191,
+"peak_db": -5.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "110-r2-calm",
+"fail": []
 }
 },
 "c2-0133": {
@@ -27905,6 +27953,22 @@
 "fail": [
 "clicks"
 ]
+},
+"c2-0138.2": {
+"heard": "Let the dark be kind to them.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.88,
+"speech_sec": 4.76,
+"wpm": 88,
+"wpm_no_pauses": 88,
+"pauses": [],
+"pitch": 168,
+"peak_db": -7.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "110-r2-calm",
+"fail": []
 }
 },
 "c2-0139": {
@@ -28747,6 +28811,22 @@
 "fail": [
 "pace"
 ]
+},
+"c2-0185.2": {
+"heard": "We'll go up slowly and then come down again.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.39,
+"speech_sec": 5.14,
+"wpm": 117,
+"wpm_no_pauses": 117,
+"pauses": [],
+"pitch": 175,
+"peak_db": -7.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "110-r2-calm",
+"fail": []
 }
 },
 "c2-0186": {
@@ -28989,6 +29069,24 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "092-r1-calm",
+"fail": [
+"words"
+]
+},
+"c2-0198.2": {
+"heard": "The center of your chest.",
+"match": 0.8,
+"misses": 2,
+"sec": 4.33,
+"speech_sec": 4.22,
+"wpm": 71,
+"wpm_no_pauses": 71,
+"pauses": [],
+"pitch": 195,
+"peak_db": -4.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "110-r2-calm",
 "fail": [
 "words"
 ]
@@ -29408,6 +29506,22 @@
 "fail": [
 "pace"
 ]
+},
+"c2-0223.2": {
+"heard": "There's no need to answer in words.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.82,
+"speech_sec": 3.62,
+"wpm": 133,
+"wpm_no_pauses": 133,
+"pauses": [],
+"pitch": 189,
+"peak_db": -5.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "110-r2-calm",
+"fail": []
 }
 },
 "c2-0224": {
@@ -29450,6 +29564,28 @@
 "fail": [
 "pitch"
 ]
+},
+"c2-0225.2": {
+"heard": "When a thought comes, ask it, who are you for?",
+"match": 1.0,
+"misses": 0,
+"sec": 7.53,
+"speech_sec": 6.74,
+"wpm": 89,
+"wpm_no_pauses": 174,
+"pauses": [
+0.54,
+0.44,
+0.54,
+0.54,
+1.24
+],
+"pitch": 198,
+"peak_db": -5.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "110-r2-calm",
+"fail": []
 }
 },
 "c2-0226": {
@@ -29512,6 +29648,24 @@
 "fail": [
 "pace"
 ]
+},
+"c2-0228.2": {
+"heard": "You are not looking for an answer.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.06,
+"speech_sec": 1.72,
+"wpm": 244,
+"wpm_no_pauses": 244,
+"pauses": [],
+"pitch": 209,
+"peak_db": -5.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "110-r2-calm",
+"fail": [
+"pace"
+]
 }
 },
 "c2-0229": {
@@ -29532,6 +29686,22 @@
 "fail": [
 "pace"
 ]
+},
+"c2-0229.2": {
+"heard": "You are looking at the one who asks.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.53,
+"speech_sec": 3.1,
+"wpm": 155,
+"wpm_no_pauses": 155,
+"pauses": [],
+"pitch": 190,
+"peak_db": -9.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "110-r2-calm",
+"fail": []
 }
 },
 "c2-0230": {
@@ -29726,6 +29896,24 @@
 "fail": [
 "pace"
 ]
+},
+"c2-0239.2": {
+"heard": "You can let the question go now.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.32,
+"speech_sec": 2.96,
+"wpm": 142,
+"wpm_no_pauses": 219,
+"pauses": [
+1.04
+],
+"pitch": 219,
+"peak_db": -9.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "110-r2-calm",
+"fail": []
 }
 },
 "c2-0240": {
