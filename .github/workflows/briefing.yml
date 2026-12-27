@@ -7,7 +7,8 @@
 #   4. Only when the free key says its day is used up, is refused, or still fails after that: what is missing is written into data/audio/paid.json on
 #      main, and then the paid key (secret GEMINI_API_KEY) is asked for exactly that, at Google's half-price tier, for at most 28 rupees a day
 #      (the owner, 26 December 2026). Never at full price, and no story twice.
-#   5. Every reading is heard by open speech-to-text (no key, no cost), twelve machines a share each. What the voice added is cut out; a story it
+#   5. Every reading is heard by open speech-to-text (no key, no cost), twelve machines a share each. A second open listener writes the Sanskrit
+#      verses down sound by sound. What the voice added is cut out; a story it
 #      didn't read whole is asked for once more, with the free key, or left out.
 #   6. Whatever was read is kept with the run (artifact raw-DATE), and every later run of that day goes on from there: nothing is read twice.
 # data/audio/recorded.json says for every morning which key read it, KEYS.md counts the paid key's use by month.
@@ -94,7 +95,7 @@ jobs:
       - name: Set up the encoder
         if: steps.may.outputs.go == 'yes' || github.event.inputs.cues == 'yes'
         run: |
-          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
+          bash scripts/ffmpeg.sh
           ffmpeg -hide_banner -version | head -1
           python3 -c "import numpy" 2>/dev/null || python3 -m pip install -q --break-system-packages numpy   # finds the parts in one long reading
           mkdir -p /tmp/raw
@@ -211,7 +212,7 @@ jobs:
     needs: read
     if: needs.read.outputs.hear == 'yes'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 9        # the slowest took 5; one that hangs (27 December, 7 minutes over an install) must not hold the day
     continue-on-error: true   # a machine that fails costs nothing: its share is heard in the next job
     strategy:
       fail-fast: false
@@ -231,8 +232,9 @@ jobs:
           path: ~/.cache/huggingface
           key: listener-large-v3-turbo-1
       - name: The listener and the decoder
+        timeout-minutes: 5
         run: |
-          ( command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; } ) &
+          bash scripts/ffmpeg.sh &
           python3 -m pip install -q --break-system-packages "faster-whisper>=1.1,<2" numpy
           wait
       - name: Listen to this share
@@ -249,8 +251,47 @@ jobs:
           retention-days: 1
           overwrite: true
 
+  verses:
+    needs: read
+    if: needs.read.outputs.hear == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    continue-on-error: true   # without it a verse is judged by the first listener and its pauses
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.ref_name || 'main' }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw-${{ needs.read.outputs.date }}
+          path: /tmp/raw
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: letters-mms-1
+      - name: The listener that can follow Sanskrit, and the decoder
+        timeout-minutes: 5
+        run: |
+          bash scripts/ffmpeg.sh &
+          python3 -m pip install -q --break-system-packages torch --index-url https://download.pytorch.org/whl/cpu
+          python3 -m pip install -q --break-system-packages "transformers>=4.40,<5" numpy
+          wait
+      - name: Write the verses down sound by sound
+        env:
+          D: ${{ needs.read.outputs.date }}
+        run: |
+          python3 scripts/make_talk.py "$D" --letters
+          mkdir -p /tmp/heard; cp /tmp/raw/heard-letters-*.json /tmp/heard/ 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: heard-${{ needs.read.outputs.date }}-verses
+          path: /tmp/heard/
+          if-no-files-found: ignore
+          retention-days: 1
+          overwrite: true
+
   finish:
-    needs: [read, hear]
+    needs: [read, hear, verses]
     if: always() && needs.read.outputs.hear == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -282,7 +323,7 @@ jobs:
           key: listener-large-v3-turbo-1
       - name: The listener and the decoder
         run: |
-          ( command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; } ) &
+          bash scripts/ffmpeg.sh &
           python3 -m pip install -q --break-system-packages "faster-whisper>=1.1,<2" numpy
           wait
       - name: Put the shares together, and hear again what seems to be missing

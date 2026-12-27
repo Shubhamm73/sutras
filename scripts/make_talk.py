@@ -10,6 +10,7 @@ checker in data/audio/talk-DATE.json. .github/workflows/briefing.yml then runs, 
   python3 scripts/make_talk.py DATE --read --paid     only what this run wrote down, at Google's half-price tier (Flex), never at full price
   python3 scripts/make_talk.py DATE --have            are there enough stories for a briefing (hear=yes)
   python3 scripts/make_talk.py DATE --hear --share 2/12  every reading is heard by open speech-to-text: no key, no cost. Twelve machines take a share each
+  python3 scripts/make_talk.py DATE --letters         the Sanskrit verses once more, sound by sound, by a second open listener that can follow them
   python3 scripts/make_talk.py DATE --hear            puts the shares together, and hears what no machine brought
   python3 scripts/make_talk.py DATE --mend            FREE key: a story that wasn't read whole is asked for once more
   python3 scripts/make_talk.py DATE --join            data/audio/brief-DATE.mp3 and .json, and a line in data/audio/recorded.json: which key read it
@@ -275,7 +276,11 @@ def hear(ds, ear=None, share=None):
     import numpy as np
     ear, count = [ear] if ear else [], 0
     for r in kept().values():
+        L = os.path.join(RAW, f'heard-letters-{r["name"]}.json')
         if r.get('words'):
+            if not share and not r.get('letters') and os.path.exists(L):   # read and heard by an earlier run; the verse is new
+                r['words'], r['letters'] = verses(own(ds, r), r['words'], json.load(open(L, encoding='utf-8'))), True
+                keep(r)
             continue
         pcm, t0 = unflac(os.path.join(RAW, f'raw-{r["name"]}.flac')), time.time()
         lo, out = np.frombuffer(unflac(os.path.join(RAW, f'raw-{r["name"]}.flac'), 16000), '<i2').astype('float32') / 32768, []
@@ -301,6 +306,8 @@ def hear(ds, ear=None, share=None):
             print(f'{r["name"]}: a share of {len(out)} words heard in {time.time() - t0:.0f} s', flush=True)
             continue
         r['words'] = again(ds, r, out, listen, len(pcm) / 48000)
+        if os.path.exists(L) and own(ds, r):
+            r['words'], r['letters'] = verses(own(ds, r), r['words'], json.load(open(L, encoding='utf-8'))), True
         out = r['words']
         for n in range(0, len(out), 14):   # what was heard stays in the run's own words, for whoever betters judge()
             print(f'  {out[n][0]:6.1f}  ' + ' '.join(w[2] for w in out[n:n + 14]))
@@ -309,13 +316,75 @@ def hear(ds, ear=None, share=None):
     return 0
 
 
+LETTERS = 'facebook/mms-1b-all'   # an open listener that writes sounds down as they are, not the words it expects: it can follow Sanskrit
+
+
+def letters(ds):
+    """the readings that hold a Sanskrit verse, sound by sound: heard-letters-NAME.json, words like those of hear(). The other listener writes
+    nothing at all where a verse is recited, or something else"""
+    import numpy as np
+    U = {u['id']: u for u in units(talk(ds))}
+    todo = [r for r in kept().values() if any((U.get(i) or {}).get('verse') for _, i in r['has']) and not os.path.exists(os.path.join(RAW, f'heard-letters-{r["name"]}.json'))]
+    if not todo:
+        return 0
+    import torch
+    from transformers import AutoProcessor, Wav2Vec2ForCTC
+    P, m = AutoProcessor.from_pretrained(LETTERS), Wav2Vec2ForCTC.from_pretrained(LETTERS)
+    P.tokenizer.set_target_lang('hin')
+    m.load_adapter('hin')
+    for r in todo:
+        t0, f = time.time(), os.path.join(RAW, f'raw-{r["name"]}.flac')
+        lo, out = np.frombuffer(unflac(f, 16000), '<i2').astype('float32') / 32768, []
+        us, at, near = [U[i] for _, i in r['has'] if i in U], 0, []   # about where the verse is: a minute either side is enough, and quick
+        for u in us:
+            if u['verse']:
+                near.append((at / sec(us) * len(lo) / 16000 - 50, (at + 25) / sec(us) * len(lo) / 16000 + 50))
+            at += sec([u])
+        for a, z in pieces(unflac(f)):
+            if not any(a < q and z > p for p, q in near):
+                continue
+            x = P(lo[int(a * 16000):int(z * 16000)], sampling_rate=16000, return_tensors='pt')
+            with torch.no_grad():
+                ids = torch.argmax(m(**x).logits, -1)[0]
+            out += [[round(a + w['start_offset'] * .02, 2), round(a + w['end_offset'] * .02, 2), w['word']] for w in P.decode(ids, output_word_offsets=True).word_offsets]
+        with open(os.path.join(RAW, f'heard-letters-{r["name"]}.json'), 'w', encoding='utf-8') as g:
+            json.dump(out, g, ensure_ascii=False)
+        print(f'{r["name"]}: {len(out)} words written down sound by sound in {time.time() - t0:.0f} s', flush=True)
+    return 0
+
+
+def own(ds, r):
+    """the stories a reading holds, or none when the day's words have changed since"""
+    all_ = {u['id']: u for u in units(talk(ds))}
+    return [all_[i] for _, i in r['has']] if all(i in all_ for _, i in r['has']) else []
+
+
+def verses(U, W, L):
+    """W with the words around every Sanskrit verse taken from L (letters()), four words of the stories on either side with it. On 27 December 2026 the
+    first listener wrote nothing for the verse, so its story was thought to begin one pause early, and the end of the story before was heard twice"""
+    for u in reversed(range(len(U))):
+        v = U[u]['verse'] - 1
+        if v < 0:
+            continue
+        a, ia, b, ib, ops = match(U, W)
+        x = around(ops, ia, ib, u, v, len(W))
+        if not x:
+            continue
+        p, n = max(-1, x[0][1] - 4), min(len(W), x[1][1] + 4)
+        t0, t1 = W[p][1] if p >= 0 else 0, W[n][0] if n < len(W) else 1e9
+        new = [w for w in L if t0 < (w[0] + w[1]) / 2 < t1]
+        if new and p < n:
+            print(f'  the verse, sound by sound, {new[0][0]:.0f} to {new[-1][1]:.0f} s: “{" ".join(w[2] for w in new)[:300]}”', flush=True)
+            W = W[:p + 1] + new + W[n:]
+    return W
+
+
 def again(ds, r, W, listen, end):
     """a listener told to expect Hindi can pass over a few lines of English, or the other way round. Where a sentence seems to be missing, that
     place alone is heard once more, in the language it was written in, before anyone says the voice left it out"""
     import difflib
-    all_ = {u['id']: u for u in units(talk(ds))}
-    U = [all_[i] for _, i in r['has'] if i in all_]
-    if len(U) < len(r['has']) or not W:
+    U = own(ds, r)
+    if not U or not W:
         return W
     a, ia, b, ib, ops = match(U, W)
     for i, j, c, d in reversed(regions(ops)):
@@ -417,6 +486,56 @@ def regions(ops, bridge=3):
 EXTRA, GONE = 7, 26   # sounds in a row: that many heard (three between two stories) and not written is something the voice added; that many written and not heard is a sentence it left out
 
 
+def around(ops, ia, ib, u, v, end):
+    """a verse (paragraph v of story u) stands between two places that were surely heard: ((sound, word) before it, (sound, word) after it)"""
+    here = [x for x, (y, q, _) in enumerate(ia) if (y, q) == (u, v)]
+    if not here:
+        return None
+    sure = [(i + x, ib[c + x]) for k, i, j, c, d in ops if k == 'equal' and j - i >= 3 for x in range(j - i)]
+    return max((y for y in sure if y[0] < here[0]), default=(-1, -1)), min((y for y in sure if y[0] > here[-1]), default=(len(ia), end))
+
+
+def slips(a, b):
+    """how many sounds must be put in, taken out or changed to make one row of sounds into the other"""
+    row = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        last, row[0] = row[0], i
+        for j, y in enumerate(b, 1):
+            last, row[j] = row[j], min(row[j] + 1, row[j - 1] + 1, last + (x != y))
+    return row[-1]
+
+
+CLEAR = .25   # of the sounds of a verse may be spelt otherwise; when more is, the listener was lost and nothing is cut on its word
+
+
+def strangers(script, W, sil):
+    """what the voice added around or inside a verse: [(from, to, words)]. A listener spells Sanskrit as best it can, so no word is judged alone. The
+    voice speaks between two pauses. Such a stretch goes only when nearly all its sounds are too many: a line of the verse that was badly spelt, or
+    not written down, leaves as big a hole when it is taken away"""
+    cuts, W = [], [(a, b, w, ''.join(bones(x) for x in words(w))) for a, b, w in W]
+    far = lambda ws: slips(script, ''.join(w[3] for w in ws))
+    for _ in range(3):
+        lots = {}
+        for w in W:   # the stretch a word stands in: the last pause that was over before its middle
+            lots.setdefault(max((k for k, p in enumerate(sil) if (p[0] + p[1]) / 2 <= (w[0] + w[1]) / 2), default=-1), []).append(w)
+        keys, now, best = sorted(lots), far(W), None
+        for i in range(len(keys)):
+            for j in range(i, min(len(keys), i + 4)):
+                run = [w for k in keys[i:j + 1] for w in lots[k]]
+                n = sum(len(w[3]) for w in run)
+                if n < 3 or len(run) == len(W) or keys[i] < 0 or keys[j] + 1 >= len(sil):
+                    continue
+                gain = now - far([w for w in W if w not in run])
+                if gain >= max(4, .8 * n) and now - gain <= CLEAR * len(script) and (best is None or gain - .4 * n > best[0]):
+                    best = (gain - .4 * n, sil[keys[i]], sil[keys[j] + 1], run)
+        if not best:
+            break
+        _, p, r, run = best
+        cuts.append((round(float((p[0] + p[1]) / 2), 3), round(float((r[0] + r[1]) / 2), 3), ' '.join(w[2] for w in run)))
+        W = [w for w in W if w not in run]
+    return cuts
+
+
 def judge(pcm, U, W, sr=24000):
     """{key: {a, t, z: seconds where it starts, turns and ends, cut: [(from, to)] what the voice added, same: how much was heard, why: what is wrong with it}}"""
     a, ia, b, ib, ops = match(U, W)
@@ -436,15 +555,28 @@ def judge(pcm, U, W, sr=24000):
             if i + d in at:
                 return at[i + d] - .28 * d
         return None
-    def snap(t, reach=2.6):
-        c = [p for p in sil if -reach <= p[1] - t <= reach]
+    said = {}   # when the last words of a story were surely heard: the next one can't begin before that
+    for k, i, j, c, d in ops:
+        if k == 'equal' and j - i >= 3:
+            w = W[ib[d - 1]]
+            said[ia[j - 1][0]] = (ia[j - 1][2], min(w[1], w[0] + 1.2))
+    ends_at = {u: n - 1 for (u, q, n) in [(starts[y + 1][0] - 1, 0, starts[y + 1][2]) for y in range(len(starts) - 1) if starts[y + 1][1] == 0]}   # each story's last word number
+    def snap(t, reach=2.6, after=-9):
+        c = [p for p in sil if -reach <= p[1] - t <= reach and p[1] > after] or [p for p in sil if p[1] > after][:1] * (after > 0)
         return max(c, key=lambda p: min(p[1] - p[0], 1.6) - .28 * abs(p[1] - t)) if c else None
     out = {x['key']: {'same': 0, 'cut': [], 'why': ''} for x in U}
     edge = {}
     for u, q, i in starts:
         if q in (0, U[u]['turn']):
             t = when(i)
-            edge[u, q] = (0.0, float(first)) if (u, q) == (0, 0) else snap(t) if t is not None else None
+            before = said.get(u - 1, (0, 0)) if q == 0 else (0, 0)
+            floor = before[1] - .15 if q == 0 and u and before[0] >= ends_at.get(u - 1, 1e9) - 2 else -9
+            if (u, q) == (0, 0):
+                edge[u, q] = (0.0, float(first))
+            elif floor > 0 and U[u]['verse'] == 1:   # a story that begins with its verse begins where the one before ended, whatever the listener made of the first words
+                edge[u, q] = next((p for p in sil if p[1] > floor and p[1] - p[0] > .3), None)
+            else:
+                edge[u, q] = snap(max(t, floor), after=floor) if t is not None else None
     for u, x in enumerate(U):
         o, p, t, z = out[x['key']], edge.get((u, 0)), edge.get((u, x['turn'])), edge.get((u + 1, 0)) if u + 1 < len(U) else (float(last), 0)
         if not p or not z or x['turn'] and not t:
@@ -458,10 +590,20 @@ def judge(pcm, U, W, sr=24000):
         if k == 'equal':
             for x in range(i, j):
                 got[ia[x][0]] = got.get(ia[x][0], 0) + 1
+    held = []   # the places of the verses, judged by themselves
+    for u, x in enumerate(U):
+        if x['verse']:
+            (i, p), (j, n) = around(ops, ia, ib, u, x['verse'] - 1, len(W)) or ((0, 0), (0, 0))
+            held.append((i, j))
+            for t0, t1, w in strangers(a[i + 1:j], W[p + 1:n], sil):
+                out[x['key']].setdefault('added', []).append(w)
+                for y in out.values():
+                    if 'a' in y and y['a'] - 1.5 <= t0 <= y['z'] + 1.5:
+                        y['cut'].append((t0, t1))
     for i, j, c, d in regions(ops):
         here, x = ia[min(i, len(ia) - 1)], None
         u = U[here[0]]
-        if here[1] == u['verse'] - 1:   # Sanskrit is written down by the listener as best it can
+        if any(p < (i + j) / 2 < q for p, q in held):
             continue
         x = out[u['key']]
         if j - i - (d - c) >= GONE:
@@ -663,6 +805,8 @@ def main(argv):
         if n < ENOUGH:
             print(f'::error::Only {n} stories are read so far, too few for a briefing. What was read is kept with this run, and the next run of the day goes on from there.')
         return 0
+    if '--letters' in do:
+        return letters(ds)
     if '--hear' in do:
         k = (do[do.index('--share') + 1:] or [''])[0] if '--share' in do else ''
         return hear(ds, share=tuple(int(x) for x in k.split('/')) if k else None)

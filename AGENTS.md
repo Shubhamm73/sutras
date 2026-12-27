@@ -15,7 +15,7 @@ Sutras turns an ordinary thing over and shows you the underside. Every post, pic
 | scripts/day3.py, scripts/voice.py | the checker for a day and for how it sounds. `python3 scripts/check_day.py` is the way in |
 | scripts/test_day3.py | proves the checker: gold passes, the old stiff cards are caught |
 | scripts/import_day.py | publishes a day; leaves out a post that fails |
-| scripts/make_talk.py, data/audio/talk-DATE.json | the recording: each story in its own words, length and tone, one voice (Kore). Read with the free key, heard back by open speech-to-text, mended, joined. Its head says how |
+| scripts/make_talk.py, data/audio/talk-DATE.json | the recording: each story in its own words, length and tone, one voice (Kore). Read with the free key, heard back by open speech-to-text (a verse by a second listener that can follow Sanskrit), mended, joined. Its head says how |
 | scripts/make_briefing.py, data/audio/paid.json, recorded.json, KEYS.md | may a day be recorded; the list of what the paid key was asked for; which key read each morning; the paid key's use, month by month |
 | scripts/together.py | the day waits for its recording, 20 minutes at most, and both go live together |
 | scripts/test_order.mjs | the order real readers get: nothing funny after a sad story |
