@@ -34508,5 +34508,411 @@
 "chunk": "104-r1-calm",
 "fail": []
 }
+},
+"c2-0514": {
+"c2-0514.1": {
+"heard": "There is nowhere to go in this rain.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.57,
+"speech_sec": 2.46,
+"wpm": 195,
+"wpm_no_pauses": 195,
+"pauses": [],
+"pitch": 179,
+"peak_db": -3.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "105-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"c2-0515": {
+"c2-0515.1": {
+"heard": "How nice.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.51,
+"speech_sec": 3.3,
+"wpm": 36,
+"wpm_no_pauses": 36,
+"pauses": [],
+"pitch": 196,
+"peak_db": -9.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "105-r1-calm",
+"fail": []
+}
+},
+"c2-0516": {
+"c2-0516.1": {
+"heard": "The lamp goes out by itself.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.9,
+"speech_sec": 2.46,
+"wpm": 146,
+"wpm_no_pauses": 146,
+"pauses": [],
+"pitch": 183,
+"peak_db": -6.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "105-r1-calm",
+"fail": []
+}
+},
+"c2-0517": {
+"c2-0517.1": {
+"heard": "You let it.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.42,
+"speech_sec": 2.24,
+"wpm": 80,
+"wpm_no_pauses": 96,
+"pauses": [
+0.36
+],
+"pitch": 195,
+"peak_db": -10.100000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "105-r1-calm",
+"fail": []
+}
+},
+"c2-0518": {
+"c2-0518.1": {
+"heard": "Your breath and the rain,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.56,
+"speech_sec": 3.3,
+"wpm": 91,
+"wpm_no_pauses": 91,
+"pauses": [],
+"pitch": 180,
+"peak_db": -6.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "105-r1-calm",
+"fail": []
+}
+},
+"c2-0519": {
+"c2-0519.1": {
+"heard": "the same slow pace.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.26,
+"speech_sec": 2.0,
+"wpm": 120,
+"wpm_no_pauses": 120,
+"pauses": [],
+"pitch": 169,
+"peak_db": -7.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "105-r1-calm",
+"fail": []
+}
+},
+"c2-0520": {
+"c2-0520.1": {
+"heard": "It will rain all night",
+"match": 1.0,
+"misses": 0,
+"sec": 3.62,
+"speech_sec": 3.5,
+"wpm": 86,
+"wpm_no_pauses": 86,
+"pauses": [],
+"pitch": 190,
+"peak_db": -8.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "105-r1-calm",
+"fail": []
+}
+},
+"c2-0521": {
+"c2-0521.1": {
+"heard": "and you will sleep all through it.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.17,
+"speech_sec": 3.72,
+"wpm": 113,
+"wpm_no_pauses": 178,
+"pauses": [
+0.36,
+0.38,
+0.62
+],
+"pitch": 163,
+"peak_db": -2.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "105-r1-calm",
+"fail": []
+}
+},
+"c2-0522": {
+"c2-0522.1": {
+"heard": "You're on a night train,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.95,
+"speech_sec": 1.7,
+"wpm": 212,
+"wpm_no_pauses": 273,
+"pauses": [
+0.38
+],
+"pitch": 215,
+"peak_db": -9.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "105-r1-calm",
+"fail": []
+}
+},
+"c2-0523": {
+"c2-0523.1": {
+"heard": "the lower berth.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.57,
+"speech_sec": 1.44,
+"wpm": 125,
+"wpm_no_pauses": 125,
+"pauses": [],
+"pitch": 168,
+"peak_db": -10.399999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "105-r1-calm",
+"fail": []
+}
+},
+"c2-0524": {
+"c2-0524.1": {
+"heard": "The sheets are clean and your bag is safe under the seat.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.86,
+"speech_sec": 4.46,
+"wpm": 161,
+"wpm_no_pauses": 179,
+"pauses": [
+0.44
+],
+"pitch": 169,
+"peak_db": -1.7000000476837158,
+"clicks": 0,
+"cut_off": false,
+"chunk": "105-r1-calm",
+"fail": []
+}
+},
+"c2-0525": {
+"c2-0525.1": {
+"heard": "Nobody needs you until morning.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.02,
+"speech_sec": 2.9,
+"wpm": 103,
+"wpm_no_pauses": 103,
+"pauses": [],
+"pitch": 167,
+"peak_db": -8.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "105-r1-calm",
+"fail": []
+}
+},
+"c2-0526": {
+"c2-0526.1": {
+"heard": "Feel the carriage rock you,",
+"match": 1.0,
+"misses": 0,
+"sec": 4.02,
+"speech_sec": 3.86,
+"wpm": 78,
+"wpm_no_pauses": 115,
+"pauses": [
+0.34,
+0.3,
+0.6
+],
+"pitch": 181,
+"peak_db": -10.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "105-r1-calm",
+"fail": []
+}
+},
+"c2-0527": {
+"c2-0527.1": {
+"heard": "side to side.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.82,
+"speech_sec": 3.08,
+"wpm": 58,
+"wpm_no_pauses": 111,
+"pauses": [
+0.34,
+1.12
+],
+"pitch": 164,
+"peak_db": -1.600000023841858,
+"clicks": 0,
+"cut_off": false,
+"chunk": "105-r1-calm",
+"fail": []
+}
+},
+"c2-0528": {
+"c2-0528.1": {
+"heard": "Outside, dark fields.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.38,
+"speech_sec": 2.48,
+"wpm": 73,
+"wpm_no_pauses": 92,
+"pauses": [
+0.52
+],
+"pitch": 178,
+"peak_db": -1.7999999523162842,
+"clicks": 0,
+"cut_off": false,
+"chunk": "105-r1-calm",
+"fail": []
+}
+},
+"c2-0529": {
+"c2-0529.1": {
+"heard": "One lamp in one window and it's gone.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.48,
+"speech_sec": 3.56,
+"wpm": 152,
+"wpm_no_pauses": 178,
+"pauses": [
+0.52
+],
+"pitch": 183,
+"peak_db": -4.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "105-r1-calm",
+"fail": []
+}
+},
+"c2-0530": {
+"c2-0530.1": {
+"heard": "We slow down,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.54,
+"speech_sec": 1.84,
+"wpm": 98,
+"wpm_no_pauses": 150,
+"pauses": [
+0.64
+],
+"pitch": 175,
+"peak_db": -2.5999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "105-r1-calm",
+"fail": []
+}
+},
+"c2-0531": {
+"c2-0531.1": {
+"heard": "a small station,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.95,
+"speech_sec": 1.24,
+"wpm": 145,
+"wpm_no_pauses": 145,
+"pauses": [],
+"pitch": 191,
+"peak_db": -2.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "105-r1-calm",
+"fail": []
+}
+},
+"c2-0532": {
+"c2-0532.1": {
+"heard": "a clock,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.82,
+"speech_sec": 0.6,
+"wpm": 200,
+"wpm_no_pauses": 200,
+"pauses": [],
+"pitch": 207,
+"peak_db": -4.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "105-r1-calm",
+"fail": []
+}
+},
+"c2-0533": {
+"c2-0533.1": {
+"heard": "a sleeping dog.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.72,
+"speech_sec": 1.12,
+"wpm": 161,
+"wpm_no_pauses": 161,
+"pauses": [],
+"pitch": 183,
+"peak_db": -3.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "105-r1-calm",
+"fail": []
+}
+},
+"c2-0535": {
+"c2-0535.1": {
+"heard": "And we move again, softly.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.9,
+"speech_sec": 3.36,
+"wpm": 89,
+"wpm_no_pauses": 129,
+"pauses": [
+0.38,
+0.66
+],
+"pitch": 196,
+"peak_db": -9.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "105-r1-calm",
+"fail": []
+}
 }
 }
