@@ -35800,5 +35800,283 @@
 "chunk": "107-r1-calm",
 "fail": []
 }
+},
+"c2-0616": {
+"c2-0616.1": {
+"heard": "warm again, right to your fingertips.",
+"match": 0.923,
+"misses": 1,
+"sec": 5.28,
+"speech_sec": 5.04,
+"wpm": 83,
+"wpm_no_pauses": 89,
+"pauses": [
+0.34
+],
+"pitch": 200,
+"peak_db": -3.299999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "108-r1-calm",
+"fail": []
+}
+},
+"c2-0618": {
+"c2-0618.1": {
+"heard": "If you lose count, simply begin again.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.84,
+"speech_sec": 4.68,
+"wpm": 90,
+"wpm_no_pauses": 90,
+"pauses": [],
+"pitch": 224,
+"peak_db": -4.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "108-r1-calm",
+"fail": []
+}
+},
+"c2-0619": {
+"c2-0619.1": {
+"heard": "Now, pictures.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.63,
+"speech_sec": 3.38,
+"wpm": 36,
+"wpm_no_pauses": 40,
+"pauses": [
+0.4
+],
+"pitch": 207,
+"peak_db": -4.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "108-r1-calm",
+"fail": []
+}
+},
+"c2-0620": {
+"c2-0620.1": {
+"heard": "Let each one come and go.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.64,
+"speech_sec": 3.5,
+"wpm": 103,
+"wpm_no_pauses": 116,
+"pauses": [
+0.4
+],
+"pitch": 197,
+"peak_db": -7.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "108-r1-calm",
+"fail": []
+}
+},
+"c2-0621": {
+"c2-0621.1": {
+"heard": "A calm lake at dawn.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.8,
+"speech_sec": 3.46,
+"wpm": 87,
+"wpm_no_pauses": 87,
+"pauses": [],
+"pitch": 191,
+"peak_db": -5.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "108-r1-calm",
+"fail": []
+}
+},
+"c2-0622": {
+"c2-0622.1": {
+"heard": "A temple bell.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.6,
+"speech_sec": 2.58,
+"wpm": 70,
+"wpm_no_pauses": 70,
+"pauses": [],
+"pitch": 200,
+"peak_db": -9.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "108-r1-calm",
+"fail": []
+}
+},
+"c2-0623": {
+"c2-0623.1": {
+"heard": "A mango tree in the rain.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.76,
+"speech_sec": 3.24,
+"wpm": 111,
+"wpm_no_pauses": 111,
+"pauses": [],
+"pitch": 195,
+"peak_db": -8.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "108-r1-calm",
+"fail": []
+}
+},
+"c2-0624": {
+"c2-0624.1": {
+"heard": "An empty beach.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.0,
+"speech_sec": 3.82,
+"wpm": 47,
+"wpm_no_pauses": 47,
+"pauses": [],
+"pitch": 211,
+"peak_db": -11.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "108-r1-calm",
+"fail": []
+}
+},
+"c2-0625": {
+"c2-0625.1": {
+"heard": "Footprints filling with water.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.79,
+"speech_sec": 3.64,
+"wpm": 66,
+"wpm_no_pauses": 66,
+"pauses": [],
+"pitch": 203,
+"peak_db": -9.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "108-r1-calm",
+"fail": []
+}
+},
+"c2-0626": {
+"c2-0626.1": {
+"heard": "A small lamp in a dark window.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.72,
+"speech_sec": 4.62,
+"wpm": 91,
+"wpm_no_pauses": 91,
+"pauses": [],
+"pitch": 190,
+"peak_db": -7.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "108-r1-calm",
+"fail": []
+}
+},
+"c2-0627": {
+"c2-0627.1": {
+"heard": "The night sky with no end to it.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.48,
+"speech_sec": 4.32,
+"wpm": 111,
+"wpm_no_pauses": 111,
+"pauses": [],
+"pitch": 194,
+"peak_db": -10.899999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "108-r1-calm",
+"fail": []
+}
+},
+"c2-0628": {
+"c2-0628.1": {
+"heard": "Your wish, once more,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.5,
+"speech_sec": 2.36,
+"wpm": 102,
+"wpm_no_pauses": 102,
+"pauses": [],
+"pitch": 220,
+"peak_db": -10.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "108-r1-calm",
+"fail": []
+}
+},
+"c2-0629": {
+"c2-0629.1": {
+"heard": "three times.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.09,
+"speech_sec": 3.08,
+"wpm": 39,
+"wpm_no_pauses": 39,
+"pauses": [],
+"pitch": 244,
+"peak_db": -14.100000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "108-r1-calm",
+"fail": []
+}
+},
+"c2-0630": {
+"c2-0630.1": {
+"heard": "You can let me go now.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.2,
+"speech_sec": 1.84,
+"wpm": 196,
+"wpm_no_pauses": 250,
+"pauses": [
+0.4
+],
+"pitch": 203,
+"peak_db": -8.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "108-r1-calm",
+"fail": []
+}
+},
+"c2-0631": {
+"c2-0631.1": {
+"heard": "There's nothing left to follow.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.0,
+"speech_sec": 2.94,
+"wpm": 122,
+"wpm_no_pauses": 122,
+"pauses": [],
+"pitch": 209,
+"peak_db": -13.899999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "108-r1-calm",
+"fail": []
+}
 }
 }
