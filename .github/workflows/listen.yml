@@ -24,9 +24,10 @@ jobs:
             export SUTRAS_RAW=/tmp/raw-$D; mkdir -p $SUTRAS_RAW
             id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=raw-$D&per_page=20" --jq '[.artifacts[]|select(.expired|not)]|sort_by(.created_at)|last|.id')
             gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > /tmp/a.zip && unzip -qo /tmp/a.zip -d $SUTRAS_RAW
+            [ $D = 2026-12-26 ] && { git fetch -q --depth=60 origin $GITHUB_REF_NAME; git show 3357fc7d:data/audio/talk-$D.json > data/audio/talk-$D.json; }
             python3 scripts/make_talk.py $D --letters
-            mkdir -p talk/raw/$D; cp $SUTRAS_RAW/reading-*.json $SUTRAS_RAW/heard-letters-*.json talk/raw/$D/
+            mkdir -p talk/raw/$D; cp $SUTRAS_RAW/reading-*.json $SUTRAS_RAW/heard-letters-*.json talk/raw/$D/ || true
             for f in $SUTRAS_RAW/raw-*.flac; do [ -f "talk/raw/$D/$(basename $f .flac).mp3" ] || ffmpeg -v error -y -i $f -b:a 48k talk/raw/$D/$(basename $f .flac).mp3; done
           done
           git config user.name daily-reels-bot; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add talk/raw && git commit -qm "Readings to better the check with [part: none]" && git pull -q --rebase origin $GITHUB_REF_NAME && git push -q origin HEAD:$GITHUB_REF_NAME
+          git checkout -q -- data; git add talk/raw && git commit -qm "Readings to better the check with [part: none]" && git pull -q --rebase origin $GITHUB_REF_NAME && git push -q origin HEAD:$GITHUB_REF_NAME

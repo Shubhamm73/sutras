@@ -38,3 +38,4 @@ else:
                 ids = torch.argmax(m(**x).logits, -1)[0]
             print(f'mms {lang} | {n} | {P.decode(ids)}', flush=True)
 # Sun Dec 27 03:47:55 UTC 2026
+# Sun Dec 27 03:53:03 UTC 2026

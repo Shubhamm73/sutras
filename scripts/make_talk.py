@@ -316,17 +316,26 @@ def letters(ds):
     """the readings that hold a Sanskrit verse, sound by sound: heard-letters-NAME.json, words like those of hear(). The other listener writes
     nothing at all where a verse is recited, or something else"""
     import numpy as np
-    with_verse = {u['id'] for u in units(talk(ds)) if u['verse']}
-    todo = [r for r in kept().values() if any(i in with_verse for _, i in r['has']) and not os.path.exists(os.path.join(RAW, f'heard-letters-{r["name"]}.json'))]
+    U = {u['id']: u for u in units(talk(ds))}
+    todo = [r for r in kept().values() if any((U.get(i) or {}).get('verse') for _, i in r['has']) and not os.path.exists(os.path.join(RAW, f'heard-letters-{r["name"]}.json'))]
     if not todo:
         return 0
     import torch
     from transformers import AutoProcessor, Wav2Vec2ForCTC
-    P, m = AutoProcessor.from_pretrained(LETTERS, target_lang='hin'), Wav2Vec2ForCTC.from_pretrained(LETTERS, target_lang='hin', ignore_mismatched_sizes=True)
+    P, m = AutoProcessor.from_pretrained(LETTERS), Wav2Vec2ForCTC.from_pretrained(LETTERS)
+    P.tokenizer.set_target_lang('hin')
+    m.load_adapter('hin')
     for r in todo:
         t0, f = time.time(), os.path.join(RAW, f'raw-{r["name"]}.flac')
         lo, out = np.frombuffer(unflac(f, 16000), '<i2').astype('float32') / 32768, []
+        us, at, near = [U[i] for _, i in r['has'] if i in U], 0, []   # about where the verse is: a minute either side is enough, and quick
+        for u in us:
+            if u['verse']:
+                near.append((at / sec(us) * len(lo) / 16000 - 50, (at + 25) / sec(us) * len(lo) / 16000 + 50))
+            at += sec([u])
         for a, z in pieces(unflac(f)):
+            if not any(a < q and z > p for p, q in near):
+                continue
             x = P(lo[int(a * 16000):int(z * 16000)], sampling_rate=16000, return_tensors='pt')
             with torch.no_grad():
                 ids = torch.argmax(m(**x).logits, -1)[0]
@@ -335,6 +344,28 @@ def letters(ds):
             json.dump(out, g, ensure_ascii=False)
         print(f'{r["name"]}: {len(out)} words written down sound by sound in {time.time() - t0:.0f} s', flush=True)
     return 0
+
+
+def verses(U, W, L):
+    """W with the words around every Sanskrit verse taken from L (letters()), four words of the stories on either side with it. On 27 December 2026 the
+    first listener wrote nothing for the verse, so its story was thought to begin one pause early, and the end of the story before was heard twice"""
+    for u in reversed(range(len(U))):
+        v = U[u]['verse'] - 1
+        if v < 0:
+            continue
+        a, ia, b, ib, ops = match(U, W)
+        here = [x for x, (y, q, _) in enumerate(ia) if (y, q) == (u, v)]
+        if not here:
+            continue
+        sure = [(i + x, ib[c + x]) for k, i, j, c, d in ops if k == 'equal' and j - i >= 3 for x in range(j - i)]
+        p, n = max((w for x, w in sure if x < here[0]), default=-1), min((w for x, w in sure if x > here[-1]), default=len(W))
+        p, n = max(-1, p - 4), min(len(W), n + 4)
+        t0, t1 = W[p][1] if p >= 0 else 0, W[n][0] if n < len(W) else 1e9
+        new = [w for w in L if t0 < (w[0] + w[1]) / 2 < t1]
+        if new and p < n:
+            print(f'  the verse, sound by sound, {new[0][0]:.0f} to {new[-1][1]:.0f} s: “{" ".join(w[2] for w in new)[:300]}”', flush=True)
+            W = W[:p + 1] + new + W[n:]
+    return W
 
 
 def again(ds, r, W, listen, end):
