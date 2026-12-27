@@ -27251,5 +27251,357 @@
 "chunk": "087-r1-calm",
 "fail": []
 }
+},
+"c2-0114": {
+"c2-0114.1": {
+"heard": "You've already done it once.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.52,
+"speech_sec": 1.8,
+"wpm": 200,
+"wpm_no_pauses": 200,
+"pauses": [],
+"pitch": 191,
+"peak_db": -5.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "088-r1-calm",
+"fail": []
+}
+},
+"c2-0115": {
+"c2-0115.1": {
+"heard": "This one is with your eyes open.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.41,
+"speech_sec": 2.6,
+"wpm": 162,
+"wpm_no_pauses": 162,
+"pauses": [],
+"pitch": 197,
+"peak_db": -4.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "088-r1-calm",
+"fail": []
+}
+},
+"c2-0116": {
+"c2-0116.1": {
+"heard": "Rest the phone at arm's length, a little below your eyes.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.91,
+"speech_sec": 6.6,
+"wpm": 100,
+"wpm_no_pauses": 107,
+"pauses": [
+0.46
+],
+"pitch": 171,
+"peak_db": -2.9000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "088-r1-calm",
+"fail": []
+}
+},
+"c2-0117": {
+"c2-0117.1": {
+"heard": "Let your eyes rest on the tip of the flame,",
+"match": 1.0,
+"misses": 0,
+"sec": 5.99,
+"speech_sec": 5.82,
+"wpm": 103,
+"wpm_no_pauses": 103,
+"pauses": [],
+"pitch": 166,
+"peak_db": -7.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "088-r1-calm",
+"fail": []
+}
+},
+"c2-0118": {
+"c2-0118.1": {
+"heard": "softly.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.02,
+"speech_sec": 0.8,
+"wpm": 75,
+"wpm_no_pauses": 75,
+"pauses": [],
+"pitch": 381,
+"peak_db": -2.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "088-r1-calm",
+"fail": []
+}
+},
+"c2-0119": {
+"c2-0119.1": {
+"heard": "Blink whenever you want to.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.72,
+"speech_sec": 4.56,
+"wpm": 66,
+"wpm_no_pauses": 66,
+"pauses": [],
+"pitch": 184,
+"peak_db": -8.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "088-r1-calm",
+"fail": []
+}
+},
+"c2-0120": {
+"c2-0120.1": {
+"heard": "Let the edges of the room fade.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.23,
+"speech_sec": 3.1,
+"wpm": 135,
+"wpm_no_pauses": 135,
+"pauses": [],
+"pitch": 168,
+"peak_db": -6.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "088-r1-calm",
+"fail": []
+}
+},
+"c2-0121": {
+"c2-0121.1": {
+"heard": "If a thought pulls you away, come back to the flame.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.33,
+"speech_sec": 4.36,
+"wpm": 151,
+"wpm_no_pauses": 168,
+"pauses": [
+0.44
+],
+"pitch": 189,
+"peak_db": -6.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "088-r1-calm",
+"fail": []
+}
+},
+"c2-0122": {
+"c2-0122.1": {
+"heard": "That's all.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.83,
+"speech_sec": 1.7,
+"wpm": 106,
+"wpm_no_pauses": 106,
+"pauses": [],
+"pitch": 178,
+"peak_db": -11.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "088-r1-calm",
+"fail": []
+}
+},
+"c2-0123": {
+"c2-0123.1": {
+"heard": "One point of light,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.25,
+"speech_sec": 2.16,
+"wpm": 111,
+"wpm_no_pauses": 111,
+"pauses": [],
+"pitch": 190,
+"peak_db": -10.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "088-r1-calm",
+"fail": []
+}
+},
+"c2-0124": {
+"c2-0124.1": {
+"heard": "one breath.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.59,
+"speech_sec": 1.5,
+"wpm": 80,
+"wpm_no_pauses": 80,
+"pauses": [],
+"pitch": 170,
+"peak_db": -10.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "088-r1-calm",
+"fail": []
+}
+},
+"c2-0125": {
+"c2-0125.1": {
+"heard": "Now let your eyes close.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.45,
+"speech_sec": 4.2,
+"wpm": 71,
+"wpm_no_pauses": 71,
+"pauses": [],
+"pitch": 218,
+"peak_db": -8.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "088-r1-calm",
+"fail": []
+}
+},
+"c2-0126": {
+"c2-0126.1": {
+"heard": "The flame may still be there behind them.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.33,
+"speech_sec": 5.0,
+"wpm": 96,
+"wpm_no_pauses": 96,
+"pauses": [],
+"pitch": 203,
+"peak_db": -7.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "088-r1-calm",
+"fail": []
+}
+},
+"c2-0127": {
+"c2-0127.1": {
+"heard": "Watch that light.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.82,
+"speech_sec": 2.74,
+"wpm": 66,
+"wpm_no_pauses": 66,
+"pauses": [],
+"pitch": 159,
+"peak_db": -11.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "088-r1-calm",
+"fail": []
+}
+},
+"c2-0128": {
+"c2-0128.1": {
+"heard": "There's no need to hold it.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.25,
+"speech_sec": 3.12,
+"wpm": 135,
+"wpm_no_pauses": 135,
+"pauses": [],
+"pitch": 207,
+"peak_db": -10.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "088-r1-calm",
+"fail": []
+}
+},
+"c2-0129": {
+"c2-0129.1": {
+"heard": "Let it drift and fade,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.13,
+"speech_sec": 2.9,
+"wpm": 103,
+"wpm_no_pauses": 126,
+"pauses": [
+0.52
+],
+"pitch": 191,
+"peak_db": -5.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "088-r1-calm",
+"fail": []
+}
+},
+"c2-0130": {
+"c2-0130.1": {
+"heard": "and open them again,",
+"match": 1.0,
+"misses": 0,
+"sec": 4.35,
+"speech_sec": 4.26,
+"wpm": 56,
+"wpm_no_pauses": 56,
+"pauses": [],
+"pitch": 209,
+"peak_db": -8.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "088-r1-calm",
+"fail": []
+}
+},
+"c2-0131": {
+"c2-0131.1": {
+"heard": "back to the tip of the flame.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.76,
+"speech_sec": 1.88,
+"wpm": 223,
+"wpm_no_pauses": 223,
+"pauses": [],
+"pitch": 209,
+"peak_db": -8.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "088-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"c2-0132": {
+"c2-0132.1": {
+"heard": "Look as if you had never seen fire before.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.05,
+"speech_sec": 2.9,
+"wpm": 186,
+"wpm_no_pauses": 186,
+"pauses": [],
+"pitch": 194,
+"peak_db": -9.399999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "088-r1-calm",
+"fail": [
+"pace"
+]
+}
 }
 }
