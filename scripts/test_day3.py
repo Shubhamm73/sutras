@@ -411,6 +411,34 @@ with contextlib.redirect_stdout(io.StringIO()):
     I.keep_recording(one, ds); a = len(json.load(open(f'{M.OUT}/brief-{ds}.json'))['parts'])
     I.keep_recording(face, ds); b = [p.get('to') for p in json.load(open(f'{M.OUT}/brief-{ds}.json'))['parts']]
 ok(a == len(pick) + 1 and len(b) == a - 1 and pick[1]['key'] not in b, 'a told recording loses a story whose post stands, or keeps one whose post changed')
+# 9c2. the verse of 27 December 2026: its story began with the last words of the story before, because the listener wrote nothing for the Sanskrit
+fx = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fixtures', 'verse-2026-12-27.json')))
+real_pauses, can_, gita_ = M.pauses, 'can-opener-chisel-hammer', 'gita-2-14-titikshasva'
+def verse_day(letters=fx['letters'], put=(), at=0):
+    """the reading as it was, with `put` said at second `at`, each word .36 seconds, a pause on either side"""
+    d = .36 * len(put) + .7 if put else 0
+    late = lambda X: [[x[0] + d * (x[0] >= at), x[1] + d * (x[0] >= at), *x[2:]] for x in X]
+    said_ = [[at + .35 + .36 * k, at + .68 + .36 * k, w] for k, w in enumerate(put)]
+    P = [p for p in fx['pauses'] if not (put and p[0] < at < p[1])] + [[p[0], at + .35] for p in fx['pauses'] if put and p[0] < at < p[1]] + [[at + d - .35, p[1] + d] for p in fx['pauses'] if put and p[0] < at < p[1]]
+    P = sorted([p[0] + d * (put != () and p[0] >= at and p[0] < 1e8 and [p[0], p[1]] in fx['pauses']), p[1] + d * (put != () and p[0] >= at and [p[0], p[1]] in fx['pauses'])] for p in P)
+    M.pauses = lambda *a: ([tuple(p) for p in P], fx['first'], fx['last'] + d)
+    with contextlib.redirect_stdout(io.StringIO()):
+        W = late(fx['words'])
+        W = T.verses(fx['units'], W, sorted(late(letters) + said_)) if letters else W
+        J = T.judge(b'', fx['units'], W)
+    return J[can_], J[gita_], d
+c_, g_, _ = verse_day(); ok(abs(g_['a'] - 64.92) < .06 and abs(c_['z'] - 64.08) < .06 and not g_['cut'] and not g_['why'], f'the verse of 27 December begins at {g_.get("a")}, cut {g_["cut"]} {g_["why"]}')
+c_, g_, _ = verse_day(letters=[]); ok(abs(g_['a'] - 64.92) < .06 and not g_['cut'], f'without the second listener it begins at {g_.get("a")}')
+for put in (['और', 'वह', 'खाने', 'लायक', 'था'], ['A', 'Sanskrit', 'scholar', 'reciting', 'a', 'verse'], ['अब', 'एक', 'श्लोक', 'सुनिए']):
+    for at, where in ((64.5, 'before'), (69.27, 'inside'), (81.96, 'after')):
+        c_, g_, d_ = verse_day(put=put, at=at)
+        ok((g_['a'] > at + d_ - .4 if where == 'before' else any(p < at + .36 and r > at + d_ - .36 and r - p < d_ + 1.2 for p, r in g_['cut'])), f'“{" ".join(put)}” {where} the verse stays: {g_.get("a")}, {g_["cut"]}')
+for lo_, hi_ in ((64.9, 69), (69.5, 72), (73.9, 77), (78.4, 82)):   # a line of the verse badly spelt, or not written down, is still the verse
+    bad_ = [[a, b, 'गबगम' if lo_ < (a + b) / 2 < hi_ else w] for a, b, w in fx['letters']]
+    for L_ in (bad_, [w for w in fx['letters'] if not lo_ < (w[0] + w[1]) / 2 < hi_]):
+        c_, g_, _ = verse_day(letters=L_); ok(not g_['cut'] and abs(g_['a'] - 64.92) < .06, f'a line of the verse is cut: {g_["cut"]}, begins {g_.get("a")}')
+M.pauses = real_pauses
+print('the verse: what was added goes, a verse badly heard stays whole')
 # 9d. eight machines hear a share each, and together they heard what one would have
 import types
 real_p, real_u, real_a, T.pieces, T.unflac, T.again = T.pieces, T.unflac, T.again, lambda pcm: [(i, i + 1) for i in range(23)], lambda f, sr=24000: b'\0\0' * sr * 24, lambda ds, r, W, listen, end: W
