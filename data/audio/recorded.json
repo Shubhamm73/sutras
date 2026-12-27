@@ -9,5 +9,18 @@
   "minutes": 24.7,
   "left_out": {},
   "at": "2026-12-26T14:58:00+05:30"
+ },
+ "2026-12-27": {
+  "key": "free",
+  "stories": {
+   "free": 22,
+   "paid": 0
+  },
+  "rupees_at_most": 0,
+  "minutes": 20.3,
+  "heard": 0.878,
+  "cut_out": {},
+  "left_out": {},
+  "at": "2026-12-27T06:22:50+05:30"
  }
 }
