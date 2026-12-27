@@ -212,7 +212,7 @@ jobs:
     needs: read
     if: needs.read.outputs.hear == 'yes'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 9        # the slowest took 5; one that hangs (27 December, 7 minutes over an install) must not hold the day
     continue-on-error: true   # a machine that fails costs nothing: its share is heard in the next job
     strategy:
       fail-fast: false
@@ -232,6 +232,7 @@ jobs:
           path: ~/.cache/huggingface
           key: listener-large-v3-turbo-1
       - name: The listener and the decoder
+        timeout-minutes: 3
         run: |
           ( command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; } ) &
           python3 -m pip install -q --break-system-packages "faster-whisper>=1.1,<2" numpy
@@ -254,7 +255,7 @@ jobs:
     needs: read
     if: needs.read.outputs.hear == 'yes'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 9
     continue-on-error: true   # without it a verse is judged by the first listener and its pauses
     steps:
       - uses: actions/checkout@v4
@@ -269,6 +270,7 @@ jobs:
           path: ~/.cache/huggingface
           key: letters-mms-1
       - name: The listener that can follow Sanskrit, and the decoder
+        timeout-minutes: 4
         run: |
           ( command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; } ) &
           python3 -m pip install -q --break-system-packages torch --index-url https://download.pytorch.org/whl/cpu
