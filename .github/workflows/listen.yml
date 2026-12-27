@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 40
     strategy:
       fail-fast: false
-      matrix: {who: [large-v3-turbo, large-v3, mms]}
+      matrix: {who: [mms]}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4

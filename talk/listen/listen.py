@@ -30,7 +30,7 @@ else:
     from transformers import Wav2Vec2ForCTC, AutoProcessor
     M = 'facebook/mms-1b-all'
     P = AutoProcessor.from_pretrained(M); m = Wav2Vec2ForCTC.from_pretrained(M)
-    for lang in ('hin', 'san', 'eng'):
+    for lang in ('hin', 'mar'):
         P.tokenizer.set_target_lang(lang); m.load_adapter(lang)
         for n, f, a, z in clips:
             x = P(load(f, a, z), sampling_rate=16000, return_tensors='pt')
