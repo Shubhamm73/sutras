@@ -12,3 +12,4 @@ for l in open('talk/listen/spots.csv'):
         r=urllib.request.Request(f,headers={'User-Agent':'Mozilla/5.0'});open('/tmp/live.mp3','wb').write(urllib.request.urlopen(r).read());n='/tmp/live.mp3'
     else: n=f
     print(f,a,d,'|',say(n,float(a),float(d)),flush=True)
+r=urllib.request.Request('https://sutras.singh-shubhamm73.workers.dev/data/audio/brief-2026-12-27.json',headers={'User-Agent':'Mozilla/5.0'});j=json.loads(urllib.request.urlopen(r).read());import os;print(j['dur'],j['size'],os.path.getsize('/tmp/live.mp3'),j['parts'][4])
