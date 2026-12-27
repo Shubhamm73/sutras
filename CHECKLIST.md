@@ -4,6 +4,12 @@
 "Always make sure polished, refined, and smooth like butter experience across all app is a must have and non-negotiable."
 Nothing goes live that misses this: every tap, swipe, screen and transition, including older parts that a change touches, is checked on screen at phone, tablet landscape and laptop sizes and timed for smoothness (scripts/feel_check.mjs and scripts/scroll_perf.mjs) before it is pushed.
 
+## 26 Dec 2026: the Android app 1.1 (his word: "I build all ten as 1.1, Listen button included, and ask before publishing")
+- [x] Built and tried on Android 14 and 15, from the live 1.0: the woven update screen; later updates without Android's question; the day brought before he wakes; two widgets; sent links open in the app; notifications with the picture and Keep or Listen; the earphones' button goes on after the app was closed or the phone restarted; Back follows the finger; finer touches; Listen, Your book and Explore on the icon. docs/ANDROID.md.
+- [x] Seen on the way: a sideways swipe across a story didn't close it in Chrome and on Android, in the browser too. The scroller inside a layer took the swipe for itself. It closes now.
+- [x] Also found: on Android 15 the earphones' button after a restart stayed silent. It plays now.
+- [ ] On his S23: the update itself, the widgets, a notification's button, and the earphones.
+
 ## 26 Dec 2026: the spoken briefing becomes a wise friend (his asks, 12:24 to 3:45 PM IST), rules 4.0
 "It should feel like a friend talking to you, but a very wise and knowledgeable friend." "Dynamically allocated time for each post based on their topic, their intensity."
 - [x] 26 December told again in the new way on his free key. He heard it at 3:45 PM: "Everything looks fine."
@@ -15,6 +21,15 @@ Nothing goes live that misses this: every tap, swipe, screen and transition, inc
 - [x] "All the things should go live together. It should not hold for too much longer": the day waits for its recording, 20 minutes at most. The readings side by side and twelve listeners make the recording in about half the time.
 - [x] The Durant post of 25 December: LeBron was rested that night.
 - [ ] His ear: the shloka of the first morning made this way.
+
+## 27 Dec 2026: the first Sunday of the new app (his ask, 7:12 and 7:20 AM IST: "I didn't see the first light animation", "make sure this should never happen again")
+- [x] The first light never came on a Sunday: Sunday's page has its own way of being drawn, and it didn't start it. It does now. A look just after midnight no longer uses up the morning's light, and a copy of the day that comes late no longer cuts it off.
+- [x] Listen said "There's no recording" on a Sunday, in the browser and in the Android app: it looked for the day's posts on Sunday's page. Now the day's own posts come up, and the page follows the voice.
+- [x] The finished edition of 27 December stayed off the site: the last check before the deploy measured Sunday's page as if it were a weekday's. The morning's look at the thread had seen Sunday's page instead of the new posts, too (?all).
+- [x] Never again, 1: the app check has a part `kinds`. It opens every kind of page a day can have, with the clock set to it, on every app change. It fails the version before in eleven places.
+- [x] Never again, 2: a slip in a check, or in the app, can't keep a finished day off the site (scripts/last_look.py). Rehearsed with that morning's wrong check, with a broken new app and with broken posts: the first two days go live, the third doesn't.
+- [x] Seen on the way: a long Sanskrit word stood out of the page on a tablet with the largest text.
+- [ ] On his S23, tablet and MacBook.
 
 ## 26 Dec 2026: the thread off its picture (his ask, 3:45 PM IST, with a screenshot: "make sure this should never happen again")
 - [x] He saw it only while the briefing moved the page. The briefing rested on a post with its picture already up to a quarter open: the thing had moved, the outline round it had not, and the thread's start was already pulled away. So it was on 16 of that day's 20 posts on a phone. By hand the same moment was over in a blink.

@@ -309,6 +309,34 @@ def hear(ds, ear=None, share=None):
     return 0
 
 
+LETTERS = 'facebook/mms-1b-all'   # an open listener that writes sounds down as they are, not the words it expects: it can follow Sanskrit
+
+
+def letters(ds):
+    """the readings that hold a Sanskrit verse, sound by sound: heard-letters-NAME.json, words like those of hear(). The other listener writes
+    nothing at all where a verse is recited, or something else"""
+    import numpy as np
+    with_verse = {u['id'] for u in units(talk(ds)) if u['verse']}
+    todo = [r for r in kept().values() if any(i in with_verse for _, i in r['has']) and not os.path.exists(os.path.join(RAW, f'heard-letters-{r["name"]}.json'))]
+    if not todo:
+        return 0
+    import torch
+    from transformers import AutoProcessor, Wav2Vec2ForCTC
+    P, m = AutoProcessor.from_pretrained(LETTERS, target_lang='hin'), Wav2Vec2ForCTC.from_pretrained(LETTERS, target_lang='hin', ignore_mismatched_sizes=True)
+    for r in todo:
+        t0, f = time.time(), os.path.join(RAW, f'raw-{r["name"]}.flac')
+        lo, out = np.frombuffer(unflac(f, 16000), '<i2').astype('float32') / 32768, []
+        for a, z in pieces(unflac(f)):
+            x = P(lo[int(a * 16000):int(z * 16000)], sampling_rate=16000, return_tensors='pt')
+            with torch.no_grad():
+                ids = torch.argmax(m(**x).logits, -1)[0]
+            out += [[round(a + w['start_offset'] * .02, 2), round(a + w['end_offset'] * .02, 2), w['word']] for w in P.decode(ids, output_word_offsets=True).word_offsets]
+        with open(os.path.join(RAW, f'heard-letters-{r["name"]}.json'), 'w', encoding='utf-8') as g:
+            json.dump(out, g, ensure_ascii=False)
+        print(f'{r["name"]}: {len(out)} words written down sound by sound in {time.time() - t0:.0f} s', flush=True)
+    return 0
+
+
 def again(ds, r, W, listen, end):
     """a listener told to expect Hindi can pass over a few lines of English, or the other way round. Where a sentence seems to be missing, that
     place alone is heard once more, in the language it was written in, before anyone says the voice left it out"""
@@ -663,6 +691,8 @@ def main(argv):
         if n < ENOUGH:
             print(f'::error::Only {n} stories are read so far, too few for a briefing. What was read is kept with this run, and the next run of the day goes on from there.')
         return 0
+    if '--letters' in do:
+        return letters(ds)
     if '--hear' in do:
         k = (do[do.index('--share') + 1:] or [''])[0] if '--share' in do else ''
         return hear(ds, share=tuple(int(x) for x in k.split('/')) if k else None)

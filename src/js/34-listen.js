@@ -38,7 +38,7 @@ async function listen(){if(PL.on){toggle();return}
  /* the bell's own player is woken inside the same tap */
  if(!PL.c){PL.c=new Audio(CUEDIR+'bell.mp3');PL.c.preload='auto'}PL.c.muted=true;PL.c.onended=PL.c.onerror=null;{const q=PL.c.play();if(q)q.then(()=>{if(!PL.gap){PL.c.pause();PL.c.currentTime=0}}).catch(()=>{})}PL.d=d;PL.i=0;PL.seg=[];PL.open=-1;PL.wait=true;bar();navPaint();const pr=a.play();a.muted=true;if(pr)pr.catch(()=>{});
  const J=await briefOf(d);if(!PL.on)return;if(!J){stop();toast('There’s no recording for this one yet.');return}
- const S=segsOf(J);if(!S){stop();toast('There’s no recording for this one yet.');return}
+ dayUp();const S=segsOf(J);if(!S){stop();toast('There’s no recording for this one yet.');return}
  PL.seg=S;const base='data/audio/brief-'+d+'.mp3',url=base+(+J.size||+J.dur?'?v='+(+J.size||+J.dur):'');a.loop=false;a.src=url;{const q=a.play();if(q)q.catch(()=>{})}cuesOf().then(cuesReady).catch(()=>{});
  const go=()=>{a.muted=false;seg(0)};
  /* a server that can't serve parts of a file: take the whole recording first (it is kept for offline too) */

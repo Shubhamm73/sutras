@@ -2,7 +2,7 @@
 .layer{position:fixed;inset:0;z-index:10;background:var(--bg);will-change:transform;touch-action:pan-y}.layer.st0,.layer.older{z-index:30}.dim{position:fixed;inset:0;z-index:30;background:#000;opacity:0;pointer-events:none}
 /* a post opened from its own picture (32-story.js): Home stays under it until the words have changed */
 .layer.step,.step .stage{background:none}.bgk{position:absolute;inset:0;background:var(--bg)}
-.scr{position:absolute;inset:0;overflow-y:auto;overflow-x:clip;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:var(--sat) 0 calc(var(--nav) + 30px)}.scr>*{position:relative}
+.scr{position:absolute;inset:0;overflow-y:auto;overflow-x:clip;touch-action:pan-y;/* said again here: the layer's own word does not reach into a scroller, and the browser took the sideways swipe for itself */overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:var(--sat) 0 calc(var(--nav) + 30px)}.scr>*{position:relative}
 .bk{position:absolute;z-index:4;left:6px;top:calc(6px + var(--sat));width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--ink);background:color-mix(in srgb,var(--bg) 55%,transparent)}
 .story .stage{position:relative}.story .stage::after{display:none}.bk{transition:transform .24s var(--e),opacity .2s}.bk.off{opacity:0;transform:translate3d(0,-56px,0);pointer-events:none}.bk:active{transform:scale(.9)}.txt{padding:0 var(--side) 12svh;max-width:660px;margin:0 auto}.txt .top{padding:6px 0 0}.txt .turn{margin-top:16px}.txt .verse{margin-top:18px}
 .rom{margin-top:18px;color:var(--mut);font:italic 400 var(--t3)/1.6 var(--serif)}.en{margin-top:14px}.en span{color:var(--mut)}

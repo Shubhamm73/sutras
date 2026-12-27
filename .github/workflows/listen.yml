@@ -4,20 +4,29 @@ on:
     branches: ['claude/project-thread-9kchqk']
     paths: ['talk/listen/**']
 permissions:
-  contents: read
+  contents: write
+  actions: read
 jobs:
   listen:
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    strategy:
-      fail-fast: false
-      matrix: {who: [mms]}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SUTRAS_RAW: /tmp/raw
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with: {ref: main, path: main}
       - run: |
           ( command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; } ) &
-          if [ "${{ matrix.who }}" = mms ]; then python3 -m pip install -q --break-system-packages torch --index-url https://download.pytorch.org/whl/cpu; python3 -m pip install -q --break-system-packages "transformers<5" numpy; else python3 -m pip install -q --break-system-packages "faster-whisper>=1.1,<2" numpy; fi
+          python3 -m pip install -q --break-system-packages torch --index-url https://download.pytorch.org/whl/cpu; python3 -m pip install -q --break-system-packages "transformers<5" numpy
           wait
-      - run: python3 talk/listen/listen.py ${{ matrix.who }}
+      - run: |
+          for D in 2026-12-27 2026-12-26; do
+            export SUTRAS_RAW=/tmp/raw-$D; mkdir -p $SUTRAS_RAW
+            id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=raw-$D&per_page=20" --jq '[.artifacts[]|select(.expired|not)]|sort_by(.created_at)|last|.id')
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > /tmp/a.zip && unzip -qo /tmp/a.zip -d $SUTRAS_RAW
+            python3 scripts/make_talk.py $D --letters
+            mkdir -p talk/raw/$D; cp $SUTRAS_RAW/reading-*.json $SUTRAS_RAW/heard-letters-*.json talk/raw/$D/
+            for f in $SUTRAS_RAW/raw-*.flac; do [ -f "talk/raw/$D/$(basename $f .flac).mp3" ] || ffmpeg -v error -y -i $f -b:a 48k talk/raw/$D/$(basename $f .flac).mp3; done
+          done
+          git config user.name daily-reels-bot; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add talk/raw && git commit -qm "Readings to better the check with [part: none]" && git pull -q --rebase origin $GITHUB_REF_NAME && git push -q origin HEAD:$GITHUB_REF_NAME

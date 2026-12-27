@@ -7,25 +7,20 @@
   },
   "rupees_at_most": 0,
   "minutes": 24.7,
-  "heard": 0.93,
-  "cut_out": {
-   "naluvedapathy-trees-tsunami": [
-    "Long boss."
-   ],
-   "nz-adelaide-fisher-law-student": [
-    "Long boss."
-   ],
-   "meta-muse-glimmer-64gb-demo": [
-    "लॉंग बॉस"
-   ],
-   "alexis-st-martin-silk-string": [
-    "लॉंग बॉस"
-   ],
-   "john-clare-i-am": [
-    "उन्होंने कई कविताएं अपनी डायरी में लिपी बत की."
-   ]
-  },
   "left_out": {},
-  "at": "2026-12-26T17:46:50+05:30"
+  "at": "2026-12-26T14:58:00+05:30"
+ },
+ "2026-12-27": {
+  "key": "free",
+  "stories": {
+   "free": 22,
+   "paid": 0
+  },
+  "rupees_at_most": 0,
+  "minutes": 20.3,
+  "heard": 0.878,
+  "cut_out": {},
+  "left_out": {},
+  "at": "2026-12-27T06:22:50+05:30"
  }
 }

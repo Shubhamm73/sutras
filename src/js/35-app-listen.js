@@ -9,7 +9,7 @@ function natParts(S,C){PL.used={};return S.map((s,i)=>{const p=s.n>=0&&s.n<LIST.
   return{...o,gap:o.before+o.after+o.cueDur*1000}})}
 const natUrl=(d,J)=>'data/audio/brief-'+d+'.mp3'+(+J.size||+J.dur?'?v='+(+J.size||+J.dur):'');
 const natOn=d=>{PL.nat=true;PL.on=true;PL.play=true;PL.gap=0;PL.d=d;PL.D=0;PL.i=0;PL.seg=[];PL.open=-1;PL.wait=true;PL.a=NATA;NAT.rung=-1;NAT.play=false;NAT.pos=0;NAT.rate=rateOf()};
-async function appListen(d){natOn(d);bar();navPaint();pp();const no=NAT.no=(NAT.no||0)+1,J=await briefOf(d);if(!PL.on||no!=NAT.no)return;const S=J&&segsOf(J);if(!S){stop();toast('There’s no recording for this one yet.');return}
+async function appListen(d){natOn(d);bar();navPaint();pp();const no=NAT.no=(NAT.no||0)+1,J=await briefOf(d);if(!PL.on||no!=NAT.no)return;if(J)dayUp();const S=J&&segsOf(J);if(!S){stop();toast('There’s no recording for this one yet.');return}
  const C=await cuesOf().catch(()=>null);if(!PL.on||no!=NAT.no)return;PL.seg=S;NAT.parts=natParts(S,C);APP.say('ear',{do:'start',audio:natUrl(d,J),rate:rateOf(),parts:NAT.parts})}
 /* where the reading is, told by the phone at every change */
 function natHeard(m){if(m.done)for(const k of m.done){const p=LIST.find(x=>x.key===k);if(p)markRead(p)}
@@ -19,7 +19,7 @@ function natHeard(m){if(m.done)for(const k of m.done){const p=LIST.find(x=>x.key
  if(m.i!=was||wait){PL.i=m.i;PL.open=-1;NAT.rung=-1;const s=PL.seg[m.i];if(s)follow(s,0);bar()}
  natTick();$$('.pb',player).forEach((b,k)=>b.classList.toggle('on',k<m.i||k==m.i&&!PL.gap));pp()}
 /* the page was opened again while the reading ran on */
-async function natAgain(m){const d=(/brief-(\d{4}-\d\d-\d\d)/.exec(m.audio)||[])[1];if(!DAY||DAY.date!=d){APP.say('ear',{do:'stop'});return}natOn(d);const J=await briefOf(d),S=J&&segsOf(J),C=await cuesOf().catch(()=>null),P=S?natParts(S,C):[];
+async function natAgain(m){const d=(/brief-(\d{4}-\d\d-\d\d)/.exec(m.audio)||[])[1];if(!DAY||DAY.date!=d){APP.say('ear',{do:'stop'});return}natOn(d);const J=await briefOf(d);if(J)dayUp();const S=J&&segsOf(J),C=await cuesOf().catch(()=>null),P=S?natParts(S,C):[];
  if(!S||P.map(x=>x.key).join()!=m.keys.join()){stop();return}PL.seg=S;NAT.parts=P;navPaint();natHeard({...m,again:0})}
 function natTick(){const q=NAT.parts[PL.i];if(!q||PL.wait)return;const t=natPos(),g=t<q.gap?1:0;if(g!=PL.gap){PL.gap=g;player.classList.toggle('run',PL.play&&!g)}if(q.key&&NAT.rung!=PL.i&&t>=q.before){NAT.rung=PL.i;if(g)ring(PL.i)}}
 if(APP.on)APP.when('ear',natHeard);

@@ -7,7 +7,7 @@ const isObj=x=>!!x&&typeof x=='object'&&!Array.isArray(x);
 const obj=x=>isObj(x)?x:{};
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const idle=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:1500}):setTimeout(f,60);
-const buzz=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
+const buzz=n=>{/* the Android app has finer touches than a browser's hum */if(self.APP2){APP2(n);return}try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
 /* the day is India's day, wherever the phone is */
 const IST=t=>new Date((t||Date.now())+(330+new Date().getTimezoneOffset())*6e4);
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');

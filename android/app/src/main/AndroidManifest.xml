@@ -13,6 +13,8 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- a new Sutras, from Sutras' own site -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- and, on Android 12 and later, without a second question once the reader has tapped Install -->
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
 
     <queries>
         <intent><action android:name="android.support.customtabs.action.CustomTabsService" /></intent>
@@ -20,11 +22,13 @@
     </queries>
 
     <application
+        android:name=".App"
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
         android:label="Sutras"
         android:supportsRtl="true"
+        android:enableOnBackInvokedCallback="true"
         android:theme="@style/Sutras">
 
         <activity
@@ -36,6 +40,16 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+            <!-- a post somebody sent -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="sutras.singh-shubhamm73.workers.dev" />
+                <data android:pathPrefix="/s/" />
             </intent-filter>
             <!-- back from Google sign-in: only this one page of the site, checked by Android against .well-known/assetlinks.json.
                  With and without .html, because the site answers one with the other. -->
@@ -62,8 +76,27 @@
             android:name=".EarService"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
-            <intent-filter><action android:name="androidx.media3.session.MediaSessionService" /></intent-filter>
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaLibraryService" />
+                <action android:name="androidx.media3.session.MediaSessionService" />
+                <action android:name="android.media.browse.MediaBrowserService" />
+            </intent-filter>
         </service>
+        <!-- the button on the earphones, and the phone's own player after a restart -->
+        <receiver android:name=".EarButton" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MEDIA_BUTTON" /></intent-filter>
+        </receiver>
+
+        <receiver android:name=".TodayWide" android:exported="true" android:label="@string/today_wide">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/today_wide" />
+        </receiver>
+        <receiver android:name=".TodaySmall" android:exported="true" android:label="@string/today_small">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/today_small" />
+        </receiver>
+        <receiver android:name=".KeepTap" android:exported="false" />
+        <receiver android:name=".SoftReceiver" android:exported="false" />
 
         <receiver android:name=".DailyAlarm" android:exported="false" />
         <receiver android:name=".DailyAgain" android:exported="false">

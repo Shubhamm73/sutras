@@ -1,0 +1,11 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="listen" android:enabled="true" android:icon="@drawable/s_listen" android:shortcutShortLabel="@string/s_listen">
+        <intent android:action="open.listen" android:targetPackage="app.sutras.shell" android:targetClass="app.sutras.shell.MainActivity"><extra android:name="go" android:value="listen" /></intent>
+    </shortcut>
+    <shortcut android:shortcutId="book" android:enabled="true" android:icon="@drawable/s_book" android:shortcutShortLabel="@string/s_book">
+        <intent android:action="open.book" android:targetPackage="app.sutras.shell" android:targetClass="app.sutras.shell.MainActivity"><extra android:name="go" android:value="book" /></intent>
+    </shortcut>
+    <shortcut android:shortcutId="look" android:enabled="true" android:icon="@drawable/s_look" android:shortcutShortLabel="@string/s_look">
+        <intent android:action="open.look" android:targetPackage="app.sutras.shell" android:targetClass="app.sutras.shell.MainActivity"><extra android:name="go" android:value="look" /></intent>
+    </shortcut>
+</shortcuts>
