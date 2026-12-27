@@ -34108,5 +34108,405 @@
 "clicks"
 ]
 }
+},
+"c2-0493": {
+"c2-0493.1": {
+"heard": "A duck,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.17,
+"speech_sec": 1.12,
+"wpm": 107,
+"wpm_no_pauses": 107,
+"pauses": [],
+"pitch": 171,
+"peak_db": -5.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "104-r1-calm",
+"fail": []
+}
+},
+"c2-0494": {
+"c2-0494.1": {
+"heard": "a bookmark,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.95,
+"speech_sec": 0.9,
+"wpm": 133,
+"wpm_no_pauses": 133,
+"pauses": [],
+"pitch": 171,
+"peak_db": -5.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "104-r1-calm",
+"fail": []
+}
+},
+"c2-0495": {
+"c2-0495.1": {
+"heard": "a well,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.34,
+"speech_sec": 0.58,
+"wpm": 207,
+"wpm_no_pauses": 207,
+"pauses": [],
+"pitch": 158,
+"peak_db": -2.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "104-r1-calm",
+"fail": []
+}
+},
+"c2-0496": {
+"c2-0496.1": {
+"heard": "a long road,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.2,
+"speech_sec": 1.38,
+"wpm": 130,
+"wpm_no_pauses": 130,
+"pauses": [],
+"pitch": 164,
+"peak_db": -6.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "104-r1-calm",
+"fail": []
+}
+},
+"c2-0497": {
+"c2-0497.1": {
+"heard": "the moon.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.58,
+"speech_sec": 0.78,
+"wpm": 154,
+"wpm_no_pauses": 154,
+"pauses": [],
+"pitch": 155,
+"peak_db": -10.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "104-r1-calm",
+"fail": []
+}
+},
+"c2-0498": {
+"c2-0498.1": {
+"heard": "You're in a small hut in the hills.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.03,
+"speech_sec": 3.58,
+"wpm": 151,
+"wpm_no_pauses": 176,
+"pauses": [
+0.52
+],
+"pitch": 167,
+"peak_db": -6.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "104-r1-calm",
+"fail": []
+}
+},
+"c2-0499": {
+"c2-0499.1": {
+"heard": "It has just begun to rain.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.22,
+"speech_sec": 1.8,
+"wpm": 200,
+"wpm_no_pauses": 200,
+"pauses": [],
+"pitch": 167,
+"peak_db": -3.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "104-r1-calm",
+"fail": []
+}
+},
+"c2-0500": {
+"c2-0500.1": {
+"heard": "The bed is low.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.47,
+"speech_sec": 1.68,
+"wpm": 143,
+"wpm_no_pauses": 174,
+"pauses": [
+0.3
+],
+"pitch": 154,
+"peak_db": -5.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "104-r1-calm",
+"fail": []
+}
+},
+"c2-0501": {
+"c2-0501.1": {
+"heard": "The blanket is thick and smells of the sun.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.43,
+"speech_sec": 3.4,
+"wpm": 159,
+"wpm_no_pauses": 175,
+"pauses": [
+0.32
+],
+"pitch": 166,
+"peak_db": -8.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "104-r1-calm",
+"fail": []
+}
+},
+"c2-0502": {
+"c2-0502.1": {
+"heard": "There they are,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.62,
+"speech_sec": 2.16,
+"wpm": 83,
+"wpm_no_pauses": 118,
+"pauses": [
+0.64
+],
+"pitch": 157,
+"peak_db": -9.399999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "104-r1-calm",
+"fail": []
+}
+},
+"c2-0503": {
+"c2-0503.1": {
+"heard": "the first drops on a tin roof.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.38,
+"speech_sec": 2.94,
+"wpm": 143,
+"wpm_no_pauses": 181,
+"pauses": [
+0.32,
+0.3
+],
+"pitch": 164,
+"peak_db": -8.100000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "104-r1-calm",
+"fail": []
+}
+},
+"c2-0504": {
+"c2-0504.1": {
+"heard": "Now more of them,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.07,
+"speech_sec": 1.0,
+"wpm": 240,
+"wpm_no_pauses": 240,
+"pauses": [],
+"pitch": 169,
+"peak_db": -6.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "104-r1-calm",
+"fail": []
+}
+},
+"c2-0505": {
+"c2-0505.1": {
+"heard": "a steady, even sound.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.69,
+"speech_sec": 2.42,
+"wpm": 99,
+"wpm_no_pauses": 126,
+"pauses": [
+0.52
+],
+"pitch": 162,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "104-r1-calm",
+"fail": []
+}
+},
+"c2-0506": {
+"c2-0506.1": {
+"heard": "Everyone you love is indoors.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.22,
+"speech_sec": 2.04,
+"wpm": 147,
+"wpm_no_pauses": 147,
+"pauses": [],
+"pitch": 166,
+"peak_db": -3.9000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "104-r1-calm",
+"fail": []
+}
+},
+"c2-0507": {
+"c2-0507.1": {
+"heard": "The door is shut.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.06,
+"speech_sec": 1.18,
+"wpm": 203,
+"wpm_no_pauses": 203,
+"pauses": [],
+"pitch": 159,
+"peak_db": -3.5999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "104-r1-calm",
+"fail": []
+}
+},
+"c2-0508": {
+"c2-0508.1": {
+"heard": "The lamp is low.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.76,
+"speech_sec": 1.1,
+"wpm": 218,
+"wpm_no_pauses": 218,
+"pauses": [],
+"pitch": 157,
+"peak_db": -10.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "104-r1-calm",
+"fail": []
+}
+},
+"c2-0509": {
+"c2-0509.1": {
+"heard": "Water runs along the edge of the roof and into the grass.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.38,
+"speech_sec": 4.32,
+"wpm": 167,
+"wpm_no_pauses": 183,
+"pauses": [
+0.38
+],
+"pitch": 168,
+"peak_db": -6.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "104-r1-calm",
+"fail": []
+}
+},
+"c2-0510": {
+"c2-0510.1": {
+"heard": "Feel how warm your feet are.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.46,
+"speech_sec": 1.8,
+"wpm": 200,
+"wpm_no_pauses": 200,
+"pauses": [],
+"pitch": 162,
+"peak_db": -10.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "104-r1-calm",
+"fail": []
+}
+},
+"c2-0511": {
+"c2-0511.1": {
+"heard": "Far away, a little thunder.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.05,
+"speech_sec": 2.32,
+"wpm": 129,
+"wpm_no_pauses": 167,
+"pauses": [
+0.52
+],
+"pitch": 140,
+"peak_db": -8.100000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "104-r1-calm",
+"fail": [
+"pitch"
+]
+}
+},
+"c2-0512": {
+"c2-0512.1": {
+"heard": "Too far to matter.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.37,
+"speech_sec": 1.2,
+"wpm": 200,
+"wpm_no_pauses": 200,
+"pauses": [],
+"pitch": 151,
+"peak_db": -9.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "104-r1-calm",
+"fail": []
+}
+},
+"c2-0513": {
+"c2-0513.1": {
+"heard": "Somewhere, a frog says something and thinks better of it.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.81,
+"speech_sec": 4.46,
+"wpm": 135,
+"wpm_no_pauses": 185,
+"pauses": [
+0.48,
+0.74
+],
+"pitch": 157,
+"peak_db": -3.0999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "104-r1-calm",
+"fail": []
+}
 }
 }
