@@ -24581,6 +24581,24 @@
 "fail": [
 "pace"
 ]
+},
+"c2-0564.2": {
+"heard": "Now I'll name the parts of your body",
+"match": 1.0,
+"misses": 0,
+"sec": 3.01,
+"speech_sec": 2.9,
+"wpm": 186,
+"wpm_no_pauses": 186,
+"pauses": [],
+"pitch": 200,
+"peak_db": -3.5999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "113-r2-calm",
+"fail": [
+"pace"
+]
 }
 },
 "c2-0565": {
@@ -36590,6 +36608,24 @@
 "fail": [
 "pace"
 ]
+},
+"c2-0614.2": {
+"heard": "so light that it could float off the bed.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.73,
+"speech_sec": 3.86,
+"wpm": 140,
+"wpm_no_pauses": 154,
+"pauses": [
+0.36
+],
+"pitch": 209,
+"peak_db": -1.7000000476837158,
+"clicks": 0,
+"cut_off": false,
+"chunk": "113-r2-calm",
+"fail": []
 }
 },
 "c2-0615": {
