@@ -34914,5 +34914,411 @@
 "chunk": "105-r1-calm",
 "fail": []
 }
+},
+"c2-0536": {
+"c2-0536.1": {
+"heard": "A river under the bridge.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.74,
+"speech_sec": 2.66,
+"wpm": 113,
+"wpm_no_pauses": 113,
+"pauses": [],
+"pitch": 182,
+"peak_db": -8.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "106-r1-calm",
+"fail": []
+}
+},
+"c2-0537": {
+"c2-0537.1": {
+"heard": "You hear it before you see it.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.17,
+"speech_sec": 2.92,
+"wpm": 144,
+"wpm_no_pauses": 144,
+"pauses": [],
+"pitch": 192,
+"peak_db": -8.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "106-r1-calm",
+"fail": []
+}
+},
+"c2-0538": {
+"c2-0538.1": {
+"heard": "The wheels say the same thing over and over.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.72,
+"speech_sec": 5.78,
+"wpm": 93,
+"wpm_no_pauses": 122,
+"pauses": [
+0.5,
+0.84
+],
+"pitch": 179,
+"peak_db": -6.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "106-r1-calm",
+"fail": []
+}
+},
+"c2-0539": {
+"c2-0539.1": {
+"heard": "You don't have to understand it.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.77,
+"speech_sec": 2.74,
+"wpm": 153,
+"wpm_no_pauses": 216,
+"pauses": [
+0.8
+],
+"pitch": 164,
+"peak_db": -4.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "106-r1-calm",
+"fail": []
+}
+},
+"c2-0540": {
+"c2-0540.1": {
+"heard": "Another station,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.92,
+"speech_sec": 1.08,
+"wpm": 111,
+"wpm_no_pauses": 111,
+"pauses": [],
+"pitch": 189,
+"peak_db": -5.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "106-r1-calm",
+"fail": []
+}
+},
+"c2-0541": {
+"c2-0541.1": {
+"heard": "smaller.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.17,
+"speech_sec": 0.72,
+"wpm": 83,
+"wpm_no_pauses": 83,
+"pauses": [],
+"pitch": 180,
+"peak_db": -3.5999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "106-r1-calm",
+"fail": []
+}
+},
+"c2-0542": {
+"c2-0542.1": {
+"heard": "The name has worn off the board.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.14,
+"speech_sec": 2.5,
+"wpm": 168,
+"wpm_no_pauses": 168,
+"pauses": [],
+"pitch": 183,
+"peak_db": -1.899999976158142,
+"clicks": 0,
+"cut_off": false,
+"chunk": "106-r1-calm",
+"fail": []
+}
+},
+"c2-0543": {
+"c2-0543.1": {
+"heard": "No one gets on.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.29,
+"speech_sec": 1.08,
+"wpm": 222,
+"wpm_no_pauses": 222,
+"pauses": [],
+"pitch": 209,
+"peak_db": -8.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "106-r1-calm",
+"fail": []
+}
+},
+"c2-0544": {
+"c2-0544.1": {
+"heard": "No one gets off.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.02,
+"speech_sec": 1.5,
+"wpm": 160,
+"wpm_no_pauses": 200,
+"pauses": [
+0.3
+],
+"pitch": 164,
+"peak_db": -9.899999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "106-r1-calm",
+"fail": []
+}
+},
+"c2-0545": {
+"c2-0545.1": {
+"heard": "Your blanket is up to your chin.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.86,
+"speech_sec": 2.98,
+"wpm": 141,
+"wpm_no_pauses": 171,
+"pauses": [
+0.52
+],
+"pitch": 179,
+"peak_db": -4.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "106-r1-calm",
+"fail": []
+}
+},
+"c2-0546": {
+"c2-0546.1": {
+"heard": "Trees,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.44,
+"speech_sec": 0.84,
+"wpm": 71,
+"wpm_no_pauses": 71,
+"pauses": [],
+"pitch": 198,
+"peak_db": -3.5999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "106-r1-calm",
+"fail": []
+}
+},
+"c2-0547": {
+"c2-0547.1": {
+"heard": "then no trees.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.19,
+"speech_sec": 1.58,
+"wpm": 114,
+"wpm_no_pauses": 153,
+"pauses": [
+0.4
+],
+"pitch": 205,
+"peak_db": -7.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "106-r1-calm",
+"fail": []
+}
+},
+"c2-0548": {
+"c2-0548.1": {
+"heard": "Then the moon, keeping up with you.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.28,
+"speech_sec": 2.24,
+"wpm": 187,
+"wpm_no_pauses": 231,
+"pauses": [
+0.42
+],
+"pitch": 189,
+"peak_db": -3.9000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "106-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"c2-0549": {
+"c2-0549.1": {
+"heard": "The train is slower now.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.07,
+"speech_sec": 2.66,
+"wpm": 113,
+"wpm_no_pauses": 152,
+"pauses": [
+0.68
+],
+"pitch": 203,
+"peak_db": -0.8999999761581421,
+"clicks": 0,
+"cut_off": false,
+"chunk": "106-r1-calm",
+"fail": []
+}
+},
+"c2-0550": {
+"c2-0550.1": {
+"heard": "It isn't light.",
+"match": 0.75,
+"misses": 2,
+"sec": 2.21,
+"speech_sec": 0.86,
+"wpm": 279,
+"wpm_no_pauses": 279,
+"pauses": [],
+"pitch": 216,
+"peak_db": -8.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "106-r1-calm",
+"fail": [
+"words"
+]
+}
+},
+"c2-0551": {
+"c2-0551.1": {
+"heard": "It's only tired.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.11,
+"speech_sec": 1.76,
+"wpm": 136,
+"wpm_no_pauses": 164,
+"pauses": [
+0.3
+],
+"pitch": 178,
+"peak_db": -8.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "106-r1-calm",
+"fail": []
+}
+},
+"c2-0552": {
+"c2-0552.1": {
+"heard": "A station with no lights at all.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.96,
+"speech_sec": 2.12,
+"wpm": 198,
+"wpm_no_pauses": 198,
+"pauses": [],
+"pitch": 188,
+"peak_db": -2.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "106-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"c2-0553": {
+"c2-0553.1": {
+"heard": "We don't even stop.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.99,
+"speech_sec": 1.16,
+"wpm": 259,
+"wpm_no_pauses": 259,
+"pauses": [],
+"pitch": 190,
+"peak_db": -3.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "106-r1-calm",
+"fail": []
+}
+},
+"c2-0554": {
+"c2-0554.1": {
+"heard": "The rocking is so small now. It could be your own breath.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.63,
+"speech_sec": 5.54,
+"wpm": 130,
+"wpm_no_pauses": 164,
+"pauses": [
+0.62,
+0.52
+],
+"pitch": 187,
+"peak_db": -3.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "106-r1-calm",
+"fail": []
+}
+},
+"c2-0555": {
+"c2-0555.1": {
+"heard": "Someone will wake you when we arrive.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.13,
+"speech_sec": 2.22,
+"wpm": 189,
+"wpm_no_pauses": 189,
+"pauses": [],
+"pitch": 185,
+"peak_db": -7.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "106-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"c2-0556": {
+"c2-0556.1": {
+"heard": "Sleep.",
+"match": 1.0,
+"misses": 0,
+"sec": 0.75,
+"speech_sec": 0.64,
+"wpm": 94,
+"wpm_no_pauses": 94,
+"pauses": [],
+"pitch": 225,
+"peak_db": -6.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "106-r1-calm",
+"fail": []
+}
 }
 }
