@@ -1,12 +1,12 @@
 /* ---------- start: the saved copy of today at once, the network's copy behind it ---------- */
 const later=(a,b)=>!a||!b?!!a:a.date>b.date||(a.date==b.date&&(a.updated||'')>(b.updated||''));
 async function open1(F){const t=today();DAYF[F.date]=F;DAY=F;if(APP.on)appSeen();learnPosts(F.posts);
- if(isSunday()&&!SENT&&!Q.has('plain')){await sundayPaint(F);return}
+ if(sunPage()){await sundayPaint(F);return}
  /* nothing new by ten: twelve they haven't seen. Before ten, yesterday's page stays as it was */
  if(F.date<t&&hourNow()>=10&&!FAKE||Q.has('late')){const L=await dayWithout(F,t).catch(()=>null);if(L&&L.length>5){LIST=L;DAY={...F,show:t,tomorrow:''};paint();return}}
  LIST=(Q.has('all')?F.posts:dayFor(F)).filter(p=>!SENT||p.id!=SENT.id);paint();if(APP.on)appSeen()}/* ?all shows every post of the day (the checks look at all of them) */
 const atRest=()=>scrollY<120&&!LAY.length&&!PL.on&&!sheetOn();
-async function take(F){if(!F)return;if(later(F,DAY&&{date:DAY.date,updated:DAYF[DAY.date]?DAYF[DAY.date].updated:''})){if(!DAY||atRest())await open1(F);else{PEND=F;if(F.date!=DAY.date)toast('Today’s posts are in.','Open',()=>{const P=PEND;PEND=null;if(!P)return;popTo(0,1);history.replaceState({l:0},'');scrollTo(0,0);open1(P)})}}}
+async function take(F){if(!F)return;/* a page that comes late waits until the first light has run, and never cuts it off */if(DAWN.runs()){setTimeout(()=>take(F),300);return}if(later(F,DAY&&{date:DAY.date,updated:DAYF[DAY.date]?DAYF[DAY.date].updated:''})){if(!DAY||atRest())await open1(F);else{PEND=F;if(F.date!=DAY.date)toast('Today’s posts are in.','Open',()=>{const P=PEND;PEND=null;if(!P)return;popTo(0,1);history.replaceState({l:0},'');scrollTo(0,0);open1(P)})}}}
 (async()=>{history.scrollRestoration='manual';if(history.state&&history.state.l)history.replaceState({l:0},'');else history.replaceState({l:0},'');
  const f=obj({v:ls.get('dr_first',null)}).v;if(typeof f!='string'){const has=Object.keys(localStorage).some(k=>/^(dr_|dailyreels-)/.test(k)&&!['dr_dev','dr_sm'].includes(k));ls.set('dr_first',has||navigator.webdriver?'2000-01-01':today())}
  /* a link someone sent: that post first, about to turn, then the reader's own day under it */

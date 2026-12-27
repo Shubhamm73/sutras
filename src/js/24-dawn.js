@@ -3,7 +3,8 @@
    flies up into the word and begins to draw. A swipe up brings the light at once. Two small canvases: the dark is drawn at a fifth of the
    size, since it is only soft edges, and the thread is one short chain of points ---------- */
 const DAWN=(()=>{let V=null;const S2=Math.sin,DPR=()=>Math.min(2,devicePixelRatio||1),Z=5;
- const can=a=>a&&!RM.matches&&!SENT&&!APP.go&&!(FAKE&&!Q.has('dawn'))&&!(a._p&&a._p.mood=='grim')&&ls.get('dr_lit','')!==today()&&scrollY<=40;
+ /* a morning begins at five: a look just after midnight still belongs to the day before, and leaves the new morning its light */const morn=()=>iso(new Date(+new Date(today()+'T12:00')-(hourNow()<5?864e5:0)));
+ const can=a=>a&&!RM.matches&&!SENT&&!PL.on&&!APP.go&&!(FAKE&&!Q.has('dawn'))&&!(a._p&&a._p.mood=='grim')&&ls.get('dr_lit','')!==morn()&&scrollY<=40;
  const stop=()=>{if(V){cancelAnimationFrame(V.q);clearTimeout(V.T);V.e.remove();V=null}home.classList.remove('waits')};
  const veil=(a,force)=>{stop();home.classList.remove('dawning');if(!force&&!can(a))return;const s=$('.stage',a);if(!s)return;
   const e=el('dawn','<canvas></canvas><canvas></canvas>');e.setAttribute('aria-hidden','true');document.body.append(e);home.classList.add('dawning','waits');const W=innerWidth,H=innerHeight,[d,r]=e.children,k=DPR();d.width=Math.ceil(W/Z);d.height=Math.ceil(H/Z);r.width=Math.round(W*k);r.height=Math.round(H*k);
@@ -18,7 +19,7 @@ const DAWN=(()=>{let V=null;const S2=Math.sin,DPR=()=>Math.min(2,devicePixelRati
   up=()=>{const v=V;if(!v||!v.f)return;const f=v.f;v.f=null;if(!v.lit&&(performance.now()-f[4]<260||Math.hypot(f[2]-f[0],f[3]-f[1])<14))tug();else if(!v.lit&&v.own){/* let go before it gave: it swings back, and then the light comes */clearTimeout(v.T);v.T=setTimeout(v.own,900)}};
  /* a tap, or nobody: the end dips by itself, as if somebody pulled it */
  const tug=()=>{const v=V;if(v&&v.on&&!v.lit&&!v.tg)v.tg=performance.now()};
- const light=(sp=1)=>{const v=V;if(!v||v.lit)return;if(!v.on){v.P=[[v.W/2,v.H*.4,0,0]];v.n=0;v.on=2;v.last=performance.now();v.hd=null;v.q=requestAnimationFrame(frame)}v.lit=performance.now();v.sp=sp;const z=v.P[v.n];v.c=[z[0],z[1]];ls.set('dr_lit',today());buzz(sp>1?6:[10,40,16]);
+ const light=(sp=1)=>{const v=V;if(!v||v.lit)return;if(!v.on){v.P=[[v.W/2,v.H*.4,0,0]];v.n=0;v.on=2;v.last=performance.now();v.hd=null;v.q=requestAnimationFrame(frame)}v.lit=performance.now();v.sp=sp;const z=v.P[v.n];v.c=[z[0],z[1]];ls.set('dr_lit',morn());buzz(sp>1?6:[10,40,16]);
   for(let i=0;i<(sp>1?0:22);i++){const a=Math.random()*6.283,q=30+Math.random()*190;v.M.push([z[0],z[1],Math.cos(a)*q,Math.sin(a)*q-40,Math.random(),1+Math.random()*1.6])}
   setTimeout(()=>{home.classList.remove('waits');THR.wake&&THR.wake()},sp>1?0:240);
   if(v.bx.animate)v.bx.animate([{transform:'scale(1.07)'},{transform:'none'}],{duration:1500/sp,easing:'cubic-bezier(.16,.8,.24,1)'})};
@@ -40,4 +41,4 @@ const DAWN=(()=>{let V=null;const S2=Math.sin,DPR=()=>Math.min(2,devicePixelRati
   if(v.lit&&v.M.length){const u=(t-v.lit)/1000;for(const m of v.M){const k=1-Math.exp(-u*2.1),a=Math.max(0,1-u/1.55)*(.5+.5*S2(u*9+m[4]*9));if(a<=0)continue;x.globalAlpha=a;x.fillStyle='#FFD79A';x.beginPath();x.arc(m[0]+m[2]*k+S2(u*3+m[4]*6)*5,m[1]+m[3]*k-u*16,m[5],0,7);x.fill()}x.globalAlpha=1}
   if(v.done&&(!v.M.length||t-v.lit>1550)){stop();return}if(v.done&&v.e.style.pointerEvents!='none')v.e.style.pointerEvents='none';v.q=requestAnimationFrame(frame)};
  /* a reader who goes on reading sees the dark go at once, and nothing more is drawn for it */addEventListener('scroll',()=>{const v=V;if(!v||scrollY<=24)return;if(!v.lit)light(1.7);if(v.z)return;v.z=1;v.e.style.pointerEvents='none';const a=v.e.animate([{opacity:1},{opacity:0}],{duration:260,easing:'ease-out',fill:'forwards'});v.zT=setTimeout(()=>{if(V===v)cancelAnimationFrame(v.q)},60);a.onfinish=()=>{if(V===v)stop()}},{passive:true});addEventListener('keydown',()=>{if(V&&!V.lit)light(1.7)});/* a phone that is turned round doesn't wait */addEventListener('resize',()=>{if(V&&!V.lit&&innerWidth!=V.W)light(1.7)});
- return{veil,go,off:stop}})();
+ return{veil,go,off:stop,runs:()=>!!(V&&V.lit)}})();

@@ -51,22 +51,17 @@ jobs:
         if: steps.ok.outputs.go == 'yes'
         with:
           ref: main
-      - name: Build is current
-        if: steps.ok.outputs.go == 'yes'
-        run: node tools/build.mjs --check
       - name: Make the published folder
         if: steps.ok.outputs.go == 'yes'
         run: |
           npm i --no-save --no-audit --no-fund esbuild@0.24 playwright-core
           if [ "${{ github.event.inputs.plain }}" = true ]; then node tools/publish.mjs --plain; else node tools/publish.mjs; fi
-      - name: The app opens and answers every tap at phone, tablet and laptop size, or nothing is deployed
-        # the exact folder about to go live is opened in Chrome first. It is timed on a shared machine, so a failure is looked at
-        # once more: a real fault fails both times, one slow moment does not hold back a morning's edition
+      - name: The last look at the exact folder about to go live
+        # opened in Chrome at phone, tablet and laptop size. A fault in the posts stops it. A fault in the app or in the check never keeps a
+        # finished day off the site: the day then goes with the app the site has (scripts/last_look.py says when)
         if: steps.ok.outputs.go == 'yes'
-        run: |
-          f=$(grep -l '"fmt": *3' data/day-*.json | sort | tail -1)
-          look() { node scripts/app_check.mjs --root dist --part taps --size 412x915,1024x768,1300x800 --day-file "${f:-scripts/fixtures/sample-day.json}" --out layout-check; }
-          look || { echo "::warning::The app check failed once; looking again."; look; }
+        id: look
+        run: python3 scripts/last_look.py --root dist
       - name: The picture a chat shows for a sent post
         # a failure here never holds the app back: those links then show the day's picture
         if: steps.ok.outputs.go == 'yes'
@@ -77,7 +72,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: layout-check
-          path: layout-check/
+          path: |
+            layout-check/
+            opens-check/
           retention-days: 14
       - name: Deploy
         if: steps.ok.outputs.go == 'yes'
@@ -96,3 +93,6 @@ jobs:
             sleep 15
           done
           echo "::error::$URL/data/latest.json does not show $D."; exit 1
+      - name: The day is live, and the check found something
+        if: steps.look.outputs.held == 'yes'
+        run: echo "::error::The posts are live. What the last look found (above) still needs putting right, in the app or in scripts/app_check.mjs."; exit 1

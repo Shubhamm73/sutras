@@ -24,6 +24,7 @@ Sutras turns an ordinary thing over and shows you the underside. Every post, pic
 | docs/APP.md | where things live in the app |
 | android/, tools/android.mjs, docs/ANDROID.md | the Android app: a thin shell round the same site. "Push an update" means docs/ANDROID.md |
 | scripts/app_check.mjs | opens the app at every size and taps through it: `node scripts/app_check.mjs --part NAMES` |
+| scripts/last_look.py | what may keep a finished day off the site, and what may not. The deploy asks it |
 | docs/old/ | the rules for days before 25 December 2026. Those days stay as they are, checked by the old part of check_day.py |
 
 ## Before you change anything
@@ -46,6 +47,8 @@ Sutras turns an ordinary thing over and shows you the underside. Every post, pic
 - **No paid second reader, by any route.** He turned it down on 25 December: "This solution will increase cost." The rules must let the writer do its best in one go.
 - **Nothing is paid for twice.** "I don't want to spend once by Gemini and then one to you to fix it." Only a published day starts the recording, and what the paid key is asked for is written into paid.json before it is in reach. A text corrected later never remakes a recording. A second reading needs his own word for that day, then `again`; never fill that in on your own judgement, and never take a check away to get a recording.
 - **After a sad story the day comes back slowly** ("Otherwise, it disconnects because you are in a flow", 26 December): a calm or warm post, then another, nothing funny before that, in the file and in every reader's own 15. Sanskrit is recited as Sanskrit, from the verse's own letters.
+- **A finished day is never kept off the site by a fault in the app or in a check** (27 December: "make sure this should never happen again"). Only a fault in the posts stops it. scripts/last_look.py decides; never add another gate to the deploy.
+- Whatever Home can open with (a weekday, Sunday, after midnight, a late morning with nothing new) does all the app does: the first light, Listen, Keep, Send. A new kind of page gets its line in KINDS in scripts/app_check.mjs in the same commit.
 - Smooth on every tap at phone, tablet landscape and laptop, or it doesn't ship. "Polished, refined, and smooth like butter."
 - Only Keep and Send on a post. No streaks, badges or unread counts, ever. The website never asks to send notifications. The Android app may send two, made on the phone itself: today's edition, once, and a quick story on a day Sutras wasn't opened (docs/ANDROID.md). No reading aloud of single cards; the briefing is the only audio.
 - His poets are never dropped from lib/writers.json; adding lesser-known writers is welcome.
@@ -61,6 +64,7 @@ Sutras turns an ordinary thing over and shows you the underside. Every post, pic
 
 ## If something breaks
 - **No edition this morning.** Readers see yesterday's day, then the reserve, so nothing is empty. A refused file waits in inbox/ and the scheduled runs try it again; its run says why. Or run the START HERE line any time the same day. A run that failed for the network: `gh api -X POST repos/Shubhamm73/sutras/actions/runs/RUN_ID/rerun-failed-jobs`.
+- **Deploy is red, but the day is live.** The last look found a fault in the app or in a check, and the posts went out all the same. Put it right; until then a new version of the app stays back.
 - **The app broke after a change.** `git revert --no-edit SHA` on fresh main, run the checks, push. If the change touched icons, fonts or other files the offline copy keeps, raise V in sw.js by one.
 - **A live day has a wrong fact.** Only on the owner's ask: fix a copy (keep every key), `python3 scripts/import_day.py /tmp/day.json --correct`, `python3 scripts/check_day.py --all`, commit data/ as "Correct day DATE: what changed", push. The recording stays and passes over the posts whose words changed.
 - **Only the market table is wrong or old.** On the owner's ask: `python3 scripts/import_day.py table.json --markets DATE` changes nothing else, and the recording stays.

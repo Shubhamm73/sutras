@@ -7,6 +7,7 @@
 import {readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, statSync, existsSync} from 'node:fs';
 import {join, dirname, relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {execFileSync} from 'node:child_process';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const out = join(root, arg('--out', 'dist'));
@@ -46,6 +47,9 @@ for (const f of readdirSync(join(root, 'data')).filter(f => /^day-\d{4}-\d\d-\d\
   }
 }
 
+/* which app this is: scripts/last_look.py asks the site for it before the next change */
+{ let sha = process.env.APP_SHA || ''; if (!sha) try { sha = execFileSync('git', ['rev-parse', 'HEAD'], {cwd: root, encoding: 'utf8'}).trim(); } catch (e) {} if (/^[0-9a-f]{40}$/.test(sha)) writeFileSync(join(out, 'app.txt'), sha + '\n'); }
+
 /* what the Android app reads to know whether today's edition is in, and which lines it may show in a notification (android/, Daily.kt). `at` is
    when this copy of the day was made. The app writes down which day it has told, so a corrected day never tells twice */
 {
@@ -59,7 +63,7 @@ for (const f of readdirSync(join(root, 'data')).filter(f => /^day-\d{4}-\d\d-\d\
 /* fresh copies of the page, the worker and the day files on every visit, as GitHub Pages gave them (max 10 minutes there);
    the app's own offline copy (sw.js) is what makes it open without the network */
 writeFileSync(join(out, '_headers'), [
-  '/', '/index.html', '/sw.js', '/manifest.webmanifest', '/data/*', '/lib/*', '/s/*', '/signed-in'
+  '/', '/index.html', '/app.txt', '/sw.js', '/manifest.webmanifest', '/data/*', '/lib/*', '/s/*', '/signed-in'
 ].map(p => p + '\n  Cache-Control: no-cache').join('\n') + '\n/downloads/*\n  Cache-Control: no-store\n/downloads/sutras-android.apk\n  Content-Type: application/vnd.android.package-archive\n/.well-known/*\n  Cache-Control: no-store\n/art/*\n  Cache-Control: public, max-age=604800\n/fonts/*\n  Cache-Control: public, max-age=2592000\n');
 
 if (!plain) {
