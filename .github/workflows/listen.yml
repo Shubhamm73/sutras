@@ -1,0 +1,23 @@
+name: Listen (work branch, no key)
+on:
+  push:
+    branches: ['claude/project-thread-9kchqk']
+    paths: ['talk/listen/**']
+permissions:
+  contents: read
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix: {who: [large-v3-turbo, large-v3, mms]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: main, path: main}
+      - run: |
+          ( command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; } ) &
+          if [ "${{ matrix.who }}" = mms ]; then python3 -m pip install -q --break-system-packages torch --index-url https://download.pytorch.org/whl/cpu; python3 -m pip install -q --break-system-packages "transformers<5" numpy; else python3 -m pip install -q --break-system-packages "faster-whisper>=1.1,<2" numpy; fi
+          wait
+      - run: python3 talk/listen/listen.py ${{ matrix.who }}
