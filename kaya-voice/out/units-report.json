@@ -28338,5 +28338,430 @@
 "chunk": "090-r1-calm",
 "fail": []
 }
+},
+"c2-0174": {
+"c2-0174.1": {
+"heard": "the silence after it.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.92,
+"speech_sec": 1.8,
+"wpm": 133,
+"wpm_no_pauses": 133,
+"pauses": [],
+"pitch": 176,
+"peak_db": -2.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "091-r1-calm",
+"fail": []
+}
+},
+"c2-0175": {
+"c2-0175.1": {
+"heard": "Stay there,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.91,
+"speech_sec": 0.7,
+"wpm": 171,
+"wpm_no_pauses": 171,
+"pauses": [],
+"pitch": 193,
+"peak_db": -3.299999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "091-r1-calm",
+"fail": []
+}
+},
+"c2-0176": {
+"c2-0176.1": {
+"heard": "softer now,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.22,
+"speech_sec": 0.98,
+"wpm": 122,
+"wpm_no_pauses": 122,
+"pauses": [],
+"pitch": 308,
+"peak_db": -1.2999999523162842,
+"clicks": 0,
+"cut_off": false,
+"chunk": "091-r1-calm",
+"fail": []
+}
+},
+"c2-0177": {
+"c2-0177.1": {
+"heard": "almost a whisper.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.43,
+"speech_sec": 1.22,
+"wpm": 148,
+"wpm_no_pauses": 148,
+"pauses": [],
+"pitch": 205,
+"peak_db": -2.5999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "091-r1-calm",
+"fail": []
+}
+},
+"c2-0178": {
+"c2-0178.1": {
+"heard": "Now, only in your mind,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.6,
+"speech_sec": 1.86,
+"wpm": 161,
+"wpm_no_pauses": 161,
+"pauses": [],
+"pitch": 173,
+"peak_db": -4.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "091-r1-calm",
+"fail": []
+}
+},
+"c2-0179": {
+"c2-0179.1": {
+"heard": "your lips don't move.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.82,
+"speech_sec": 1.62,
+"wpm": 185,
+"wpm_no_pauses": 185,
+"pauses": [],
+"pitch": 180,
+"peak_db": -2.9000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "091-r1-calm",
+"fail": []
+}
+},
+"c2-0180": {
+"c2-0180.1": {
+"heard": "The sound has gone.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.81,
+"speech_sec": 1.2,
+"wpm": 200,
+"wpm_no_pauses": 200,
+"pauses": [],
+"pitch": 198,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "091-r1-calm",
+"fail": []
+}
+},
+"c2-0181": {
+"c2-0181.1": {
+"heard": "Something is still ringing.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.37,
+"speech_sec": 1.64,
+"wpm": 146,
+"wpm_no_pauses": 146,
+"pauses": [],
+"pitch": 185,
+"peak_db": -1.7000000476837158,
+"clicks": 0,
+"cut_off": false,
+"chunk": "091-r1-calm",
+"fail": []
+}
+},
+"c2-0182": {
+"c2-0182.1": {
+"heard": "Rest in that.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.23,
+"speech_sec": 1.14,
+"wpm": 158,
+"wpm_no_pauses": 158,
+"pauses": [],
+"pitch": 163,
+"peak_db": -2.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "091-r1-calm",
+"fail": []
+}
+},
+"c2-0183": {
+"c2-0183.1": {
+"heard": "This is an old yogic picture of the body,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.94,
+"speech_sec": 3.58,
+"wpm": 151,
+"wpm_no_pauses": 151,
+"pauses": [],
+"pitch": 176,
+"peak_db": -4.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "091-r1-calm",
+"fail": []
+}
+},
+"c2-0184": {
+"c2-0184.1": {
+"heard": "seven lights along the spine.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.86,
+"speech_sec": 2.26,
+"wpm": 133,
+"wpm_no_pauses": 133,
+"pauses": [],
+"pitch": 170,
+"peak_db": -2.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "091-r1-calm",
+"fail": []
+}
+},
+"c2-0185": {
+"c2-0185.1": {
+"heard": "We'll go up slowly and then come down again.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.26,
+"speech_sec": 3.04,
+"wpm": 197,
+"wpm_no_pauses": 226,
+"pauses": [
+0.38
+],
+"pitch": 173,
+"peak_db": -7.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "091-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"c2-0186": {
+"c2-0186.1": {
+"heard": "The base of your spine.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.51,
+"speech_sec": 1.38,
+"wpm": 217,
+"wpm_no_pauses": 217,
+"pauses": [],
+"pitch": 175,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "091-r1-calm",
+"fail": []
+}
+},
+"c2-0187": {
+"c2-0187.1": {
+"heard": "A deep red light.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.0,
+"speech_sec": 2.34,
+"wpm": 103,
+"wpm_no_pauses": 103,
+"pauses": [],
+"pitch": 167,
+"peak_db": -7.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "091-r1-calm",
+"fail": []
+}
+},
+"c2-0188": {
+"c2-0188.1": {
+"heard": "Steady, like the ground.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.52,
+"speech_sec": 2.3,
+"wpm": 104,
+"wpm_no_pauses": 146,
+"pauses": [
+0.66
+],
+"pitch": 172,
+"peak_db": -5.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "091-r1-calm",
+"fail": []
+}
+},
+"c2-0189": {
+"c2-0189.1": {
+"heard": "I am here.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.09,
+"speech_sec": 0.92,
+"wpm": 196,
+"wpm_no_pauses": 196,
+"pauses": [],
+"pitch": 174,
+"peak_db": -3.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "091-r1-calm",
+"fail": []
+}
+},
+"c2-0190": {
+"c2-0190.1": {
+"heard": "I am held.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.57,
+"speech_sec": 0.98,
+"wpm": 184,
+"wpm_no_pauses": 184,
+"pauses": [],
+"pitch": 174,
+"peak_db": -7.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "091-r1-calm",
+"fail": []
+}
+},
+"c2-0191": {
+"c2-0191.1": {
+"heard": "Below your navel,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.53,
+"speech_sec": 1.34,
+"wpm": 134,
+"wpm_no_pauses": 134,
+"pauses": [],
+"pitch": 174,
+"peak_db": -6.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "091-r1-calm",
+"fail": []
+}
+},
+"c2-0192": {
+"c2-0192.1": {
+"heard": "orange and warm like evening.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.24,
+"speech_sec": 2.92,
+"wpm": 103,
+"wpm_no_pauses": 143,
+"pauses": [
+0.32,
+0.5
+],
+"pitch": 171,
+"peak_db": -3.700000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "091-r1-calm",
+"fail": []
+}
+},
+"c2-0193": {
+"c2-0193.1": {
+"heard": "Let something soften there.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.7,
+"speech_sec": 1.86,
+"wpm": 129,
+"wpm_no_pauses": 129,
+"pauses": [],
+"pitch": 174,
+"peak_db": -7.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "091-r1-calm",
+"fail": []
+}
+},
+"c2-0194": {
+"c2-0194.1": {
+"heard": "Your stomach.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.02,
+"speech_sec": 0.68,
+"wpm": 176,
+"wpm_no_pauses": 176,
+"pauses": [],
+"pitch": 198,
+"peak_db": -4.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "091-r1-calm",
+"fail": []
+}
+},
+"c2-0195": {
+"c2-0195.1": {
+"heard": "Yellow. Bright.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.73,
+"speech_sec": 1.88,
+"wpm": 64,
+"wpm_no_pauses": 113,
+"pauses": [
+0.82
+],
+"pitch": 176,
+"peak_db": -5.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "091-r1-calm",
+"fail": []
+}
+},
+"c2-0196": {
+"c2-0196.1": {
+"heard": "Your own small sun.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.06,
+"speech_sec": 1.7,
+"wpm": 141,
+"wpm_no_pauses": 141,
+"pauses": [],
+"pitch": 176,
+"peak_db": -2.9000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "091-r1-calm",
+"fail": []
+}
 }
 }
