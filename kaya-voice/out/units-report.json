@@ -32933,5 +32933,582 @@
 "chunk": "101-r1-calm",
 "fail": []
 }
+},
+"c2-0429": {
+"c2-0429.1": {
+"heard": "a clay pot,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.56,
+"speech_sec": 1.66,
+"wpm": 108,
+"wpm_no_pauses": 108,
+"pauses": [],
+"pitch": 179,
+"peak_db": -4.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "102-r1-calm",
+"fail": []
+}
+},
+"c2-0430": {
+"c2-0430.1": {
+"heard": "a tortoise,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.31,
+"speech_sec": 0.98,
+"wpm": 122,
+"wpm_no_pauses": 122,
+"pauses": [],
+"pitch": 188,
+"peak_db": -5.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "102-r1-calm",
+"fail": []
+}
+},
+"c2-0431": {
+"c2-0431.1": {
+"heard": "a letter,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.38,
+"speech_sec": 2.06,
+"wpm": 58,
+"wpm_no_pauses": 118,
+"pauses": [
+1.04
+],
+"pitch": 179,
+"peak_db": -2.9000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "102-r1-calm",
+"fail": []
+}
+},
+"c2-0432": {
+"c2-0432.1": {
+"heard": "a hammock,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.99,
+"speech_sec": 1.64,
+"wpm": 73,
+"wpm_no_pauses": 98,
+"pauses": [
+0.42
+],
+"pitch": 171,
+"peak_db": -5.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "102-r1-calm",
+"fail": []
+}
+},
+"c2-0433": {
+"c2-0433.1": {
+"heard": "a sunflower,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.26,
+"speech_sec": 1.82,
+"wpm": 66,
+"wpm_no_pauses": 111,
+"pauses": [
+0.74
+],
+"pitch": 91,
+"peak_db": -1.7000000476837158,
+"clicks": 0,
+"cut_off": false,
+"chunk": "102-r1-calm",
+"fail": []
+}
+},
+"c2-0434": {
+"c2-0434.1": {
+"heard": "a tin whistle,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.97,
+"speech_sec": 1.32,
+"wpm": 136,
+"wpm_no_pauses": 136,
+"pauses": [],
+"pitch": 176,
+"peak_db": -1.899999976158142,
+"clicks": 0,
+"cut_off": false,
+"chunk": "102-r1-calm",
+"fail": []
+}
+},
+"c2-0435": {
+"c2-0435.1": {
+"heard": "a blue door,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.18,
+"speech_sec": 2.06,
+"wpm": 87,
+"wpm_no_pauses": 117,
+"pauses": [
+0.52
+],
+"pitch": 174,
+"peak_db": -6.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "102-r1-calm",
+"fail": []
+}
+},
+"c2-0436": {
+"c2-0436.1": {
+"heard": "a coconut,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.84,
+"speech_sec": 1.28,
+"wpm": 94,
+"wpm_no_pauses": 182,
+"pauses": [
+0.62
+],
+"pitch": 226,
+"peak_db": -3.9000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "102-r1-calm",
+"fail": []
+}
+},
+"c2-0437": {
+"c2-0437.1": {
+"heard": "a rocking chair,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.66,
+"speech_sec": 2.88,
+"wpm": 63,
+"wpm_no_pauses": 83,
+"pauses": [
+0.34,
+0.38
+],
+"pitch": 181,
+"peak_db": -3.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "102-r1-calm",
+"fail": []
+}
+},
+"c2-0438": {
+"c2-0438.1": {
+"heard": "a small bridge,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.32,
+"speech_sec": 1.1,
+"wpm": 164,
+"wpm_no_pauses": 164,
+"pauses": [],
+"pitch": 188,
+"peak_db": -2.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "102-r1-calm",
+"fail": []
+}
+},
+"c2-0439": {
+"c2-0439.1": {
+"heard": "a jar of honey,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.83,
+"speech_sec": 2.54,
+"wpm": 94,
+"wpm_no_pauses": 140,
+"pauses": [
+0.82
+],
+"pitch": 178,
+"peak_db": -6.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "102-r1-calm",
+"fail": []
+}
+},
+"c2-0440": {
+"c2-0440.1": {
+"heard": "a goat,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.46,
+"speech_sec": 2.3,
+"wpm": 52,
+"wpm_no_pauses": 52,
+"pauses": [],
+"pitch": 174,
+"peak_db": -3.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "102-r1-calm",
+"fail": []
+}
+},
+"c2-0441": {
+"c2-0441.1": {
+"heard": "a train ticket,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.61,
+"speech_sec": 1.22,
+"wpm": 148,
+"wpm_no_pauses": 148,
+"pauses": [],
+"pitch": 85,
+"peak_db": -3.0999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "102-r1-calm",
+"fail": []
+}
+},
+"c2-0442": {
+"c2-0442.1": {
+"heard": "a cloud,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.77,
+"speech_sec": 0.96,
+"wpm": 125,
+"wpm_no_pauses": 125,
+"pauses": [],
+"pitch": 195,
+"peak_db": -3.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "102-r1-calm",
+"fail": []
+}
+},
+"c2-0443": {
+"c2-0443.1": {
+"heard": "a pocket watch,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.97,
+"speech_sec": 2.88,
+"wpm": 63,
+"wpm_no_pauses": 63,
+"pauses": [],
+"pitch": 197,
+"peak_db": -5.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "102-r1-calm",
+"fail": []
+}
+},
+"c2-0444": {
+"c2-0444.1": {
+"heard": "a basket of oranges,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.95,
+"speech_sec": 2.24,
+"wpm": 107,
+"wpm_no_pauses": 107,
+"pauses": [],
+"pitch": 172,
+"peak_db": -3.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "102-r1-calm",
+"fail": []
+}
+},
+"c2-0445": {
+"c2-0445.1": {
+"heard": "a scarf,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.0,
+"speech_sec": 0.8,
+"wpm": 150,
+"wpm_no_pauses": 150,
+"pauses": [],
+"pitch": 183,
+"peak_db": -2.9000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "102-r1-calm",
+"fail": []
+}
+},
+"c2-0446": {
+"c2-0446.1": {
+"heard": "a drum,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.28,
+"speech_sec": 2.18,
+"wpm": 55,
+"wpm_no_pauses": 55,
+"pauses": [],
+"pitch": 169,
+"peak_db": -4.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "102-r1-calm",
+"fail": []
+}
+},
+"c2-0447": {
+"c2-0447.1": {
+"heard": "a pine cone,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.36,
+"speech_sec": 2.2,
+"wpm": 82,
+"wpm_no_pauses": 82,
+"pauses": [],
+"pitch": 188,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "102-r1-calm",
+"fail": []
+}
+},
+"c2-0448": {
+"c2-0448.1": {
+"heard": "a teapot,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.38,
+"speech_sec": 0.88,
+"wpm": 136,
+"wpm_no_pauses": 136,
+"pauses": [],
+"pitch": 185,
+"peak_db": -3.0999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "102-r1-calm",
+"fail": []
+}
+},
+"c2-0449": {
+"c2-0449.1": {
+"heard": "a garden gate,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.39,
+"speech_sec": 1.76,
+"wpm": 102,
+"wpm_no_pauses": 132,
+"pauses": [
+0.4
+],
+"pitch": 160,
+"peak_db": -4.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "102-r1-calm",
+"fail": []
+}
+},
+"c2-0450": {
+"c2-0450.1": {
+"heard": "a parrot,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.42,
+"speech_sec": 0.8,
+"wpm": 150,
+"wpm_no_pauses": 150,
+"pauses": [],
+"pitch": 209,
+"peak_db": -4.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "102-r1-calm",
+"fail": []
+}
+},
+"c2-0451": {
+"c2-0451.1": {
+"heard": "a sandcastle,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.94,
+"speech_sec": 1.66,
+"wpm": 72,
+"wpm_no_pauses": 105,
+"pauses": [
+0.52
+],
+"pitch": 169,
+"peak_db": -3.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "102-r1-calm",
+"fail": []
+}
+},
+"c2-0452": {
+"c2-0452.1": {
+"heard": "a stamp,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.47,
+"speech_sec": 0.76,
+"wpm": 158,
+"wpm_no_pauses": 158,
+"pauses": [],
+"pitch": 167,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "102-r1-calm",
+"fail": []
+}
+},
+"c2-0453": {
+"c2-0453.1": {
+"heard": "a wheelbarrow,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.62,
+"speech_sec": 0.92,
+"wpm": 130,
+"wpm_no_pauses": 130,
+"pauses": [],
+"pitch": 180,
+"peak_db": -6.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "102-r1-calm",
+"fail": []
+}
+},
+"c2-0454": {
+"c2-0454.1": {
+"heard": "a candle,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.08,
+"speech_sec": 1.82,
+"wpm": 66,
+"wpm_no_pauses": 66,
+"pauses": [],
+"pitch": 188,
+"peak_db": -6.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "102-r1-calm",
+"fail": []
+}
+},
+"c2-0455": {
+"c2-0455.1": {
+"heard": "a pair of slippers,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.61,
+"speech_sec": 1.4,
+"wpm": 171,
+"wpm_no_pauses": 171,
+"pauses": [],
+"pitch": 194,
+"peak_db": -5.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "102-r1-calm",
+"fail": []
+}
+},
+"c2-0456": {
+"c2-0456.1": {
+"heard": "a pumpkin,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.39,
+"speech_sec": 0.96,
+"wpm": 125,
+"wpm_no_pauses": 125,
+"pauses": [],
+"pitch": 197,
+"peak_db": -1.100000023841858,
+"clicks": 0,
+"cut_off": false,
+"chunk": "102-r1-calm",
+"fail": []
+}
+},
+"c2-0457": {
+"c2-0457.1": {
+"heard": "a windmill,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.39,
+"speech_sec": 0.86,
+"wpm": 140,
+"wpm_no_pauses": 140,
+"pauses": [],
+"pitch": 170,
+"peak_db": -5.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "102-r1-calm",
+"fail": []
+}
+},
+"c2-0458": {
+"c2-0458.1": {
+"heard": "a dragonfly,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.35,
+"speech_sec": 1.88,
+"wpm": 64,
+"wpm_no_pauses": 64,
+"pauses": [],
+"pitch": 209,
+"peak_db": -4.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "102-r1-calm",
+"fail": []
+}
+},
+"c2-0459": {
+"c2-0459.1": {
+"heard": "a wooden horse.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.68,
+"speech_sec": 1.1,
+"wpm": 164,
+"wpm_no_pauses": 164,
+"pauses": [],
+"pitch": 161,
+"peak_db": -4.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "102-r1-calm",
+"fail": []
+}
 }
 }
