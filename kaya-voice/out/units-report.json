@@ -27603,5 +27603,336 @@
 "pace"
 ]
 }
+},
+"c2-0133": {
+"c2-0133.1": {
+"heard": "Let them close once more,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.82,
+"speech_sec": 2.42,
+"wpm": 124,
+"wpm_no_pauses": 124,
+"pauses": [],
+"pitch": 182,
+"peak_db": -4.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "089-r1-calm",
+"fail": []
+}
+},
+"c2-0134": {
+"c2-0134.1": {
+"heard": "a smaller light this time.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.81,
+"speech_sec": 1.96,
+"wpm": 153,
+"wpm_no_pauses": 153,
+"pauses": [],
+"pitch": 197,
+"peak_db": -3.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "089-r1-calm",
+"fail": []
+}
+},
+"c2-0135": {
+"c2-0135.1": {
+"heard": "Rest with it.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.82,
+"speech_sec": 1.24,
+"wpm": 145,
+"wpm_no_pauses": 145,
+"pauses": [],
+"pitch": 156,
+"peak_db": -1.7999999523162842,
+"clicks": 0,
+"cut_off": false,
+"chunk": "089-r1-calm",
+"fail": []
+}
+},
+"c2-0136": {
+"c2-0136.1": {
+"heard": "If your eyes feel tired, they can stay closed now.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.45,
+"speech_sec": 5.04,
+"wpm": 119,
+"wpm_no_pauses": 159,
+"pauses": [
+0.94,
+0.32
+],
+"pitch": 194,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "089-r1-calm",
+"fail": []
+}
+},
+"c2-0137": {
+"c2-0137.1": {
+"heard": "Rub your palms together until they're warm and rest them over your eyes.",
+"match": 1.0,
+"misses": 0,
+"sec": 8.6,
+"speech_sec": 8.28,
+"wpm": 101,
+"wpm_no_pauses": 101,
+"pauses": [],
+"pitch": 168,
+"peak_db": -5.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "089-r1-calm",
+"fail": []
+}
+},
+"c2-0138": {
+"c2-0138.1": {
+"heard": "Let the dark be kind to them.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.91,
+"speech_sec": 3.76,
+"wpm": 112,
+"wpm_no_pauses": 112,
+"pauses": [],
+"pitch": 176,
+"peak_db": -4.400000095367432,
+"clicks": 1,
+"cut_off": false,
+"chunk": "089-r1-calm",
+"fail": [
+"clicks"
+]
+}
+},
+"c2-0139": {
+"c2-0139.1": {
+"heard": "Then come back.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.9,
+"speech_sec": 1.82,
+"wpm": 99,
+"wpm_no_pauses": 99,
+"pauses": [],
+"pitch": 205,
+"peak_db": -12.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "089-r1-calm",
+"fail": []
+}
+},
+"c2-0141": {
+"c2-0141.1": {
+"heard": "Let your lips close, your teeth a little apart, your jaw loose,",
+"match": 1.0,
+"misses": 0,
+"sec": 8.0,
+"speech_sec": 7.82,
+"wpm": 92,
+"wpm_no_pauses": 92,
+"pauses": [],
+"pitch": 179,
+"peak_db": -6.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "089-r1-calm",
+"fail": []
+}
+},
+"c2-0142": {
+"c2-0142.1": {
+"heard": "and hum all the way out.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.84,
+"speech_sec": 2.6,
+"wpm": 138,
+"wpm_no_pauses": 138,
+"pauses": [],
+"pitch": 182,
+"peak_db": -7.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "089-r1-calm",
+"fail": []
+}
+},
+"c2-0143": {
+"c2-0143.1": {
+"heard": "Low and easy, like a bee.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.82,
+"speech_sec": 3.5,
+"wpm": 103,
+"wpm_no_pauses": 103,
+"pauses": [],
+"pitch": 192,
+"peak_db": -8.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "089-r1-calm",
+"fail": []
+}
+},
+"c2-0144": {
+"c2-0144.1": {
+"heard": "Soft is enough.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.27,
+"speech_sec": 2.2,
+"wpm": 82,
+"wpm_no_pauses": 82,
+"pauses": [],
+"pitch": 162,
+"peak_db": -8.899999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "089-r1-calm",
+"fail": []
+}
+},
+"c2-0145": {
+"c2-0145.1": {
+"heard": "Feel it in your lips,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.78,
+"speech_sec": 2.56,
+"wpm": 117,
+"wpm_no_pauses": 117,
+"pauses": [],
+"pitch": 160,
+"peak_db": -11.899999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "089-r1-calm",
+"fail": []
+}
+},
+"c2-0146": {
+"c2-0146.1": {
+"heard": "the front of your head.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.23,
+"speech_sec": 2.08,
+"wpm": 144,
+"wpm_no_pauses": 144,
+"pauses": [],
+"pitch": 192,
+"peak_db": -9.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "089-r1-calm",
+"fail": []
+}
+},
+"c2-0147": {
+"c2-0147.1": {
+"heard": "If you like, close your ears gently with your thumbs and hum again.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.45,
+"speech_sec": 5.06,
+"wpm": 154,
+"wpm_no_pauses": 154,
+"pauses": [],
+"pitch": 173,
+"peak_db": -7.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "089-r1-calm",
+"fail": []
+}
+},
+"c2-0148": {
+"c2-0148.1": {
+"heard": "A little lower,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.13,
+"speech_sec": 2.0,
+"wpm": 90,
+"wpm_no_pauses": 90,
+"pauses": [],
+"pitch": 179,
+"peak_db": -8.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "089-r1-calm",
+"fail": []
+}
+},
+"c2-0149": {
+"c2-0149.1": {
+"heard": "a little longer,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.64,
+"speech_sec": 1.54,
+"wpm": 117,
+"wpm_no_pauses": 117,
+"pauses": [],
+"pitch": 156,
+"peak_db": -10.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "089-r1-calm",
+"fail": []
+}
+},
+"c2-0150": {
+"c2-0150.1": {
+"heard": "never a strain.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.89,
+"speech_sec": 1.62,
+"wpm": 111,
+"wpm_no_pauses": 138,
+"pauses": [
+0.32
+],
+"pitch": 209,
+"peak_db": -9.899999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "089-r1-calm",
+"fail": []
+}
+},
+"c2-0151": {
+"c2-0151.1": {
+"heard": "After each hum, wait a moment.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.24,
+"speech_sec": 2.78,
+"wpm": 129,
+"wpm_no_pauses": 129,
+"pauses": [],
+"pitch": 189,
+"peak_db": -9.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "089-r1-calm",
+"fail": []
+}
 }
 }
