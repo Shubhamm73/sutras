@@ -25794,5 +25794,389 @@
 "chunk": "083-r1-calm",
 "fail": []
 }
+},
+"c2-0039": {
+"c2-0039.1": {
+"heard": "Let the breath become so quiet that you can hardly hear it.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.2,
+"speech_sec": 5.74,
+"wpm": 125,
+"wpm_no_pauses": 141,
+"pauses": [
+0.62
+],
+"pitch": 180,
+"peak_db": -1.399999976158142,
+"clicks": 0,
+"cut_off": false,
+"chunk": "084-r1-calm",
+"fail": []
+}
+},
+"c2-0040": {
+"c2-0040.1": {
+"heard": "Notice which side feels wider today.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.55,
+"speech_sec": 3.94,
+"wpm": 91,
+"wpm_no_pauses": 109,
+"pauses": [
+0.64
+],
+"pitch": 194,
+"peak_db": -3.700000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "084-r1-calm",
+"fail": []
+}
+},
+"c2-0041": {
+"c2-0041.1": {
+"heard": "When you are ready, finish on the left and let your hand come down,",
+"match": 1.0,
+"misses": 0,
+"sec": 7.67,
+"speech_sec": 6.78,
+"wpm": 124,
+"wpm_no_pauses": 174,
+"pauses": [
+0.54,
+0.52,
+0.9
+],
+"pitch": 188,
+"peak_db": -4.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "084-r1-calm",
+"fail": []
+}
+},
+"c2-0042": {
+"c2-0042.1": {
+"heard": "both sides open.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.99,
+"speech_sec": 1.92,
+"wpm": 94,
+"wpm_no_pauses": 113,
+"pauses": [
+0.32
+],
+"pitch": 178,
+"peak_db": -4.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "084-r1-calm",
+"fail": []
+}
+},
+"c2-0043": {
+"c2-0043.1": {
+"heard": "Sit and feel how even it is.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.22,
+"speech_sec": 3.64,
+"wpm": 115,
+"wpm_no_pauses": 115,
+"pauses": [],
+"pitch": 198,
+"peak_db": -2.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "084-r1-calm",
+"fail": []
+}
+},
+"c2-0044": {
+"c2-0044.1": {
+"heard": "Something feels heavy,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.77,
+"speech_sec": 1.58,
+"wpm": 114,
+"wpm_no_pauses": 114,
+"pauses": [],
+"pitch": 231,
+"peak_db": -3.5999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "084-r1-calm",
+"fail": []
+}
+},
+"c2-0045": {
+"c2-0045.1": {
+"heard": "you don't have to fix it here.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.2,
+"speech_sec": 1.56,
+"wpm": 308,
+"wpm_no_pauses": 308,
+"pauses": [],
+"pitch": 226,
+"peak_db": -5.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "084-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"c2-0046": {
+"c2-0046.1": {
+"heard": "Give it a name quietly.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.41,
+"speech_sec": 2.96,
+"wpm": 101,
+"wpm_no_pauses": 127,
+"pauses": [
+0.6
+],
+"pitch": 176,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "084-r1-calm",
+"fail": []
+}
+},
+"c2-0047": {
+"c2-0047.1": {
+"heard": "Worry,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.79,
+"speech_sec": 0.82,
+"wpm": 73,
+"wpm_no_pauses": 73,
+"pauses": [],
+"pitch": 183,
+"peak_db": -4.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "084-r1-calm",
+"fail": []
+}
+},
+"c2-0048": {
+"c2-0048.1": {
+"heard": "anger,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.31,
+"speech_sec": 0.68,
+"wpm": 88,
+"wpm_no_pauses": 88,
+"pauses": [],
+"pitch": 185,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "084-r1-calm",
+"fail": []
+}
+},
+"c2-0049": {
+"c2-0049.1": {
+"heard": "tired,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.42,
+"speech_sec": 1.36,
+"wpm": 44,
+"wpm_no_pauses": 44,
+"pauses": [],
+"pitch": 202,
+"peak_db": -7.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "084-r1-calm",
+"fail": []
+}
+},
+"c2-0050": {
+"c2-0050.1": {
+"heard": "any word will do.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.23,
+"speech_sec": 1.0,
+"wpm": 240,
+"wpm_no_pauses": 240,
+"pauses": [],
+"pitch": 209,
+"peak_db": -5.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "084-r1-calm",
+"fail": []
+}
+},
+"c2-0051": {
+"c2-0051.1": {
+"heard": "Now find where it sits.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.2,
+"speech_sec": 3.02,
+"wpm": 99,
+"wpm_no_pauses": 114,
+"pauses": [
+0.38
+],
+"pitch": 218,
+"peak_db": -3.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "084-r1-calm",
+"fail": []
+}
+},
+"c2-0052": {
+"c2-0052.1": {
+"heard": "Your chest,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.47,
+"speech_sec": 0.76,
+"wpm": 158,
+"wpm_no_pauses": 158,
+"pauses": [],
+"pitch": 195,
+"peak_db": -8.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "084-r1-calm",
+"fail": []
+}
+},
+"c2-0053": {
+"c2-0053.1": {
+"heard": "your throat,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.82,
+"speech_sec": 1.08,
+"wpm": 111,
+"wpm_no_pauses": 111,
+"pauses": [],
+"pitch": 180,
+"peak_db": -7.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "084-r1-calm",
+"fail": []
+}
+},
+"c2-0054": {
+"c2-0054.1": {
+"heard": "your belly.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.57,
+"speech_sec": 0.6,
+"wpm": 200,
+"wpm_no_pauses": 200,
+"pauses": [],
+"pitch": 177,
+"peak_db": -6.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "084-r1-calm",
+"fail": []
+}
+},
+"c2-0055": {
+"c2-0055.1": {
+"heard": "Rest a hand there if you like.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.23,
+"speech_sec": 2.16,
+"wpm": 194,
+"wpm_no_pauses": 228,
+"pauses": [
+0.32
+],
+"pitch": 199,
+"peak_db": -3.799999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "084-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"c2-0056": {
+"c2-0056.1": {
+"heard": "And tell it softly, you can be here.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.61,
+"speech_sec": 5.28,
+"wpm": 91,
+"wpm_no_pauses": 180,
+"pauses": [
+0.9,
+0.44,
+1.28
+],
+"pitch": 195,
+"peak_db": -4.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "084-r1-calm",
+"fail": []
+}
+},
+"c2-0057": {
+"c2-0057.1": {
+"heard": "You are not letting it win,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.83,
+"speech_sec": 2.02,
+"wpm": 178,
+"wpm_no_pauses": 178,
+"pauses": [],
+"pitch": 183,
+"peak_db": -4.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "084-r1-calm",
+"fail": []
+}
+},
+"c2-0058": {
+"c2-0058.1": {
+"heard": "you are letting it land.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.92,
+"speech_sec": 1.64,
+"wpm": 183,
+"wpm_no_pauses": 183,
+"pauses": [],
+"pitch": 183,
+"peak_db": -8.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "084-r1-calm",
+"fail": []
+}
 }
 }
