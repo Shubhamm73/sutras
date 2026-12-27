@@ -1,7 +1,7 @@
 {
- "spent_usd": 1.06747,
- "calls": 156,
- "audio_tokens": 117816,
+ "spent_usd": 1.07941,
+ "calls": 157,
+ "audio_tokens": 119134,
  "done": {
   "s2-Sulafat-A-med1.1": 0.00033,
   "s2-Sulafat-A-med1.2": 0.00044,
@@ -92,7 +92,8 @@
   "075-r1-move": 0.00329,
   "076-r2-move": 0.00518,
   "077-r3-move": 0.00165,
-  "078-r1-move": 0.008
+  "078-r1-move": 0.008,
+  "079-r1-calm": 0.01194
  },
  "lost": {
   "usd": 0.04855,
@@ -5959,12 +5960,61 @@
    "takes": 1,
    "ok": true,
    "best": "g111c.1"
+  },
+  "c2-0002": {
+   "takes": 1,
+   "ok": true,
+   "best": "c2-0002.1"
+  },
+  "c2-0401": {
+   "takes": 1,
+   "ok": true,
+   "best": "c2-0401.1"
+  },
+  "c2-0326": {
+   "takes": 1,
+   "ok": true,
+   "best": "c2-0326.1"
+  },
+  "c2-0617": {
+   "takes": 1,
+   "ok": false
+  },
+  "c2-0204": {
+   "takes": 1,
+   "ok": true,
+   "best": "c2-0204.1"
+  },
+  "c2-0534": {
+   "takes": 1,
+   "ok": true,
+   "best": "c2-0534.1"
+  },
+  "c2-0140": {
+   "takes": 1,
+   "ok": true,
+   "best": "c2-0140.1"
+  },
+  "c2-0159": {
+   "takes": 1,
+   "ok": true,
+   "best": "c2-0159.1"
+  },
+  "c2-0285": {
+   "takes": 1,
+   "ok": true,
+   "best": "c2-0285.1"
+  },
+  "c2-0314": {
+   "takes": 1,
+   "ok": false
   }
  },
  "day_calls": {
-  "2026-12-25": 78
+  "2026-12-25": 78,
+  "2026-12-26": 1
  },
- "seq": 78,
+ "seq": 79,
  "probe": {
   "pitch": 172.5,
   "wpm": 188.0,

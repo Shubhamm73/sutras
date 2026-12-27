@@ -24206,5 +24206,208 @@
 "chunk": "078-r1-move",
 "fail": []
 }
+},
+"c2-0002": {
+"c2-0002.1": {
+"heard": "Let your feet rest flat and your hands go loose.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.5,
+"speech_sec": 4.92,
+"wpm": 122,
+"wpm_no_pauses": 136,
+"pauses": [
+0.52
+],
+"pitch": 186,
+"peak_db": -4.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "079-r1-calm",
+"fail": []
+}
+},
+"c2-0401": {
+"c2-0401.1": {
+"heard": "You can stop following whenever you like.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.75,
+"speech_sec": 2.9,
+"wpm": 145,
+"wpm_no_pauses": 145,
+"pauses": [],
+"pitch": 172,
+"peak_db": -4.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "079-r1-calm",
+"fail": []
+}
+},
+"c2-0326": {
+"c2-0326.1": {
+"heard": "You can say the number with me in your mind.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.07,
+"speech_sec": 4.44,
+"wpm": 135,
+"wpm_no_pauses": 178,
+"pauses": [
+0.34,
+0.32,
+0.4
+],
+"pitch": 170,
+"peak_db": -8.899999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "079-r1-calm",
+"fail": []
+}
+},
+"c2-0617": {
+"c2-0617.1": {
+"heard": "Now count your breaths backward from 27.",
+"match": 0.8,
+"misses": 3,
+"sec": 4.43,
+"speech_sec": 4.14,
+"wpm": 116,
+"wpm_no_pauses": 116,
+"pauses": [],
+"pitch": 201,
+"peak_db": -9.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "079-r1-calm",
+"fail": [
+"words"
+]
+}
+},
+"c2-0204": {
+"c2-0204.1": {
+"heard": "Feel it loosen a little with every breath out.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.81,
+"speech_sec": 5.58,
+"wpm": 97,
+"wpm_no_pauses": 111,
+"pauses": [
+0.7
+],
+"pitch": 177,
+"peak_db": -7.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "079-r1-calm",
+"fail": []
+}
+},
+"c2-0534": {
+"c2-0534.1": {
+"heard": "A man selling tea walks by with nobody to sell it to.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.71,
+"speech_sec": 5.06,
+"wpm": 142,
+"wpm_no_pauses": 155,
+"pauses": [
+0.4
+],
+"pitch": 192,
+"peak_db": -3.9000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "079-r1-calm",
+"fail": []
+}
+},
+"c2-0140": {
+"c2-0140.1": {
+"heard": "This one has a sound in it, and the sound is yours.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.77,
+"speech_sec": 5.12,
+"wpm": 141,
+"wpm_no_pauses": 171,
+"pauses": [
+0.36,
+0.54
+],
+"pitch": 180,
+"peak_db": -4.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "079-r1-calm",
+"fail": []
+}
+},
+"c2-0159": {
+"c2-0159.1": {
+"heard": "It opens, it rounds, and it closes in a hum.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.99,
+"speech_sec": 5.08,
+"wpm": 118,
+"wpm_no_pauses": 141,
+"pauses": [
+0.32,
+0.5
+],
+"pitch": 174,
+"peak_db": -6.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "079-r1-calm",
+"fail": []
+}
+},
+"c2-0285": {
+"c2-0285.1": {
+"heard": "If there's no wall beside you, rest your calves on a pillow,",
+"match": 1.0,
+"misses": 0,
+"sec": 5.45,
+"speech_sec": 4.96,
+"wpm": 157,
+"wpm_no_pauses": 194,
+"pauses": [
+0.62,
+0.32
+],
+"pitch": 192,
+"peak_db": -8.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "079-r1-calm",
+"fail": []
+}
+},
+"c2-0314": {
+"c2-0314.1": {
+"heard": "and if you ever feel lightheaded, just breathe as you like.",
+"match": 0.87,
+"misses": 3,
+"sec": 5.24,
+"speech_sec": 5.1,
+"wpm": 141,
+"wpm_no_pauses": 141,
+"pauses": [],
+"pitch": 188,
+"peak_db": -8.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "079-r1-calm",
+"fail": [
+"words"
+]
+}
 }
 }
