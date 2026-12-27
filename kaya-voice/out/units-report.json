@@ -31490,5 +31490,519 @@
 "chunk": "098-r1-calm",
 "fail": []
 }
+},
+"c2-0352": {
+"c2-0352.1": {
+"heard": "31,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.11,
+"speech_sec": 0.76,
+"wpm": 158,
+"wpm_no_pauses": 158,
+"pauses": [],
+"pitch": 214,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "099-r1-calm",
+"fail": []
+}
+},
+"c2-0353": {
+"c2-0353.1": {
+"heard": "30,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.58,
+"speech_sec": 0.52,
+"wpm": 115,
+"wpm_no_pauses": 115,
+"pauses": [],
+"pitch": 174,
+"peak_db": -4.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "099-r1-calm",
+"fail": []
+}
+},
+"c2-0354": {
+"c2-0354.1": {
+"heard": "29,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.75,
+"speech_sec": 0.96,
+"wpm": 125,
+"wpm_no_pauses": 125,
+"pauses": [],
+"pitch": 198,
+"peak_db": -6.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "099-r1-calm",
+"fail": []
+}
+},
+"c2-0355": {
+"c2-0355.1": {
+"heard": "28,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.55,
+"speech_sec": 0.98,
+"wpm": 122,
+"wpm_no_pauses": 122,
+"pauses": [],
+"pitch": 194,
+"peak_db": -9.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "099-r1-calm",
+"fail": []
+}
+},
+"c2-0356": {
+"c2-0356.1": {
+"heard": "27,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.56,
+"speech_sec": 1.62,
+"wpm": 74,
+"wpm_no_pauses": 125,
+"pauses": [
+0.66
+],
+"pitch": 180,
+"peak_db": -4.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "099-r1-calm",
+"fail": []
+}
+},
+"c2-0357": {
+"c2-0357.1": {
+"heard": "26,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.6,
+"speech_sec": 1.4,
+"wpm": 86,
+"wpm_no_pauses": 120,
+"pauses": [
+0.4
+],
+"pitch": 176,
+"peak_db": -5.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "099-r1-calm",
+"fail": []
+}
+},
+"c2-0358": {
+"c2-0358.1": {
+"heard": "25,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.14,
+"speech_sec": 2.46,
+"wpm": 49,
+"wpm_no_pauses": 56,
+"pauses": [
+0.32
+],
+"pitch": 173,
+"peak_db": -7.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "099-r1-calm",
+"fail": []
+}
+},
+"c2-0359": {
+"c2-0359.1": {
+"heard": "24,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.36,
+"speech_sec": 1.06,
+"wpm": 113,
+"wpm_no_pauses": 113,
+"pauses": [],
+"pitch": 180,
+"peak_db": -8.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "099-r1-calm",
+"fail": []
+}
+},
+"c2-0360": {
+"c2-0360.1": {
+"heard": "23,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.34,
+"speech_sec": 0.74,
+"wpm": 162,
+"wpm_no_pauses": 162,
+"pauses": [],
+"pitch": 182,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "099-r1-calm",
+"fail": []
+}
+},
+"c2-0361": {
+"c2-0361.1": {
+"heard": "22,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.76,
+"speech_sec": 0.72,
+"wpm": 167,
+"wpm_no_pauses": 167,
+"pauses": [],
+"pitch": 170,
+"peak_db": -6.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "099-r1-calm",
+"fail": []
+}
+},
+"c2-0362": {
+"c2-0362.1": {
+"heard": "21,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.2,
+"speech_sec": 1.0,
+"wpm": 120,
+"wpm_no_pauses": 120,
+"pauses": [],
+"pitch": 168,
+"peak_db": -8.899999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "099-r1-calm",
+"fail": []
+}
+},
+"c2-0363": {
+"c2-0363.1": {
+"heard": "20,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.48,
+"speech_sec": 0.48,
+"wpm": 125,
+"wpm_no_pauses": 125,
+"pauses": [],
+"pitch": 161,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "099-r1-calm",
+"fail": []
+}
+},
+"c2-0364": {
+"c2-0364.1": {
+"heard": "18,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.04,
+"speech_sec": 1.26,
+"wpm": 48,
+"wpm_no_pauses": 73,
+"pauses": [
+0.44
+],
+"pitch": 203,
+"peak_db": -7.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "099-r1-calm",
+"fail": []
+}
+},
+"c2-0365": {
+"c2-0365.1": {
+"heard": "16,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.79,
+"speech_sec": 2.46,
+"wpm": 24,
+"wpm_no_pauses": 43,
+"pauses": [
+0.3,
+0.42,
+0.34
+],
+"pitch": 192,
+"peak_db": -6.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "099-r1-calm",
+"fail": []
+}
+},
+"c2-0366": {
+"c2-0366.1": {
+"heard": "14,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.4,
+"speech_sec": 1.02,
+"wpm": 59,
+"wpm_no_pauses": 59,
+"pauses": [],
+"pitch": 188,
+"peak_db": -10.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "099-r1-calm",
+"fail": []
+}
+},
+"c2-0367": {
+"c2-0367.1": {
+"heard": "12,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.82,
+"speech_sec": 0.68,
+"wpm": 88,
+"wpm_no_pauses": 88,
+"pauses": [],
+"pitch": 174,
+"peak_db": -7.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "099-r1-calm",
+"fail": []
+}
+},
+"c2-0368": {
+"c2-0368.1": {
+"heard": "10,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.69,
+"speech_sec": 0.72,
+"wpm": 83,
+"wpm_no_pauses": 83,
+"pauses": [],
+"pitch": 197,
+"peak_db": -7.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "099-r1-calm",
+"fail": []
+}
+},
+"c2-0369": {
+"c2-0369.1": {
+"heard": "8,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.06,
+"speech_sec": 0.9,
+"wpm": 67,
+"wpm_no_pauses": 67,
+"pauses": [],
+"pitch": 238,
+"peak_db": -11.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "099-r1-calm",
+"fail": []
+}
+},
+"c2-0370": {
+"c2-0370.1": {
+"heard": "6,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.66,
+"speech_sec": 0.68,
+"wpm": 88,
+"wpm_no_pauses": 88,
+"pauses": [],
+"pitch": 216,
+"peak_db": -5.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "099-r1-calm",
+"fail": []
+}
+},
+"c2-0371": {
+"c2-0371.1": {
+"heard": "4.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.69,
+"speech_sec": 0.5,
+"wpm": 120,
+"wpm_no_pauses": 120,
+"pauses": [],
+"pitch": 171,
+"peak_db": -3.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "099-r1-calm",
+"fail": []
+}
+},
+"c2-0372": {
+"c2-0372.1": {
+"heard": "The day is over and some of it is still in your head.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.37,
+"speech_sec": 4.38,
+"wpm": 178,
+"wpm_no_pauses": 223,
+"pauses": [
+0.88
+],
+"pitch": 200,
+"peak_db": -2.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "099-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"c2-0373": {
+"c2-0373.1": {
+"heard": "Let's put it down.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.01,
+"speech_sec": 1.84,
+"wpm": 163,
+"wpm_no_pauses": 254,
+"pauses": [
+0.66
+],
+"pitch": 176,
+"peak_db": -3.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "099-r1-calm",
+"fail": []
+}
+},
+"c2-0374": {
+"c2-0374.1": {
+"heard": "Picture a shelf by the door.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.16,
+"speech_sec": 1.72,
+"wpm": 209,
+"wpm_no_pauses": 209,
+"pauses": [],
+"pitch": 191,
+"peak_db": -5.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "099-r1-calm",
+"fail": []
+}
+},
+"c2-0375": {
+"c2-0375.1": {
+"heard": "What is the first thing still turning?",
+"match": 1.0,
+"misses": 0,
+"sec": 3.25,
+"speech_sec": 2.7,
+"wpm": 156,
+"wpm_no_pauses": 183,
+"pauses": [
+0.4
+],
+"pitch": 196,
+"peak_db": -5.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "099-r1-calm",
+"fail": []
+}
+},
+"c2-0376": {
+"c2-0376.1": {
+"heard": "Give it a short name.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.31,
+"speech_sec": 1.3,
+"wpm": 231,
+"wpm_no_pauses": 231,
+"pauses": [],
+"pitch": 189,
+"peak_db": -10.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "099-r1-calm",
+"fail": []
+}
+},
+"c2-0377": {
+"c2-0377.1": {
+"heard": "Wrap it up and set it on the shelf.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.58,
+"speech_sec": 2.76,
+"wpm": 196,
+"wpm_no_pauses": 267,
+"pauses": [
+0.74
+],
+"pitch": 190,
+"peak_db": -4.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "099-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"c2-0378": {
+"c2-0378.1": {
+"heard": "It will still be there in the morning.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.66,
+"speech_sec": 2.46,
+"wpm": 195,
+"wpm_no_pauses": 233,
+"pauses": [
+0.4
+],
+"pitch": 170,
+"peak_db": -7.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "099-r1-calm",
+"fail": [
+"pace"
+]
+}
 }
 }
