@@ -30070,6 +30070,25 @@
 "fail": [
 "pace"
 ]
+},
+"c2-0247.2": {
+"heard": "We'll tighten one part at a time, and then let it drop.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.31,
+"speech_sec": 6.18,
+"wpm": 126,
+"wpm_no_pauses": 147,
+"pauses": [
+0.52,
+0.34
+],
+"pitch": 186,
+"peak_db": -3.0999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "111-r2-calm",
+"fail": []
 }
 },
 "c2-0248": {
@@ -30334,6 +30353,22 @@
 "fail": [
 "pace"
 ]
+},
+"c2-0261.2": {
+"heard": "Let it be firm for a moment,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.36,
+"speech_sec": 3.14,
+"wpm": 134,
+"wpm_no_pauses": 134,
+"pauses": [],
+"pitch": 188,
+"peak_db": -6.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "111-r2-calm",
+"fail": []
 }
 },
 "c2-0262": {
@@ -30488,6 +30523,22 @@
 "fail": [
 "pace"
 ]
+},
+"c2-0269.2": {
+"heard": "all the way up to your ears.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.79,
+"speech_sec": 3.64,
+"wpm": 115,
+"wpm_no_pauses": 115,
+"pauses": [],
+"pitch": 186,
+"peak_db": -6.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "111-r2-calm",
+"fail": []
 }
 },
 "c2-0270": {
@@ -30814,6 +30865,24 @@
 "fail": [
 "not found"
 ]
+},
+"c2-0288.2": {
+"heard": "There's no more moving to do.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.45,
+"speech_sec": 6.34,
+"wpm": 66,
+"wpm_no_pauses": 66,
+"pauses": [],
+"pitch": 176,
+"peak_db": -9.899999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "111-r2-calm",
+"fail": [
+"pace"
+]
 }
 },
 "c2-0289": {
@@ -30852,6 +30921,24 @@
 "fail": [
 "pace"
 ]
+},
+"c2-0290.2": {
+"heard": "Then you can say it silently a few times.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.73,
+"speech_sec": 3.52,
+"wpm": 153,
+"wpm_no_pauses": 169,
+"pauses": [
+0.32
+],
+"pitch": 195,
+"peak_db": -5.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "111-r2-calm",
+"fail": []
 }
 },
 "c2-0291": {
@@ -31414,6 +31501,22 @@
 "fail": [
 "pace"
 ]
+},
+"c2-0321.2": {
+"heard": "Let your breath find its own way now.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.68,
+"speech_sec": 5.58,
+"wpm": 86,
+"wpm_no_pauses": 86,
+"pauses": [],
+"pitch": 197,
+"peak_db": -7.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "111-r2-calm",
+"fail": []
 }
 },
 "c2-0322": {
@@ -31584,6 +31687,22 @@
 "fail": [
 "pace"
 ]
+},
+"c2-0331.2": {
+"heard": "You don't have to reach the end.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.63,
+"speech_sec": 4.52,
+"wpm": 106,
+"wpm_no_pauses": 106,
+"pauses": [],
+"pitch": 180,
+"peak_db": -7.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "111-r2-calm",
+"fail": []
 }
 },
 "c2-0332": {
@@ -31613,12 +31732,26 @@
 "fail": [
 "not found"
 ]
+},
+"c2-0333.2": {
+"error": "not found in the reading",
+"chunk": "111-r2-calm",
+"fail": [
+"not found"
+]
 }
 },
 "c2-0334": {
 "c2-0334.1": {
 "error": "not found in the reading",
 "chunk": "098-r1-calm",
+"fail": [
+"not found"
+]
+},
+"c2-0334.2": {
+"error": "not found in the reading",
+"chunk": "111-r2-calm",
 "fail": [
 "not found"
 ]
@@ -31631,12 +31764,26 @@
 "fail": [
 "not found"
 ]
+},
+"c2-0335.2": {
+"error": "not found in the reading",
+"chunk": "111-r2-calm",
+"fail": [
+"not found"
+]
 }
 },
 "c2-0336": {
 "c2-0336.1": {
 "error": "not found in the reading",
 "chunk": "098-r1-calm",
+"fail": [
+"not found"
+]
+},
+"c2-0336.2": {
+"error": "not found in the reading",
+"chunk": "111-r2-calm",
 "fail": [
 "not found"
 ]
@@ -31649,12 +31796,26 @@
 "fail": [
 "not found"
 ]
+},
+"c2-0337.2": {
+"error": "not found in the reading",
+"chunk": "111-r2-calm",
+"fail": [
+"not found"
+]
 }
 },
 "c2-0338": {
 "c2-0338.1": {
 "error": "not found in the reading",
 "chunk": "098-r1-calm",
+"fail": [
+"not found"
+]
+},
+"c2-0338.2": {
+"error": "not found in the reading",
+"chunk": "111-r2-calm",
 "fail": [
 "not found"
 ]
@@ -31667,6 +31828,13 @@
 "fail": [
 "not found"
 ]
+},
+"c2-0339.2": {
+"error": "not found in the reading",
+"chunk": "111-r2-calm",
+"fail": [
+"not found"
+]
 }
 },
 "c2-0340": {
@@ -31676,12 +31844,26 @@
 "fail": [
 "not found"
 ]
+},
+"c2-0340.2": {
+"error": "not found in the reading",
+"chunk": "111-r2-calm",
+"fail": [
+"not found"
+]
 }
 },
 "c2-0341": {
 "c2-0341.1": {
 "error": "not found in the reading",
 "chunk": "098-r1-calm",
+"fail": [
+"not found"
+]
+},
+"c2-0341.2": {
+"error": "not found in the reading",
+"chunk": "111-r2-calm",
 "fail": [
 "not found"
 ]
@@ -31705,6 +31887,22 @@
 "fail": [
 "words"
 ]
+},
+"c2-0342.2": {
+"heard": "Forty -one.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.14,
+"speech_sec": 1.08,
+"wpm": 111,
+"wpm_no_pauses": 111,
+"pauses": [],
+"pitch": 182,
+"peak_db": -10.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "111-r2-calm",
+"fail": []
 }
 },
 "c2-0343": {
