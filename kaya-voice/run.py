@@ -122,7 +122,11 @@ def recogniser():
 
 
 NUM = {'0': 'zero', '1': 'one', '2': 'two', '3': 'three', '4': 'four', '5': 'five', '6': 'six', '7': 'seven', '8': 'eight',
-       '9': 'nine', '10': 'ten', '11': 'eleven', '12': 'twelve', '15': 'fifteen', '20': 'twenty', '30': 'thirty'}
+       '9': 'nine', '10': 'ten', '11': 'eleven', '12': 'twelve', '13': 'thirteen', '14': 'fourteen', '15': 'fifteen', '16': 'sixteen',
+       '17': 'seventeen', '18': 'eighteen', '19': 'nineteen'}
+for _t, _w in zip(range(20, 100, 10), ['twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety']):
+    for _u in range(10): NUM[str(_t + _u)] = _w + ('' if _u == 0 else ' ' + NUM[str(_u)])
+NUM['100'] = 'one hundred'
 CONTR = {"you'll": 'you will', "i'll": 'i will', "it's": 'it is', "let's": 'let us', "you're": 'you are', "don't": 'do not',
          "that's": 'that is', "i'm": 'i am', "we'll": 'we will', "there's": 'there is', "you've": 'you have', "can't": 'cannot',
          "won't": 'will not', "isn't": 'is not', "here's": 'here is', "what's": 'what is', "we're": 'we are', "they're": 'they are'}
@@ -256,7 +260,8 @@ pitches = []
 def verdict(u, m):
     why = []
     n_ = len(words(u['text']))
-    if m.get('match', 0) < float(JOB.get('min_match', 0.92)) and not (n_ >= 6 and m.get('misses', 99) <= 2):
+    same_letters = m.get('heard') is not None and ''.join(words(u['text'])) == ''.join(words(m['heard']))   # light-headed / lightheaded, twenty seven / 27
+    if m.get('match', 0) < float(JOB.get('min_match', 0.92)) and not (n_ >= 6 and m.get('misses', 99) <= 2) and not same_letters:
         why.append('words')   # one wrong word in a long line is usually the recogniser (Kegel, nudge), not the voice
     if m.get('clicks', 0): why.append('clicks')
     if m.get('cut_off'): why.append('cut off')
