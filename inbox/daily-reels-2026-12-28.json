@@ -1,0 +1,1675 @@
+{
+  "fmt": 3,
+  "date": "2026-12-28",
+  "updated": "2026-12-28T06:12:43+05:30",
+  "posts": [
+    {
+      "key": "roy-plunkett-teflon-cylinder",
+      "sub": "world",
+      "corner": "chemistry",
+      "idea": "Teflon discovered by cutting open a seemingly empty yet heavy gas cylinder",
+      "mood": "light",
+      "top": "In April 1938, a young chemist opened a full gas cylinder and heard nothing come out.",
+      "turn": [
+        "Roy Plunkett was trying to make a safer fridge gas at DuPont. His helper Jack Rebok opened the valve on a chilled cylinder of gas, and nothing hissed out. Yet the cylinder still felt far too heavy to be empty.",
+        "Instead of throwing it aside as a bad tank, they took off the valve and shook out a strange white powder. Then they cut the steel open. Inside, the gas had turned into a slick, waxy coat that nothing seemed to stick to."
+      ],
+      "line": "He thought the test was ruined, until his guests took home Teflon muffin tins.",
+      "more": [
+        "That white powder was {PTFE|A slick, heat-resistant plastic made of carbon and fluorine.}, which shrugs off heat, acid and friction far better than almost anything else in the lab.",
+        "When Plunkett told the story years later in 1986, he said the bits he scraped out with a wire did not match the weight of the tank. That is why they sawed it open to look inside.",
+        "Nonstick pans came years later. In 1951, the city of Philadelphia gave Plunkett the John Scott Medal, and everyone at the dinner went home with a Teflon-coated muffin tin.",
+        {
+          "q": "Was he trying to make cookware?",
+          "a": "No. He was looking for a new cooling gas to replace older ones like ammonia and sulfur dioxide, which sometimes poisoned workers and families."
+        }
+      ],
+      "s": [
+        [
+          "Wikipedia",
+          "https://en.wikipedia.org/wiki/Roy_J._Plunkett"
+        ],
+        [
+          "Science History Institute",
+          "https://www.sciencehistory.org/education/scientific-biographies/roy-j-plunkett/"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "On the morning of April 6, 1938, Jack Rebok, my assistant, selected one of the TFE cylinders that we had been using the previous day and set up the apparatus ready to go."
+        ],
+        [
+          1,
+          "When he opened the valve—to let the TFE gas flow under its own pressure from the cylinder—nothing happened"
+        ],
+        [
+          1,
+          "What I got out that way certainly didn't add up, so I knew there must be more, inside. Finally...we decided to cut open the cylinder."
+        ],
+        [
+          1,
+          "Attendees were given a Teflon-coated muffin tin to take home."
+        ],
+        [
+          2,
+          "When he and his helper prepared a cylinder for use, none of the gas came out—yet the cylinder weighed the same as before."
+        ],
+        [
+          2,
+          "Plunkett's first assignment at DuPont was researching new chlorofluorocarbon refrigerants"
+        ]
+      ],
+      "scene": {
+        "how": "opens",
+        "a": "barrel",
+        "b": "flask",
+        "light": "steel",
+        "light2": "lamp"
+      },
+      "tell": {
+        "tone": "play",
+        "turn": 1,
+        "say": [
+          "April nineteen thirty-eight की सुबह थी। Chemist Roy Plunkett और उनके helper Jack Rebok, DuPont में एक बेहतर fridge gas बनाने में लगे थे। Rebok ने एक ठंडे cylinder का valve खोला, पर एक बूंद हवा भी नहीं निकली।",
+          "ज़्यादातर लोग दूसरा tank उठा लेते। पर इसका weight तो भरा हुआ था। तो उन्होंने valve खोला, अंदर तार घुमाया, और आख़िरकार steel काट दिया। अंदर gas एक फिसलने वाले सफ़ेद powder में बदल चुकी थी। यही हादसा Teflon बना।",
+          "Funny thing is, nobody knew what to do with it at first. Its first real job was in the Manhattan Project, holding corrosive gas. Plunkett later worked on leaded petrol and Freon, while his old college roommate Paul Flory won the nineteen seventy-four Nobel Prize. Nineteen fifty-one में Philadelphia ने जब medal दिया, तो हर guest को एक Teflon muffin tin घर ले जाने को मिला।"
+        ],
+        "proof": [
+          [
+            2,
+            "Its first use was fulfilling the requirements of the gaseous diffusion process of the Manhattan Project for materials that could resist corrosion by fluorine or its compounds"
+          ],
+          [
+            2,
+            "His roommate for a time at this small college was Paul Flory, who would win the 1974 Nobel Prize in Chemistry"
+          ],
+          [
+            1,
+            "Later in his career, Plunkett was the chief chemist involved in the production of tetraethyllead, an antiknock agent that made gasoline"
+          ],
+          [
+            1,
+            "After that, he directed the production of Freon, DuPont's brand name for chlorofluorocarbon refrigerant."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "rachin-ravindra-mcg-four-fourteen",
+      "sub": "sport",
+      "idea": "Rachin Ravindra takes 4-14 at MCG as a batter bowling simple stump-to-stump spin",
+      "mood": "warm",
+      "top": "Day two in Melbourne was drifting along until New Zealand’s number four batter picked up the ball.",
+      "turn": [
+        "We mostly know Rachin Ravindra for how calmly he bats. On Sunday, though, he did his best work with left-arm spin. He took four wickets for just fourteen runs and bowled out Pat Cummins, Todd Murphy and Scott Boland to wrap Australia up for 228.",
+        "That put him right on top of the series wicket chart with ten at an average of 16.5. Then he walked out with the bat and stayed unbeaten on twenty-three as New Zealand closed at 109 for three."
+      ],
+      "line": "Even Australia’s spinner said there was no trick to it, just the ball aimed straight at the stumps.",
+      "more": [
+        "After stumps, Australian off-spinner Todd Murphy said he would try to copy that simple plan for the rest of the match. He told reporters there were no big spitting cobras, because it was just basic spin aimed straight at the stumps.",
+        "Earlier, Pat Cummins had lifted Australia from 142 for six with a gritty fifty-eight. It was his second half-century in two Tests, before Ravindra bowled him out.",
+        "New Zealand are already one-nil up after winning in Adelaide, and they have not won a Test series in Australia since 1985–86. If they hold on here, that long wait could finally end."
+      ],
+      "s": [
+        [
+          "The Guardian",
+          "https://www.theguardian.com/sport/2026/dec/27/australia-new-zealand-third-test-boxing-day-two-report"
+        ],
+        [
+          "ANI",
+          "https://www.aninews.in/news/sports/cricket/aus-vs-nz-3rd-test-test-hangs-in-balance-after-rachin-gets-four-aussies-take-early-wickets20261227170646/"
+        ],
+        [
+          "Wikipedia",
+          "https://en.wikipedia.org/wiki/Rachin_Ravindra"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "Ravindra cleaned up Australia's tail, finishing with career-best Test figures of 4-14, making the No 4 batter the leading wicket-taker in the series with 10 at an average of 16.5."
+        ],
+        [
+          1,
+          "The left-arm spinner claimed the final three wickets of Cummins, Murphy and Boland"
+        ],
+        [
+          1,
+          "New Zealand ended the day at 109-3 after 45 overs, with Rachin Ravindra (23 not out)"
+        ],
+        [
+          1,
+          "Dismissed for 228, Australia were staring at a disastrous day"
+        ],
+        [
+          1,
+          "the returning captain top-scoring with 58"
+        ],
+        [
+          2,
+          "there was not any big spitting cobras or anything like that, it was just pretty basic spin bowling. It was stump to stump"
+        ]
+      ],
+      "ph": {
+        "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Melbourne_Cricket_Ground,_west_remote_view_20230219_1.jpg/960px-Melbourne_Cricket_Ground,_west_remote_view_20230219_1.jpg",
+        "w": 960,
+        "h": 480,
+        "by": "DXR",
+        "lic": "CC BY-SA 4.0",
+        "pg": "https://commons.wikimedia.org/wiki/File:Melbourne_Cricket_Ground,_west_remote_view_20230219_1.jpg",
+        "alt": "A west view of the Melbourne Cricket Ground and the Yarra River, photographed in February 2023."
+      },
+      "scene": {
+        "b": "stumps",
+        "light2": "dawn"
+      },
+      "tell": {
+        "tone": "story",
+        "turn": 1,
+        "say": [
+          "Sunday को Melbourne में Boxing Day Test का दूसरा दिन था। Australia किसी तरह Pat Cummins के fifty-eight के सहारे दो सौ पार पहुँचा था। फिर New Zealand ने गेंद अपने number four batter Rachin Ravindra को थमाई।",
+          "He ended with career-best Test figures: four wickets for fourteen runs, bowling Cummins, Murphy and Boland to wrap up the innings at two hundred twenty-eight. अब वह series में ten wickets के साथ सबसे ऊपर है, at an average of sixteen point five.",
+          "दिन ख़त्म होने पर Australia के spinner Todd Murphy ने साफ़ कहा कि कोई big spitting cobras नहीं थे, बस सीधी stump-to-stump bowling थी। और हाँ, यह myth भी छोड़ दीजिए कि Rachin नाम Rahul और Sachin को जोड़कर बना है। His father Ravi Krishnamurthy clarified कि उनकी माँ ने यह नाम चुना था because it sounded nice and was easy to spell."
+        ],
+        "proof": [
+          [
+            3,
+            "His given name, Rachin, was commonly believed to be a portmanteau of Indian cricketing legends Rahul Dravid and Sachin Tendulkar. His father later clarified that this was not true, noting that Rachin's mother had suggested the name, as it sounded good and was easy to spell."
+          ],
+          [
+            3,
+            "His father Ravi Krishnamurthy, a software architect, played club-level cricket in Bangalore before settling in New Zealand in 1997."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "gita-18-63-as-you-wish",
+      "sub": "shloka",
+      "idea": "Bhagavad Gita 18.63 hands the final decision back to Arjuna after the whole sermon",
+      "mood": "calm",
+      "top": "After eighteen chapters of advice on duty, fear and war, Krishna drops the command tone completely.",
+      "verse": {
+        "by": "Bhagavad Gita",
+        "at": "18.63",
+        "lines": [
+          "इति ते ज्ञानमाख्यातं गुह्याद्गुह्यतरं मया ।",
+          "विमृश्यैतदशेषेण यथेच्छसि तथा कुरु ॥ ६३ ॥"
+        ],
+        "roman": [
+          "Iti te jnanam akhyatam guhyad guhyataram maya",
+          "Vimrishyaitad asheshena yathecchasi tatha kuru"
+        ],
+        "en": "So I have told you knowledge more secret than what is hidden. Think it over fully, and then do as you wish."
+      },
+      "turn": [
+        "Pause on the Sanskrit word vimrishya, which means turning a thing over in your mind until you see all of it. Krishna does not tell Arjuna to just obey him. He says he has laid out the deepest teaching he has, and now Arjuna has to weigh every piece of it without leaving anything out.",
+        "Only after that does he give the last words of the verse, yathecchasi tatha kuru, which means do as you choose."
+      ],
+      "line": "Even at the end of a long sermon, the final choice is handed back to the listener.",
+      "do": "Before answering one big ask today, take ten quiet minutes alone and write down what you really choose.",
+      "more": [
+        "That word {vimrishya|After reflecting carefully, turning it over in your own mind.} sits at the heart of chapter eighteen, which closes a talk that began when Arjuna put down his bow.",
+        "To be fair to the whole chapter, the talk does not quite stop at this verse. In 18.64 to 18.66, Krishna speaks again and calls it his most secret word, asking Arjuna to leave all other duties behind and take refuge in him alone.",
+        "So both notes live side by side in the same text. You hear the call to deep trust, and right before it, the freedom to think the thing through yourself."
+      ],
+      "s": [
+        [
+          "Bhagavad Gita",
+          "https://bhagavadgita.org.in/Chapters/18/63"
+        ],
+        [
+          "Gita Verse",
+          "https://gitaverse.in/18.63"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "So have I expounded to thee a knowledge more secret than that which is hidden; having reflected on it fully, do as thou wouldest."
+        ],
+        [
+          1,
+          "विमृश्यैतदशेषेण यथेच्छसि तथा कुरु ॥ ६३ ॥"
+        ],
+        [
+          1,
+          "Abandoning all laws of conduct seek refuge in Me alone. I will release thee from all sin; do not grieve."
+        ],
+        [
+          1,
+          "18/63 — इति ते ज्ञानमाख्यातं गुह्याद्गुह्यतरं मया"
+        ],
+        [
+          1,
+          "18/66 — सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज"
+        ],
+        [
+          2,
+          "इति ते ज्ञानमाख्यातं गुह्यात् गुह्यतरं मया। विमृश्यैतदशेषेण यथेच्छसि तथा कुरु॥ ६३"
+        ]
+      ],
+      "scene": {
+        "how": "opens",
+        "a": "book-open",
+        "b": "compass",
+        "light": "paper",
+        "light2": "sun"
+      },
+      "tell": {
+        "tone": "verse",
+        "turn": 2,
+        "say": [
+          "अठारह chapters की लंबी बात के बाद, जब हर सवाल का जवाब दिया जा चुका है, तब Krishna क्या कहते हैं? पहले श्लोक सुनिए।",
+          "इति ते ज्ञानमाख्यातं गुह्याद्गुह्यतरं मया । विमृश्यैतदशेषेण यथेच्छसि तथा कुरु ॥",
+          "एक-एक शब्द देखिए। इति ते, इस तरह मैंने तुम्हें। ज्ञानम् आख्यातम्, वह ज्ञान कहा। गुह्यात् गुह्यतरम्, जो छुपे हुए से भी ज़्यादा गहरा है। फिर अगली पंक्ति सबसे ख़ास है। विमृश्य, पूरा सोच-विचार करके। एतत् अशेषेण, बिना कुछ छोड़े, पूरी तरह। यथा इच्छसि, जैसा तुम्हारा मन करे। तथा कुरु, वैसा करो।",
+          "हमारे आसपास जब कोई बड़ा या boss सलाह देता है, तो उसके पीछे उम्मीद होती है कि हम चुपचाप मान लें। पर यहाँ Krishna सीधा हुक्म नहीं दे रहे। वह कह रहे हैं कि मैंने अपनी पूरी समझ रख दी, अब फैसला तुम्हारे हाथ में है।",
+          "पर एक ईमानदारी की बात ज़रूरी है। यह श्लोक अठारहवें अध्याय का आख़िरी शब्द नहीं है। ठीक इसके बाद, eighteen point sixty-four से sixty-six में, Krishna फिर बोलते हैं और कहते हैं कि सब धर्म छोड़कर मेरी शरण में आ जाओ। तो Gita में दोनों बातें साथ चलती हैं: गहरा भरोसा भी, और खुद सोचने की आज़ादी भी।",
+          "इस हफ़्ते जब कोई भारी फ़ैसला आए, तो थोड़ा रुककर पूछिए: क्या मैं यह डर के मारे कर रहा हूँ, या मैंने खुद पूरा सोच लिया है? दस मिनट की ख़ामोशी काफ़ी है।"
+        ],
+        "proof": [
+          [
+            1,
+            "Further hear the most secret, the supreme word that I shall speak to thee."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "meta-muse-interests-ads",
+      "sub": "ai",
+      "idea": "Meta's Muse AI agent turns on ad-summary sharing by default for new users with Meta profiles",
+      "mood": "light",
+      "top": "When you chat with an AI assistant about hiking shoes or weekend trips, it feels like a private notebook.",
+      "turn": [
+        "On December eighteen, Meta announced a new feature called Interests for its Muse AI agent. It turns your Muse chats into a summary of your tastes and shopping preferences, and sends that summary to Facebook and Instagram for ads.",
+        "If you already use Muse, you have to switch it on yourself. If you are new to Muse and have another Meta profile, it is turned on by default."
+      ],
+      "line": "Switching it off stops new notes from leaving, not what Meta already kept.",
+      "more": [
+        "Meta says the summaries will not be used to target ads before March 31, 2027, and that it leaves your raw chats separate. It also says sensitive things like political beliefs and sexual orientation will be filtered out.",
+        "Still, Meta AI products head Vishal Shah gave two caveats to Axios. The feature reads chats you had before you turned it on, and he would not promise that people who opt out will keep the same features, prices or usage limits.",
+        "If you ever try Muse, check its settings on day one. Meta says you can look at what it saved, change it, tell it what not to pass along, or turn the link off."
+      ],
+      "s": [
+        [
+          "MacRumors",
+          "https://www.macrumors.com/2026/12/18/meta-muse-chats-ad-targeting/"
+        ],
+        [
+          "The Next Web",
+          "https://thenextweb.com/news/meta-muse-interests-facebook-instagram-ads"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "for new Muse users who have other profiles in their Meta account, the setting will be on by default."
+        ],
+        [
+          1,
+          "he declined to promise that users who choose not to share information will get the same features, pricing, or usage limits"
+        ],
+        [
+          1,
+          "Meta said it won't use Muse information to personalize ads before March 31, 2027"
+        ],
+        [
+          2,
+          "Turning Interests off stops new information from flowing to the other apps. Meta could still use what it has already gathered."
+        ],
+        [
+          2,
+          "The feature also draws on conversations users had with Muse before they switched it on."
+        ],
+        [
+          2,
+          "Users can read and edit the summary, set rules on what it may share, or disconnect it in Muse's settings."
+        ]
+      ],
+      "scene": {
+        "how": "opens",
+        "a": "phone",
+        "b": "price-tag",
+        "light": "steel",
+        "light2": "ember"
+      },
+      "tell": {
+        "tone": "friend",
+        "turn": 1,
+        "say": [
+          "हम AI apps से किसी diary की तरह बात करते हैं। कभी shopping, कभी weekend plans, कभी छोटी-मोटी उलझनें। December eighteen को Meta ने अपने Muse AI agent में एक नया feature जोड़ा, called Interests.",
+          "यह आपकी Muse chats से एक summary बनाता है और ads के लिए Facebook और Instagram को भेजता है। पुराने users को इसे खुद on करना होगा। पर नए users जिनके पास पहले से Meta account है, उनके लिए यह by default on है। Ads won’t start before March thirty-one, two thousand twenty-seven.",
+          "Here is the catch. अगर आपने बाद में इसे off कर भी दिया, तो नया data रुकेगा, पर Meta पुरानी जानकारी रख सकता है। In September, launch पर Meta ने कहा था कि Muse की chats ads के लिए नहीं जाएँगी। और जुलाई में तो एक Muse Image tool तीन दिन बाद ही खींचना पड़ा था। Check your settings on day one."
+        ],
+        "proof": [
+          [
+            2,
+            "In July, it pulled a Muse Image tool three days after opting public Instagram accounts into it."
+          ],
+          [
+            2,
+            "When Meta launched Muse in September, its announcement said Muse does not share a person's conversations or the data in its virtual machine with Meta's ad systems."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "cctv-bystanders-step-in",
+      "sub": "people",
+      "idea": "real CCTV from three countries shows bystanders intervene in 91 percent of street fights",
+      "mood": "warm",
+      "top": "Whenever a fight breaks out in a busy street, everyone repeats the same sad line: nobody will help.",
+      "turn": [
+        "That idea grew out of lab tests after a famous story in a New York paper. In 2019, a team led by Richard Philpot did something that was much more direct. They went and watched real street fights on security cameras.",
+        "They looked at 219 fights and attacks in Amsterdam, Lancaster and Cape Town. In 91 percent of them, someone who was standing there walked in to calm it down, block the hit or sit with the victim."
+      ],
+      "line": "The bigger the crowd, the better the odds that someone actually walked over.",
+      "more": [
+        "One more thing stood out when they compared the cities. Even though people think of inner-city Cape Town as less safe than the other two, the rate of helping was basically the same in all three places.",
+        "Philpot explained why that does not clash with the old idea completely. Being in a crowd may make any single person hesitate more, but a bigger crowd also gives you more people to draw a helper from.",
+        "On the videos, people waved for calm, pulled attackers back, stepped in between them, or sat with the person who was hurt. It makes you wonder if our streets are kinder than the story we keep telling about them."
+      ],
+      "s": [
+        [
+          "Lancaster University",
+          "https://www.lancaster.ac.uk/news/bystanders-will-intervene-to-help-victims-of-aggressive-public-disputes"
+        ],
+        [
+          "Wikipedia",
+          "https://en.wikipedia.org/wiki/Bystander_effect"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "examined unique video recordings of 219 arguments and assaults in inner cities of Amsterdam (Netherlands), Lancaster (UK) and Cape Town (South-Africa)."
+        ],
+        [
+          1,
+          "In 91% of situations, bystanders watching the incident intervened"
+        ],
+        [
+          1,
+          "The study also found NO difference in the rates of intervention between the three cities, even though inner city Cape Town is generally perceived to be less safe."
+        ],
+        [
+          1,
+          "a victim was more likely to receive help when a larger number of bystanders was present."
+        ],
+        [
+          1,
+          "26 June 2019"
+        ]
+      ],
+      "scene": {
+        "how": "counts",
+        "a": "person-stand",
+        "b": "hand",
+        "n": 9,
+        "of": 10,
+        "light": "rain",
+        "light2": "dawn"
+      },
+      "tell": {
+        "tone": "story",
+        "turn": 1,
+        "say": [
+          "सड़क पर कोई झगड़ा हो जाए, तो हम अक्सर कहते हैं कि कोई मदद नहीं करता, सब बस निकल जाते हैं। That idea started back in nineteen sixty-four, after a New York newspaper wrongly claimed thirty-eight people watched Kitty Genovese get attacked and did nothing.",
+          "फिर nineteen sixty-eight का smoke room test आया, जहाँ अकेले छात्रों ने five seconds में धुआँ देखा, जबकि group में बैठे लोग twenty seconds तक बैठे रहे। We called it the bystander effect। पर two thousand nineteen में Richard Philpot की team ने lab छोड़ दिया।",
+          "उन्होंने Amsterdam, Lancaster और Cape Town के two hundred nineteen असली झगड़े CCTV पर देखे। और ninety-one percent मामलों में कोई न कोई बीच में आया। All three cities looked the same. भीड़ में अकेला आदमी झिझकता है, पर भीड़ जितनी बड़ी हो, किसी एक अच्छे इंसान के होने का chance उतना बढ़ता है।"
+        ],
+        "proof": [
+          [
+            2,
+            "The theory was first proposed in 1964 after the murder of Kitty Genovese, in which a newspaper had reported (erroneously) that 38 bystanders saw or heard the attack without coming to her assistance or calling the police."
+          ],
+          [
+            2,
+            "Latané and Darley (1968) conducted research"
+          ],
+          [
+            2,
+            "When students were working alone they noticed the smoke almost immediately (within 5 seconds). However, students who were working in groups took longer (up to 20 seconds) to notice the smoke."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "savitribai-phule-second-sari",
+      "sub": "poem",
+      "kept": true,
+      "idea": "Savitribai Phule carried a spare sari to school in 1848 Pune and wrote poetry for education",
+      "mood": "warm",
+      "top": "In 1848 Pune, a teacher often walked to her girls’ school carrying an extra sari in her bag. It was not for rain.",
+      "verse": {
+        "by": "Savitribai Phule",
+        "years": "1831–1897",
+        "year": 1854,
+        "lines": [
+          "शूद्रांना सांगण्याजोगा । आहे शिक्षणमार्ग हा ।",
+          "शिक्षणाने मनुष्यत्व । पशुत्व हाटते पहा ॥"
+        ],
+        "roman": [
+          "Shudranna sangnyajoga, ahe shikshanmarg ha",
+          "Shikshanane manushyatva, pashutva hatate paha"
+        ],
+        "en": "This is the road of learning worth telling the oppressed: education brings out humanity, and drives away what is beastly.",
+        "tr": "Sutras"
+      },
+      "turn": [
+        "Savitribai Phule packed that extra sari because angry people in the street threw stones, cow dung and abuse at her on the way to class. She walked into Bhide Wada, changed, and taught the girls anyway.",
+        "What we forget is that she was also a poet who wrote in plain Marathi. In her 1854 book Kavya Phule, she turned the same fight into short lines about learning and dignity."
+      ],
+      "line": "She packed a clean sari every morning so the mud would not get to choose who sat in class.",
+      "more": [
+        "When she married Jyotirao Phule at nine, she could not read or write yet. He taught her at home, and she went on to become India’s first formally trained woman teacher and headmistress.",
+        "In 1849, Jyotirao’s father told them to move out because of the schools they were running. They went to stay with their friend Usman Sheikh, and that is where she met Fatima Sheikh, who trained with her and helped teach the girls.",
+        "These Marathi lines are quoted in articles on Kavya Phule, which she brought out when she was twenty-three. Her next collection, Bavan Kashi Subodh Ratnakar, came out in 1892."
+      ],
+      "s": [
+        [
+          "Wikipedia",
+          "https://en.wikipedia.org/wiki/Savitribai_Phule"
+        ],
+        [
+          "Sanwad Media",
+          "https://sanwadmedia.com/120960/"
+        ],
+        [
+          "Mumbai Tarun Bharat",
+          "https://www.mahamtb.com/Encyc/2021/1/3/Article-on-Savitribai-Phule-and-Poems.html"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "Savitribai often travelled to her school carrying an extra sari because she would be assailed by her conservative opponents with stones, cow dung, and verbal abuse."
+        ],
+        [
+          1,
+          "in 1849, Jyotirao's father asked the couple to leave his home"
+        ],
+        [
+          1,
+          "she published her first collection of poems, called Kavya Phule ('Poetry's Blossoms'), at the age of 23 in 1854. She published Bavan Kashi Subhodh Ratnakar ('The Ocean of Pure Gems'), in 1892."
+        ],
+        [
+          2,
+          "शूद्रांना सांगण्याजोगा ! आहे शिक्षणमार्ग हा !"
+        ],
+        [
+          2,
+          "शिक्षणाने मनुष्यत्व ! पशुत्व हाटते पहा !"
+        ],
+        [
+          3,
+          "शूद्रांना सांगण्याजोगा । शिक्षणमार्ग हा ।"
+        ]
+      ],
+      "scene": {
+        "how": "inside",
+        "a": "person-walk",
+        "b": "books",
+        "light": "rain",
+        "light2": "flame"
+      },
+      "tell": {
+        "tone": "poem",
+        "turn": 1,
+        "say": [
+          "शूद्रांना सांगण्याजोगा । आहे शिक्षणमार्ग हा । शिक्षणाने मनुष्यत्व । पशुत्व हाटते पहा ॥",
+          "कल हमने वादा किया था कि आज बताएँगे कि eighteen forty-eight के पुणे में एक teacher अपने झोले में दूसरी साड़ी क्यों लेकर चलती थीं। वह बारिश के लिए नहीं थी। लोग रास्ते में सावित्रीबाई फुले पर पत्थर और गोबर फेंकते थे, गालियाँ देते थे। वे स्कूल पहुँचकर साड़ी बदलतीं, और लड़कियों को पढ़ाना शुरू कर देतीं।",
+          "इन मराठी पंक्तियों को धीरे-धीरे सुनिए। शूद्रांना सांगण्याजोगा, यानी जो लोग पीछे छोड़ दिए गए, उन्हें बताने लायक़। आहे शिक्षणमार्ग हा, यही पढ़ाई का रास्ता है। शिक्षणाने मनुष्यत्व, शिक्षा से इंसानियत जगती है। पशुत्व हाटते पहा, और देखिए, भीतर का पशुत्व यानी अंधेरा पीछे हट जाता है।",
+          "बहुत कम लोग याद रखते हैं कि सावित्रीबाई कवयित्री भी थीं। Eighteen fifty-four में उनकी पहली किताब काव्यफुले छपी, तब वे सिर्फ़ twenty-three years की थीं। इससे पहले eighteen forty-nine में उनके ससुर ने उन्हें और ज्योतिराव को घर से निकाल दिया था, तो दोस्त Usman Sheikh के घर रहकर Fatima Sheikh के साथ उन्होंने स्कूल चलाए।",
+          "और अंत तक उनका स्वभाव वही रहा। Eighteen ninety-seven में पुणे में plague फैला। उन्होंने और उनके दत्तक बेटे यशवंत ने clinic खोला। Pandurang Babaji Gaekwad के बेटे को plague हो गया था; सावित्रीबाई खुद उसे अस्पताल ले गईं, और वहीं से उन्हें भी वह बीमारी लग गई। Ten March eighteen ninety-seven को उनका निधन हो गया। एक साड़ी बदली थी रोज़, ताकि आने वाली पीढ़ियों को झुकना न पड़े।"
+        ],
+        "proof": [
+          [
+            1,
+            "Savitribai died after contracting the plague when tending to the son of Pandurang Babaji Gaekwad. Upon learning that he had contracted the plague in the Mahar settlement outside of Mundhwa, Savitribai Phule personally took him to the hospital. Savitribai Phule died at 9pm on 10 March 1897."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "digital-arrest-fake-law",
+      "sub": "power",
+      "idea": "digital arrest scams stole ₹55,000 crore over five years though Indian law has no such arrest",
+      "mood": "tense",
+      "top": "A video call flashes an official logo, threatens immediate arrest, and warns you not to hang up or tell your family.",
+      "turn": [
+        "On December twenty-four, IT minister Ashwini Vaishnaw shared what the crime records bureau has seen. In just five years, India had more than 66 lakh reports of cyber fraud and fake arrests, and people lost around ₹55,000 crore.",
+        "It works because fear sounds like the law. But no law in India has a digital arrest, and no judge or agency like the CBI, police, Customs or ED can arrest you on a video call."
+      ],
+      "line": "Anyone who tells you to stay on camera to prove your innocence is not the law.",
+      "more": [
+        "That update came as the government put out a draft paper on online safety on December 24, 2026. Anyone can send in comments or ideas until January 31, 2027.",
+        "It asks platforms to take down digital arrest scams, {deepfakes|AI-made fake videos or voices of real people.} and private photos shared without consent. It also suggests closing scam accounts and putting labels on AI content.",
+        "If you or someone at home gets a threat call like that, officials say you should hang up right away and tell your family. Never share an OTP or PIN, keep screenshots and payment proofs, and report it fast."
+      ],
+      "s": [
+        [
+          "PIB",
+          "https://www.pib.gov.in/PressReleaseDetail.aspx?PRID=2354876"
+        ],
+        [
+          "The Tribune",
+          "https://www.tribuneindia.com/news/india/over-66-lakh-cyber-fraud-complaints-rs-55000-crore-lost-in-five-years/"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "over 66 lakh complaints of digital arrest and cyber fraud, with losses of about ₹55,000 crore, were reported in the last five years."
+        ],
+        [
+          1,
+          "comments invited till 31 January 2027"
+        ],
+        [
+          2,
+          "there is no provision for digital arrest under Indian law. Agencies such as the CBI, police, Customs and Enforcement Directorate, as well as judges, do not arrest individuals through video calls."
+        ],
+        [
+          2,
+          "released on December 24, 2026. The government has invited comments and suggestions on the proposed measures till January 31, 2027."
+        ]
+      ],
+      "scene": {
+        "how": "shadow",
+        "a": "person-old",
+        "b": "gavel",
+        "light": "steel",
+        "light2": "red"
+      },
+      "tell": {
+        "tone": "news",
+        "turn": 1,
+        "say": [
+          "पिछले पाँच साल में भारत में cyber fraud और digital arrest की sixty-six लाख से ज़्यादा complaints आई हैं, with losses around fifty-five thousand करोड़ rupees. यह बात December twenty-four को IT minister Ashwini Vaishnaw ने बताई।",
+          "Straight fact first: भारतीय क़ानून में digital arrest जैसी कोई चीज़ है ही नहीं। No police officer, CBI, Customs, ED or judge arrests anyone over a video call. Yet panic makes smart people freeze.",
+          "In Delhi, a seventy-four year old retired railway man and his wife were kept on camera for seven days by fake NIA callers and lost thirty लाख rupees, though police got twelve लाख back. Bikaner में दो महिलाओं ने एक नक़ली Supreme Court warrant पर forty-eight लाख खो दिए।",
+          "Vaishnaw also said about six point five करोड़ Tatkal bot accounts have been deleted, and the draft online safety paper is open for comments till thirty-one January, two thousand twenty-seven. घर के बड़ों को एक line रटवा दीजिए: ऐसा call आए तो तुरंत काटो और परिवार को बताओ।"
+        ],
+        "proof": [
+          [
+            2,
+            "a 74-year-old retired railway employee in Delhi and his wife were allegedly kept under digital arrest for seven days by fraudsters posing as National Investigation Agency (NIA) officials. The couple lost Rs 30 lakh, of which the police managed to recover Rs 12 lakh"
+          ],
+          [
+            2,
+            "In another case reported from Bikaner, two women from a family were sent a forged Supreme Court warrant and allegedly cheated of Rs 48 lakh within three days."
+          ],
+          [
+            1,
+            "On Tatkal ticket booking, he said that about 6.5 crore bot accounts have been deleted."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "chili-burns-mammals-not-birds",
+      "sub": "world",
+      "corner": "biology",
+      "idea": "capsaicin hurts mammals that crush seeds while birds pass chili seeds unharmed",
+      "mood": "light",
+      "top": "Bite into a fiery green chili and your mouth reaches for a glass of water. A parrot eats the whole thing calmly.",
+      "turn": [
+        "The burning stuff in a chili is capsaicin, and it tricks a heat sensor in your mouth into feeling fire. Mammals have a sensor that jumps right up when it touches that stuff. Birds have one that does not feel it at all.",
+        "That split is very useful to the plant. Mammals have flat teeth that crush the seeds so they can never grow. Birds swallow the seeds whole and drop them far away, ready to sprout."
+      ],
+      "line": "The burn is a bouncer built only for teeth that chew.",
+      "more": [
+        "Back in 2001, Joshua Tewksbury and Gary Nabhan wrote about this in Nature. They noticed the heat keeps away animals that ruin the seeds, while leaving the birds free to spread them. The sensor it sets off is called {TRPV1|A nerve sensor that reacts to real heat and pain.}.",
+        "You find the most capsaicin in the soft white strip that holds the seeds inside the pod, rather than in the seeds themselves.",
+        "We humans are the weird ones, because we learned to enjoy that fake fire. And if your tongue is burning, cold milk helps far more than water, because milk proteins called caseins pull the capsaicin away while plain water barely moves it."
+      ],
+      "s": [
+        [
+          "Wikipedia",
+          "https://en.wikipedia.org/wiki/Capsaicin"
+        ],
+        [
+          "PubMed",
+          "https://pubmed.ncbi.nlm.nih.gov/11473305/"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "In birds, the TRPV1 channel does not respond to capsaicin or related chemicals, but mammalian TRPV1 is very sensitive to it."
+        ],
+        [
+          1,
+          "chili pepper seeds consumed by birds pass through the digestive tract and can germinate later, whereas mammals have molar teeth that destroy such seeds and prevent them from germinating."
+        ],
+        [
+          1,
+          "the highest concentration of capsaicin can be found in the white pith of the inner wall, where the seeds are attached."
+        ],
+        [
+          2,
+          "selectively discourages vertebrate predators without deterring more effective seed dispersers."
+        ]
+      ],
+      "scene": {
+        "how": "over",
+        "a": "tooth",
+        "b": "birds",
+        "light": "ember",
+        "light2": "leaf"
+      },
+      "tell": {
+        "tone": "play",
+        "turn": 1,
+        "say": [
+          "तीखी हरी मिर्च खा लो तो मुँह जलता है और आप पानी ढूँढते हो। Meanwhile a parrot eats the whole pod and does not even blink.",
+          "The trick is capsaicin, which fools our TRPV one heat sensor into feeling fire. पर चिड़ियों के इस sensor पर इसका कोई असर नहीं होता। क्योंकि पौधा चिड़ियों को चाहता है, हमें नहीं। Mammals चपटे दांतों से बीज पीस देते हैं, जबकि चिड़ियाँ पूरा निगलकर दूर कहीं साबुत बीज गिरा देती हैं।",
+          "यह जंगली मिर्च पर लगने वाली Fusarium fungus को भी दूर रखता है। और अगली बार मुँह जले तो सादा पानी मत पियो, क्योंकि capsaicin उसमें घुलता ही नहीं। ठंडा दूध लो, क्योंकि उसका casein इसे धो ले जाता है।"
+        ],
+        "proof": [
+          [
+            1,
+            "The fungal pathogen Fusarium, which is known to infect wild chilies and thereby reduce seed viability, is deterred by capsaicin"
+          ],
+          [
+            1,
+            "Plain water is ineffective at removing capsaicin in most situations"
+          ],
+          [
+            1,
+            "cold milk may be an effective way to relieve the burning sensation due to caseins in milk"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "yudhishthira-stray-dog-heaven",
+      "sub": "shastra",
+      "work": "Mahabharata",
+      "at": "Mahaprasthanika Parva, 17.3",
+      "idea": "Yudhishthira refuses heaven rather than abandon the devoted dog following him",
+      "mood": "calm",
+      "top": "By the end of the Mahabharata, Yudhishthira has lost his brothers and Draupadi on the road. Only a stray dog walks behind him.",
+      "turn": [
+        "When Indra arrives with a chariot to carry Yudhishthira straight to heaven in his own body, he sets one small condition: leave the dog behind. There is no place in heaven for dogs.",
+        "Yudhishthira refuses. He tells Indra that abandoning someone devoted to you is as grave as a terrible sin, and reminds him that he left his brothers only after they died, never while they breathed. At that moment, the dog turns into Dharma himself."
+      ],
+      "line": "He traded away heaven for the one companion still walking at his heels.",
+      "do": "Give ten honest minutes today to someone who quietly stayed loyal to you, even without needing anything from them.",
+      "more": [
+        "This scene closes the seventeenth book of the Mahabharata, the Mahaprasthanika Parva. Indra tells him more than once that leaving a dog behind is not cruel, and asks why a king who walked on past his brothers would stop for an animal.",
+        "Yudhishthira answers very plainly. You cannot bring back the dead, so there is no tie left once they are gone. A living creature that trusts you and stays at your feet is a different promise.",
+        "That is what gives the test its sting. Heaven is already right there at the door, and all it asks is one small betrayal as the ticket in. Yudhishthira leaves the ticket on the ground."
+      ],
+      "s": [
+        [
+          "Sacred Texts",
+          "https://sacred-texts.com/book/the-mahabharata-book-17-mahaprasthanika-parva/section-3"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "There is no place in Heaven for persons with dogs."
+        ],
+        [
+          1,
+          "This is well known in all the worlds that there is neither friendship nor enmity with those that are dead. When my brothers and Krishna died, I was unable to revive them. Hence it was that I abandoned them. I did not, however, abandon them as long as they were alive."
+        ],
+        [
+          1,
+          "the dog became transformed into the deity of Righteousness"
+        ]
+      ],
+      "scene": {
+        "how": "behind",
+        "a": "dog",
+        "b": "scales",
+        "light": "moon",
+        "light2": "gold"
+      },
+      "tell": {
+        "tone": "story",
+        "turn": 1,
+        "say": [
+          "महाभारत के अंत में हिमालय की चढ़ाई है। One by one, Draupadi and all four brothers fall. Only Yudhishthira keeps walking, और एक आवारा कुत्ता चुपचाप उसके पीछे चला आ रहा है।",
+          "Then Indra rides down in a chariot to take him straight to heaven in his own body. बस एक शर्त थी कि कुत्ते को यहीं छोड़ दो, क्योंकि स्वर्ग में कुत्ते नहीं आ सकते। इंद्र दो बार कहते हैं कि इसमें कोई बुराई नहीं, तुम तो भाइयों को भी पीछे छोड़ आए।",
+          "Yudhishthira replies very calmly. My brothers were gone, and I could not bring them back. पर जब तक वे ज़िंदा थे, मैंने उन्हें नहीं छोड़ा। यह कुत्ता अभी जी रहा है और मेरे साथ चल रहा है। Right then, the dog turns into Dharma himself.",
+          "Dharma reminds him of Dwaita forest years earlier, when Yudhishthira asked to revive Nakula over Bhima and Arjuna so both mothers would keep a son. Even after reaching heaven, Yudhishthira asks to go where his brothers and Draupadi are. बड़ी परीक्षा में वही दिखता है कि तुम सबसे कमज़ोर साथी के साथ क्या करते हो।"
+        ],
+        "proof": [
+          [
+            1,
+            "Formerly, O son, thou wert once examined by me in the woods of Dwaita, where thy brothers of great prowess met with (an appearance of) death. Disregarding both thy brothers Bhima and Arjuna, thou didst wish for the revival of Nakula from thy desire of doing good to thy (step-) mother."
+          ],
+          [
+            1,
+            "I desire to go there, where my brothers have gone. I wish to go there where that foremost of women, Draupadi"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "meghalaya-rat-hole-blast-update",
+      "sub": "news",
+      "after": "meghalaya-rat-hole-blast",
+      "new": "Three arrested; rescuers found three more interconnected mines affected by the blast.",
+      "idea": "update on Meghalaya rat-hole coal mine blast arrests and interconnected pits",
+      "mood": "grim",
+      "top": "Three days after the coal mine blast in Meghalaya’s East Jaintia Hills, police made their first arrests on Sunday.",
+      "turn": [
+        "They held three local men, Woplang Chyrmang, Da-O Bareh and Bhavan Pala, and said the three had accepted their part in it. No bodies have been pulled out of the site so far.",
+        "Teams from the NDRF also found that the blast had hit three more mines linked to the first one, and they still do not know how many people are trapped inside."
+      ],
+      "line": "One blast did not stay inside one pit. It ran across linked tunnels.",
+      "more": [
+        "Chief Minister Conrad K. Sangma met with his team on Sunday and told them to find who did it and act on it. Men from the NDRF, the SDRF and the fire service are still at the spot.",
+        "Rahul Singh of the NDRF said the steep ground, the bad roads and the dead phone lines make it hard to start. They found no bad gas on top, yet he said it could still be down in the pit.",
+        "A man who got out, Nurjamal Sheikh from Dhubri, told the police that ten to fifteen of them left before noon. He said the blast came at two to half past two."
+      ],
+      "s": [
+        [
+          "The New Indian Express",
+          "https://www.newindianexpress.com/india/2026/Dec/27/three-held-in-meghalaya-coal-mine-blast-case"
+        ],
+        [
+          "ANI",
+          "https://www.aninews.in/news/national/general-news/meghalaya-mine-blast-3-more-interconnected-mines-found-affected-number-of-trapped-yet-to-be-ascertained20261227172641/"
+        ],
+        [
+          "The New Indian Express",
+          "https://www.newindianexpress.com/india/2026/Dec/27/survivor-recounts-how-meghalaya-coal-mine-blast-triggered-fires-in-multiple-mines"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "Three persons were arrested by the police on Sunday in connection with the December 24 blast at an illegal coal mine in Meghalaya's East Jaintia Hills district."
+        ],
+        [
+          1,
+          "So far, no dead body has been recovered from the site, the statement added."
+        ],
+        [
+          2,
+          "During today's reconnaissance, we identified three more interconnected mines affected by the blast. The number of people trapped there is yet to be ascertained."
+        ],
+        [
+          2,
+          "difficult terrain, poor road connectivity and the lack of mobile networks are delaying the start of operations"
+        ],
+        [
+          2,
+          "No traces of methane or carbon monoxide were found at the surface level of the main mine. However, the presence of toxic gases inside the rat-hole mines cannot be ruled out"
+        ],
+        [
+          3,
+          "Ten to fifteen of us came out of the mine before 12 noon. The incident occurred between 2-2:30 pm."
+        ]
+      ],
+      "scene": {
+        "how": "still",
+        "a": "candle",
+        "light": "grey"
+      },
+      "tell": {
+        "tone": "sad",
+        "turn": 1,
+        "say": [
+          "Meghalaya के East Jaintia Hills में कोयला खदान के धमाके को लेकर Sunday को तीन लोग पकड़े गए। District police said they are locals and they accepted their involvement.",
+          "Meanwhile, NDRF teams found three more linked mines affected by the blast, and it is still not clear how many workers may be trapped inside. Steep ground, bad roads and no mobile network are slowing the work down. So far, no body has been recovered at the site.",
+          "बस इतना ही कहना ठीक है। उम्मीद है कि team जल्दी अंदर तक पहुँच पाए।"
+        ],
+        "proof": [
+          [
+            1,
+            "They have accepted their involvement in the crime"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "epictetus-earthen-cup",
+      "sub": "book",
+      "shelf": "self-help",
+      "who": "Epictetus",
+      "work": "Enchiridion",
+      "idea": "Epictetus teaches that clay vessels break and the people we love are mortal",
+      "mood": "calm",
+      "top": "When a clay cup you love slips from your hand, the crack can sour your whole day.",
+      "turn": [
+        "In chapter three of the Enchiridion, the Stoic teacher Epictetus asks us to begin with small things. Whenever you care for an earthen vessel, say to yourself plainly that it is an earthen vessel. Then, when it breaks, the break will not knock you over.",
+        "He then walks straight to the hardest line in the book. When you hold your child or spouse, remember they are a human being. That sounds cold at first, until you see what it protects you from, pretending that what you love cannot break."
+      ],
+      "line": "Loving something fragile works better when you stop calling it permanent.",
+      "more": [
+        "Epictetus wrote no books himself. He was born enslaved in Phrygia around AD 50, lived in Rome until he was freed, and moved to Greece when the emperor sent philosophers out of the city.",
+        "It was his pupil Arrian who wrote down what he taught, turning the lectures into a little pocket book called the Enchiridion. George Long later put it into English, and that is where the phrase earthen vessel comes from.",
+        "Plenty of readers push back on chapter three, because grief hurts when love is real, not because we forgot how short life is. Epictetus was not telling us to stop loving. He only asked us to stop asking clay to act like iron."
+      ],
+      "s": [
+        [
+          "Standard Ebooks",
+          "https://standardebooks.org/ebooks/epictetus/short-works/george-long/text/single-page"
+        ],
+        [
+          "Wikipedia",
+          "https://en.wikipedia.org/wiki/Epictetus"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "If you love an earthen vessel, say it is an earthen vessel which you love; for when it has been broken, you will not be disturbed."
+        ],
+        [
+          1,
+          "If you are kissing your child or wife, say that it is a human being whom you are kissing, for when the wife or child dies, you will not be disturbed."
+        ],
+        [
+          2,
+          "He was born into slavery at Hierapolis, Phrygia"
+        ],
+        [
+          2,
+          "No writings by Epictetus are known. His discourses were transcribed and compiled by his pupil Arrian"
+        ]
+      ],
+      "scene": {
+        "how": "under",
+        "a": "cup",
+        "b": "hourglass",
+        "light": "lamp",
+        "light2": "paper"
+      },
+      "tell": {
+        "tone": "story",
+        "turn": 1,
+        "say": [
+          "जब कोई पसंदीदा चाय का कप टूटता है, तो पूरा दिन थोड़ा ख़राब सा लगता है। पहली सदी में Epictetus ने अपनी किताब Enchiridion के तीसरे अध्याय में एक सीधी बात लिखी।",
+          "Start small, he said. If you love an earthen vessel, remind yourself it is an earthen vessel, so when it cracks, you are not shaken apart. फिर वे सबसे मुश्किल बात पर आते हैं। अपने बच्चे या साथी को गले लगाते वक़्त याद रखो कि वे इंसान हैं, हमेशा रहने वाले नहीं।",
+          "Sounds cold, right? पर Epictetus ने यह किसी महल में नहीं लिखा था। He was born enslaved, and one old account says his master deliberately broke his leg. Even after freedom, emperor Domitian pushed philosophers out of Rome around ninety-three AD.",
+          "He never wrote a book himself; his student Arrian took notes. And after his death, an admirer bought his plain oil lamp for three thousand drachmae. वह प्यार छोड़ने को नहीं कह रहा था। बस इतना कि मिट्टी की चीज़ को लोहा मानकर मत पकड़ो।"
+        ],
+        "proof": [
+          [
+            2,
+            "Celsus, quoted by Origen, wrote that this was because his leg had been deliberately broken by his master."
+          ],
+          [
+            2,
+            "Around AD 93, when the Roman emperor Domitian banished all philosophers from the city"
+          ],
+          [
+            2,
+            "After his death, according to Lucian, his oil lamp was purchased by an admirer for 3,000 drachmae."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "harvard-study-eighty-five-years",
+      "sub": "man",
+      "idea": "relationships at fifty predicted health at eighty better than cholesterol in Harvard study",
+      "mood": "warm",
+      "top": "Ask a man his cholesterol, his rent or his bonus target, and he knows it. Ask when he last called an old friend, and he pauses.",
+      "turn": [
+        "Since 1938, a Harvard team has been tracking 724 men, starting with 268 students at the college and 456 young men from Boston. They followed them through their jobs, their marriages and their old age.",
+        "When they looked back at age fifty to see who would still be healthy at eighty, cholesterol was not the best clue. What mattered most was how happy they were in their close relationships."
+      ],
+      "line": "The people who lasted best tended to check on their friendships before their bodies failed.",
+      "do": "Text or ring one friend today that you have been meaning to catch up with, no favour, just hello.",
+      "more": [
+        "Study director Robert Waldinger says good ties help both your body and your mind because they calm down daily stress. If a man has nobody to open up to, that stress just stays on in the background.",
+        "Of course, a single study like this has limits. It began with men from one American college and one city, though their wives and 1,300 children joined in later. It shows a link over many years, not a promise for any one person.",
+        "Even small chats count, though Waldinger says we all need at least one steady person we can trust. If loneliness has been sitting heavily on you for months, talking to someone you trust or a counsellor can really help."
+      ],
+      "s": [
+        [
+          "Harvard Gazette",
+          "https://news.harvard.edu/gazette/story/2017/04/over-nearly-80-years-harvard-study-has-been-showing-how-to-live-a-healthy-and-happy-life/"
+        ],
+        [
+          "Harvard Gazette",
+          "https://news.harvard.edu/gazette/story/2023/02/work-out-daily-ok-but-how-socially-fit-are-you/"
+        ]
+      ],
+      "proof": [
+        [
+          2,
+          "began in 1938 with 724 participants: 268 Harvard College sophomores and 456 young adults from Boston. It now includes 1,300 descendants"
+        ],
+        [
+          1,
+          "it wasn't their middle-age cholesterol levels that predicted how they were going to grow old"
+        ],
+        [
+          1,
+          "The people who were the most satisfied in their relationships at age 50 were the healthiest at age 80."
+        ],
+        [
+          2,
+          "what we see in our research is that everybody needs at least one solid relationship"
+        ]
+      ],
+      "scene": {
+        "how": "reaches",
+        "a": "chair",
+        "b": "heart",
+        "light": "ice",
+        "light2": "dawn"
+      },
+      "tell": {
+        "tone": "friend",
+        "turn": 1,
+        "say": [
+          "हम सब salary, cholesterol और targets पर नज़र रखते हैं, पर पुराने दोस्त को call करना ‘अगले weekend’ पर टाल देते हैं। And somehow that weekend never comes.",
+          "Since nineteen thirty-eight, the Harvard Study of Adult Development has tracked seven hundred twenty-four men. जब उन्होंने देखा कि age fifty की कौन सी बात age eighty की सेहत बताती थी, तो जवाब cholesterol नहीं था। असली जवाब था अपने रिश्तों की ख़ुशी।",
+          "Director Robert Waldinger asks one simple question: if you are sick or scared in the middle of the night, who could you call? Some married men could not list a single name. He compares the toll of loneliness to smoking half a pack of cigarettes a day.",
+          "There is good news, too. Earlier director George Vaillant wrote that men who looked like train wrecks in their twenties often became wonderful octogenarians. देर कभी नहीं होती। You do not need twenty friends, just one steady person you trust. आज एक छोटा सा hello भेज दो।"
+        ],
+        "proof": [
+          [
+            1,
+            "Psychiatrist George Vaillant, who joined the team as a researcher in 1966, led the study from 1972 until 2004."
+          ],
+          [
+            2,
+            "Robert Waldinger, director of the Harvard Study of Adult Development"
+          ],
+          [
+            1,
+            "Those who were clearly train wrecks when they were in their 20s or 25s turned out to be wonderful octogenarians"
+          ],
+          [
+            2,
+            "Who could you call in the middle of the night, if you were sick or scared? List everybody."
+          ],
+          [
+            2,
+            "loneliness is as dangerous to your health as smoking half a pack of cigarettes a day or being obese."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "honeyguide-yao-brrr-hm",
+      "sub": "world",
+      "corner": "animals",
+      "idea": "wild honeyguide birds cooperate with Yao honey-hunters responding to a specific call",
+      "mood": "warm",
+      "top": "Dogs at the gate, oxen in the field, falcons on a glove. Almost every animal that helps us had to be tamed first.",
+      "turn": [
+        "In the north of Mozambique, a small wild bird skips all that training. It is called the greater honeyguide, and it leads Yao honey-hunters through the trees to hidden bees’ nests.",
+        "In 2016, Claire Spottiswoode tested the hunters’ old call, a loud trill and grunt like brrr-hm. When they played it, the odds that a bird would guide them rose from 33 percent to 66 percent, and their odds of finding a nest rose from 16 percent to 54 percent."
+      ],
+      "line": "The people take the honey; the wild bird eats the wax they leave behind.",
+      "more": [
+        "The bird cannot break open the nest by itself, because wild bees hide high in trees and sting hard. So it waits for a human to bring smoke and an axe, and both of them get what they want.",
+        "In the test, the hunters tried that old call against two other sounds: plain words shouted out and the call of another bird. The honeyguides came running far more often for the hunting call they knew.",
+        "Other groups across Africa have their own signals for the same bird. In Tanzania, the Hadza whistle a tune to call them in."
+      ],
+      "s": [
+        [
+          "University of Cambridge",
+          "https://www.cam.ac.uk/research/news/how-humans-and-wild-birds-collaborate-to-get-precious-resources-of-honey-and-wax"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "published in Science today (22 July 2016)"
+        ],
+        [
+          1,
+          "a loud trill followed by a short grunt: 'brrr-hm'."
+        ],
+        [
+          1,
+          "increased the probability of being guided by a honeyguide from 33% to 66%, and the overall probability of being shown a bees' nest from 16% to 54%"
+        ],
+        [
+          1,
+          "the honey-hunters harvest the honey and honeyguides devour the wax combs left behind."
+        ]
+      ],
+      "scene": {
+        "how": "reaches",
+        "a": "bee",
+        "b": "tree",
+        "light": "moss",
+        "light2": "gold"
+      },
+      "tell": {
+        "tone": "story",
+        "turn": 1,
+        "say": [
+          "कुत्ते, घोड़े, बाज़, हमारी मदद करने वाले ज़्यादातर जानवरों को पहले सिखाना पड़ता है। पर उत्तरी Mozambique में एक जंगली पक्षी बिना किसी training के इंसानों के साथ काम करता है।",
+          "It is called the greater honeyguide. When Yao honey-hunters make a traditional trill and grunt that sounds like brrr-hm, the bird leads them to wild bees’ nests. In two thousand sixteen, Claire Spottiswoode tested it, and that call doubled the chance of being guided, from thirty-three to sixty-six percent, and lifted nest finds from sixteen to fifty-four percent.",
+          "बँटवारा सीधा है। शिकारी धुआँ करके शहद निकाल लेते हैं, और चिड़िया बचा हुआ मोम खाती है। Back in fifteen eighty-eight, a Portuguese missionary named João dos Santos even caught this little brown bird sneaking into his church to nibble wax candles.",
+          "One dark twist, though. For its own young, the honeyguide acts like a cuckoo. Its chick hatches with sharp beak hooks and kills its foster siblings right away. Nature rarely writes a clean hero."
+        ],
+        "proof": [
+          [
+            1,
+            "recorded in print as early as 1588, when a Portuguese missionary in what is now Mozambique observed a small brown bird slipping into his church to nibble his wax candles."
+          ],
+          [
+            1,
+            "What João dos Santos described was what we now call a mutualism between species."
+          ],
+          [
+            1,
+            "its chick hatches equipped with sharp hooks at the tips of its beak. Only a few days old, the young honeyguide uses these built-in weapons to kill its foster siblings as soon as they hatch"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "good-fences-mending-wall",
+      "sub": "saying",
+      "who": "Robert Frost (quoting the neighbour)",
+      "work": "Mending Wall, 1914",
+      "idea": "Mending Wall doubts good fences make good neighbours instead of endorsing it",
+      "mood": "calm",
+      "top": "Whenever two houses, offices or families want more distance, someone smiles and says, “Good fences make good neighbours.”",
+      "turn": [
+        "Most people quote it as Robert Frost’s own advice. In his poem Mending Wall, the speaker actually spends the whole walk questioning it.",
+        "He points out that his apple trees will never cross over to eat the cones under his neighbour’s pines, and there are no cows to keep apart. It is the neighbour who keeps repeating his father’s line without asking why."
+      ],
+      "line": "The poet who made the line famous gave it to the man who refused to think past it.",
+      "more": [
+        "The poem starts with a quiet suspicion: “Something there is that doesn’t love a wall.” Every spring, the frost tips stones off the line, and the two men walk out to put them back up.",
+        "Before building a wall, the speaker says, he would want to know what he was shutting in or out, and whom he might offend. His neighbour just lifts a stone in each hand and repeats what his father used to say.",
+        "Frost wrote it over a century ago, and the text here follows Poets.org’s printing. The saying itself may be older than the poem, yet it was that stubborn neighbour who stuck it in our heads."
+      ],
+      "s": [
+        [
+          "Poets.org",
+          "https://poets.org/poem/mending-wall"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "He only says, 'Good fences make good neighbors.'"
+        ],
+        [
+          1,
+          "My apple trees will never get across And eat the cones under his pines, I tell him."
+        ],
+        [
+          1,
+          "He will not go behind his father's saying, And he likes having thought of it so well He says again, 'Good fences make good neighbors.'"
+        ],
+        [
+          1,
+          "Before I built a wall I'd ask to know What I was walling in or walling out"
+        ]
+      ],
+      "scene": {
+        "how": "shadow",
+        "a": "fence",
+        "b": "brick-wall",
+        "light": "paper",
+        "light2": "moon"
+      },
+      "tell": {
+        "tone": "friend",
+        "turn": 1,
+        "say": [
+          "“Good fences make good neighbours.” हम यह line बड़ी समझदारी से बोलते हैं, मानो Robert Frost खुद हमें ऊँची दीवारें बनाने की सलाह दे रहे हों।",
+          "पर कविता Mending Wall खोलो, तो शुरुआत ही उल्टी है: “Something there is that doesn’t love a wall.” हर spring में बर्फ़ से पत्थर गिर जाते हैं और दोनों पड़ोसी उन्हें फिर से जमाने मिलते हैं।",
+          "The speaker actually mocks the whole exercise. My apple trees will never cross over to eat your pine cones, he tells the neighbour, and there are no cows here. Before building a wall, he says he would ask what he is shutting in or out.",
+          "Frost paints the neighbour holding a stone in each hand like an old-stone savage moving in darkness. वह अपने बाप की पुरानी बात से आगे सोचना ही नहीं चाहता, बस फिर बोलता है: Good fences make good neighbours। अगली बार कोई यह कहावत बोले, तो धीरे से पूछिए: यहाँ कोई गाय है भी, या बस पुरानी आदत?"
+        ],
+        "proof": [
+          [
+            1,
+            "Something there is that doesn't love a wall"
+          ],
+          [
+            1,
+            "like an old-stone savage armed. He moves in darkness as it seems to me"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "mir-taqi-mir-habab",
+      "sub": "shayari",
+      "idea": "Mir Taqi Mir compares existence to a bubble and display to a mirage",
+      "mood": "calm",
+      "top": "We spend whole weeks polishing how life looks from outside, as if the display might last forever.",
+      "verse": {
+        "by": "Mir Taqi Mir",
+        "years": "1723–1810",
+        "year": 1810,
+        "lines": [
+          "हस्ती अपनी हबाब की सी है",
+          "ये नुमाइश सराब की सी है"
+        ],
+        "roman": [
+          "Hasti apni habab ki si hai",
+          "Ye numaish sarab ki si hai"
+        ],
+        "en": "Our existence is like a water bubble; all this grand display is like a mirage.",
+        "tr": "Sutras"
+      },
+      "turn": [
+        "Mir picks two ordinary things that anyone can picture. A habab is a thin bubble on water. It shines for a second and then it is gone. A sarab is that shimmering water you see on a hot road. It pulls back each time you step near it.",
+        "Notice that he does not shout or scold anyone. He slips the tiny word “si”, just “like”, into both lines, and lets the quiet do the work."
+      ],
+      "line": "Nothing you are chasing on a hot road holds water when you reach it.",
+      "more": [
+        "Here {habab|A thin bubble floating on water.} and {sarab|A mirage of shimmering water on a hot road or desert.} do all the heavy lifting. Mir Taqi Mir is loved for plain Urdu that speaks of loss without getting loud.",
+        "This couplet opens one of his best-known ghazals. A little later in that same poem, he asks us to open the eye of the heart to a world whose whole stature is only like a dream.",
+        "The two Devanagari lines here follow both Rekhta and Shayari Point word for word, and the plain English line above is our own."
+      ],
+      "s": [
+        [
+          "Rekhta",
+          "https://www.rekhta.org/couplets/hastii-apnii-hubaab-kii-sii-hai-mir-taqi-mir-couplets?lang=hi"
+        ],
+        [
+          "Shayari Point",
+          "https://www.shayaripoint.com/post/mir-taqi-mir/hasti-apni-habab-ki-si-hai"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "हस्ती अपनी हबाब की सी है"
+        ],
+        [
+          1,
+          "ये नुमाइश सराब की सी है"
+        ],
+        [
+          2,
+          "hasti apni habab ki si hai"
+        ],
+        [
+          2,
+          "ye numaish sarab ki si hai"
+        ]
+      ],
+      "scene": {
+        "how": "over",
+        "a": "crown",
+        "b": "raindrop",
+        "light": "gold",
+        "light2": "ice"
+      },
+      "tell": {
+        "tone": "poem",
+        "turn": 2,
+        "say": [
+          "दिन ख़त्म होने से पहले एक शांत सा शेर सुनिए, मीर तक़ी मीर का।",
+          "हस्ती अपनी हबाब की सी है। ये नुमाइश सराब की सी है।",
+          "एक-एक शब्द देखिए। हस्ती, यानी हमारा होना, हमारी ज़िंदगी। हबाब, पानी पर बना वह छोटा सा बुलबुला, जो पल भर चमकता है और फिर फूट जाता है। और दूसरी पंक्ति में नुमाइश, यह दुनिया का सारा दिखावा, चमक, और दौड़। सराब, गरम सड़क या रेगिस्तान पर दूर चमकता हुआ वह पानी, जो पास जाओ तो ग़ायब हो जाता है।",
+          "ख़ास बात देखिए कि मीर गुस्सा नहीं करते, दुनिया को गाली नहीं देते। बस हल्के से कहते हैं “की सी है”, जैसी है। एक धीमी सी नज़्म। और इसी ग़ज़ल में आगे एक बहुत प्यारा शेर आता है: चश्म-ए-दिल खोल इस भी आलम पर, यहाँ की औक़ात ख़्वाब की सी है। यानी दिल की आँख खोलकर देख, यहाँ सब कुछ एक ख़्वाब जैसा ही है।",
+          "इतना पढ़कर मन भारी नहीं होता, हल्का होता है। क्योंकि अगर यह दिखावा एक बुलबुला ही है, तो आज किसी छोटी बात पर खुद को इतना जलाने की क्या ज़रूरत? बस चैन से बैठिए और अपनी चाय ठंडी होने से पहले पी लीजिए।"
+        ],
+        "proof": [
+          [
+            2,
+            "चश्म-ए-दिल खोल इस भी आलम पर"
+          ],
+          [
+            2,
+            "यहाँ की औकात ख़्वाब की सी है"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "open-label-placebo-honest-pill",
+      "sub": "world",
+      "corner": "body",
+      "idea": "patients given plainly labelled sugar pills reported more relief than no-treatment controls",
+      "mood": "calm",
+      "top": "Everyone assumes a sugar pill stops working the minute the doctor tells you it is just sugar.",
+      "turn": [
+        "In 2010, Ted Kaptchuk and his team ran a three-week trial with 80 adults who had IBS. Some got no pills at all, while the others got a bottle that openly told them there was no real drug inside, only inactive capsules like sugar.",
+        "Both groups got the same warm time with their doctor. Still, after three weeks, 59 percent of the people taking the honest placebo felt enough relief, compared to 35 percent of those who got no pills."
+      ],
+      "line": "Even when the bottle told the truth, half the relief still showed up.",
+      "more": [
+        "The condition they studied was {IBS|Irritable bowel syndrome, a long-running gut condition with pain and bowel changes.}. The team made it very clear that this was one small, short pilot test, not proof that sugar pills cure everything.",
+        "Because people knew whether they were getting a pill, you cannot rule out that some just wanted to please the team. People also reported how they felt on their own, so we still need bigger and longer trials.",
+        "This story is just about how expectation and care get studied in a lab, not advice about your health. If you have symptoms, talk to a real doctor."
+      ],
+      "s": [
+        [
+          "PLOS ONE",
+          "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0015591"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "Two-group, randomized, controlled three week trial (August 2009-April 2010) conducted at a single academic center, involving 80 primarily female (70%) patients"
+        ],
+        [
+          1,
+          "placebo pills made of an inert substance, like sugar pills"
+        ],
+        [
+          1,
+          "Our results were remarkably similar (59% for open-placebo; 35% for no-treatment control)"
+        ],
+        [
+          1,
+          "our sample size was relatively small and the trial duration was too short to obtain estimates of long-term effects."
+        ]
+      ],
+      "scene": {
+        "how": "inside",
+        "a": "pills",
+        "b": "bulb",
+        "light": "steel",
+        "light2": "lamp"
+      },
+      "tell": {
+        "tone": "story",
+        "turn": 1,
+        "say": [
+          "हम सब मानते हैं कि खाली गोली तभी काम करती है जब doctor झूठ बोले। जैसे ही सच पता चले कि इसमें दवा नहीं है, असर ख़त्म हो जाना चाहिए।",
+          "Two thousand ten में Ted Kaptchuk की team ने यह बात test की। Eighty adults with IBS were split into two groups for three weeks. One got nothing; the other got bottles clearly labelled placebo pills, made of an inert substance like sugar. दोनों groups को doctor का बराबर समय मिला।",
+          "फिर भी honest-placebo वाले fifty-nine percent लोगों को राहत मिली, जबकि बिना गोली वालों में सिर्फ़ thirty-five percent को। Even better, twelve out of twenty-nine responders literally guessed sugar was inside, and twenty-nine out of thirty-eight in the no-treatment group said they were not disappointed because they felt listened to.",
+          "यह एक छोटा pilot trial था, कोई इलाज की सलाह नहीं। पर यह दिखाता है कि भरोसा और ध्यान, दोनों मिलकर भी असर डालते हैं।"
+        ],
+        "proof": [
+          [
+            1,
+            "of the 29 who responded, 16 wrote \"sugar\" (12), \"flour\" (3) or \"calcium\" (1)"
+          ],
+          [
+            1,
+            "of the 38 who responded, 29 said \"no\" and only 9 said \"yes\" or \"a little\"."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "norman-pritchard-paris-hollywood",
+      "sub": "sport",
+      "idea": "Norman Pritchard won two silvers at Paris 1900 and later became a silent film actor",
+      "mood": "warm",
+      "top": "India’s first Olympic medals were won in Paris in 1900 by a sprinter born in Calcutta who never stayed in athletics.",
+      "turn": [
+        "Norman Pritchard went to St. Xavier’s College and he won the Bengal sprint title seven years in a row. At the 1900 Games in Paris, he took two silvers, one in the 200-metre sprint and one in the hurdles. That made him the first person born in Asia to win a medal there.",
+        "Yet he did not stay with sport for long. He ran the Indian Football Association for a bit, and then he left for Britain in 1905. Soon he moved on to America, took the name Norman Trevor, and began to act in silent films."
+      ],
+      "line": "He left the track behind and acted in more than twenty-five silent films.",
+      "more": [
+        "He did well on stage too. In 1924 he played the lead in a hit Broadway show, and he later turned up in the famous film Beau Geste, though old film lists do not even agree on its year.",
+        "People still argue over which country gets to keep his two silvers. Some historians say he went through British trials in 1900, and the athletics body once listed him under Great Britain. The Olympic Committee, though, puts both medals down to India.",
+        "His story ended sadly in Los Angeles in 1929, when he died of a brain illness after his career had slowed down."
+      ],
+      "s": [
+        [
+          "Wikipedia",
+          "https://en.wikipedia.org/wiki/Norman_Pritchard"
+        ],
+        [
+          "India Today",
+          "https://www.indiatoday.in/history-of-it/story/olympics-2024-calcutta-born-norman-pritchard-controversy-indias-first-olympic-silver-medals-paris-games-1900-hollywood-2572112-2024-08-02"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "who became the first Asian-born athlete to win an Olympic medal when he won two silver medals in athletics at the 1900 Paris Olympics representing India."
+        ],
+        [
+          1,
+          "He won India's first medal at the Olympics in the 200 metres and the 200 metres hurdles."
+        ],
+        [
+          1,
+          "He moved permanently to Britain in 1905."
+        ],
+        [
+          1,
+          "became the first Olympian to act in silent Hollywood movies under the screen name, Norman Trevor."
+        ],
+        [
+          1,
+          "The IOC regards Pritchard as having competed for India, with his two medals being credited to India."
+        ],
+        [
+          2,
+          "he worked in over 25 Hollywood silent films."
+        ]
+      ],
+      "ph": {
+        "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/The_Black_Panther%27s_Cub_1921_scene.jpg/960px-The_Black_Panther%27s_Cub_1921_scene.jpg",
+        "w": 960,
+        "h": 740,
+        "by": "Ziegfeld Cinema Corporation",
+        "lic": "Public domain",
+        "pg": "https://commons.wikimedia.org/wiki/File:The_Black_Panther%27s_Cub_1921_scene.jpg",
+        "alt": "A 1921 silent film scene from The Black Panther’s Cub showing Norman Trevor (Norman Pritchard) with Florence Reed and Earle Foxe."
+      },
+      "scene": {
+        "b": "medal",
+        "light2": "gold"
+      },
+      "tell": {
+        "tone": "story",
+        "turn": 1,
+        "say": [
+          "India’s first two Olympic medals came at the nineteen hundred Paris Games, won by a sprinter born in Calcutta named Norman Pritchard. उन्होंने two hundred metres और two hundred metres hurdles दोनों में silver जीता था।",
+          "Most stories stop there. पर Pritchard का दूसरा chapter और कमाल का है। St. Xavier’s से पढ़ने के बाद वे Indian Football Association के secretary रहे, और nineteen oh five में Britain चले गए।",
+          "At a London dinner in nineteen oh six, he told a dramatic tale about five hundred bejewelled elephants at the nineteen oh three Delhi Durbar. Actor Sir Charles Wyndham told him he sounded like a born actor and pushed him onto the stage. Soon he moved to America and starred in over twenty-five silent Hollywood films as Norman Trevor.",
+          "लोग आज भी बहस करते हैं कि वे medals Britain के हैं या India के, पर IOC उन्हें India के खाते में रखता है। एक ही ज़िंदगी, दो नाम, और दो बिलकुल अलग कहानियाँ।"
+        ],
+        "proof": [
+          [
+            2,
+            "On a cold winter night in London in 1906, the bigwigs of the city had assembled for a grand dinner party. Among them was a young man in his late twenties, enthusiastically recounting the majestic opulence he had witnessed at the Delhi Durbar of 1903."
+          ],
+          [
+            2,
+            "500 bejewelled and gold-incrusted elephants"
+          ],
+          [
+            2,
+            "Sir Charles Wyndham, an acclaimed actor and theatre owner, approached him."
+          ],
+          [
+            2,
+            "Sir Charles felt the young man spoke like a good actor and would make a good one if he tried."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "sunk-cost-theatre-tickets",
+      "sub": "people",
+      "idea": "full-price theatre season ticket buyers attended more shows than discounted buyers",
+      "mood": "light",
+      "top": "Twenty minutes into a dull movie, you know you want to go home, yet you stay because you paid for the ticket.",
+      "turn": [
+        "In 1985, two psychologists named Hal Arkes and Catherine Blumer ran a neat test at the Ohio University Theater. When people walked up to buy a season ticket, the team randomly gave them either the full price of $15, a $2 discount, or a $7 discount.",
+        "Every ticket got you into the same plays. Still, in the first half of the season, the full-price group went to 4.11 shows on average, while the two discounted groups went to 3.32 and 3.29."
+      ],
+      "line": "The money was already gone for everyone; only the full price felt like a debt to clear.",
+      "more": [
+        "Economists call money you have already spent and cannot get back a {sunk cost|Money, time or effort already spent that you cannot get back.}. Since it stays gone either way, they say it should not decide what you do tonight.",
+        "In the second half of that same season, the gap between the three groups faded away. It looked as if the sting of paying full price only lasted a few months.",
+        "The researchers think we sit through boring things because we do not want to feel wasteful, or admit that an earlier choice was a poor one."
+      ],
+      "s": [
+        [
+          "The Decision Lab",
+          "https://thedecisionlab.com/biases/the-sunk-cost-fallacy"
+        ],
+        [
+          "Wikipedia",
+          "https://en.wikipedia.org/wiki/Sunk_cost"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "People either paid the normal price ($15), were given a $2 discount, or were given a $7 discount, but only after indicating that they wanted to buy a seasonal ticket"
+        ],
+        [
+          1,
+          "individuals in the no-discount group went to an average of 4.11 shows, compared to 3.32 shows for the individuals in the $2 discount group and 3.29 shows for the individuals in the $7 discount group."
+        ],
+        [
+          2,
+          "Arkes, Hal R.; Blumer, Catherine (1985)."
+        ],
+        [
+          2,
+          "The experiment showed no difference between the two groups in the second half."
+        ]
+      ],
+      "scene": {
+        "how": "over",
+        "a": "receipt",
+        "b": "chain",
+        "light": "steel",
+        "light2": "ember"
+      },
+      "tell": {
+        "tone": "play",
+        "turn": 1,
+        "say": [
+          "Twenty minutes into a dull movie, you already want to leave. पर कुर्सी नहीं छोड़ते, क्योंकि टिकट के पैसे लग चुके हैं।",
+          "Back in nineteen eighty-five, Hal Arkes and Catherine Blumer ran a real test at the Ohio University Theater. Season-ticket लेने वालों को बिना बताए तीन कीमतें दी गईं: पूरा fifteen dollars, या two dollars कम, या seven dollars कम। नाटक सबके लिए एक ही थे। Yet in the first half, full-price buyers attended four point one one shows on average, while the discounted groups went to three point three two and three point two nine.",
+          "In the same paper, they asked about a hundred-dollar Michigan ski trip and a more fun fifty-dollar Wisconsin trip on the same weekend, both non-refundable. Fifty-four percent still picked Michigan.",
+          "The good news? By the second half of the theatre season, the gap vanished. पुराने पैसे का असर धीरे-धीरे उतर जाता है। अगली बार किसी बोर किताब या course में अटको, तो पूछो: आज यह free होता, तो क्या मैं बैठता?"
+        ],
+        "proof": [
+          [
+            1,
+            "spent $100 on a ski trip to Michigan and later $50 on a ski trip to Wisconsin"
+          ],
+          [
+            1,
+            "54% of participants said they would go on the Michigan trip, although the rational choice would be to go on the ski trip which would be most enjoyable because costs are lost either way."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "arthashastra-open-door-king",
+      "sub": "shastra",
+      "work": "Arthashastra",
+      "at": "1.19",
+      "idea": "Kautilya warns kings never to keep petitioners waiting at the door or delay urgent calls",
+      "mood": "calm",
+      "top": "Mention Kautilya’s Arthashastra and people picture spies, poison and cold palace plots.",
+      "turn": [
+        "If you open Book 1, Chapter 19, it actually reads a lot like a strict timetable for the office. Kautilya divides both the day and the night into eight equal parts for a king, covering accounts, chores, meals, letters and sleep.",
+        "Then he puts down a very blunt rule. Never let people wait outside the door to be heard. If a ruler hides behind his officers, work turns into a mess and his people turn against him."
+      ],
+      "line": "Handle urgent calls at once, because putting them off turns them impossible.",
+      "do": "Clear the one urgent message or call you have been pushing to tomorrow before lunch today.",
+      "more": [
+        "The English wording we rely on comes from R. Shamasastry’s 1915 edition, which was the first translation into English from a palm-leaf book found in Mysore.",
+        "Kautilya is very clear about timing. He says the king must hear every urgent call right away, because if you keep pushing a problem to later, it gets too hard to fix.",
+        "Right near the end of the chapter sits his best line on power. A king’s happiness sits inside the happiness of his people, so what pleases only him is not the real good."
+      ],
+      "s": [
+        [
+          "Swaveda",
+          "https://www.swaveda.com/texts/arthashastra/19/"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "When in the court, he shall never cause his petitioners to wait at the door, for when a king makes himself inaccessible to his people and entrusts his work to his immediate officers, he may be sure to engender confusion in business"
+        ],
+        [
+          1,
+          "All urgent calls he shall hear at once, but never put off; for when postponed, they will prove too hard or impossible to accomplish."
+        ],
+        [
+          1,
+          "In the happiness of his subjects lies his happiness; in their welfare his welfare"
+        ]
+      ],
+      "scene": {
+        "how": "behind",
+        "a": "door",
+        "b": "clock",
+        "light": "copper",
+        "light2": "dawn"
+      },
+      "tell": {
+        "tone": "story",
+        "turn": 1,
+        "say": [
+          "Arthashastra का नाम आते ही दिमाग़ में spies और palace traps घूमने लगते हैं। पर Book One, Chapter Nineteen पढ़ो, तो वह किसी strict office guide जैसा लगता है।",
+          "Kautilya splits the king’s day and night into eight equal parts each. हिसाब, जनता का काम, नहाना-खाना, मंत्रियों की चिट्ठियाँ, यहाँ तक कि तुरही पर सोना और तुरही पर ही उठना, and circling a cow and calf before walking into court.",
+          "Then comes his sharpest rule: never keep petitioners waiting at the door. जब राजा आम लोगों से दूर होकर सारा काम अफ़सरों पर छोड़ देता है, तो गड़बड़ बढ़ती है और लोग नाराज़ हो जाते हैं। Urgent calls must be heard at once, because postponed problems turn impossible.",
+          "And near the end sits that quiet line: in the happiness of his subjects lies his happiness. राजा हों या manager, सबसे पहले यही बात भूलते हैं।"
+        ],
+        "proof": [
+          [
+            1,
+            "during the third, he shall enter the bed-chamber amid the sound of trumpets and enjoy sleep during the fourth and fifth parts; having been awakened by the sound of trumpets during the sixth part"
+          ],
+          [
+            1,
+            "having saluted both a cow with its calf and a bull by circumambulating round them, he shall get into his court."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "touch-me-not-remembers",
+      "sub": "world",
+      "corner": "plants",
+      "idea": "wild touch-me-not plants ignore repeated harmless rice grains yet close for leaf cuts",
+      "mood": "warm",
+      "top": "Tap a touch-me-not leaf, chhui-mui, and it folds shut fast, like a small door closing on a hungry bug.",
+      "turn": [
+        "When those leaves shut, the plant has to use up its own energy, and it cannot catch the sun. So in Costa Rica, Ella Serpell and Johel Chaves-Campos went out and dropped little grains of rice on wild Mimosa pudica leaves again and again.",
+        "Before long, the plants stopped making a fuss over the rice. They shut less and they came back open much faster. But when the team cut a leaf with scissors, they did not get used to it at all. They shut tight every time."
+      ],
+      "line": "Without a brain, the leaf still told a falling grain apart from a bite.",
+      "more": [
+        "They tried those rice drops on 34 wild plants. By the second drop, the leaves were already closing less, and by the fourth drop they were opening back up faster than before.",
+        "With 11 plants that got four repeated scissor snips, it was a very different story. The leaves kept closing hard and stayed shut much longer, showing they never got used to real harm.",
+        "When the team came back fifteen days later to drop rice on the same plants again, they settled back in even quicker than the first time. The authors say that hints at memory in the wild, though they are careful to call it only possible proof for now."
+      ],
+      "s": [
+        [
+          "Cambridge Core",
+          "https://www.cambridge.org/core/journals/journal-of-tropical-ecology/article/memory-and-habituation-to-harmful-and-nonharmful-stimuli-in-a-field-population-of-the-sensitive-plant-mimosa-pudica/FF81969C25326848890AA22B1D1F5780"
+        ]
+      ],
+      "proof": [
+        [
+          1,
+          "The combined Non-Harmful dataset (N = 34 plants) showed habituation through decreasing opening time across the six times the stimulus was applied"
+        ],
+        [
+          1,
+          "Significant decline occurred by the fourth stimulus"
+        ],
+        [
+          1,
+          "Significant declines in degree of closing were seen by the second stimulus"
+        ],
+        [
+          1,
+          "The Harmful experiment (N = 11 plants) did not show a significant difference in opening time"
+        ],
+        [
+          1,
+          "Wild plants also showed faster rehabituation to repeated non-harmful stimuli when they had been exposed 15 days previously, suggesting possible long-term memory."
+        ]
+      ],
+      "scene": {
+        "how": "under",
+        "a": "leaf",
+        "b": "rice",
+        "light": "leaf",
+        "light2": "glass"
+      },
+      "tell": {
+        "tone": "story",
+        "turn": 1,
+        "say": [
+          "बचपन में हम सब ने छुई-मुई को छूकर बंद होते देखा है। It looks shy, like a leaf folding away from a finger.",
+          "But shutting costs energy, and closed leaves cannot catch sunlight. इसलिए Costa Rica के जंगल में researchers Ella Serpell और Johel Chaves-Campos ने thirty-four जंगली छुई-मुई पौधों पर चावल के दाने गिराए। जल्दी ही पौधों ने इसे झूठा alarm मानकर कम बंद होना शुरू कर दिया।",
+          "कहीं पौधे थक तो नहीं गए थे? यह देखने के लिए team ने seventeen पौधों पर छह बार चावल गिराकर सातवीं बार कैंची से पत्ता काटा। The leaves shut right back down hard. And the plants that got snipped four times never got used to it.",
+          "Fifteen days बाद जब team फिर लौटी, तो पौधे और तेज़ी से समझ गए कि चावल से डरना नहीं है। बिना दिमाग़ या nervous system के, एक पत्ता समझ गया कि किसे टालना है और किसे गंभीरता से लेना है।"
+        ],
+        "proof": [
+          [
+            1,
+            "rice grain dropped on leaflet) was repeated 6 times on 17 plants. A harmful stimulus (leaflet cut) followed the sixth"
+          ],
+          [
+            1,
+            "The final harmful stimulus (#7) elicited a significantly higher degree of closing than any of the previous six replicates of the non-harmful stimulus"
+          ],
+          [
+            1,
+            "mimicked herbivory by snipping the leaves with a pair of scissors"
+          ]
+        ]
+      }
+    }
+  ],
+  "tomorrow": {
+    "t": "Tomorrow: a new microbe in Maharashtra’s Lonar crater lake lives in salty, oxygen-poor water like Mars.",
+    "idea": "Lonar Lake extremophile bacterium Billgrantia alkalidenitrificans",
+    "s": [
+      [
+        "The Tribune",
+        "https://www.tribuneindia.com/news/science-technology/indian-researchers-discover-new-bacterium-in-maharashtras-lonar-lake-with-potential-for-space-science/"
+      ]
+    ]
+  },
+  "hello": "Good morning, grab a cup of chai and sit down. आज फिर कुछ रोज़मर्रा की चीज़ों को पलटकर देखते हैं।",
+  "bye": "आज के लिए इतना ही। सोमवार की भागदौड़ में खुद को थोड़ा वक़्त ज़रूर दीजिएगा।",
+  "mkt": {
+    "rows": [
+      {
+        "l": "Sensex",
+        "v": "82,179.20",
+        "ch": "−0.95%",
+        "d": "2026-12-24",
+        "s": [
+          "https://www.kotakneo.com/news/market-news/closing-bell-24-december-2026-sensex-and-nifty-50-tumble-ahead-of-christmas-close-in-negative-territory/",
+          "https://upstox.com/news/market-news/stocks/market-wrap-dec-24-nifty-50-sensex-decline-1-as-it-fmcg-stocks-extend-losses-tech-mahindra-top-loser/article-205622/"
+        ]
+      },
+      {
+        "l": "Nifty 50",
+        "v": "25,280.40",
+        "ch": "−0.96%",
+        "d": "2026-12-24",
+        "s": [
+          "https://www.kotakneo.com/news/market-news/closing-bell-24-december-2026-sensex-and-nifty-50-tumble-ahead-of-christmas-close-in-negative-territory/",
+          "https://upstox.com/news/market-news/stocks/market-wrap-dec-24-nifty-50-sensex-decline-1-as-it-fmcg-stocks-extend-losses-tech-mahindra-top-loser/article-205622/"
+        ]
+      },
+      {
+        "l": "USD/INR",
+        "v": "₹93.00",
+        "ch": "+0.23%",
+        "d": "2026-12-24",
+        "s": [
+          "https://primexbt.com/news/indian-rupee-closes-at-93-00-per-dollar-after-21-paise-drop/",
+          "https://freepresskashmir.news/2026/12/24/indian-rupee-closes-at-93-against-dollar-as-markets-weaken/"
+        ]
+      },
+      {
+        "l": "Gold",
+        "v": "$3,646.70",
+        "ch": "+0.78%",
+        "d": "2026-12-24",
+        "s": [
+          "https://www.barchart.com/futures/quotes/GC*0/futures-prices",
+          "https://www.ryt9.com/s/iq/12865013"
+        ]
+      },
+      {
+        "l": "Brent",
+        "v": "$90.80",
+        "ch": "+0.17%",
+        "d": "2026-12-24",
+        "s": [
+          "https://www.thestar.com.my/news/world/2026/12/25/crude-futures-settle-mixed",
+          "https://www.ryt9.com/s/iq/12865013"
+        ]
+      }
+    ]
+  }
+}
