@@ -9,10 +9,9 @@ checker in data/audio/talk-DATE.json. .github/workflows/briefing.yml then runs, 
   python3 scripts/make_talk.py DATE --claim           writes down in data/audio/paid.json what will be paid for, before the key is in reach
   python3 scripts/make_talk.py DATE --read --paid     only what this run wrote down, at Google's half-price tier (Flex), never at full price
   python3 scripts/make_talk.py DATE --have            are there enough stories for a briefing (hear=yes)
-  python3 scripts/make_talk.py DATE --hear --share 2/12  every reading is heard by open speech-to-text: no key, no cost. Twelve machines take a share each
-  python3 scripts/make_talk.py DATE --letters         the Sanskrit verses once more, sound by sound, by a second open listener that can follow them
+  python3 scripts/make_talk.py DATE --hear --share 2/8   every reading is heard by three open listeners: no key, no cost. Eight machines take a share each
   python3 scripts/make_talk.py DATE --hear            puts the shares together, and hears what no machine brought
-  python3 scripts/make_talk.py DATE --mend            FREE key: a story that wasn't read whole is asked for once more
+  python3 scripts/make_talk.py DATE --mend            FREE key: a story that wasn't read whole, or not in the agreed voice, is asked for again. Twice at most
   python3 scripts/make_talk.py DATE --join            data/audio/brief-DATE.mp3 and .json, and a line in data/audio/recorded.json: which key read it
 
 When the free key refuses. "Too fast", "busy", an error or no answer is waited out: the free key is asked again for FREE_WAIT minutes. "Today's
@@ -23,7 +22,10 @@ A story that was read is kept (reading-*.json, raw-*.flac, for every later run o
 a story, for at most MAX_RUPEES a day, and a story it lost is not paid for twice: the day goes out without it. A whole day of twenty stories would come
 to about ₹32 (from January 2027), so when it must read everything, it reads the first fifteen and as many spares as the limit holds.
 data/audio/KEYS.md counts for every month how often the paid key was used: he asked to see that.
-One voice, Kore, always. Each story is a part of one request with its own few words of tone, never an accent and never a name of an accent.
+One voice, Kore, always, with the accent of people here, in English as in Hindi ("there should be just one voice ... that we agreed", 30
+December 2026). Google's voice has no setting for it, and says itself that an accent named in the few words of tone makes it drift. It takes the accent
+from the first sentence of a story: so a story that opens in English is handed over with that opening in Hindi letters (spoken, lib/indian-english.tsv).
+What still comes out in another accent or another voice is heard here (manner), read again, and else left out: it is never on air.
 A Sanskrit verse is a part of its own, taken from the post's verse letter by letter and recited (RECITE), so Hindi habits don't clip it: read in
 the friend's tone it lost its last short a (kadachan for kadachana). Five ways were tried on 26 December and two listeners put this one first.
 """
@@ -42,7 +44,7 @@ TONES = {
 }
 RECITE = 'a Sanskrit scholar reciting a verse slowly, every syllable sounded in full with its short final a, long vowels held, consonants crisp'
 RAW = os.environ.get('SUTRAS_RAW', '/tmp/raw')
-READ_SEC = 300        # seconds of talk in one reading, about: five to six minutes with its pauses. Google's limit is near eleven
+READ_SEC = 380        # seconds of talk in one reading, about: seven minutes with its pauses, so three readings a morning. Google's limit is near eleven
 FREE_WAIT = 40        # minutes a busy free key is asked again and again before the paid one may come in. The day doesn't wait that long (scripts/together.py)
 AT_ONCE = 4           # readings asked for side by side: one takes 3 to 4 minutes, and Google's free key answers a few a minute
 MAX_RUPEES, RUPEES = 28, 95 * 9 / 1e6 * 25 * 1.17   # his limit for a day; what a second of talk costs at half price: ₹ a dollar, $ a million, tokens a second, silences
@@ -80,6 +82,45 @@ def units(d):
         parts = [(RECITE if v and i == 1 else TONES[p['tone']], recited(p['lines']) if v and i == 1 else ' <short pause> '.join(x)) for i, x in enumerate(cut) if x]
         out.append({'key': p['key'], 'tone': p['tone'], 'turn': p.get('turn') or 0, 'says': say, 'verse': v, 'parts': parts,
                     'id': hashlib.sha256(json.dumps(parts, ensure_ascii=False).encode()).hexdigest()[:12]})
+    return out
+
+
+INDIAN, OPENING = {}, 5   # English words in Hindi letters; so many English words in a row at its start turn a story American
+
+
+def indian(text):
+    """English in Hindi letters: “think about it” as थिंक अबाउट इट. The voice then says it as people here do"""
+    if not INDIAN:
+        f = os.path.join(B.ROOT, 'lib', 'indian-english.tsv')
+        INDIAN.update(x.rstrip('\n').split('\t') for x in open(f, encoding='utf-8') if x[0] != '#' and '\t' in x)
+
+    def word(w):
+        x = w.lower().replace('’', "'")
+        if x in INDIAN:
+            return INDIAN[x]
+        if x.endswith("'s") and word(x[:-2]) != x[:-2]:
+            y = word(x[:-2])
+            return y + ('ज़' if y[-1] in 'ािीुूेैोौॉ' else '्स')
+        if len(x) > 6:   # weeknight: week and night
+            for k in sorted(range(3, len(x) - 2), key=lambda k: abs(2 * k - len(x))):
+                if x[:k] in INDIAN and x[k:] in INDIAN:
+                    return INDIAN[x[:k]] + INDIAN[x[k:]]
+        return w
+    return re.sub(r"[A-Za-z][A-Za-z'’]*", lambda m: word(m.group(0)), re.sub(r'(?<=[A-Za-z])-(?=[A-Za-z])', ' ', text))
+
+
+def spoken(parts, whole=False):
+    """the parts of a story as they go to the voice. A part takes its accent from its first sentence and keeps it to its end, in Hindi too: on 29 and 30 December
+    2026 eighteen of the twenty-one that opened with a long line of English turned American, and none of the others. So an opening in English is written in Hindi letters"""
+    out = []
+    for style, t in parts:
+        head = re.match(r"[^\u0900-\u097f]*", t).group(0)
+        if whole:
+            t = '<short pause>'.join(indian(x) for x in t.split('<short pause>'))
+        elif len(re.findall(r"[A-Za-z][A-Za-z'’]*", head.replace('<short pause>', ' '))) >= OPENING:
+            a, sep, b = t.partition('<short pause>')
+            t = indian(a) + sep + b
+        out.append((style, t))
     return out
 
 
@@ -144,8 +185,8 @@ def verdict(e):
     return ('busy' if e.code >= 500 else 'wrong'), say
 
 
-def request(us, flex=False):
-    body = {'contents': [{'role': 'user', 'parts': [{'text': t + '\n', 'speech_metadata': {'style': s}} for u in us for s, t in u['parts']]}],
+def request(us, flex=False, whole=False):
+    body = {'contents': [{'role': 'user', 'parts': [{'text': t + '\n', 'speech_metadata': {'style': s}} for u in us for s, t in spoken(u['parts'], whole)]}],
             'generationConfig': {'responseModalities': ['AUDIO'], 'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': B.VOICE}}}}}
     return {**body, 'service_tier': 'flex'} if flex else body
 
@@ -180,12 +221,12 @@ def read(ds, paid=False, only=None, tag=''):
             if off:
                 return off[0]
             try:
-                j, h = ask(B.ENDPOINT.format(B.MODEL), request(g, paid), key, 1200 if paid else 420)
+                j, h = ask(B.ENDPOINT.format(B.MODEL), request(g, paid, only is not None), key, 1200 if paid else 420)
                 pcm, tier = sound(j), str((j.get('usageMetadata') or {}).get('serviceTier') or h.get('x-gemini-service-tier') or '')
                 if len(pcm) > 48000 * .6 * sec(g):
                     name = f'{"p" if paid else "f"}{tag}{int(time.time()) % 10 ** 7}{g[0]["id"][:3]}'
                     flac(pcm, os.path.join(RAW, f'raw-{name}.flac'))
-                    keep({'name': name, 'by': 'paid' if paid else 'free', 'tier': tier, 'has': [[u['key'], u['id']] for u in g], 'sec': round(len(pcm) / 48000, 1), 'at': now()})
+                    keep({'name': name, 'by': 'paid' if paid else 'free', 'tier': tier, 'has': [[u['key'], u['id']] for u in g], 'sec': round(len(pcm) / 48000, 1), 'at': now(), 'run': run_id()})
                     print(f'read with the {"paid key, " + (tier or "tier not told") if paid else "free key"}: {", ".join(u["key"] for u in g)} ({len(pcm) / 48000:.0f} s)', flush=True)
                     if paid and tier and tier.lower() != 'flex':
                         print('::error::The paid key was answered at another tier than Flex. Nothing more is asked of it.')
@@ -269,53 +310,6 @@ def pieces(pcm, most=24):
     return list(zip(cut, cut[1:] + [min(len(pcm) / 48000, z + .2)]))
 
 
-def hear(ds, ear=None, share=None):
-    """[[second it starts, second it ends, word]] for every reading that nobody has listened to.
-    share (k, n): this machine hears every n-th piece from the k-th on, and writes heard-NAME-PIECE.json; without it the shares are put together,
-    a piece that no machine brought is heard here, and the places that seem to be missing are heard again"""
-    import numpy as np
-    ear, count = [ear] if ear else [], 0
-    for r in kept().values():
-        L = os.path.join(RAW, f'heard-letters-{r["name"]}.json')
-        if r.get('words'):
-            if not share and not r.get('letters') and os.path.exists(L):   # read and heard by an earlier run; the verse is new
-                r['words'], r['letters'] = verses(own(ds, r), r['words'], json.load(open(L, encoding='utf-8'))), True
-                keep(r)
-            continue
-        pcm, t0 = unflac(os.path.join(RAW, f'raw-{r["name"]}.flac')), time.time()
-        lo, out = np.frombuffer(unflac(os.path.join(RAW, f'raw-{r["name"]}.flac'), 16000), '<i2').astype('float32') / 32768, []
-        def listen(a, z, lang='hi', beam=2):
-            if not ear:
-                from faster_whisper import WhisperModel
-                ear.append(WhisperModel('large-v3-turbo', device='cpu', compute_type='int8', cpu_threads=os.cpu_count() or 4))
-            S, _ = ear[0].transcribe(lo[int(a * 16000):int(z * 16000)], language=lang, word_timestamps=True, beam_size=beam, condition_on_previous_text=False, without_timestamps=False)
-            return [[round(w.start + a, 2), round(w.end + a, 2), w.word.strip()] for s in S for w in s.words or []]
-        for i, (a, z) in enumerate(pieces(pcm)):
-            f, count = os.path.join(RAW, f'heard-{r["name"]}-{i}.json'), count + 1
-            if share and count % share[1] != share[0] % share[1]:
-                continue
-            if os.path.exists(f):
-                out += json.load(open(f, encoding='utf-8'))
-                continue
-            w = listen(a, z)
-            out += w
-            if share:
-                with open(f, 'w', encoding='utf-8') as g:
-                    json.dump(w, g, ensure_ascii=False)
-        if share:
-            print(f'{r["name"]}: a share of {len(out)} words heard in {time.time() - t0:.0f} s', flush=True)
-            continue
-        r['words'] = again(ds, r, out, listen, len(pcm) / 48000)
-        if os.path.exists(L) and own(ds, r):
-            r['words'], r['letters'] = verses(own(ds, r), r['words'], json.load(open(L, encoding='utf-8'))), True
-        out = r['words']
-        for n in range(0, len(out), 14):   # what was heard stays in the run's own words, for whoever betters judge()
-            print(f'  {out[n][0]:6.1f}  ' + ' '.join(w[2] for w in out[n:n + 14]))
-        keep(r)
-        print(f'{r["name"]}: {len(out)} words heard in {time.time() - t0:.0f} s', flush=True)
-    return 0
-
-
 PHONES = 'facebook/wav2vec2-lv-60-espeak-cv-ft'      # an open listener that writes down every sound, and never skips or guesses a word
 ACCENT = 'Jzuluaga/accent-id-commonaccent_ecapa'     # an open listener that tells sixteen accents of English apart, Indian among them; it needs no words
 SPEAKER = 'speechbrain/spkrec-ecapa-voxceleb'        # an open listener that tells voices apart
@@ -323,33 +317,53 @@ _IPA = {'k': 'kɡgqxɣc', 'n': 'nŋɲɳ', 's': 'szʃʒɕʑʂʐçɟ', 't': 'tdʈ�
 _IPA = {c: b for b, cs in _IPA.items() for c in cs}
 
 
-def voice(ds, share=None):
-    """how every reading sounds, whatever its words: heard-voice-NAME-PIECE.json {ph: [[second, sound]], win: [[second, how Indian, first guess, who, pitch]]}"""
+def hear(ds, share=None):
+    """how every reading sounds, whatever its words: ph [[second, sound]], win [[second, how Indian, first guess, who, pitch]], a window every two seconds.
+    share (k, n): this machine hears every n-th piece from the k-th on, and writes sound-NAME-PIECE.json; without it the shares are put together, and a
+    piece that no machine brought is heard here"""
     import numpy as np
-    todo, count = [], 0
+    todo, count, whole = [], 0, []
     for r in kept().values():
-        if r.get('voice'):
+        if r.get('ph'):
             continue
-        for i, (a, z) in enumerate(pieces(unflac(os.path.join(RAW, f'raw-{r["name"]}.flac')))):
+        bits = pieces(unflac(os.path.join(RAW, f'raw-{r["name"]}.flac')))
+        whole.append((r, len(bits)))
+        for i, (a, z) in enumerate(bits):
             count += 1
-            f = os.path.join(RAW, f'heard-voice-{r["name"]}-{i}.json')
+            f = os.path.join(RAW, f'sound-{r["name"]}-{i}.json')
             if not os.path.exists(f) and (not share or count % share[1] == share[0] % share[1]):
                 todo.append((r['name'], a, z, f))
-    if not todo:
-        return 0
-    import librosa
-    import torch
+    if todo:
+        listen(todo)
+    for r, n in [] if share else whole:
+        J = [json.load(open(os.path.join(RAW, f'sound-{r["name"]}-{i}.json'), encoding='utf-8')) for i in range(n)]
+        r['ph'], r['win'] = [x for j in J for x in j['ph']], [x for j in J for x in j['win']]
+        keep(r)
+        print(f'{r["name"]}: {len(r["ph"])} sounds, {len(r["win"])} looks at the voice', flush=True)
+    return 0
+
+
+def ears():
+    """the three listeners, open models that need no key"""
     from huggingface_hub import hf_hub_download
     from speechbrain.inference.classifiers import EncoderClassifier
     from transformers import Wav2Vec2FeatureExtractor, Wav2Vec2ForCTC
     t0 = time.time()
-    torch.set_num_threads(os.cpu_count() or 4)
     fe, ph = Wav2Vec2FeatureExtractor.from_pretrained(PHONES), Wav2Vec2ForCTC.from_pretrained(PHONES).eval()
     V = {v: k for k, v in json.load(open(hf_hub_download(PHONES, 'vocab.json'), encoding='utf-8')).items()}
     acc = EncoderClassifier.from_hparams(ACCENT, savedir='/tmp/ear-accent')
     spk = EncoderClassifier.from_hparams(SPEAKER, savedir='/tmp/ear-speaker')
     names = [acc.hparams.label_encoder.ind2lab[i] for i in range(len(acc.hparams.label_encoder.ind2lab))]
     print(f'listeners ready in {time.time() - t0:.0f} s', flush=True)
+    return fe, ph, V, acc, spk, names
+
+
+def listen(todo):
+    import librosa
+    import numpy as np
+    import torch
+    torch.set_num_threads(os.cpu_count() or 4)
+    fe, ph, V, acc, spk, names = ears()
     sounds, used = {}, [0, 0]
     for name, a, z, f in todo:
         if name not in sounds:
@@ -357,7 +371,7 @@ def voice(ds, share=None):
         lo, t1 = sounds[name][int(a * 16000):int(z * 16000)], time.time()
         with torch.no_grad():
             ids = ph(**fe(lo, sampling_rate=16000, return_tensors='pt')).logits[0].argmax(-1).tolist()
-        out = {'ph': [[round(a + n * .02, 2), V[k]] for n, k in enumerate(ids) if k > 3 and (n == 0 or ids[n - 1] != k)], 'win': []}
+        out = {'ph': [[round(float(a + n * .02), 2), V[k]] for n, k in enumerate(ids) if k > 3 and (n == 0 or ids[n - 1] != k)], 'win': []}
         used[0], t1 = used[0] + time.time() - t1, time.time()
         for t in np.arange(0, max(.1, len(lo) / 16000 - 2), 2):
             x = lo[int(t * 16000):int((t + 4) * 16000)]
@@ -372,44 +386,6 @@ def voice(ds, share=None):
         with open(f, 'w', encoding='utf-8') as g:
             json.dump(out, g, ensure_ascii=False)
     print(f'{len(todo)} pieces: sounds {used[0]:.0f} s, voice {used[1]:.0f} s', flush=True)
-    return 0
-
-
-LETTERS = 'facebook/mms-1b-all'   # an open listener that writes sounds down as they are, not the words it expects: it can follow Sanskrit
-
-
-def letters(ds):
-    """the readings that hold a Sanskrit verse, sound by sound: heard-letters-NAME.json, words like those of hear(). The other listener writes
-    nothing at all where a verse is recited, or something else"""
-    import numpy as np
-    U = {u['id']: u for u in units(talk(ds))}
-    todo = [r for r in kept().values() if any((U.get(i) or {}).get('verse') for _, i in r['has']) and not os.path.exists(os.path.join(RAW, f'heard-letters-{r["name"]}.json'))]
-    if not todo:
-        return 0
-    import torch
-    from transformers import AutoProcessor, Wav2Vec2ForCTC
-    P, m = AutoProcessor.from_pretrained(LETTERS), Wav2Vec2ForCTC.from_pretrained(LETTERS)
-    P.tokenizer.set_target_lang('hin')
-    m.load_adapter('hin')
-    for r in todo:
-        t0, f = time.time(), os.path.join(RAW, f'raw-{r["name"]}.flac')
-        lo, out = np.frombuffer(unflac(f, 16000), '<i2').astype('float32') / 32768, []
-        us, at, near = [U[i] for _, i in r['has'] if i in U], 0, []   # about where the verse is: a minute either side is enough, and quick
-        for u in us:
-            if u['verse']:
-                near.append((at / sec(us) * len(lo) / 16000 - 50, (at + 25) / sec(us) * len(lo) / 16000 + 50))
-            at += sec([u])
-        for a, z in pieces(unflac(f)):
-            if not any(a < q and z > p for p, q in near):
-                continue
-            x = P(lo[int(a * 16000):int(z * 16000)], sampling_rate=16000, return_tensors='pt')
-            with torch.no_grad():
-                ids = torch.argmax(m(**x).logits, -1)[0]
-            out += [[round(a + w['start_offset'] * .02, 2), round(a + w['end_offset'] * .02, 2), w['word']] for w in P.decode(ids, output_word_offsets=True).word_offsets]
-        with open(os.path.join(RAW, f'heard-letters-{r["name"]}.json'), 'w', encoding='utf-8') as g:
-            json.dump(out, g, ensure_ascii=False)
-        print(f'{r["name"]}: {len(out)} words written down sound by sound in {time.time() - t0:.0f} s', flush=True)
-    return 0
 
 
 def own(ds, r):
@@ -418,55 +394,97 @@ def own(ds, r):
     return [all_[i] for _, i in r['has']] if all(i in all_ for _, i in r['has']) else []
 
 
-def verses(U, W, L):
-    """W with the words around every Sanskrit verse taken from L (letters()), four words of the stories on either side with it. On 27 December 2026 the
-    first listener wrote nothing for the verse, so its story was thought to begin one pause early, and the end of the story before was heard twice"""
-    for u in reversed(range(len(U))):
-        v = U[u]['verse'] - 1
-        if v < 0:
-            continue
-        a, ia, b, ib, ops = match(U, W)
-        x = around(ops, ia, ib, u, v, len(W))
-        if not x:
-            continue
-        p, n = max(-1, x[0][1] - 4), min(len(W), x[1][1] + 4)
-        t0, t1 = W[p][1] if p >= 0 else 0, W[n][0] if n < len(W) else 1e9
-        new = [w for w in L if t0 < (w[0] + w[1]) / 2 < t1]
-        if new and p < n:
-            print(f'  the verse, sound by sound, {new[0][0]:.0f} to {new[-1][1]:.0f} s: “{" ".join(w[2] for w in new)[:300]}”', flush=True)
-            W = W[:p + 1] + new + W[n:]
-    return W
+_CLASS = {'k': 'क', 'n': 'न', 's': 'स', 't': 'त', 'p': 'प', 'm': 'म', 'r': 'र', 'l': 'ल'}
 
 
-def again(ds, r, W, listen, end):
-    """a listener told to expect Hindi can pass over a few lines of English, or the other way round. Where a sentence seems to be missing, that
-    place alone is heard once more, in the language it was written in, before anyone says the voice left it out"""
-    import difflib
-    U = own(ds, r)
-    if not U or not W:
-        return W
-    a, ia, b, ib, ops = match(U, W)
-    for i, j, c, d in reversed(regions(ops)):
-        if j - i - (d - c) < GONE * .6:
+def hard(ph):
+    """the hard sounds out of what voice() wrote down: [(second, one of k n s t p m r l)]"""
+    out = [(t, 's' if re.search('[ʃʒʂʐɕʑ]', x) else next((_IPA[y] for y in x if y in _IPA), '')) for t, x in ph]
+    return [x for x in out if x[1]]
+
+
+def follow(U, ph):
+    """what was really said, as words with their times: the script laid along the sounds, one whole reading at once. A word of the script that was sounded comes
+    out as it is written, whatever else was sounded comes out as bare sounds, and what is missing is missing. A listener of words loses its way: on 29 December
+    2026 it passed over the first lines of a story, its edge was guessed, and those lines went out at the end of the story before it"""
+    import numpy as np
+    script, S = [], ''   # every word as written, and its sounds
+    for u, x in enumerate(U):
+        for para in x['says']:
+            for w in words(para):
+                b = bones(w) if re.search('[\u0900-\u097f]', w) else ''.join(bones(y) for y in words(indian(w))) or bones(w)
+                script.append((w, len(S), len(S) + len(b)))
+                S += b
+    H = hard(ph)
+    n, m = len(S), len(H)
+    if not n or not m:
+        return []
+    A, B_ = np.frombuffer(S.encode(), 'uint8'), np.frombuffer(''.join(x for _, x in H).encode(), 'uint8')
+    OPEN, ON, far = 1.6, .3, -1e9            # a gap costs to begin and little to go on: a sentence left out or put in is one gap, not a hundred slips
+    col = np.arange(m + 1) * ON
+    both, miss, more = np.full(m + 1, far), np.full(m + 1, far), -OPEN - col
+    both[0], more[0] = 0, far
+    way = np.zeros((3, n + 1, m + 1), 'int8')   # for each of the three, which of them came before: 0 both, 1 the script's sound is missing, 2 a sound too many
+    way[2, 0, 2:] = 2
+    for i in range(1, n + 1):
+        three = np.stack([both, miss, more])
+        b0, k0 = three.max(0), three.argmax(0)
+        nb = np.full(m + 1, far)
+        nb[1:] = b0[:-1] + np.where(B_ == A[i - 1], 1.0, -1.0)
+        way[0, i, 1:] = k0[:-1]
+        nm, on = np.maximum(both - OPEN - ON, miss - ON), miss > both - OPEN
+        way[1, i] = np.where(on, 1, 0)
+        top = np.maximum(nb, nm)
+        run = np.maximum.accumulate(top - OPEN + col)
+        ny = np.full(m + 1, far)
+        ny[1:] = run[:-1] - col[1:]
+        way[2, i, 1:] = np.where(top[:-1] - OPEN - ON >= ny[1:] - 1e-9, np.where(nb[:-1] >= nm[:-1], 0, 1), 2)
+        both, miss, more = nb, nm, ny
+    at, i, j, k = [-1] * n, n, m, int(np.argmax([both[m], miss[m], more[m]]))
+    while i > 0 or j > 0:
+        k = 2 if i == 0 else 1 if j == 0 else k
+        was = way[k, i, j]
+        if k == 0:
+            i, j = i - 1, j - 1
+            at[i] = j
+        elif k == 1:
+            i -= 1
+        else:
+            j -= 1
+        k = int(was)
+    good = np.array([at[k] >= 0 and S[k] == H[at[k]][1] for k in range(n)], 'float64')
+    c = np.concatenate([[0], np.cumsum(good)])
+    near = [(c[min(n, k + 7)] - c[max(0, k - 6)]) / (min(n, k + 7) - max(0, k - 6)) for k in range(n)]   # how well the script is heard around a sound
+    out, used, last = [], set(), None
+    for w, p, q in script:
+        mine = [at[k] for k in range(p, q) if at[k] >= 0 and near[k] >= .5]
+        if p == q:   # a word with no hard sound (I, a, या) goes with the one before it
+            if last:
+                out.append([last[1], last[1] + .02, w])
             continue
-        u, q, _ = ia[i]
-        if q == U[u]['verse'] - 1:
+        last = None
+        if len(mine) * 2 >= q - p:
+            last = [H[mine[0]][0], H[mine[-1]][0] + .08, w]
+            out.append(last)
+            used |= set(mine)
+    k = 0
+    while k < m:   # what was sounded and not written: six sounds or more in a row, one or two of them alike by chance
+        if k in used:
+            k += 1
             continue
-        lost = a[i:j]
-        text = ' '.join(U[u]['says'][q:ia[j - 1][1] + 1 if ia[j - 1][0] == u else None])
-        lang = 'en' if len(re.findall('[A-Za-z]', text)) > len(re.findall('[\u0900-\u097f]', text)) else 'hi'
-        p, n = ib[c - 1] + 1 if c else 0, ib[d] if d < len(ib) else len(W)   # the words heard in between, and the time around them
-        t0, t1 = W[p - 1][1] if p else 0, W[n][0] if n < len(W) else end
-        if not 1 < t1 - t0 < 60 or n < p:
-            continue
-        say = lambda ws: ''.join(bones(y) for w in ws for y in words(w[2]))
-        same = lambda x: difflib.SequenceMatcher(None, lost, x, autojunk=False).ratio()
-        old, mid = W[p:n], (t0 + t1) / 2
-        tries = [listen(t0, t1, k, 5) if t1 - t0 < 28 else listen(t0, mid, k, 5) + listen(mid, t1, k, 5) for k in (lang, 'hi' if lang == 'en' else 'en')]
-        best = max([old, *tries], key=lambda ws: same(say(ws)))
-        print(f'  heard again, {t0:.0f} to {t1:.0f} s: “{" ".join(w[2] for w in best)[:200]}”', flush=True)
-        W = W[:p] + best + W[n:]
-    return W
+        z, seen = k, 0
+        for y in range(k, m):
+            seen = seen + 1 if y in used else 0
+            if seen > 2:
+                break
+            z = z if seen else y
+        if sum(y not in used for y in range(k, z + 1)) >= 6:
+            for x in range(k, z + 1, 3):
+                g = [y for y in range(x, min(x + 3, z + 1)) if y not in used]
+                if g:
+                    out.append([H[g[0]][0], H[g[-1]][0] + .08, ''.join(_CLASS[H[y][1]] for y in g)])
+        k = z + 1
+    return sorted(out, key=lambda w: w[0])
 
 
 _ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
@@ -542,7 +560,7 @@ def regions(ops, bridge=3):
     return out
 
 
-EXTRA, GONE = 7, 26   # sounds in a row: that many heard (three between two stories) and not written is something the voice added; that many written and not heard is a sentence it left out
+EXTRA, GONE = 6, 10   # sounds in a row: that many heard (three between two stories) and not written is something the voice added; that many written and not heard is something it left out. In four whole mornings the most by chance was 6
 
 
 def around(ops, ia, ib, u, v, end):
@@ -637,6 +655,9 @@ def judge(pcm, U, W, sr=24000):
             else:
                 edge[u, q] = snap(max(t, floor), after=floor) if t is not None else None
     for u, x in enumerate(U):
+        if x['verse']:
+            v, n = [when(i) for y, q, i in starts if (y, q) in ((u, x['verse'] - 1), (u, x['verse']))][:2] if x['verse'] < len(x['says']) else (None, None)
+            out[x['key']]['verse'] = (v, n) if v and n else None
         o, p, t, z = out[x['key']], edge.get((u, 0)), edge.get((u, x['turn'])), edge.get((u + 1, 0)) if u + 1 < len(U) else (float(last), 0)
         if not p or not z or x['turn'] and not t:
             o['why'] = 'its edges were not found'
@@ -715,32 +736,70 @@ def judge(pcm, U, W, sr=24000):
     return out
 
 
+FOREIGN, RUN, OTHER, LOW, HIGH = .25, 5, .78, 150, 250
+_WHO = []
+
+
+def manner(o, tone, win):
+    """is this the agreed voice, speaking as people here do? '' when it is. Measured on 26 to 30 December 2026: every good story has at most a fifth of its looks
+    taken for another accent and a likeness of .81 or more; every story that turned American has more than half, and .75 or less"""
+    import numpy as np
+    if not _WHO:
+        _WHO.append(np.array(json.load(open(os.path.join(B.ROOT, 'lib', 'voice.json'), encoding='utf-8'))['who']))
+    v = o.get('verse') or (0, 0)   # Sanskrit has an accent of its own
+    w = [x for x in win if o['a'] - .7 <= x[0] and x[0] + 3.3 <= o['z'] + .7 and not v[0] - 2 < x[0] < v[1] - 1]
+    if not w:
+        return ''
+    odd, run, most = [x[2] != 'indian' for x in w], 0, 0
+    for x in odd:
+        run = run + 1 if x else 0
+        most = max(most, run)
+    who = np.mean([x[3] for x in w], 0)
+    who, hz, short = float(who @ _WHO[0] / np.linalg.norm(who)), float(np.median([x[4] for x in w])), len(w) < 8
+    o.update(foreign=round(sum(odd) / len(w), 2), who=round(who, 2), hz=round(hz))
+    if o['foreign'] > (.5 if short else FOREIGN) or most >= RUN:
+        return f'the accent turned foreign ({next(x[2] for x in w if x[2] != "indian")}) in {sum(odd)} of {len(w)} looks'
+    if who < (.5 if short else OTHER):
+        return f'another voice: only {who:.2f} like the agreed one'
+    if not short and tone not in ('sad', 'poem', 'verse') and not LOW <= hz <= HIGH:
+        return f'the voice is much {"lower" if hz < LOW else "higher"} than everywhere else ({hz:.0f} Hz)'
+    return ''
+
+
 def judged(ds):
-    """({id: (reading, unit, what was judged)}, the best reading of each story; [units no reading holds whole])"""
+    """({id: (reading, unit, what was judged)}, the best reading of each story; [units no reading holds whole and in the agreed voice])"""
     U, best = {u['id']: u for u in units(talk(ds))}, {}
     for r in kept().values():
         us = [U[i] for _, i in r['has'] if i in U]
-        if len(us) < len(r['has']) or not r.get('words'):   # the day's words changed after this was read: the old text is kept with the reading for that
+        if len(us) < len(r['has']):   # the day's words changed after this was read: the old text is kept with the reading for that
             us = r.get('units') and [dict(x) for x in r['units']] or us
-        if not us or not r.get('words'):
+        if not us or not r.get('ph'):
             continue
-        J = judge(unflac(os.path.join(RAW, f'raw-{r["name"]}.flac')), us, r['words'])
+        J = judge(unflac(os.path.join(RAW, f'raw-{r["name"]}.flac')), us, follow(us, r['ph']))
         for u in us:
             o = J[u['key']]
-            if u['id'] in U and (u['id'] not in best or (bool(o['why']), -o['same']) < (bool(best[u['id']][2]['why']), -best[u['id']][2]['same'])):
+            if not o['why']:
+                o['why'] = manner(o, u['tone'], r['win'])
+            say = lambda o: (bool(o['why']), o.get('foreign', 1), -o['same'])
+            if u['id'] in U and (u['id'] not in best or say(o) < say(best[u['id']][2])):
                 best[u['id']] = (r, u, o)
     return best, [u for i, u in U.items() if i not in best or best[i][2]['why']]
 
 
+MENDS = 2   # how many more requests of the free key a morning may have for stories that came out wrong
+
+
 def mend(ds):
-    """a story that was read, but not whole, is read once more, with the free key only"""
+    """a story that was not read whole, or not in the agreed voice, is read once more, with the free key only, all its English in Hindi letters now"""
     best, bad = judged(ds)
     bad = [u for u in bad if u['id'] in best]
     for u in bad:
         print(f'{u["key"]}: {best[u["id"]][2]["why"]}')
-    if bad and not any(r['name'].startswith('fagain') for r in kept().values()):
-        os.environ.setdefault('SUTRAS_WAIT', '6')
-        read(ds, only=bad, tag='again')
+    did = sum(r['name'].startswith('fagain') and r.get('run') == run_id() for r in kept().values())
+    if bad and did < MENDS:
+        os.environ.setdefault('SUTRAS_WAIT', '4')
+        read(ds, only=bad, tag=f'again{did}')
+    tell_github(bad=len(bad))
     return 0
 
 
@@ -841,6 +900,8 @@ def tell_github(**k):
 
 
 def main(argv):
+    if argv == ['--ears']:   # fetches the listeners, for the mornings
+        return ears() and None
     ds, do = argv[0], argv[1:]
     if not talk(ds):
         print(f'no telling for {ds}: {path(ds)} is not there')
@@ -864,14 +925,9 @@ def main(argv):
         if n < ENOUGH:
             print(f'::error::Only {n} stories are read so far, too few for a briefing. What was read is kept with this run, and the next run of the day goes on from there.')
         return 0
-    if '--letters' in do:
-        return letters(ds)
-    if '--voice' in do:
-        k = (do[do.index('--share') + 1:] or [''])[0] if '--share' in do else ''
-        return voice(ds, tuple(int(x) for x in k.split('/')) if k else None)
     if '--hear' in do:
         k = (do[do.index('--share') + 1:] or [''])[0] if '--share' in do else ''
-        return hear(ds, share=tuple(int(x) for x in k.split('/')) if k else None)
+        return hear(ds, tuple(int(x) for x in k.split('/')) if k else None)
     if '--mend' in do:
         return mend(ds)
     if '--join' in do:
