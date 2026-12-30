@@ -1,4 +1,86 @@
 [[1, "openai-eim1-agents-wedding", "new"], [2, "seiichi-miyake-tenji-blocks", "old"], [3, "openai-eim1-agents-wedding", "old"], [4, "pranav-venkatesh-world-rapid-2026", "new"], [5, "prompt-explain-why-rule", "old"], [6, "onion-cells-tear-gas", "new"], [7, "spaghetti-twist-break-two", "new"], [8, "bootstraps-1834-joke", "old"], [9, "bootstraps-1834-joke", "new"], [10, "adam-smith-china-earthquake-finger", "new"]]
-gemini-3.8-flash ('busy', 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.')
-gemini-3.6-flash ('busy', 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.')
-gemini-3.5-flash ('busy', 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.')
+gemini-3.5-flash
+```json
+[
+  {
+    "clip": 1,
+    "english": "British",
+    "hindi": "foreigner",
+    "natural": 6,
+    "wrong": "",
+    "same": "female, same"
+  },
+  {
+    "clip": 2,
+    "english": "British",
+    "hindi": "foreigner",
+    "natural": 6,
+    "wrong": "",
+    "same": "female, same"
+  },
+  {
+    "clip": 3,
+    "english": "American",
+    "hindi": "native Indian speaker",
+    "natural": 9,
+    "wrong": "",
+    "same": "female, different"
+  },
+  {
+    "clip": 4,
+    "english": "Indian",
+    "hindi": "native Indian speaker",
+    "natural": 9,
+    "wrong": "",
+    "same": "female, different"
+  },
+  {
+    "clip": 5,
+    "english": "American",
+    "hindi": "native Indian speaker",
+    "natural": 8,
+    "wrong": "",
+    "same": "female, different"
+  },
+  {
+    "clip": 6,
+    "english": "British",
+    "hindi": "native Indian speaker",
+    "natural": 8,
+    "wrong": "",
+    "same": "female, different"
+  },
+  {
+    "clip": 7,
+    "english": "British",
+    "hindi": "native Indian speaker",
+    "natural": 8,
+    "wrong": "",
+    "same": "female, different"
+  },
+  {
+    "clip": 8,
+    "english": "Indian",
+    "hindi": "native Indian speaker",
+    "natural": 9,
+    "wrong": "",
+    "same": "female, different"
+  },
+  {
+    "clip": 9,
+    "english": "British",
+    "hindi": "foreigner",
+    "natural": 6,
+    "wrong": "",
+    "same": "female, same"
+  },
+  {
+    "clip": 10,
+    "english": "American",
+    "hindi": "native Indian speaker",
+    "natural": 8,
+    "wrong": "",
+    "same": "female, different"
+  }
+]
+```
