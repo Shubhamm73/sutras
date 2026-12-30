@@ -12094,5 +12094,745 @@
 "chunk": "020-r1-line",
 "fail": []
 }
+},
+"n30-0174": {
+"n30-0174.1": {
+"heard": "Long, not high.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.41,
+"speech_sec": 3.24,
+"wpm": 56,
+"wpm_no_pauses": 70,
+"pauses": [
+0.34,
+0.32
+],
+"pitch": 198,
+"peak_db": -8.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": []
+}
+},
+"n30-0175": {
+"n30-0175.1": {
+"heard": "Reach back through your toes.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.24,
+"speech_sec": 2.1,
+"wpm": 143,
+"wpm_no_pauses": 143,
+"pauses": [],
+"pitch": 180,
+"peak_db": -6.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": []
+}
+},
+"n30-0176": {
+"n30-0176.1": {
+"heard": "Arms up tall, then sink in.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.33,
+"speech_sec": 4.64,
+"wpm": 78,
+"wpm_no_pauses": 138,
+"pauses": [
+0.64,
+0.44,
+0.38,
+0.58
+],
+"pitch": 168,
+"peak_db": -7.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": []
+}
+},
+"n30-0177": {
+"n30-0177.1": {
+"heard": "Belly firm. Lower with control.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.87,
+"speech_sec": 4.54,
+"wpm": 66,
+"wpm_no_pauses": 86,
+"pauses": [
+0.54,
+0.52
+],
+"pitch": 173,
+"peak_db": -6.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": []
+}
+},
+"n30-0178": {
+"n30-0178.1": {
+"heard": "Sink a little deeper this time.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.29,
+"speech_sec": 2.94,
+"wpm": 122,
+"wpm_no_pauses": 148,
+"pauses": [
+0.5
+],
+"pitch": 195,
+"peak_db": -4.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": []
+}
+},
+"n30-0179": {
+"n30-0179.1": {
+"heard": "This side may feel different. Let it.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.33,
+"speech_sec": 4.76,
+"wpm": 88,
+"wpm_no_pauses": 138,
+"pauses": [
+0.78,
+0.94
+],
+"pitch": 194,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": []
+}
+},
+"n30-0180": {
+"n30-0180.1": {
+"error": "not found in the reading",
+"chunk": "021-r1-line",
+"fail": [
+"not found"
+]
+}
+},
+"n30-0181": {
+"n30-0181.1": {
+"heard": "Slow down is where it works.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.9,
+"speech_sec": 3.56,
+"wpm": 101,
+"wpm_no_pauses": 101,
+"pauses": [],
+"pitch": 159,
+"peak_db": -6.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": []
+}
+},
+"n30-0182": {
+"n30-0182.1": {
+"heard": "Let your chest open toward the ceiling.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.06,
+"speech_sec": 3.62,
+"wpm": 116,
+"wpm_no_pauses": 159,
+"pauses": [
+0.3,
+0.36,
+0.32
+],
+"pitch": 200,
+"peak_db": -5.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": []
+}
+},
+"n30-0183": {
+"n30-0183.1": {
+"heard": "Smooth and wide.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.44,
+"speech_sec": 3.12,
+"wpm": 58,
+"wpm_no_pauses": 83,
+"pauses": [
+0.94
+],
+"pitch": 180,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": []
+}
+},
+"n30-0184": {
+"n30-0184.1": {
+"heard": "Let your hip be heavy here.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.13,
+"speech_sec": 1.76,
+"wpm": 205,
+"wpm_no_pauses": 205,
+"pauses": [],
+"pitch": 164,
+"peak_db": -8.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": []
+}
+},
+"n30-0185": {
+"n30-0185.1": {
+"heard": "Hips stay high. Slow down. Strong up.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.27,
+"speech_sec": 4.96,
+"wpm": 85,
+"wpm_no_pauses": 153,
+"pauses": [
+0.92,
+0.64,
+0.66
+],
+"pitch": 172,
+"peak_db": -5.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": []
+}
+},
+"n30-0186": {
+"n30-0186.1": {
+"heard": "One long line again.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.8,
+"speech_sec": 1.94,
+"wpm": 124,
+"wpm_no_pauses": 124,
+"pauses": [],
+"pitch": 177,
+"peak_db": -8.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": []
+}
+},
+"n30-0187": {
+"n30-0187.1": {
+"heard": "Push the floor away and hold steady.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.01,
+"speech_sec": 2.84,
+"wpm": 148,
+"wpm_no_pauses": 189,
+"pauses": [
+0.62
+],
+"pitch": 171,
+"peak_db": -7.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": []
+}
+},
+"n30-0188": {
+"n30-0188.1": {
+"heard": "Hips high, heart low.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.85,
+"speech_sec": 2.94,
+"wpm": 82,
+"wpm_no_pauses": 132,
+"pauses": [
+0.3,
+0.32,
+0.5
+],
+"pitch": 185,
+"peak_db": -4.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": []
+}
+},
+"n30-0189": {
+"n30-0189.1": {
+"heard": "Whole body moves as one.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.62,
+"speech_sec": 1.84,
+"wpm": 163,
+"wpm_no_pauses": 163,
+"pauses": [],
+"pitch": 181,
+"peak_db": -9.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": []
+}
+},
+"n30-0190": {
+"n30-0190.1": {
+"heard": "Fold only until it speaks to you.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.42,
+"speech_sec": 2.34,
+"wpm": 179,
+"wpm_no_pauses": 179,
+"pauses": [],
+"pitch": 213,
+"peak_db": -10.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": []
+}
+},
+"n30-0191": {
+"n30-0191.1": {
+"heard": "Knee points straight down.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.46,
+"speech_sec": 2.0,
+"wpm": 120,
+"wpm_no_pauses": 162,
+"pauses": [
+0.52
+],
+"pitch": 162,
+"peak_db": -6.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": []
+}
+},
+"n30-0192": {
+"n30-0192.1": {
+"heard": "Step back softly.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.38,
+"speech_sec": 2.08,
+"wpm": 87,
+"wpm_no_pauses": 123,
+"pauses": [
+0.62
+],
+"pitch": 150,
+"peak_db": -5.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": []
+}
+},
+"n30-0193": {
+"n30-0193.1": {
+"heard": "Tall chest. Front heel down.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.14,
+"speech_sec": 2.62,
+"wpm": 115,
+"wpm_no_pauses": 161,
+"pauses": [
+0.76
+],
+"pitch": 161,
+"peak_db": -6.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": []
+}
+},
+"n30-0194": {
+"n30-0194.1": {
+"heard": "Tall first, then turn.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.13,
+"speech_sec": 2.2,
+"wpm": 109,
+"wpm_no_pauses": 129,
+"pauses": [
+0.34
+],
+"pitch": 180,
+"peak_db": -5.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": []
+}
+},
+"n30-0195": {
+"n30-0195.1": {
+"heard": "Lift from the inside of your thigh.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.76,
+"speech_sec": 2.18,
+"wpm": 193,
+"wpm_no_pauses": 193,
+"pauses": [],
+"pitch": 190,
+"peak_db": -7.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": [
+"pace"
+]
+}
+},
+"n30-0196": {
+"n30-0196.1": {
+"heard": "No need to go high.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.7,
+"speech_sec": 1.04,
+"wpm": 288,
+"wpm_no_pauses": 288,
+"pauses": [],
+"pitch": 189,
+"peak_db": -5.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": []
+}
+},
+"n30-0197": {
+"n30-0197.1": {
+"heard": "Reach long all the way up your side.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.02,
+"speech_sec": 3.24,
+"wpm": 148,
+"wpm_no_pauses": 169,
+"pauses": [
+0.4
+],
+"pitch": 185,
+"peak_db": -5.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": []
+}
+},
+"n30-0198": {
+"n30-0198.1": {
+"heard": "Up first, then over.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.1,
+"speech_sec": 1.94,
+"wpm": 124,
+"wpm_no_pauses": 169,
+"pauses": [
+0.52
+],
+"pitch": 164,
+"peak_db": -4.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": []
+}
+},
+"n30-0199": {
+"n30-0199.1": {
+"heard": "Sit into this hip.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.95,
+"speech_sec": 1.32,
+"wpm": 182,
+"wpm_no_pauses": 182,
+"pauses": [],
+"pitch": 196,
+"peak_db": -8.100000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": []
+}
+},
+"n30-0200": {
+"n30-0200.1": {
+"heard": "Hips high on this side too.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.04,
+"speech_sec": 1.76,
+"wpm": 205,
+"wpm_no_pauses": 205,
+"pauses": [],
+"pitch": 164,
+"peak_db": -7.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": []
+}
+},
+"n30-0201": {
+"n30-0201.1": {
+"heard": "Stack up tall.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.46,
+"speech_sec": 1.66,
+"wpm": 108,
+"wpm_no_pauses": 176,
+"pauses": [
+0.64
+],
+"pitch": 164,
+"peak_db": -6.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": []
+}
+},
+"n30-0202": {
+"n30-0202.1": {
+"heard": "Strong and still.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.17,
+"speech_sec": 1.7,
+"wpm": 106,
+"wpm_no_pauses": 130,
+"pauses": [
+0.32
+],
+"pitch": 164,
+"peak_db": -6.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": []
+}
+},
+"n30-0203": {
+"n30-0203.1": {
+"heard": "Keep both hips even.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.46,
+"speech_sec": 2.06,
+"wpm": 117,
+"wpm_no_pauses": 156,
+"pauses": [
+0.52
+],
+"pitch": 163,
+"peak_db": -9.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": []
+}
+},
+"n30-0204": {
+"n30-0204.1": {
+"heard": "Up through your heel.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.32,
+"speech_sec": 1.08,
+"wpm": 222,
+"wpm_no_pauses": 222,
+"pauses": [],
+"pitch": 167,
+"peak_db": -5.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": []
+}
+},
+"n30-0205": {
+"n30-0205.1": {
+"heard": "Heavy hips, long neck.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.0,
+"speech_sec": 2.34,
+"wpm": 103,
+"wpm_no_pauses": 135,
+"pauses": [
+0.56
+],
+"pitch": 162,
+"peak_db": -5.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": []
+}
+},
+"n30-0206": {
+"n30-0206.1": {
+"heard": "Straight down, straight up.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.65,
+"speech_sec": 2.66,
+"wpm": 90,
+"wpm_no_pauses": 162,
+"pauses": [
+0.52,
+0.66
+],
+"pitch": 185,
+"peak_db": -8.100000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": []
+}
+},
+"n30-0207": {
+"n30-0207.1": {
+"heard": "Steady. Front heel stays heavy.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.96,
+"speech_sec": 2.74,
+"wpm": 109,
+"wpm_no_pauses": 150,
+"pauses": [
+0.74
+],
+"pitch": 170,
+"peak_db": -5.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": []
+}
+},
+"n30-0208": {
+"n30-0208.1": {
+"heard": "Draw it closer. Gently.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.23,
+"speech_sec": 1.98,
+"wpm": 121,
+"wpm_no_pauses": 169,
+"pauses": [
+0.56
+],
+"pitch": 171,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": []
+}
+},
+"n30-0209": {
+"n30-0209.1": {
+"heard": "Let this side unwind.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.4,
+"speech_sec": 1.62,
+"wpm": 148,
+"wpm_no_pauses": 148,
+"pauses": [],
+"pitch": 175,
+"peak_db": -4.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": []
+}
+},
+"n30-0210": {
+"n30-0210.1": {
+"heard": "Reach through and rest.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.97,
+"speech_sec": 2.28,
+"wpm": 105,
+"wpm_no_pauses": 136,
+"pauses": [
+0.52
+],
+"pitch": 190,
+"peak_db": -8.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": []
+}
+},
+"n30-0211": {
+"n30-0211.1": {
+"heard": "Reach forward first, then down.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.2,
+"speech_sec": 2.38,
+"wpm": 126,
+"wpm_no_pauses": 167,
+"pauses": [
+0.58
+],
+"pitch": 167,
+"peak_db": -7.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "021-r1-line",
+"fail": []
+}
 }
 }
