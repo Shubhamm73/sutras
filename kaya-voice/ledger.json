@@ -3352,8 +3352,8 @@
  ],
  "last_stop": "finished",
  "summary": {
-  "units": 439,
-  "passed": 435,
-  "pitch_median": 192.0
+  "units": 217,
+  "passed": 217,
+  "pitch_median": 188.0
  }
 }
