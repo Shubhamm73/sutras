@@ -35,7 +35,7 @@ on:
         required: false
         default: ''
       mend:
-        description: 'yes: a day that has a recording is heard again with today''s check, and only the stories that fail are read again, with the free key. Only on the owner''s word.'
+        description: 'yes: a day that has a recording is heard again with today''s check, and only the stories that fail are read again, with the free key. Or the keys of the stories that sounded wrong to him, with commas. Only on his word.'
         required: false
         default: ''
       listener:
@@ -143,7 +143,7 @@ jobs:
 
       - name: Is there no other way than the paid key?
         id: left
-        if: steps.may.outputs.go == 'yes' && env.NOKEY != 'yes' && env.MEND != 'yes'
+        if: steps.may.outputs.go == 'yes' && env.NOKEY != 'yes' && env.MEND == ''
         env:
           D: ${{ steps.day.outputs.date }}
           STOP: ${{ steps.free.outputs.stop || 'spent' }}
@@ -309,7 +309,12 @@ jobs:
         run: |
           a=$(printf %s "$FREE" | tr -d '[:space:]'); b=$(printf %s "$PAID" | tr -d '[:space:]'); unset FREE PAID
           [ "$NOKEY" = yes ] || [ "$a" = "$b" ] && a=""
-          for i in 1 2; do GEMINI_API_KEY="$a" python3 scripts/make_talk.py "$D" --mend && python3 scripts/make_talk.py "$D" --hear; done
+          [ -z "$MEND" ] || [ "$MEND" = yes ] || python3 scripts/make_talk.py "$D" --wrong "$MEND"
+          for i in 1 2; do
+            GEMINI_API_KEY="$a" python3 scripts/make_talk.py "$D" --second || true
+            GEMINI_API_KEY="$a" python3 scripts/make_talk.py "$D" --mend && python3 scripts/make_talk.py "$D" --hear
+          done
+          GEMINI_API_KEY="$a" python3 scripts/make_talk.py "$D" --second || true
 
       - name: Keep the readings
         if: always()

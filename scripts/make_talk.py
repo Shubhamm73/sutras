@@ -11,6 +11,7 @@ checker in data/audio/talk-DATE.json. .github/workflows/briefing.yml then runs, 
   python3 scripts/make_talk.py DATE --have            are there enough stories for a briefing (hear=yes)
   python3 scripts/make_talk.py DATE --hear --share 2/8   every reading is heard by three open listeners: no key, no cost. Eight machines take a share each
   python3 scripts/make_talk.py DATE --hear            puts the shares together, and hears what no machine brought
+  python3 scripts/make_talk.py DATE --second          FREE key: a second listener for the few stories the measure is least sure of. No answer in 100 seconds: the measure decides
   python3 scripts/make_talk.py DATE --mend            FREE key: a story that wasn't read whole, or not in the agreed voice, is asked for again. Twice at most
   python3 scripts/make_talk.py DATE --join            data/audio/brief-DATE.mp3 and .json, and a line in data/audio/recorded.json: which key read it
 
@@ -741,13 +742,14 @@ def judge(pcm, U, W, sr=24000):
     return out
 
 
-FOREIGN, RUN, OTHER, LOW, HIGH = .25, 5, .78, 150, 250
+FOREIGN, FIRST, SMALL, RUN, OTHER, LOW, HIGH = .25, .38, .41, 5, .78, 150, 250   # SMALL: the greeting and the goodbye, two or three looks in all
 _WHO = []
 
 
 def manner(o, tone, win):
     """is this the agreed voice, speaking as people here do? '' when it is. Measured on 27 to 30 December 2026: every good story has at most a seventh of its looks
-    taken for another accent and a likeness of .81 or more; every story that turned American has half or more, and .75 or less"""
+    taken for another accent and a likeness of .81 or more; every story that turned American has half or more, and .75 or less. A good story's
+    first three looks are .41 Indian or more, a bad one's .35 or less"""
     import numpy as np
     if not _WHO:
         _WHO.append(np.array(json.load(open(os.path.join(B.ROOT, 'lib', 'voice.json'), encoding='utf-8'))['who']))
@@ -762,8 +764,12 @@ def manner(o, tone, win):
     who = np.mean([x[3] for x in w], 0)
     who, hz, short = float(who @ _WHO[0] / np.linalg.norm(who)), float(np.median([x[4] for x in w])), len(w) < 8
     o.update(foreign=round(sum(odd) / len(w), 2), who=round(who, 2), hz=round(hz))
-    if o['foreign'] > (.5 if short else FOREIGN) or most >= RUN:
+    if o['foreign'] >= .5 or not short and o['foreign'] > FOREIGN or most >= RUN:
         return f'the accent turned foreign ({next(x[2] for x in w if x[2] != "indian")}) in {sum(odd)} of {len(w)} looks'
+    first = float(np.mean([x[1] for x in w[:3]]))
+    o['first'] = round(first, 2)
+    if first < (FIRST if not short else SMALL) and tone not in ('poem', 'verse') or sum(odd[:3]) > 1:   # it settles in the first sentence, and a listener hears that one first
+        return f'the first sentence has another accent: only {first:.2f} Indian'
     if who < (.5 if short else OTHER):
         return f'another voice: only {who:.2f} like the agreed one'
     if not short and tone not in ('sad', 'poem', 'verse') and not LOW <= hz <= HIGH:   # the same voice in an odd mood: worth one more reading, not worth losing the story
@@ -785,10 +791,86 @@ def judged(ds):
             o = J[u['key']]
             if not o['why']:
                 o['why'] = manner(o, u['tone'], r['win'])
+            ear = (r.get('ear') or {}).get(u['id'])   # what the second listener said of it (second)
+            if ear == 'foreign' and not o['why']:
+                o['why'] = 'a second listener hears a foreigner'
+            elif ear == 'perhaps':
+                o['wish'] = 'a second listener is not sure of the accent'
             say = lambda o: (bool(o['why']), bool(o.get('wish')), o.get('foreign', 1), -o['same'])
             if u['id'] in U and (u['id'] not in best or say(o) < say(best[u['id']][2])):
                 best[u['id']] = (r, u, o)
     return best, [u for i, u in U.items() if i not in best or best[i][2]['why']]
+
+
+EARS = ('gemini-3.8-flash', 'gemini-3.6-flash')   # Google's free listening models, on the free key; they have an allowance of their own
+ASK = ("Listen to this clip, which mixes English and Hindi. Judge by sound alone, not by the words. Is the speaker's accent (a) Indian, as someone who grew up in India, "
+       "or (b) a foreigner's, such as American or British? Answer in one line: a or b, how sure 0 to 10, and the one sound that decided it.")
+
+
+def foreigner(mp3, end):
+    """'ok', 'foreign' when two answers say so, 'perhaps' when one does, '' when nobody answers in time. One clip to a question: given ten at once, it guesses"""
+    body = {'contents': [{'role': 'user', 'parts': [{'text': ASK}, {'inlineData': {'mimeType': 'audio/mp3', 'data': base64.b64encode(mp3).decode()}}]}], 'generationConfig': {'temperature': 0}}
+    bad, off, n = 0, set(), 0
+    while len(off) < len(EARS) and time.time() < end - 5:
+        m, n = EARS[n % len(EARS)], n + 1
+        if m in off:
+            continue
+        try:
+            j, _ = ask(B.ENDPOINT.format(m), body, os.environ['GEMINI_API_KEY'].strip(), min(60, end - time.time()))
+            x = re.match(r'\W*([ab])\b', ''.join(p.get('text', '') for p in j['candidates'][0]['content']['parts']).lower())
+        except Exception as e:
+            if verdict(e)[0] == 'wrong':
+                off.add(m)
+            time.sleep(4)   # 'spent' too: this one has been seen to answer a moment later
+            continue
+        if x and x[1] == 'a':
+            return 'perhaps' if bad else 'ok'
+        bad += bool(x)
+        if bad == 2:
+            return 'foreign'
+    return 'perhaps' if bad else ''
+
+
+def wrong(ds, keys):
+    """stories that sound wrong to a person who heard them: their readings no longer count"""
+    for r, u, o in judged(ds)[0].values():
+        if u['key'] in keys and not o['why']:
+            r.setdefault('ear', {})[u['id']] = 'foreign'
+            keep(r)
+            print(f'{u["key"]}: to be read again')
+    return 0
+
+
+def second(ds, most=8, wait=100):
+    """a second listener for the few stories the measure is least sure of, and for the greeting, which is heard first. On 30 December 2026 it alone heard that one
+    story and the greeting were still foreign. It costs nothing and holds nothing up: with no answer in a hundred seconds, or no key, the measure alone decides, and it is not asked again that morning"""
+    mute = os.path.join(RAW, f'mute-{run_id()}')
+    if not os.environ.get('GEMINI_API_KEY', '').strip() or os.path.exists(mute):
+        return 0
+    best, _ = judged(ds)
+    todo = [(u['key'] != 'hello', o.get('first', 0), r, u, o) for r, u, o in best.values()
+            if not o['why'] and u['id'] not in (r.get('ear') or {}) and (u['key'] == 'hello' or o.get('first', 1) < .5 or o.get('foreign', 0) >= .1)]
+    todo, end = sorted(todo, key=lambda x: x[:2])[:most], time.time() + wait
+
+    def one(x):
+        _, _, r, u, o = x
+        try:
+            pcm = unflac(os.path.join(RAW, f'raw-{r["name"]}.flac'))
+            pcm = pcm[2 * int(o['a'] * 24000):2 * int(min(o['z'], o['a'] + 30) * 24000)]
+            return foreigner(subprocess.run(['ffmpeg', '-v', 'error', '-f', 's16le', '-ar', '24000', '-ac', '1', '-i', '-', '-b:a', '64k', '-f', 'mp3', '-'], input=pcm, capture_output=True, check=True).stdout, end)
+        except Exception as e:
+            return print(f'{u["key"]}: {str(e)[:120]}') or ''
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(4) as pool:
+        all_ = list(pool.map(one, todo))
+        if todo and not any(all_):
+            open(mute, 'w').close()
+        for (_, _, r, u, o), said in zip(todo, all_):
+            print(f'{u["key"]}: the second listener says {said or "nothing"}')
+            if said:
+                r.setdefault('ear', {})[u['id']] = said
+                keep(r)
+    return 0
 
 
 MENDS = 2   # how many more requests of the free key a morning may have for stories that came out wrong
@@ -801,6 +883,11 @@ def mend(ds):
     did = len({r['name'][:7] for r in kept().values() if r['name'].startswith('fagain') and r.get('run') == run_id()})
     if not did:
         bad += [u for _, u, o in best.values() if o.get('wish') and not o['why']]
+    named = os.environ.get('MEND', '')
+    if named not in ('', 'yes'):   # only the stories he named: the others keep the free allowance for the next morning
+        bad = [u for u in bad if u['key'] in re.split(r'[\s,]+', named)]
+    if all(u['key'] in ('hello', 'bye') for u in bad):   # an earlier greeting stands ready (join): not worth a request
+        bad = []
     for u in bad:
         print(f'{u["key"]}: {best[u["id"]][2]["why"] or best[u["id"]][2]["wish"]}')
     if bad and did < MENDS:
@@ -848,6 +935,15 @@ def join(ds, outdir=None):
         over = np.abs(x) > top * .8   # the few peaks above bend instead of breaking
         x[over] = np.sign(x[over]) * (top * .8 + top * .2 * np.tanh((np.abs(x[over]) - top * .8) / (top * .2)))
         got[u['key']] = (x, t - a0 if t else None, r, u)
+    kept_ = json.load(open(os.path.join(B.ROOT, 'lib', 'voice.json'), encoding='utf-8'))
+    for k in ('hello', 'bye'):   # a greeting in another accent is the first thing heard: an earlier one of the agreed voice, that names no day, takes its place
+        if k in left:
+            x = np.frombuffer(unflac(os.path.join(B.ROOT, 'lib', k + '.mp3')), '<i2').astype('float64')
+            x[:288] *= np.linspace(0, 1, 288)
+            x[-288:] *= np.linspace(1, 0, 288)
+            got[k] = (x, None, {'by': 'free'}, {'key': k, 'id': k, 'says': [kept_[k]]})
+            best[k] = (None, None, {'same': 1, 'spare': 1})
+            left[k] += ', so an earlier one takes its place'
     order = [u['key'] for u in units(talk(ds)) if u['key'] in got]
     for k, why in left.items():
         print(f'::warning title=Not in the briefing: {k}::{why}')
@@ -875,7 +971,7 @@ def join(ds, outdir=None):
     paid = sum(x.get('rupees', 0) for x in B.ledger().get(ds) or [] if x.get('ids'))
     log[ds] = {'key': 'free' if not by['paid'] else 'paid' if not by['free'] else 'free and paid', 'stories': by, 'rupees_at_most': paid, 'minutes': round(info['dur'] / 60, 1),
                'heard': min(best[got[k][3]['id']][2]['same'] for k in order), 'cut_out': {k: best[got[k][3]['id']][2]['added'] for k in order if best[got[k][3]['id']][2].get('added')}, 'left_out': left,
-               'voice': {k: ' '.join(str(best[got[k][3]['id']][2].get(x, '-')) for x in ('foreign', 'who', 'hz')) for k in order}, 'at': now()}
+               'voice': {k: ' '.join(str(best[got[k][3]['id']][2].get(x, '-')) for x in ('foreign', 'who', 'hz', 'first')) for k in order}, 'at': now()}
     with open(f, 'w', encoding='utf-8') as g:
         g.write(json.dumps(dict(sorted(log.items())[-400:]), ensure_ascii=False, indent=1) + '\n')
     tally(outdir, log)
@@ -936,6 +1032,10 @@ def main(argv):
     if '--hear' in do:
         k = (do[do.index('--share') + 1:] or [''])[0] if '--share' in do else ''
         return hear(ds, tuple(int(x) for x in k.split('/')) if k else None)
+    if '--wrong' in do:
+        return wrong(ds, re.split(r'[\s,]+', do[do.index('--wrong') + 1]))
+    if '--second' in do:
+        return second(ds)
     if '--mend' in do:
         return mend(ds)
     if '--join' in do:

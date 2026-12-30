@@ -422,6 +422,18 @@ for d_ in edges:
     ok(odd_ == ({'motor-vehicles-bill-2026', 'nine-banks-cyber-incidents'} if d_.endswith('29') else set()), f'{d_}: another voice or accent is heard in {odd_ or "none"}')
 o_ = told_day('2026-12-27')[0]['can-opener-chisel-hammer']
 ok('another voice' in T.manner(dict(o_), 'story', [[a, b, c, -who_['tagore-cabuliwallah-handprint'], hz] for a, b, c, k, hz in fx['2026-12-27']['win']]), 'another speaker passes')
+ow_ = fx['2026-12-27']['win']; at_ = [i for i, x in enumerate(ow_) if o_['a'] - .7 <= x[0] and x[0] + 3.3 <= o_['z'] + .7]
+ok('first sentence' in T.manner(dict(o_), 'story', [[a, .3 if i in at_[:3] else b, c, numpy.array(fx['2026-12-27']['who'][k]), hz] for i, (a, b, c, k, hz) in enumerate(ow_)]), 'an opening in another accent passes')
+# the second listener: two answers leave a story out, one asks for it again, none changes nothing
+said_ = []
+T.ask, ask_ = lambda *a, **k: ({'candidates': [{'content': {'parts': [{'text': said_.pop(0)}]}}]}, {}), T.ask
+os.environ['GEMINI_API_KEY'], key_ = 'x', os.environ.get('GEMINI_API_KEY')
+for say_, want_ in ((['a, 10, x'], 'ok'), (['**b**, 9, x', '(b), 10'], 'foreign'), (['b, 7', '(a), 9'], 'perhaps')):
+    said_[:] = say_
+    ok(T.foreigner(b'', T.time.time() + 60) == want_, f'the second listener said {say_}, which is not {want_}')
+ok(T.foreigner(b'', T.time.time()) == '', 'no answer must change nothing')
+T.ask = ask_
+if key_ is None: del os.environ['GEMINI_API_KEY']
 deep_ = dict(o_); ok(T.manner(deep_, 'story', [[a, b, c, who_['tagore-cabuliwallah-handprint'], 120] for a, b, c, k, hz in fx['2026-12-27']['win']]) == '' and 'lower' in deep_['wish'], 'a much deeper voice is not asked for again')
 g_ = 'gita-2-14-titikshasva'
 for clip in ((185.9, 187.4), (75.3, 78)):   # the end of the story before; a few words of another
