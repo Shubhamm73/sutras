@@ -4694,6 +4694,22 @@
 "fail": [
 "pace"
 ]
+},
+"d30-0025.2": {
+"heard": "Pick it up lightly on the breath out,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.2,
+"speech_sec": 3.04,
+"wpm": 158,
+"wpm_no_pauses": 158,
+"pauses": [],
+"pitch": 189,
+"peak_db": -6.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "009-r2-kegel",
+"fail": []
 }
 },
 "d30-0026": {
@@ -4792,6 +4808,22 @@
 "fail": [
 "words"
 ]
+},
+"d30-0030.2": {
+"heard": "long sigh.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.36,
+"speech_sec": 2.1,
+"wpm": 57,
+"wpm_no_pauses": 57,
+"pauses": [],
+"pitch": 178,
+"peak_db": -6.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "009-r2-kegel",
+"fail": []
 }
 },
 "d30-0031": {
