@@ -373,11 +373,16 @@ def listen(todo):
             ids = ph(**fe(lo, sampling_rate=16000, return_tensors='pt')).logits[0].argmax(-1).tolist()
         out = {'ph': [[round(float(a + n * .02), 2), V[k]] for n, k in enumerate(ids) if k > 3 and (n == 0 or ids[n - 1] != k)], 'win': []}
         used[0], t1 = used[0] + time.time() - t1, time.time()
-        for t in np.arange(0, max(.1, len(lo) / 16000 - 2), 2):
-            x = lo[int(t * 16000):int((t + 4) * 16000)]
-            y = torch.tensor(x)[None]
-            with torch.no_grad():
-                A, S = acc.classify_batch(y)[0][0], spk.encode_batch(y)[0, 0]
+        at = np.arange(0, max(.1, len(lo) / 16000 - 2), 2)
+        full = [t for t in at if t + 4 <= len(lo) / 16000]
+        looks = {}
+        for G in [full] + [[t] for t in at if t not in full]:   # those of one length together: four times as quick
+            if len(G):
+                y = torch.tensor(np.stack([lo[int(t * 16000):int(t * 16000) + min(64000, len(lo) - int(t * 16000))] for t in G]))
+                with torch.no_grad():
+                    looks.update(zip(G, zip(acc.classify_batch(y)[0], spk.encode_batch(y)[:, 0])))
+        for t in at:
+            x, (A, S) = lo[int(t * 16000):int((t + 4) * 16000)], looks[t]
             f0, loud = librosa.yin(x, fmin=80, fmax=400, sr=16000), librosa.feature.rms(y=x)[0]
             n = min(len(f0), len(loud))
             f0 = f0[:n][loud[:n] > loud.max() * .2]
@@ -761,8 +766,8 @@ def manner(o, tone, win):
         return f'the accent turned foreign ({next(x[2] for x in w if x[2] != "indian")}) in {sum(odd)} of {len(w)} looks'
     if who < (.5 if short else OTHER):
         return f'another voice: only {who:.2f} like the agreed one'
-    if not short and tone not in ('sad', 'poem', 'verse') and not LOW <= hz <= HIGH:
-        return f'the voice is much {"lower" if hz < LOW else "higher"} than everywhere else ({hz:.0f} Hz)'
+    if not short and tone not in ('sad', 'poem', 'verse') and not LOW <= hz <= HIGH:   # the same voice in an odd mood: worth one more reading, not worth losing the story
+        o['wish'] = f'the voice is much {"lower" if hz < LOW else "higher"} than everywhere else ({hz:.0f} Hz)'
     return ''
 
 
@@ -780,7 +785,7 @@ def judged(ds):
             o = J[u['key']]
             if not o['why']:
                 o['why'] = manner(o, u['tone'], r['win'])
-            say = lambda o: (bool(o['why']), o.get('foreign', 1), -o['same'])
+            say = lambda o: (bool(o['why']), bool(o.get('wish')), o.get('foreign', 1), -o['same'])
             if u['id'] in U and (u['id'] not in best or say(o) < say(best[u['id']][2])):
                 best[u['id']] = (r, u, o)
     return best, [u for i, u in U.items() if i not in best or best[i][2]['why']]
@@ -793,9 +798,11 @@ def mend(ds):
     """a story that was not read whole, or not in the agreed voice, is read once more, with the free key only, all its English in Hindi letters now"""
     best, bad = judged(ds)
     bad = [u for u in bad if u['id'] in best]
+    did = len({r['name'][:7] for r in kept().values() if r['name'].startswith('fagain') and r.get('run') == run_id()})
+    if not did:
+        bad += [u for _, u, o in best.values() if o.get('wish') and not o['why']]
     for u in bad:
-        print(f'{u["key"]}: {best[u["id"]][2]["why"]}')
-    did = sum(r['name'].startswith('fagain') and r.get('run') == run_id() for r in kept().values())
+        print(f'{u["key"]}: {best[u["id"]][2]["why"] or best[u["id"]][2]["wish"]}')
     if bad and did < MENDS:
         os.environ.setdefault('SUTRAS_WAIT', '4')
         read(ds, only=bad, tag=f'again{did}')
@@ -867,7 +874,8 @@ def join(ds, outdir=None):
     log = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
     paid = sum(x.get('rupees', 0) for x in B.ledger().get(ds) or [] if x.get('ids'))
     log[ds] = {'key': 'free' if not by['paid'] else 'paid' if not by['free'] else 'free and paid', 'stories': by, 'rupees_at_most': paid, 'minutes': round(info['dur'] / 60, 1),
-               'heard': min(best[got[k][3]['id']][2]['same'] for k in order), 'cut_out': {k: best[got[k][3]['id']][2]['added'] for k in order if best[got[k][3]['id']][2].get('added')}, 'left_out': left, 'at': now()}
+               'heard': min(best[got[k][3]['id']][2]['same'] for k in order), 'cut_out': {k: best[got[k][3]['id']][2]['added'] for k in order if best[got[k][3]['id']][2].get('added')}, 'left_out': left,
+               'voice': {k: ' '.join(str(best[got[k][3]['id']][2].get(x, '-')) for x in ('foreign', 'who', 'hz')) for k in order}, 'at': now()}
     with open(f, 'w', encoding='utf-8') as g:
         g.write(json.dumps(dict(sorted(log.items())[-400:]), ensure_ascii=False, indent=1) + '\n')
     tally(outdir, log)
