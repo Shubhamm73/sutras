@@ -10548,5 +10548,852 @@
 "chunk": "018-r1-line",
 "fail": []
 }
+},
+"n30-0094": {
+"n30-0094.1": {
+"heard": "to hold now.",
+"match": 0.857,
+"misses": 1,
+"sec": 1.91,
+"speech_sec": 1.78,
+"wpm": 135,
+"wpm_no_pauses": 135,
+"pauses": [],
+"pitch": 188,
+"peak_db": -9.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": [
+"words"
+]
+}
+},
+"n30-0095": {
+"n30-0095.1": {
+"heard": "In, it sinks.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.47,
+"speech_sec": 3.06,
+"wpm": 59,
+"wpm_no_pauses": 69,
+"pauses": [
+0.44
+],
+"pitch": 202,
+"peak_db": -6.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0096": {
+"n30-0096.1": {
+"heard": "In, and it opens.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.78,
+"speech_sec": 3.52,
+"wpm": 68,
+"wpm_no_pauses": 79,
+"pauses": [
+0.48
+],
+"pitch": 203,
+"peak_db": -4.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0097": {
+"n30-0097.1": {
+"heard": "Breathe in, let it melt.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.26,
+"speech_sec": 4.16,
+"wpm": 72,
+"wpm_no_pauses": 72,
+"pauses": [],
+"pitch": 207,
+"peak_db": -10.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0098": {
+"n30-0098.1": {
+"heard": "Again, let it fall open.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.85,
+"speech_sec": 3.68,
+"wpm": 82,
+"wpm_no_pauses": 82,
+"pauses": [],
+"pitch": 199,
+"peak_db": -5.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0099": {
+"n30-0099.1": {
+"heard": "In, nothing holds it.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.65,
+"speech_sec": 3.5,
+"wpm": 69,
+"wpm_no_pauses": 69,
+"pauses": [],
+"pitch": 212,
+"peak_db": -7.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0100": {
+"n30-0100.1": {
+"heard": "Low breath in, down it goes.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.37,
+"speech_sec": 4.28,
+"wpm": 84,
+"wpm_no_pauses": 84,
+"pauses": [],
+"pitch": 198,
+"peak_db": -6.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0101": {
+"n30-0101.1": {
+"heard": "Out, still soft.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.42,
+"speech_sec": 3.2,
+"wpm": 56,
+"wpm_no_pauses": 56,
+"pauses": [],
+"pitch": 204,
+"peak_db": -6.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0102": {
+"n30-0102.1": {
+"heard": "Out, nothing grips.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.99,
+"speech_sec": 3.94,
+"wpm": 46,
+"wpm_no_pauses": 46,
+"pauses": [],
+"pitch": 211,
+"peak_db": -9.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0103": {
+"n30-0103.1": {
+"heard": "And out, keep it open.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.77,
+"speech_sec": 2.62,
+"wpm": 115,
+"wpm_no_pauses": 115,
+"pauses": [],
+"pitch": 211,
+"peak_db": -5.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0104": {
+"n30-0104.1": {
+"heard": "Out, it floats back.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.85,
+"speech_sec": 3.68,
+"wpm": 65,
+"wpm_no_pauses": 65,
+"pauses": [],
+"pitch": 189,
+"peak_db": -4.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0105": {
+"n30-0105.1": {
+"heard": "Out, back to the middle.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.04,
+"speech_sec": 2.82,
+"wpm": 106,
+"wpm_no_pauses": 106,
+"pauses": [],
+"pitch": 206,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0106": {
+"n30-0106.1": {
+"heard": "Out, no squeeze, it just returns.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.55,
+"speech_sec": 5.26,
+"wpm": 68,
+"wpm_no_pauses": 94,
+"pauses": [
+0.36,
+0.48,
+0.6
+],
+"pitch": 202,
+"peak_db": -7.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0107": {
+"n30-0107.1": {
+"heard": "The smallest squeeze,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.54,
+"speech_sec": 2.4,
+"wpm": 75,
+"wpm_no_pauses": 75,
+"pauses": [],
+"pitch": 198,
+"peak_db": -6.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0108": {
+"n30-0108.1": {
+"heard": "just a hint of a squeeze.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.57,
+"speech_sec": 2.34,
+"wpm": 154,
+"wpm_no_pauses": 154,
+"pauses": [],
+"pitch": 209,
+"peak_db": -10.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0109": {
+"n30-0109.1": {
+"heard": "Next floor up,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.61,
+"speech_sec": 2.5,
+"wpm": 72,
+"wpm_no_pauses": 72,
+"pauses": [],
+"pitch": 198,
+"peak_db": -13.100000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0110": {
+"n30-0110.1": {
+"heard": "up one more,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.81,
+"speech_sec": 1.26,
+"wpm": 143,
+"wpm_no_pauses": 143,
+"pauses": [],
+"pitch": 214,
+"peak_db": -7.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0111": {
+"n30-0111.1": {
+"heard": "and up again.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.35,
+"speech_sec": 1.26,
+"wpm": 143,
+"wpm_no_pauses": 143,
+"pauses": [],
+"pitch": 220,
+"peak_db": -10.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0112": {
+"n30-0112.1": {
+"heard": "All the way up,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.8,
+"speech_sec": 1.62,
+"wpm": 148,
+"wpm_no_pauses": 148,
+"pauses": [],
+"pitch": 240,
+"peak_db": -6.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0113": {
+"n30-0113.1": {
+"heard": "up to the roof,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.03,
+"speech_sec": 1.94,
+"wpm": 124,
+"wpm_no_pauses": 124,
+"pauses": [],
+"pitch": 216,
+"peak_db": -5.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0114": {
+"n30-0114.1": {
+"heard": "down one,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.01,
+"speech_sec": 1.36,
+"wpm": 88,
+"wpm_no_pauses": 88,
+"pauses": [],
+"pitch": 214,
+"peak_db": -11.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0115": {
+"n30-0115.1": {
+"heard": "one lower,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.95,
+"speech_sec": 1.74,
+"wpm": 69,
+"wpm_no_pauses": 69,
+"pauses": [],
+"pitch": 217,
+"peak_db": -9.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0116": {
+"n30-0116.1": {
+"heard": "halfway down.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.48,
+"speech_sec": 1.3,
+"wpm": 92,
+"wpm_no_pauses": 92,
+"pauses": [],
+"pitch": 216,
+"peak_db": -14.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0117": {
+"n30-0117.1": {
+"heard": "In, deeper still.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.92,
+"speech_sec": 2.7,
+"wpm": 67,
+"wpm_no_pauses": 67,
+"pauses": [],
+"pitch": 214,
+"peak_db": -11.100000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0118": {
+"n30-0118.1": {
+"heard": "In, down to the basement,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.24,
+"speech_sec": 2.92,
+"wpm": 103,
+"wpm_no_pauses": 117,
+"pauses": [
+0.36
+],
+"pitch": 216,
+"peak_db": -11.399999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0119": {
+"n30-0119.1": {
+"heard": "and one below that,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.49,
+"speech_sec": 1.46,
+"wpm": 164,
+"wpm_no_pauses": 164,
+"pauses": [],
+"pitch": 207,
+"peak_db": -8.899999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0120": {
+"n30-0120.1": {
+"heard": "and sigh.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.12,
+"speech_sec": 0.92,
+"wpm": 130,
+"wpm_no_pauses": 130,
+"pauses": [],
+"pitch": 217,
+"peak_db": -11.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0121": {
+"n30-0121.1": {
+"heard": "Let out a long sigh.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.66,
+"speech_sec": 6.54,
+"wpm": 46,
+"wpm_no_pauses": 52,
+"pauses": [
+0.36,
+0.36
+],
+"pitch": 194,
+"peak_db": -8.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0122": {
+"n30-0122.1": {
+"heard": "Out, gather it in.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.59,
+"speech_sec": 3.48,
+"wpm": 69,
+"wpm_no_pauses": 69,
+"pauses": [],
+"pitch": 207,
+"peak_db": -10.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0123": {
+"n30-0123.1": {
+"heard": "In, drop it.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.94,
+"speech_sec": 1.74,
+"wpm": 103,
+"wpm_no_pauses": 155,
+"pauses": [
+0.58
+],
+"pitch": 210,
+"peak_db": -10.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0124": {
+"n30-0124.1": {
+"heard": "In, tip it back again.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.27,
+"speech_sec": 2.56,
+"wpm": 117,
+"wpm_no_pauses": 158,
+"pauses": [
+0.66
+],
+"pitch": 212,
+"peak_db": -8.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0125": {
+"n30-0125.1": {
+"heard": "And in again,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.26,
+"speech_sec": 1.46,
+"wpm": 123,
+"wpm_no_pauses": 123,
+"pauses": [],
+"pitch": 207,
+"peak_db": -7.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0126": {
+"n30-0126.1": {
+"heard": "hold it softly.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.76,
+"speech_sec": 1.08,
+"wpm": 167,
+"wpm_no_pauses": 167,
+"pauses": [],
+"pitch": 224,
+"peak_db": -4.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0127": {
+"n30-0127.1": {
+"heard": "And out again,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.03,
+"speech_sec": 1.82,
+"wpm": 99,
+"wpm_no_pauses": 99,
+"pauses": [],
+"pitch": 210,
+"peak_db": -10.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0128": {
+"n30-0128.1": {
+"heard": "empty. Just wait.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.12,
+"speech_sec": 2.88,
+"wpm": 63,
+"wpm_no_pauses": 70,
+"pauses": [
+0.3
+],
+"pitch": 212,
+"peak_db": -8.899999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0129": {
+"n30-0129.1": {
+"heard": "Right side closed, breathe in.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.79,
+"speech_sec": 2.52,
+"wpm": 119,
+"wpm_no_pauses": 119,
+"pauses": [],
+"pitch": 202,
+"peak_db": -9.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0130": {
+"n30-0130.1": {
+"heard": "Now the left, breathe out.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.98,
+"speech_sec": 2.74,
+"wpm": 109,
+"wpm_no_pauses": 127,
+"pauses": [
+0.38
+],
+"pitch": 207,
+"peak_db": -10.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0131": {
+"n30-0131.1": {
+"heard": "Same side, breathe in.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.0,
+"speech_sec": 3.44,
+"wpm": 70,
+"wpm_no_pauses": 106,
+"pauses": [
+0.32,
+0.48,
+0.38
+],
+"pitch": 209,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0132": {
+"n30-0132.1": {
+"heard": "Change, and let it out.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.24,
+"speech_sec": 2.3,
+"wpm": 130,
+"wpm_no_pauses": 167,
+"pauses": [
+0.5
+],
+"pitch": 209,
+"peak_db": -9.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0133": {
+"n30-0133.1": {
+"heard": "Knee over your toes, heel heavy.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.91,
+"speech_sec": 3.14,
+"wpm": 115,
+"wpm_no_pauses": 138,
+"pauses": [
+0.54
+],
+"pitch": 205,
+"peak_db": -8.899999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0134": {
+"n30-0134.1": {
+"heard": "Heels down, up you go.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.39,
+"speech_sec": 2.1,
+"wpm": 143,
+"wpm_no_pauses": 203,
+"pauses": [
+0.62
+],
+"pitch": 203,
+"peak_db": -8.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0135": {
+"n30-0135.1": {
+"heard": "Long and strong, right to your toes.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.71,
+"speech_sec": 3.26,
+"wpm": 129,
+"wpm_no_pauses": 129,
+"pauses": [],
+"pitch": 217,
+"peak_db": -7.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0136": {
+"n30-0136.1": {
+"heard": "Easy on the way back.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.95,
+"speech_sec": 1.88,
+"wpm": 160,
+"wpm_no_pauses": 160,
+"pauses": [],
+"pitch": 214,
+"peak_db": -10.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0137": {
+"n30-0137.1": {
+"heard": "Same slow curl,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.28,
+"speech_sec": 2.1,
+"wpm": 86,
+"wpm_no_pauses": 101,
+"pauses": [
+0.32
+],
+"pitch": 202,
+"peak_db": -7.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": []
+}
+},
+"n30-0138": {
+"n30-0138.1": {
+"heard": "like hugging a big tree.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.76,
+"speech_sec": 2.34,
+"wpm": 128,
+"wpm_no_pauses": 128,
+"pauses": [],
+"pitch": 231,
+"peak_db": -10.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "019-r1-line",
+"fail": [
+"pitch"
+]
+}
 }
 }
