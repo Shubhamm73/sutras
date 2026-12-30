@@ -879,6 +879,9 @@ def mend(ds):
     did = len({r['name'][:7] for r in kept().values() if r['name'].startswith('fagain') and r.get('run') == run_id()})
     if not did:
         bad += [u for _, u, o in best.values() if o.get('wish') and not o['why']]
+    named = os.environ.get('MEND', '')
+    if named not in ('', 'yes'):   # only the stories he named: the others keep the free allowance for the next morning
+        bad = [u for u in bad if u['key'] in re.split(r'[\s,]+', named)]
     for u in bad:
         print(f'{u["key"]}: {best[u["id"]][2]["why"] or best[u["id"]][2]["wish"]}')
     if bad and did < MENDS:
