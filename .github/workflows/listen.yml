@@ -13,18 +13,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: actions/cache/restore@v4
-        with:
-          path: ~/.cache/huggingface
-          key: ears-1
       - env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_FREE }}
         run: |
           bash scripts/ffmpeg.sh &
-          python3 -m pip install -q --break-system-packages torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          python3 -m pip install -q --break-system-packages "speechbrain>=1,<2" "transformers>=4.40,<5" "huggingface_hub<1" librosa soundfile requests numpy
           wait
-          (python3 talk/voice/blind.py ask > /tmp/ask.txt) & HF_HUB_OFFLINE=1 python3 talk/voice/blind.py sounds > /tmp/sounds.txt; wait
+          touch /tmp/sounds.txt; timeout 700 python3 talk/voice/blind.py ask > /tmp/ask.txt || true
           cat /tmp/ask.txt /tmp/sounds.txt | tee talk/voice/blind.txt
           git config user.name daily-reels-bot; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add talk/voice/blind.txt && git commit -qm "A second opinion on the voice [part: none]" && git pull -q --rebase origin $GITHUB_REF_NAME && git push -q origin HEAD:$GITHUB_REF_NAME

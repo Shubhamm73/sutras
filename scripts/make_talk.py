@@ -747,7 +747,8 @@ _WHO = []
 
 def manner(o, tone, win):
     """is this the agreed voice, speaking as people here do? '' when it is. Measured on 27 to 30 December 2026: every good story has at most a seventh of its looks
-    taken for another accent and a likeness of .81 or more; every story that turned American has half or more, and .75 or less"""
+    taken for another accent and a likeness of .81 or more; every story that turned American has half or more, and .75 or less. Of a good
+    story's first three looks one at most is taken for another accent"""
     import numpy as np
     if not _WHO:
         _WHO.append(np.array(json.load(open(os.path.join(B.ROOT, 'lib', 'voice.json'), encoding='utf-8'))['who']))
@@ -764,6 +765,8 @@ def manner(o, tone, win):
     o.update(foreign=round(sum(odd) / len(w), 2), who=round(who, 2), hz=round(hz))
     if o['foreign'] > (.5 if short else FOREIGN) or most >= RUN:
         return f'the accent turned foreign ({next(x[2] for x in w if x[2] != "indian")}) in {sum(odd)} of {len(w)} looks'
+    if not short and sum(odd[:3]) > 1:   # it settles in the first sentence, and a listener hears that one first
+        return 'the first sentence has another accent'
     if who < (.5 if short else OTHER):
         return f'another voice: only {who:.2f} like the agreed one'
     if not short and tone not in ('sad', 'poem', 'verse') and not LOW <= hz <= HIGH:   # the same voice in an odd mood: worth one more reading, not worth losing the story

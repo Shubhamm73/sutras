@@ -21,10 +21,11 @@ if sys.argv[1]=='sounds':
 else:
     T='/tmp/v27.mp3'; subprocess.run('cp data/audio/brief-2026-12-27.mp3 /tmp/v27.mp3',shell=True); P['27 Dec']=(T,{p.get('to',p['ch']):p for p in json.load(open('data/audio/brief-2026-12-27.json'))['parts']})
     k27=[k for k in P['27 Dec'][1] if k not in ('hello','bye')]
-    for k,w,at in [('openai-eim1-agents-wedding','new',0),('openai-eim1-agents-wedding','new',25),(k27[2],'27 Dec',0),('pranav-venkatesh-world-rapid-2026','new',0),('brihadaranyaka-maitreyi-wealth','new',0),(k27[6],'27 Dec',0),('curse-of-knowledge-tappers','new',0),('widowhood-effect-first-three-months','new',0),('prompt-explain-why-rule','new',0),('onion-cells-tear-gas','new',0),(k27[10],'27 Dec',0)]:
-        f,Q=P[w]; b=subprocess.run(['ffmpeg','-v','error','-ss',str(Q[k]['t0']+at),'-t','30','-i',f,'-ac','1','-b:a','64k','-f','mp3','-'],capture_output=True).stdout
-        for m in ('gemini-3.8-flash','gemini-3.6-flash')*4:
+    sh=[k for k in P['27 Dec'][1] if k.startswith('gita')][0]
+    for k,w,at in [('gita-17-15-speech','new',14),(sh,'27 Dec',14),('hello','new',0),('brihadaranyaka-maitreyi-wealth','new',0),('widowhood-effect-first-three-months','new',0),('onion-cells-tear-gas','new',0),(k27[6],'27 Dec',0),(k27[10],'27 Dec',0)]:
+        f,Q=P[w]; b=subprocess.run(['ffmpeg','-v','error','-ss',str(Q[k]['t0']+at),'-t','8' if k=='hello' else '16' if k.startswith('gita') else '30','-i',f,'-ac','1','-b:a','64k','-f','mp3','-'],capture_output=True).stdout
+        for m in ('gemini-3.8-flash','gemini-3.6-flash')*2:
             try:
-                j,_=M.ask(f'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent',{'contents':[{'role':'user','parts':[{'text':'Listen to this clip, which mixes English and Hindi. Judge by sound alone, not by the words. Is the speaker\'s accent (a) Indian, as someone who grew up in India, or (b) a foreigner\'s, such as American or British? Answer in one line: a or b, how sure 0 to 10, and the one sound that decided it.'},{'inlineData':{'mimeType':'audio/mp3','data':base64.b64encode(b).decode()}}]}],'generationConfig':{'temperature':0}},os.environ['GEMINI_API_KEY'].strip(),120)
+                j,_=M.ask(f'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent',{'contents':[{'role':'user','parts':[{'text':'Listen to this clip, which mixes English and Hindi. Judge by sound alone, not by the words. Is the speaker\'s accent (a) Indian, as someone who grew up in India, or (b) a foreigner\'s, such as American or British? Answer in one line: a or b, how sure 0 to 10, and the one sound that decided it.'},{'inlineData':{'mimeType':'audio/mp3','data':base64.b64encode(b).decode()}}]}],'generationConfig':{'temperature':0}},os.environ['GEMINI_API_KEY'].strip(),60)
                 print(k[:26],w,m,'|',' '.join(p.get('text','') for p in j['candidates'][0]['content']['parts'])[:240].replace('\n',' '),flush=True); break
             except Exception as e: print(m,M.verdict(e)[0],file=sys.stderr); time.sleep(12)

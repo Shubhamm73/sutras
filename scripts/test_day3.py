@@ -422,6 +422,8 @@ for d_ in edges:
     ok(odd_ == ({'motor-vehicles-bill-2026', 'nine-banks-cyber-incidents'} if d_.endswith('29') else set()), f'{d_}: another voice or accent is heard in {odd_ or "none"}')
 o_ = told_day('2026-12-27')[0]['can-opener-chisel-hammer']
 ok('another voice' in T.manner(dict(o_), 'story', [[a, b, c, -who_['tagore-cabuliwallah-handprint'], hz] for a, b, c, k, hz in fx['2026-12-27']['win']]), 'another speaker passes')
+ow_ = fx['2026-12-27']['win']; at_ = [i for i, x in enumerate(ow_) if o_['a'] - .7 <= x[0] and x[0] + 3.3 <= o_['z'] + .7]
+ok('first sentence' in T.manner(dict(o_), 'story', [[a, b, 'england' if i in at_[:2] else c, k, hz] for i, (a, b, c, k, hz) in enumerate(ow_)]), 'an opening in another accent passes')
 deep_ = dict(o_); ok(T.manner(deep_, 'story', [[a, b, c, who_['tagore-cabuliwallah-handprint'], 120] for a, b, c, k, hz in fx['2026-12-27']['win']]) == '' and 'lower' in deep_['wish'], 'a much deeper voice is not asked for again')
 g_ = 'gita-2-14-titikshasva'
 for clip in ((185.9, 187.4), (75.3, 78)):   # the end of the story before; a few words of another
