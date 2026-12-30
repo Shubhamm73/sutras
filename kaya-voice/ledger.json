@@ -1,7 +1,7 @@
 {
- "spent_usd": 0.04343,
- "calls": 8,
- "audio_tokens": 20841,
+ "spent_usd": 0.04469,
+ "calls": 9,
+ "audio_tokens": 20980,
  "done": {
   "001-r1-calm": 0,
   "002-r1-calm": 0,
@@ -1444,14 +1444,14 @@
   }
  },
  "day_calls": {
-  "2026-12-29": 9
+  "2026-12-29": 10
  },
  "by": {
   "free": 6,
-  "paid": 2
+  "paid": 3
  },
- "would_cost_usd": 0.18911,
- "seq": 8,
+ "would_cost_usd": 0.19037,
+ "seq": 9,
  "limits_seen": [
   {
    "quotas": [
@@ -1477,6 +1477,15 @@
   "r1-calm",
   "r1-calm",
   "r1-calm",
-  "r1-calm"
+  "r1-calm",
+  "r2-calm",
+  "r2-calm",
+  "r2-calm",
+  "r2-calm",
+  "r2-calm",
+  "r2-calm",
+  "r2-calm",
+  "r2-calm",
+  "r2-calm"
  ]
 }
