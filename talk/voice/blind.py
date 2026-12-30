@@ -10,8 +10,9 @@ for n,(k,w,(f,P)) in enumerate(C,1):
     a=P[k]['t0']; b=subprocess.run(['ffmpeg','-v','error','-ss',str(a),'-t','35','-i',f,'-ac','1','-b:a','64k','-f','mp3','-'],capture_output=True).stdout
     parts+=[{'text':f'Clip {n}:'},{'inlineData':{'mimeType':'audio/mp3','data':base64.b64encode(b).decode()}}]
 print(json.dumps([[n,k,w] for n,(k,w,_) in enumerate(C,1)]))
-for m in('gemini-3.8-flash','gemini-3.6-flash','gemini-3.5-flash'):
+import time
+for m in('gemini-3.8-flash','gemini-3.6-flash','gemini-3.5-flash')*8:
     try:
         j,_=M.ask(f'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent',{'contents':[{'role':'user','parts':parts}],'generationConfig':{'temperature':0}},os.environ['GEMINI_API_KEY'].strip(),400)
         t=''.join(p.get('text','') for p in j['candidates'][0]['content']['parts']); print(m); print(t); break
-    except Exception as e: print(m,M.verdict(e))
+    except Exception as e: print(m,M.verdict(e)[0],file=sys.stderr); time.sleep(15)

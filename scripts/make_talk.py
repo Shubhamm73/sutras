@@ -111,7 +111,7 @@ def indian(text):
 
 def spoken(parts, whole=False):
     """the parts of a story as they go to the voice. A part takes its accent from its first sentence and keeps it to its end, in Hindi too: on 29 and 30 December
-    2026 eighteen of the twenty-one that opened with a long line of English turned American, and none of the others. So an opening in English is written in Hindi letters"""
+    2026 nineteen of the twenty-one that opened with a long line of English turned American, and none of the others. So an opening in English is written in Hindi letters"""
     out = []
     for style, t in parts:
         head = re.match(r"[^\u0900-\u097f]*", t).group(0)
@@ -746,8 +746,8 @@ _WHO = []
 
 
 def manner(o, tone, win):
-    """is this the agreed voice, speaking as people here do? '' when it is. Measured on 26 to 30 December 2026: every good story has at most a fifth of its looks
-    taken for another accent and a likeness of .81 or more; every story that turned American has more than half, and .75 or less"""
+    """is this the agreed voice, speaking as people here do? '' when it is. Measured on 27 to 30 December 2026: every good story has at most a seventh of its looks
+    taken for another accent and a likeness of .81 or more; every story that turned American has half or more, and .75 or less"""
     import numpy as np
     if not _WHO:
         _WHO.append(np.array(json.load(open(os.path.join(B.ROOT, 'lib', 'voice.json'), encoding='utf-8'))['who']))
