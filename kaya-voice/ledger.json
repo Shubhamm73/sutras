@@ -1,0 +1,43 @@
+{
+ "spent_usd": 0.04343,
+ "calls": 8,
+ "audio_tokens": 20841,
+ "done": {},
+ "units": {},
+ "day_calls": {
+  "2026-12-29": 9
+ },
+ "by": {
+  "free": 6,
+  "paid": 2
+ },
+ "would_cost_usd": 0.18911,
+ "seq": 8,
+ "limits_seen": [
+  {
+   "quotas": [
+    {
+     "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",
+     "quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier",
+     "quotaValue": "10",
+     "quotaDimensions": {
+      "model": "gemini-3.8-flash-tts",
+      "location": "global"
+     }
+    }
+   ],
+   "retry": "6046s",
+   "at": "06:19:13Z"
+  }
+ ],
+ "errors": [
+  "free: quota: daily limit reached {\"quotas\": [{\"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\", \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\", \"quotaValue\": \"10\", \"quotaDimensions\": {\"model\": \"gemini-3.8-flash-tts\", \"location\": \"global\"}}], \"retry\": \""
+ ],
+ "left": [
+  "r1-calm",
+  "r1-calm",
+  "r1-calm",
+  "r1-calm",
+  "r1-calm"
+ ]
+}
