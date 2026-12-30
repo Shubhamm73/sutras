@@ -5523,5 +5523,689 @@
 "chunk": "008-r1-kegel",
 "fail": []
 }
+},
+"d30-0293": {
+"d30-0293.1": {
+"heard": "Hear the farthest sound,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.06,
+"speech_sec": 2.84,
+"wpm": 85,
+"wpm_no_pauses": 101,
+"pauses": [
+0.46
+],
+"pitch": 192,
+"peak_db": -2.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"d30-0294": {
+"d30-0294.1": {
+"heard": "then the nearest,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.92,
+"speech_sec": 1.82,
+"wpm": 99,
+"wpm_no_pauses": 99,
+"pauses": [],
+"pitch": 205,
+"peak_db": -5.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"d30-0295": {
+"d30-0295.1": {
+"heard": "then let them both go.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.0,
+"speech_sec": 3.88,
+"wpm": 77,
+"wpm_no_pauses": 77,
+"pauses": [],
+"pitch": 166,
+"peak_db": -9.399999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"d30-0296": {
+"d30-0296.1": {
+"heard": "Your skin,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.69,
+"speech_sec": 1.56,
+"wpm": 77,
+"wpm_no_pauses": 77,
+"pauses": [],
+"pitch": 175,
+"peak_db": -8.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"d30-0297": {
+"d30-0297.1": {
+"heard": "the air, the cloth, the seat,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.71,
+"speech_sec": 3.6,
+"wpm": 100,
+"wpm_no_pauses": 100,
+"pauses": [],
+"pitch": 175,
+"peak_db": -8.100000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"d30-0298": {
+"d30-0298.1": {
+"heard": "let that fade too.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.75,
+"speech_sec": 2.66,
+"wpm": 90,
+"wpm_no_pauses": 90,
+"pauses": [],
+"pitch": 182,
+"peak_db": -9.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"d30-0299": {
+"d30-0299.1": {
+"heard": "Your nose,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.96,
+"speech_sec": 2.62,
+"wpm": 46,
+"wpm_no_pauses": 66,
+"pauses": [
+0.4,
+0.4
+],
+"pitch": 210,
+"peak_db": -7.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"d30-0300": {
+"d30-0300.1": {
+"heard": "one cool thread of air.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.84,
+"speech_sec": 2.62,
+"wpm": 115,
+"wpm_no_pauses": 115,
+"pauses": [],
+"pitch": 270,
+"peak_db": -5.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": [
+"pitch"
+]
+}
+},
+"d30-0301": {
+"d30-0301.1": {
+"heard": "Your tongue,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.8,
+"speech_sec": 2.26,
+"wpm": 53,
+"wpm_no_pauses": 53,
+"pauses": [],
+"pitch": 189,
+"peak_db": -9.899999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"d30-0302": {
+"d30-0302.1": {
+"heard": "let it rest and taste nothing.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.71,
+"speech_sec": 3.54,
+"wpm": 102,
+"wpm_no_pauses": 102,
+"pauses": [],
+"pitch": 179,
+"peak_db": -10.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"d30-0303": {
+"d30-0303.1": {
+"heard": "All five are quiet,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.26,
+"speech_sec": 2.98,
+"wpm": 81,
+"wpm_no_pauses": 81,
+"pauses": [],
+"pitch": 188,
+"peak_db": -6.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"d30-0304": {
+"d30-0304.1": {
+"heard": "and you are still here.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.95,
+"speech_sec": 1.78,
+"wpm": 169,
+"wpm_no_pauses": 169,
+"pauses": [],
+"pitch": 194,
+"peak_db": -10.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"d30-0305": {
+"d30-0305.1": {
+"heard": "Stay a while.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.29,
+"speech_sec": 2.14,
+"wpm": 84,
+"wpm_no_pauses": 84,
+"pauses": [],
+"pitch": 179,
+"peak_db": -10.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"d30-0306": {
+"d30-0306.1": {
+"heard": "If a sound pulls at you, hear it knock.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.46,
+"speech_sec": 4.04,
+"wpm": 134,
+"wpm_no_pauses": 149,
+"pauses": [
+0.42
+],
+"pitch": 201,
+"peak_db": -6.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"d30-0307": {
+"d30-0307.1": {
+"heard": "You don't have to open.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.93,
+"speech_sec": 1.38,
+"wpm": 261,
+"wpm_no_pauses": 261,
+"pauses": [],
+"pitch": 176,
+"peak_db": -8.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"d30-0308": {
+"d30-0308.1": {
+"heard": "Now open only one,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.43,
+"speech_sec": 2.7,
+"wpm": 89,
+"wpm_no_pauses": 89,
+"pauses": [],
+"pitch": 202,
+"peak_db": -7.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"d30-0309": {
+"d30-0309.1": {
+"heard": "only hearing.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.84,
+"speech_sec": 1.48,
+"wpm": 81,
+"wpm_no_pauses": 103,
+"pauses": [
+0.32
+],
+"pitch": 208,
+"peak_db": -6.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"d30-0310": {
+"d30-0310.1": {
+"heard": "Everything else stays closed,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.88,
+"speech_sec": 3.72,
+"wpm": 65,
+"wpm_no_pauses": 65,
+"pauses": [],
+"pitch": 187,
+"peak_db": -9.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"d30-0311": {
+"d30-0311.1": {
+"heard": "and close it.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.29,
+"speech_sec": 2.2,
+"wpm": 82,
+"wpm_no_pauses": 82,
+"pauses": [],
+"pitch": 175,
+"peak_db": -10.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"d30-0312": {
+"d30-0312.1": {
+"heard": "Open only touch.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.7,
+"speech_sec": 2.36,
+"wpm": 76,
+"wpm_no_pauses": 76,
+"pauses": [],
+"pitch": 224,
+"peak_db": -5.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"d30-0313": {
+"d30-0313.1": {
+"heard": "Your two hands felt from the inside.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.29,
+"speech_sec": 5.1,
+"wpm": 82,
+"wpm_no_pauses": 88,
+"pauses": [
+0.32
+],
+"pitch": 190,
+"peak_db": -6.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"d30-0314": {
+"d30-0314.1": {
+"heard": "Your senses serve you.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.58,
+"speech_sec": 1.42,
+"wpm": 169,
+"wpm_no_pauses": 169,
+"pauses": [],
+"pitch": 207,
+"peak_db": -9.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"d30-0315": {
+"d30-0315.1": {
+"heard": "They go where you send them.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.77,
+"speech_sec": 2.6,
+"wpm": 138,
+"wpm_no_pauses": 138,
+"pauses": [],
+"pitch": 161,
+"peak_db": -8.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"d30-0316": {
+"d30-0316.1": {
+"heard": "Let all five open again gently, because you say so.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.54,
+"speech_sec": 4.6,
+"wpm": 130,
+"wpm_no_pauses": 140,
+"pauses": [
+0.32
+],
+"pitch": 178,
+"peak_db": -3.5999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"d30-0317": {
+"d30-0317.1": {
+"heard": "There is an old picture in the Gita,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.6,
+"speech_sec": 3.3,
+"wpm": 145,
+"wpm_no_pauses": 145,
+"pauses": [],
+"pitch": 171,
+"peak_db": -6.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"d30-0318": {
+"d30-0318.1": {
+"heard": "a tortoise drawing its limbs into its shell.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.24,
+"speech_sec": 4.04,
+"wpm": 119,
+"wpm_no_pauses": 155,
+"pauses": [
+0.34,
+0.6
+],
+"pitch": 173,
+"peak_db": -5.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"d30-0319": {
+"d30-0319.1": {
+"heard": "That is how a steady mind draws in its senses,",
+"match": 1.0,
+"misses": 0,
+"sec": 4.65,
+"speech_sec": 4.08,
+"wpm": 147,
+"wpm_no_pauses": 163,
+"pauses": [
+0.4
+],
+"pitch": 200,
+"peak_db": -4.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"d30-0320": {
+"d30-0320.1": {
+"heard": "not by force,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.31,
+"speech_sec": 1.16,
+"wpm": 155,
+"wpm_no_pauses": 155,
+"pauses": [],
+"pitch": 255,
+"peak_db": -8.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"d30-0321": {
+"d30-0321.1": {
+"heard": "the way you come home.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.36,
+"speech_sec": 3.02,
+"wpm": 99,
+"wpm_no_pauses": 117,
+"pauses": [
+0.46
+],
+"pitch": 185,
+"peak_db": -8.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"d30-0322": {
+"d30-0322.1": {
+"heard": "Breathe in and gather yourself from the edges.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.0,
+"speech_sec": 3.88,
+"wpm": 124,
+"wpm_no_pauses": 124,
+"pauses": [],
+"pitch": 176,
+"peak_db": -6.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"d30-0323": {
+"d30-0323.1": {
+"heard": "Breathe out and sink to the middle.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.69,
+"speech_sec": 3.24,
+"wpm": 130,
+"wpm_no_pauses": 149,
+"pauses": [
+0.42
+],
+"pitch": 175,
+"peak_db": -5.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"d30-0324": {
+"d30-0324.1": {
+"heard": "From your fingertips, back to your palms.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.42,
+"speech_sec": 3.26,
+"wpm": 129,
+"wpm_no_pauses": 175,
+"pauses": [
+0.32,
+0.54
+],
+"pitch": 189,
+"peak_db": -4.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"d30-0325": {
+"d30-0325.1": {
+"heard": "From your palms, up to your heart.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.72,
+"speech_sec": 3.36,
+"wpm": 125,
+"wpm_no_pauses": 175,
+"pauses": [
+0.44,
+0.52
+],
+"pitch": 175,
+"peak_db": -6.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"d30-0326": {
+"d30-0326.1": {
+"heard": "From your toes, back to your hips.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.65,
+"speech_sec": 2.5,
+"wpm": 168,
+"wpm_no_pauses": 212,
+"pauses": [
+0.52
+],
+"pitch": 168,
+"peak_db": -6.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"d30-0327": {
+"d30-0327.1": {
+"heard": "From your skin to deep inside.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.02,
+"speech_sec": 2.54,
+"wpm": 142,
+"wpm_no_pauses": 167,
+"pauses": [
+0.38
+],
+"pitch": 178,
+"peak_db": -7.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
+},
+"d30-0328": {
+"d30-0328.1": {
+"heard": "From everything you looked at today, back behind your eyes.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.23,
+"speech_sec": 4.14,
+"wpm": 145,
+"wpm_no_pauses": 184,
+"pauses": [
+0.88
+],
+"pitch": 188,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "010-r1-calm",
+"fail": []
+}
 }
 }
