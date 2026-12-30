@@ -741,14 +741,14 @@ def judge(pcm, U, W, sr=24000):
     return out
 
 
-FOREIGN, RUN, OTHER, LOW, HIGH = .25, 5, .78, 150, 250
+FOREIGN, FIRST, RUN, OTHER, LOW, HIGH = .25, .38, 5, .78, 150, 250
 _WHO = []
 
 
 def manner(o, tone, win):
     """is this the agreed voice, speaking as people here do? '' when it is. Measured on 27 to 30 December 2026: every good story has at most a seventh of its looks
-    taken for another accent and a likeness of .81 or more; every story that turned American has half or more, and .75 or less. Of a good
-    story's first three looks one at most is taken for another accent"""
+    taken for another accent and a likeness of .81 or more; every story that turned American has half or more, and .75 or less. A good story's
+    first three looks are .41 Indian or more, a bad one's .35 or less"""
     import numpy as np
     if not _WHO:
         _WHO.append(np.array(json.load(open(os.path.join(B.ROOT, 'lib', 'voice.json'), encoding='utf-8'))['who']))
@@ -765,8 +765,10 @@ def manner(o, tone, win):
     o.update(foreign=round(sum(odd) / len(w), 2), who=round(who, 2), hz=round(hz))
     if o['foreign'] > (.5 if short else FOREIGN) or most >= RUN:
         return f'the accent turned foreign ({next(x[2] for x in w if x[2] != "indian")}) in {sum(odd)} of {len(w)} looks'
-    if not short and sum(odd[:3]) > 1:   # it settles in the first sentence, and a listener hears that one first
-        return 'the first sentence has another accent'
+    first = float(np.mean([x[1] for x in w[:3]]))
+    o['first'] = round(first, 2)
+    if not short and (first < FIRST and tone not in ('poem', 'verse') or sum(odd[:3]) > 1):   # it settles in the first sentence, and a listener hears that one first
+        return f'the first sentence has another accent: only {first:.2f} Indian'
     if who < (.5 if short else OTHER):
         return f'another voice: only {who:.2f} like the agreed one'
     if not short and tone not in ('sad', 'poem', 'verse') and not LOW <= hz <= HIGH:   # the same voice in an odd mood: worth one more reading, not worth losing the story
@@ -878,7 +880,7 @@ def join(ds, outdir=None):
     paid = sum(x.get('rupees', 0) for x in B.ledger().get(ds) or [] if x.get('ids'))
     log[ds] = {'key': 'free' if not by['paid'] else 'paid' if not by['free'] else 'free and paid', 'stories': by, 'rupees_at_most': paid, 'minutes': round(info['dur'] / 60, 1),
                'heard': min(best[got[k][3]['id']][2]['same'] for k in order), 'cut_out': {k: best[got[k][3]['id']][2]['added'] for k in order if best[got[k][3]['id']][2].get('added')}, 'left_out': left,
-               'voice': {k: ' '.join(str(best[got[k][3]['id']][2].get(x, '-')) for x in ('foreign', 'who', 'hz')) for k in order}, 'at': now()}
+               'voice': {k: ' '.join(str(best[got[k][3]['id']][2].get(x, '-')) for x in ('foreign', 'who', 'hz', 'first')) for k in order}, 'at': now()}
     with open(f, 'w', encoding='utf-8') as g:
         g.write(json.dumps(dict(sorted(log.items())[-400:]), ensure_ascii=False, indent=1) + '\n')
     tally(outdir, log)
