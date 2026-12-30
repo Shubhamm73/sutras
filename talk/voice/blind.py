@@ -29,3 +29,4 @@ else:
                 j,_=M.ask(f'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent',{'contents':[{'role':'user','parts':[{'text':'Listen to this clip, which mixes English and Hindi. Judge by sound alone, not by the words. Is the speaker\'s accent (a) Indian, as someone who grew up in India, or (b) a foreigner\'s, such as American or British? Answer in one line: a or b, how sure 0 to 10, and the one sound that decided it.'},{'inlineData':{'mimeType':'audio/mp3','data':base64.b64encode(b).decode()}}]}],'generationConfig':{'temperature':0}},os.environ['GEMINI_API_KEY'].strip(),60)
                 print(k[:26],w,m,'|',' '.join(p.get('text','') for p in j['candidates'][0]['content']['parts'])[:240].replace('\n',' '),flush=True); break
             except Exception as e: print(m,M.verdict(e)[0],file=sys.stderr); time.sleep(12)
+# now only the live copy is looked at

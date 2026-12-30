@@ -13,12 +13,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_FREE }}
-        run: |
-          bash scripts/ffmpeg.sh &
-          wait
-          touch /tmp/sounds.txt; timeout 700 python3 talk/voice/blind.py ask > /tmp/ask.txt || true
-          cat /tmp/ask.txt /tmp/sounds.txt | tee talk/voice/blind.txt
-          git config user.name daily-reels-bot; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add talk/voice/blind.txt && git commit -qm "A second opinion on the voice [part: none]" && git pull -q --rebase origin $GITHUB_REF_NAME && git push -q origin HEAD:$GITHUB_REF_NAME
+      - run: |
+          git fetch -q origin main; git show origin/main:data/audio/brief-2026-12-30.mp3 > /tmp/m.mp3; U=https://sutras.singh-shubhamm73.workers.dev/data
+          curl -fsS -o /tmp/l.mp3 "$U/audio/brief-2026-12-30.mp3?t=$(date +%s)"; curl -fsS "$U/audio/brief-2026-12-30.json?t=$(date +%s)" | head -c 420; echo
+          ls -l /tmp/m.mp3 /tmp/l.mp3; cmp /tmp/m.mp3 /tmp/l.mp3 && echo "THE LIVE RECORDING IS THE ONE ON MAIN"
