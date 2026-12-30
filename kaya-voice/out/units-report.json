@@ -1,1 +1,720 @@
-{}
+{
+"d30-0070": {
+"d30-0070.1": {
+"heard": "Today, we practice one thing,",
+"match": 0.8,
+"misses": 2,
+"sec": 3.8,
+"speech_sec": 3.1,
+"wpm": 97,
+"wpm_no_pauses": 113,
+"pauses": [
+0.44
+],
+"pitch": 203,
+"peak_db": -2.799999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": [
+"words"
+]
+}
+},
+"d30-0071": {
+"d30-0071.1": {
+"heard": "staying.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.68,
+"speech_sec": 0.76,
+"wpm": 79,
+"wpm_no_pauses": 79,
+"pauses": [],
+"pitch": 174,
+"peak_db": -4.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": []
+}
+},
+"d30-0072": {
+"d30-0072.1": {
+"heard": "Sit tall and decide now that you won't move until the end.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.5,
+"speech_sec": 5.58,
+"wpm": 140,
+"wpm_no_pauses": 140,
+"pauses": [],
+"pitch": 195,
+"peak_db": -5.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": []
+}
+},
+"d30-0073": {
+"d30-0073.1": {
+"heard": "If something truly hurts, of course, move.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.05,
+"speech_sec": 3.28,
+"wpm": 128,
+"wpm_no_pauses": 142,
+"pauses": [
+0.32
+],
+"pitch": 200,
+"peak_db": -4.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": []
+}
+},
+"d30-0074": {
+"d30-0074.1": {
+"heard": "Soon, something will ask you to move,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.18,
+"speech_sec": 2.62,
+"wpm": 160,
+"wpm_no_pauses": 160,
+"pauses": [],
+"pitch": 240,
+"peak_db": -3.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": [
+"pitch"
+]
+}
+},
+"d30-0075": {
+"d30-0075.1": {
+"heard": "an itch,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.55,
+"speech_sec": 1.32,
+"wpm": 91,
+"wpm_no_pauses": 91,
+"pauses": [],
+"pitch": 208,
+"peak_db": -9.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": []
+}
+},
+"d30-0076": {
+"d30-0076.1": {
+"heard": "a tight leg,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.21,
+"speech_sec": 1.04,
+"wpm": 173,
+"wpm_no_pauses": 173,
+"pauses": [],
+"pitch": 205,
+"peak_db": -5.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": []
+}
+},
+"d30-0077": {
+"d30-0077.1": {
+"heard": "a bored thought. But",
+"match": 0.857,
+"misses": 1,
+"sec": 2.01,
+"speech_sec": 1.46,
+"wpm": 123,
+"wpm_no_pauses": 123,
+"pauses": [],
+"pitch": 166,
+"peak_db": -2.9000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": [
+"words"
+]
+}
+},
+"d30-0078": {
+"d30-0078.1": {
+"heard": "when it comes, don't fight it and don't obey it.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.68,
+"speech_sec": 4.0,
+"wpm": 180,
+"wpm_no_pauses": 201,
+"pauses": [
+0.42
+],
+"pitch": 203,
+"peak_db": -7.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"d30-0079": {
+"d30-0079.1": {
+"heard": "Just say, I feel you.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.25,
+"speech_sec": 1.8,
+"wpm": 167,
+"wpm_no_pauses": 167,
+"pauses": [],
+"pitch": 232,
+"peak_db": -7.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": [
+"pitch"
+]
+}
+},
+"d30-0080": {
+"d30-0080.1": {
+"heard": "Feel where it starts and where it ends.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.17,
+"speech_sec": 3.18,
+"wpm": 151,
+"wpm_no_pauses": 168,
+"pauses": [
+0.32
+],
+"pitch": 197,
+"peak_db": -8.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": []
+}
+},
+"d30-0081": {
+"d30-0081.1": {
+"heard": "Let it be as strong as it wants.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.68,
+"speech_sec": 2.32,
+"wpm": 207,
+"wpm_no_pauses": 207,
+"pauses": [],
+"pitch": 196,
+"peak_db": -7.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"d30-0082": {
+"d30-0082.1": {
+"heard": "Your face stays soft.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.87,
+"speech_sec": 2.0,
+"wpm": 120,
+"wpm_no_pauses": 120,
+"pauses": [],
+"pitch": 188,
+"peak_db": -5.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": []
+}
+},
+"d30-0083": {
+"d30-0083.1": {
+"heard": "Your breath stays slow.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.56,
+"speech_sec": 1.88,
+"wpm": 128,
+"wpm_no_pauses": 128,
+"pauses": [],
+"pitch": 206,
+"peak_db": -6.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": []
+}
+},
+"d30-0084": {
+"d30-0084.1": {
+"heard": "Watch.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.51,
+"speech_sec": 0.78,
+"wpm": 77,
+"wpm_no_pauses": 143,
+"pauses": [
+0.36
+],
+"pitch": 222,
+"peak_db": -9.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": []
+}
+},
+"d30-0085": {
+"d30-0085.1": {
+"heard": "It rises, it stays a while, and it gets smaller.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.33,
+"speech_sec": 4.7,
+"wpm": 128,
+"wpm_no_pauses": 128,
+"pauses": [],
+"pitch": 205,
+"peak_db": -8.899999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": []
+}
+},
+"d30-0086": {
+"d30-0086.1": {
+"heard": "You didn't have to do anything.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.12,
+"speech_sec": 1.56,
+"wpm": 231,
+"wpm_no_pauses": 231,
+"pauses": [],
+"pitch": 240,
+"peak_db": -9.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": [
+"pitch"
+]
+}
+},
+"d30-0087": {
+"d30-0087.1": {
+"heard": "Here comes the next one.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.56,
+"speech_sec": 1.24,
+"wpm": 242,
+"wpm_no_pauses": 242,
+"pauses": [],
+"pitch": 227,
+"peak_db": -10.100000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": []
+}
+},
+"d30-0088": {
+"d30-0088.1": {
+"heard": "Good.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.18,
+"speech_sec": 0.84,
+"wpm": 71,
+"wpm_no_pauses": 71,
+"pauses": [],
+"pitch": 218,
+"peak_db": -12.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": []
+}
+},
+"d30-0089": {
+"d30-0089.1": {
+"heard": "This is the training.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.04,
+"speech_sec": 2.24,
+"wpm": 107,
+"wpm_no_pauses": 132,
+"pauses": [
+0.42
+],
+"pitch": 226,
+"peak_db": -12.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": []
+}
+},
+"d30-0090": {
+"d30-0090.1": {
+"heard": "Discomfort is loud.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.39,
+"speech_sec": 1.94,
+"wpm": 93,
+"wpm_no_pauses": 93,
+"pauses": [],
+"pitch": 200,
+"peak_db": -8.399999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": []
+}
+},
+"d30-0091": {
+"d30-0091.1": {
+"heard": "It is not in charge.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.68,
+"speech_sec": 1.42,
+"wpm": 211,
+"wpm_no_pauses": 211,
+"pauses": [],
+"pitch": 203,
+"peak_db": -10.399999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": []
+}
+},
+"d30-0092": {
+"d30-0092.1": {
+"heard": "Every time you stay, the next time is a little easier.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.69,
+"speech_sec": 4.04,
+"wpm": 163,
+"wpm_no_pauses": 163,
+"pauses": [],
+"pitch": 211,
+"peak_db": -6.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": []
+}
+},
+"d30-0093": {
+"d30-0093.1": {
+"heard": "You have sat through harder days than this.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.88,
+"speech_sec": 2.42,
+"wpm": 198,
+"wpm_no_pauses": 198,
+"pauses": [],
+"pitch": 220,
+"peak_db": -8.100000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"d30-0094": {
+"d30-0094.1": {
+"heard": "You can feel all of it and still choose.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.45,
+"speech_sec": 3.5,
+"wpm": 154,
+"wpm_no_pauses": 181,
+"pauses": [
+0.52
+],
+"pitch": 202,
+"peak_db": -8.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": []
+}
+},
+"d30-0095": {
+"d30-0095.1": {
+"heard": "That is what toughness is.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.55,
+"speech_sec": 1.62,
+"wpm": 185,
+"wpm_no_pauses": 185,
+"pauses": [],
+"pitch": 189,
+"peak_db": -5.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": []
+}
+},
+"d30-0096": {
+"d30-0096.1": {
+"heard": "Not hard,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.37,
+"speech_sec": 1.02,
+"wpm": 118,
+"wpm_no_pauses": 118,
+"pauses": [],
+"pitch": 198,
+"peak_db": -7.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": []
+}
+},
+"d30-0097": {
+"d30-0097.1": {
+"heard": "just steady.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.53,
+"speech_sec": 0.98,
+"wpm": 122,
+"wpm_no_pauses": 122,
+"pauses": [],
+"pitch": 219,
+"peak_db": -7.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": []
+}
+},
+"d30-0098": {
+"d30-0098.1": {
+"heard": "Bring to mind one hard moment that is coming.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.69,
+"speech_sec": 3.4,
+"wpm": 159,
+"wpm_no_pauses": 159,
+"pauses": [],
+"pitch": 202,
+"peak_db": -7.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": []
+}
+},
+"d30-0099": {
+"d30-0099.1": {
+"heard": "A talk,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.74,
+"speech_sec": 0.88,
+"wpm": 136,
+"wpm_no_pauses": 136,
+"pauses": [],
+"pitch": 169,
+"peak_db": -6.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": []
+}
+},
+"d30-0100": {
+"d30-0100.1": {
+"heard": "a test,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.3,
+"speech_sec": 0.62,
+"wpm": 194,
+"wpm_no_pauses": 194,
+"pauses": [],
+"pitch": 191,
+"peak_db": -4.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": []
+}
+},
+"d30-0101": {
+"d30-0101.1": {
+"heard": "a heavy day.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.25,
+"speech_sec": 0.8,
+"wpm": 225,
+"wpm_no_pauses": 225,
+"pauses": [],
+"pitch": 214,
+"peak_db": -9.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": []
+}
+},
+"d30-0102": {
+"d30-0102.1": {
+"heard": "Not the worst thing in your life,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.82,
+"speech_sec": 1.98,
+"wpm": 212,
+"wpm_no_pauses": 212,
+"pauses": [],
+"pitch": 179,
+"peak_db": -8.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"d30-0103": {
+"d30-0103.1": {
+"heard": "just something that makes your chest a little tight.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.0,
+"speech_sec": 2.82,
+"wpm": 191,
+"wpm_no_pauses": 191,
+"pauses": [],
+"pitch": 216,
+"peak_db": -5.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"d30-0104": {
+"d30-0104.1": {
+"heard": "See the room.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.34,
+"speech_sec": 0.7,
+"wpm": 257,
+"wpm_no_pauses": 257,
+"pauses": [],
+"pitch": 205,
+"peak_db": -8.399999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": []
+}
+},
+"d30-0105": {
+"d30-0105.1": {
+"heard": "Hear the sounds.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.17,
+"speech_sec": 1.22,
+"wpm": 148,
+"wpm_no_pauses": 148,
+"pauses": [],
+"pitch": 219,
+"peak_db": -6.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": []
+}
+},
+"d30-0106": {
+"d30-0106.1": {
+"heard": "Let it be real.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.86,
+"speech_sec": 0.84,
+"wpm": 286,
+"wpm_no_pauses": 286,
+"pauses": [],
+"pitch": 200,
+"peak_db": -9.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": []
+}
+},
+"d30-0107": {
+"d30-0107.1": {
+"heard": "Notice what your body does.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.71,
+"speech_sec": 1.58,
+"wpm": 190,
+"wpm_no_pauses": 190,
+"pauses": [],
+"pitch": 208,
+"peak_db": -10.399999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "001-r1-calm",
+"fail": []
+}
+}
+}
