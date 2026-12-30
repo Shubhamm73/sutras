@@ -64,11 +64,12 @@
   "heard": 0.975,
   "cut_out": {},
   "left_out": {
+   "hello": "the first sentence has another accent: only 0.40 Indian, so an earlier one takes its place",
    "ds-tucanae-star-siphons-planet": "the accent turned foreign (us) in 11 of 30 looks",
    "openai-eim1-agents-wedding": "the first sentence has another accent: only 0.33 Indian"
   },
   "voice": {
-   "hello": "0.5 0.68 182 0.25",
+   "hello": "- - - -",
    "onion-cells-tear-gas": "0.0 0.91 185 0.59",
    "gita-17-15-speech": "0.0 0.93 186 0.61",
    "hormuz-seafarer-ocean-freedom": "0.05 0.87 152 0.56",
@@ -88,6 +89,6 @@
    "yoga-sutra-2-33-opposite-thought": "0.09 0.89 189 0.58",
    "bye": "0.0 0.75 207 0.57"
   },
-  "at": "2026-12-30T16:44:54+05:30"
+  "at": "2026-12-30T16:51:54+05:30"
  }
 }
