@@ -6207,5 +6207,738 @@
 "chunk": "010-r1-calm",
 "fail": []
 }
+},
+"d30-0329": {
+"d30-0329.1": {
+"heard": "In here, it is quiet, and a little dark, and safe.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.65,
+"speech_sec": 6.52,
+"wpm": 101,
+"wpm_no_pauses": 143,
+"pauses": [
+0.34,
+0.44,
+0.56,
+0.56
+],
+"pitch": 174,
+"peak_db": -3.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"d30-0330": {
+"d30-0330.1": {
+"heard": "The world is still out there.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.49,
+"speech_sec": 2.78,
+"wpm": 129,
+"wpm_no_pauses": 153,
+"pauses": [
+0.42
+],
+"pitch": 185,
+"peak_db": -4.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"d30-0331": {
+"d30-0331.1": {
+"heard": "It can call.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.54,
+"speech_sec": 0.98,
+"wpm": 184,
+"wpm_no_pauses": 184,
+"pauses": [],
+"pitch": 155,
+"peak_db": -8.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"d30-0332": {
+"d30-0332.1": {
+"heard": "You don't have to go.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.52,
+"speech_sec": 1.56,
+"wpm": 231,
+"wpm_no_pauses": 300,
+"pauses": [
+0.36
+],
+"pitch": 186,
+"peak_db": -7.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"d30-0333": {
+"d30-0333.1": {
+"heard": "When a thought puts its head out, draw it in again,",
+"match": 1.0,
+"misses": 0,
+"sec": 5.23,
+"speech_sec": 4.94,
+"wpm": 134,
+"wpm_no_pauses": 217,
+"pauses": [
+0.64,
+0.52,
+0.74
+],
+"pitch": 188,
+"peak_db": -2.5999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"d30-0334": {
+"d30-0334.1": {
+"heard": "slowly, like the tortoise.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.84,
+"speech_sec": 3.46,
+"wpm": 69,
+"wpm_no_pauses": 88,
+"pauses": [
+0.72
+],
+"pitch": 178,
+"peak_db": -2.700000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"d30-0335": {
+"d30-0335.1": {
+"heard": "You are not missing anything.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.02,
+"speech_sec": 2.86,
+"wpm": 105,
+"wpm_no_pauses": 118,
+"pauses": [
+0.32
+],
+"pitch": 164,
+"peak_db": -5.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"d30-0336": {
+"d30-0336.1": {
+"heard": "This is strength, too.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.18,
+"speech_sec": 2.76,
+"wpm": 87,
+"wpm_no_pauses": 117,
+"pauses": [
+0.7
+],
+"pitch": 186,
+"peak_db": -2.700000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"d30-0337": {
+"d30-0337.1": {
+"heard": "The kind that nobody sees.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.51,
+"speech_sec": 1.64,
+"wpm": 183,
+"wpm_no_pauses": 183,
+"pauses": [],
+"pitch": 188,
+"peak_db": -6.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"d30-0338": {
+"d30-0338.1": {
+"heard": "When you come out again, come out slowly, and only as far as you want.",
+"match": 1.0,
+"misses": 0,
+"sec": 7.84,
+"speech_sec": 6.24,
+"wpm": 144,
+"wpm_no_pauses": 214,
+"pauses": [
+0.6,
+0.62,
+0.82
+],
+"pitch": 188,
+"peak_db": -2.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"d30-0339": {
+"d30-0339.1": {
+"heard": "Choose one thing that pulls at you.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.74,
+"speech_sec": 2.96,
+"wpm": 142,
+"wpm_no_pauses": 175,
+"pauses": [
+0.56
+],
+"pitch": 179,
+"peak_db": -1.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"d30-0340": {
+"d30-0340.1": {
+"heard": "Your phone,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.25,
+"speech_sec": 2.12,
+"wpm": 57,
+"wpm_no_pauses": 57,
+"pauses": [],
+"pitch": 170,
+"peak_db": -9.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"d30-0341": {
+"d30-0341.1": {
+"heard": "a game,",
+"match": 1.0,
+"misses": 0,
+"sec": 0.96,
+"speech_sec": 0.78,
+"wpm": 154,
+"wpm_no_pauses": 154,
+"pauses": [],
+"pitch": 167,
+"peak_db": -6.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"d30-0342": {
+"d30-0342.1": {
+"heard": "one more video.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.82,
+"speech_sec": 0.94,
+"wpm": 191,
+"wpm_no_pauses": 191,
+"pauses": [],
+"pitch": 207,
+"peak_db": -5.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"d30-0343": {
+"d30-0343.1": {
+"heard": "See it in front of you,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.92,
+"speech_sec": 2.56,
+"wpm": 141,
+"wpm_no_pauses": 212,
+"pauses": [
+0.56,
+0.3
+],
+"pitch": 176,
+"peak_db": -6.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"d30-0344": {
+"d30-0344.1": {
+"heard": "close enough to touch.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.93,
+"speech_sec": 1.22,
+"wpm": 197,
+"wpm_no_pauses": 197,
+"pauses": [],
+"pitch": 204,
+"peak_db": -5.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"d30-0345": {
+"d30-0345.1": {
+"heard": "Now, feel the pull.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.82,
+"speech_sec": 2.14,
+"wpm": 112,
+"wpm_no_pauses": 133,
+"pauses": [
+0.34
+],
+"pitch": 197,
+"peak_db": -5.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"d30-0346": {
+"d30-0346.1": {
+"heard": "Where is it?",
+"match": 1.0,
+"misses": 0,
+"sec": 1.98,
+"speech_sec": 0.96,
+"wpm": 188,
+"wpm_no_pauses": 188,
+"pauses": [],
+"pitch": 222,
+"peak_db": -3.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"d30-0347": {
+"d30-0347.1": {
+"heard": "Your chest?",
+"match": 1.0,
+"misses": 0,
+"sec": 1.68,
+"speech_sec": 1.58,
+"wpm": 76,
+"wpm_no_pauses": 76,
+"pauses": [],
+"pitch": 167,
+"peak_db": -6.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"d30-0348": {
+"d30-0348.1": {
+"heard": "Your stomach?",
+"match": 1.0,
+"misses": 0,
+"sec": 1.47,
+"speech_sec": 0.74,
+"wpm": 162,
+"wpm_no_pauses": 162,
+"pauses": [],
+"pitch": 166,
+"peak_db": -2.799999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"d30-0349": {
+"d30-0349.1": {
+"heard": "It's a wave.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.51,
+"speech_sec": 1.14,
+"wpm": 211,
+"wpm_no_pauses": 211,
+"pauses": [],
+"pitch": 168,
+"peak_db": -3.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"d30-0350": {
+"d30-0350.1": {
+"heard": "It rises, it peaks, and it falls.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.04,
+"speech_sec": 4.66,
+"wpm": 90,
+"wpm_no_pauses": 121,
+"pauses": [
+0.32,
+0.38,
+0.5
+],
+"pitch": 169,
+"peak_db": -4.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"d30-0351": {
+"d30-0351.1": {
+"heard": "You don't have to stop it.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.82,
+"speech_sec": 2.58,
+"wpm": 163,
+"wpm_no_pauses": 163,
+"pauses": [],
+"pitch": 200,
+"peak_db": -5.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"d30-0352": {
+"d30-0352.1": {
+"heard": "Breathe, and stay on top of it.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.64,
+"speech_sec": 3.44,
+"wpm": 122,
+"wpm_no_pauses": 160,
+"pauses": [
+0.42,
+0.4
+],
+"pitch": 182,
+"peak_db": -6.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"d30-0353": {
+"d30-0353.1": {
+"heard": "Stronger now, perhaps.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.58,
+"speech_sec": 2.18,
+"wpm": 83,
+"wpm_no_pauses": 106,
+"pauses": [
+0.48
+],
+"pitch": 186,
+"peak_db": -2.4000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"d30-0354": {
+"d30-0354.1": {
+"heard": "That is the top of the wave.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.71,
+"speech_sec": 1.52,
+"wpm": 276,
+"wpm_no_pauses": 276,
+"pauses": [],
+"pitch": 171,
+"peak_db": -7.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"d30-0355": {
+"d30-0355.1": {
+"heard": "Your hands stay where they are,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.34,
+"speech_sec": 2.7,
+"wpm": 133,
+"wpm_no_pauses": 171,
+"pauses": [
+0.6
+],
+"pitch": 178,
+"peak_db": -4.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"d30-0356": {
+"d30-0356.1": {
+"heard": "open,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.22,
+"speech_sec": 0.82,
+"wpm": 73,
+"wpm_no_pauses": 73,
+"pauses": [],
+"pitch": 164,
+"peak_db": -8.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"d30-0357": {
+"d30-0357.1": {
+"heard": "resting.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.54,
+"speech_sec": 1.42,
+"wpm": 42,
+"wpm_no_pauses": 42,
+"pauses": [],
+"pitch": 174,
+"peak_db": -7.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"d30-0358": {
+"d30-0358.1": {
+"heard": "It says just this once.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.64,
+"speech_sec": 3.1,
+"wpm": 97,
+"wpm_no_pauses": 97,
+"pauses": [],
+"pitch": 169,
+"peak_db": -5.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"d30-0359": {
+"d30-0359.1": {
+"heard": "Hear it, and stay on your board.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.42,
+"speech_sec": 2.68,
+"wpm": 157,
+"wpm_no_pauses": 189,
+"pauses": [
+0.46
+],
+"pitch": 162,
+"peak_db": -5.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"d30-0360": {
+"d30-0360.1": {
+"heard": "And now look,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.9,
+"speech_sec": 1.8,
+"wpm": 100,
+"wpm_no_pauses": 100,
+"pauses": [],
+"pitch": 191,
+"peak_db": -7.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"d30-0361": {
+"d30-0361.1": {
+"heard": "it's already a little lower.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.95,
+"speech_sec": 2.54,
+"wpm": 142,
+"wpm_no_pauses": 142,
+"pauses": [],
+"pitch": 193,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"d30-0362": {
+"d30-0362.1": {
+"heard": "Every wave you ride makes the next one easier.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.45,
+"speech_sec": 3.08,
+"wpm": 175,
+"wpm_no_pauses": 175,
+"pauses": [],
+"pitch": 185,
+"peak_db": -6.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"d30-0363": {
+"d30-0363.1": {
+"heard": "You can still have it later, if you choose to.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.02,
+"speech_sec": 3.28,
+"wpm": 183,
+"wpm_no_pauses": 214,
+"pauses": [
+0.48
+],
+"pitch": 195,
+"peak_db": -6.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"d30-0364": {
+"d30-0364.1": {
+"heard": "Choosing is the point.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.99,
+"speech_sec": 1.4,
+"wpm": 171,
+"wpm_no_pauses": 171,
+"pauses": [],
+"pitch": 245,
+"peak_db": -6.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"d30-0365": {
+"d30-0365.1": {
+"heard": "There will be another wave.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.41,
+"speech_sec": 2.24,
+"wpm": 134,
+"wpm_no_pauses": 167,
+"pauses": [
+0.44
+],
+"pitch": 170,
+"peak_db": -6.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
+},
+"d30-0366": {
+"d30-0366.1": {
+"heard": "You know how to ride it.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.38,
+"speech_sec": 1.18,
+"wpm": 305,
+"wpm_no_pauses": 305,
+"pauses": [],
+"pitch": 171,
+"peak_db": -6.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "011-r1-calm",
+"fail": []
+}
 }
 }
