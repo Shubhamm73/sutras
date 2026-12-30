@@ -93,6 +93,22 @@
 "fail": [
 "pitch"
 ]
+},
+"d30-0074.2": {
+"heard": "Soon, something will ask you to move,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.93,
+"speech_sec": 3.66,
+"wpm": 115,
+"wpm_no_pauses": 115,
+"pauses": [],
+"pitch": 218,
+"peak_db": -3.700000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r2-calm",
+"fail": []
 }
 },
 "d30-0075": {
@@ -149,6 +165,22 @@
 "fail": [
 "words"
 ]
+},
+"d30-0077.2": {
+"heard": "a bored thought.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.3,
+"speech_sec": 1.76,
+"wpm": 102,
+"wpm_no_pauses": 102,
+"pauses": [],
+"pitch": 170,
+"peak_db": -5.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r2-calm",
+"fail": []
 }
 },
 "d30-0078": {
@@ -186,6 +218,27 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "001-r1-calm",
+"fail": [
+"pitch"
+]
+},
+"d30-0079.2": {
+"heard": "Just say, I feel you.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.29,
+"speech_sec": 3.18,
+"wpm": 94,
+"wpm_no_pauses": 135,
+"pauses": [
+0.44,
+0.52
+],
+"pitch": 235,
+"peak_db": -8.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r2-calm",
 "fail": [
 "pitch"
 ]
@@ -229,6 +282,22 @@
 "fail": [
 "pace"
 ]
+},
+"d30-0081.2": {
+"heard": "Let it be as strong as it wants.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.17,
+"speech_sec": 2.94,
+"wpm": 163,
+"wpm_no_pauses": 163,
+"pauses": [],
+"pitch": 174,
+"peak_db": -6.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r2-calm",
+"fail": []
 }
 },
 "d30-0082": {
@@ -323,6 +392,24 @@
 "fail": [
 "pitch"
 ]
+},
+"d30-0086.2": {
+"heard": "You didn't have to do anything,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.19,
+"speech_sec": 2.56,
+"wpm": 141,
+"wpm_no_pauses": 159,
+"pauses": [
+0.3
+],
+"pitch": 218,
+"peak_db": -6.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r2-calm",
+"fail": []
 }
 },
 "d30-0087": {
@@ -617,6 +704,22 @@
 "fail": [
 "pace"
 ]
+},
+"d30-0102.2": {
+"heard": "not the worst thing in your life.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.7,
+"speech_sec": 2.58,
+"wpm": 163,
+"wpm_no_pauses": 163,
+"pauses": [],
+"pitch": 160,
+"peak_db": -7.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r2-calm",
+"fail": []
 }
 },
 "d30-0103": {
@@ -1718,6 +1821,24 @@
 "fail": [
 "pace"
 ]
+},
+"d30-0160.2": {
+"heard": "You don't have to like it.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.66,
+"speech_sec": 1.72,
+"wpm": 244,
+"wpm_no_pauses": 244,
+"pauses": [],
+"pitch": 224,
+"peak_db": -4.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r2-calm",
+"fail": [
+"pace"
+]
 }
 },
 "d30-0161": {
@@ -1848,6 +1969,24 @@
 "fail": [
 "pace"
 ]
+},
+"d30-0167.2": {
+"heard": "Pulling at the leaves doesn't help it.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.06,
+"speech_sec": 3.58,
+"wpm": 117,
+"wpm_no_pauses": 133,
+"pauses": [
+0.42
+],
+"pitch": 188,
+"peak_db": -5.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r2-calm",
+"fail": []
 }
 },
 "d30-0168": {
@@ -2274,6 +2413,22 @@
 "fail": [
 "pitch"
 ]
+},
+"d30-0190.2": {
+"heard": "Look at the other person.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.17,
+"speech_sec": 2.06,
+"wpm": 146,
+"wpm_no_pauses": 146,
+"pauses": [],
+"pitch": 201,
+"peak_db": -4.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r2-calm",
+"fail": []
 }
 },
 "d30-0191": {
@@ -2541,6 +2696,24 @@
 "fail": [
 "pace"
 ]
+},
+"d30-0204.2": {
+"heard": "You don't have to feel it all again.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.03,
+"speech_sec": 2.88,
+"wpm": 188,
+"wpm_no_pauses": 231,
+"pauses": [
+0.54
+],
+"pitch": 206,
+"peak_db": -6.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r2-calm",
+"fail": []
 }
 },
 "d30-0205": {
@@ -2579,6 +2752,25 @@
 "fail": [
 "pace"
 ]
+},
+"d30-0206.2": {
+"heard": "You didn't know how it would end.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.65,
+"speech_sec": 3.54,
+"wpm": 119,
+"wpm_no_pauses": 153,
+"pauses": [
+0.32,
+0.48
+],
+"pitch": 180,
+"peak_db": -8.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r2-calm",
+"fail": []
 }
 },
 "d30-0207": {
@@ -2746,6 +2938,24 @@
 "fail": [
 "words"
 ]
+},
+"d30-0215.2": {
+"heard": "Let it be warm and solid behind your ribs.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.88,
+"speech_sec": 3.96,
+"wpm": 136,
+"wpm_no_pauses": 154,
+"pauses": [
+0.46
+],
+"pitch": 162,
+"peak_db": -5.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r2-calm",
+"fail": []
 }
 },
 "d30-0216": {
@@ -2784,6 +2994,22 @@
 "fail": [
 "pace"
 ]
+},
+"d30-0217.2": {
+"heard": "Set it down in front of you.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.77,
+"speech_sec": 2.64,
+"wpm": 159,
+"wpm_no_pauses": 159,
+"pauses": [],
+"pitch": 176,
+"peak_db": -9.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r2-calm",
+"fail": []
 }
 },
 "d30-0218": {
@@ -2876,6 +3102,22 @@
 "fail": [
 "pace"
 ]
+},
+"d30-0222.2": {
+"heard": "It may go wrong a few times.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.98,
+"speech_sec": 2.82,
+"wpm": 149,
+"wpm_no_pauses": 149,
+"pauses": [],
+"pitch": 194,
+"peak_db": -10.899999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r2-calm",
+"fail": []
 }
 },
 "d30-0223": {
@@ -2932,6 +3174,22 @@
 "fail": [
 "pace"
 ]
+},
+"d30-0225.2": {
+"heard": "Getting up is the part you're known for.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.86,
+"speech_sec": 3.38,
+"wpm": 160,
+"wpm_no_pauses": 160,
+"pauses": [],
+"pitch": 174,
+"peak_db": -5.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r2-calm",
+"fail": []
 }
 },
 "d30-0226": {
@@ -2970,6 +3228,24 @@
 "fail": [
 "pace"
 ]
+},
+"d30-0227.2": {
+"heard": "I don't have to win today.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.79,
+"speech_sec": 2.5,
+"wpm": 168,
+"wpm_no_pauses": 223,
+"pauses": [
+0.62
+],
+"pitch": 189,
+"peak_db": -8.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r2-calm",
+"fail": []
 }
 },
 "d30-0228": {
@@ -3026,6 +3302,22 @@
 "fail": [
 "pace"
 ]
+},
+"d30-0230.2": {
+"heard": "Think of the big thing you are working on.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.24,
+"speech_sec": 2.64,
+"wpm": 205,
+"wpm_no_pauses": 205,
+"pauses": [],
+"pitch": 185,
+"peak_db": -7.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r2-calm",
+"fail": []
 }
 },
 "d30-0231": {
@@ -3453,6 +3745,25 @@
 "fail": [
 "pace"
 ]
+},
+"d30-0253.2": {
+"heard": "Just one more, and then I'll see.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.15,
+"speech_sec": 3.86,
+"wpm": 124,
+"wpm_no_pauses": 164,
+"pauses": [
+0.34,
+0.6
+],
+"pitch": 181,
+"peak_db": -8.100000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r2-calm",
+"fail": []
 }
 },
 "d30-0254": {
@@ -5673,6 +5984,22 @@
 "fail": [
 "pitch"
 ]
+},
+"d30-0300.2": {
+"heard": "One cool thread of air.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.75,
+"speech_sec": 2.44,
+"wpm": 123,
+"wpm_no_pauses": 123,
+"pauses": [],
+"pitch": 211,
+"peak_db": -8.399999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r2-calm",
+"fail": []
 }
 },
 "d30-0301": {
@@ -6715,6 +7042,22 @@
 "fail": [
 "pace"
 ]
+},
+"d30-0354.2": {
+"heard": "That is the top of the wave.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.69,
+"speech_sec": 3.62,
+"wpm": 116,
+"wpm_no_pauses": 116,
+"pauses": [],
+"pitch": 195,
+"peak_db": -9.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "015-r2-calm",
+"fail": []
 }
 },
 "d30-0355": {
