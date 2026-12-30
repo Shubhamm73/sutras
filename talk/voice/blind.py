@@ -8,22 +8,21 @@ subprocess.run('git show 514e19f9:data/audio/brief-2026-12-30.mp3 > /tmp/old.mp3
 P={'old':(OLD,{p.get('to',p['ch']):p for p in json.load(open('/tmp/old.json'))['parts']}),'new':(NEW,{p.get('to',p['ch']):p for p in json.load(open('data/audio/brief-2026-12-30.json'))['parts']})}
 U=['ɹ','ɚ','oʊ','eɪ','ɔːɹ','æ']; I=['r','o','e','oː','eː']
 if sys.argv[1]=='sounds':
-    M.RAW='/tmp/raw'; todo=[]; subs=[]
-    M.unflac=lambda f,sr=24000:subprocess.run(['ffmpeg','-v','error','-i',f[:-5]+'.mp3','-ac','1','-ar',str(sr),'-f','s16le','-'],capture_output=True).stdout
-    for w,(f,Q) in P.items():
-        subprocess.run(['cp',f,f'/tmp/raw/raw-{w}.mp3'])
-        for k,p in Q.items():
-            if k in ('hello','bye') : continue
-            t=p['t0']; n=0
-            while t<p['t1']-3: z=min(t+20,p['t1']); todo.append((w,t,z,f'/tmp/out/{w}~{k}~{n}.json')); t=z; n+=1
-    import threading; M.listen(todo)
-    R={}
-    for w,a,z,f in todo:
-        j=json.load(open(f)); _,k,_=os.path.basename(f).split('~'); r=R.setdefault(k,{}).setdefault(w,[Counter(),[]]); r[0].update(x for _,x in j['ph']); r[1]+=[x[2] for x in j['win']]
-    for k,v in R.items(): print(k[:32].ljust(33),*('%s us-sounds %.2f other-accent looks %.2f |'%(w,sum(c[x] for x in U)/max(1,sum(c[x] for x in U+I)),sum(a!='indian' for a in L)/len(L)) for w,(c,L) in v.items()))
+    import numpy as np, torch
+    fe,ph,V,acc,spk,names=M.ears(); ii=names.index('indian')
+    for k,w in (('openai-eim1-agents-wedding','new'),('openai-eim1-agents-wedding','old'),('spaghetti-twist-break-two','new'),('seiichi-miyake-tenji-blocks','new'),('pranav-venkatesh-world-rapid-2026','new'),('yoga-sutra-2-33-opposite-thought','new'),('gita-17-15-speech','new')):
+        f,Q=P[w]; p=Q[k]; x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-ss',str(p['t0']),'-t',str(p['t1']-p['t0']),'-i',f,'-ac','1','-ar','16000','-f','s16le','-'],capture_output=True).stdout,'<i2').astype('float32')/32768
+        for L in (4,8):
+            o=[]
+            for t in range(0,int(len(x)/16000)-L+1,2 if L==4 else 4):
+                with torch.no_grad(): A=acc.classify_batch(torch.tensor(x[t*16000:(t+L)*16000])[None])[0][0]
+                o.append('%d:%s%.2f'%(t,'' if int(A.argmax())==ii else names[int(A.argmax())],float(A[ii])))
+            print(k[:14],w,L,'s:',' '.join(o),flush=True)
 else:
-    for k,w in (('openai-eim1-agents-wedding','new'),('openai-eim1-agents-wedding','old'),('seiichi-miyake-tenji-blocks','old'),('seiichi-miyake-tenji-blocks','new'),('spaghetti-twist-break-two','new'),('bootstraps-1834-joke','new'),('bootstraps-1834-joke','old'),('adam-smith-china-earthquake-finger','new')):
-        f,Q=P[w]; b=subprocess.run(['ffmpeg','-v','error','-ss',str(Q[k]['t0']),'-t','30','-i',f,'-ac','1','-b:a','64k','-f','mp3','-'],capture_output=True).stdout
+    T='/tmp/v27.mp3'; subprocess.run('cp data/audio/brief-2026-12-27.mp3 /tmp/v27.mp3',shell=True); P['27 Dec']=(T,{p.get('to',p['ch']):p for p in json.load(open('data/audio/brief-2026-12-27.json'))['parts']})
+    k27=[k for k in P['27 Dec'][1] if k not in ('hello','bye')]
+    for k,w,at in [('openai-eim1-agents-wedding','new',0),('openai-eim1-agents-wedding','new',25),(k27[2],'27 Dec',0),('pranav-venkatesh-world-rapid-2026','new',0),('brihadaranyaka-maitreyi-wealth','new',0),(k27[6],'27 Dec',0),('curse-of-knowledge-tappers','new',0),('widowhood-effect-first-three-months','new',0),('prompt-explain-why-rule','new',0),('onion-cells-tear-gas','new',0),(k27[10],'27 Dec',0)]:
+        f,Q=P[w]; b=subprocess.run(['ffmpeg','-v','error','-ss',str(Q[k]['t0']+at),'-t','30','-i',f,'-ac','1','-b:a','64k','-f','mp3','-'],capture_output=True).stdout
         for m in ('gemini-3.8-flash','gemini-3.6-flash')*4:
             try:
                 j,_=M.ask(f'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent',{'contents':[{'role':'user','parts':[{'text':'Listen to this clip, which mixes English and Hindi. Judge by sound alone, not by the words. Is the speaker\'s accent (a) Indian, as someone who grew up in India, or (b) a foreigner\'s, such as American or British? Answer in one line: a or b, how sure 0 to 10, and the one sound that decided it.'},{'inlineData':{'mimeType':'audio/mp3','data':base64.b64encode(b).decode()}}]}],'generationConfig':{'temperature':0}},os.environ['GEMINI_API_KEY'].strip(),120)
