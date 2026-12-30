@@ -12834,5 +12834,104 @@
 "chunk": "021-r1-line",
 "fail": []
 }
+},
+"n30-0212": {
+"n30-0212.1": {
+"heard": "Same easy pull, stay tall,",
+"match": 1.0,
+"misses": 0,
+"sec": 5.1,
+"speech_sec": 4.88,
+"wpm": 61,
+"wpm_no_pauses": 83,
+"pauses": [
+0.64,
+0.64
+],
+"pitch": 220,
+"peak_db": -3.700000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "022-r1-line",
+"fail": []
+}
+},
+"n30-0213": {
+"n30-0213.1": {
+"heard": "toes up, feel your shins work.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.26,
+"speech_sec": 4.72,
+"wpm": 76,
+"wpm_no_pauses": 99,
+"pauses": [
+0.48,
+0.6
+],
+"pitch": 197,
+"peak_db": -8.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "022-r1-line",
+"fail": []
+}
+},
+"n30-0214": {
+"n30-0214.1": {
+"heard": "Sink into this knee, arms strong,",
+"match": 1.0,
+"misses": 0,
+"sec": 8.3,
+"speech_sec": 7.42,
+"wpm": 49,
+"wpm_no_pauses": 53,
+"pauses": [
+0.3,
+0.36
+],
+"pitch": 197,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "022-r1-line",
+"fail": []
+}
+},
+"n30-0215": {
+"n30-0215.1": {
+"heard": "find one spot and look at it.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.4,
+"speech_sec": 4.28,
+"wpm": 98,
+"wpm_no_pauses": 98,
+"pauses": [],
+"pitch": 195,
+"peak_db": -7.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "022-r1-line",
+"fail": []
+}
+},
+"n30-0216": {
+"n30-0216.1": {
+"heard": "A little lower if it lets you.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.19,
+"speech_sec": 3.06,
+"wpm": 137,
+"wpm_no_pauses": 137,
+"pauses": [],
+"pitch": 211,
+"peak_db": -7.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "022-r1-line",
+"fail": []
+}
 }
 }
