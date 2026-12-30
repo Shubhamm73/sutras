@@ -1,86 +1,29 @@
-[[1, "openai-eim1-agents-wedding", "new"], [2, "seiichi-miyake-tenji-blocks", "old"], [3, "openai-eim1-agents-wedding", "old"], [4, "pranav-venkatesh-world-rapid-2026", "new"], [5, "prompt-explain-why-rule", "old"], [6, "onion-cells-tear-gas", "new"], [7, "spaghetti-twist-break-two", "new"], [8, "bootstraps-1834-joke", "old"], [9, "bootstraps-1834-joke", "new"], [10, "adam-smith-china-earthquake-finger", "new"]]
-gemini-3.5-flash
-```json
-[
-  {
-    "clip": 1,
-    "english": "British",
-    "hindi": "foreigner",
-    "natural": 6,
-    "wrong": "",
-    "same": "female, same"
-  },
-  {
-    "clip": 2,
-    "english": "British",
-    "hindi": "foreigner",
-    "natural": 6,
-    "wrong": "",
-    "same": "female, same"
-  },
-  {
-    "clip": 3,
-    "english": "American",
-    "hindi": "native Indian speaker",
-    "natural": 9,
-    "wrong": "",
-    "same": "female, different"
-  },
-  {
-    "clip": 4,
-    "english": "Indian",
-    "hindi": "native Indian speaker",
-    "natural": 9,
-    "wrong": "",
-    "same": "female, different"
-  },
-  {
-    "clip": 5,
-    "english": "American",
-    "hindi": "native Indian speaker",
-    "natural": 8,
-    "wrong": "",
-    "same": "female, different"
-  },
-  {
-    "clip": 6,
-    "english": "British",
-    "hindi": "native Indian speaker",
-    "natural": 8,
-    "wrong": "",
-    "same": "female, different"
-  },
-  {
-    "clip": 7,
-    "english": "British",
-    "hindi": "native Indian speaker",
-    "natural": 8,
-    "wrong": "",
-    "same": "female, different"
-  },
-  {
-    "clip": 8,
-    "english": "Indian",
-    "hindi": "native Indian speaker",
-    "natural": 9,
-    "wrong": "",
-    "same": "female, different"
-  },
-  {
-    "clip": 9,
-    "english": "British",
-    "hindi": "foreigner",
-    "natural": 6,
-    "wrong": "",
-    "same": "female, same"
-  },
-  {
-    "clip": 10,
-    "english": "American",
-    "hindi": "native Indian speaker",
-    "natural": 8,
-    "wrong": "",
-    "same": "female, different"
-  }
-]
-```
+openai-eim1-agents-wedding new gemini-3.8-flash | (b), 10, the non-rhotic British RP pronunciation of "December" / alveolar 't' in "chitthi".
+openai-eim1-agents-wedding old gemini-3.6-flash | b, 10, non-retroflex alveolar 't' sound in the Hindi word "chitthi".
+seiichi-miyake-tenji-block old gemini-3.8-flash | b, 10, American rhotic /r/ in "under your feet" (and aspirated alveolar stops in Hindi words like "dosti").
+seiichi-miyake-tenji-block new gemini-3.6-flash | a, 10, retroflex 't' in "metro"
+spaghetti-twist-break-two new gemini-3.6-flash | a, 10, the retroflex 'd' sound in "tukdon"
+bootstraps-1834-joke new gemini-3.8-flash | (a), 10, retroflex 't' in "bootstraps".
+bootstraps-1834-joke old gemini-3.8-flash | b, 10, the rhotic American "r" in "yourself" and throughout the Hindi words.
+adam-smith-china-earthquak new gemini-3.8-flash | (a), 10/10, retroflex/dental plosives in words like "seventeen" and native articulation in "dukh jatayega".
+listeners ready in 0 s
+119 pieces: sounds 385 s, voice 543 s
+onion-cells-tear-gas              old us-sounds 0.16 other-accent looks 0.32 | new us-sounds 0.12 other-accent looks 0.03 |
+gita-17-15-speech                 old us-sounds 0.00 other-accent looks 0.21 | new us-sounds 0.00 other-accent looks 0.24 |
+ds-tucanae-star-siphons-planet    old us-sounds 0.72 other-accent looks 0.97 |
+hormuz-seafarer-ocean-freedom     old us-sounds 0.27 other-accent looks 0.10 | new us-sounds 0.26 other-accent looks 0.10 |
+keats-endymion-thing-of-beauty    old us-sounds 0.00 other-accent looks 0.14 | new us-sounds 0.01 other-accent looks 0.14 |
+railways-bill-2026-linen-fines    old us-sounds 0.70 other-accent looks 0.00 | new us-sounds 0.68 other-accent looks 0.00 |
+brihadaranyaka-maitreyi-wealth    old us-sounds 0.60 other-accent looks 0.82 | new us-sounds 0.52 other-accent looks 0.04 |
+openai-eim1-agents-wedding        old us-sounds 0.66 other-accent looks 0.84 | new us-sounds 0.55 other-accent looks 0.09 |
+curse-of-knowledge-tappers        old us-sounds 0.60 other-accent looks 0.58 | new us-sounds 0.61 other-accent looks 0.04 |
+nazeer-aadmi-nama-mosque          old us-sounds 0.01 other-accent looks 0.04 | new us-sounds 0.01 other-accent looks 0.04 |
+spaghetti-twist-break-two         old us-sounds 0.90 other-accent looks 0.15 | new us-sounds 0.91 other-accent looks 0.15 |
+widowhood-effect-first-three-mon  old us-sounds 0.49 other-accent looks 0.64 | new us-sounds 0.41 other-accent looks 0.07 |
+adam-smith-china-earthquake-fing  old us-sounds 0.29 other-accent looks 0.55 | new us-sounds 0.34 other-accent looks 0.04 |
+bootstraps-1834-joke              old us-sounds 0.58 other-accent looks 0.62 | new us-sounds 0.37 other-accent looks 0.04 |
+seiichi-miyake-tenji-blocks       old us-sounds 0.65 other-accent looks 0.93 | new us-sounds 0.51 other-accent looks 0.04 |
+prompt-explain-why-rule           old us-sounds 0.75 other-accent looks 0.70 | new us-sounds 0.91 other-accent looks 0.00 |
+gita-12-15-both-directions        old us-sounds 0.00 other-accent looks 0.00 | new us-sounds 0.00 other-accent looks 0.00 |
+yoga-sutra-2-33-opposite-thought  old us-sounds 0.48 other-accent looks 0.00 | new us-sounds 0.43 other-accent looks 0.00 |
+pranav-venkatesh-world-rapid-202  new us-sounds 0.63 other-accent looks 0.07 |
