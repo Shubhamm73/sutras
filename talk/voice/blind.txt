@@ -1,0 +1,119 @@
+[[1, "brihadaranyaka-maitreyi-wealth", "new"], [2, "seiichi-miyake-tenji-blocks", "new"], [3, "prompt-explain-why-rule", "new"], [4, "curse-of-knowledge-tappers", "new"], [5, "widowhood-effect-first-three-months", "new"], [6, "openai-eim1-agents-wedding", "old"], [7, "prompt-explain-why-rule", "old"], [8, "widowhood-effect-first-three-months", "old"], [9, "hello", "new"], [10, "hello", "old"], [11, "seiichi-miyake-tenji-blocks", "old"], [12, "curse-of-knowledge-tappers", "old"], [13, "brihadaranyaka-maitreyi-wealth", "old"], [14, "openai-eim1-agents-wedding", "new"]]
+gemini-3.8-flash ('busy', 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.')
+gemini-3.6-flash
+```json
+[
+  {
+    "clip": 1,
+    "english": "Indian",
+    "hindi": "native",
+    "natural": 9,
+    "wrong": "none",
+    "same": "yes"
+  },
+  {
+    "clip": 2,
+    "english": "Indian",
+    "hindi": "native",
+    "natural": 9,
+    "wrong": "none",
+    "same": "yes"
+  },
+  {
+    "clip": 3,
+    "english": "Indian",
+    "hindi": "native",
+    "natural": 9,
+    "wrong": "none",
+    "same": "yes"
+  },
+  {
+    "clip": 4,
+    "english": "Indian",
+    "hindi": "native",
+    "natural": 9,
+    "wrong": "none",
+    "same": "yes"
+  },
+  {
+    "clip": 5,
+    "english": "Indian",
+    "hindi": "native",
+    "natural": 9,
+    "wrong": "none",
+    "same": "yes"
+  },
+  {
+    "clip": 6,
+    "english": "Indian",
+    "hindi": "native",
+    "natural": 9,
+    "wrong": "none",
+    "same": "yes"
+  },
+  {
+    "clip": 7,
+    "english": "American",
+    "hindi": "foreigner",
+    "natural": 6,
+    "wrong": "none",
+    "same": "no"
+  },
+  {
+    "clip": 8,
+    "english": "American",
+    "hindi": "foreigner",
+    "natural": 6,
+    "wrong": "none",
+    "same": "no"
+  },
+  {
+    "clip": 9,
+    "english": "Indian",
+    "hindi": "native",
+    "natural": 9,
+    "wrong": "none",
+    "same": "yes"
+  },
+  {
+    "clip": 10,
+    "english": "American",
+    "hindi": "foreigner",
+    "natural": 6,
+    "wrong": "none",
+    "same": "no"
+  },
+  {
+    "clip": 11,
+    "english": "American",
+    "hindi": "foreigner",
+    "natural": 6,
+    "wrong": "none",
+    "same": "no"
+  },
+  {
+    "clip": 12,
+    "english": "American",
+    "hindi": "foreigner",
+    "natural": 6,
+    "wrong": "none",
+    "same": "no"
+  },
+  {
+    "clip": 13,
+    "english": "American",
+    "hindi": "foreigner",
+    "natural": 6,
+    "wrong": "none",
+    "same": "no"
+  },
+  {
+    "clip": 14,
+    "english": "American",
+    "hindi": "foreigner",
+    "natural": 6,
+    "wrong": "none",
+    "same": "no"
+  }
+]
+```
