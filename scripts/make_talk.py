@@ -316,6 +316,65 @@ def hear(ds, ear=None, share=None):
     return 0
 
 
+PHONES = 'facebook/wav2vec2-lv-60-espeak-cv-ft'      # an open listener that writes down every sound, and never skips or guesses a word
+ACCENT = 'Jzuluaga/accent-id-commonaccent_ecapa'     # an open listener that tells sixteen accents of English apart, Indian among them; it needs no words
+SPEAKER = 'speechbrain/spkrec-ecapa-voxceleb'        # an open listener that tells voices apart
+_IPA = {'k': 'kɡgqxɣc', 'n': 'nŋɲɳ', 's': 'szʃʒɕʑʂʐçɟ', 't': 'tdʈɖθðɾ', 'p': 'pbfvwβʋɸ', 'm': 'mɱ', 'r': 'rɹɽʁɻɚɝ', 'l': 'lɭʎɫ'}
+_IPA = {c: b for b, cs in _IPA.items() for c in cs}
+
+
+def voice(ds, share=None):
+    """how every reading sounds, whatever its words: heard-voice-NAME-PIECE.json {ph: [[second, sound]], win: [[second, how Indian, first guess, who, pitch]]}"""
+    import numpy as np
+    todo, count = [], 0
+    for r in kept().values():
+        if r.get('voice'):
+            continue
+        for i, (a, z) in enumerate(pieces(unflac(os.path.join(RAW, f'raw-{r["name"]}.flac')))):
+            count += 1
+            f = os.path.join(RAW, f'heard-voice-{r["name"]}-{i}.json')
+            if not os.path.exists(f) and (not share or count % share[1] == share[0] % share[1]):
+                todo.append((r['name'], a, z, f))
+    if not todo:
+        return 0
+    import librosa
+    import torch
+    from huggingface_hub import hf_hub_download
+    from speechbrain.inference.classifiers import EncoderClassifier
+    from transformers import Wav2Vec2FeatureExtractor, Wav2Vec2ForCTC
+    t0 = time.time()
+    torch.set_num_threads(os.cpu_count() or 4)
+    fe, ph = Wav2Vec2FeatureExtractor.from_pretrained(PHONES), Wav2Vec2ForCTC.from_pretrained(PHONES).eval()
+    V = {v: k for k, v in json.load(open(hf_hub_download(PHONES, 'vocab.json'), encoding='utf-8')).items()}
+    acc = EncoderClassifier.from_hparams(ACCENT, savedir='/tmp/ear-accent')
+    spk = EncoderClassifier.from_hparams(SPEAKER, savedir='/tmp/ear-speaker')
+    names = [acc.hparams.label_encoder.ind2lab[i] for i in range(len(acc.hparams.label_encoder.ind2lab))]
+    print(f'listeners ready in {time.time() - t0:.0f} s', flush=True)
+    sounds, used = {}, [0, 0]
+    for name, a, z, f in todo:
+        if name not in sounds:
+            sounds[name] = np.frombuffer(unflac(os.path.join(RAW, f'raw-{name}.flac'), 16000), '<i2').astype('float32') / 32768
+        lo, t1 = sounds[name][int(a * 16000):int(z * 16000)], time.time()
+        with torch.no_grad():
+            ids = ph(**fe(lo, sampling_rate=16000, return_tensors='pt')).logits[0].argmax(-1).tolist()
+        out = {'ph': [[round(a + n * .02, 2), V[k]] for n, k in enumerate(ids) if k > 3 and (n == 0 or ids[n - 1] != k)], 'win': []}
+        used[0], t1 = used[0] + time.time() - t1, time.time()
+        for t in np.arange(0, max(.1, len(lo) / 16000 - 2), 2):
+            x = lo[int(t * 16000):int((t + 4) * 16000)]
+            y = torch.tensor(x)[None]
+            with torch.no_grad():
+                A, S = acc.classify_batch(y)[0][0], spk.encode_batch(y)[0, 0]
+            f0, loud = librosa.yin(x, fmin=80, fmax=400, sr=16000), librosa.feature.rms(y=x)[0]
+            n = min(len(f0), len(loud))
+            f0 = f0[:n][loud[:n] > loud.max() * .2]
+            out['win'].append([round(float(a + t), 2), round(float(A[names.index('indian')]), 3), names[int(A.argmax())], [round(float(v), 3) for v in S / S.norm()], round(float(np.median(f0)), 1)])
+        used[1] += time.time() - t1
+        with open(f, 'w', encoding='utf-8') as g:
+            json.dump(out, g, ensure_ascii=False)
+    print(f'{len(todo)} pieces: sounds {used[0]:.0f} s, voice {used[1]:.0f} s', flush=True)
+    return 0
+
+
 LETTERS = 'facebook/mms-1b-all'   # an open listener that writes sounds down as they are, not the words it expects: it can follow Sanskrit
 
 
@@ -807,6 +866,9 @@ def main(argv):
         return 0
     if '--letters' in do:
         return letters(ds)
+    if '--voice' in do:
+        k = (do[do.index('--share') + 1:] or [''])[0] if '--share' in do else ''
+        return voice(ds, tuple(int(x) for x in k.split('/')) if k else None)
     if '--hear' in do:
         k = (do[do.index('--share') + 1:] or [''])[0] if '--share' in do else ''
         return hear(ds, share=tuple(int(x) for x in k.split('/')) if k else None)
