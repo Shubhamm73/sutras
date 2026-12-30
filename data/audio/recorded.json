@@ -56,23 +56,17 @@
  "2026-12-30": {
   "key": "free",
   "stories": {
-   "free": 20,
+   "free": 19,
    "paid": 0
   },
   "rupees_at_most": 0,
-  "minutes": 18.6,
-  "heard": 0.786,
-  "cut_out": {
-   "adam-smith-china-earthquake-finger": [
-    "hear झाल झाल झाल झाल"
-   ],
-   "bootstraps-1834-joke": [
-    "hear झाल झाल झाल झाल"
-   ]
-  },
+  "minutes": 17.5,
+  "heard": 0.975,
+  "cut_out": {},
   "left_out": {
-   "pranav-venkatesh-world-rapid-2026": "about 12 words were not heard near “पर पूरे तेरह राउंड”"
+   "ds-tucanae-star-siphons-planet": "the accent turned foreign (us) in 11 of 30 looks",
+   "railways-bill-2026-linen-fines": "the voice is much lower than everywhere else (144 Hz)"
   },
-  "at": "2026-12-30T06:29:52+05:30"
+  "at": "2026-12-30T15:08:41+05:30"
  }
 }
