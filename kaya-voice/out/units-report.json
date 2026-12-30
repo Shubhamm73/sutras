@@ -6940,5 +6940,664 @@
 "chunk": "011-r1-calm",
 "fail": []
 }
+},
+"d30-0367": {
+"d30-0367.1": {
+"heard": "The sea moves.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.47,
+"speech_sec": 1.36,
+"wpm": 132,
+"wpm_no_pauses": 132,
+"pauses": [],
+"pitch": 205,
+"peak_db": -4.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"d30-0368": {
+"d30-0368.1": {
+"heard": "You don't have to.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.74,
+"speech_sec": 1.32,
+"wpm": 227,
+"wpm_no_pauses": 294,
+"pauses": [
+0.3
+],
+"pitch": 211,
+"peak_db": -7.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"d30-0369": {
+"d30-0369.1": {
+"heard": "Nothing to prove here.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.73,
+"speech_sec": 2.5,
+"wpm": 96,
+"wpm_no_pauses": 96,
+"pauses": [],
+"pitch": 195,
+"peak_db": -10.100000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"d30-0370": {
+"d30-0370.1": {
+"heard": "Nobody to impress.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.7,
+"speech_sec": 2.08,
+"wpm": 87,
+"wpm_no_pauses": 87,
+"pauses": [],
+"pitch": 202,
+"peak_db": -8.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"d30-0371": {
+"d30-0371.1": {
+"heard": "Rest a hand on your heart.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.47,
+"speech_sec": 3.34,
+"wpm": 108,
+"wpm_no_pauses": 108,
+"pauses": [],
+"pitch": 186,
+"peak_db": -9.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"d30-0372": {
+"d30-0372.1": {
+"heard": "Feel it working for you.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.25,
+"speech_sec": 1.82,
+"wpm": 165,
+"wpm_no_pauses": 211,
+"pauses": [
+0.4
+],
+"pitch": 212,
+"peak_db": -6.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"d30-0373": {
+"d30-0373.1": {
+"heard": "It has never taken a day off.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.04,
+"speech_sec": 4.74,
+"wpm": 89,
+"wpm_no_pauses": 89,
+"pauses": [],
+"pitch": 170,
+"peak_db": -9.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"d30-0374": {
+"d30-0374.1": {
+"heard": "Think of three things you did this week that nobody clapped for.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.51,
+"speech_sec": 3.82,
+"wpm": 188,
+"wpm_no_pauses": 188,
+"pauses": [],
+"pitch": 195,
+"peak_db": -4.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"d30-0375": {
+"d30-0375.1": {
+"heard": "See them.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.84,
+"speech_sec": 1.36,
+"wpm": 88,
+"wpm_no_pauses": 88,
+"pauses": [],
+"pitch": 179,
+"peak_db": -5.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"d30-0376": {
+"d30-0376.1": {
+"heard": "They were real.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.77,
+"speech_sec": 1.56,
+"wpm": 115,
+"wpm_no_pauses": 115,
+"pauses": [],
+"pitch": 226,
+"peak_db": -8.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"d30-0377": {
+"d30-0377.1": {
+"heard": "You show up more often than you give yourself credit for.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.08,
+"speech_sec": 3.78,
+"wpm": 175,
+"wpm_no_pauses": 175,
+"pauses": [],
+"pitch": 194,
+"peak_db": -6.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"d30-0378": {
+"d30-0378.1": {
+"heard": "Now a place where you are hard on yourself.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.77,
+"speech_sec": 4.42,
+"wpm": 122,
+"wpm_no_pauses": 122,
+"pauses": [],
+"pitch": 200,
+"peak_db": -6.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"d30-0379": {
+"d30-0379.1": {
+"heard": "Look at it kindly, the way a good coach would.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.96,
+"speech_sec": 4.08,
+"wpm": 147,
+"wpm_no_pauses": 205,
+"pauses": [
+0.42,
+0.74
+],
+"pitch": 209,
+"peak_db": -5.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"d30-0380": {
+"d30-0380.1": {
+"heard": "You can want to grow and still be enough today.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.27,
+"speech_sec": 3.34,
+"wpm": 180,
+"wpm_no_pauses": 180,
+"pauses": [],
+"pitch": 202,
+"peak_db": -5.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"d30-0381": {
+"d30-0381.1": {
+"heard": "You don't have to earn your place.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.92,
+"speech_sec": 2.7,
+"wpm": 178,
+"wpm_no_pauses": 205,
+"pauses": [
+0.36
+],
+"pitch": 204,
+"peak_db": -7.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"d30-0382": {
+"d30-0382.1": {
+"heard": "You already have it.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.0,
+"speech_sec": 1.8,
+"wpm": 133,
+"wpm_no_pauses": 133,
+"pauses": [],
+"pitch": 201,
+"peak_db": -8.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"d30-0383": {
+"d30-0383.1": {
+"heard": "Other people's opinions are weather.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.54,
+"speech_sec": 2.6,
+"wpm": 115,
+"wpm_no_pauses": 115,
+"pauses": [],
+"pitch": 211,
+"peak_db": -2.5999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"d30-0384": {
+"d30-0384.1": {
+"heard": "You are the ground.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.82,
+"speech_sec": 1.28,
+"wpm": 188,
+"wpm_no_pauses": 188,
+"pauses": [],
+"pitch": 203,
+"peak_db": -7.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"d30-0385": {
+"d30-0385.1": {
+"heard": "Say it slowly.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.37,
+"speech_sec": 1.44,
+"wpm": 125,
+"wpm_no_pauses": 125,
+"pauses": [],
+"pitch": 222,
+"peak_db": -7.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"d30-0386": {
+"d30-0386.1": {
+"heard": "I am on my own side.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.92,
+"speech_sec": 2.08,
+"wpm": 173,
+"wpm_no_pauses": 173,
+"pauses": [],
+"pitch": 183,
+"peak_db": -6.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"d30-0387": {
+"d30-0387.1": {
+"heard": "If it feels strange, that's alright.",
+"match": 0.8,
+"misses": 3,
+"sec": 3.22,
+"speech_sec": 2.98,
+"wpm": 161,
+"wpm_no_pauses": 161,
+"pauses": [],
+"pitch": 209,
+"peak_db": -7.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": [
+"words"
+]
+}
+},
+"d30-0388": {
+"d30-0388.1": {
+"heard": "New things do.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.48,
+"speech_sec": 0.86,
+"wpm": 209,
+"wpm_no_pauses": 209,
+"pauses": [],
+"pitch": 194,
+"peak_db": -8.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"d30-0389": {
+"d30-0389.1": {
+"heard": "Let it sink in like warm rain into dry earth.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.76,
+"speech_sec": 3.88,
+"wpm": 155,
+"wpm_no_pauses": 171,
+"pauses": [
+0.38
+],
+"pitch": 185,
+"peak_db": -8.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"d30-0390": {
+"d30-0390.1": {
+"heard": "Let's begin with your back.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.66,
+"speech_sec": 2.06,
+"wpm": 175,
+"wpm_no_pauses": 175,
+"pauses": [],
+"pitch": 214,
+"peak_db": -7.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"d30-0391": {
+"d30-0391.1": {
+"heard": "Grow a little taller.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.88,
+"speech_sec": 1.06,
+"wpm": 226,
+"wpm_no_pauses": 226,
+"pauses": [],
+"pitch": 238,
+"peak_db": -8.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"d30-0392": {
+"d30-0392.1": {
+"heard": "Not stiff,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.74,
+"speech_sec": 0.9,
+"wpm": 133,
+"wpm_no_pauses": 133,
+"pauses": [],
+"pitch": 216,
+"peak_db": -7.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"d30-0393": {
+"d30-0393.1": {
+"heard": "just awake.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.43,
+"speech_sec": 1.22,
+"wpm": 98,
+"wpm_no_pauses": 98,
+"pauses": [],
+"pitch": 190,
+"peak_db": -7.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"d30-0394": {
+"d30-0394.1": {
+"heard": "Let your chest open and your",
+"match": 0.8,
+"misses": 3,
+"sec": 6.69,
+"speech_sec": 6.6,
+"wpm": 82,
+"wpm_no_pauses": 104,
+"pauses": [
+0.3,
+0.3,
+0.48,
+0.32
+],
+"pitch": 182,
+"peak_db": -7.699999809265137,
+"clicks": 0,
+"cut_off": true,
+"chunk": "012-r1-calm",
+"fail": [
+"words",
+"cut off"
+]
+}
+},
+"d30-0395": {
+"d30-0395.1": {
+"error": "not found in the reading",
+"chunk": "012-r1-calm",
+"fail": [
+"not found"
+]
+}
+},
+"d30-0396": {
+"d30-0396.1": {
+"error": "not found in the reading",
+"chunk": "012-r1-calm",
+"fail": [
+"not found"
+]
+}
+},
+"d30-0397": {
+"d30-0397.1": {
+"heard": "Remember a time you were proud of yourself.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.78,
+"speech_sec": 3.04,
+"wpm": 158,
+"wpm_no_pauses": 186,
+"pauses": [
+0.46
+],
+"pitch": 194,
+"peak_db": -5.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"d30-0398": {
+"d30-0398.1": {
+"heard": "Truly proud.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.11,
+"speech_sec": 1.44,
+"wpm": 83,
+"wpm_no_pauses": 111,
+"pauses": [
+0.36
+],
+"pitch": 214,
+"peak_db": -6.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"d30-0399": {
+"d30-0399.1": {
+"heard": "Where were you?",
+"match": 1.0,
+"misses": 0,
+"sec": 1.87,
+"speech_sec": 1.42,
+"wpm": 127,
+"wpm_no_pauses": 127,
+"pauses": [],
+"pitch": 255,
+"peak_db": -10.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"d30-0400": {
+"d30-0400.1": {
+"heard": "Who was there?",
+"match": 1.0,
+"misses": 0,
+"sec": 1.6,
+"speech_sec": 0.8,
+"wpm": 225,
+"wpm_no_pauses": 225,
+"pauses": [],
+"pitch": 229,
+"peak_db": -8.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
+},
+"d30-0401": {
+"d30-0401.1": {
+"heard": "What did your face do?",
+"match": 1.0,
+"misses": 0,
+"sec": 2.42,
+"speech_sec": 2.12,
+"wpm": 142,
+"wpm_no_pauses": 142,
+"pauses": [],
+"pitch": 229,
+"peak_db": -7.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": [
+"pitch"
+]
+}
+},
+"d30-0402": {
+"d30-0402.1": {
+"heard": "Let that feeling come up again and fill your chest.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.39,
+"speech_sec": 4.04,
+"wpm": 149,
+"wpm_no_pauses": 171,
+"pauses": [
+0.54
+],
+"pitch": 190,
+"peak_db": -5.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "012-r1-calm",
+"fail": []
+}
 }
 }
