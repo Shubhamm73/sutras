@@ -4211,5 +4211,724 @@
 "chunk": "006-r1-calm",
 "fail": []
 }
+},
+"d30-0000": {
+"d30-0000.1": {
+"heard": "This time, nothing squeezes.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.55,
+"speech_sec": 3.46,
+"wpm": 69,
+"wpm_no_pauses": 69,
+"pauses": [],
+"pitch": 188,
+"peak_db": -3.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": []
+}
+},
+"d30-0001": {
+"d30-0001.1": {
+"heard": "We let go.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.53,
+"speech_sec": 1.42,
+"wpm": 127,
+"wpm_no_pauses": 127,
+"pauses": [],
+"pitch": 169,
+"peak_db": -7.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": []
+}
+},
+"d30-0002": {
+"d30-0002.1": {
+"heard": "Sit back, legs a little apart.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.1,
+"speech_sec": 3.92,
+"wpm": 92,
+"wpm_no_pauses": 111,
+"pauses": [
+0.32,
+0.36
+],
+"pitch": 180,
+"peak_db": -5.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": []
+}
+},
+"d30-0003": {
+"d30-0003.1": {
+"heard": "Come down to the mat.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.14,
+"speech_sec": 2.1,
+"wpm": 143,
+"wpm_no_pauses": 174,
+"pauses": [
+0.38
+],
+"pitch": 182,
+"peak_db": -6.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": []
+}
+},
+"d30-0004": {
+"d30-0004.1": {
+"heard": "Lie back and get warm.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.43,
+"speech_sec": 2.98,
+"wpm": 101,
+"wpm_no_pauses": 101,
+"pauses": [],
+"pitch": 168,
+"peak_db": -6.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": []
+}
+},
+"d30-0005": {
+"d30-0005.1": {
+"heard": "That's it.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.54,
+"speech_sec": 1.34,
+"wpm": 134,
+"wpm_no_pauses": 134,
+"pauses": [],
+"pitch": 167,
+"peak_db": -5.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": []
+}
+},
+"d30-0006": {
+"d30-0006.1": {
+"heard": "Loose and easy.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.95,
+"speech_sec": 2.76,
+"wpm": 65,
+"wpm_no_pauses": 65,
+"pauses": [],
+"pitch": 208,
+"peak_db": -7.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": []
+}
+},
+"d30-0007": {
+"d30-0007.1": {
+"heard": "Leave it that way.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.56,
+"speech_sec": 1.5,
+"wpm": 160,
+"wpm_no_pauses": 160,
+"pauses": [],
+"pitch": 172,
+"peak_db": -9.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": []
+}
+},
+"d30-0008": {
+"d30-0008.1": {
+"heard": "Settle in.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.61,
+"speech_sec": 2.44,
+"wpm": 49,
+"wpm_no_pauses": 49,
+"pauses": [],
+"pitch": 178,
+"peak_db": -8.100000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": []
+}
+},
+"d30-0009": {
+"d30-0009.1": {
+"heard": "Loose jaw. Soft belly. Heavy legs.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.83,
+"speech_sec": 5.42,
+"wpm": 66,
+"wpm_no_pauses": 66,
+"pauses": [],
+"pitch": 178,
+"peak_db": -5.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": []
+}
+},
+"d30-0010": {
+"d30-0010.1": {
+"heard": "Let your seat take your weight.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.43,
+"speech_sec": 2.48,
+"wpm": 145,
+"wpm_no_pauses": 145,
+"pauses": [],
+"pitch": 203,
+"peak_db": -5.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": []
+}
+},
+"d30-0011": {
+"d30-0011.1": {
+"heard": "The drop.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.46,
+"speech_sec": 1.04,
+"wpm": 115,
+"wpm_no_pauses": 115,
+"pauses": [],
+"pitch": 161,
+"peak_db": -5.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": []
+}
+},
+"d30-0012": {
+"d30-0012.1": {
+"heard": "Breathe in low and let the floor of your pelvis sink.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.57,
+"speech_sec": 5.24,
+"wpm": 126,
+"wpm_no_pauses": 135,
+"pauses": [
+0.36
+],
+"pitch": 190,
+"peak_db": -6.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": []
+}
+},
+"d30-0013": {
+"d30-0013.1": {
+"heard": "No pushing.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.11,
+"speech_sec": 1.02,
+"wpm": 118,
+"wpm_no_pauses": 118,
+"pauses": [],
+"pitch": 185,
+"peak_db": -7.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": []
+}
+},
+"d30-0014": {
+"d30-0014.1": {
+"heard": "Feel the difference.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.55,
+"speech_sec": 1.22,
+"wpm": 148,
+"wpm_no_pauses": 148,
+"pauses": [],
+"pitch": 195,
+"peak_db": -5.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": []
+}
+},
+"d30-0015": {
+"d30-0015.1": {
+"heard": "A tiny squeeze. Then a long, long letting go.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.19,
+"speech_sec": 4.66,
+"wpm": 116,
+"wpm_no_pauses": 127,
+"pauses": [
+0.42
+],
+"pitch": 178,
+"peak_db": -5.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": []
+}
+},
+"d30-0016": {
+"d30-0016.1": {
+"heard": "Front, sides, back.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.37,
+"speech_sec": 2.88,
+"wpm": 63,
+"wpm_no_pauses": 94,
+"pauses": [
+0.48,
+0.48
+],
+"pitch": 181,
+"peak_db": -4.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": []
+}
+},
+"d30-0017": {
+"d30-0017.1": {
+"heard": "One breath for each.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.66,
+"speech_sec": 1.64,
+"wpm": 146,
+"wpm_no_pauses": 146,
+"pauses": [],
+"pitch": 192,
+"peak_db": -4.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": []
+}
+},
+"d30-0018": {
+"d30-0018.1": {
+"heard": "Let that part grow wide.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.28,
+"speech_sec": 1.6,
+"wpm": 188,
+"wpm_no_pauses": 188,
+"pauses": [],
+"pitch": 197,
+"peak_db": -5.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": []
+}
+},
+"d30-0019": {
+"d30-0019.1": {
+"heard": "Stay open.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.1,
+"speech_sec": 0.96,
+"wpm": 125,
+"wpm_no_pauses": 125,
+"pauses": [],
+"pitch": 176,
+"peak_db": -5.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": []
+}
+},
+"d30-0020": {
+"d30-0020.1": {
+"heard": "Let it drop on the breath in. And keep it soft as you breathe out.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.47,
+"speech_sec": 4.94,
+"wpm": 182,
+"wpm_no_pauses": 197,
+"pauses": [
+0.36
+],
+"pitch": 183,
+"peak_db": -4.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": []
+}
+},
+"d30-0021": {
+"d30-0021.1": {
+"heard": "Down to the basement.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.82,
+"speech_sec": 1.16,
+"wpm": 207,
+"wpm_no_pauses": 207,
+"pauses": [],
+"pitch": 178,
+"peak_db": -6.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": []
+}
+},
+"d30-0022": {
+"d30-0022.1": {
+"heard": "Lift one small floor.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.87,
+"speech_sec": 1.92,
+"wpm": 125,
+"wpm_no_pauses": 125,
+"pauses": [],
+"pitch": 192,
+"peak_db": -5.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": []
+}
+},
+"d30-0023": {
+"d30-0023.1": {
+"heard": "Then ride down past the ground floor.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.57,
+"speech_sec": 3.08,
+"wpm": 136,
+"wpm_no_pauses": 136,
+"pauses": [],
+"pitch": 174,
+"peak_db": -6.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": []
+}
+},
+"d30-0024": {
+"d30-0024.1": {
+"heard": "Drop the marble.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.97,
+"speech_sec": 1.0,
+"wpm": 180,
+"wpm_no_pauses": 180,
+"pauses": [],
+"pitch": 192,
+"peak_db": -4.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": []
+}
+},
+"d30-0025": {
+"d30-0025.1": {
+"heard": "Pick it up lightly on the breath out.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.56,
+"speech_sec": 2.04,
+"wpm": 235,
+"wpm_no_pauses": 235,
+"pauses": [],
+"pitch": 190,
+"peak_db": -5.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": [
+"pace"
+]
+}
+},
+"d30-0026": {
+"d30-0026.1": {
+"heard": "Breathe in and let it fall.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.84,
+"speech_sec": 2.0,
+"wpm": 180,
+"wpm_no_pauses": 231,
+"pauses": [
+0.44
+],
+"pitch": 192,
+"peak_db": -7.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": []
+}
+},
+"d30-0027": {
+"d30-0027.1": {
+"heard": "Pelvic rock.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.68,
+"speech_sec": 0.9,
+"wpm": 133,
+"wpm_no_pauses": 133,
+"pauses": [],
+"pitch": 202,
+"peak_db": -6.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": []
+}
+},
+"d30-0028": {
+"d30-0028.1": {
+"heard": "Breathe in. Roll your hips forward. Tailbone back.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.6,
+"speech_sec": 3.98,
+"wpm": 121,
+"wpm_no_pauses": 140,
+"pauses": [
+0.54
+],
+"pitch": 188,
+"peak_db": -7.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": []
+}
+},
+"d30-0029": {
+"d30-0029.1": {
+"heard": "Breathe out and return.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.41,
+"speech_sec": 1.96,
+"wpm": 122,
+"wpm_no_pauses": 167,
+"pauses": [
+0.52
+],
+"pitch": 185,
+"peak_db": -9.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": []
+}
+},
+"d30-0030": {
+"d30-0030.1": {
+"heard": "Long thigh.",
+"match": 0.5,
+"misses": 2,
+"sec": 1.58,
+"speech_sec": 1.02,
+"wpm": 118,
+"wpm_no_pauses": 118,
+"pauses": [],
+"pitch": 168,
+"peak_db": -9.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": [
+"words"
+]
+}
+},
+"d30-0031": {
+"d30-0031.1": {
+"heard": "A low breath in.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.04,
+"speech_sec": 1.1,
+"wpm": 218,
+"wpm_no_pauses": 218,
+"pauses": [],
+"pitch": 189,
+"peak_db": -5.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": []
+}
+},
+"d30-0032": {
+"d30-0032.1": {
+"heard": "Then sigh it out slowly, like steam on a window.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.18,
+"speech_sec": 3.72,
+"wpm": 161,
+"wpm_no_pauses": 182,
+"pauses": [
+0.42
+],
+"pitch": 179,
+"peak_db": -7.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": []
+}
+},
+"d30-0033": {
+"d30-0033.1": {
+"heard": "Both ways.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.76,
+"speech_sec": 0.94,
+"wpm": 128,
+"wpm_no_pauses": 128,
+"pauses": [],
+"pitch": 182,
+"peak_db": -8.100000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": []
+}
+},
+"d30-0034": {
+"d30-0034.1": {
+"heard": "Breathe out. A light lift.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.59,
+"speech_sec": 2.16,
+"wpm": 139,
+"wpm_no_pauses": 170,
+"pauses": [
+0.4
+],
+"pitch": 181,
+"peak_db": -6.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": []
+}
+},
+"d30-0035": {
+"d30-0035.1": {
+"heard": "Breathe in and drop well past the middle.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.44,
+"speech_sec": 2.96,
+"wpm": 162,
+"wpm_no_pauses": 205,
+"pauses": [
+0.62
+],
+"pitch": 195,
+"peak_db": -5.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": []
+}
+},
+"d30-0036": {
+"d30-0036.1": {
+"heard": "Lie back. Knees bent. Feet flat.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.37,
+"speech_sec": 3.44,
+"wpm": 105,
+"wpm_no_pauses": 140,
+"pauses": [
+0.4,
+0.46
+],
+"pitch": 194,
+"peak_db": -3.9000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": []
+}
+},
+"d30-0037": {
+"d30-0037.1": {
+"heard": "One hand on your belly.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.16,
+"speech_sec": 1.76,
+"wpm": 170,
+"wpm_no_pauses": 227,
+"pauses": [
+0.44
+],
+"pitch": 190,
+"peak_db": -5.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "007-r1-kegel",
+"fail": []
+}
 }
 }
