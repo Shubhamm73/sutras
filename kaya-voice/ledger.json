@@ -1490,5 +1490,11 @@
   "r2-calm",
   "r2-calm",
   "r2-calm"
- ]
+ ],
+ "last_stop": "finished",
+ "summary": {
+  "units": 439,
+  "passed": 259,
+  "pitch_median": 189.0
+ }
 }
