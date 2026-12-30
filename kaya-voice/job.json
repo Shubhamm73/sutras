@@ -1,14 +1,13 @@
 {
- "about": "Dec 30, run 2: the meditation sentences still missing, read with the paid key on Shubham's yes of 30 Dec, 12:03 PM IST (about 15 rupees, at most 20). The Kegel lines are done.",
- "run": 2,
+ "about": "Dec 30, run 3: 217 short lines for second sides, later sets and later rounds, read with the paid key on Shubham's yes of 30 Dec, 12:40 PM IST (about 10 rupees, at most 15).",
+ "run": 3,
  "model": "gemini-3.8-flash-tts",
  "voice": "Sulafat",
  "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
  "join": " <long pause> ",
- "units": "units-d30.json",
+ "units": "units-n30.json",
  "order": [
-  "calm",
-  "kegel"
+  "line"
  ],
  "probe": [],
  "ref": {
@@ -26,16 +25,19 @@
   "kegel": [
    70,
    185
+  ],
+  "line": [
+   55,
+   190
   ]
  },
  "min_match": 0.92,
  "pitch_tol": 0.2,
  "day_calls_max": 60,
  "gap_s": 20,
- "cap_usd": 0.24,
+ "cap_usd": 0.3286,
  "paid_groups": [
-  "kegel",
-  "calm"
+  "line"
  ],
  "free_until": "2026-12-30T06:00:00Z",
  "minutes": 60,
