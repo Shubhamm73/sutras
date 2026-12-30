@@ -4,6 +4,6 @@ Counted from 26 December 2026, when the free key took over. Written by scripts/m
 
 | month | mornings recorded | free key alone | days with the paid key | stories it was asked for | rupees, at most |
 |---|---|---|---|---|---|
-| 2026-12 | 2 | 2 | 0 | 0 | ₹0 |
+| 2026-12 | 5 | 5 | 0 | 0 | ₹0 |
 
 Before that the paid key read every morning, at full price (23 to 26 December 2026, five runs).

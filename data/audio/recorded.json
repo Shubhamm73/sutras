@@ -21,6 +21,58 @@
   "heard": 0.901,
   "cut_out": {},
   "left_out": {},
-  "at": "2026-12-27T09:59:24+05:30"
+  "at": "2026-12-27T10:11:51+05:30"
+ },
+ "2026-12-28": {
+  "key": "free",
+  "stories": {
+   "free": 20,
+   "paid": 0
+  },
+  "rupees_at_most": 0,
+  "minutes": 20.6,
+  "heard": 0.849,
+  "cut_out": {},
+  "left_out": {
+   "sunk-cost-theatre-tickets": "about 32 words were not heard near “back in nineteen eighty”"
+  },
+  "at": "2026-12-28T06:34:19+05:30"
+ },
+ "2026-12-29": {
+  "key": "free",
+  "stories": {
+   "free": 19,
+   "paid": 0
+  },
+  "rupees_at_most": 0,
+  "minutes": 19.6,
+  "heard": 0.86,
+  "cut_out": {},
+  "left_out": {
+   "asking-advice-looks-capable": "about 14 words were not heard near “yet three professors from”"
+  },
+  "at": "2026-12-29T06:51:34+05:30"
+ },
+ "2026-12-30": {
+  "key": "free",
+  "stories": {
+   "free": 20,
+   "paid": 0
+  },
+  "rupees_at_most": 0,
+  "minutes": 18.6,
+  "heard": 0.786,
+  "cut_out": {
+   "adam-smith-china-earthquake-finger": [
+    "hear झाल झाल झाल झाल"
+   ],
+   "bootstraps-1834-joke": [
+    "hear झाल झाल झाल झाल"
+   ]
+  },
+  "left_out": {
+   "pranav-venkatesh-world-rapid-2026": "about 12 words were not heard near “पर पूरे तेरह राउंड”"
+  },
+  "at": "2026-12-30T06:29:52+05:30"
  }
 }

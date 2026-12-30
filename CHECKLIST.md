@@ -26,7 +26,8 @@ Nothing goes live that misses this: every tap, swipe, screen and transition, inc
 - [x] Found: "और वह खाने लायक था", the last words of the can opener story, played a second time just before the verse. The voice hadn't added them, our own cutting had: the listener writes nothing for Sanskrit, so the shloka's start was guessed one pause too early.
 - [x] The daily check: a second open listener (MMS, no key, no cost) writes every verse down sound by sound; a story can never begin before the last word heard of the one before it; whole stretches between two pauses that aren't the verse are taken out. Tried with 42 planted extras: all 14 before or after the verse went, 21 of the 28 inside it, and no line of the verse with them; 300 badly heard copies of a clean verse stayed whole.
 - [x] Twice that morning a machine hung on installing its decoder, which could have held a day back: each try has its limit now and is made again (scripts/ffmpeg.sh), and a listening machine is let go after nine minutes.
-- [ ] Today's recording joined again from this morning's own readings, no key used, and that spot heard back from the live copy.
+- [x] Today's recording joined again from this morning's own readings, no key used: 1.9 seconds shorter at that spot, the same everywhere else. Heard back from the live copy: the can opener story ends once, and the verse opens straight on मात्रास्पर्शास्तु.
+- [ ] The first morning made with the new check, 28 December, and his ear.
 
 ## 27 Dec 2026: the first Sunday of the new app (his ask, 7:12 and 7:20 AM IST: "I didn't see the first light animation", "make sure this should never happen again")
 - [x] The first light never came on a Sunday: Sunday's page has its own way of being drawn, and it didn't start it. It does now. A look just after midnight no longer uses up the morning's light, and a copy of the day that comes late no longer cuts it off.
