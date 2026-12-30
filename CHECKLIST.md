@@ -22,6 +22,14 @@ Nothing goes live that misses this: every tap, swipe, screen and transition, inc
 - [x] The Durant post of 25 December: LeBron was rested that night.
 - [ ] His ear: the shloka of the first morning made this way.
 
+## 30 Dec 2026: one voice, one accent, no stray sentences (his ask, 2:23 PM IST: "there should be just one voice ... that we agreed", "it should never happen again"; the 29th stays as it is, "Just for today's and going forward")
+- [x] The accent: a story keeps the accent of its first sentence. On 27 December none opened in plain English, and all 22 parts are Indian. On the 29th and 30th, 21 parts did, and 18 turned American, with their Hindi. An English opening now goes to the voice in Hindi letters (lib/indian-english.tsv); a story read again gets all its English that way. 11 of the 12 bad parts of the 30th came back Indian at the first try.
+- [x] The stray sentences: the listener of words passed over the first lines of two stories on the 29th, so one went out at the end of the story before it, and on the 30th the bootstraps story lost its first two words. Now the script is laid along every sound of the reading, a whole reading at once. Of 62 sentences hidden in real readings it found 62, and it cut nothing from three good mornings.
+- [x] The measure: accent and speaker of every story, before anything is joined. It separates the good and the bad of five mornings without one mistake. A story that fails is read again with the free key, twice at most, and else left out.
+- [x] Three listeners in place of two, eight machines in place of thirteen, about two minutes quicker. The decoder that hung on three mornings comes another way.
+- [x] The writer is told (rules 4.2): the first sentence of a story is mixed too.
+- [ ] Heard by him, and the first whole morning made this way, 31 December.
+
 ## 27 Dec 2026: something odd before the shloka (his ask, 9:05 AM IST: "I think I heard something that is not good or not related"; then "Yes, fix both")
 - [x] Found: "और वह खाने लायक था", the last words of the can opener story, played a second time just before the verse. The voice hadn't added them, our own cutting had: the listener writes nothing for Sanskrit, so the shloka's start was guessed one pause too early.
 - [x] The daily check: a second open listener (MMS, no key, no cost) writes every verse down sound by sound; a story can never begin before the last word heard of the one before it; whole stretches between two pauses that aren't the verse are taken out. Tried with 42 planted extras: all 14 before or after the verse went, 21 of the 28 inside it, and no line of the verse with them; 300 badly heard copies of a clean verse stayed whole.
