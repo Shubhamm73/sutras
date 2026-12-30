@@ -1,7 +1,7 @@
 {
- "spent_usd": 0.16861,
- "calls": 16,
- "audio_tokens": 34641,
+ "spent_usd": 0.31008,
+ "calls": 22,
+ "audio_tokens": 50243,
  "done": {
   "001-r1-calm": 0,
   "002-r1-calm": 0,
@@ -2214,14 +2214,14 @@
   }
  },
  "day_calls": {
-  "2026-12-29": 17
+  "2026-12-29": 23
  },
  "by": {
   "free": 6,
-  "paid": 10
+  "paid": 16
  },
- "would_cost_usd": 0.31429,
- "seq": 16,
+ "would_cost_usd": 0.45576,
+ "seq": 22,
  "limits_seen": [
   {
    "quotas": [
