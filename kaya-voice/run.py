@@ -137,7 +137,7 @@ NUM = {'0': 'zero', '1': 'one', '2': 'two', '3': 'three', '4': 'four', '5': 'fiv
 for _t, _w in zip(range(20, 100, 10), ['twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety']):
     for _u in range(10): NUM[str(_t + _u)] = _w + ('' if _u == 0 else ' ' + NUM[str(_u)])
 NUM['100'] = 'one hundred'
-CONTR = {"you'll": 'you will', "i'll": 'i will', "it's": 'it is', "let's": 'let us', "you're": 'you are', "don't": 'do not',
+CONTR = {'practise': 'practice', "you'll": 'you will', "i'll": 'i will', "it's": 'it is', "let's": 'let us', "you're": 'you are', "don't": 'do not',
          "that's": 'that is', "i'm": 'i am', "we'll": 'we will', "there's": 'there is', "you've": 'you have', "can't": 'cannot',
          "won't": 'will not', "isn't": 'is not', "here's": 'here is', "what's": 'what is', "we're": 'we are', "they're": 'they are'}
 
