@@ -1,0 +1,36 @@
+# Kaya's voice lines (Shubham's gym app), his yes of 29 December 2026. On this work branch only: never merged into Sutras, never deploys, commits only kaya-voice/.
+name: Kaya voice (work branch)
+on:
+  push:
+    branches: [claude/kaya-dec-30-2z7b1s]
+permissions:
+  contents: write
+concurrency:
+  group: kaya-voice-d30
+  cancel-in-progress: false
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      FREE_KEY: ${{ secrets.GEMINI_API_KEY_FREE }}
+      PAID_KEY: ${{ secrets.GEMINI_API_KEY }}
+      BRANCH: claude/kaya-dec-30-2z7b1s
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: claude/kaya-dec-30-2z7b1s }
+      - name: Tools
+        run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
+          python3 -m pip install -q --break-system-packages numpy faster-whisper
+      - name: Record and check
+        run: python3 kaya-voice/run.py
+      - name: Commit (kaya-voice/ only)
+        if: always()
+        run: |
+          git config user.name "kaya-voice-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A kaya-voice/
+          git diff --cached --quiet && { echo "Nothing new."; exit 0; }
+          git commit -m "Kaya voice takes [skip ci]"
+          git push origin HEAD:$BRANCH || { git pull --rebase origin $BRANCH && git push origin HEAD:$BRANCH; }

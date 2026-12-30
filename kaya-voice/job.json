@@ -1,0 +1,44 @@
+{
+ "about": "Dec 30: 439 sentences for Kaya: 14 strong mind meditations and the reverse Kegel. Shubham's yes 29 Dec, 5:48 PM IST. Free key first; the paid key only for the Kegel lines, at most $0.12 (under 10 rupees). The meditation lines wait for his word if the free key is used up.",
+ "run": 1,
+ "model": "gemini-3.8-flash-tts",
+ "voice": "Sulafat",
+ "style": "Speak very softly and slowly, in a warm, tender, loving voice, like a calm woman gently guiding someone she cares about. Relaxed and unhurried, never rushed.",
+ "join": " <long pause> ",
+ "units": "units-d30.json",
+ "order": [
+  "calm",
+  "kegel"
+ ],
+ "probe": [],
+ "ref": {
+  "pitch": 190,
+  "wpm": 115
+ },
+ "batch_chars": 1500,
+ "retake_chars": 900,
+ "max_takes": 2,
+ "wpm_band": {
+  "calm": [
+   70,
+   175
+  ],
+  "kegel": [
+   70,
+   185
+  ]
+ },
+ "min_match": 0.92,
+ "pitch_tol": 0.2,
+ "day_calls_max": 60,
+ "gap_s": 20,
+ "cap_usd": 0.11,
+ "paid_groups": [
+  "kegel"
+ ],
+ "free_until": "2026-12-30T07:50:00Z",
+ "minutes": 300,
+ "recogniser": "medium.en",
+ "pace_min_words": 7,
+ "pitch_min_words": 5
+}
