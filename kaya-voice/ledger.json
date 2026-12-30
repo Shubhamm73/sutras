@@ -2261,7 +2261,7 @@
  "last_stop": "finished",
  "summary": {
   "units": 439,
-  "passed": 259,
-  "pitch_median": 189.0
+  "passed": 435,
+  "pitch_median": 192.0
  }
 }
