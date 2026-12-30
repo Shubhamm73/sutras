@@ -8275,5 +8275,23 @@
 "chunk": "013-r1-calm",
 "fail": []
 }
+},
+"d30-0438": {
+"d30-0438.1": {
+"heard": "You know who you are.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.29,
+"speech_sec": 2.26,
+"wpm": 133,
+"wpm_no_pauses": 133,
+"pauses": [],
+"pitch": 198,
+"peak_db": -5.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "014-r1-calm",
+"fail": []
+}
 }
 }
