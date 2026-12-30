@@ -4930,5 +4930,598 @@
 "chunk": "007-r1-kegel",
 "fail": []
 }
+},
+"d30-0038": {
+"d30-0038.1": {
+"heard": "Lying butterfly,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.08,
+"speech_sec": 1.76,
+"wpm": 68,
+"wpm_no_pauses": 68,
+"pauses": [],
+"pitch": 199,
+"peak_db": -5.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-kegel",
+"fail": []
+}
+},
+"d30-0039": {
+"d30-0039.1": {
+"heard": "souls together, knees falling open, pillows under them,",
+"match": 0.875,
+"misses": 2,
+"sec": 6.24,
+"speech_sec": 5.12,
+"wpm": 94,
+"wpm_no_pauses": 119,
+"pauses": [
+0.46,
+0.62
+],
+"pitch": 186,
+"peak_db": -3.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-kegel",
+"fail": []
+}
+},
+"d30-0040": {
+"d30-0040.1": {
+"heard": "child's pose.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.74,
+"speech_sec": 1.06,
+"wpm": 113,
+"wpm_no_pauses": 113,
+"pauses": [],
+"pitch": 245,
+"peak_db": -2.299999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-kegel",
+"fail": []
+}
+},
+"d30-0041": {
+"d30-0041.1": {
+"heard": "Knees wide, hips toward your heels, head resting.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.26,
+"speech_sec": 4.56,
+"wpm": 105,
+"wpm_no_pauses": 114,
+"pauses": [
+0.36
+],
+"pitch": 180,
+"peak_db": -5.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-kegel",
+"fail": []
+}
+},
+"d30-0042": {
+"d30-0042.1": {
+"heard": "Happy baby.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.64,
+"speech_sec": 2.54,
+"wpm": 47,
+"wpm_no_pauses": 47,
+"pauses": [],
+"pitch": 164,
+"peak_db": -7.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-kegel",
+"fail": []
+}
+},
+"d30-0043": {
+"d30-0043.1": {
+"heard": "Knees wide toward your armpits,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.11,
+"speech_sec": 2.5,
+"wpm": 120,
+"wpm_no_pauses": 120,
+"pauses": [],
+"pitch": 172,
+"peak_db": -5.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-kegel",
+"fail": []
+}
+},
+"d30-0044": {
+"d30-0044.1": {
+"heard": "hold your legs wherever you reach.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.99,
+"speech_sec": 2.48,
+"wpm": 145,
+"wpm_no_pauses": 145,
+"pauses": [],
+"pitch": 182,
+"peak_db": -7.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-kegel",
+"fail": []
+}
+},
+"d30-0045": {
+"d30-0045.1": {
+"heard": "Legs up the wall,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.98,
+"speech_sec": 1.82,
+"wpm": 132,
+"wpm_no_pauses": 132,
+"pauses": [],
+"pitch": 182,
+"peak_db": -7.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-kegel",
+"fail": []
+}
+},
+"d30-0046": {
+"d30-0046.1": {
+"heard": "hips close to it. Legs apart in a wide V.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.7,
+"speech_sec": 5.22,
+"wpm": 115,
+"wpm_no_pauses": 115,
+"pauses": [],
+"pitch": 171,
+"peak_db": -4.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-kegel",
+"fail": []
+}
+},
+"d30-0047": {
+"d30-0047.1": {
+"heard": "Stay loose.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.27,
+"speech_sec": 0.96,
+"wpm": 125,
+"wpm_no_pauses": 125,
+"pauses": [],
+"pitch": 197,
+"peak_db": -2.799999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-kegel",
+"fail": []
+}
+},
+"d30-0048": {
+"d30-0048.1": {
+"heard": "Nothing to do now.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.64,
+"speech_sec": 1.38,
+"wpm": 174,
+"wpm_no_pauses": 174,
+"pauses": [],
+"pitch": 198,
+"peak_db": -7.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-kegel",
+"fail": []
+}
+},
+"d30-0049": {
+"d30-0049.1": {
+"heard": "Just breathe and leave it soft.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.15,
+"speech_sec": 3.04,
+"wpm": 118,
+"wpm_no_pauses": 118,
+"pauses": [],
+"pitch": 195,
+"peak_db": -7.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-kegel",
+"fail": []
+}
+},
+"d30-0050": {
+"d30-0050.1": {
+"heard": "Breathe in,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.54,
+"speech_sec": 1.62,
+"wpm": 74,
+"wpm_no_pauses": 133,
+"pauses": [
+0.72
+],
+"pitch": 166,
+"peak_db": -7.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-kegel",
+"fail": []
+}
+},
+"d30-0051": {
+"d30-0051.1": {
+"heard": "let it drop.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.64,
+"speech_sec": 2.44,
+"wpm": 74,
+"wpm_no_pauses": 84,
+"pauses": [
+0.3
+],
+"pitch": 154,
+"peak_db": -7.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-kegel",
+"fail": []
+}
+},
+"d30-0052": {
+"d30-0052.1": {
+"heard": "And out,",
+"match": 1.0,
+"misses": 0,
+"sec": 0.88,
+"speech_sec": 0.66,
+"wpm": 182,
+"wpm_no_pauses": 182,
+"pauses": [],
+"pitch": 175,
+"peak_db": -5.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-kegel",
+"fail": []
+}
+},
+"d30-0053": {
+"d30-0053.1": {
+"heard": "stay soft.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.78,
+"speech_sec": 1.42,
+"wpm": 85,
+"wpm_no_pauses": 85,
+"pauses": [],
+"pitch": 169,
+"peak_db": -3.299999952316284,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-kegel",
+"fail": []
+}
+},
+"d30-0054": {
+"d30-0054.1": {
+"heard": "Breathe out.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.07,
+"speech_sec": 1.8,
+"wpm": 67,
+"wpm_no_pauses": 67,
+"pauses": [],
+"pitch": 169,
+"peak_db": -12.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-kegel",
+"fail": []
+}
+},
+"d30-0055": {
+"d30-0055.1": {
+"heard": "In,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.4,
+"speech_sec": 1.24,
+"wpm": 48,
+"wpm_no_pauses": 48,
+"pauses": [],
+"pitch": 178,
+"peak_db": -6.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-kegel",
+"fail": []
+}
+},
+"d30-0056": {
+"d30-0056.1": {
+"heard": "a little lower.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.9,
+"speech_sec": 1.62,
+"wpm": 111,
+"wpm_no_pauses": 111,
+"pauses": [],
+"pitch": 188,
+"peak_db": -10.899999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-kegel",
+"fail": []
+}
+},
+"d30-0057": {
+"d30-0057.1": {
+"heard": "Out,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.84,
+"speech_sec": 1.68,
+"wpm": 36,
+"wpm_no_pauses": 36,
+"pauses": [],
+"pitch": 142,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-kegel",
+"fail": []
+}
+},
+"d30-0058": {
+"d30-0058.1": {
+"heard": "let it come home.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.12,
+"speech_sec": 1.96,
+"wpm": 122,
+"wpm_no_pauses": 145,
+"pauses": [
+0.3
+],
+"pitch": 179,
+"peak_db": -7.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-kegel",
+"fail": []
+}
+},
+"d30-0059": {
+"d30-0059.1": {
+"heard": "A tiny squeeze",
+"match": 1.0,
+"misses": 0,
+"sec": 2.02,
+"speech_sec": 1.42,
+"wpm": 127,
+"wpm_no_pauses": 127,
+"pauses": [],
+"pitch": 212,
+"peak_db": -6.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-kegel",
+"fail": []
+}
+},
+"d30-0060": {
+"d30-0060.1": {
+"heard": "down to the ground floor.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.97,
+"speech_sec": 2.78,
+"wpm": 108,
+"wpm_no_pauses": 122,
+"pauses": [
+0.32
+],
+"pitch": 185,
+"peak_db": -6.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-kegel",
+"fail": []
+}
+},
+"d30-0061": {
+"d30-0061.1": {
+"heard": "The basement,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.25,
+"speech_sec": 0.8,
+"wpm": 150,
+"wpm_no_pauses": 150,
+"pauses": [],
+"pitch": 293,
+"peak_db": -4.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-kegel",
+"fail": []
+}
+},
+"d30-0062": {
+"d30-0062.1": {
+"heard": "one floor lower.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.39,
+"speech_sec": 2.26,
+"wpm": 80,
+"wpm_no_pauses": 80,
+"pauses": [],
+"pitch": 188,
+"peak_db": -7.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-kegel",
+"fail": []
+}
+},
+"d30-0063": {
+"d30-0063.1": {
+"heard": "The front goes long,",
+"match": 1.0,
+"misses": 0,
+"sec": 3.4,
+"speech_sec": 1.58,
+"wpm": 152,
+"wpm_no_pauses": 152,
+"pauses": [],
+"pitch": 183,
+"peak_db": -4.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-kegel",
+"fail": []
+}
+},
+"d30-0064": {
+"d30-0064.1": {
+"heard": "the sides grow wide,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.37,
+"speech_sec": 1.6,
+"wpm": 150,
+"wpm_no_pauses": 150,
+"pauses": [],
+"pitch": 197,
+"peak_db": -2.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-kegel",
+"fail": []
+}
+},
+"d30-0065": {
+"d30-0065.1": {
+"heard": "the back lets go.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.25,
+"speech_sec": 1.7,
+"wpm": 141,
+"wpm_no_pauses": 174,
+"pauses": [
+0.32
+],
+"pitch": 187,
+"peak_db": -4.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-kegel",
+"fail": []
+}
+},
+"d30-0066": {
+"d30-0066.1": {
+"heard": "Pick it up,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.63,
+"speech_sec": 1.38,
+"wpm": 130,
+"wpm_no_pauses": 130,
+"pauses": [],
+"pitch": 182,
+"peak_db": -6.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-kegel",
+"fail": []
+}
+},
+"d30-0067": {
+"d30-0067.1": {
+"heard": "let it fall.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.7,
+"speech_sec": 1.06,
+"wpm": 170,
+"wpm_no_pauses": 170,
+"pauses": [],
+"pitch": 172,
+"peak_db": -5.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-kegel",
+"fail": []
+}
+},
+"d30-0068": {
+"d30-0068.1": {
+"heard": "Tailbone back,",
+"match": 1.0,
+"misses": 0,
+"sec": 2.4,
+"speech_sec": 1.88,
+"wpm": 64,
+"wpm_no_pauses": 83,
+"pauses": [
+0.44
+],
+"pitch": 190,
+"peak_db": -5.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-kegel",
+"fail": []
+}
+},
+"d30-0069": {
+"d30-0069.1": {
+"heard": "sigh it out.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.23,
+"speech_sec": 1.16,
+"wpm": 155,
+"wpm_no_pauses": 155,
+"pauses": [],
+"pitch": 187,
+"peak_db": -5.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "008-r1-kegel",
+"fail": []
+}
 }
 }
