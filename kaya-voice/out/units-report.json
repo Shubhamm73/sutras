@@ -7671,6 +7671,24 @@
 "fail": [
 "words"
 ]
+},
+"d30-0387.2": {
+"heard": "If it feels strange, that's all right.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.26,
+"speech_sec": 3.08,
+"wpm": 156,
+"wpm_no_pauses": 188,
+"pauses": [
+0.52
+],
+"pitch": 211,
+"peak_db": -6.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "016-r2-calm",
+"fail": []
 }
 },
 "d30-0388": {
@@ -7807,6 +7825,24 @@
 "words",
 "cut off"
 ]
+},
+"d30-0394.2": {
+"heard": "Let your chest open and your chin come level.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.27,
+"speech_sec": 4.92,
+"wpm": 110,
+"wpm_no_pauses": 123,
+"pauses": [
+0.54
+],
+"pitch": 190,
+"peak_db": -4.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "016-r2-calm",
+"fail": []
 }
 },
 "d30-0395": {
@@ -7816,6 +7852,22 @@
 "fail": [
 "not found"
 ]
+},
+"d30-0395.2": {
+"heard": "This is how you sit when you trust yourself.",
+"match": 1.0,
+"misses": 0,
+"sec": 4.74,
+"speech_sec": 3.82,
+"wpm": 141,
+"wpm_no_pauses": 141,
+"pauses": [],
+"pitch": 222,
+"peak_db": -7.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "016-r2-calm",
+"fail": []
 }
 },
 "d30-0396": {
@@ -7825,6 +7877,22 @@
 "fail": [
 "not found"
 ]
+},
+"d30-0396.2": {
+"heard": "Learn the feeling.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.62,
+"speech_sec": 1.22,
+"wpm": 148,
+"wpm_no_pauses": 148,
+"pauses": [],
+"pitch": 192,
+"peak_db": -8.899999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "016-r2-calm",
+"fail": []
 }
 },
 "d30-0397": {
@@ -7918,6 +7986,24 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "012-r1-calm",
+"fail": [
+"pitch"
+]
+},
+"d30-0401.2": {
+"heard": "What did your face do?",
+"match": 1.0,
+"misses": 0,
+"sec": 2.77,
+"speech_sec": 1.94,
+"wpm": 155,
+"wpm_no_pauses": 155,
+"pauses": [],
+"pitch": 271,
+"peak_db": -9.0,
+"clicks": 0,
+"cut_off": false,
+"chunk": "016-r2-calm",
 "fail": [
 "pitch"
 ]
@@ -8075,6 +8161,24 @@
 "clicks": 0,
 "cut_off": false,
 "chunk": "013-r1-calm",
+"fail": [
+"pace"
+]
+},
+"d30-0409.2": {
+"heard": "You don't need to be the best one in there.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.48,
+"speech_sec": 2.54,
+"wpm": 260,
+"wpm_no_pauses": 260,
+"pauses": [],
+"pitch": 187,
+"peak_db": -7.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "016-r2-calm",
 "fail": [
 "pace"
 ]
@@ -8407,6 +8511,24 @@
 "fail": [
 "pitch"
 ]
+},
+"d30-0426.2": {
+"heard": "Remember one time you lived by it, even though it cost you something.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.91,
+"speech_sec": 5.32,
+"wpm": 147,
+"wpm_no_pauses": 158,
+"pauses": [
+0.38
+],
+"pitch": 211,
+"peak_db": -6.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "016-r2-calm",
+"fail": []
 }
 },
 "d30-0427": {
@@ -8427,6 +8549,22 @@
 "fail": [
 "pace"
 ]
+},
+"d30-0427.2": {
+"heard": "No one can take that moment away from you.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.25,
+"speech_sec": 3.14,
+"wpm": 172,
+"wpm_no_pauses": 172,
+"pauses": [],
+"pitch": 178,
+"peak_db": -8.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "016-r2-calm",
+"fail": []
 }
 },
 "d30-0428": {
