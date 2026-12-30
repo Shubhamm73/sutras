@@ -17,7 +17,7 @@ from datetime import date, datetime, timedelta, timezone
 import check_day as C
 import voice as V
 
-RULES = '4.1'               # goes up with every change to the writing rules or this file; written into the day as `made`
+RULES = '4.2'               # goes up with every change to the writing rules or this file; written into the day as `made`
 SUBS = ('shloka', 'shastra', 'man', 'shayari', 'poem', 'book', 'saying', 'people', 'ai', 'sport', 'power', 'news', 'world')
 OLD_SUBS = {'thinkers': 'book', 'science': 'world', 'cricket': 'sport'}   # 24 December 2026 only
 SHOWN = {**{s: 1 for s in SUBS}, 'world': 3}      # the first 15: the day for someone new
@@ -958,6 +958,10 @@ def second_look(d):
             out.append(f'{p.get("key")}: “…{m.group(0)}…” says what somebody intends. Is that in the source, in their own words or from someone who would know? If not, say only what they did')
         if p.get('sub') in ('news', 'sport') and not p.get('ph') and p.get('mood') != 'grim':
             out.append(f'{p.get("key")}: no photo. Is there really none on Commons of the place, the person or the ground?')
+    plain = [str(p.get('key')) for p in posts_of(d) if isinstance(p.get('tell'), dict) and p['tell'].get('say')
+             and len(re.findall(r"[A-Za-z][A-Za-z'’]*", re.match('[^\u0900-\u097f]*', str(p['tell']['say'][0])).group(0))) >= 9]
+    if plain:   # on 29 and 30 December 2026 nearly all of these came out in an American accent, their Hindi too
+        out.append(f'told aloud, these open with a long line of plain English: {", ".join(plain)}. Mix the first sentence, as people here talk; it gives the voice its accent')
     if 'made' not in d:
         taken = [e for e in past(str(d.get('date'))) + shelf() if e.get('k') not in {p.get('key') for p in posts_of(d)}]
         for p in posts_of(d):

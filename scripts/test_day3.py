@@ -380,26 +380,6 @@ p_, W_ = voice(A, B1, C1, 'उन्होंने कई कविताएं
 ok(len(J3['b']['cut']) == 1 and not J3['b']['why'] and 3.1 < J3['b']['cut'][0][1] - J3['b']['cut'][0][0] < 4, f'an added sentence stays: {J3["b"]}')
 p_, W_ = voice(A, 'Then', C1, D1); ok(T.judge(p_, us, W_)['a']['why'], 'a story with a hole in it passes')
 M.DATA, M.OUT, M.LEDGER, I.DATA, D.faults, T.RAW, T.ask, clock.sleep, T.flac = keep
-# a listener that passed over a few lines of English hears that place once more, in English
-real_talk, T.talk = T.talk, lambda ds: {'hello': 'सुप्रभात दोस्त।', 'bye': 'बस, इतना ही।', 'posts': [{'key': 'k', 'tone': 'poem', 'turn': 1, 'say': ['The Moving Finger writes and having writ moves on nor all thy piety nor wit shall lure it back to cancel half a line', 'एक उँगली लिख रही है और आगे बढ़ जाती है']}]}
-us_ = T.units(T.talk(''))
-W_, t_ = [], 0.0
-for x in us_:
-    for p_ in x['says']:
-        for w_ in p_.split():
-            t_ += .4
-            W_.append([round(t_ - .3, 2), round(t_, 2), w_])
-hole = [w for w in W_ if not re.search('[A-Za-z]', w[2])]
-langs = []
-def listen_(a, z, lang='hi', beam=2):
-    langs.append(lang)
-    return [w for w in W_ if a <= w[0] and w[1] <= z] if lang == 'en' else []
-with contextlib.redirect_stdout(io.StringIO()):
-    back = T.again('', {'has': [[u['key'], u['id']] for u in us_]}, list(hole), listen_, t_ + 1)
-    silent = T.again('', {'has': [[u['key'], u['id']] for u in us_]}, list(hole), lambda *a: [], t_ + 1)
-T.talk = real_talk
-ok([w[2] for w in back] == [w[2] for w in W_] and langs[0] == 'en', f'the place passed over is not heard again: {[w[2] for w in back][:8]} {langs}')
-ok(silent == hole, 'a sentence that really is missing must stay missing')
 print('the ear: added words go, holes are found')
 M.DATA, M.OUT, M.LEDGER, I.DATA = tmp, tmp + '/audio', tmp + '/audio/paid.json', tmp
 shutil.rmtree(tmp + '/audio'); os.makedirs(tmp + '/audio')
@@ -411,58 +391,102 @@ with contextlib.redirect_stdout(io.StringIO()):
     I.keep_recording(one, ds); a = len(json.load(open(f'{M.OUT}/brief-{ds}.json'))['parts'])
     I.keep_recording(face, ds); b = [p.get('to') for p in json.load(open(f'{M.OUT}/brief-{ds}.json'))['parts']]
 ok(a == len(pick) + 1 and len(b) == a - 1 and pick[1]['key'] not in b, 'a told recording loses a story whose post stands, or keeps one whose post changed')
-# 9c2. the verse of 27 December 2026: its story began with the last words of the story before, because the listener wrote nothing for the Sanskrit
-fx = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fixtures', 'verse-2026-12-27.json')))
-real_pauses, can_, gita_ = M.pauses, 'can-opener-chisel-hammer', 'gita-2-14-titikshasva'
-def verse_day(letters=fx['letters'], put=(), at=0):
-    """the reading as it was, with `put` said at second `at`, each word .36 seconds, a pause on either side"""
-    d = .36 * len(put) + .7 if put else 0
-    late = lambda X: [[x[0] + d * (x[0] >= at), x[1] + d * (x[0] >= at), *x[2:]] for x in X]
-    said_ = [[at + .35 + .36 * k, at + .68 + .36 * k, w] for k, w in enumerate(put)]
-    P = [p for p in fx['pauses'] if not (put and p[0] < at < p[1])] + [[p[0], at + .35] for p in fx['pauses'] if put and p[0] < at < p[1]] + [[at + d - .35, p[1] + d] for p in fx['pauses'] if put and p[0] < at < p[1]]
-    P = sorted([p[0] + d * (put != () and p[0] >= at and p[0] < 1e8 and [p[0], p[1]] in fx['pauses']), p[1] + d * (put != () and p[0] >= at and [p[0], p[1]] in fx['pauses'])] for p in P)
-    M.pauses = lambda *a: ([tuple(p) for p in P], fx['first'], fx['last'] + d)
+# 9c2. two real readings, followed sound by sound. On 27 December 2026 a story began with the last words of the one before it; on the 29th the first lines of two
+# stories went out at the end of the stories before them, and the stories that opened in English were told by an American
+fx = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fixtures', 'voice-2026-12.json')))['readings']
+real_pauses = M.pauses
+def told_day(d, put=None, at=0, lost=(), U=None):
+    """a reading as it was, with `put` = (from, to), a bit of the same reading, said once more at second `at`; `lost`: seconds in which the listener wrote nonsense"""
+    x, d_ = fx[d], 0
+    ph = [[float(a), b] for a, b in (y.split(':', 1) for y in x['ph'].split(' '))]
+    P = [tuple(p) for p in x['pauses']]
+    if lost:
+        ph = [[t, 'k' if lost[0] < t < lost[1] and re.search('[a-zðθʃʒɹɾʈɖŋɲɳ]', y) and not re.match('[aeiou]', y) else y] for t, y in ph]
+    if put:
+        clip, d_ = [[t - put[0] + at + .35, y] for t, y in ph if put[0] <= t < put[1]], put[1] - put[0] + .7
+        ph = [y for y in ph if y[0] < at] + clip + [[t + d_, y] for t, y in ph if t >= at]
+        P = [p for p in P if p[1] <= at] + [(p[0], at + .35) for p in P if p[0] < at < p[1]] + [(at + d_ - .35, p[1] + d_) for p in P if p[0] < at < p[1]] + [(a + d_, b + d_) for a, b in P if a >= at]
+    M.pauses = lambda *a: (P, x['first'], x['last'] + d_)
     with contextlib.redirect_stdout(io.StringIO()):
-        W = late(fx['words'])
-        W = T.verses(fx['units'], W, sorted(late(letters) + said_)) if letters else W
-        J = T.judge(b'', fx['units'], W)
-    return J[can_], J[gita_], d
-c_, g_, _ = verse_day(); ok(abs(g_['a'] - 64.92) < .06 and abs(c_['z'] - 64.08) < .06 and not g_['cut'] and not g_['why'], f'the verse of 27 December begins at {g_.get("a")}, cut {g_["cut"]} {g_["why"]}')
-c_, g_, _ = verse_day(letters=[]); ok(abs(g_['a'] - 64.92) < .06 and not g_['cut'], f'without the second listener it begins at {g_.get("a")}')
-for put in (['और', 'वह', 'खाने', 'लायक', 'था'], ['A', 'Sanskrit', 'scholar', 'reciting', 'a', 'verse'], ['अब', 'एक', 'श्लोक', 'सुनिए']):
-    for at, where in ((64.5, 'before'), (69.27, 'inside'), (81.96, 'after')):
-        c_, g_, d_ = verse_day(put=put, at=at)
-        ok((g_['a'] > at + d_ - .4 if where == 'before' else any(p < at + .36 and r > at + d_ - .36 and r - p < d_ + 1.2 for p, r in g_['cut'])), f'“{" ".join(put)}” {where} the verse stays: {g_.get("a")}, {g_["cut"]}')
-for lo_, hi_ in ((64.9, 69), (69.5, 72), (73.9, 77), (78.4, 82)):   # a line of the verse badly spelt, or not written down, is still the verse
-    bad_ = [[a, b, 'गबगम' if lo_ < (a + b) / 2 < hi_ else w] for a, b, w in fx['letters']]
-    for L_ in (bad_, [w for w in fx['letters'] if not lo_ < (w[0] + w[1]) / 2 < hi_]):
-        c_, g_, _ = verse_day(letters=L_); ok(not g_['cut'] and abs(g_['a'] - 64.92) < .06, f'a line of the verse is cut: {g_["cut"]}, begins {g_.get("a")}')
+        U = U or x['units']
+        return T.judge(b'', U, T.follow(U, ph)), d_
+edges = {'2026-12-27': {'can-opener-chisel-hammer': (124.24, 188.08), 'gita-2-14-titikshasva': (188.92, 280.92)},
+         '2026-12-29': {'motor-vehicles-bill-2026': (0, 69.11), 'lonar-lake-mars-microbe': (69.65, 123.27), 'nine-banks-cyber-incidents': (217.99, 280.73), 'tagore-cabuliwallah-handprint': (281.35, 349.91)}}
+for d_ in edges:
+    J_, _ = told_day(d_)
+    ok(all(abs(J_[k]['a'] - a) < .06 and abs(J_[k]['z'] - z) < .06 for k, (a, z) in edges[d_].items()), f'{d_}: a story is cut in the wrong place: {[(k, J_[k].get("a"), J_[k].get("z")) for k in edges[d_]]}')
+    ok(not any(o['cut'] or o['why'] for o in J_.values()) and min(o['same'] for o in J_.values()) > .95, f'{d_}: a whole reading is doubted: {[(k, o["cut"], o["why"], o["same"]) for k, o in J_.items() if o["cut"] or o["why"]]}')
+    who_ = {k: numpy.array(v) for k, v in fx[d_]['who'].items()}
+    win_ = [[a, b, c, who_[k], hz] for a, b, c, k, hz in fx[d_]['win']]
+    odd_ = {u['key'] for u in fx[d_]['units'] if T.manner(J_[u['key']], u['tone'], win_)}
+    ok(odd_ == ({'motor-vehicles-bill-2026', 'nine-banks-cyber-incidents'} if d_.endswith('29') else set()), f'{d_}: another voice or accent is heard in {odd_ or "none"}')
+o_ = told_day('2026-12-27')[0]['can-opener-chisel-hammer']
+ok('another voice' in T.manner(dict(o_), 'story', [[a, b, c, -who_['tagore-cabuliwallah-handprint'], hz] for a, b, c, k, hz in fx['2026-12-27']['win']]), 'another speaker passes')
+deep_ = dict(o_); ok(T.manner(deep_, 'story', [[a, b, c, who_['tagore-cabuliwallah-handprint'], 120] for a, b, c, k, hz in fx['2026-12-27']['win']]) == '' and 'lower' in deep_['wish'], 'a much deeper voice is not asked for again')
+g_ = 'gita-2-14-titikshasva'
+for clip in ((185.9, 187.4), (75.3, 78)):   # the end of the story before; a few words of another
+    for at, where in ((188.5, 'before'), (193.27, 'inside'), (205.96, 'after')):
+        J_, more = told_day('2026-12-27', clip, at)
+        o_ = J_[g_]
+        ok(not o_['why'] and (o_['a'] > at + more - .4 if where == 'before' else any(p < at + .36 and r > at + more - .36 and r - p < more + 1.2 for p, r in o_['cut'])), f'words added {where} the verse stay: {o_.get("a")}, {o_["cut"]} {o_["why"]}')
+for lost_ in ((189, 193), (193.5, 196), (202.4, 206)):   # a line of the verse the listener made nonsense of is never cut away
+    o_ = told_day('2026-12-27', lost=lost_)[0][g_]
+    ok(not o_['cut'], f'a line of the verse is cut: {o_["cut"]}')
+import random, types
+rnd, found = random.Random(3), [0, 0, 0, 0]
+for n_ in range(40):   # a sentence the script hasn't got is cut out or the story is doubted; a sentence that was never said is missed
+    d_ = rnd.choice(list(fx)); U_ = copy.deepcopy(fx[d_]['units']); u_ = rnd.choice([u for u in U_ if len(u['says']) > 1])
+    q_ = rnd.choice([q for q in range(len(u_['says'])) if q != u_['verse'] - 1]); S_ = re.split(r'(?<=[।.?!॥])\s+', u_['says'][q_])
+    if n_ % 2 and len(S_) > 1:
+        x_ = S_.pop(rnd.randrange(len(S_))); u_['says'][q_] = ' '.join(S_); J_, _ = told_day(d_, U=U_)
+        if len(x_.split()) > 5:
+            found[1] += 1; g0 = any(o.get('added') or o['why'] for o in J_.values()); found[0] += g0; g0 or found.append((u_['key'], x_))
+    elif not n_ % 2:
+        x_ = rnd.choice([y for u in fx['2026-12-29' if d_.endswith('27') else '2026-12-27']['units'] for p in u['says'] for y in re.split(r'(?<=[।.?!॥])\s+', p) if len(y.split()) > 7])
+        S_.insert(rnd.randrange(len(S_) + 1), x_); u_['says'][q_] = ' '.join(S_); J_, _ = told_day(d_, U=U_)
+        found[3] += 1; found[2] += bool(J_[u_['key']]['why'])
+ok(found[0] >= found[1] - 1 and found[2] >= found[3] - 1 and found[1] > 9, f'added sentences found: {found[0]} of {found[1]}; missing ones: {found[2]} of {found[3]}; not found: {found[4:]}')
 M.pauses = real_pauses
-print('the verse: what was added goes, a verse badly heard stays whole')
+# an English opening goes to the voice in Hindi letters; the rest goes as it is written
+eng = [('x', 'Think about what happens on a weeknight in Zyxwov. Two cuts in, and you cry. <short pause> पर प्याज़ को क्या पता। Really, it is chemistry.')]
+hin = [('x', 'सुबह की चाय, and then the phone rings. <short pause> Nobody picks it up at all today.'), ('y', 'Monday को छुट्टी थी।')]
+out_ = T.spoken(eng)[0][1]
+ok(out_.startswith('थिंक अबाउट व्हाट हैपन्स ऑन अ वीकनाइट इन Zyxwov. टू कट्स') and out_.endswith('<short pause> पर प्याज़ को क्या पता। Really, it is chemistry.') and T.spoken(hin) == hin, f'the opening goes to the voice as “{out_}”')
+ok(not re.search('[A-Za-z]{2}', T.spoken(hin, True)[0][1].replace('<short pause>', '')), 'a story that is read again keeps its English letters')
+print('the voice: an American, another speaker, added and missing sentences are found, a good reading passes whole')
+# 9c3. a story that fails is asked for again with the free key, twice in a run at the most, and one that still fails is left out
+real_j, real_r, calls_ = T.judged, T.read, []
+T.judged = lambda ds: ({'k': (None, None, {'why': 'the accent turned foreign'})}, [{'key': 'k', 'id': 'k'}])
+T.read = lambda ds, only=None, tag='': (calls_.append(tag), T.keep({'name': f'f{tag}1', 'has': [], 'run': T.run_id()}), open(f'{T.RAW}/raw-f{tag}1.flac', 'wb').close())
+T.RAW = tmp + '/mend'; os.makedirs(T.RAW)
+with contextlib.redirect_stdout(io.StringIO()):
+    for _ in range(4):
+        T.mend(ds)
+ok(calls_ == ['again0', 'again1'], f'a bad story is asked for {len(calls_)} times')
+T.judged, T.read = real_j, real_r
 # 9d. eight machines hear a share each, and together they heard what one would have
-import types
-real_p, real_u, real_a, T.pieces, T.unflac, T.again = T.pieces, T.unflac, T.again, lambda pcm: [(i, i + 1) for i in range(23)], lambda f, sr=24000: b'\0\0' * sr * 24, lambda ds, r, W, listen, end: W
+real_p, real_u, real_l, T.pieces, T.unflac = T.pieces, T.unflac, T.listen, lambda pcm: [(i, i + 1) for i in range(23)], lambda f, sr=24000: b'\0\0' * sr * 24
 heard = []
-class Ear:
-    def transcribe(self, x, **k):
-        heard.append(len(x)); return [types.SimpleNamespace(words=[types.SimpleNamespace(start=0, end=.5, word=f'w{len(x)}')])], None
+def stub(todo):
+    for name, a, z, f in todo:
+        heard.append(f); json.dump({'ph': [[a, name]], 'win': [[a, .5, 'indian', [1], 180]]}, open(f, 'w'))
 def fresh_raw():
     shutil.rmtree(T.RAW, ignore_errors=True); os.makedirs(T.RAW)
     for n in ('fa', 'fb'):
         open(f'{T.RAW}/raw-{n}.flac', 'wb').close(); T.keep({'name': n, 'has': []})
-T.RAW = tmp + '/raw'
+T.RAW, T.listen = tmp + '/raw', stub
 with contextlib.redirect_stdout(io.StringIO()):
-    fresh_raw(); T.hear(ds, Ear()); alone = {n: r['words'] for n, r in T.kept().items()}
+    fresh_raw(); T.hear(ds); alone = {n: (r['ph'], r['win']) for n, r in T.kept().items()}
     fresh_raw(); heard.clear()
     for k in range(8):
-        T.hear(ds, Ear(), (k, 8))
-    n_shared = len(heard); T.hear(ds, None); shared = {n: r['words'] for n, r in T.kept().items()}
+        T.hear(ds, (k, 8))
+    n_shared = len(heard); T.hear(ds); shared = {n: (r['ph'], r['win']) for n, r in T.kept().items()}
     fresh_raw()
     for k in (0, 1, 2, 4, 5, 6, 7):   # one machine never came back
-        T.hear(ds, Ear(), (k, 8))
-    heard.clear(); T.hear(ds, Ear()); hole = {n: r['words'] for n, r in T.kept().items()}
-ok(alone == shared == hole and n_shared == 46 and len(alone['fa']) == 23 and 0 < len(heard) < 9, f'the shares do not add up: {n_shared, len(heard)}')
-T.pieces, T.unflac, T.again = real_p, real_u, real_a
+        T.hear(ds, (k, 8))
+    heard.clear(); T.hear(ds); hole = {n: (r['ph'], r['win']) for n, r in T.kept().items()}
+ok(alone == shared == hole and n_shared == 46 and len(alone['fa'][0]) == 23 and 0 < len(heard) < 9, f'the shares do not add up: {n_shared, len(heard)}')
+T.pieces, T.unflac, T.listen = real_p, real_u, real_l
 # 9e. the day waits for its voice, never for long, and nothing in the waiting can keep it from the reader
 import together as W2
 clk = [0.0]
