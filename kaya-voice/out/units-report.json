@@ -7599,5 +7599,681 @@
 "chunk": "012-r1-calm",
 "fail": []
 }
+},
+"d30-0403": {
+"d30-0403.1": {
+"heard": "little more, with every breath in.",
+"match": 0.923,
+"misses": 1,
+"sec": 4.94,
+"speech_sec": 4.28,
+"wpm": 98,
+"wpm_no_pauses": 128,
+"pauses": [
+0.58,
+0.42
+],
+"pitch": 186,
+"peak_db": -2.9000000953674316,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"d30-0404": {
+"d30-0404.1": {
+"heard": "Now picture a door.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.32,
+"speech_sec": 1.98,
+"wpm": 121,
+"wpm_no_pauses": 152,
+"pauses": [
+0.4
+],
+"pitch": 242,
+"peak_db": -5.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"d30-0405": {
+"d30-0405.1": {
+"heard": "Behind it is a room where you usually feel small.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.42,
+"speech_sec": 4.82,
+"wpm": 124,
+"wpm_no_pauses": 135,
+"pauses": [
+0.38
+],
+"pitch": 207,
+"peak_db": -2.0999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"d30-0406": {
+"d30-0406.1": {
+"heard": "Walk in, just as you are sitting now,",
+"match": 1.0,
+"misses": 0,
+"sec": 4.12,
+"speech_sec": 3.56,
+"wpm": 135,
+"wpm_no_pauses": 167,
+"pauses": [
+0.68
+],
+"pitch": 211,
+"peak_db": -8.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"d30-0407": {
+"d30-0407.1": {
+"heard": "unhurried,",
+"match": 1.0,
+"misses": 0,
+"sec": 1.97,
+"speech_sec": 1.32,
+"wpm": 45,
+"wpm_no_pauses": 45,
+"pauses": [],
+"pitch": 231,
+"peak_db": -9.100000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"d30-0408": {
+"d30-0408.1": {
+"heard": "eyes up.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.64,
+"speech_sec": 1.52,
+"wpm": 79,
+"wpm_no_pauses": 79,
+"pauses": [],
+"pitch": 198,
+"peak_db": -6.099999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"d30-0409": {
+"d30-0409.1": {
+"heard": "You don't need to be the one in there.",
+"match": 0.952,
+"misses": 1,
+"sec": 3.98,
+"speech_sec": 3.14,
+"wpm": 210,
+"wpm_no_pauses": 210,
+"pauses": [],
+"pitch": 182,
+"peak_db": -2.0999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"d30-0410": {
+"d30-0410.1": {
+"heard": "You only need to be all there.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.06,
+"speech_sec": 2.64,
+"wpm": 159,
+"wpm_no_pauses": 159,
+"pauses": [],
+"pitch": 218,
+"peak_db": -3.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"d30-0411": {
+"d30-0411.1": {
+"heard": "Say your name in your mind as if it belonged to someone you respect.",
+"match": 1.0,
+"misses": 0,
+"sec": 7.95,
+"speech_sec": 7.42,
+"wpm": 113,
+"wpm_no_pauses": 144,
+"pauses": [
+0.62,
+0.34,
+0.62
+],
+"pitch": 211,
+"peak_db": -7.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"d30-0412": {
+"d30-0412.1": {
+"heard": "Let the others be as they are.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.19,
+"speech_sec": 2.42,
+"wpm": 174,
+"wpm_no_pauses": 174,
+"pauses": [],
+"pitch": 190,
+"peak_db": -8.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"d30-0413": {
+"d30-0413.1": {
+"heard": "Nothing of you gets smaller.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.96,
+"speech_sec": 3.2,
+"wpm": 94,
+"wpm_no_pauses": 115,
+"pauses": [
+0.58
+],
+"pitch": 185,
+"peak_db": -8.399999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"d30-0414": {
+"d30-0414.1": {
+"heard": "Take this back with you.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.94,
+"speech_sec": 1.54,
+"wpm": 195,
+"wpm_no_pauses": 195,
+"pauses": [],
+"pitch": 198,
+"peak_db": -9.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"d30-0415": {
+"d30-0415.1": {
+"heard": "Your body knows the way now.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.31,
+"speech_sec": 2.84,
+"wpm": 127,
+"wpm_no_pauses": 148,
+"pauses": [
+0.4
+],
+"pitch": 177,
+"peak_db": -8.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"d30-0416": {
+"d30-0416.1": {
+"heard": "Praise comes and goes.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.65,
+"speech_sec": 3.18,
+"wpm": 75,
+"wpm_no_pauses": 96,
+"pauses": [
+0.68
+],
+"pitch": 190,
+"peak_db": -10.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"d30-0417": {
+"d30-0417.1": {
+"heard": "Let's look for something that stays.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.33,
+"speech_sec": 3.06,
+"wpm": 137,
+"wpm_no_pauses": 167,
+"pauses": [
+0.54
+],
+"pitch": 214,
+"peak_db": -7.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"d30-0418": {
+"d30-0418.1": {
+"heard": "Ask yourself, softly, what matters most to you?",
+"match": 1.0,
+"misses": 0,
+"sec": 5.49,
+"speech_sec": 4.6,
+"wpm": 104,
+"wpm_no_pauses": 136,
+"pauses": [
+0.46,
+0.62
+],
+"pitch": 188,
+"peak_db": -5.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"d30-0419": {
+"d30-0419.1": {
+"heard": "Honesty?",
+"match": 1.0,
+"misses": 0,
+"sec": 1.67,
+"speech_sec": 1.24,
+"wpm": 48,
+"wpm_no_pauses": 79,
+"pauses": [
+0.48
+],
+"pitch": 161,
+"peak_db": -3.0999999046325684,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"d30-0420": {
+"d30-0420.1": {
+"heard": "Family?",
+"match": 1.0,
+"misses": 0,
+"sec": 1.42,
+"speech_sec": 0.6,
+"wpm": 100,
+"wpm_no_pauses": 100,
+"pauses": [],
+"pitch": 185,
+"peak_db": -6.699999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"d30-0421": {
+"d30-0421.1": {
+"heard": "Learning?",
+"match": 1.0,
+"misses": 0,
+"sec": 1.55,
+"speech_sec": 0.62,
+"wpm": 97,
+"wpm_no_pauses": 97,
+"pauses": [],
+"pitch": 200,
+"peak_db": -9.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"d30-0422": {
+"d30-0422.1": {
+"heard": "Being strong for someone.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.92,
+"speech_sec": 2.2,
+"wpm": 109,
+"wpm_no_pauses": 109,
+"pauses": [],
+"pitch": 210,
+"peak_db": -8.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"d30-0423": {
+"d30-0423.1": {
+"heard": "Let your own word come.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.84,
+"speech_sec": 2.3,
+"wpm": 130,
+"wpm_no_pauses": 163,
+"pauses": [
+0.46
+],
+"pitch": 178,
+"peak_db": -7.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"d30-0424": {
+"d30-0424.1": {
+"heard": "Hold that one word.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.4,
+"speech_sec": 2.06,
+"wpm": 117,
+"wpm_no_pauses": 117,
+"pauses": [],
+"pitch": 192,
+"peak_db": -3.200000047683716,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"d30-0425": {
+"d30-0425.1": {
+"heard": "Breathe with it.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.98,
+"speech_sec": 1.0,
+"wpm": 180,
+"wpm_no_pauses": 180,
+"pauses": [],
+"pitch": 193,
+"peak_db": -8.300000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"d30-0426": {
+"d30-0426.1": {
+"heard": "Remember one time you lived by it, even though it cost you something.",
+"match": 1.0,
+"misses": 0,
+"sec": 5.76,
+"speech_sec": 5.16,
+"wpm": 151,
+"wpm_no_pauses": 165,
+"pauses": [
+0.44
+],
+"pitch": 229,
+"peak_db": -6.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": [
+"pitch"
+]
+}
+},
+"d30-0427": {
+"d30-0427.1": {
+"heard": "No one can take that moment away from you.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.13,
+"speech_sec": 2.38,
+"wpm": 227,
+"wpm_no_pauses": 227,
+"pauses": [],
+"pitch": 185,
+"peak_db": -6.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": [
+"pace"
+]
+}
+},
+"d30-0428": {
+"d30-0428.1": {
+"heard": "That is what you are made of.",
+"match": 1.0,
+"misses": 0,
+"sec": 3.37,
+"speech_sec": 2.36,
+"wpm": 178,
+"wpm_no_pauses": 206,
+"pauses": [
+0.32
+],
+"pitch": 193,
+"peak_db": -9.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"d30-0429": {
+"d30-0429.1": {
+"heard": "Not the numbers.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.7,
+"speech_sec": 1.28,
+"wpm": 141,
+"wpm_no_pauses": 141,
+"pauses": [],
+"pitch": 205,
+"peak_db": -8.399999618530273,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"d30-0430": {
+"d30-0430.1": {
+"heard": "Not the likes.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.44,
+"speech_sec": 0.92,
+"wpm": 196,
+"wpm_no_pauses": 196,
+"pauses": [],
+"pitch": 229,
+"peak_db": -6.900000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"d30-0431": {
+"d30-0431.1": {
+"heard": "That.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.42,
+"speech_sec": 0.44,
+"wpm": 136,
+"wpm_no_pauses": 136,
+"pauses": [],
+"pitch": 231,
+"peak_db": -8.800000190734863,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"d30-0432": {
+"d30-0432.1": {
+"heard": "When someone doubts you, come back here and stand on it.",
+"match": 1.0,
+"misses": 0,
+"sec": 6.01,
+"speech_sec": 5.36,
+"wpm": 123,
+"wpm_no_pauses": 171,
+"pauses": [
+0.5,
+0.52,
+0.48
+],
+"pitch": 220,
+"peak_db": -5.199999809265137,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"d30-0433": {
+"d30-0433.1": {
+"heard": "You will get things wrong.",
+"match": 1.0,
+"misses": 0,
+"sec": 1.73,
+"speech_sec": 1.28,
+"wpm": 234,
+"wpm_no_pauses": 234,
+"pauses": [],
+"pitch": 212,
+"peak_db": -5.400000095367432,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"d30-0434": {
+"d30-0434.1": {
+"heard": "This stays.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.96,
+"speech_sec": 1.84,
+"wpm": 65,
+"wpm_no_pauses": 85,
+"pauses": [
+0.42
+],
+"pitch": 172,
+"peak_db": -9.600000381469727,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"d30-0435": {
+"d30-0435.1": {
+"heard": "And choose one small thing you'll do tomorrow. Because of that word,",
+"match": 1.0,
+"misses": 0,
+"sec": 5.55,
+"speech_sec": 4.8,
+"wpm": 162,
+"wpm_no_pauses": 177,
+"pauses": [
+0.4
+],
+"pitch": 212,
+"peak_db": -6.599999904632568,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"d30-0436": {
+"d30-0436.1": {
+"heard": "feel both feet on the ground.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.22,
+"speech_sec": 1.96,
+"wpm": 184,
+"wpm_no_pauses": 184,
+"pauses": [],
+"pitch": 192,
+"peak_db": -6.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
+},
+"d30-0437": {
+"d30-0437.1": {
+"heard": "That's how solid it is.",
+"match": 1.0,
+"misses": 0,
+"sec": 2.1,
+"speech_sec": 1.42,
+"wpm": 254,
+"wpm_no_pauses": 254,
+"pauses": [],
+"pitch": 226,
+"peak_db": -8.5,
+"clicks": 0,
+"cut_off": false,
+"chunk": "013-r1-calm",
+"fail": []
+}
 }
 }
