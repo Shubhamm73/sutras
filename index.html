@@ -726,7 +726,7 @@ const phOf=h=>isObj(h)&&okU(h.u)&&+h.w>0&&+h.h>0?{u:h.u,w:+h.w,h:+h.h,by:str(Str
 const list=(a,n,m)=>(Array.isArray(a)?a:typeof a=='string'?[a]:[]).filter(x=>typeof x=='string'&&x.trim()).slice(0,n).map(x=>x.trim().slice(0,m));
 /* what a post gives beyond the briefing (docs/FORMAT.md, "More than the briefing"): every piece may be missing, and a broken one is as good as missing */
 const wordsOf=a=>(Array.isArray(a)?a:[]).filter(w=>Array.isArray(w)&&str(w[0],60)&&str(w[1],160)).slice(0,14).map(w=>[str(w[0],60),str(w[1],160),str(w[2],220)]);
-const secOf=s=>isObj(s)&&str(s.top,300)&&list(s.turn,2,900).length?{kind:str(s.kind,12),top:str(s.top,300),turn:list(s.turn,2,900),line:str(s.line,220),scene:isObj(s.scene)?s.scene:null}:null;
+const secOf=s=>isObj(s)&&str(s.top,300)&&list(s.turn,2,900).length?{kind:str(s.kind,12),top:str(s.top,300),turn:list(s.turn,2,900),line:str(s.line,220),scene:isObj(s.scene)?s.scene:null,ask:str(s.ask,120)}:null;
 const thrOf=t=>isObj(t)&&str(t.name,60)?{name:str(t.name,60),to:str(t.to,90),join:str(t.join,200)}:null;
 const realOf=r=>{const h=phOf(r);return h&&str(r.what,220)?{...h,what:str(r.what,220)}:null};
 const tryOf=t=>{if(!isObj(t)||!str(t.ask,240))return null;const o={kind:t.kind,ask:str(t.ask,240),say:str(t.say,300)};
@@ -738,7 +738,7 @@ function norm3(p,d){if(!isObj(p)||!str(p.top,400)||!p.key)return null;const key=
  const v=isObj(p.verse)&&Array.isArray(p.verse.lines)&&p.verse.lines.length?{by:[str(p.verse.by,80),str(String(p.verse.at||''),40)].filter(Boolean).join(' '),years:str(String(p.verse.years||''),30),lines:list(p.verse.lines,8,200),roman:list(p.verse.roman,8,200),en:str(p.verse.en,500),tr:str(p.verse.tr,80),own:!!p.verse.own,words:wordsOf(p.verse.words)}:null;
  return{id:'p:'+key,key,d,sub:kindOf(p.sub),k15:NEWK.test(p.sub),corner:str(p.corner,30),do:str(p.do,240),side:p.side,idea:str(p.idea,200),mood:['light','warm','calm','tense','grim'].includes(p.mood)?p.mood:'light',top:str(p.top,300),turn:list(p.turn,4,900),line:str(p.line,220),
   more:(Array.isArray(p.more)?p.more:[]).slice(0,8).map(m=>typeof m=='string'?m.trim().slice(0,1400):isObj(m)&&str(m.q,300)&&str(m.a,900)?{q:str(m.q,300),a:str(m.a,900)}:null).filter(Boolean),
-  s:src([...(Array.isArray(p.s)?p.s:[]),...(isObj(p.second)&&Array.isArray(p.second.s)?p.second.s:[])]),ph:phOf(p.ph),scene:p.scene,after:str(p.after,90),news:str(p.new,240),kept:!!p.kept,verse:v,second:p.mood=='grim'?null:secOf(p.second),thr:thrOf(p.thread),tr:p.mood=='grim'?null:tryOf(p.try),real:realOf(p.real),when:whenOf(p.when),who:str(p.who,90),work:[str(p.work,120),str(String(p.at||''),40)].filter(Boolean).join(' ')}}
+  s:src([...(Array.isArray(p.s)?p.s:[]),...[p.second,...(Array.isArray(p.floors)?p.floors:[])].flatMap(x=>isObj(x)&&Array.isArray(x.s)?x.s:[])]),ph:phOf(p.ph),scene:p.scene,after:str(p.after,90),news:str(p.new,240),kept:!!p.kept,verse:v,second:p.mood=='grim'?null:secOf(p.second),floors:p.mood=='grim'?[]:(Array.isArray(p.floors)?p.floors:[]).map(secOf).filter(Boolean).slice(0,3),thr:thrOf(p.thread),tr:p.mood=='grim'?null:tryOf(p.try),real:realOf(p.real),when:whenOf(p.when),who:str(p.who,90),work:[str(p.work,120),str(String(p.at||''),40)].filter(Boolean).join(' ')}}
 /* one older card -> the new shape. Everything it said is kept: the longer parts go into the fuller story */
 const un=s=>String(s||'').replace(/\*/g,'').trim();
 const tbl=(cap,rows,cols)=>rows&&rows.length?{t:un(cap),cols,rows}:null;
@@ -1280,7 +1280,6 @@ for(const e of['touchstart','wheel','keydown'])addEventListener(e,()=>cancelAnim
 /* ---------- layers over Home (a story, Explore, your book, older posts): each has its own scroll, so Home never moves.
    Back, Escape and a swipe from the left all close the top one ---------- */
 const views=$('#views'),LAY=[];
-const EASE='cubic-bezier(.22,.82,.24,1)';
 /* Home is switched off for the keyboard and for screen readers while something lies over it. The browser then styles all of Home again, so it
    waits until the page has come in (or gone): it used to be most of what a tap cost */
 let hT=0;const homeOff=()=>{clearTimeout(hT);const on=LAY.length>0,f=()=>{const w=LAY.length>0;if(home.inert!==w)home.inert=w};hT=setTimeout(()=>on&&self.requestIdleCallback?requestIdleCallback(f,{timeout:1200}):f(),on?560:270)};

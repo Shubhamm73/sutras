@@ -1,7 +1,6 @@
 /* ---------- layers over Home (a story, Explore, your book, older posts): each has its own scroll, so Home never moves.
    Back, Escape and a swipe from the left all close the top one ---------- */
 const views=$('#views'),LAY=[];
-const EASE='cubic-bezier(.22,.82,.24,1)';
 /* Home is switched off for the keyboard and for screen readers while something lies over it. The browser then styles all of Home again, so it
    waits until the page has come in (or gone): it used to be most of what a tap cost */
 let hT=0;const homeOff=()=>{clearTimeout(hT);const on=LAY.length>0,f=()=>{const w=LAY.length>0;if(home.inert!==w)home.inert=w};hT=setTimeout(()=>on&&self.requestIdleCallback?requestIdleCallback(f,{timeout:1200}):f(),on?560:270)};
