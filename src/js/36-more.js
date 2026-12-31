@@ -1,6 +1,6 @@
 /* ---------- more than the briefing. The voice tells the story; the post turns it over once more, and shows where it leads (docs/APP.md).
    Each idea has one switch here, so that one of them can stay off by itself: 0 is off, and the post is then as it was before ---------- */
-const MORE={second:1,thread:1,words:1,back:1,moved:1,week:1,tries:1,real:1,years:1,floors:1};for(const k of(Q.get('off')||'').split(','))if(k in MORE)MORE[k]=0;
+const MORE={second:1,thread:1,words:1,back:1,moved:1,week:1,tries:1,real:1,years:1,floors:1,worlds:1};for(const k of(Q.get('off')||'').split(','))if(k in MORE)MORE[k]=0;
 /* ---- how the posts are joined: data/links.json (scripts/make_links.py). names {id: name}, posts {key: {d, t: thread, to, join, top, a, l, w: when, sub}},
    next {key: {k, d, t}} for a story that moved on, words {key: words} for the verses of the first week, met {word: [[key, day, where]]} ---- */
 let LK2=null,LKP=null;const links=()=>LKP||(LKP=getJ('data/links.json').then(j=>{if(!isObj(j)||!isObj(j.posts)){LKP=null;return null}

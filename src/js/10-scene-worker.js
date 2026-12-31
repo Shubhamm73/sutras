@@ -88,7 +88,20 @@ const wants=sp=>{const p=sp.how=='counts'?'space':sp.place||'table';return[...[s
  fetchAll=sp=>{for(const f of wants(sp))if(!NOFR.test(f))pic(ART+f).catch(()=>{})};
 let Q=[],busy=false;
 const next=async()=>{if(busy)return;const m=Q.shift();if(!m)return;busy=true;try{if(LT!==m.lt)LT=m.lt;DPR=m.dpr;OUT=[];const t=await flat(await mk(m.sp));postMessage({id:m.id,t,b:OUT},OUT)}catch(x){postMessage({id:m.id,err:String(x&&x.message||x)})}busy=false;next()};
+/* for the worlds (43): one grey picture in one light, as a picture of its own. A place melts into the page on every side */
+const inked=async m=>{const im=await pic(ART+(m.kind=='place'||m.kind=='glow'?`bk-${m.n}.webp`:`p/${m.n}.webp`)),f=m.w&&m.w<im.width?m.w/im.width:1,c=cv(Math.round(im.width*f),Math.round(im.height*f)),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,c.width,c.height);LT=m.lt;const d=x.getImageData(0,0,c.width,c.height),p=d.data,k=m.k||1,w=c.width,h=c.height,sm=(a,b,v)=>{v=(v-a)/(b-a);v=v<0?0:v>1?1:v;return v*v*(3-2*v)};
+ if(m.kind!='thing'){const T=lut(m.hex);for(let i=0;i<p.length;i+=4){const g=p[i]/255,X=(i/4%w)/w,Y=(i/4/w|0)/h;let I=Math.min(1,(1-Math.exp(-g*g*k*1.25))*1.08)*1023+(rnd()-.5)*10*(g>.05);const j=(I<0?0:I>1023?1023:I|0)*3;p[i]=T[j];p[i+1]=T[j+1];p[i+2]=T[j+2];let a=255*sm(0,.16,Y)*sm(1,.8,Y)*sm(0,.12,X)*sm(1,.86,X);
+   /* light alone: what is dark lets the water behind it through */if(m.kind=='glow'&&!m.lt){const b=Math.max(p[i],p[i+1],p[i+2],1);p[i]=p[i]*255/b;p[i+1]=p[i+1]*255/b;p[i+2]=p[i+2]*255/b;a*=b/255}else if(m.kind=='glow'){const b=Math.max(1,255-Math.min(p[i],p[i+1],p[i+2]));for(let j=i;j<i+3;j++)p[j]=255-(255-p[j])*255/b;a*=b/255}p[i+3]=a}}
+ else{const T=lut(m.hex,'thing');for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;const L=p[i]/255,em=Math.min(1,Math.max(0,(L-.4)*7)),j=(Math.min(1,Math.max(0,(L*1.05*(1-em)+em*Math.min(.96,.3+L*.75))*k+.012))*1023|0)*3;p[i]=T[j];p[i+1]=T[j+1];p[i+2]=T[j+2]}}
+ x.putImageData(d,0,0);return c};
+/* a whole picture: its place, the things in it and their lights, melted at the edge */
+const whole=async m=>{const k=2,c=cv(412*k,360*k),x=c.getContext('2d'),B=await inked({kind:'place',n:m.bg,hex:m.hex,k:1.15,lt:m.lt}),had=new Map();x.scale(k,k);x.drawImage(B,-20,0,452,360);
+ for(const o of m.on){if(o.length>5){const[n,hex,g,X,Y,w]=o,q=n+hex+g;if(!had.has(q))had.set(q,await inked({kind:'thing',n,hex,k:g,lt:m.lt}));const T=had.get(q),h=w*T.height/T.width;x.drawImage(T,X-w/2,Y-h,w,h)}
+  else{const[X,Y,R,col,a]=o,g=x.createRadialGradient(X,Y,0,X,Y,R),s=n=>`rgba(${col},${n*a})`;g.addColorStop(0,s(1));g.addColorStop(.25,s(.52));g.addColorStop(.55,s(.16));g.addColorStop(1,s(0));x.fillStyle=g;x.fillRect(X-R,Y-R,2*R,2*R)}}
+ x.globalCompositeOperation='destination-in';x.scale(1,360/412);const g=x.createRadialGradient(206,206,82,206,206,218);g.addColorStop(0,'#000');g.addColorStop(.42,'rgba(0,0,0,.92)');g.addColorStop(.75,'rgba(0,0,0,.4)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,412,412);return c};
+const ink=async m=>(await(m.kind=='whole'?whole:inked)(m)).transferToImageBitmap();
 onmessage=e=>{const m=e.data;if(m.init){ART=m.art;PC=m.things;return}if(m.pre){for(const sp of m.pre)fetchAll(sp);return}
+ if(m.ink){ink({...m.ink,lt:m.lt}).then(b=>postMessage({id:m.id,b},[b]),x=>postMessage({id:m.id,err:String(x)}));return}
  if(m.drop){const i=Q.findIndex(q=>q.id==m.drop);if(i>=0){Q.splice(i,1);postMessage({id:m.drop,err:'passed'})}return}
  fetchAll(m.sp);Q.push(m);next()};
 }
