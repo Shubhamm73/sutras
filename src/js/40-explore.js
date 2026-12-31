@@ -3,7 +3,7 @@
 function run(e,next){const s=e._s,h=el('feed');const foot=el('more-end');s.append(h,foot);let busy=false,done=false;const obsN=new IntersectionObserver(E=>{for(const x of E){const b=x.target.querySelector('.box');if(x.isIntersecting)fill(b,x.target._o);else empty(b)}},{root:s,rootMargin:'90% 0px 120% 0px'});
  const L=new Set(),obsV=new IntersectionObserver(E=>{for(const x of E)x.isIntersecting?L.add(x.target):L.delete(x.target);pump()},{root:s});const pump=turnRun(L);s.addEventListener('scroll',()=>{pump();roll2(s)},{passive:true});
  const more=async()=>{if(busy||done)return;busy=true;const r=await next().catch(()=>null);busy=false;if(!e.isConnected)return;if(!r){done=true;foot.textContent='';return}if(r.head)h.append(el('dh',esc(r.head),'h2'));for(const p of r.posts){const a=postEl2(p);h.append(a);obsN.observe(a);obsV.observe(a)}if(s.scrollHeight<s.clientHeight*2.5)more()};
- new IntersectionObserver(E=>{if(E[0].isIntersecting)more()},{root:s,rootMargin:'0px 0px 160% 0px'}).observe(foot);more();return h}
+ new IntersectionObserver(E=>{if(E[E.length-1].isIntersecting)more()},{root:s,rootMargin:'0px 0px 160% 0px'}).observe(foot);more();return h}
 const postEl2=p=>{learnPosts([p]);const a=postEl(p);for(const o of[near,vis,eye,foot])o.unobserve(a);const f=$('.acts',a);if(f)foot.unobserve(f);return a};
 let r2=0;const roll2=s=>{const y=s.scrollTop,d=y-r2;r2=y;if(Math.abs(d)<200)navShow(y<60||d<0)};
 function olderOpen(){const e=layer('older',`<header class="lh"><h1>Older posts</h1></header>`,{label:'Older posts'});e.append(el('bk',ic('back'),'button'));$('.bk',e).setAttribute('aria-label','Back');$('.bk',e).onclick=back;
