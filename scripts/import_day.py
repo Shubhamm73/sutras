@@ -98,7 +98,7 @@ SPARES = []
 
 def ageless(p):
     t = ' '.join(map(str, [p.get('top'), *(p.get('turn') or []), p.get('line')]))
-    return p.get('sub') not in ('news', 'sport', 'ai') and p.get('mood') != 'grim' and not any(p.get(k) for k in ('after', 'kept', 'ph')) \
+    return p.get('sub') not in ('news', 'sport', 'ai') and p.get('mood') != 'grim' and not any(p.get(k) for k in ('after', 'kept', 'ph', 'thread')) \
         and not re.search(r'\b(yesterday|today’s|(this|last|next) (week|month|year|winter|summer)|this morning|on (mon|tues|wednes|thurs|fri|satur|sun)day)\b', t, re.I)
 
 
@@ -195,6 +195,21 @@ def clean3(d, live, old=None):
             print(f'::warning title=Not told aloud: {p["key"]}::' + '; '.join(f))
         if f:
             p.pop('tell', None)
+    pieces, ctx = [], day3.context(d['date'], d)   # what a post gives beyond its telling: a faulty piece goes, and nothing else with it
+    for p in day3.posts_of(d):
+        f = {} if p.get('key') in by else day3.X.faults(p, ctx)
+        for x in day3.piece_live(p, fetch) if live and p.get('key') not in by else []:
+            f.setdefault(x.split(':')[0].split('.')[0].split()[0], []).append(x)
+        for part, why in f.items():
+            if day3.X.has(p, part):
+                day3.X.drop(p, part)
+                pieces.append([p['key'], part, why[0]])
+                print(f'::warning title={p["key"]}: {part} left out::' + '; '.join(why))
+    w = day3.X.week_faults(d, ctx)
+    if w:
+        d.pop('week', None)
+        pieces.append(['the day', 'week', w[0]])
+        print('::warning title=The week left out::' + '; '.join(w))
     keep = []
     for p in day3.posts_of(d):   # of two posts that tell one idea, or share a key, the later one goes
         twin = next((q for q in keep if q['key'] == p['key'] or day3.same_idea(day3.stems(q.get('idea')), day3.stems(p.get('idea')))), None)
@@ -214,7 +229,7 @@ def clean3(d, live, old=None):
     d = {k: v for k, v in d.items() if k not in ('cut', 'made', 'read', 'raised', 'dropped')}
     d['posts'] = keep
     if old is not None:
-        if left_out:
+        if left_out or pieces:
             fail('a corrected post does not pass (above); the published day stays as it is')
         d['made'] = {**(old.get('made') or {}), 'at': datetime.now(IST).replace(microsecond=0).isoformat(), 'text': day3.script_hash(d)}
         d['mkt'] = old.get('mkt') or d.get('mkt')   # the table has its own way in (--markets)
@@ -244,7 +259,7 @@ def clean3(d, live, old=None):
         bar.append(f'only {n} of {len(d["posts"])} stories can be told aloud. ' + '; '.join(f'{k}: {x}' for k, x in quiet[:8]))
     d['made'] = {'rules': day3.RULES, 'at': datetime.now(IST).replace(microsecond=0).isoformat(),
                  'checks': ['format', 'voice', 'proofs copied', 'no repeats'] + ([note] if live else []),
-                 'left_out': left_out, 'untold': quiet, 'bar': bar or 'passed', 'text': day3.script_hash(d)}
+                 'left_out': left_out, 'untold': quiet, **({'pieces': pieces} if pieces else {}), 'bar': bar or 'passed', 'text': day3.script_hash(d)}
     for x in bar:
         print(f'::warning title=Not recorded until this is put right and the file is pushed again (DAILY-EDITION.md, Publish)::{x}')
     if day:
@@ -379,6 +394,8 @@ def put(d, ds, again=True):
     write(hp, json.dumps(hist, ensure_ascii=False))
     if again:
         keep_recording(d, ds)
+    import make_links   # how the posts hang together (data/links.json)
+    make_links.write()
     # the one dictionary of terms (scripts/terms.py, DATA-SPEC 3.26) follows every import, correction and redo
     import subprocess
     subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'terms.py')], check=True)

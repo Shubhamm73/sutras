@@ -15,9 +15,10 @@ import difflib, functools, glob, hashlib, html, json, os, re, sys
 from datetime import date, datetime, timedelta, timezone
 
 import check_day as C
+import extra as X
 import voice as V
 
-RULES = '4.2'               # goes up with every change to the writing rules or this file; written into the day as `made`
+RULES = '5.0'               # goes up with every change to the writing rules or this file; written into the day as `made`
 SUBS = ('shloka', 'shastra', 'man', 'shayari', 'poem', 'book', 'saying', 'people', 'ai', 'sport', 'power', 'news', 'world')
 OLD_SUBS = {'thinkers': 'book', 'science': 'world', 'cricket': 'sport'}   # 24 December 2026 only
 SHOWN = {**{s: 1 for s in SUBS}, 'world': 3}      # the first 15: the day for someone new
@@ -32,8 +33,8 @@ CORNERS = ('physics', 'chemistry', 'biology', 'body', 'animals', 'plants', 'ocea
 MOODS = ('light', 'warm', 'calm', 'tense', 'grim')
 GENTLE = ('calm', 'warm')     # what may follow a sad story; nothing light until one of these has been told
 FIELDS = {'key', 'sub', 'side', 'idea', 'mood', 'top', 'turn', 'line', 'more', 'say', 's', 'proof', 'ph', 'scene', 'after', 'new',
-          'kept', 'verse', 'who', 'work', 'at', 'do', 'corner', 'shelf', 'tell'}   # say: only in posts finished before 27 December 2026; nothing reads it
-DAY_FIELDS = {'fmt', 'date', 'updated', 'posts', 'tomorrow', 'hello', 'bye', 'mkt', 'made', 'dropped', 'cut', 'read', 'raised'}   # the last three: older files. Nothing reads them any more
+          'kept', 'verse', 'who', 'work', 'at', 'do', 'corner', 'shelf', 'tell', 'second', 'thread', 'when', 'try', 'real'}   # say: only in posts finished before 27 December 2026; nothing reads it
+DAY_FIELDS = {'fmt', 'date', 'updated', 'posts', 'tomorrow', 'week', 'hello', 'bye', 'mkt', 'made', 'dropped', 'cut', 'read', 'raised'}   # the last three: older files. Nothing reads them any more
 N_POSTS, MIN_LIVE = (18, 20), 14
 HAND_IN = 26                  # the first 20 are the day; what comes after them waits in data/bank.json, when it never ages
 TONES = ('verse', 'poem', 'sad', 'news', 'friend', 'play', 'story')   # how a story is told; scripts/make_talk.py says each to the voice in a few words
@@ -98,6 +99,23 @@ def same_idea(a, b):
     return n >= 2 and n / min(len(a), len(b)) >= .75
 
 
+def same_story(p, taken):
+    """the same plant, person or trick under another headline: five rare words in common (25 and 28 December 2026 both told why chillies
+    burn us and not birds, 28 and 31 December both that the touch-me-not remembers). (the told post, the words) or (None, [])"""
+    mark = lambda i, k, t: _stems(f'{i or ""} {str(k or "").replace("-", " ")} {t or ""}')
+    S = [mark(e.get('i'), e.get('k'), e.get('t')) for e in taken]
+    me, n = mark(p.get('idea'), p.get('key'), p.get('top')), {}
+    for s in S:
+        for x in s & me:
+            n[x] = n.get(x, 0) + 1
+    for e, s in zip(taken, S):
+        w = sorted((x for x in s & me if n[x] <= 2 and len(x) > 2), key=lambda x: (n[x], x))
+        if len(w) >= SAME_STORY and e.get('k') != p.get('key'):
+            return e, w
+    return None, []
+
+
+SAME_STORY = 5
 HIS_TURN = 4   # how many of his poets may be chosen from, in each kind
 
 
@@ -116,6 +134,34 @@ def waiting_corners(ds):
             if p.get('sub') == 'world':
                 last[p.get('corner')] = d['date']
     return sorted(CORNERS, key=lambda c: (last.get(c, ''), CORNERS.index(c)))
+
+
+def books():
+    return json.load(open(os.path.join(C.ROOT, 'lib', 'scriptures.json'), encoding='utf-8'))
+
+
+def book_of(p, B=None):
+    """which book of lib/scriptures.json a shloka or a shastra comes from"""
+    v = p.get('verse') or {}
+    t = f'{v.get("by") if p.get("sub") == "shloka" else p.get("work")}'.lower()
+    return next((b['id'] for b in (B or books()).get(p.get('sub'), []) if any(n in t for n in b['names'])), '')
+
+
+def waiting_books(ds):
+    """{kind: its books, whoever is most overdue first, as (book, the day of its last turn)}, and yesterday's"""
+    B, out, yest = books(), {}, {}
+    D = [d for d in past_days3(ds) if d.get('fmt') == 3]
+    for sub in ('shloka', 'shastra'):
+        last = {}
+        for d in D:
+            for p in posts_of(d):
+                if p.get('sub') == sub and book_of(p, B):
+                    last[book_of(p, B)] = d['date']
+        yest[sub] = {book_of(p, B) for d in D[-1:] for p in posts_of(d) if p.get('sub') == sub} - {''}
+        old = date.fromisoformat(ds) - timedelta(days=9)
+        late = lambda b: (date.fromisoformat(ds) - date.fromisoformat(last.get(b['id'], str(old)))).days / b['every']
+        out[sub] = [(b, last.get(b['id'])) for b in sorted(B[sub], key=late, reverse=True)]
+    return out, yest
 
 
 def posts_of(d):
@@ -215,8 +261,8 @@ def shape_faults(p, old=False):
             if len(V.words(x if isinstance(x, str) else str(x.get('a')) if isinstance(x, dict) else '')) > 85:
                 bad('a paragraph in more is over 85 words; it looks like a wall on a phone. Cut it or split it')
         tot = len(V.words(' '.join(x if isinstance(x, str) else f'{x.get("q")} {x.get("a")}' for x in more if isinstance(x, (str, dict)))))
-        if not 60 <= tot <= 260:
-            bad(f'more is {tot} words in all; about 90 to 180 is a story, more is an article')
+        if not 40 <= tot <= 260:
+            bad(f'more is {tot} words in all; about 60 to 150 is plenty, more is an article')
         if q > 1 or (q and (p.get('mood') == 'grim' or p.get('sub') in VERSE)):
             bad('at most one question in more, and none on a grim post or one with a verse')
         terms = V.TERM.findall(' '.join(x if isinstance(x, str) else str(x.get('a')) for x in more if isinstance(x, (str, dict))))
@@ -227,7 +273,7 @@ def shape_faults(p, old=False):
                 bad(f'{{{w}|...}}: the meaning is one plain sentence')
     if V.TERM.search(str(p.get('top')) + ' '.join(p['turn']) + str(p.get('line'))):
         bad('{word|meaning} belongs in more only; the face needs no dictionary')
-    for t in C.walk_strings({k: v for k, v in p.items() if k not in ('s', 'ph', 'proof', 'tell')}):
+    for t in C.walk_strings({k: {a: b for a, b in v.items() if a != 'words'} if k == 'verse' and isinstance(v, dict) else v for k, v in p.items() if k not in ('s', 'ph', 'proof', 'tell', 'second', 'thread', 'when', 'try', 'real')}):
         if re.search(r'[<>`\\]|["]|\*', t[1]):
             bad(f'{t[0]} holds a character the page can’t show plainly (straight quotes, <, >, * or a backslash). Use “ ” and ’')
             break
@@ -276,6 +322,16 @@ def proof_faults(p):
     for n, q in pr:
         if not 3 <= len(q.split()) <= 60:
             out.append(f'a proof is one sentence or part of one, 3 to 60 words, copied exactly: {q[:60]!r}')
+    out += figure_faults(p)
+    said = ' '.join([str(p.get('idea')), text_of(p), json.dumps({k: v for k, v in (p.get('verse') or {}).items() if k != 'words'}, ensure_ascii=False), str(p.get('who')), str(p.get('work'))])
+    if not any(C.DEVA.search(q) for _, q in pr) and len(C.idea_stems(said) & C.idea_stems(' '.join(q for _, q in pr))) < 3:
+        out.append('the proof is about something else: it shares hardly a word with the post. Copy the page’s sentence that your turn rests on')
+    return out
+
+
+def figure_faults(p):
+    """every figure on a face stands in a quoted line of a source"""
+    out, s, pr = [], p['s'], p['proof']
     have = [x for _, q in pr for x in _nums(V.norm(q))]
     raw = ' '.join([q for _, q in pr] + [u for _, u in s])
     for m, v, dp in dict.fromkeys(_nums(' '.join([str(p.get('top')), *(p.get('turn') or []), str(p.get('line'))]))):
@@ -284,9 +340,6 @@ def proof_faults(p):
         if re.search(rf'(?<!\d){re.escape(m.strip("₹$€£%,"))}(?!\d)', raw):
             continue
         out.append(f'the figure {m} on the face is in no proof. Add the source’s sentence that gives it, or leave the figure out')
-    said = ' '.join([str(p.get('idea')), text_of(p), json.dumps(p.get('verse') or {}, ensure_ascii=False), str(p.get('who')), str(p.get('work'))])
-    if not any(C.DEVA.search(q) for _, q in pr) and len(C.idea_stems(said) & C.idea_stems(' '.join(q for _, q in pr))) < 3:
-        out.append('the proof is about something else: it shares hardly a word with the post. Copy the page’s sentence that your turn rests on')
     return out
 
 
@@ -336,6 +389,10 @@ def verse_faults(p, W, printed, no):
             out.append('a shloka stands in Devanagari, copied letter by letter from a good edition')
         if v.get('tr') and v['tr'] != 'Sutras' and not C._tr_ok('tr. ' + str(v['tr'])):
             out.append(f'verse.en is our own plain words, or a translation from before {C.PD_YEAR} named in tr')
+        if f'{v.get("by")} {v.get("at")}' in books()['told']:
+            out.append(f'{v.get("by")} {v.get("at")} was shown before 24 December; choose another verse')
+        if re.search('[\u0951-\u0954\u1cd0-\u1cff\ua8e0-\ua8f1]', ' '.join(lines)):
+            out.append('a Vedic verse stands without its accent marks (the small strokes over and under the letters): the reader and the voice trip on them')
         for ln in lines:
             n = _deva(ln)
             if n in printed:
@@ -440,8 +497,8 @@ def tell_faults(p):
     n = len(p.get('s') or []) + len(s)
     if not (isinstance(pr, list) and all(isinstance(x, list) and len(x) == 2 and isinstance(x[0], int) and 1 <= x[0] <= n and isinstance(x[1], str) and 3 <= len(x[1].split()) <= 60 for x in pr)):
         return out + [f'tell.proof is [[page, "the page’s own words"], ...], 3 to 60 words each, where pages 1 to {n} are those in s and then those in tell.s']
-    if not pr and mood != 'grim' and sec > 40:
-        out.append('tell.proof is empty: the telling brings one true thing the page hasn’t got. Copy the words it stands on, from a page in s or a new one in tell.s')
+    if not pr and mood != 'grim' and sec > 40 and not p.get('second'):
+        out.append('tell.proof is empty: without a second turn, the telling brings one true thing the page hasn’t got. Copy the words it stands on, from a page in s or a new one in tell.s')
     return out + heard_faults(p)
 
 
@@ -587,6 +644,10 @@ def post_faults(p, ctx):
             if same_idea(idea, stems(e.get('i'))) or same_idea(stems(p.get('top')), stems(e.get('t'))):
                 out.append(f'this was told before: “{e.get("t")}” ({e.get("d")}). Choose another idea; if a story moved on, set after to {e.get("k")!r} and tell what changed')
                 break
+        else:
+            e, w = same_story(p, ctx['past'])
+            if e:
+                out.append(f'this is the story of {e.get("d")} again in other words: “{e.get("t")}” ({e.get("k")}; both have {", ".join(w[:6])}). Choose another; if it moved on, set after to {e.get("k")!r}')
     elif p['after'] not in ctx['keys']:
         out.append(f'after {p["after"]!r} is no earlier post (python3 scripts/check_day.py --brief lists the running stories)')
     if p.get('sub') == 'book' and p.get('who') and p.get('work'):
@@ -779,7 +840,18 @@ def day_faults(d, live=False):
         late = [c for c in cs if c in CORNERS and c not in wait[:len(cs) + 2]]
         if late:
             out.append(f'{", ".join(late)} had a turn not long ago; these corners have waited longest: {", ".join(wait[:len(cs) + 2])}')
-        out += bar_faults(d)
+        out += bar_faults(d) + X.day_faults(d)
+        try:
+            wait, yest = waiting_books(str(d.get('date')))
+        except ValueError:
+            wait, yest = {}, {}
+        for sub in wait:
+            got = [(p.get('key'), book_of(p)) for p in P if p.get('sub') == sub]
+            for k, b in got:
+                if b and b in yest[sub]:
+                    out.append(f'{k}: yesterday’s {sub} came from the same book; take one that waits: {", ".join(x["n"] for x, _ in wait[sub][:3])}')
+                elif b and len(got) == 1 and b not in [x['id'] for x, _ in wait[sub][:4]]:
+                    out.append(f'{k}: its book had a turn not long ago; these have waited longest for a {sub}: {", ".join(x["n"] for x, _ in wait[sub][:4])}')
     if not live and P and len(str(P[0].get('top') or '')) > FIRST_TOP:
         out.append(f'the first post’s top is {len(P[0]["top"])} characters; {FIRST_TOP} at most, so a small phone shows the picture and the turn beginning. Shorten it or open with another')
     out += order_faults(P)
@@ -912,8 +984,9 @@ def context(ds, incoming=None, with_shelf=True):
         month = str(date.fromisoformat(ds) - timedelta(days=30))
     except ValueError:
         month = ''
+    import make_links
     return {'past': P + sh, 'keys': {e['k'] for e in P} | {e['k'] for e in sh if e['k']}, 'W': W, 'no': C.roster()['no'], 'printed': printed, 'works': works,
-            'authors': authors, 'photos': photos, 'promise': promise, 'month': month}
+            'authors': authors, 'photos': photos, 'promise': promise, 'month': month, 'links': make_links.make(), 'date': ds}
 
 
 HARD = re.compile(r'date is |two posts share a key|\d+ posts; a day has|.* are the same idea$')   # what a day can't go live with; the rest is style
@@ -1076,6 +1149,26 @@ def tell_live(p, fetch=None):
     return out
 
 
+def piece_live(p, fetch=None):
+    """the second turn's proofs on their pages, and whether the real thing's photo is still there"""
+    out, get = [], fetch or C.fetch_page
+    try:
+        P = X.pages(p)
+    except (IndexError, TypeError, ValueError, KeyError):
+        return []   # its shape is wrong, and X.faults says so
+    for u, q in P:
+        st, h = get(u)
+        if st == 'gone':
+            out.append(f'second: the page {u} does not open')
+        elif st == 'ok' and not h.lstrip().startswith('%PDF') and _has_story(h) and _flat(q) not in _flat(h) and _flat(q) not in _raw(h):
+            near = _nearest(q, h)
+            out.append(f'second.proof is not on the page word for word: “{q[:110]}”' + (f'. The page says: “{near[:200]}”' if near else ''))
+    for x in ('u', 'pg'):
+        if isinstance(p.get('real'), dict) and str(p['real'].get(x)).startswith('https://') and get(p['real'][x])[0] == 'gone':
+            out.append(f'real: the photo {p["real"][x]} does not open')
+    return out
+
+
 # ---------- for check_day.py ----------
 def check(D, published=False):
     """published: a day already in data/, as the import left it (posts may have been left out, and later rules may differ)"""
@@ -1089,6 +1182,12 @@ def check(D, published=False):
         f = [] if kind_faults(p) or posts_of(D.d).index(p) >= N_POSTS[1] and not p.get('tell') else tell_faults(p)
         if f:
             by.setdefault(str(p.get('key')), []).extend(f)
+    if not published:   # the pieces beyond the telling: the writer puts them right; the import only takes a faulty one out
+        ctx = context(str(D.d.get('date', '')), D.d)
+        for p in posts_of(D.d):
+            for f in X.faults(p, ctx).values() if not kind_faults(p) else []:
+                by.setdefault(str(p.get('key')), []).extend(f)
+        day += X.week_faults(D.d, ctx)
     for k, f in by.items():
         for x in f:
             D.bad(k, x)
@@ -1106,7 +1205,7 @@ def check_live(D):
     by, note = live_faults(D.d)
     print('Sources: ' + note)
     for p in posts_of(D.d):
-        for x in tell_live(p) if p.get('tell') and not tell_faults(p) else []:
+        for x in (tell_live(p) if p.get('tell') and not tell_faults(p) else []) + piece_live(p):
             D.bad(str(p.get('key')), x)
     for k, f in by.items():
         for x in f:
@@ -1154,9 +1253,17 @@ def brief(day=None):
                     print(f'     a place to start: “{y["first"]}” ({y["from"]}); {" and ".join(y["read"])}')
                 if x['id'] in held:
                     print(f'     already in the reserve, so take another poem: {", ".join(held[x["id"]])}')
+    wait, yest = waiting_books(ds)
+    print('\nBOOKS for the shloka and the shastra, longest waiting first. Take one of the first few.')
+    for sub in wait:
+        print(f' {sub}:')
+        for b, last in wait[sub][:4]:
+            print(f'  {b["n"]}, last {last or "never"}. Read it at {b["read"]}.' + (f' {b["note"]}.' if b.get('note') else ''))
+        if yest[sub]:
+            print(f'  not today, it had yesterday: {", ".join(b["n"] for b, _ in wait[sub] if b["id"] in yest[sub])}')
     sv = {v for k, v in ctx['printed'].items() if C.DEVA.search(k)}
-    if sv:
-        print('\nSHLOKAS already shown: ' + '; '.join(sorted(sv)))
+    print('VERSES already shown: ' + '; '.join(sorted(sv | set(books()['told']))))
+    print_threads(ctx['links'], ds)
     pic = [f'{s.get("a")}+{s.get("b")}' for d in past_days3(ds) if d['date'] >= ctx['month'] for s in (p.get('scene') or {} for p in posts_of(d)) if s.get('a')]
     if pic:
         print('\nPICTURES of the last month, not again as the same pair: ' + ', '.join(pic))
@@ -1179,6 +1286,34 @@ def brief(day=None):
         for x, t in tops:
             print(f'  {x} {t}')
     return 0
+
+
+def print_threads(L, ds):
+    """the threads, with the posts a new one could hang on"""
+    by = {}
+    for k, e in L['posts'].items():
+        if e.get('t') and e['d'] < ds:
+            by.setdefault(e['t'], []).append((e['d'], k, e['top']))
+    if not by:
+        return
+    print('\nTHREADS, and their latest posts: `name` as it stands here, `to` one of these keys. A new name is welcome when none fits.')
+    for t in sorted(by, key=lambda t: max(by[t]), reverse=True)[:THREADS]:
+        P = sorted(by[t], reverse=True)
+        print(f'  {L["names"][t]} ({len(P)})')
+        for d, k, top in P[:3]:
+            print(f'    {k}: {top}')
+    try:
+        day = date.fromisoformat(ds)
+    except ValueError:
+        return
+    if day.weekday() == 6:
+        print('\nTHE WEEK, for Sunday’s piece (`week`): the posts of the last seven days')
+        for k, e in L['posts'].items():
+            if str(day - timedelta(days=7)) <= e['d'] < ds:
+                print(f'  {e["d"]}  {k}: {e["top"]}')
+
+
+THREADS = 40
 
 
 def taken(ideas):

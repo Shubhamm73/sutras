@@ -1,0 +1,177 @@
+{
+ "about": "The books a shloka and a shastra come from, and how they take turns (Shubham, 30 December 2026: the Vedas too). every: about how many days pass before the book's next turn in that kind; `python3 scripts/check_day.py --brief` lists who has waited longest. names: how verse.by or work names it, in small letters. read: where its Sanskrit and an old translation stand; copy the Sanskrit from one, check it letter by letter on another. told: verses shown before 24 December, not again. Never dropped: the four Vedas. Adding a book is welcome.",
+ "told": [
+  "Rig Veda 1.164.46",
+  "Rig Veda 10.191.2",
+  "Rig Veda 1.89.1"
+ ],
+ "shloka": [
+  {
+   "id": "gita",
+   "n": "Bhagavad Gita",
+   "every": 2.4,
+   "names": [
+    "gita"
+   ],
+   "read": "gitasupersite.iitk.ac.in and sanskritdocuments.org"
+  },
+  {
+   "id": "rig",
+   "n": "Rig Veda",
+   "every": 6,
+   "names": [
+    "rig",
+    "ṛgveda",
+    "rigveda"
+   ],
+   "read": "wisdomlib.org (Wilson, 1866, with the Sanskrit), sa.wikisource.org, sacred-texts.com/hin/rigveda (Griffith, 1896)",
+   "note": "Hymns by many poets: a gambler, a frog, a wife, the one who asks who made it all. Say whose hymn it is"
+  },
+  {
+   "id": "atharva",
+   "n": "Atharva Veda",
+   "every": 10,
+   "names": [
+    "atharva"
+   ],
+   "read": "sa.wikisource.org, en.wikisource.org (Whitney, 1905), sacred-texts.com/hin (Bloomfield, 1897)",
+   "note": "The home, sickness, sleep, a wedding, a field. A charm is a rite of its time, never a cure"
+  },
+  {
+   "id": "yajur",
+   "n": "Yajur Veda",
+   "every": 13,
+   "names": [
+    "yajur",
+    "vajasaneyi",
+    "taittiriya samhita"
+   ],
+   "read": "sa.wikisource.org, sacred-texts.com/hin/wyv (Griffith, 1899) and /hin/yv (Keith, 1914)",
+   "note": "Its 40th chapter is the Isha Upanishad: name both"
+  },
+  {
+   "id": "sama",
+   "n": "Sama Veda",
+   "every": 45,
+   "names": [
+    "sama veda",
+    "samaveda",
+    "sāma"
+   ],
+   "read": "sacred-texts.com/hin/sv.htm (Griffith, 1893)",
+   "note": "Nearly all its verses are sung from the Rig Veda: say so"
+  },
+  {
+   "id": "upanishad",
+   "n": "an Upanishad",
+   "every": 9,
+   "names": [
+    "upanishad"
+   ],
+   "read": "sanskritdocuments.org, wisdomlib.org (Max Müller, 1879 to 1884)"
+  },
+  {
+   "id": "subhashita",
+   "n": "a subhashita: Bhartrihari, the Hitopadesha, the Panchatantra, Vidura, Chanakya",
+   "every": 8,
+   "names": [
+    "bhartrihari",
+    "hitopadesha",
+    "panchatantra",
+    "vidura",
+    "chanakya",
+    "niti",
+    "subhashita",
+    "mahabharata",
+    "ramayana"
+   ],
+   "read": "sanskritdocuments.org, wisdomlib.org"
+  }
+ ],
+ "shastra": [
+  {
+   "id": "mahabharata",
+   "n": "the Mahabharata",
+   "every": 5,
+   "names": [
+    "mahabharata"
+   ],
+   "read": "sacred-texts.com/hin/maha (Ganguli, 1883 to 1896), sanskritdocuments.org"
+  },
+  {
+   "id": "upanishad",
+   "n": "an Upanishad",
+   "every": 5,
+   "names": [
+    "upanishad"
+   ],
+   "read": "wisdomlib.org, sacred-texts.com/hin (Max Müller)"
+  },
+  {
+   "id": "veda",
+   "n": "the Vedas and their Brahmanas",
+   "every": 7,
+   "names": [
+    "veda",
+    "brahmana",
+    "rig",
+    "atharva",
+    "yajur",
+    "sama veda"
+   ],
+   "read": "the same places as under shloka",
+   "note": "A hymn or a story told as something that happened to somebody: the gambler and his dice (Rig Veda 10.34), Sarama and the cattle thieves (10.108), peace under one roof (Atharva Veda 3.30)"
+  },
+  {
+   "id": "gita",
+   "n": "the Gita",
+   "every": 9,
+   "names": [
+    "gita"
+   ],
+   "read": "gitasupersite.iitk.ac.in"
+  },
+  {
+   "id": "ramayana",
+   "n": "the Ramayana",
+   "every": 9,
+   "names": [
+    "ramayana"
+   ],
+   "read": "valmikiramayan.net, sacred-texts.com/hin/rama (Griffith)"
+  },
+  {
+   "id": "arthashastra",
+   "n": "the Arthashastra",
+   "every": 9,
+   "names": [
+    "arthashastra"
+   ],
+   "read": "wisdomlib.org (Shamasastry, 1915)"
+  },
+  {
+   "id": "yoga",
+   "n": "the Yoga Sutra",
+   "every": 10,
+   "names": [
+    "yoga sutra",
+    "yogasutra",
+    "patanjali"
+   ],
+   "read": "sacred-texts.com/hin (Johnston, 1912), wisdomlib.org"
+  },
+  {
+   "id": "niti",
+   "n": "the Panchatantra, the Hitopadesha, Vidura, Bhartrihari",
+   "every": 8,
+   "names": [
+    "panchatantra",
+    "hitopadesha",
+    "vidura",
+    "bhartrihari",
+    "niti"
+   ],
+   "read": "wisdomlib.org, sacred-texts.com"
+  }
+ ]
+}
