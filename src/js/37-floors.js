@@ -32,7 +32,7 @@ function floorsInto(e,p){if(!floorsOn(p))return;const s=e._s,seen=new Set([p.key
  const more=async()=>{if(busy||done)return;busy=1;const n=await next().catch(()=>null);busy=0;if(!e.isConnected)return;if(!n){end();return}
   const P=n.q||p,k=p.key+F.length,f=el('flo m-'+P.mood,floorHTML(n.ask,n.s,n.q),'section');f.dataset.id=P.id;f._p=P;f._own=!!n.q;f.setAttribute('aria-label',(n.s||n.q).top);
   f._o=n.q?sceneOf(n.q):n.s.scene&&thingOK(n.s.scene.a)?sceneOf({...p,ph:null,scene:n.s.scene,key:k}):sceneOf({sub:p.sub,top:n.s.top,turn:n.s.turn,line:n.s.line,mood:p.mood,key:k,id:p.id});
-  COL(f,f._o);f._w=$('.well',f);[f._a,f._b]=$$('.lip',f);$('.box',f)._p=P;if(n.q)learnPosts([n.q]);foot.before(f);F.push(f);put(f,0);near.observe(f);vis.observe(f);if(foot.getBoundingClientRect().top<innerHeight*2.6)more()};
+  COL(f,f._o);f._w=$('.well',f);[f._a,f._b]=$$('.lip',f);$('.box',f)._p=P;if(n.q)learnPosts([n.q]);foot.before(f);F.push(f);put(f,0);near.observe(f);vis.observe(f);/* asked again from the start: a foot that stayed in reach would never be called a second time */watch2.unobserve(foot);watch2.observe(foot)};
  const watch2=new IntersectionObserver(E=>{if(E[0].isIntersecting)more()},{root:s,rootMargin:'0px 0px 170% 0px'});
  s.addEventListener('scroll',()=>{go();for(const f of F)if(f._own&&!f._rd&&$('.acts',f).getBoundingClientRect().top<innerHeight){f._rd=1;markSeen(f._p.id);markRead(f._p)}},{passive:true});
  setTimeout(()=>{if(e.isConnected)watch2.observe(foot)},RM.matches?60:700)}
