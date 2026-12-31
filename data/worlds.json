@@ -1,0 +1,247 @@
+{
+ "v": 1,
+ "worlds": [
+  {
+   "id": "sea",
+   "name": "The sea",
+   "way": "down",
+   "sub": "Six stories on one line, from the wind down to where no light goes.",
+   "light": "sea",
+   "scene": {
+    "how": "under",
+    "a": "rowboat",
+    "b": "whale",
+    "light": "sea",
+    "light2": "ice",
+    "place": "water"
+   },
+   "end": "That’s the bottom, for now.",
+   "stops": [
+    {
+     "k": "baudelaire-albatros-deck",
+     "d": "2026-12-27",
+     "art": "albatross",
+     "sh": "Above the water",
+     "t": "Up here the albatross is the prince of the clouds. Down on the deck, sailors laugh at how it walks.",
+     "b": "That is Baudelaire, in 1861. The wings that carry it through a storm are the same ones it trips on."
+    },
+    {
+     "k": "coastline-paradox-rulers",
+     "d": "2026-12-29",
+     "art": "coast",
+     "sh": "Where the land stops",
+     "t": "How long is this coast? Pick up a shorter ruler and it grows.",
+     "b": "With a 100 km stick, Britain’s coast is about 2,800 km. Cut the stick in half and it is about 3,400. The bends were always there."
+    },
+    {
+     "k": "friendly-floatees-pacific-gyre",
+     "d": "2026-12-26",
+     "art": "toys",
+     "sh": "On the surface",
+     "t": "In January 1992 a storm took twelve boxes off a cargo ship. One let out 28,800 bath toys.",
+     "b": "Beach walkers wrote down where they washed up, and an ocean had a stopwatch. Once round the North Pacific takes about three years."
+    },
+    {
+     "k": "draupner-rogue-wave-1995",
+     "d": "2026-12-29",
+     "art": "wave",
+     "sh": "When the surface stands up",
+     "t": "On New Year’s Day 1995 a laser on a North Sea rig saw a wave 25.6 metres tall.",
+     "b": "The sea around it was near 12. The people who ran the rig thought the tool had gone wrong. Sailors had been saying it for centuries."
+    },
+    {
+     "k": "gita-2-70-ocean-and-rivers",
+     "d": "2026-12-29",
+     "art": "level",
+     "sh": "The level",
+     "t": "The ocean never dries up and never floods, however many rivers arrive.",
+     "b": "Bhagavad Gita 2.70. Watch the line. Everything pours in, and it doesn’t move."
+    },
+    {
+     "k": "greenland-shark-eye-age",
+     "d": "2026-12-31",
+     "art": "lamp",
+     "sh": "Where no light goes",
+     "t": "She has been down here for centuries.",
+     "b": "The biggest Greenland shark they checked was somewhere between 272 and 512 years old. There are no hard bones to count, so they read her age from the lens of her eye."
+    }
+   ]
+  },
+  {
+   "id": "money",
+   "name": "Money, up close",
+   "way": "along",
+   "sub": "One coin rolls down one street. Watch who touches it.",
+   "light": "gold",
+   "scene": {
+    "how": "reaches",
+    "a": "chai",
+    "b": "bank",
+    "light": "lamp",
+    "light2": "gold",
+    "place": "street"
+   },
+   "end": "That’s where the coin stops, for now.",
+   "stops": [
+    {
+     "k": "small-upi-buzz-stops",
+     "d": "2026-12-24",
+     "art": "chai",
+     "sh": "It starts at the chai stall.",
+     "t": "You pay, and your phone buzzes before the glass reaches you.",
+     "b": "From 1 January the bank must text you only above ₹500. Those texts had a price, about ₹15 a quarter, and it was yours.",
+     "n": "24 December"
+    },
+    {
+     "k": "splitting-the-bill-orders",
+     "d": "2026-12-25",
+     "art": "table",
+     "sh": "Then six friends sit down.",
+     "t": "“We’ll just split it equally.” Suddenly everyone wants the expensive starter.",
+     "b": "Tested in a real restaurant. Told that the bill would be split, groups of six ordered far more than when each paid their own."
+    },
+    {
+     "k": "dual-mrp-new-can",
+     "d": "2026-12-27",
+     "art": "tags",
+     "sh": "Next door, the same drink costs more.",
+     "t": "Two prices on one bottle were banned in 2018.",
+     "b": "So the bottle changed. New names that you only see inside airports, and in July 2026 a slightly bigger can.",
+     "n": "27 December"
+    },
+    {
+     "k": "sunk-cost-theatre-tickets",
+     "d": "2026-12-28",
+     "art": "stage",
+     "sh": "You’ve paid. Now you have to like it.",
+     "t": "Twenty minutes into a dull film, you stay, because of the ticket.",
+     "b": "In 1985 theatre-goers got the same seats at three prices, by chance. Those who paid in full went to the most plays, for the first half of the season at least."
+    },
+    {
+     "k": "health-insurance-room-rent-xray",
+     "d": "2026-12-26",
+     "art": "bed",
+     "sh": "One floor up, everything costs more.",
+     "t": "Take the better room, and the X-ray goes up too.",
+     "b": "Same machine, down the same hall. One adviser’s example is ₹500 from a shared room and ₹1,000 from a private one.",
+     "n": "26 December"
+    },
+    {
+     "k": "customer-always-right-tom",
+     "d": "2026-12-29",
+     "art": "tom",
+     "sh": "Somebody is paid to be blamed.",
+     "t": "“The customer is always right.” So a shop needs a Tom.",
+     "b": "In 1910 the papers were joking about a man whose whole job was to be fired in front of angry shoppers. Six times, on a light day."
+    },
+    {
+     "k": "rbi-upi-auto-100-penalty",
+     "d": "2026-12-26",
+     "art": "bank",
+     "sh": "Sometimes it gets lost on the way.",
+     "t": "The money left you, and never reached him.",
+     "b": "The bank has until the next day to send it back. After that it owes you ₹100 a day, and you don’t have to ask.",
+     "n": "26 December"
+    },
+    {
+     "k": "ikea-effect-own-work",
+     "d": "2026-12-31",
+     "art": "chair",
+     "sh": "And at home, it buys you an evening’s work.",
+     "t": "You’d pay 63% more for the box you put together yourself.",
+     "b": "Only if you got to finish it, though. Stop halfway, and the love is gone."
+    }
+   ]
+  },
+  {
+   "id": "people",
+   "name": "What people do",
+   "way": "in",
+   "sub": "Start with a full classroom. Then keep going in.",
+   "light": "dusk",
+   "scene": {
+    "how": "inside",
+    "a": "person-stand",
+    "b": "two-talking",
+    "light": "dusk",
+    "light2": "lamp",
+    "place": "room"
+   },
+   "end": "And you’re out in the street again.",
+   "stops": [
+    {
+     "k": "any-doubts-silence",
+     "d": "2026-12-25",
+     "art": "class",
+     "sh": "Sixty calm faces.",
+     "t": "“Any doubts?” Everybody studies their notebook.",
+     "b": "Not one student asked for help. Yet they guessed that 37% of the others would have."
+    },
+    {
+     "k": "men-apologize-threshold",
+     "d": "2026-12-27",
+     "art": "fight",
+     "sh": "Two of them, after a fight.",
+     "t": "He didn’t refuse to say sorry.",
+     "b": "In twelve nights of diaries, men apologised as often as women once they saw a hurt, 81% each. They saw fewer."
+    },
+    {
+     "k": "unexpected-text-check-in",
+     "d": "2026-12-26",
+     "art": "phone",
+     "sh": "A message nobody sent.",
+     "t": "“Hey, hope you’re good.” You type it, and delete it.",
+     "b": "Over 5,900 people tried it. Every time, the friend liked the hello more than the sender had guessed."
+    },
+    {
+     "k": "men-shock-button-alone",
+     "d": "2026-12-26",
+     "art": "button",
+     "sh": "Alone, with nothing to do.",
+     "t": "Fifteen minutes, no phone, and one button that hurts.",
+     "b": "Twelve of the eighteen men in a small 2014 study pressed it. One man pressed it 190 times."
+    },
+    {
+     "k": "kleck-strenta-fake-scar",
+     "d": "2026-12-27",
+     "art": "mirror",
+     "sh": "What the mirror didn’t show.",
+     "t": "She painted a scar on your cheek. Then, without telling you, she wiped it off.",
+     "b": "You’d still come back sure that the stranger had stared."
+    },
+    {
+     "k": "adam-smith-china-earthquake-finger",
+     "d": "2026-12-30",
+     "art": "finger",
+     "sh": "Your finger, and the whole world.",
+     "t": "A far earthquake, and he sleeps. His own little finger, and he can’t.",
+     "b": "Adam Smith wrote that in 1759. He wasn’t calling anyone cruel. Far things look small."
+    },
+    {
+     "k": "milgram-subway-seat",
+     "d": "2026-12-27",
+     "art": "train",
+     "sh": "One seat, and no excuse.",
+     "t": "“May I please have your seat?” 56% stood up.",
+     "b": "The hard part was asking. Most of the students who had to do it froze on the train."
+    },
+    {
+     "k": "harvard-study-eighty-five-years",
+     "d": "2026-12-28",
+     "art": "chairs",
+     "sh": "What was left at eighty.",
+     "t": "It wasn’t his cholesterol.",
+     "b": "In 724 men followed since 1938, the best clue at fifty to who’d be healthy at eighty was how happy they were with their people."
+    },
+    {
+     "k": "cctv-bystanders-step-in",
+     "d": "2026-12-28",
+     "art": "crowd",
+     "sh": "And back out in the street.",
+     "t": "“Nobody will help.” In 91% of 219 filmed fights, somebody did.",
+     "b": "The bigger the crowd, the likelier it was that one of them walked over."
+    }
+   ]
+  }
+ ]
+}
