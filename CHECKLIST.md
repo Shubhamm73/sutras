@@ -4,6 +4,16 @@
 "Always make sure polished, refined, and smooth like butter experience across all app is a must have and non-negotiable."
 Nothing goes live that misses this: every tap, swipe, screen and transition, including older parts that a change touches, is checked on screen at phone, tablet landscape and laptop sizes and timed for smoothness (scripts/feel_check.mjs and scripts/scroll_perf.mjs) before it is pushed.
 
+## 31 Dec 2026: the next level, in five stages (his ask, 11:49 AM IST: "there is no limit to get as much information as they want and as immersive experience as any possible application can provide"; 12:23 PM: "build everything from 'The plan'")
+Each stage goes live when it is smooth on every tap at phone, tablet landscape and laptop. "Pause" stops the work at a safe step; "restart" goes on from there.
+- [x] 1 The one movement: whatever opens can be caught on its way by a finger, held, and sent back or on. Floors: a post doesn't end; the thread hangs down and the page parts along it, first the second turn, then the older posts of its thread. Checked in Chrome at every size.
+- [ ] 1 His own hand on it: S23, tablet, MacBook (Safari).
+- [ ] 2 Three worlds (The sea; Money, up close; What people do), and stepping back to where every world hangs as a thread.
+- [ ] 3 Ask Sutras: answers only from its own posts and their pages, on free models, while the app is for him.
+- [ ] 4 A world, one step a day, after the fifteenth post.
+- [ ] 5 Six more worlds, two at a time.
+- [ ] Two extra floors for three posts a day, written with the edition: not in the rules yet.
+
 ## 31 Dec 2026: more than the briefing tells (his ask, 30 Dec 2:23 PM IST: "I find nothing else to do in the Sutras"; "So all the ideas will go live tomorrow"; the screens: "Put them live", 11:48 AM), rules 5.0
 - [x] 1 A second turn: once a post was heard, its page shows what comes after it, which the recording doesn't tell. In the fuller story it is always there. 16 of the posts of 31 December have one.
 - [x] 2 Long threads: a post hangs on an older one by a line that is true of both; the loose end under it opens the whole thread.

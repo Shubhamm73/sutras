@@ -1,6 +1,6 @@
 /* ---------- more than the briefing. The voice tells the story; the post turns it over once more, and shows where it leads (docs/APP.md).
    Each idea has one switch here, so that one of them can stay off by itself: 0 is off, and the post is then as it was before ---------- */
-const MORE={second:1,thread:1,words:1,back:1,moved:1,week:1,tries:1,real:1,years:1};for(const k of(Q.get('off')||'').split(','))if(k in MORE)MORE[k]=0;
+const MORE={second:1,thread:1,words:1,back:1,moved:1,week:1,tries:1,real:1,years:1,floors:1};for(const k of(Q.get('off')||'').split(','))if(k in MORE)MORE[k]=0;
 /* ---- how the posts are joined: data/links.json (scripts/make_links.py). names {id: name}, posts {key: {d, t: thread, to, join, top, a, l, w: when, sub}},
    next {key: {k, d, t}} for a story that moved on, words {key: words} for the verses of the first week, met {word: [[key, day, where]]} ---- */
 let LK2=null,LKP=null;const links=()=>LKP||(LKP=getJ('data/links.json').then(j=>{if(!isObj(j)||!isObj(j.posts)){LKP=null;return null}
@@ -40,7 +40,7 @@ const wordsFor=p=>!MORE.words||!p.verse?[]:p.verse.words&&p.verse.words.length?p
 const plainW=w=>w.normalize('NFC').replace(/[।॥,.;:!?’'“”"|]/g,'').replace(/[ःंम्]+$/,'').trim();
 function wordVerse(v,W){let n=0;const L=v.lines.map(l=>{const H=[];let s=l;/* the longest words first, so one word never opens inside another */const hit=W.map((w,i)=>[w[0],i]).sort((a,b)=>b[0].length-a[0].length);let o='';let i=0;while(i<s.length){const h=hit.find(([w])=>s.startsWith(w,i)&&(w.length>3||(i==0||/[\s\-।]/.test(s[i-1]))&&/^$|[\s\-।॥,.!?]/.test(s[i+w.length]||''))&&!/[\u0900-\u0903\u093a-\u094f]/.test((s[i+w.length]||'').replace('ऽ',''))&&!H.includes(w));if(h){H.push(h[0]);n++;o+=`<button class="wd1" data-w="${h[1]}">${esc(h[0])}</button>`;i+=h[0].length}else o+=esc(s[i++])}return`<span>${o}</span>`});
  return n?`<div class="verse wv${/[\u0900-\u097f]/.test(v.lines[0])?' dv':''}" lang="${/[\u0900-\u097f]/.test(v.lines[0])?'hi':'en'}">${L.join('')}</div>${v.by?`<p class="by">${esc(v.own?'After '+v.by:v.by)}</p>`:''}<div class="wx" aria-live="polite"><p class="wh">Touch a word.</p></div>`:''}
-function wordTap(b){const a=b.closest('.story'),p=a._p,w=wordsFor(p)[+b.dataset.w],x=$('.wx',a),on=b.classList.contains('on');$$('.wd1.on',a).forEach(z=>z.classList.remove('on'));if(on||!w){x.innerHTML='<p class="wh">Touch a word.</p>';return}b.classList.add('on');buzz(4);
+function wordTap(b){const a=b.closest('.story,.flo'),p=a._p,w=wordsFor(p)[+b.dataset.w],x=$('.wx',a),on=b.classList.contains('on');$$('.wd1.on',a).forEach(z=>z.classList.remove('on'));if(on||!w){x.innerHTML='<p class="wh">Touch a word.</p>';return}b.classList.add('on');buzz(4);
  const m=MORE.thread&&LK2&&LK2.met[plainW(w[0])],o=(m||[]).filter(z=>z[0]!=p.key)[0];
  x.innerHTML=`<p class="wm"><b>${esc(w[0])}</b> ${esc(w[1])}</p>${w[2]?`<p class="wfr">${esc(w[2])}</p>`:''}${o?`<button class="wo" data-openid="p:${esc(o[0])}" data-d="${esc(o[1])}">You met it in ${esc(o[2])}, ${dlong(o[1])}</button>`:''}`;
  if(!RM.matches)x.animate([{opacity:0,transform:'translate3d(0,-4px,0)'},{opacity:1,transform:'none'}],{duration:200,easing:'ease-out'})}
