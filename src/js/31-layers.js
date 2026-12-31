@@ -29,7 +29,7 @@ function layer(cls,html,o={}){const e=el('layer '+cls,null,'section');e.setAttri
  const L={e,close:o.close,tab:o.tab,back:document.activeElement};LAY.push(L);if(!o.quiet)history.pushState({l:LAY.length},'');document.documentElement.classList.add('over');homeOff();LAY.slice(0,-1).forEach(x=>x.e.inert=true);
  if(!o.step){e.before(el('dim'));if(!RM.matches&&o.anim!==0){e._at=innerWidth;layGo(e,0,0,1)}else layPut(e,0)}
  swipe(e);e.focus({preventScroll:true});navPaint();return e}
-function drop(L,fast){if(L.tab){pageOff(L,fast);return}if(L.close)try{L.close()}catch(x){}if(L.e._x.step){L.e._x.step.close(fast,()=>L.back);return}const e=L.e,d=dimOf(e),fin=()=>{e.remove();if(d)d.remove()};
+function drop(L,fast){if(L.tab){pageOff(L,fast);return}if(L.e._x.step){L.e._x.step.close(fast,()=>L.back);return}const e=L.e,d=dimOf(e),fin=()=>{e.remove();if(d)d.remove()};if(L.close)try{L.close()}catch(x){}
  e.classList.add('go');if(fast||RM.matches)fin();else{const m=moving(e)&&e._m.to>0?e._m:layGo(e,1);m.f=fin;setTimeout(fin,1e3)}
  try{L.back&&L.back.isConnected&&L.back.focus({preventScroll:true})}catch(x){}}
 function popTo(n,fast){while(LAY.length>n)drop(LAY.pop(),fast);LAY.forEach((x,i)=>x.e.inert=i<LAY.length-1);homeOff();document.documentElement.classList.toggle('over',LAY.length>0);navPaint()}
