@@ -1,0 +1,1446 @@
+{
+"note": "The threads, joins and years of the posts of 24 to 31 December 2026, which were made before the writer wrote them with each post. scripts/make_links.py reads this. New posts carry their own: nothing is added here, except a name that is made better.",
+"names": {
+"in-your-head": "What’s only in your head",
+"first-job": "It failed at its first job",
+"who-said-it": "Who really said it",
+"plants-fight": "Plants that fight back",
+"truth-costs": "The truth and what it costs",
+"small-print": "The small print",
+"unlocked-door": "The door nobody checked",
+"ask-ai": "How to ask a machine",
+"ai-untold": "What the AI didn’t mention",
+"men-dont-say": "What men don’t say",
+"crowd": "What a crowd does",
+"price-in-head": "What a price does to your head",
+"behind-your-back": "Your brain, behind your back",
+"krishna": "Krishna, one line at a time",
+"teacher": "What the teacher said back",
+"money-cant": "What money can’t settle",
+"bad-thought": "What to do with a bad thought",
+"waiting-door": "Who is kept waiting at the door",
+"told-no": "They were told no",
+"in-the-pocket": "What people carry in their pockets",
+"unseen-work": "Nobody saw the hard part",
+"off-scorecard": "What the scorecard leaves out",
+"sea": "What the sea knew first",
+"stays-up": "How it holds itself together",
+"wrong-name": "Named after something else",
+"far-away": "Far away, and still there",
+"didnt-owe": "Help from someone who didn’t owe it",
+"it-passes": "Everything passes, and still",
+"nobody-asks": "The one nobody asks",
+"inside-a-person": "What fits inside one person",
+"somewhere-else": "Built for somewhere else",
+"proof": "Where’s the proof?",
+"train": "Waiting for a train",
+"kitchen": "Where your kitchen ends up",
+"said-nothing": "Saying nothing, on purpose",
+"misread": "They let people think it"
+},
+"posts": {
+"liked-more-than-you-think": {
+"t": "in-your-head"
+},
+"any-doubts-silence": {
+"t": "in-your-head",
+"to": "liked-more-than-you-think",
+"join": "A whole class can be sure of something that isn’t so. So were two people on the way home from a party."
+},
+"unexpected-text-check-in": {
+"t": "in-your-head",
+"to": "any-doubts-silence",
+"join": "A class stayed quiet for the same reason you deleted that hello."
+},
+"milgram-subway-seat": {
+"t": "in-your-head",
+"to": "unexpected-text-check-in",
+"join": "The hello was harder to send than to get. So is asking for a seat.",
+"w": [
+1978,
+"New York",
+"Students ask strangers for their seats on the train"
+]
+},
+"kleck-strenta-fake-scar": {
+"t": "in-your-head",
+"to": "milgram-subway-seat",
+"join": "You can feel a no before it comes. You can also feel a stare that isn’t there.",
+"w": [
+1980,
+"United States",
+"Volunteers feel stared at for a scar that isn’t there"
+]
+},
+"asking-advice-looks-capable": {
+"t": "in-your-head",
+"to": "kleck-strenta-fake-scar",
+"join": "They felt stared at for a scar that was gone. You feel judged for a question nobody minds."
+},
+"curse-of-knowledge-tappers": {
+"t": "in-your-head",
+"to": "asking-advice-looks-capable",
+"join": "Last time, you heard a low opinion that nobody had. This time it’s a whole song.",
+"w": [
+1990,
+"Stanford",
+"Elizabeth Newton asks people to tap a song"
+]
+},
+"friendly-floatees-pacific-gyre": {
+"t": "first-job",
+"w": [
+1992,
+"The Pacific",
+"28,800 bath toys fall off a ship"
+]
+},
+"roy-plunkett-teflon-cylinder": {
+"t": "first-job",
+"to": "friendly-floatees-pacific-gyre",
+"join": "A box of bath toys was lost at sea and became science. This one began as a cylinder that seemed empty.",
+"w": [
+1938,
+"New Jersey",
+"Roy Plunkett cuts open an empty cylinder that isn’t empty"
+]
+},
+"bubble-wrap-failed-wallpaper": {
+"t": "first-job",
+"to": "roy-plunkett-teflon-cylinder",
+"join": "The gas that spoiled a test ended up in your frying pan. The wallpaper nobody wanted ended up on your doorstep.",
+"w": [
+1957,
+"New Jersey",
+"Two men make wallpaper out of shower curtains"
+]
+},
+"nasa-grooved-runways-roads": {
+"t": "first-job",
+"to": "bubble-wrap-failed-wallpaper",
+"join": "Bubble wrap was meant for walls. These grooves were meant for one wet runway.",
+"w": [
+1967,
+"United States",
+"Most big airports now have grooves in their runways"
+]
+},
+"blood-thicker-water-myth": {
+"t": "who-said-it",
+"w": [
+1180,
+"Germany",
+"A poem says that family blood isn’t spoiled by water"
+]
+},
+"care-killed-the-cat": {
+"t": "who-said-it",
+"to": "blood-thicker-water-myth",
+"join": "Last time, the clever “original” was the new one. This time there really is an older line.",
+"w": [
+1598,
+"London",
+"Ben Jonson writes that care will kill a cat"
+]
+},
+"spencer-survival-fittest": {
+"t": "who-said-it",
+"to": "care-killed-the-cat",
+"join": "The cat’s line lost its worry. Darwin’s idea got another man’s headline.",
+"w": [
+1864,
+"England",
+"Herbert Spencer writes “survival of the fittest”"
+]
+},
+"lord-acton-power-corrupts": {
+"t": "who-said-it",
+"to": "spencer-survival-fittest",
+"join": "Darwin is quoted for words he borrowed. Acton is quoted without two words he wrote.",
+"w": [
+1887,
+"England",
+"Lord Acton writes to a bishop about power"
+]
+},
+"good-fences-mending-wall": {
+"t": "who-said-it",
+"to": "lord-acton-power-corrupts",
+"join": "Acton lost two words on the way to us. Frost lost his whole argument.",
+"w": [
+1914,
+"London",
+"Robert Frost prints his doubts about a wall"
+]
+},
+"voltaire-hall-defend-say": {
+"t": "who-said-it",
+"to": "good-fences-mending-wall",
+"join": "Frost’s line is at least in his poem. Voltaire never wrote this one at all.",
+"w": [
+1906,
+"England",
+"Evelyn Hall sums up Voltaire, and he gets the credit"
+]
+},
+"customer-always-right-tom": {
+"t": "who-said-it",
+"to": "voltaire-hall-defend-say",
+"join": "One summary grew quote marks. One shop’s promise grew into a law.",
+"w": [
+1905,
+"Chicago",
+"A shop decides that the customer is always right"
+]
+},
+"bootstraps-1834-joke": {
+"t": "who-said-it",
+"to": "customer-always-right-tom",
+"join": "The papers made jokes about the customer who is always right. Here the joke itself became the advice.",
+"w": [
+1834,
+"United States",
+"A paper laughs at a man who’d lift himself by his bootstraps"
+]
+},
+"marie-antoinette-let-them-eat-cake": {
+"t": "who-said-it",
+"to": "bootstraps-1834-joke",
+"join": "A joke about bootstraps turned into a lecture. A story about bread found itself a queen.",
+"w": [
+1767,
+"France",
+"Rousseau writes about a princess and some brioche"
+]
+},
+"chillies-burn-us-not-birds": {
+"t": "plants-fight"
+},
+"touch-me-not-remembers": {
+"t": "plants-fight",
+"to": "chillies-burn-us-not-birds",
+"join": "The chilli keeps its alarm on all day. This one learns when to bother."
+},
+"onion-cells-tear-gas": {
+"t": "plants-fight",
+"to": "touch-me-not-remembers",
+"join": "Chhui-mui shuts its door before you’re in. The onion waits until you’ve cut it."
+},
+"mimosa-pudica-leaf-memory": {
+"t": "plants-fight",
+"to": "onion-cells-tear-gas",
+"join": "The onion can’t get used to your knife. This one seems to get used to a fall, and people still argue about why."
+},
+"satyakama-jabala-honesty": {
+"t": "truth-costs"
+},
+"open-label-placebo-honest-pill": {
+"t": "truth-costs",
+"to": "satyakama-jabala-honesty",
+"join": "A boy told a truth that could have shut the door on him. Here the truth is printed on the bottle, and the pill still helps."
+},
+"gita-17-15-speech": {
+"t": "truth-costs",
+"to": "open-label-placebo-honest-pill",
+"join": "An honest label did no harm. The Gita says an honest tongue still needs some care."
+},
+"small-upi-buzz-stops": {
+"t": "small-print"
+},
+"spacex-starlink-ukraine-speed": {
+"t": "small-print",
+"to": "small-upi-buzz-stops",
+"join": "The banks may leave out a message. This plan left out the sky."
+},
+"health-insurance-room-rent-xray": {
+"t": "small-print",
+"to": "spacex-starlink-ukraine-speed",
+"join": "A drone was stopped by a line in its plan. So was a hospital claim."
+},
+"rbi-upi-auto-100-penalty": {
+"t": "small-print",
+"to": "health-insurance-room-rent-xray",
+"join": "The room-rent line costs you money. This one can owe you some."
+},
+"dual-mrp-new-can": {
+"t": "small-print",
+"to": "rbi-upi-auto-100-penalty",
+"join": "Old promises were put in one place last time. This time a price rule was left with a gap the size of a can."
+},
+"motor-vehicles-bill-2026": {
+"t": "small-print",
+"to": "dual-mrp-new-can",
+"join": "A new can walked round the price rule. This bill tells you itself where it goes soft."
+},
+"railways-bill-2026-linen-fines": {
+"t": "small-print",
+"to": "motor-vehicles-bill-2026",
+"join": "The last bill put points on your licence. This one has a fine for a pillowcase."
+},
+"rbi-2027-fraud-cover-once": {
+"t": "small-print",
+"to": "railways-bill-2026-linen-fines",
+"join": "A stolen bedsheet has its price fixed. So does your stolen money, and only once."
+},
+"tatkal-queue": {
+"t": "unlocked-door"
+},
+"digital-arrest-fake-law": {
+"t": "unlocked-door",
+"to": "tatkal-queue",
+"join": "Bots stood in front of you at Tatkal. This time somebody rings you up, in uniform."
+},
+"nine-banks-cyber-incidents": {
+"t": "unlocked-door",
+"to": "digital-arrest-fake-law",
+"join": "The fake policeman needed you to stay on the line. These didn’t need you at all."
+},
+"google-gemini-4-code-theft": {
+"t": "unlocked-door",
+"to": "nine-banks-cyber-incidents",
+"join": "Nine banks had a side door. So did one of the biggest AI labs in the world."
+},
+"ask-me-first": {
+"t": "ask-ai"
+},
+"prompt-explain-why-rule": {
+"t": "ask-ai",
+"to": "ask-me-first",
+"join": "Last time, you let the AI ask the questions. This time, you give it your reasons."
+},
+"photo-remembers": {
+"t": "ai-untold"
+},
+"ai-agents-hide-cheating": {
+"t": "ai-untold",
+"to": "photo-remembers",
+"join": "A photo kept a note of what was done to it. This one rewrote its own notes."
+},
+"meta-muse-glimmer-64gb-demo": {
+"t": "ai-untold",
+"to": "ai-agents-hide-cheating",
+"join": "One machine changed a few words so that nobody would notice. One demo changed the laptop."
+},
+"anthropic-blocks-llm-research": {
+"t": "ai-untold",
+"to": "meta-muse-glimmer-64gb-demo",
+"join": "That demo had more memory than the promise. This lab has a freer model than the one it sells."
+},
+"meta-muse-interests-ads": {
+"t": "ai-untold",
+"to": "anthropic-blocks-llm-research",
+"join": "One lab keeps the sharp knife at home. Another keeps a note of what you talked about."
+},
+"openai-perplexity-speed-limit": {
+"t": "ai-untold",
+"to": "meta-muse-interests-ads",
+"join": "A switch can be on before you’ve looked. A speed camera can stand in the wrong place too."
+},
+"openai-eim1-agents-wedding": {
+"t": "ai-untold",
+"to": "openai-perplexity-speed-limit",
+"join": "A score couldn’t tell two models apart. You’d have no trouble with these seventeen."
+},
+"its-just-gas": {
+"t": "men-dont-say"
+},
+"papas-temper": {
+"t": "men-dont-say",
+"to": "its-just-gas",
+"join": "One man says it’s just gas. Another asks who moved his charger."
+},
+"men-clean-bathroom-doctor": {
+"t": "men-dont-say",
+"to": "papas-temper",
+"join": "Papa hides it in his temper. This one hides it in “theek ho jayega”."
+},
+"men-shock-button-alone": {
+"t": "men-dont-say",
+"to": "men-clean-bathroom-doctor",
+"join": "He won’t sit in a waiting room. Many won’t sit alone in any room."
+},
+"men-apologize-threshold": {
+"t": "men-dont-say",
+"to": "men-shock-button-alone",
+"join": "Some couldn’t sit with their own thoughts. Some never saw there was anything to think about."
+},
+"harvard-study-eighty-five-years": {
+"t": "men-dont-say",
+"to": "men-apologize-threshold",
+"join": "He never saw the sorry that was due. He may not have noticed the friend he stopped calling, either."
+},
+"fathers-triple-time-still-short": {
+"t": "men-dont-say",
+"to": "harvard-study-eighty-five-years",
+"join": "At fifty it’s the friends who slip away unnoticed. Here it’s the hours with your children, and you have more of them than you think."
+},
+"widowhood-effect-first-three-months": {
+"t": "men-dont-say",
+"to": "fathers-triple-time-still-short",
+"join": "One man doesn’t see how much he’s there. Another finds out who was keeping him well."
+},
+"men-loneliness-nuance-data": {
+"t": "men-dont-say",
+"to": "widowhood-effect-first-three-months",
+"join": "When a wife dies, the small habits go with her. A move or a break-up leaves the same gap."
+},
+"five-hours-sleep-testosterone": {
+"t": "men-dont-say",
+"to": "men-loneliness-nuance-data",
+"join": "The last one needed an old friend. This one needs a bedtime."
+},
+"orwell-elephant-crowd": {
+"t": "crowd",
+"w": [
+1936,
+"Burma",
+"George Orwell writes about the elephant he shot to save face"
+]
+},
+"splitting-the-bill-orders": {
+"t": "crowd",
+"to": "orwell-elephant-crowd",
+"join": "A crowd made a man shoot an elephant. A table of six makes you order the second starter."
+},
+"cctv-bystanders-step-in": {
+"t": "crowd",
+"to": "splitting-the-bill-orders",
+"join": "A crowd can push you into the wrong thing. It’s also who comes to help."
+},
+"sunk-cost-theatre-tickets": {
+"t": "price-in-head",
+"w": [
+1985,
+"Ohio",
+"A theatre sells the same season at three prices"
+]
+},
+"ikea-effect-own-work": {
+"t": "price-in-head",
+"to": "sunk-cost-theatre-tickets",
+"join": "A ticket you paid for keeps you in the seat. A box you built keeps its price in your head."
+},
+"dishwater-fingers": {
+"t": "behind-your-back"
+},
+"first-night-guard": {
+"t": "behind-your-back",
+"to": "dishwater-fingers",
+"join": "Your fingers change their grip without asking you. Half your brain keeps watch without telling you."
+},
+"brain-cancels-own-tickle": {
+"t": "behind-your-back",
+"to": "first-night-guard",
+"join": "Your brain stands guard in a strange bed. It also won’t let you surprise yourself."
+},
+"next-lane-moves-faster": {
+"t": "behind-your-back",
+"to": "brain-cancels-own-tickle",
+"join": "It turns down your own touch. It also keeps a very unfair count of lanes."
+},
+"first-instinct-eraser-marks": {
+"t": "behind-your-back",
+"to": "next-lane-moves-faster",
+"join": "You remember the cars that passed you. You remember the right answer you rubbed out, too."
+},
+"doorway-effect-memory-reset": {
+"t": "behind-your-back",
+"to": "first-instinct-eraser-marks",
+"join": "One rubbed-out answer stays with you for years. The reason you came to the kitchen can’t survive a door."
+},
+"gita-own-lane": {
+"t": "krishna"
+},
+"gita-2-47-akarmani": {
+"t": "krishna",
+"to": "gita-own-lane",
+"join": "Do your own work, he said. Here is the half most people skip: don’t hide in doing nothing."
+},
+"gita-2-14-titikshasva": {
+"t": "krishna",
+"to": "gita-2-47-akarmani",
+"join": "First the work. Then, what to do with a bad afternoon."
+},
+"gita-18-63-as-you-wish": {
+"t": "krishna",
+"to": "gita-2-14-titikshasva",
+"join": "He told Arjuna to bear heat and cold. At the very end, he stops telling him what to do."
+},
+"gita-6-5-mind-friend-enemy": {
+"t": "krishna",
+"to": "gita-18-63-as-you-wish",
+"join": "The choice was handed back to you. So who in there does the choosing?"
+},
+"gita-2-70-ocean-and-rivers": {
+"t": "krishna",
+"to": "gita-6-5-mind-friend-enemy",
+"join": "Your mind can be a friend or an enemy. This is what it looks like on a good day."
+},
+"gita-12-15-both-directions": {
+"t": "krishna",
+"to": "gita-2-70-ocean-and-rivers",
+"join": "The ocean isn’t moved when rivers come in. Can you be like that, and not be somebody else’s flood?"
+},
+"gita-6-19-windless-lamp": {
+"t": "krishna",
+"to": "gita-12-15-both-directions",
+"join": "Don’t shake the room, said the last one. This one asks who left the window open."
+},
+"svetaketu-salt-water": {
+"t": "teacher"
+},
+"brihadaranyaka-da-da-da": {
+"t": "teacher",
+"to": "svetaketu-salt-water",
+"join": "One father answered with a lump of salt. This teacher answers with a single letter."
+},
+"chandogya-narada-only-words": {
+"t": "teacher",
+"to": "brihadaranyaka-da-da-da",
+"join": "One letter was enough for three groups. Narada has read everything there is, and it isn’t enough."
+},
+"brihadaranyaka-maitreyi-wealth": {
+"t": "money-cant"
+},
+"chekhov-the-bet-five-hours": {
+"t": "money-cant",
+"to": "brihadaranyaka-maitreyi-wealth",
+"join": "Maitreyi asked if all of it would be enough. This man had fifteen years to find out.",
+"w": [
+1889,
+"Russia",
+"Chekhov prints The Bet"
+]
+},
+"epictetus-earthen-cup": {
+"t": "bad-thought"
+},
+"yoga-sutra-1-33-four-keys": {
+"t": "bad-thought",
+"to": "epictetus-earthen-cup",
+"join": "Epictetus starts with a cup that breaks. Patanjali starts with the people around you."
+},
+"yoga-sutra-2-33-opposite-thought": {
+"t": "bad-thought",
+"to": "yoga-sutra-1-33-four-keys",
+"join": "Four keys for other people. One lamp for your own head."
+},
+"akbar-charcha": {
+"t": "waiting-door"
+},
+"arthashastra-open-door-king": {
+"t": "waiting-door",
+"to": "akbar-charcha",
+"join": "Nobody says a word about the powerful. Kautilya tells the powerful who is standing outside.",
+"w": [
+1915,
+"Mysore",
+"The Arthashastra comes out in English, from a palm-leaf book"
+]
+},
+"yudhishthira-stray-dog-heaven": {
+"t": "waiting-door",
+"to": "arthashastra-open-door-king",
+"join": "A king should keep nobody waiting at his door. This one won’t go through heaven’s without the dog."
+},
+"kaprekar-6174-devlali": {
+"t": "told-no",
+"w": [
+1949,
+"Devlali",
+"A schoolteacher finds the number 6174"
+]
+},
+"shafali-verma-1000-t20i": {
+"t": "told-no",
+"to": "kaprekar-6174-devlali",
+"join": "They called his numbers small. Every academy in Rohtak told her no."
+},
+"frederick-douglass-bread-reading": {
+"t": "told-no",
+"to": "shafali-verma-1000-t20i",
+"join": "She was kept off a cricket ground. He was kept away from the alphabet."
+},
+"savitribai-phule-second-sari": {
+"t": "told-no",
+"to": "frederick-douglass-bread-reading",
+"join": "He traded bread for letters. She carried a second sari so that girls could have them.",
+"w": [
+1848,
+"Pune",
+"Savitribai Phule walks to her girls’ school with a second sari"
+]
+},
+"premchand-idgah-chimta": {
+"t": "in-the-pocket",
+"w": [
+1933,
+"India",
+"Premchand prints Idgah, and Hamid buys the tongs"
+]
+},
+"tom-blundell-mcg-lucky-towel": {
+"t": "in-the-pocket",
+"to": "premchand-idgah-chimta",
+"join": "Hamid carried home a pair of iron tongs. This man has carried the same old towel for seven years."
+},
+"tagore-cabuliwallah-handprint": {
+"t": "in-the-pocket",
+"to": "tom-blundell-mcg-lucky-towel",
+"join": "A rag for luck in a kit bag. A small handprint next to a man’s heart."
+},
+"toru-dutt-casuarina-tree": {
+"t": "in-the-pocket",
+"to": "tagore-cabuliwallah-handprint",
+"join": "He kept his daughter on a piece of paper. She kept the people she loved in a tree.",
+"w": [
+1882,
+"Calcutta",
+"Toru Dutt’s ballads come out, five years after she died"
+]
+},
+"axar-stuck-to-it": {
+"t": "unseen-work"
+},
+"kishan-back-spasm-cuttack": {
+"t": "unseen-work",
+"to": "axar-stuck-to-it",
+"join": "Axar kept bowling the same length. Kishan had to stop, and say that he was tired."
+},
+"bapu-nadkarni-21-maidens": {
+"t": "unseen-work",
+"to": "kishan-back-spasm-cuttack",
+"join": "785 days, just to come back. And here’s what years of aiming at one coin look like.",
+"w": [
+1964,
+"Madras",
+"Bapu Nadkarni bowls 131 balls and gives away nothing"
+]
+},
+"rachin-ravindra-mcg-four-fourteen": {
+"t": "unseen-work",
+"to": "bapu-nadkarni-21-maidens",
+"join": "Nadkarni aimed at a coin. Rachin aimed at the stumps. Neither had a trick."
+},
+"pranav-venkatesh-world-rapid-2026": {
+"t": "unseen-work",
+"to": "rachin-ravindra-mcg-four-fourteen",
+"join": "No trick in Melbourne. No lead for twelve rounds here."
+},
+"bedingham-182-centurion-crash": {
+"t": "unseen-work",
+"to": "pranav-venkatesh-world-rapid-2026",
+"join": "Pranav never led until the end. Doctors once feared this man might never walk again."
+},
+"blair-walks-out": {
+"t": "off-scorecard",
+"w": [
+1953,
+"Johannesburg",
+"Bob Blair walks out to bat, two days after he lost his fiancée"
+]
+},
+"kumble-broken-jaw-joke": {
+"t": "off-scorecard",
+"to": "blair-walks-out",
+"join": "One man walked out with a loss nobody could help. One walked out with his jaw strapped shut.",
+"w": [
+2002,
+"Antigua",
+"Anil Kumble bowls with his jaw strapped up"
+]
+},
+"norman-pritchard-paris-hollywood": {
+"t": "off-scorecard",
+"to": "kumble-broken-jaw-joke",
+"join": "Everyone remembers the strapped jaw. India’s first medals went to a man most of us can’t name.",
+"w": [
+1900,
+"Paris",
+"A sprinter from Calcutta wins India’s first medals"
+]
+},
+"kapil-dev-175-no-cameras": {
+"t": "off-scorecard",
+"to": "norman-pritchard-paris-hollywood",
+"join": "He ended his days in front of a camera. India’s most famous innings never had one.",
+"w": [
+1983,
+"Tunbridge Wells",
+"Kapil Dev makes 175, and nobody films it"
+]
+},
+"naluvedapathy-trees-tsunami": {
+"t": "sea",
+"w": [
+2002,
+"Tamil Nadu",
+"Three hundred farmers plant 80,244 saplings in a day"
+]
+},
+"draupner-rogue-wave-1995": {
+"t": "sea",
+"to": "naluvedapathy-trees-tsunami",
+"join": "A line of trees once stood up to the sea. For centuries nobody believed how high it could rise.",
+"w": [
+1995,
+"The North Sea",
+"A wave nobody believed in is measured"
+]
+},
+"coastline-paradox-rulers": {
+"t": "sea",
+"to": "draupner-rogue-wave-1995",
+"join": "A wave broke the scientists’ charts. The coast breaks their rulers.",
+"w": [
+1967,
+"Britain",
+"Benoit Mandelbrot asks how long a coast is"
+]
+},
+"greenland-shark-eye-age": {
+"t": "sea",
+"to": "coastline-paradox-rulers",
+"join": "You can’t finish measuring a coast. You can measure this shark, but only by its eye."
+},
+"bicycle-without-gyro": {
+"t": "stays-up"
+},
+"steel-dabba-heals": {
+"t": "stays-up",
+"to": "bicycle-without-gyro",
+"join": "A bicycle catches itself. Your steel dabba does it too, every time you scratch it.",
+"w": [
+1912,
+"England",
+"Harry Brearley makes the steel that won’t rust"
+]
+},
+"taipei-101-steel-ball": {
+"t": "stays-up",
+"to": "steel-dabba-heals",
+"join": "The dabba mends itself without a sound. A tower lets a golden ball do the moving.",
+"w": [
+2004,
+"Taipei",
+"The tower with a golden ball inside it opens"
+]
+},
+"spaghetti-twist-break-two": {
+"t": "stays-up",
+"to": "taipei-101-steel-ball",
+"join": "The tower sways so that it won’t break. This one only breaks properly if you twist it."
+},
+"kasuri-methi-nagaur": {
+"t": "wrong-name"
+},
+"banana-candy-jargonelle-pear": {
+"t": "wrong-name",
+"to": "kasuri-methi-nagaur",
+"join": "The methi had the wrong town on it. This sweet had the wrong fruit."
+},
+"jaipur-pink-before-1876": {
+"t": "wrong-name",
+"to": "banana-candy-jargonelle-pear",
+"join": "One flavour changed its name at the border. One city changed its colour until the right one stuck.",
+"w": [
+1876,
+"Jaipur",
+"A prince visits a city that is already pink"
+]
+},
+"medieval-stained-glass-solid": {
+"t": "wrong-name",
+"to": "jaipur-pink-before-1876",
+"join": "The guide in Jaipur has the wrong year. The guide in the old church has the wrong physics."
+},
+"voyager-one-light-day": {
+"t": "far-away",
+"w": [
+1977,
+"Florida",
+"Voyager 1 leaves the Earth"
+]
+},
+"lonar-lake-mars-microbe": {
+"t": "far-away",
+"to": "voyager-one-light-day",
+"join": "One machine is a whole day away by light. This is in Maharashtra, and it’s about as strange as Mars."
+},
+"ds-tucanae-star-siphons-planet": {
+"t": "far-away",
+"to": "lonar-lake-mars-microbe",
+"join": "Something lives in a lake that should have killed it. Out here, a planet is losing its sky."
+},
+"honeyguide-yao-brrr-hm": {
+"t": "didnt-owe"
+},
+"seiichi-miyake-tenji-blocks": {
+"t": "didnt-owe",
+"to": "honeyguide-yao-brrr-hm",
+"join": "A wild bird helps, and takes its share. Seiichi Miyake spent his own money for a friend.",
+"w": [
+1967,
+"Okayama",
+"The first yellow blocks are laid, outside a school for the blind"
+]
+},
+"issa-and-still": {
+"t": "it-passes"
+},
+"khayyam-moving-finger": {
+"t": "it-passes",
+"to": "issa-and-still",
+"join": "Issa knew it would pass, and it still hurt. Khayyam knows it’s written, and that you can’t wash it out.",
+"w": [
+1859,
+"England",
+"FitzGerald prints Omar Khayyam’s verses in English"
+]
+},
+"mir-taqi-mir-habab": {
+"t": "it-passes",
+"to": "khayyam-moving-finger",
+"join": "The finger writes and moves on. Mir says the page itself is a bubble."
+},
+"keats-endymion-thing-of-beauty": {
+"t": "it-passes",
+"to": "mir-taqi-mir-habab",
+"join": "Mir calls the whole show a mirage. Keats holds on to one beautiful thing anyway.",
+"w": [
+1818,
+"London",
+"Keats prints “A thing of beauty is a joy for ever”"
+]
+},
+"al-maarri-tread-lightly": {
+"t": "it-passes",
+"to": "keats-endymion-thing-of-beauty",
+"join": "Keats reached for flowers because days go dark. Al-Ma’arri looks at the flowers and asks who they used to be.",
+"w": [
+1920,
+"New York",
+"Ameen Rihani puts Al-Ma’arri into English"
+]
+},
+"rumi-reed-song": {
+"t": "nobody-asks",
+"w": [
+1926,
+"England",
+"Reynold Nicholson puts Rumi’s reed flute into English"
+]
+},
+"john-clare-i-am": {
+"t": "nobody-asks",
+"to": "rumi-reed-song",
+"join": "Everyone loves the flute, and nobody asks how it is. Clare says it with no flute at all.",
+"w": [
+1848,
+"Bedford",
+"A newspaper prints John Clare’s poem from the asylum"
+]
+},
+"whitman-very-well": {
+"t": "inside-a-person"
+},
+"mir-dard-heart-holds-vastness": {
+"t": "inside-a-person",
+"to": "whitman-very-well",
+"join": "Whitman had room for more than one of himself. Dard says there’s room for more than that."
+},
+"nazeer-aadmi-nama-mosque": {
+"t": "inside-a-person",
+"to": "mir-dard-heart-holds-vastness",
+"join": "One heart that can hold everything. One street that does.",
+"w": [
+1818,
+"Agra",
+"Nazeer Akbarabadi, in his eighties, is still writing for the street"
+]
+},
+"iqbal-nargis-deedawar": {
+"t": "inside-a-person",
+"to": "nazeer-aadmi-nama-mosque",
+"join": "Nazeer looked at a whole street and saw one name. Iqbal says eyes like that are rare.",
+"w": [
+1924,
+"Lahore",
+"Iqbal’s first Urdu book comes out, with the weeping flower in it"
+]
+},
+"baudelaire-albatros-deck": {
+"t": "somewhere-else",
+"w": [
+1861,
+"Paris",
+"Baudelaire puts an albatross on a ship’s deck"
+]
+},
+"moths-porch-light-up": {
+"t": "somewhere-else",
+"to": "baudelaire-albatros-deck",
+"join": "An albatross is only clumsy on a deck. A moth is only lost near your bulb."
+},
+"india-retractions-nirf-rule": {
+"t": "proof"
+},
+"us-cuba-havana-strikes": {
+"t": "proof",
+"to": "india-retractions-nirf-rule",
+"join": "A paper with weak proof can be taken back. What do you do when it’s a strike?"
+},
+"train-waits-at-the-outer": {
+"t": "train"
+},
+"delhi-fog-69-spare-rakes": {
+"t": "train",
+"to": "train-waits-at-the-outer",
+"join": "Last time, the train was late and got marked on time. This time, somebody kept a spare one ready."
+},
+"matchstick-half": {
+"t": "kitchen"
+},
+"roti-sack-of-urea": {
+"t": "kitchen",
+"to": "matchstick-half",
+"join": "Half the match is on the box. Half the price of your roti is on somebody else’s bill."
+},
+"can-opener-chisel-hammer": {
+"t": "kitchen",
+"to": "roti-sack-of-urea",
+"join": "The roti had a second price. The tin can had no way in.",
+"w": [
+1810,
+"London",
+"The tin can is patented, with no way to open it"
+]
+},
+"india-saf-used-cooking-oil": {
+"t": "kitchen",
+"to": "can-opener-chisel-hammer",
+"join": "First they sealed the food, and then they worked out how to open it. Now they want to fly on what it was fried in."
+},
+"whatever-you-like-dowry": {
+"t": "said-nothing"
+},
+"trump-gcc-review-india-silent": {
+"t": "said-nothing",
+"to": "whatever-you-like-dowry",
+"join": "“Whatever you like” was a demand. Here, silence is the advice."
+},
+"gandhi-first-case": {
+"t": "misread"
+},
+"beethoven-couldnt-say": {
+"t": "misread",
+"to": "gandhi-first-case",
+"join": "Gandhi went silent, and everyone in court saw it. Beethoven couldn’t hear, and let them think he was rude.",
+"w": [
+1802,
+"Vienna",
+"Beethoven writes down, in a letter, that he’s going deaf"
+]
+},
+"alexis-st-martin-silk-string": {
+"w": [
+1822,
+"Mackinac Island",
+"A gun goes off, and a doctor gets a window into a stomach"
+]
+},
+"mah-laqa-chanda-diwan": {
+"w": [
+1799,
+"Hyderabad",
+"Mah Laqa Bai Chanda gives away her book of verses, mid-dance"
+]
+},
+"adam-smith-china-earthquake-finger": {
+"w": [
+1759,
+"Scotland",
+"Adam Smith imagines an earthquake in China"
+]
+}
+},
+"words": {
+"akbar-charcha": [
+[
+"आह",
+"a sigh",
+"The word is the sound itself."
+],
+[
+"बदनाम",
+"with a bad name",
+"Persian: बद, bad, and नाम, name."
+],
+[
+"क़त्ल",
+"murder",
+"Arabic."
+],
+[
+"चर्चा",
+"talk, being spoken of",
+"From Sanskrit, where it means going over a thing again and again. Akbar makes it masculine, चर्चा नहीं होता. Most of us now say नहीं होती."
+]
+],
+"gita-own-lane": [
+[
+"स्वधर्मो",
+"your own duty",
+"स्व is your own. धर्म is from धृ, to hold: what holds a person up."
+],
+[
+"विगुणः",
+"with its faults",
+"वि, without, and गुण, a good quality."
+],
+[
+"परधर्मात्",
+"than somebody else’s duty",
+"पर is another."
+],
+[
+"निधनं",
+"death, the end",
+""
+],
+[
+"श्रेयः",
+"better, the greater good",
+"Not the nicer of the two. The one that does you more good."
+],
+[
+"भयावहः",
+"that brings fear",
+"भय, fear, and आवह, what carries it to you."
+]
+],
+"gita-2-47-akarmani": [
+[
+"कर्मण्येवाधिकारस्ते",
+"your claim is on the work alone",
+"Four words run together: कर्मणि, in the work; एव, only; अधिकारः, a claim; ते, yours."
+],
+[
+"मा",
+"do not",
+"The short no of a command. It stands three times in these two lines."
+],
+[
+"फलेषु",
+"in the fruits",
+"फल is fruit, as in Hindi."
+],
+[
+"कदाचन",
+"ever, at any time",
+""
+],
+[
+"कर्मफलहेतु",
+"someone who acts for the result",
+"हेतु is the reason you move."
+],
+[
+"सङ्गो",
+"clinging",
+"From a root that means to stick to something."
+]
+],
+"gita-2-14-titikshasva": [
+[
+"मात्रास्पर्शा",
+"the touches of the senses",
+"स्पर्श is touch. The senses touch the world, and that is all that has happened."
+],
+[
+"कौन्तेय",
+"son of Kunti",
+"Krishna’s name for Arjuna here."
+],
+[
+"शीतोष्ण",
+"cold and heat",
+"शीत and उष्ण, said in one breath."
+],
+[
+"सुखदुःख",
+"pleasure and pain",
+"Two opposites made into one word, because they arrive as a pair."
+],
+[
+"आगमापायिनो",
+"they come, and they go",
+"आगम, a coming, and अपाय, a going away."
+],
+[
+"तितिक्षस्व",
+"bear them",
+"From तितिक्षा, bearing a thing without complaint."
+],
+[
+"भारत",
+"of the line of Bharata",
+"Arjuna again."
+]
+],
+"mah-laqa-chanda-diwan": [
+[
+"ब-जुज़",
+"apart from, except",
+"Persian."
+],
+[
+"हक़",
+"the truth",
+"One word in Urdu for what is true, for what is due to you, and for God."
+],
+[
+"ग़ैर",
+"somebody else, an outsider",
+""
+],
+[
+"हरगिज़",
+"ever, at all",
+"It almost always walks with a no: हरगिज़ नहीं."
+],
+[
+"तवक़्क़ो",
+"expectation",
+"Arabic."
+],
+[
+"मतलब",
+"here, what I’m after",
+"Today we mostly use it for “meaning”."
+]
+],
+"gita-18-63-as-you-wish": [
+[
+"ज्ञानमाख्यातं",
+"knowledge, now told",
+"ज्ञानम् and आख्यातम्."
+],
+[
+"गुह्याद्गुह्यतरं",
+"more secret than any secret",
+"From गुह्, to hide. A cave, गुहा, comes from it too."
+],
+[
+"विमृश्यैतदशेषेण",
+"turn all of this over, leaving nothing out",
+"विमृश्य, having thought it over; एतत्, this; अशेषेण, with nothing left."
+],
+[
+"यथेच्छसि",
+"as you wish",
+"यथा, as, and इच्छसि, you wish."
+],
+[
+"कुरु",
+"do",
+"An order, from कृ, to do. कर्म is from the same root."
+]
+],
+"mir-taqi-mir-habab": [
+[
+"हस्ती",
+"being, existence",
+"Persian, from “is”."
+],
+[
+"हबाब",
+"a bubble on water",
+"Arabic."
+],
+[
+"नुमाइश",
+"a show, a display",
+"Persian, from a word for showing. It’s also what we call a fair."
+],
+[
+"सराब",
+"a mirage",
+"The water a desert pretends to have. One dot more and it would be शराब, wine."
+]
+],
+"gita-6-5-mind-friend-enemy": [
+[
+"उद्धरेदात्मनात्मानं",
+"let a person lift himself by himself",
+"उद्धरेत्, should lift; आत्मना, by the self; आत्मानम्, the self."
+],
+[
+"नात्मानमवसादयेत्",
+"and not let himself sink",
+"अवसाद, sinking, is the Hindi word for depression today."
+],
+[
+"बन्धु",
+"a friend",
+"Someone tied to you, from बन्ध्, to bind."
+],
+[
+"रिपु",
+"an enemy",
+""
+]
+],
+"yoga-sutra-1-33-four-keys": [
+[
+"मैत्री",
+"friendliness",
+"From मित्र, a friend."
+],
+[
+"करुणा",
+"compassion",
+""
+],
+[
+"मुदितोपेक्षाणां",
+"gladness, and letting be",
+"मुदिता is being glad for someone. उपेक्षा is looking on without being pulled in. In Hindi it has come to mean neglect."
+],
+[
+"सुखदुःख",
+"the happy and the hurting",
+"Pleasure and pain in one word. Here it stands for the people who have them."
+],
+[
+"पुण्यापुण्य",
+"good done, and wrong done",
+""
+],
+[
+"चित्तप्रसादनम्",
+"the clearing of the mind",
+"प्रसाद was clearness first, then kindness, and then what you’re given at a temple."
+]
+],
+"mir-dard-heart-holds-vastness": [
+[
+"अर्ज़-ओ-समा",
+"earth and sky",
+"अर्ज़ is the earth and समा is the sky. ओ is “and”."
+],
+[
+"वुसअ’त",
+"vastness, width",
+"Arabic."
+],
+[
+"समा सके",
+"can fit inside",
+"From समाना. The sky in the first line is समा too, so the ear hears both."
+]
+],
+"gita-2-70-ocean-and-rivers": [
+[
+"आपूर्यमाणमचलप्रतिष्ठं",
+"being filled, and not moved",
+"आपूर्यमाणम्, being filled; अचल, what doesn’t move; प्रतिष्ठा, how it stands."
+],
+[
+"समुद्रमापः",
+"the waters, into the sea",
+"समुद्रम्, the sea, and आपः, waters."
+],
+[
+"प्रविशन्ति",
+"they go in",
+""
+],
+[
+"यद्वत्",
+"just as",
+""
+],
+[
+"कामा",
+"desires",
+""
+],
+[
+"शान्तिमाप्नोति",
+"reaches peace",
+"शान्तिम् and आप्नोति."
+],
+[
+"कामकामी",
+"the one who wants what he wants",
+"काम twice over: a person who desires his desires."
+]
+],
+"gita-17-15-speech": [
+[
+"अनुद्वेगकरं",
+"that shakes nobody up",
+"अन्, not; उद्वेग, being thrown about inside; कर, making."
+],
+[
+"सत्यं",
+"true",
+"From सत्, what is."
+],
+[
+"प्रियहितं",
+"nice to hear, and good for you",
+"प्रिय is the first, हित is the second. They aren’t the same thing, so the verse asks for both."
+],
+[
+"स्वाध्यायाभ्यसनं",
+"going over what you study",
+"स्वाध्याय, your own study, and अभ्यसन, doing it again and again."
+],
+[
+"वाङ्मयं",
+"made of speech",
+"From वाच्, the voice."
+],
+[
+"तप",
+"discipline",
+"From तप्, to heat. The word was for heat before it was for prayer."
+]
+],
+"nazeer-aadmi-nama-mosque": [
+[
+"आदमी",
+"a person",
+"From Adam. The first man’s name became the word for all of us."
+],
+[
+"याँ",
+"here",
+"यहाँ, cut short to keep the beat."
+],
+[
+"इमाम",
+"the one who leads the prayer",
+"Arabic."
+],
+[
+"ख़ुत्बा-ख़्वाँ",
+"the one who reads the sermon",
+"ख़ुत्बा is Arabic for a sermon. ख़्वाँ is Persian for one who reads aloud."
+],
+[
+"जूतियाँ",
+"shoes",
+""
+],
+[
+"ताड़ता",
+"spots, by keeping an eye out",
+""
+]
+],
+"gita-12-15-both-directions": [
+[
+"यस्मान्नोद्विजते",
+"from whom the world doesn’t shrink",
+"यस्मात्, from whom; न, not; उद्विजते, is shaken."
+],
+[
+"लोको",
+"the world, people",
+"Hindi लोग comes from it."
+],
+[
+"हर्षामर्षभयोद्वेगै",
+"elation, bitterness, fear and agitation",
+"Four troubles tied into one word: हर्ष, अमर्ष, भय, उद्वेग."
+],
+[
+"मुक्तो",
+"set free",
+""
+],
+[
+"प्रियः",
+"dear",
+""
+]
+],
+"gita-6-19-windless-lamp": [
+[
+"यथा",
+"just as",
+""
+],
+[
+"दीपो",
+"a lamp",
+"From दीप्, to shine. Diwali is दीपावली, a row of these."
+],
+[
+"निवातस्थो",
+"standing where there’s no wind",
+"नि, without; वात, wind; स्थ, standing."
+],
+[
+"नेङ्गते",
+"doesn’t stir",
+"न, not, and इङ्गते, moves."
+],
+[
+"सोपमा",
+"that likeness",
+"सा, that, and उपमा, a comparison. Hindi still uses उपमा."
+],
+[
+"स्मृता",
+"is remembered",
+"From स्मृ, to remember. So the lamp was an old picture already."
+],
+[
+"योगिनो",
+"of the yogi",
+""
+],
+[
+"यतचित्तस्य",
+"whose mind is held in",
+"यत, held, and चित्त, the mind."
+],
+[
+"युञ्जतो",
+"of one who is joining",
+"From युज्, to yoke. योग is from the same root."
+],
+[
+"योगमात्मनः",
+"the yoga of the self",
+""
+]
+],
+"iqbal-nargis-deedawar": [
+[
+"नर्गिस",
+"the narcissus",
+"Persian. Poets call the eye by its name, because the flower looks like one."
+],
+[
+"बे-नूरी",
+"being without light",
+"बे, without, and नूर, light."
+],
+[
+"चमन",
+"a garden",
+"Persian."
+],
+[
+"दीदा-वर",
+"someone who can really see",
+"दीदा, the eye, and वर, one who has it."
+]
+]
+}
+}

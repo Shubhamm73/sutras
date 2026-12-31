@@ -6,8 +6,8 @@ const lineCls=t=>t.length<=64?' b':'';
 const verseHTML=v=>v?`<div class="verse${/[\u0900-\u097f]/.test(v.lines[0])?' dv':''}" lang="${/[\u0900-\u097f]/.test(v.lines[0])?'hi':'en'}">${v.lines.map(l=>`<span>${esc(l)}</span>`).join('')}</div>${v.by?`<p class="by">${esc(v.own?'After '+v.by:v.by)}</p>`:''}`:'';
 const doHTML=p=>p.do?`<p class="do"><svg viewBox="0 0 26 16" aria-hidden="true"><path d="M1 9C6 9 9 15 13 12S13 2 10 4s1 9 6 8 6-4 9-4"/></svg><span>${esc(p.do)}</span></p>`:'';
 const actsHTML=p=>`<div class="acts"><button class="kb${kept(p.id)?' on':''}" data-keep aria-pressed="${kept(p.id)}">${ic('keep')}<span>${kept(p.id)?'Kept':'Keep'}</span></button><button data-send>${ic('send')}<span>Send</span></button></div>`;
-function postEl(p){learnPosts([p]);const a=el('post s-'+p.sub+' m-'+p.mood+(p.verse?' vs':''),null,'article'),o=sceneOf(p);a.dataset.id=p.id;COL(a,o);a._p=p;a._o=o;
- a.innerHTML=`<h2 class="top${big(p.top)}">${esc(p.top)}</h2><div class="stage"><div class="box"></div></div><div class="words">${p.news&&followed(p.after)?`<p class="since">${esc(p.news)}</p>`:''}${verseHTML(p.verse)}<i class="mk"></i><div class="turn">${paras(p.turn)}</div>${p.line?`<p class="line${lineCls(p.line)}">${esc(p.line)}</p>`:''}${doHTML(p)}${actsHTML(p)}</div>`;
+function postEl(p){learnPosts([p]);const a=el('post s-'+p.sub+' m-'+p.mood+(p.verse?' vs':''),null,'article'),f=faceOf(p),o=faceScene(p);a.dataset.id=p.id;a._f=f;COL(a,o);a._p=p;a._o=o;
+ const g=f||p;a.innerHTML=`<h2 class="top${big(g.top)}">${esc(g.top)}</h2><div class="stage"><div class="box"></div></div><div class="words">${f?heardLine:sinceHTML(p)}${f?'':verseHTML(p.verse)}<i class="mk"></i><div class="turn">${paras(g.turn)}</div>${g.line?`<p class="line${lineCls(g.line)}">${esc(g.line)}</p>`:''}${f?'':doHTML(p)}${looseHTML(p)}${actsHTML(p)}</div>`;
  $('.box',a)._p=p;watch(a);return a}
 /* ---- what is near is drawn, what is far gives its pictures back ---- */
 const near=new IntersectionObserver(E=>{for(const e of E){const b=e.target.querySelector('.box');if(!b)continue;if(e.isIntersecting)fill(b,e.target._o);else empty(b)}},{rootMargin:'110% 0px 150% 0px'});
@@ -63,8 +63,8 @@ function paint(){for(const o of[near,eye,foot,vis])o.disconnect();LIVE.clear();C
  if(!LIST.length){f.append(el('none',`<p class="day">Sutras</p><h2 class="top b">Today’s posts are on their way.</h2><p>Check your connection, then try again.</p><div class="acts"><button data-again><span>Try again</span></button></div>`,'section'));home.replaceChildren(f);return}
  f.append(el('hd',greet(DAY?DAY.show||DAY.date:today())));
  if(SENT){const a=postEl(SENT);a.classList.add('sent');f.append(a)}
- const rid=!SENT&&LIST.length>7?retPick():null;
- LIST.forEach((p,i)=>{const a=postEl(p);a._i=i;f.append(a);if(i==5&&rid)f.append(retEl(rid))});f.append(endEl());home.replaceChildren(f);DAWN.veil($('article.post',home));step();THR.lay()}
+ const bk=!SENT&&LIST.length>7?backPick():null,rid=!SENT&&LIST.length>7&&!bk?retPick():null;
+ LIST.forEach((p,i)=>{const a=postEl(p);a._i=i;f.append(a);if(i==5&&rid)f.append(retEl(rid))});f.append(endEl());home.replaceChildren(f);DAWN.veil($('article.post',home));step();THR.lay();links().then(()=>{looseLate();if(!SENT&&LIST.length>7)backPut()})}
 const onPost=i=>{if(i>=2)tally('r3');if(i>=5)tally('r6');if(i>=8)tally('r9')};
 let SENT=null;
 /* where an opened post stands: its scene right at the top, so no end of the thread shows above it, and the turn just under it */

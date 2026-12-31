@@ -1,5 +1,5 @@
 /* ---------- your own book: the lines you kept, what you wrote, everything saved before; and the quiet page on Sunday ---------- */
-const lineOf=s=>s.line||String(s.take||s.t||s.top||'').replace(/\*/g,'');
+const lineOf=s=>isObj(s.as)&&s.as.line||s.line||String(s.take||s.t||s.top||'').replace(/\*/g,'');
 const keptList=()=>Object.entries(ST.saved).filter(([,s])=>isObj(s)&&lineOf(s)).map(([id,s])=>({id,s,at:+(s._at||s._sv||0)})).sort((a,b)=>b.at-a.at);
 const lineBtn=(k)=>{const o=sceneOf({sub:k.s.sub?kindOf(k.s.sub):(TP[k.s.tp]||TP.wis)[1],top:k.s.top||k.s.t||'',turn:[],mood:k.s.mood||'calm',key:k.id,scene:k.s.scene}),c=LIGHTS[o.light2]||'#EFB765';return `<button class="kl" style="--c2:${c}" data-openid="${esc(k.id)}" data-d="${esc(k.s.d||'')}"><b>${esc(lineOf(k.s))}</b>${(k.s.top||k.s.t||'')!=lineOf(k.s)?`<span>${esc(k.s.top||k.s.t||'')}</span>`:''}</button>`};
 const monthOf=t=>{const d=IST(t);return MONS[d.getMonth()]+(d.getFullYear()!=IST().getFullYear()?' '+d.getFullYear():'')};
@@ -233,7 +233,7 @@ function dayUp(){if(!DAY||!sunPage())return;sunOut=today();scrollTo(0,0);LIST=da
 function weekKeeps(){const t0=Date.now()-7*864e5;return keptList().filter(k=>k.at>=t0||(FAKE&&k.at))}
 async function sundayPaint(F){const K=weekKeeps();let P=[];if(K.length<5){const ds=[...new Set([F.date,...await index()])].filter(d=>ddiff(today(),d)<=7&&d!=today()).slice(0,7),pool=[];for(const d of ds){const x=d==F.date?F:await loadDay(d);if(x)pool.push(...x.posts.filter(p=>p.sub!='news'&&p.mood!='grim'&&p.kind!='meme'&&!ST.hid[p.id]&&!ST.saved[p.id]))}
    P=choose(pool.sort((a,b)=>(ST.read[a.id]?1:0)-(ST.read[b.id]?1:0)||hash(a.id)%97-hash(b.id)%97),'sun'+today(),7,{shloka:1,man:1,people:1,world:1,book:1,saying:1,shayari:1,ai:0,news:0,power:0,sport:0,poem:0,shastra:0})}
- if(!sunPage())return;LIST=P;for(const o of[near,eye,foot,vis])o.disconnect();LIVE.clear();CUR=null;const f=document.createDocumentFragment(),n=K.length;f.append(el('hd',greet(today())));
+ if(!sunPage())return;LIST=P;for(const o of[near,eye,foot,vis])o.disconnect();LIVE.clear();CUR=null;const f=document.createDocumentFragment(),n=K.length;f.append(el('hd',greet(today())));await links();const wk=F.date==today()&&weekEl(F.week);if(!sunPage())return;if(wk){f.append(wk);stopsDraw(wk,null)}
  const W=['','one line','two lines','three lines','four lines','five lines','six lines','seven lines','eight lines','nine lines','ten lines'];
  f.append(el('sun',`<h2 class="top b">${n?`You kept ${W[n]||n+' lines'} this week.`:'Nothing new today. It’s Sunday.'}</h2><p>${n?P.length?'Read them again, slowly. A few you may have missed come after.':'Nothing new today. Read them again, slowly.':'Here’s what the week was worth keeping.'}</p>`,'section'));
  /* a kept line comes back as the whole post it was, in the same dress as any other day */

@@ -12,7 +12,7 @@ const natOn=d=>{PL.nat=true;PL.on=true;PL.play=true;PL.gap=0;PL.d=d;PL.D=0;PL.i=
 async function appListen(d){natOn(d);bar();navPaint();pp();const no=NAT.no=(NAT.no||0)+1,J=await briefOf(d);if(!PL.on||no!=NAT.no)return;if(J)dayUp();const S=J&&segsOf(J);if(!S){stop();toast('There’s no recording for this one yet.');return}
  const C=await cuesOf().catch(()=>null);if(!PL.on||no!=NAT.no)return;PL.seg=S;NAT.parts=natParts(S,C);APP.say('ear',{do:'start',audio:natUrl(d,J),rate:rateOf(),parts:NAT.parts})}
 /* where the reading is, told by the phone at every change */
-function natHeard(m){if(m.done)for(const k of m.done){const p=LIST.find(x=>x.key===k);if(p)markRead(p)}
+function natHeard(m){if(m.done)for(const k of m.done){const p=LIST.find(x=>x.key===k);if(p){markRead(p);markHeard(p)}}
  if(m.err){if(PL.on){stop(1);toast('The recording needs the internet the first time.')}return}if(m.end){if(PL.on)stop(1);return}
  if(!PL.on){if(m.again)natAgain(m);return}if(!PL.seg.length)return;
  const was=PL.i,wait=PL.wait;NAT.pos=m.pos;NAT.at=performance.now();NAT.play=m.play;PL.play=m.play;PL.wait=false;

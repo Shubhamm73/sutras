@@ -9,11 +9,21 @@ const TP={micro:['Economics','power'],game:['Game theory','people'],psych:['Psyc
 const src=a=>(Array.isArray(a)?a:[]).filter(s=>Array.isArray(s)&&okU(s[1])).slice(0,4).map(s=>[str(String(s[0]),80)||host(s[1]),s[1]]);
 const phOf=h=>isObj(h)&&okU(h.u)&&+h.w>0&&+h.h>0?{u:h.u,w:+h.w,h:+h.h,by:str(String(h.by||''),80),lic:str(String(h.lic||''),40),pg:okU(h.pg)?h.pg:'',alt:str(String(h.alt||''),200)}:null;
 const list=(a,n,m)=>(Array.isArray(a)?a:typeof a=='string'?[a]:[]).filter(x=>typeof x=='string'&&x.trim()).slice(0,n).map(x=>x.trim().slice(0,m));
+/* what a post gives beyond the briefing (docs/FORMAT.md, "More than the briefing"): every piece may be missing, and a broken one is as good as missing */
+const wordsOf=a=>(Array.isArray(a)?a:[]).filter(w=>Array.isArray(w)&&str(w[0],60)&&str(w[1],160)).slice(0,14).map(w=>[str(w[0],60),str(w[1],160),str(w[2],220)]);
+const secOf=s=>isObj(s)&&str(s.top,300)&&list(s.turn,2,900).length?{kind:str(s.kind,12),top:str(s.top,300),turn:list(s.turn,2,900),line:str(s.line,220),scene:isObj(s.scene)?s.scene:null}:null;
+const thrOf=t=>isObj(t)&&str(t.name,60)?{name:str(t.name,60),to:str(t.to,90),join:str(t.join,200)}:null;
+const realOf=r=>{const h=phOf(r);return h&&str(r.what,220)?{...h,what:str(r.what,220)}:null};
+const tryOf=t=>{if(!isObj(t)||!str(t.ask,240))return null;const o={kind:t.kind,ask:str(t.ask,240),say:str(t.say,300)};
+ if(t.kind=='guess'){const[a,z,v]=[+t.min,+t.max,+t.a];return a<z&&v>=a&&v<=z&&o.say?{...o,min:a,max:z,a:v,pre:str(t.pre,6),suf:str(t.suf,16)}:null}
+ if(t.kind=='pick'){const O=(Array.isArray(t.o)?t.o:[]).filter(x=>Array.isArray(x)&&str(x[0],90)&&str(x[1],240)).slice(0,4).map(x=>[str(x[0],90),str(x[1],240)]);return O.length>1?{...o,o:O}:null}
+ if(t.kind=='taps'){const O=list(t.o,4,60);return TUNES[t.tune]&&O.length>1&&+t.a>=0&&+t.a<O.length&&o.say?{...o,tune:t.tune,o:O,a:+t.a}:null}return null};
+const whenOf=w=>isObj(w)&&Number.isInteger(w.y)&&str(w.what,120)?{y:w.y,at:str(w.at,40),what:str(w.what,120)}:null;
 function norm3(p,d){if(!isObj(p)||!str(p.top,400)||!p.key)return null;const key=String(p.key).slice(0,90);
- const v=isObj(p.verse)&&Array.isArray(p.verse.lines)&&p.verse.lines.length?{by:[str(p.verse.by,80),str(String(p.verse.at||''),40)].filter(Boolean).join(' '),years:str(String(p.verse.years||''),30),lines:list(p.verse.lines,8,200),roman:list(p.verse.roman,8,200),en:str(p.verse.en,500),tr:str(p.verse.tr,80),own:!!p.verse.own}:null;
+ const v=isObj(p.verse)&&Array.isArray(p.verse.lines)&&p.verse.lines.length?{by:[str(p.verse.by,80),str(String(p.verse.at||''),40)].filter(Boolean).join(' '),years:str(String(p.verse.years||''),30),lines:list(p.verse.lines,8,200),roman:list(p.verse.roman,8,200),en:str(p.verse.en,500),tr:str(p.verse.tr,80),own:!!p.verse.own,words:wordsOf(p.verse.words)}:null;
  return{id:'p:'+key,key,d,sub:kindOf(p.sub),k15:NEWK.test(p.sub),corner:str(p.corner,30),do:str(p.do,240),side:p.side,idea:str(p.idea,200),mood:['light','warm','calm','tense','grim'].includes(p.mood)?p.mood:'light',top:str(p.top,300),turn:list(p.turn,4,900),line:str(p.line,220),
   more:(Array.isArray(p.more)?p.more:[]).slice(0,8).map(m=>typeof m=='string'?m.trim().slice(0,1400):isObj(m)&&str(m.q,300)&&str(m.a,900)?{q:str(m.q,300),a:str(m.a,900)}:null).filter(Boolean),
-  s:src(p.s),ph:phOf(p.ph),scene:p.scene,after:str(p.after,90),news:str(p.new,240),kept:!!p.kept,verse:v,who:str(p.who,90),work:[str(p.work,120),str(String(p.at||''),40)].filter(Boolean).join(' ')}}
+  s:src(p.s),ph:phOf(p.ph),scene:p.scene,after:str(p.after,90),news:str(p.new,240),kept:!!p.kept,verse:v,second:p.mood=='grim'?null:secOf(p.second),thr:thrOf(p.thread),tr:p.mood=='grim'?null:tryOf(p.try),real:realOf(p.real),when:whenOf(p.when),who:str(p.who,90),work:[str(p.work,120),str(String(p.at||''),40)].filter(Boolean).join(' ')}}
 /* one older card -> the new shape. Everything it said is kept: the longer parts go into the fuller story */
 const un=s=>String(s||'').replace(/\*/g,'').trim();
 const tbl=(cap,rows,cols)=>rows&&rows.length?{t:un(cap),cols,rows}:null;
@@ -63,7 +73,7 @@ const DAYF={};/* date -> {date, fmt, posts, tomorrow, mkt, updated} */
 function norm(j){if(!isObj(j)||!/^\d{4}-\d\d-\d\d$/.test(j.date||''))return null;
  if(+j.fmt>=3||Array.isArray(j.posts)){const seen=new Set(),P=(j.posts||[]).map(p=>norm3(p,j.date)).filter(p=>p&&!seen.has(p.id)&&seen.add(p.id));if(!P.length)return null;
   /* posts whose thread could not be laid round the thing in their picture (scripts/app_check.mjs, part scenes): theirs is the plain one */const pl=isObj(j.made)&&Array.isArray(j.made.plain)?j.made.plain.map(x=>String(Array.isArray(x)?x[0]:x)):[];for(const p of P)if(pl.includes(p.key))p.plain=1;
-  return{date:j.date,fmt:3,updated:str(j.updated,40),posts:P,tomorrow:isObj(j.tomorrow)?str(j.tomorrow.t,240):'',mkt:isObj(j.mkt)&&Array.isArray(j.mkt.rows)?{rows:j.mkt.rows.filter(isObj).slice(0,10)}:null}}
+  return{date:j.date,fmt:3,updated:str(j.updated,40),posts:P,tomorrow:isObj(j.tomorrow)?str(j.tomorrow.t,240):'',week:isObj(j.week)?j.week:null,mkt:isObj(j.mkt)&&Array.isArray(j.mkt.rows)?{rows:j.mkt.rows.filter(isObj).slice(0,10)}:null}}
  const P=posts2(j);if(!P.length)return null;return{date:j.date,fmt:2,updated:str(j.updated,40),posts:P,tomorrow:'',mkt:Array.isArray(j.mkt)?{when:'From the edition of '+dshort(j.date),rows:j.mkt.filter(isObj).slice(0,10),s:[]}:null}}
 const getJ=(u,o)=>fetch(u,o||{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
 const LK='dailyreels-latest';
