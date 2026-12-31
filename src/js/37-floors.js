@@ -30,7 +30,7 @@ function floorsInto(e,p){if(!floorsOn(p))return;const s=e._s,seen=new Set([p.key
   const q=await byKey(to);if(!q||q.mood=='grim'||q.old)return null;last=q;return{q,ask:j}};
  const end=()=>{done=1;watch2.disconnect();const t=threadOf(p);if(!t)return;foot.innerHTML=`<button class="loose" data-thread><span>All of it: ${esc(LK2.names[t]||'')}</span>${CURL}</button>`;foot.dataset.id=p.id;foot._p=p};
  /* a floor is built between two movements, never in the middle of one */
- const calm=()=>new Promise(r=>window.requestIdleCallback?requestIdleCallback(r,{timeout:450}):setTimeout(r,40));
+ const calm=()=>new Promise(r=>window.requestIdleCallback?requestIdleCallback(r,{timeout:160}):setTimeout(r,40));
  const more=async()=>{if(busy||done)return;busy=1;const n=await next().catch(()=>null);if(n)await calm();busy=0;if(!e.isConnected)return;if(!n){end();return}
   const P=n.q||p,k=p.key+F.length,f=el('flo m-'+P.mood,floorHTML(n.ask,n.s,n.q),'section');f.dataset.id=P.id;f._p=P;f._own=!!n.q;f.setAttribute('aria-label',(n.s||n.q).top);
   f._o=n.q?sceneOf(n.q):n.s.scene&&thingOK(n.s.scene.a)?sceneOf({...p,ph:null,scene:n.s.scene,key:k}):sceneOf({sub:p.sub,top:n.s.top,turn:n.s.turn,line:n.s.line,mood:p.mood,key:k,id:p.id});
