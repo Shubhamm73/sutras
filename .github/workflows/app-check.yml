@@ -43,8 +43,15 @@ jobs:
           echo "run=${run#,}" >> "$GITHUB_OUTPUT"; echo "Runs here: ${run#,}"
       - uses: actions/checkout@v4
         if: steps.go.outputs.run != ''
+      - name: The live app and this one, in turns on one machine
+        if: contains(github.event.head_commit.message, '[ab]') && contains(steps.go.outputs.run, 'speed')
+        run: |
+          npm i --no-save --no-audit --no-fund playwright-core esbuild@0.24
+          git fetch -q --depth 1 origin main; git worktree add -q ../live FETCH_HEAD; cp -r node_modules ../live/
+          node tools/publish.mjs; (cd ../live && node tools/publish.mjs); cp -r ../live/dist dist-live; D=$(grep -l '"fmt": *3' data/day-*.json | sort | tail -1)
+          for i in 1 2 3 4; do for r in dist-live dist; do echo "TURN $i $r"; node scripts/app_check.mjs --root $r --part speed --size 412x915 --day-file "$D" | grep -E "phone|FAIL" || true; done; done
       - name: The app check
-        if: steps.go.outputs.run != ''
+        if: steps.go.outputs.run != '' && !contains(github.event.head_commit.message, '[ab]')
         env:
           DAY: ${{ github.event.inputs.day }}
           LIVE: ${{ github.event.inputs.live }}
