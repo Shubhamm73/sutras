@@ -18,7 +18,7 @@ import check_day as C
 import extra as X
 import voice as V
 
-RULES = '5.0'               # goes up with every change to the writing rules or this file; written into the day as `made`
+RULES = '5.1'               # goes up with every change to the writing rules or this file; written into the day as `made`
 SUBS = ('shloka', 'shastra', 'man', 'shayari', 'poem', 'book', 'saying', 'people', 'ai', 'sport', 'power', 'news', 'world')
 OLD_SUBS = {'thinkers': 'book', 'science': 'world', 'cricket': 'sport'}   # 24 December 2026 only
 SHOWN = {**{s: 1 for s in SUBS}, 'world': 3}      # the first 15: the day for someone new
@@ -52,6 +52,8 @@ FIG = re.compile(r'(?<![\w.])[₹$€£]?\d[\d,]*(?:\.\d+)?%?')
 IST = timezone(timedelta(hours=5, minutes=30))
 WEAK = {'way', 'people', 'person', 'life', 'story', 'real', 'big', 'small', 'old', 'day', 'year', 'time', 'world', 'work', 'man', 'men',
         'woman', 'women', 'india', 'indian', 'us', 'more', 'less', 'better', 'like', 'about', 'every', 'good', 'bad', 'one', 'first'}
+# the names of the books: two verses of one book are not one idea
+BOOKS_SAY = C.idea_stems('rig yajur sama atharva veda vedas vedic gita bhagavad upanishad upanishads mahabharata ramayana sutra sutras tirukkural kural shloka verse hymn book poet poem')
 
 
 # ---------- what already ran ----------
@@ -75,7 +77,7 @@ def shelf():
 
 @functools.lru_cache(maxsize=None)
 def _stems(t):
-    return frozenset(x for x in C.idea_stems(t) if x not in WEAK)
+    return frozenset(x for x in C.idea_stems(t) if x not in WEAK and x not in BOOKS_SAY and not x.isdigit())
 
 
 def stems(t):
@@ -534,9 +536,14 @@ def said_numbers(t):
     """the numbers a text says in English words: eighteen forty-one is 1841, eighty thousand two hundred and four is 80204"""
     out, run = [], []
     def close():
-        groups, tot, cur = [], 0, None   # groups: two-digit numbers said one after the other, as in a year
+        groups, tot, cur, dec, dot = [], 0, None, '', False   # groups: two-digit numbers said one after the other, as in a year
         for w in run:
-            if w in _ONES or w in _TENS:
+            if w == 'point':
+                dot = True
+            elif dot and w in _ONES and _ONES[w] < 10:
+                dec += str(_ONES[w])
+            elif w in _ONES or w in _TENS:
+                dot = False
                 v = _ONES.get(w, _TENS.get(w, 0))
                 if cur is not None and (cur % 10 == 0 and cur % 100 and v < 10 or cur % 100 == 0 and cur):
                     cur += v
@@ -544,18 +551,18 @@ def said_numbers(t):
                     groups += [cur] if cur is not None else []
                     cur = v
             elif w == 'hundred':
-                cur = (cur or 1) * 100
+                cur, dot = (cur or 1) * 100, False
             elif w in _BIG:
-                tot, cur = tot + (cur or 1) * _BIG[w], None
-        groups += [cur] if cur is not None else []
+                tot, cur, dec = tot + ((1 if cur is None else cur) + (float('.' + dec) if dec else 0)) * _BIG[w], None, ''
+        groups += [(cur or 0) + (float('.' + dec) if dec else 0)] if cur is not None or dec else []
         if tot:
-            out.append(tot + sum(groups))
+            out.append(round(tot + sum(groups), 4))
         elif len(groups) == 2 and 10 <= groups[0] <= 20 and 10 <= groups[1] < 100:
             out.append(groups[0] * 100 + groups[1])
         else:
             out.extend(groups)
     for w in re.findall(r"[a-z]+|[^\sa-z-]", V.norm(t).lower()) + ['.']:
-        if w in _ONES or w in _TENS or w in _BIG or w == 'hundred' or w == 'and' and run and run[-1] in (*_BIG, 'hundred'):
+        if w in _ONES or w in _TENS or w in _BIG or w == 'hundred' or w == 'point' and run and run[-1] in (*_ONES, *_TENS) or w == 'and' and run and run[-1] in (*_BIG, 'hundred'):
             run.append(w)
         elif run:
             close()
@@ -578,8 +585,13 @@ def heard_faults(p):
             if re.search(rf"(?:^|[.?!।:“,]\s*){w}\b", x_) and not re.search(rf"[^.?!।:“,\s]\s+{w}\b", x_):
                 continue   # it only begins a sentence
             out.append(f'the voice says “{w}”, and neither the post nor a proof does. Add the page’s words that name it to tell.proof, or leave it out')
-    known = {abs(v) for _, v, _ in _nums(V.norm(have))} | {float(x) for x in re.findall(r'(?<![\d.,])\d+(?![\d,]*\.\d)', V.norm(have).replace(',', ''))} | set(said_numbers(have))
+    now = date.today().year
+    ages = {now + int(y) for y in re.findall(r'(?<![\d.,])(\d{1,4})\s?BCE?\b', have)} | {now - int(y) for y in re.findall(r'(?<![\d.,])(\d{3,4})(?![\d.,]*\d)', have) if 100 < int(y) < now}
+    big = {float(m[1].replace(',', '')) * _BIG[m[2].lower()] for m in re.finditer(r'(?i)(?<![\d.,])([\d,]*\d(?:\.\d+)?)\s+(lakh|crore|million|billion|thousand)', V.norm(have))}
+    known = big | {abs(v) for _, v, _ in _nums(V.norm(have))} | {float(x) for x in re.findall(r'(?<![\d.,])\d+(?![\d,]*\.\d)', V.norm(have).replace(',', ''))} | set(said_numbers(have))
     for v in dict.fromkeys(said_numbers(' '.join(say))):
+        if v >= 100 and v % 100 == 0 and any(abs(v - k) <= .12 * k for k in ages):   # “two thousand years ago”, of a year the post gives
+            continue
         if v < 13 or v in (15, 20, 30, 50, 100, 1000) or any(abs(v - k) <= max(.6, .06 * k) and not 1100 < v < 2100 or v % 100 == 0 and abs(v - k) <= .08 * k or v == k or v == 100 * k or 100 * v == k for k in known):
             continue
         out.append(f'the voice says the number {v}, and neither the post nor a proof has it. Add the page’s words to tell.proof, or leave it out')
@@ -944,14 +956,18 @@ def tell_day(d, live=False):
     if not P:
         return out
     sec = sum(talk_sec(' '.join(map(str, p['tell']['say']))) for p in P)
+    long = sorted(((talk_sec(' '.join(map(str, p['tell']['say']))), p.get('key')) for p in P), reverse=True)
+    each = ' Seconds of each: ' + ', '.join(f'{k} {s:.0f}' for s, k in long)
     if sec > TELL_DAY[1] or not live and sec < TELL_DAY[0]:
-        out.append(f'the stories take {sec:.0f} seconds of talk together; {TELL_DAY[0]} to {TELL_DAY[1]} for 20. ' + ('Shorten the ones that lose least' if sec > TELL_DAY[1] else 'Most of them stop too early'))
+        out.append(each.strip() + '. ' + f'the stories take {sec:.0f} seconds of talk together; {TELL_DAY[0]} to {TELL_DAY[1]} for 20. ' + ('Shorten the ones that lose least' if sec > TELL_DAY[1] else 'Most of them stop too early'))
+    share = []
     for p in P:
         if not p.get('verse') and p.get('sub') != 'shastra':
             h, n1, _ = C._brief_mix(' '.join(map(str, p['tell']['say'])))
             hi, n = hi + h, n + n1
+            share.append((round(100 * h / max(n1, 1)), p.get('key')))
     if n > 400 and not .33 <= hi / n <= .57 and not live:
-        out.append(f'the talk is {round(100 * hi / n)}% Hindi over the day, verses apart; 40 to 50% is how people here speak (Hindi words in Devanagari)')
+        out.append(f'the talk is {round(100 * hi / n)}% Hindi over the day, verses and shastra apart; about 40% is how people here speak (Hindi words in Devanagari). Each: ' + ', '.join(f'{k} {s}%' for s, k in sorted(share, reverse=True)))
     return out
 
 
@@ -1226,7 +1242,7 @@ def brief(day=None):
     lim = str(date.fromisoformat(ds) - timedelta(days=10))
     print('RUNNING STORIES of the last days (if one moved, a post may continue it: after = the key, new = what changed)')
     for e in ctx['past']:
-        if e.get('d', '')[:2] == '20' and e['d'] >= max(lim, FMT3) and (e.get('tp') in ('news', 'power', 'cricket', 'sport', 'ai')):
+        if e.get('d', '')[:2] == '20' and e['d'] >= max(lim, FMT3) and e.get('k') in (ctx['links'].get('posts') or {}) and (e.get('tp') in ('news', 'power', 'cricket', 'sport', 'ai')):
             print(f'  {e["d"]}  {e["k"]}: {e["t"]}')
     short = [k for k, v in unseen(ds).items() if v < 2 and k != 'news'][:4]
     if short:
@@ -1296,7 +1312,9 @@ def print_threads(L, ds):
             by.setdefault(e['t'], []).append((e['d'], k, e['top']))
     if not by:
         return
-    print('\nTHREADS, and their latest posts: `name` as it stands here, `to` one of these keys. A new name is welcome when none fits.')
+    print('\nTHREADS, and their latest posts: `name` as it stands here, `to` any older post: yours then hangs on that post’s thread, whatever name you give. A new name is welcome when nothing fits; it starts a thread.'
+          '\n  `join`: up to 125 characters, each built its own way. Three that open with “That … This …” are a habit.'
+          '\n  Room: idea 16 words, when.what 75 characters, try.ask 110, hello and bye 30 words each. `when` stays off if its year or words give the second turn away; a tense story isn’t told in the tone friend.')
     for t in sorted(by, key=lambda t: max(by[t]), reverse=True)[:THREADS]:
         P = sorted(by[t], reverse=True)
         print(f'  {L["names"][t]} ({len(P)})')

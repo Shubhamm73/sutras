@@ -67,7 +67,7 @@ Many people hear the day first. If the voice has told them everything, the post 
 
 - **It's a find, never a leftover.** Look for it while the pages are open: read past the end of the story, see who tried it again ten years later, look for it in India.
 - **The telling never gives it away**, no name, no number, no hint. But whatever keeps somebody safe is said on the face and aloud.
-- It has its own `proof`. At least 14 of the 20 have one, no kind more than four times, a sad post never.
+- It has its own `proof`. At least 14 of the 20 have one, no kind more than six times, a sad post never.
 
 ## What holds the days together
 - **thread:** each post hangs on a thread that `--brief` prints, or on a new one. `to` is the older post it touches, and `join` says what one does to the other: "Don't shake the room, said the last one. This one asks who left the window open." Never "a similar story". At least 12 posts have a `to`.
@@ -134,7 +134,7 @@ Make 20 posts. The first 15 are the day for a new reader: **one of every kind, a
 A well-read friend tells the story: what happened, what it means, another way to see it, where you've met it yourself. When it ends, the listener has understood it whole.
 - **Not the page's words.** Whatever makes the story whole belongs here, the second turn excepted. Every name and number the voice says stands in the post or in a proof.
 - **Time by need.** Banana toffee takes half a minute, a shloka a minute and a half. The 20 come to about 3,700 words, 20 minutes for a reader's 15; the checker counts seconds, 1,000 to 1,320. Sad news is short, and stops.
-- **How people here talk.** English and Hindi inside one sentence, from a story's first: it sets the voice's accent. About 60 to 40 over the day, Hindi in Devanagari. Numbers, years, dates and money stay English, in words: "fifteen years", "eighteen forty-one", never “fifteen साल”.
+- **How people here talk.** English and Hindi inside one sentence, from a story's first: it sets the voice's accent. About 60% English over the day, Hindi in Devanagari. Numbers, years, dates and money stay English, in words: "fifteen years", "eighteen forty-one", never “fifteen साल”.
 - **A verse is explained whole,** nearly all in Hindi. The lines first, word for word, a shloka's in a paragraph of its own. Then what they say, piece by piece, who says it to whom, the question it leaves in the listener's mind and its answer, and one moment of this week where it helps. A life lesson is told as whole as that.
 - **tone** is how the voice tells it: verse, poem, sad, news, friend, play (it laughs) or story. The checker says which fits.
 - Short sentences. No stage directions. Never finish or mend a poet's line. Each reader hears their own 15 with a bell between, so no story says "next" or "as we heard". `hello` and `bye` are one warm sentence each and name no post.

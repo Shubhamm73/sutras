@@ -11,7 +11,7 @@ import check_day as C
 import voice as V
 
 SECOND = ('next', 'disagrees', 'stops', 'home', 'person', 'found')
-SECOND_SAME, SECOND_LEAST = 4, 14       # of one kind in a day, and how many of the day's posts have one
+SECOND_SAME, SECOND_LEAST = 6, 14       # of one kind in a day, and how many of the day's posts have one
 JOINED = 12                             # posts of a day that hang on an older one
 TRIES, REALS = 3, 3                     # a day, at most
 TUNES = ('jingle-bells', 'happy-birthday', 'twinkle', 'ode-to-joy', 'wedding-march', 'frere-jacques', 'mary-lamb')   # src/js/19-tunes.js
@@ -103,8 +103,6 @@ def thread_faults(p, ctx):
         o = (L.get('posts') or {}).get(t['to'])
         if not o or o['d'] >= day:
             out.append(f'thread.to {t["to"]!r} is no post of an earlier day (python3 scripts/check_day.py --brief lists them)')
-        elif (L.get('names') or {}).get(o.get('t'), '').strip().lower() != t['name'].strip().lower():
-            out.append(f'{t["to"]} is on the thread “{(L.get("names") or {}).get(o.get("t"), "no thread")}”, not on “{t["name"]}”')
         if txt(t.get('join')):
             if not 5 <= len(t['join'].split()) or len(t['join']) > 125:
                 out.append('thread.join is one line of 5 words or more, 125 characters at most')
@@ -159,6 +157,9 @@ def try_faults(p, ctx):
             out.append('the true number stands at the very end of the scale: widen it')
         pool = V.norm(' '.join([D.text_of(p), str(t.get('say')), *(q[1] for q in (p.get('proof') or []) + ((p.get('second') or {}).get('proof') or []) + (t.get('proof') or []))]))
         have = {v for _, v, _ in D._nums(pool)} | {float(v) for v in re.findall(r'(?<![\d.,])\d+(?:\.\d+)?', pool.replace(',', ''))} | set(map(float, D.said_numbers(pool)))
+        face = V.norm(' '.join(map(str, [p.get('top'), *(p.get('turn') or []), p.get('line')])))
+        if any(abs(v - x[2]) < 1e-9 for _, v, _ in D._nums(face)) or float(x[2]) in set(map(float, D.said_numbers(face))):
+            out.append(f'the answer {x[2]} is on the face already, so there is nothing left to guess. Ask for another number of the story')
         if not any(abs(v - x[2]) < 1e-9 or v == x[2] * 100 for v in have):
             out.append(f'the true number {x[2]} stands neither in the post nor in a proof')
     elif k == 'pick':

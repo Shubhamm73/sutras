@@ -27,7 +27,7 @@ after before by until once now maybe again instead next later neither same such 
 
 # verbs that headlines love and people don't say, when ideas or things are doing them
 SHOUT = re.compile(r"\b(rattl(?:e|es|ed|ing)|unlock(?:s|ed|ing)|erases?|erased|erasing|blunt(?:s|ed|ing)|bend(?:s|ing) (?:excuses|minds)|spark(?:s|ed|ing)|"
-                   r"ignit(?:e|es|ed|ing)|fuel(?:s|led|ling|ed|ing)|stok(?:e|es|ed|ing)|spur(?:s|red|ring)|curb(?:s|ed|ing)?|soar(?:s|ed|ing)?|plung(?:e|es|ed|ing)|"
+                   r"ignit(?:e|es|ed|ing)|fuel(?:s|led|ling|ed|ing)|(?-i:stok(?:e|es|ed|ing))|spur(?:s|red|ring)|curb(?:s|ed|ing)?|soar(?:s|ed|ing)?|plung(?:e|es|ed|ing)|"
                    r"tumbl(?:e|es|ed|ing)|slam(?:s|med|ming)?|slash(?:es|ed|ing)?|sooth(?:es|ed|ing)|nudg(?:es|ed|ing)|reshap(?:e|es|ed|ing)|"
                    r"revers(?:es) course|scoop(?:s|ed) (?:double|units)|itch(?:es)? so|loosen(?:s|ing) their grip|loom(?:s|ed|ing)|unveil(?:s|ed|ing)?|"
                    r"grappl(?:e|es|ed|ing)|underscor(?:e|es|ed|ing)|highlight(?:s|ed|ing)?|showcas(?:e|es|ed|ing)|bolster(?:s|ed|ing)?|"

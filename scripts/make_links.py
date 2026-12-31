@@ -54,14 +54,16 @@ def make(extra=None):
                 e['l'] = s['light']
             th = p.get('thread') if isinstance(p.get('thread'), dict) else None
             if th and str(th.get('name') or '').strip():
-                n = th['name'].strip()
-                i = by.get(n.lower())
+                n, o_ = th['name'].strip(), posts.get(th.get('to')) if th.get('join') else None
+                i = o_.get('t') if o_ and o_.get('t') else by.get(n.lower())   # a post joined to an older one hangs on that one's thread
                 if not i:
                     i = slug(n)
                     while i in names:
                         i += '-2'
                     names[i] = n; by[n.lower()] = i
                 e['t'] = i
+                if o_ and not o_.get('t'):
+                    o_['t'] = i
                 if th.get('to') in posts and th.get('join'):
                     e['to'], e['join'] = th['to'], th['join'].strip()
             else:
