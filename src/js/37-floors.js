@@ -40,4 +40,4 @@ function floorsInto(e,p){if(!floorsOn(p))return;const s=e._s,seen=new Set([p.key
  setTimeout(()=>{if(e.isConnected)watch2.observe(foot)},RM.matches?60:700)}
 document.addEventListener('click',e=>{const T=e.target,b=T.closest&&T.closest('[data-pull],[data-fmore]');if(!b)return;e.stopPropagation();const f=b.closest('.flo'),s=f.closest('.scr');buzz(5);
  if(b.dataset.fmore!=null){const d=el('frest',floorRest(f._p));b.replaceWith(d);if(!RM.matches)d.animate([{opacity:0,transform:'translate3d(0,-6px,0)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'});return}
- const r=f._w.getBoundingClientRect();s.scrollTo({top:s.scrollTop+r.top+r.height/2-s.clientHeight*(WIDE()?.5:.34),behavior:RM.matches?'auto':'smooth'})},true);
+ const r=f._w.getBoundingClientRect();s.scrollTo({top:s.scrollTop+r.top+r.height/2-s.clientHeight*(WIDE()?.5:.34),behavior:RM.matches?'auto':'smooth'})});

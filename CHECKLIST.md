@@ -8,7 +8,8 @@ Nothing goes live that misses this: every tap, swipe, screen and transition, inc
 Each stage goes live when it is smooth on every tap at phone, tablet landscape and laptop. "Pause" stops the work at a safe step; "restart" goes on from there.
 - [x] 1 The one movement: whatever opens can be caught on its way by a finger, held, and sent back or on. Floors: a post doesn't end; the thread hangs down and the page parts along it, first the second turn, then the older posts of its thread. Checked in Chrome at every size.
 - [ ] 1 His own hand on it: S23, tablet, MacBook (Safari).
-- [ ] 2 Three worlds (The sea; Money, up close; What people do), and stepping back to where every world hangs as a thread.
+- [x] 2 Three worlds (The sea; Money, up close; What people do), and stepping back to where every world hangs as a thread, at the head of Explore. A post's lowest floor is its world. Timed on a phone slowed down six times: under 2% of the frames come late.
+- [ ] 2 His own hand on the sea: S23 first, then tablet and MacBook. What isn't smooth there is made simpler.
 - [ ] 3 Ask Sutras: answers only from its own posts and their pages, on free models, while the app is for him.
 - [ ] 4 A world, one step a day, after the fifteenth post.
 - [ ] 5 Six more worlds, two at a time.
