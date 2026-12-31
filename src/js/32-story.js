@@ -8,40 +8,40 @@ const quizHTML=(p)=>{const q=p.q;if(!q)return '';const g=ST.guess[p.id];if(!q.o)
  return `<div class="quiz${g?' done':''}" data-quiz="${esc(p.id)}"><p class="qq">${esc(q.q)}</p>${q.o.map((o,i)=>`<button data-o="${i}" class="${g?(i==q.a?'ok':i==g.p?'no':''):''}">${esc(o)}</button>`).join('')}<p class="w"${g?'':' hidden'}>${esc(q.w)}</p></div>`};
 const credit=h=>h?`<p class="cr">Photo: ${h.pg?`<a href="${esc(h.pg)}" target="_blank" rel="noopener noreferrer">${esc(h.by||'source')}</a>`:esc(h.by||'')}${h.lic?', '+esc(h.lic):''}</p>`:'';
 function storyBody(p){const n=ST.notes[p.id]&&ST.notes[p.id]._note,hl=ST.hl[p.id]&&Array.isArray(ST.hl[p.id]._hl)?ST.hl[p.id]._hl.map(h=>typeof h=='string'?h:h&&(h.t||h.x)||'').filter(Boolean):[];
- const s2=MORE.second?p.second:null,f=faceOf(p),W=wordsFor(p),more=`<div class="more">${moreHTML(p.more)}${quizHTML(p)}</div>`;const w=[p.who,p.work].filter(Boolean).join(', '),when=p.old?[p.when,TP[p.tp]&&TP[p.tp][0],/^\d{4}/.test(p.d)?dlong(p.d):''].filter(Boolean).join(' · '):'';
+ const fl=floorsOn(p),s2=MORE.second&&!fl?p.second:null,f=faceOf(p),W=wordsFor(p),more=`<div class="more">${moreHTML(p.more)}${quizHTML(p)}</div>`;const w=[p.who,p.work].filter(Boolean).join(', '),when=p.old?[p.when,TP[p.tp]&&TP[p.tp][0],/^\d{4}/.test(p.d)?dlong(p.d):''].filter(Boolean).join(' · '):'';
  return `<div class="stage"><div class="box"></div></div><div class="txt">${f?secHTML(f,1)+'<h3 class="hs1">The story you heard</h3>':''}<h2 class="top${f?'':big(p.top)}">${esc(p.top)}</h2>${when?`<p class="by">${esc(when)}</p>`:''}${movedHTML(p)}${W.length&&wordVerse(p.verse,W)||verseHTML(p.verse)}<div class="turn">${paras(p.turn)}</div>${p.verse&&p.verse.roman.length?`<div class="rom">${p.verse.roman.map(l=>`<span>${esc(l)}</span>`).join('')}</div>`:''}${p.verse&&p.verse.en?`<p class="en">${esc(p.verse.en)}${p.verse.tr?` <span>${esc(p.verse.tr)}</span>`:''}</p>`:''}
- ${s2&&!f?'':more}${p.line?`<p class="line${lineCls(p.line)}">${esc(p.line)}</p>`:''}${doHTML(p)}${s2&&!f?secHTML(s2)+(p.more.length?'<h3 class="hs1">And a little more</h3>'+more:''):''}${tryHTML(p.tr)}${realHTML(p.real)}${looseHTML(p,1)}${n?`<button class="mynote" data-note>${esc(n)}</button>`:''}${hl.map(h=>`<p class="myhl">${esc(h)}</p>`).join('')}${actsHTML(p)}
+ ${s2&&!f?'':more}${p.line?`<p class="line${lineCls(p.line)}">${esc(p.line)}</p>`:''}${doHTML(p)}${s2&&!f?secHTML(s2)+(p.more.length?'<h3 class="hs1">And a little more</h3>'+more:''):''}${tryHTML(p.tr)}${realHTML(p.real)}${fl?'':looseHTML(p,1)}${n?`<button class="mynote" data-note>${esc(n)}</button>`:''}${hl.map(h=>`<p class="myhl">${esc(h)}</p>`).join('')}${actsHTML(p)}
  ${p.after?`<button class="aft" data-openid="p:${esc(p.after)}" data-after="${esc(p.after)}">Where this story was before</button>`:''}
  <div class="src">${w?`<p>${esc(w)}</p>`:''}${p.s.map(s=>`<a href="${esc(s[1])}" target="_blank" rel="noopener noreferrer">${esc(s[0])}</a>`).join('')}${credit(p.ph)}</div></div>`}
 let opening=0;
 /* ---- into the picture. A post tapped where its picture can be seen keeps it: the same drawn scene is carried over to the opened post, goes
-   to its place there while what is left of its turn plays, and the words change under it. On the way back it returns to where it was.
-   It is never drawn twice and never off the screen, so there is no empty frame ---- */
-const turnTo=(st,a,b,ms)=>{const me=st._turn=(st._turn||0)+1,A=st.getAnimations({subtree:true}).filter(x=>x instanceof CSSAnimation);A.forEach(x=>{x.pause();x.currentTime=(a-1)*1000});if(Math.abs(a-b)<.02)A.forEach(x=>x.currentTime=(b-1)*1000);else{let t0=0;const f=t=>{if(me!==st._turn)return;if(!t0)t0=t;const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3),p=a+(b-a)*e;for(const x of A)try{x.currentTime=(p-1)*1000}catch(z){}if(k<1&&st.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)}};
+   to its place there while what is left of its turn plays, and the words come in beside it. A finger to the right carries it back the same way,
+   as far as the finger goes. It is never drawn twice and never off the screen, so there is no empty frame ---- */
 function stepInto(host,p,sc){const box=host&&$('.box',host),st=box&&box.firstElementChild;if(RM.matches||!box||!box._on||box._busy||!st||!st.classList.contains('st')||st.classList.contains('w-none')||!st.getAnimations)return null;
  const r=box.getBoundingClientRect(),see=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);if(see<r.height*.4)return null;
- const P=st.getAnimations({subtree:true}).filter(x=>x instanceof CSSAnimation).map(x=>x.effect&&x.effect.getComputedTiming().progress).filter(x=>x!=null),p0=P.length?Math.max(...P):1,o0=box._o;let e,b2,txt,bg,bk,gone=0;
- const tr=(a,b,k)=>`translate3d(${a.toFixed(1)}px,${b.toFixed(1)}px,0) scale(${k.toFixed(4)})`,W=innerWidth;
- const S={open:l=>{e=l;b2=$('.box',e);txt=$('.txt',e);bk=$('.bk',e);bg=el('bgk');e.prepend(bg);b2._p=p;b2._o=sc;b2._on=1;const q=b2.getBoundingClientRect(),k=r.width/q.width;box.replaceChildren();b2.append(st);turnTo(st,p0,1,440);
-   b2.style.transformOrigin='0 0';b2.animate([{transform:tr(r.left-q.left,r.top-q.top,k)},{transform:'none'}],{duration:420,easing:EASE});
-   bg.animate([{opacity:0},{opacity:1}],{duration:110,easing:'ease-out',fill:'backwards'});txt.animate([{opacity:0,transform:'translate3d(0,18px,0)'},{opacity:1,transform:'none'}],{duration:320,delay:100,easing:EASE,fill:'backwards'});if(bk)bk.animate([{opacity:0},{opacity:1}],{duration:240,delay:160,fill:'backwards'})},
-  /* the finger pushes the words aside; the picture stays */
-  drag:d=>{S.x=d;const z=d/W;txt.style.transform=`translate3d(${d}px,0,0)`;txt.style.opacity=Math.max(0,1-z*1.15)},
-  rest:d=>{S.x=0;const o={duration:260,easing:'cubic-bezier(.2,.8,.2,1)'};txt.animate([{transform:txt.style.transform,opacity:txt.style.opacity},{transform:'none',opacity:1}],o);txt.style.transform=txt.style.opacity=''},
-  close:(fast,focus)=>{if(gone)return;gone=1;e.classList.add('go');const home1=box.isConnected&&box._on&&box._o===o0&&!box.firstElementChild,x=S.x||0;
-   const put=()=>{if(home1&&box.isConnected&&!box.firstElementChild){/* taken away for a moment, so that the scroll moves it again and not this hand */st._turn++;st.style.display='none';st.offsetWidth;box.append(st);st.offsetWidth;st.style.display='';if(host._v!=null){const v=host._v;host._an0=null;host._v=undefined;turned(host,v)}}},fin=()=>{put();e.remove()};try{const b=focus();b&&b.isConnected&&b.focus({preventScroll:true})}catch(z){}
+ const turns=()=>st.getAnimations({subtree:true}).filter(x=>x instanceof CSSAnimation),P=turns().map(x=>x.effect&&x.effect.getComputedTiming().progress).filter(x=>x!=null),p0=P.length?Math.max(...P):1,o0=box._o;let e,b2,bg,bk,gone=0,M=null,Z=null,A=[],G=null;
+ const tr=(a,b,k)=>`translate3d(${a.toFixed(2)}px,${b.toFixed(2)}px,0) scale(${k.toFixed(4)})`,W=()=>innerWidth,free=()=>box.isConnected&&box._on&&box._o===o0&&!box.firstElementChild;
+ /* x: 0 open, a screen's width closed. The picture's own turn goes with it */
+ const turn=x=>{const q=(p0-1)*clamp1(x/W());for(const a of A)try{a.currentTime=q*1000}catch(z){}},run=()=>{if(!M||!M.live)return;turn(M.now()[0]);requestAnimationFrame(run)};
+ const geo=h=>{const q=b2.getBoundingClientRect();G={x:h.left-q.left,y:h.top-q.top,k:h.width/q.width,near:h.width>0&&q.bottom>30&&free()}};
+ const parts=()=>{const w=W(),far=WIDE()&&matchMedia('(hover:hover)').matches?.3:1,g=G,words=x=>({transform:x?`translate3d(${(x*far).toFixed(2)}px,0,0)`:'none',opacity:(1-clamp1(x/w*1.5)).toFixed(3)}),L=[[bg,x=>({opacity:(1-clamp1(x/w*1.35)).toFixed(3)})]];
+  for(const t of[$('.txt',e),...$$('.flo',e)]){const q=t.getBoundingClientRect();if(q.bottom>-40&&q.top<innerHeight+40)L.push([t,words])}
+  L.push([b2,g.near?x=>{const q=clamp1(x/w);return{transform:q?tr(g.x*q,g.y*q,1+(g.k-1)*q):'none'}}:words]);if(bk)L.push([bk,x=>({opacity:(1-clamp1(x/w*2.2)).toFixed(3)})]);return L};
+ const S={x:0,m:()=>M,open:l=>{e=l;b2=$('.box',e);bk=$('.bk',e);bg=el('bgk');e.prepend(bg);b2._p=p;b2._o=sc;b2._on=1;b2.style.transformOrigin='0 0';box.replaceChildren();b2.append(st);A=turns();A.forEach(a=>a.pause());geo(r);G.near=true;S.x=W();turn(S.x);S.go(0,0)},
+  take:()=>{if(M&&M.live){S.x=M.stop()[0];turn(S.x)}return S.x},
+  drag:x=>{S.x=x;if(!Z){geo(box.getBoundingClientRect());Z=parts()}for(const[q,f]of Z)Object.assign(q.style,f(x));turn(x)},
+  go:(out,v=0)=>{const x=S.take();if(!Z){if(!x)geo(box.getBoundingClientRect());Z=parts()}S.x=out?W():0;M=SPRING(x,out?W()*1.12:0,v,out?16:17,Z,{lo:0,hi:W()});if(!out)M.f=()=>{Z=null;turn(0);if(bk)bk.style.opacity=''};run();return M},
+  close:(fast,focus)=>{if(gone)return;gone=1;e.classList.add('go');const back1=free();
+   const put=()=>{if(back1&&free()){/* taken away for a moment, so that the scroll moves it again and not this hand */st.style.display='none';st.offsetWidth;box.append(st);st.offsetWidth;st.style.display='';if(host._v!=null){const v=host._v;host._an0=null;host._v=undefined;turned(host,v)}}},fin=()=>{if(M)M.live=0;put();e.remove()};try{const b=focus();b&&b.isConnected&&b.focus({preventScroll:true})}catch(z){}
    if(fast){fin();return}
-   const T0=getComputedStyle(txt).opacity,q=b2.getBoundingClientRect(),h=box.getBoundingClientRect(),near=home1&&q.bottom>30&&h.width;
-   txt.animate([{opacity:T0,transform:`translate3d(${x}px,0,0)`},{opacity:0,transform:x?`translate3d(${x+W*.4}px,0,0)`:'translate3d(0,10px,0)'}],{duration:110,easing:'ease-out',fill:'both'});if(bk)bk.animate([{opacity:0}],{duration:90,fill:'forwards'});
-   bg.animate([{opacity:1},{opacity:0}],{duration:160,delay:85,easing:'ease-out',fill:'both'});
-   if(near){turnTo(st,1,p0,235);b2.animate([{transform:'none'},{transform:tr(h.left-q.left,h.top-q.top,h.width/q.width)}],{duration:255,easing:'cubic-bezier(.3,.7,.2,1)',fill:'both'}).onfinish=fin}
-   else{/* read down past it: its own place has it back already, under the black that lifts */put();setTimeout(fin,250)}
-   setTimeout(()=>{if(e.isConnected)fin()},700)}};
+   if(!(M&&M.live&&M.to>0))S.go(1);
+   /* read down past it: its own place has it back already, under the black that lifts */
+   if(!G.near)put();M.f=fin;setTimeout(()=>{if(e.isConnected)fin()},1e3)}};
  return S}
 function storyOpen(p,o={}){if(!p||performance.now()-opening<420)return;opening=performance.now();learnPosts([p]);if(!o.quiet)act3.open(p);buzz(6);const a=el('story m-'+p.mood);a.dataset.id=p.id;a._p=p;const sc=faceScene(p);COL(a,sc);a.innerHTML=storyBody(p);
  const S=stepInto(o.from,p,sc),e=layer('st0'+(S?' step':''),a,S?{label:p.top,anim:0,step:S}:{label:p.top});e.append(el('bk',ic('back'),'button'));$('.bk',e).setAttribute('aria-label','Back');$('.bk',e).onclick=back;
- const b=$('.box',a);b._p=p;/* the picture Home already drew is the same one: drawn again here once the page has come in, so opening costs nothing */
- if(S)S.open(e);else setTimeout(()=>fill(b,sc),RM.matches?0:120);let py=0;e._s.addEventListener('scroll',()=>{const s=e._s,y=s.scrollTop,bk=$('.bk',e);if(y<120||y<py-3)bk.classList.remove('off');else if(y>py+3)bk.classList.add('off');py=y;if(s.scrollTop+s.clientHeight>s.scrollHeight-160)markRead(p)},{passive:true});setTimeout(()=>{if(e.isConnected&&e._s.scrollHeight<=e._s.clientHeight+160)markRead(p)},6000);return e}
+ floorsInto(e,p);const b=$('.box',a);b._p=p;/* the picture Home already drew is the same one: drawn again here once the page has come in, so opening costs nothing */
+ if(S)S.open(e);else setTimeout(()=>fill(b,sc),RM.matches?0:120);const done=()=>a.getBoundingClientRect().bottom<innerHeight+160;let py=0;e._s.addEventListener('scroll',()=>{const s=e._s,y=s.scrollTop,bk=$('.bk',e);if(y<120||y<py-3)bk.classList.remove('off');else if(y>py+3)bk.classList.add('off');py=y;if(done())markRead(p)},{passive:true});setTimeout(()=>{if(e.isConnected&&done())markRead(p)},6000);return e}
 /* one listener for everything that can be tapped */
 document.addEventListener('click',async e=>{const T=e.target;if(T.closest('#nav,#sheet,#player,#toast'))return;
  const host=T.closest('[data-id]'),p=host&&host._p;let b;

@@ -61,6 +61,14 @@ jobs:
           f=$(ls rehearsal/daily-reels-*.json | sort | tail -1); node scripts/app_check.mjs --root dist --part posts --size 412x780,1300x800 --real-photos --day-file "$f" --out /tmp/look || true
           mkdir -p _look; cp /tmp/look/post-*.jpg _look/ || true
           git add -f _look; git commit -q -m "Pictures to look at [part: none]"; git pull -q --no-edit origin "$B"; git push -q origin "HEAD:$B"
+      - name: The check's own pictures on this work branch, when the commit says [see: NAMES], for a person to judge
+        if: always() && contains(github.event.head_commit.message, '[see:') && steps.go.outputs.run != '' && startsWith(github.ref, 'refs/heads/claude/')
+        env:
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          B=${GITHUB_REF#refs/heads/}; git config user.name app-check; git config user.email actions@users.noreply.github.com
+          mkdir -p _look; for n in $(printf '%s' "$MSG" | grep -oE '\[see: *[a-z0-9, -]+\]' | head -1 | sed -E 's/\[see: *//; s/\]//' | tr ',' ' '); do cp app-check/$n*.jpg _look/ 2>/dev/null || true; done
+          git add -f _look; git commit -q -m "Pictures to look at [part: none]" || exit 0; for i in 1 2 3 4 5; do git pull -q --no-edit origin "$B" && git push -q origin "HEAD:$B" && break; sleep $((i*3)); done
       - uses: actions/upload-artifact@v4
         if: always() && steps.go.outputs.run != ''
         with:

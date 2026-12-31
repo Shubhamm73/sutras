@@ -355,6 +355,20 @@ table{width:100%;border-collapse:collapse;margin-top:.7em;font-size:var(--t2);fo
 html:not(.wide) .week .stop .box{right:20px;width:116px;-webkit-mask:linear-gradient(90deg,#0000,#000 34% 80%,#0000);mask:linear-gradient(90deg,#0000,#000 34% 80%,#0000)}html:not(.wide) .week .sx{padding-right:122px}
 .wide .stops{--side:8px;padding-top:34px}.wide .sec .top{padding-top:14px}
 @media(hover:hover){.loose:hover,.stop:hover b,.yr:hover .sx,.wo:hover,.mvd:hover{opacity:.78}}
+/* ===== floors under an opened post (37-floors.js): one line, the thread that hangs from it, and the floor that parts along it ===== */
+.layer.go{pointer-events:none}
+.flo{position:relative}.pull{position:relative;display:block;width:100%;max-width:560px;margin:0 auto;padding:2svh calc(var(--side) + 8px) 104px;text-align:center;font:italic 400 var(--t4)/1.42 var(--serif);letter-spacing:-.008em;color:color-mix(in oklab,var(--c2) 40%,var(--ink));text-wrap:balance}.pull:active{transform:none;opacity:.7}
+.pull::after{content:'';position:absolute;left:50%;bottom:-3px;width:14px;height:90px;margin-left:-7px;background:#F6D3A0;-webkit-mask:var(--yarnv) 50% 0/14px 320px repeat-y;mask:var(--yarnv) 50% 0/14px 320px repeat-y}
+.well{position:relative;width:var(--sw);height:var(--sh);margin:0 auto;overflow:clip}.well .stage{position:relative;top:auto;height:100%;margin:0}.well .stage::after{display:none}
+.lip{position:absolute;z-index:12;left:0;right:0;height:50.1%;background:var(--bg);will-change:transform}.lip.a{top:0}.lip.b{bottom:0}
+.lip::after{content:'';position:absolute;left:0;right:0;height:14px;background:#F6D3A0;-webkit-mask:var(--yarn) 50% 0/320px 14px repeat-x;mask:var(--yarn) 50% 0/320px 14px repeat-x}.lip.a::after{bottom:-7px}.lip.b::after{top:-7px}
+/* the thread runs on over the shut half, down to the line where the floor will part */
+.lip.a::before{content:'';position:absolute;left:50%;top:0;bottom:2px;width:14px;margin-left:-7px;background:#F6D3A0;-webkit-mask:var(--yarnv) 50% 0/14px 320px repeat-y;mask:var(--yarnv) 50% 0/14px 320px repeat-y}
+.lt .pull::after,.lt .lip::after,.lt .lip.a::before{background:#9A5A0C}
+.flo .txt{padding-top:6px}.flo .txt .by{margin:0}.fmore{min-height:44px;margin-top:14px;color:var(--sf);font-size:var(--t2);font-weight:500}.frest{margin-top:18px}
+.fend{max-width:660px;margin:0 auto;padding:0 var(--side) 14svh}.fend:empty{padding:0}
+.wide .flo{max-width:1460px;margin:0 auto;display:grid;grid-template-columns:var(--sw) minmax(0,1fr);column-gap:44px;padding-right:40px}.wide .pull{grid-column:1;max-width:620px}.wide .well{grid-column:1;grid-row:2;position:sticky;top:calc((100svh - var(--sh))/2);align-self:start}.wide .flo .txt{grid-column:2;grid-row:2;padding:14svh 0}.wide .fend{max-width:1460px;padding-left:calc(var(--sw) + 44px)}
+@media(hover:hover){.pull:hover,.fmore:hover{opacity:.8}}
 /* ===== tablet: one calm column, larger. Laptop and wide tablet: the picture stands on the left and the words pass on the right ===== */
 @media(min-width:700px){:root{--side:24px;--sw:min(620px,calc(var(--vh)*.58))}.post>.top,.sun .top,.day,.sun p,.dh,.end>.top{max-width:668px;margin-left:auto;margin-right:auto;width:100%}.words{max-width:668px}.ret,.none>*{max-width:668px;margin-left:auto;margin-right:auto}.lh,.find,.subs,.lib,.mkw,.keeps,.bx,.empty,.res,.hs{max-width:720px;margin-left:auto;margin-right:auto}.find{width:calc(100% - 48px)}.sbx{bottom:24px;border-radius:24px}}
 .wide{--side:0px;--navw:84px;--sw:min(56vw - 48px,calc(var(--vh)*1.04),900px);--t3:clamp(18px,1.55vw,21px);--t4:clamp(25px,2.35vw,32px);--t5:clamp(31px,3vw,42px)}.wide[data-tsz=s]{--t3:17px;--t4:24px;--t5:31px}.wide[data-tsz=l]{--t3:22px;--t4:31px;--t5:40px}.wide[data-tsz=x]{--t3:24.5px;--t4:34px;--t5:44px}
@@ -1266,33 +1280,54 @@ for(const e of['touchstart','wheel','keydown'])addEventListener(e,()=>cancelAnim
 /* ---------- layers over Home (a story, Explore, your book, older posts): each has its own scroll, so Home never moves.
    Back, Escape and a swipe from the left all close the top one ---------- */
 const views=$('#views'),LAY=[];
-/* one curve for everything that opens, and a movement that starts only when its page has been drawn: whatever the building costs is
-   over before the first frame of the movement, so nothing jumps at the start */
-const EASE='cubic-bezier(.22,.82,.24,1)',hold=a=>{a.pause();a.currentTime=0;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(a.playState=='paused')a.play()}))};
+const EASE='cubic-bezier(.22,.82,.24,1)';
 /* Home is switched off for the keyboard and for screen readers while something lies over it. The browser then styles all of Home again, so it
    waits until the page has come in (or gone): it used to be most of what a tap cost */
 let hT=0;const homeOff=()=>{clearTimeout(hT);const on=LAY.length>0,f=()=>{const w=LAY.length>0;if(home.inert!==w)home.inert=w};hT=setTimeout(()=>on&&self.requestIdleCallback?requestIdleCallback(f,{timeout:1200}):f(),on?560:270)};
+/* ---- one movement. Whatever opens or closes with the finger goes on a spring that never swings past its place. The whole way is worked out
+   beforehand and given to the browser as keyframes, so a busy page can't hold it up. Its place and its speed are known at any moment (now),
+   so a finger can take it out of the air (stop), and let it go again with the speed of the hand. parts: [[element, x => its style at x]] ---- */
+const SPRING=(x0,x1,v0,w,parts,o={})=>{const lo=o.lo??-1e9,hi=o.hi??1e9,A=x0-x1,B=v0+w*A,at=t=>x1+(A+B*t)*Math.exp(-w*t),sp=t=>(B-w*(A+B*t))*Math.exp(-w*t),cl=x=>x<lo?lo:x>hi?hi:x,end=cl(x1),past=x1>hi;
+ let T=1/60;while(T<1.1&&(past?at(T)<hi:Math.abs(at(T)-x1)>.5||Math.abs(sp(T))>16))T+=1/60;
+ const n=Math.round(T*60),X=Array.from({length:n+1},(_,i)=>i==n?end:cl(at(i/60))),L=parts.map(([e,f])=>e.animate(X.map(f),{duration:T*1e3,fill:'both'})),t=()=>Math.max(0,Math.min(T,(+L[0].currentTime||0)/1e3));
+ const M={to:x1,live:1,f:null,now:()=>[cl(at(t())),sp(t())],put:x=>{for(const[e,f]of parts)Object.assign(e.style,f(x))},
+  stop:()=>{const r=M.now();if(M.live){M.live=0;M.put(r[0]);for(const a of L)a.cancel()}return r}},
+  done=()=>{if(!M.live)return;M.live=0;M.put(end);for(const a of L)a.cancel();if(M.f)M.f()};
+ L[0].onfinish=done;setTimeout(done,T*1e3+(o.hold?900:500));
+ /* it starts when its page has been drawn: whatever the building costs is over before the first frame */
+ if(o.hold){for(const a of L){a.pause();a.currentTime=0}requestAnimationFrame(()=>requestAnimationFrame(()=>{if(M.live)for(const a of L)a.play()}))}
+ return M};
+/* the speed of a hand over its last tenth of a second, in px a second */
+const handOf=()=>{let H=[];return{add:v=>{H.push([v.timeStamp,v.clientX]);if(H.length>12)H.shift()},end:v=>{const z=H[H.length-1],a=H.find(h=>z[0]-h[0]<100)||z,d=z[0]-a[0];return!d||v.timeStamp-z[0]>90?0:Math.max(-6000,Math.min(6000,(z[1]-a[1])/d*1e3))}}};
+const xPart=x=>({transform:x?`translate3d(${x.toFixed(2)}px,0,0)`:'none'}),dimPart=x=>({opacity:(.6*(1-Math.min(1,x/innerWidth))).toFixed(3)}),dimOf=e=>{const d=e.previousElementSibling;return d&&d.classList.contains('dim')?d:null};
+/* a layer: where it is (0 open, a screen's width gone), put there by hand, sent on its way */
+const layParts=e=>{const d=dimOf(e);return d?[[e,xPart],[d,dimPart]]:[[e,xPart]]},moving=e=>!!(e._m&&e._m.live);
+const layTake=e=>e._x.step?e._x.step.take():(e._at=moving(e)?e._m.stop()[0]:e._at||0);
+const layPut=(e,x)=>{if(e._x.step)return e._x.step.drag(x);e._at=x;for(const[q,f]of layParts(e))Object.assign(q.style,f(x))};
+const layGo=(e,out,v=0,hold)=>{if(e._x.step)return e._x.step.go(out,v);const W=innerWidth,x=layTake(e);e._at=out?W:0;return e._m=SPRING(x,out?W*1.12:0,v,out?16:17,layParts(e),{lo:0,hi:W,hold})};
 function layer(cls,html,o={}){const e=el('layer '+cls,null,'section');e.setAttribute('role','dialog');e.tabIndex=-1;if(o.label)e.setAttribute('aria-label',o.label);const s=el('scr');if(typeof html=='string')s.innerHTML=html;else if(html)s.append(html);e.append(s);e._s=s;e._x=o;views.append(e);
  const L={e,close:o.close,tab:o.tab,back:document.activeElement};LAY.push(L);if(!o.quiet)history.pushState({l:LAY.length},'');document.documentElement.classList.add('over');homeOff();LAY.slice(0,-1).forEach(x=>x.e.inert=true);
- if(!RM.matches&&o.anim!==0){hold(e.animate([{transform:`translate3d(${o.wide?'0,28px':'100%,0'},0)`,opacity:o.wide?0:1},{transform:'none',opacity:1}],{duration:340,easing:EASE,fill:'backwards'}));if(!o.wide)under(e,1)}
+ if(!o.step){e.before(el('dim'));if(!RM.matches&&o.anim!==0){e._at=innerWidth;layGo(e,0,0,1)}else layPut(e,0)}
  swipe(e);e.focus({preventScroll:true});navPaint();return e}
-/* the page underneath dims and comes back */
-const under=(e,on)=>{let d=e.previousElementSibling;if(!d||!d.classList.contains('dim')){d=el('dim');e.before(d)}d.animate([{opacity:on?0:.6},{opacity:on?.6:0}],{duration:on?320:240,fill:'both',easing:'ease-out'});return d};
-function drop(L,fast){if(L.tab){pageOff(L,fast);return}if(L.e._x.step){L.e._x.step.close(fast,()=>L.back);return}const e=L.e,d=e.previousElementSibling&&e.previousElementSibling.classList.contains('dim')?e.previousElementSibling:null,fin=()=>{e.remove();if(d)d.remove()};if(L.close)try{L.close()}catch(x){}
- e.classList.add('go');if(fast||RM.matches){fin()}else{const x=+e.dataset.x||0;const a=e.animate([{transform:e._x.wide?'none':`translate3d(${x}px,0,0)`,opacity:1},{transform:e._x.wide?'translate3d(0,28px,0)':'translate3d(100%,0,0)',opacity:e._x.wide?0:1}],{duration:260,easing:'cubic-bezier(.3,.6,.3,1)',fill:'both'});if(d)d.animate([{opacity:.6*(1-x/innerWidth)},{opacity:0}],{duration:240,fill:'both'});a.onfinish=a.oncancel=fin;setTimeout(fin,400)}
+function drop(L,fast){if(L.tab){pageOff(L,fast);return}if(L.e._x.step){L.e._x.step.close(fast,()=>L.back);return}const e=L.e,d=dimOf(e),fin=()=>{e.remove();if(d)d.remove()};if(L.close)try{L.close()}catch(x){}
+ e.classList.add('go');if(fast||RM.matches)fin();else{const m=moving(e)&&e._m.to>0?e._m:layGo(e,1);m.f=fin;setTimeout(fin,1e3)}
  try{L.back&&L.back.isConnected&&L.back.focus({preventScroll:true})}catch(x){}}
 function popTo(n,fast){while(LAY.length>n)drop(LAY.pop(),fast);LAY.forEach((x,i)=>x.e.inert=i<LAY.length-1);homeOff();document.documentElement.classList.toggle('over',LAY.length>0);navPaint()}
 const back=()=>{if(sheetOn()||LAY.length)history.back()};
 addEventListener('popstate',e=>{if(sheetOn())sheetClose();const n=e.state&&e.state.l||0;if(n<LAY.length)popTo(n,e.hasUAVisualTransition||SWIPED);SWIPED=false});
 addEventListener('keydown',e=>{if(e.key=='Escape')back()});
-/* swipe to the right anywhere on a story closes it and follows the finger */
+/* a finger to the right takes what is open with it, and what is still on its way can be caught, held and sent either way */
 let SWIPED=false;
-function swipe(e){let x0=0,y0=0,t0=0,on=0,d=0,id=null;const s=e._s;
- e.addEventListener('pointerdown',v=>{if(v.pointerType=='mouse'||id!=null||LAY[LAY.length-1]?.e!==e||v.target.closest('textarea,input'))return;id=v.pointerId;x0=v.clientX;y0=v.clientY;t0=performance.now();on=0;d=0},{passive:true});
- e.addEventListener('pointermove',v=>{if(v.pointerId!==id)return;const dx=v.clientX-x0,dy=v.clientY-y0;if(!on){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){id=null;return}if(dx>12&&dx>Math.abs(dy)*1.6){on=1;x0=v.clientX;try{e.setPointerCapture(id)}catch(q){}s.style.overflowY='hidden'}else return}
-  d=Math.max(0,v.clientX-x0);if(e._x.step){e._x.step.drag(d);return}e.dataset.x=d;e.style.transform=`translate3d(${d}px,0,0)`;const m=e.previousElementSibling;if(m&&m.classList.contains('dim')){m.getAnimations().forEach(a=>a.cancel());m.style.opacity=.6*(1-d/innerWidth)}},{passive:true});
- const up=v=>{if(v.pointerId!==id)return;id=null;if(!on)return;s.style.overflowY='';const fast=d/(performance.now()-t0)>.55&&d>40;if(v.type!='pointercancel'&&(d>innerWidth*.36||fast)){buzz(5);history.back()}else if(e._x.step)e._x.step.rest(d);else{e.animate([{transform:`translate3d(${d}px,0,0)`},{transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'});e.style.transform='';const m=e.previousElementSibling;if(m&&m.classList.contains('dim'))m.style.opacity=.6;e.dataset.x=0}};
- e.addEventListener('pointerup',up);e.addEventListener('pointercancel',up)}
+function swipe(e){let x0=0,y0=0,b=0,x=0,on=0,ate=0,id=null,h=null;const s=e._s,hold=v=>{on=1;x0=v.clientX;try{e.setPointerCapture(id)}catch(q){}s.style.overflowY='hidden'};
+ e.addEventListener('pointerdown',v=>{ate=0;if(v.pointerType=='mouse'||id!=null||LAY[LAY.length-1]?.e!==e||v.target.closest('textarea,input'))return;id=v.pointerId;x0=v.clientX;y0=v.clientY;on=b=x=0;h=handOf();h.add(v);
+  const S=e._x.step,m=S?S.m():e._m;if(m&&m.live&&m.now()[0]>8){b=x=layTake(e);ate=1;hold(v)}},{passive:true});
+ e.addEventListener('pointermove',v=>{if(v.pointerId!==id)return;h.add(v);const dx=v.clientX-x0,dy=v.clientY-y0;if(!on){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){id=null;return}if(dx>12&&dx>Math.abs(dy)*1.6){b=layTake(e);hold(v)}else return}
+  x=Math.max(0,b+v.clientX-x0);layPut(e,x)},{passive:true});
+ const up=v=>{if(v.pointerId!==id)return;id=null;if(!on)return;s.style.overflowY='';const k=v.type=='pointercancel'?0:h.end(v);setTimeout(()=>ate=0,60);
+  if(v.type!='pointercancel'&&k>-150&&x+k*.25>innerWidth*.4){buzz(5);layGo(e,1,k);history.back()}else layGo(e,0,k)};
+ e.addEventListener('pointerup',up);e.addEventListener('pointercancel',up);
+ /* a tap that only caught the page presses nothing on it */
+ e.addEventListener('click',v=>{if(ate){ate=0;v.stopPropagation();v.preventDefault()}},true)}
 /* ---- the bottom bar: Home, Explore, Listen, your book. It leaves while you read down ---- */
 const nav=$('#nav');const NAVS=[['home','Home'],['look','Explore'],['ear','Listen'],['book','Your book']];
 nav.innerHTML=NAVS.map(([k,l])=>`<button data-nav="${k}" aria-label="${l}">${ic(k)}<span>${l}</span></button>`).join('');
@@ -1304,21 +1339,31 @@ const page=(k,cls,label,html)=>{const e=el('layer pg '+cls,null,'section');e.dat
 const pageOf=k=>PAGES[k]||(k=='look'?exploreMake():bookMake());
 const still=(e,f)=>{e.classList.add('now');f();e.offsetWidth;e.classList.remove('now')};
 const pdim=el('pdim');views.before(pdim);
-function pageOn(k,fast){const e=pageOf(k),L=LAY.find(x=>x.tab),was=L&&L.e;if(was===e)return e;if(e._need)e._need();const f=()=>e.classList.add('at');
+/* on a phone the page goes on the same spring (0 at its place, OFF beside the screen); on a laptop it comes up from below by its style */
+const OFF=()=>innerWidth+18,pgAt=e=>e._at??OFF(),pgSet=(e,open)=>{e._at=open?0:OFF()};
+function pgGo(e,open,v=0,solo){const x=moving(e)?e._m.stop()[0]:pgAt(e),P=solo?[[e,xPart]]:[[e,xPart],[pdim,dimPart]];pgSet(e,open);e.classList.add('now');if(!solo)pdim.classList.add('drag');e.classList.toggle('at',!!open);
+ const m=e._m=SPRING(x,open?0:OFF()*1.12,v,open?17:16,P,{lo:0,hi:OFF()});m.f=()=>{for(const[q]of P)q.style.transform=q.style.opacity='';e.offsetWidth;e.classList.remove('now');pdim.classList.remove('drag')}}
+const slides=fast=>!fast&&!RM.matches&&!WIDE();
+function pageOn(k,fast,v=0){const e=pageOf(k),L=LAY.find(x=>x.tab),was=L&&L.e;if(was===e)return e;if(e._need)e._need();const f=()=>e.classList.add('at'),go=slides(fast);
  if(!L){LAY.unshift({e,tab:k,back:document.activeElement});history.pushState({l:LAY.length},'')}else{L.e=e;L.tab=k;was.inert=true}
  document.documentElement.classList.add('over');homeOff();e.inert=false;pdim.classList.add('on');
- if(fast||RM.matches){still(e,f);if(was)still(was,()=>was.classList.remove('at'))}
+ const off=()=>{if(!LAY.some(x=>x.e===was)){pgSet(was,0);still(was,()=>was.classList.remove('at'))}};
+ if(fast||RM.matches){if(moving(e))e._m.stop();e.style.transform='';pgSet(e,1);still(e,f);if(was)off()}
  /* the page on the left of the two lies under: going right the new one slides over, going left the old one slides away */
- else if(was&&PG.indexOf(k)<PG.indexOf(was.dataset.pg)){still(e,f);was.classList.remove('at')}else{f();if(was)setTimeout(()=>{if(!LAY.some(x=>x.e===was))still(was,()=>was.classList.remove('at'))},420)}
+ else if(was&&PG.indexOf(k)<PG.indexOf(was.dataset.pg)){pgSet(e,1);still(e,f);if(go)pgGo(was,0,0,1);else{pgSet(was,0);was.classList.remove('at')}}
+ else{if(go)pgGo(e,1,v,!!was);else{pgSet(e,1);f()}if(was)setTimeout(off,go?640:420)}
  e.focus({preventScroll:true});navPaint();return e}
-function pageOff(L,fast){const e=L.e,f=()=>e.classList.remove('at');e.inert=true;e.style.transform='';pdim.classList.remove('on');pdim.style.opacity='';fast||RM.matches?still(e,f):f();try{L.back&&L.back.isConnected&&L.back.focus({preventScroll:true})}catch(x){}}
-/* a finger moves the page itself: Explore in from the right edge of Home, and any page back to the right */
-{let id=null,x0=0,y0=0,t0=0,on=0,d=0,e=null,dir=0;const W=()=>innerWidth,put=x=>{e.style.transform=`translate3d(${x}px,0,0)`;const k=1-x/W();pdim.style.opacity=k*.6;navTo(k*NAVI[e.dataset.pg],0)};
- const down=v=>{if(v.pointerType=='mouse'||id!=null||sheetOn()||WIDE()||RM.matches||v.target.closest('input,textarea,.bks'))return;const L=LAY[LAY.length-1];if(L&&!L.tab)return;dir=L?1:-1;e=L?L.e:null;id=v.pointerId;x0=v.clientX;y0=v.clientY;t0=performance.now();on=0;d=0};
- const move=v=>{if(v.pointerId!==id)return;const dx=v.clientX-x0,dy=v.clientY-y0;if(!on){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){id=null;return}if(dx*dir>14&&Math.abs(dx)>Math.abs(dy)*1.7){on=1;x0=v.clientX;if(!e){if(!PAGES.look){id=null;return}e=PAGES.look}e.classList.add('drag');pdim.classList.add('drag')}else return}d=v.clientX-x0;put(dir>0?Math.max(0,d):Math.max(0,W()+Math.min(0,d)))};
- const up=v=>{if(v.pointerId!==id)return;id=null;if(!on)return;const go=v.type!='pointercancel'&&(d*dir>W()*.34||d*dir>36&&d*dir/(performance.now()-t0)>.5);e.offsetWidth;e.classList.remove('drag');pdim.classList.remove('drag');pdim.style.opacity='';e.style.transform='';
-  if(go){buzz(5);dir>0?history.back():pageOn('look')}else navPaint()};
- for(const t of[home,views]){t.addEventListener('pointerdown',down,{passive:true});t.addEventListener('pointermove',move,{passive:true});t.addEventListener('pointerup',up);t.addEventListener('pointercancel',up)}}
+function pageOff(L,fast){const e=L.e,f=()=>e.classList.remove('at');e.inert=true;pdim.classList.remove('on');if(slides(fast)){if(!(moving(e)&&e._m.to>0))pgGo(e,0)}else{if(moving(e))e._m.stop();e.style.transform='';pdim.style.opacity='';pgSet(e,0);fast||RM.matches?still(e,f):f()}try{L.back&&L.back.isConnected&&L.back.focus({preventScroll:true})}catch(x){}}
+/* a finger moves the page itself: Explore in from the right edge of Home, and any page back to the right; and it catches one on its way */
+{let id=null,x0=0,y0=0,on=0,b=0,x=0,e=null,dir=0,h=null,ate=0;const W=()=>innerWidth,put=q=>{x=Math.max(0,Math.min(OFF(),q));e._at=x;Object.assign(e.style,xPart(x));Object.assign(pdim.style,dimPart(x));navTo((1-Math.min(1,x/W()))*NAVI[e.dataset.pg],0)},
+  grab=()=>{e.classList.add('drag');pdim.classList.add('drag')};
+ const down=v=>{ate=0;if(v.pointerType=='mouse'||id!=null||sheetOn()||WIDE()||RM.matches||v.target.closest('input,textarea,.bks,#nav'))return;const L=LAY[LAY.length-1];if(L&&!L.tab)return;id=v.pointerId;x0=v.clientX;y0=v.clientY;on=0;h=handOf();h.add(v);
+  const m=Object.values(PAGES).find(q=>moving(q)&&q._m.now()[0]>8&&(!L||L.e===q));if(m){e=m;b=m._m.stop()[0];on=ate=1;grab();put(b);return}
+  dir=L?1:-1;e=L?L.e:null;b=L?0:OFF()};
+ const move=v=>{if(v.pointerId!==id)return;h.add(v);const dx=v.clientX-x0,dy=v.clientY-y0;if(!on){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){id=null;return}if(dx*dir>14&&Math.abs(dx)>Math.abs(dy)*1.7){on=1;x0=v.clientX;if(!e){if(!PAGES.look){id=null;return}e=PAGES.look}if(moving(e))b=e._m.stop()[0];grab()}else return}put(b+v.clientX-x0)};
+ const up=v=>{if(v.pointerId!==id)return;id=null;if(!on)return;setTimeout(()=>ate=0,60);const k=v.type=='pointercancel'?0:h.end(v),is=LAY.some(q=>q.e===e),open=v.type=='pointercancel'?is:x+k*.25<W()*(is?.38:.62);e.classList.remove('drag');
+  if(open==is){pgGo(e,is,k);navPaint()}else{buzz(5);if(is){pgGo(e,0,k);history.back()}else pageOn(e.dataset.pg,0,k)}};
+ for(const t of[home,views]){t.addEventListener('pointerdown',down,{passive:true});t.addEventListener('pointermove',move,{passive:true});t.addEventListener('pointerup',up);t.addEventListener('pointercancel',up);t.addEventListener('click',v=>{if(ate){ate=0;v.stopPropagation();v.preventDefault()}},true)}}
 /* the thread under the menu */
 const NAVI={home:0,look:1,ear:2,book:3};nav.insertAdjacentHTML('beforeend','<i class="nl"><b></b></i>');const nline=$('.nl',nav);let navAt=0;
 function navTo(i,anim=1){if(i===navAt)return;const far=Math.abs(i-navAt);navAt=i;nline.classList.toggle('drag',!anim);nline.style.setProperty('--ni',i);if(anim&&!RM.matches&&far>.3)nline.firstChild.animate([{transform:'none'},{transform:WIDE()?'scaleY(2.6)':`scaleX(${1.6+far*.7})`,offset:.38},{transform:'none'}],{duration:380,easing:'ease-out'})}
@@ -1347,40 +1392,40 @@ const quizHTML=(p)=>{const q=p.q;if(!q)return '';const g=ST.guess[p.id];if(!q.o)
  return `<div class="quiz${g?' done':''}" data-quiz="${esc(p.id)}"><p class="qq">${esc(q.q)}</p>${q.o.map((o,i)=>`<button data-o="${i}" class="${g?(i==q.a?'ok':i==g.p?'no':''):''}">${esc(o)}</button>`).join('')}<p class="w"${g?'':' hidden'}>${esc(q.w)}</p></div>`};
 const credit=h=>h?`<p class="cr">Photo: ${h.pg?`<a href="${esc(h.pg)}" target="_blank" rel="noopener noreferrer">${esc(h.by||'source')}</a>`:esc(h.by||'')}${h.lic?', '+esc(h.lic):''}</p>`:'';
 function storyBody(p){const n=ST.notes[p.id]&&ST.notes[p.id]._note,hl=ST.hl[p.id]&&Array.isArray(ST.hl[p.id]._hl)?ST.hl[p.id]._hl.map(h=>typeof h=='string'?h:h&&(h.t||h.x)||'').filter(Boolean):[];
- const s2=MORE.second?p.second:null,f=faceOf(p),W=wordsFor(p),more=`<div class="more">${moreHTML(p.more)}${quizHTML(p)}</div>`;const w=[p.who,p.work].filter(Boolean).join(', '),when=p.old?[p.when,TP[p.tp]&&TP[p.tp][0],/^\d{4}/.test(p.d)?dlong(p.d):''].filter(Boolean).join(' · '):'';
+ const fl=floorsOn(p),s2=MORE.second&&!fl?p.second:null,f=faceOf(p),W=wordsFor(p),more=`<div class="more">${moreHTML(p.more)}${quizHTML(p)}</div>`;const w=[p.who,p.work].filter(Boolean).join(', '),when=p.old?[p.when,TP[p.tp]&&TP[p.tp][0],/^\d{4}/.test(p.d)?dlong(p.d):''].filter(Boolean).join(' · '):'';
  return `<div class="stage"><div class="box"></div></div><div class="txt">${f?secHTML(f,1)+'<h3 class="hs1">The story you heard</h3>':''}<h2 class="top${f?'':big(p.top)}">${esc(p.top)}</h2>${when?`<p class="by">${esc(when)}</p>`:''}${movedHTML(p)}${W.length&&wordVerse(p.verse,W)||verseHTML(p.verse)}<div class="turn">${paras(p.turn)}</div>${p.verse&&p.verse.roman.length?`<div class="rom">${p.verse.roman.map(l=>`<span>${esc(l)}</span>`).join('')}</div>`:''}${p.verse&&p.verse.en?`<p class="en">${esc(p.verse.en)}${p.verse.tr?` <span>${esc(p.verse.tr)}</span>`:''}</p>`:''}
- ${s2&&!f?'':more}${p.line?`<p class="line${lineCls(p.line)}">${esc(p.line)}</p>`:''}${doHTML(p)}${s2&&!f?secHTML(s2)+(p.more.length?'<h3 class="hs1">And a little more</h3>'+more:''):''}${tryHTML(p.tr)}${realHTML(p.real)}${looseHTML(p,1)}${n?`<button class="mynote" data-note>${esc(n)}</button>`:''}${hl.map(h=>`<p class="myhl">${esc(h)}</p>`).join('')}${actsHTML(p)}
+ ${s2&&!f?'':more}${p.line?`<p class="line${lineCls(p.line)}">${esc(p.line)}</p>`:''}${doHTML(p)}${s2&&!f?secHTML(s2)+(p.more.length?'<h3 class="hs1">And a little more</h3>'+more:''):''}${tryHTML(p.tr)}${realHTML(p.real)}${fl?'':looseHTML(p,1)}${n?`<button class="mynote" data-note>${esc(n)}</button>`:''}${hl.map(h=>`<p class="myhl">${esc(h)}</p>`).join('')}${actsHTML(p)}
  ${p.after?`<button class="aft" data-openid="p:${esc(p.after)}" data-after="${esc(p.after)}">Where this story was before</button>`:''}
  <div class="src">${w?`<p>${esc(w)}</p>`:''}${p.s.map(s=>`<a href="${esc(s[1])}" target="_blank" rel="noopener noreferrer">${esc(s[0])}</a>`).join('')}${credit(p.ph)}</div></div>`}
 let opening=0;
 /* ---- into the picture. A post tapped where its picture can be seen keeps it: the same drawn scene is carried over to the opened post, goes
-   to its place there while what is left of its turn plays, and the words change under it. On the way back it returns to where it was.
-   It is never drawn twice and never off the screen, so there is no empty frame ---- */
-const turnTo=(st,a,b,ms)=>{const me=st._turn=(st._turn||0)+1,A=st.getAnimations({subtree:true}).filter(x=>x instanceof CSSAnimation);A.forEach(x=>{x.pause();x.currentTime=(a-1)*1000});if(Math.abs(a-b)<.02)A.forEach(x=>x.currentTime=(b-1)*1000);else{let t0=0;const f=t=>{if(me!==st._turn)return;if(!t0)t0=t;const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3),p=a+(b-a)*e;for(const x of A)try{x.currentTime=(p-1)*1000}catch(z){}if(k<1&&st.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)}};
+   to its place there while what is left of its turn plays, and the words come in beside it. A finger to the right carries it back the same way,
+   as far as the finger goes. It is never drawn twice and never off the screen, so there is no empty frame ---- */
 function stepInto(host,p,sc){const box=host&&$('.box',host),st=box&&box.firstElementChild;if(RM.matches||!box||!box._on||box._busy||!st||!st.classList.contains('st')||st.classList.contains('w-none')||!st.getAnimations)return null;
  const r=box.getBoundingClientRect(),see=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);if(see<r.height*.4)return null;
- const P=st.getAnimations({subtree:true}).filter(x=>x instanceof CSSAnimation).map(x=>x.effect&&x.effect.getComputedTiming().progress).filter(x=>x!=null),p0=P.length?Math.max(...P):1,o0=box._o;let e,b2,txt,bg,bk,gone=0;
- const tr=(a,b,k)=>`translate3d(${a.toFixed(1)}px,${b.toFixed(1)}px,0) scale(${k.toFixed(4)})`,W=innerWidth;
- const S={open:l=>{e=l;b2=$('.box',e);txt=$('.txt',e);bk=$('.bk',e);bg=el('bgk');e.prepend(bg);b2._p=p;b2._o=sc;b2._on=1;const q=b2.getBoundingClientRect(),k=r.width/q.width;box.replaceChildren();b2.append(st);turnTo(st,p0,1,440);
-   b2.style.transformOrigin='0 0';b2.animate([{transform:tr(r.left-q.left,r.top-q.top,k)},{transform:'none'}],{duration:420,easing:EASE});
-   bg.animate([{opacity:0},{opacity:1}],{duration:110,easing:'ease-out',fill:'backwards'});txt.animate([{opacity:0,transform:'translate3d(0,18px,0)'},{opacity:1,transform:'none'}],{duration:320,delay:100,easing:EASE,fill:'backwards'});if(bk)bk.animate([{opacity:0},{opacity:1}],{duration:240,delay:160,fill:'backwards'})},
-  /* the finger pushes the words aside; the picture stays */
-  drag:d=>{S.x=d;const z=d/W;txt.style.transform=`translate3d(${d}px,0,0)`;txt.style.opacity=Math.max(0,1-z*1.15)},
-  rest:d=>{S.x=0;const o={duration:260,easing:'cubic-bezier(.2,.8,.2,1)'};txt.animate([{transform:txt.style.transform,opacity:txt.style.opacity},{transform:'none',opacity:1}],o);txt.style.transform=txt.style.opacity=''},
-  close:(fast,focus)=>{if(gone)return;gone=1;e.classList.add('go');const home1=box.isConnected&&box._on&&box._o===o0&&!box.firstElementChild,x=S.x||0;
-   const put=()=>{if(home1&&box.isConnected&&!box.firstElementChild){/* taken away for a moment, so that the scroll moves it again and not this hand */st._turn++;st.style.display='none';st.offsetWidth;box.append(st);st.offsetWidth;st.style.display='';if(host._v!=null){const v=host._v;host._an0=null;host._v=undefined;turned(host,v)}}},fin=()=>{put();e.remove()};try{const b=focus();b&&b.isConnected&&b.focus({preventScroll:true})}catch(z){}
+ const turns=()=>st.getAnimations({subtree:true}).filter(x=>x instanceof CSSAnimation),P=turns().map(x=>x.effect&&x.effect.getComputedTiming().progress).filter(x=>x!=null),p0=P.length?Math.max(...P):1,o0=box._o;let e,b2,bg,bk,gone=0,M=null,Z=null,A=[],G=null;
+ const tr=(a,b,k)=>`translate3d(${a.toFixed(2)}px,${b.toFixed(2)}px,0) scale(${k.toFixed(4)})`,W=()=>innerWidth,free=()=>box.isConnected&&box._on&&box._o===o0&&!box.firstElementChild;
+ /* x: 0 open, a screen's width closed. The picture's own turn goes with it */
+ const turn=x=>{const q=(p0-1)*clamp1(x/W());for(const a of A)try{a.currentTime=q*1000}catch(z){}},run=()=>{if(!M||!M.live)return;turn(M.now()[0]);requestAnimationFrame(run)};
+ const geo=h=>{const q=b2.getBoundingClientRect();G={x:h.left-q.left,y:h.top-q.top,k:h.width/q.width,near:h.width>0&&q.bottom>30&&free()}};
+ const parts=()=>{const w=W(),far=WIDE()&&matchMedia('(hover:hover)').matches?.3:1,g=G,words=x=>({transform:x?`translate3d(${(x*far).toFixed(2)}px,0,0)`:'none',opacity:(1-clamp1(x/w*1.5)).toFixed(3)}),L=[[bg,x=>({opacity:(1-clamp1(x/w*1.35)).toFixed(3)})]];
+  for(const t of[$('.txt',e),...$$('.flo',e)]){const q=t.getBoundingClientRect();if(q.bottom>-40&&q.top<innerHeight+40)L.push([t,words])}
+  L.push([b2,g.near?x=>{const q=clamp1(x/w);return{transform:q?tr(g.x*q,g.y*q,1+(g.k-1)*q):'none'}}:words]);if(bk)L.push([bk,x=>({opacity:(1-clamp1(x/w*2.2)).toFixed(3)})]);return L};
+ const S={x:0,m:()=>M,open:l=>{e=l;b2=$('.box',e);bk=$('.bk',e);bg=el('bgk');e.prepend(bg);b2._p=p;b2._o=sc;b2._on=1;b2.style.transformOrigin='0 0';box.replaceChildren();b2.append(st);A=turns();A.forEach(a=>a.pause());geo(r);G.near=true;S.x=W();turn(S.x);S.go(0,0)},
+  take:()=>{if(M&&M.live){S.x=M.stop()[0];turn(S.x)}return S.x},
+  drag:x=>{S.x=x;if(!Z){geo(box.getBoundingClientRect());Z=parts()}for(const[q,f]of Z)Object.assign(q.style,f(x));turn(x)},
+  go:(out,v=0)=>{const x=S.take();if(!Z){if(!x)geo(box.getBoundingClientRect());Z=parts()}S.x=out?W():0;M=SPRING(x,out?W()*1.12:0,v,out?16:17,Z,{lo:0,hi:W()});if(!out)M.f=()=>{Z=null;turn(0);if(bk)bk.style.opacity=''};run();return M},
+  close:(fast,focus)=>{if(gone)return;gone=1;e.classList.add('go');const back1=free();
+   const put=()=>{if(back1&&free()){/* taken away for a moment, so that the scroll moves it again and not this hand */st.style.display='none';st.offsetWidth;box.append(st);st.offsetWidth;st.style.display='';if(host._v!=null){const v=host._v;host._an0=null;host._v=undefined;turned(host,v)}}},fin=()=>{if(M)M.live=0;put();e.remove()};try{const b=focus();b&&b.isConnected&&b.focus({preventScroll:true})}catch(z){}
    if(fast){fin();return}
-   const T0=getComputedStyle(txt).opacity,q=b2.getBoundingClientRect(),h=box.getBoundingClientRect(),near=home1&&q.bottom>30&&h.width;
-   txt.animate([{opacity:T0,transform:`translate3d(${x}px,0,0)`},{opacity:0,transform:x?`translate3d(${x+W*.4}px,0,0)`:'translate3d(0,10px,0)'}],{duration:110,easing:'ease-out',fill:'both'});if(bk)bk.animate([{opacity:0}],{duration:90,fill:'forwards'});
-   bg.animate([{opacity:1},{opacity:0}],{duration:160,delay:85,easing:'ease-out',fill:'both'});
-   if(near){turnTo(st,1,p0,235);b2.animate([{transform:'none'},{transform:tr(h.left-q.left,h.top-q.top,h.width/q.width)}],{duration:255,easing:'cubic-bezier(.3,.7,.2,1)',fill:'both'}).onfinish=fin}
-   else{/* read down past it: its own place has it back already, under the black that lifts */put();setTimeout(fin,250)}
-   setTimeout(()=>{if(e.isConnected)fin()},700)}};
+   if(!(M&&M.live&&M.to>0))S.go(1);
+   /* read down past it: its own place has it back already, under the black that lifts */
+   if(!G.near)put();M.f=fin;setTimeout(()=>{if(e.isConnected)fin()},1e3)}};
  return S}
 function storyOpen(p,o={}){if(!p||performance.now()-opening<420)return;opening=performance.now();learnPosts([p]);if(!o.quiet)act3.open(p);buzz(6);const a=el('story m-'+p.mood);a.dataset.id=p.id;a._p=p;const sc=faceScene(p);COL(a,sc);a.innerHTML=storyBody(p);
  const S=stepInto(o.from,p,sc),e=layer('st0'+(S?' step':''),a,S?{label:p.top,anim:0,step:S}:{label:p.top});e.append(el('bk',ic('back'),'button'));$('.bk',e).setAttribute('aria-label','Back');$('.bk',e).onclick=back;
- const b=$('.box',a);b._p=p;/* the picture Home already drew is the same one: drawn again here once the page has come in, so opening costs nothing */
- if(S)S.open(e);else setTimeout(()=>fill(b,sc),RM.matches?0:120);let py=0;e._s.addEventListener('scroll',()=>{const s=e._s,y=s.scrollTop,bk=$('.bk',e);if(y<120||y<py-3)bk.classList.remove('off');else if(y>py+3)bk.classList.add('off');py=y;if(s.scrollTop+s.clientHeight>s.scrollHeight-160)markRead(p)},{passive:true});setTimeout(()=>{if(e.isConnected&&e._s.scrollHeight<=e._s.clientHeight+160)markRead(p)},6000);return e}
+ floorsInto(e,p);const b=$('.box',a);b._p=p;/* the picture Home already drew is the same one: drawn again here once the page has come in, so opening costs nothing */
+ if(S)S.open(e);else setTimeout(()=>fill(b,sc),RM.matches?0:120);const done=()=>a.getBoundingClientRect().bottom<innerHeight+160;let py=0;e._s.addEventListener('scroll',()=>{const s=e._s,y=s.scrollTop,bk=$('.bk',e);if(y<120||y<py-3)bk.classList.remove('off');else if(y>py+3)bk.classList.add('off');py=y;if(done())markRead(p)},{passive:true});setTimeout(()=>{if(e.isConnected&&done())markRead(p)},6000);return e}
 /* one listener for everything that can be tapped */
 document.addEventListener('click',async e=>{const T=e.target;if(T.closest('#nav,#sheet,#player,#toast'))return;
  const host=T.closest('[data-id]'),p=host&&host._p;let b;
@@ -1596,7 +1641,7 @@ function natTick(){const q=NAT.parts[PL.i];if(!q||PL.wait)return;const t=natPos(
 if(APP.on)APP.when('ear',natHeard);
 /* ---------- more than the briefing. The voice tells the story; the post turns it over once more, and shows where it leads (docs/APP.md).
    Each idea has one switch here, so that one of them can stay off by itself: 0 is off, and the post is then as it was before ---------- */
-const MORE={second:1,thread:1,words:1,back:1,moved:1,week:1,tries:1,real:1,years:1};for(const k of(Q.get('off')||'').split(','))if(k in MORE)MORE[k]=0;
+const MORE={second:1,thread:1,words:1,back:1,moved:1,week:1,tries:1,real:1,years:1,floors:1};for(const k of(Q.get('off')||'').split(','))if(k in MORE)MORE[k]=0;
 /* ---- how the posts are joined: data/links.json (scripts/make_links.py). names {id: name}, posts {key: {d, t: thread, to, join, top, a, l, w: when, sub}},
    next {key: {k, d, t}} for a story that moved on, words {key: words} for the verses of the first week, met {word: [[key, day, where]]} ---- */
 let LK2=null,LKP=null;const links=()=>LKP||(LKP=getJ('data/links.json').then(j=>{if(!isObj(j)||!isObj(j.posts)){LKP=null;return null}
@@ -1636,7 +1681,7 @@ const wordsFor=p=>!MORE.words||!p.verse?[]:p.verse.words&&p.verse.words.length?p
 const plainW=w=>w.normalize('NFC').replace(/[।॥,.;:!?’'“”"|]/g,'').replace(/[ःंम्]+$/,'').trim();
 function wordVerse(v,W){let n=0;const L=v.lines.map(l=>{const H=[];let s=l;/* the longest words first, so one word never opens inside another */const hit=W.map((w,i)=>[w[0],i]).sort((a,b)=>b[0].length-a[0].length);let o='';let i=0;while(i<s.length){const h=hit.find(([w])=>s.startsWith(w,i)&&(w.length>3||(i==0||/[\s\-।]/.test(s[i-1]))&&/^$|[\s\-।॥,.!?]/.test(s[i+w.length]||''))&&!/[\u0900-\u0903\u093a-\u094f]/.test((s[i+w.length]||'').replace('ऽ',''))&&!H.includes(w));if(h){H.push(h[0]);n++;o+=`<button class="wd1" data-w="${h[1]}">${esc(h[0])}</button>`;i+=h[0].length}else o+=esc(s[i++])}return`<span>${o}</span>`});
  return n?`<div class="verse wv${/[\u0900-\u097f]/.test(v.lines[0])?' dv':''}" lang="${/[\u0900-\u097f]/.test(v.lines[0])?'hi':'en'}">${L.join('')}</div>${v.by?`<p class="by">${esc(v.own?'After '+v.by:v.by)}</p>`:''}<div class="wx" aria-live="polite"><p class="wh">Touch a word.</p></div>`:''}
-function wordTap(b){const a=b.closest('.story'),p=a._p,w=wordsFor(p)[+b.dataset.w],x=$('.wx',a),on=b.classList.contains('on');$$('.wd1.on',a).forEach(z=>z.classList.remove('on'));if(on||!w){x.innerHTML='<p class="wh">Touch a word.</p>';return}b.classList.add('on');buzz(4);
+function wordTap(b){const a=b.closest('.story,.flo'),p=a._p,w=wordsFor(p)[+b.dataset.w],x=$('.wx',a),on=b.classList.contains('on');$$('.wd1.on',a).forEach(z=>z.classList.remove('on'));if(on||!w){x.innerHTML='<p class="wh">Touch a word.</p>';return}b.classList.add('on');buzz(4);
  const m=MORE.thread&&LK2&&LK2.met[plainW(w[0])],o=(m||[]).filter(z=>z[0]!=p.key)[0];
  x.innerHTML=`<p class="wm"><b>${esc(w[0])}</b> ${esc(w[1])}</p>${w[2]?`<p class="wfr">${esc(w[2])}</p>`:''}${o?`<button class="wo" data-openid="p:${esc(o[0])}" data-d="${esc(o[1])}">You met it in ${esc(o[2])}, ${dlong(o[1])}</button>`:''}`;
  if(!RM.matches)x.animate([{opacity:0,transform:'translate3d(0,-4px,0)'},{opacity:1,transform:'none'}],{duration:200,easing:'ease-out'})}
@@ -1680,6 +1725,44 @@ document.addEventListener('click',e=>{const T=e.target,b=T.closest&&T.closest('.
  if(b.matches('.wd1')){e.stopPropagation();wordTap(b)}else if(b.matches('.try button')){e.stopPropagation();tryTap(b.closest('.try'),b)}else if(b.dataset.years!=null){buzz(5);yearsOpen()}
  else if(p&&b.dataset.thread!=null){buzz(5);e.stopPropagation();links().then(()=>{const t=threadOf(p);t?threadOpen(t,p.key):toast('The older posts on this thread need the internet the first time.')})}
  else if(p&&b.dataset.try!=null){e.stopPropagation();const l=storyOpen(p);if(l)setTimeout(()=>{const z=$('.try',l);if(z)l._s.scrollTo({top:z.getBoundingClientRect().top+l._s.scrollTop-innerHeight*.24,behavior:RM.matches?'auto':'smooth'})},420)}},true);
+/* ---------- floors. Under an opened post there is another one. At its end stands one line, and from the line a thread hangs down to the floor.
+   Pulled up, the floor parts along the thread and shows the picture under it; it stops wherever the hand stops, and closes the way it opened.
+   First the post's own second turn, then the floors its writer added, then the older posts on its thread, one under another to the first of them.
+   Nothing here loads while somebody pulls: the next floor is written and drawn while the one above it is still being read ---------- */
+const ASKS={next:'And what happened after that?',disagrees:'Did anybody look again?',stops:'Is it always true?',home:'And nearer home?',person:'Who was behind it?',found:'What do people leave out?'};
+const floorsOn=p=>!!(MORE.floors&&!p.old&&p.key&&p.mood!='grim'),FLOORT=560;
+/* s: a small post of its own (a second turn, a writer's floor); q: a whole older post */
+function floorHTML(ask,s,q){const g=s||q,W=q?wordsFor(q):[],v=q&&q.verse;
+ return `<button class="pull" data-pull><span>${esc(ask)}</span></button><div class="well"><div class="stage"><div class="box"></div></div><i class="lip a"></i><i class="lip b"></i></div>
+ <div class="txt">${q&&/^\d{4}/.test(q.d)?`<p class="by">${dlong(q.d)}</p>`:''}<h2 class="top${big(g.top)}">${esc(g.top)}</h2>${v?(W.length&&wordVerse(v,W)||verseHTML(v)):''}<div class="turn">${paras(g.turn)}</div>${v&&v.en?`<p class="en">${esc(v.en)}${v.tr?` <span>${esc(v.tr)}</span>`:''}</p>`:''}${g.line?`<p class="line${lineCls(g.line)}">${esc(g.line)}</p>`:''}${q?(q.more.length||q.second?'<button class="fmore" data-fmore>The rest of this one</button>':'')+actsHTML(q):''}</div>`}
+const floorRest=q=>`<div class="more">${moreHTML(q.more)}</div>${q.second?secHTML(q.second):''}<div class="src">${q.s.map(s=>`<a href="${esc(s[1])}" target="_blank" rel="noopener noreferrer">${esc(s[0])}</a>`).join('')}${credit(q.ph)}</div>`;
+function floorsInto(e,p){if(!floorsOn(p))return;const s=e._s,seen=new Set([p.key]),Q=[],V=new Set(),F=[];let last=p,busy=0,done=0,raf=0,t0=0;
+ if(MORE.second&&p.second&&!faceOf(p))Q.push([p.second,ASKS[p.second.kind]||ASKS.found]);
+ for(const f of p.floors||[])Q.push([f,f.ask||'And under that?']);
+ /* how far a floor has opened: shut while it comes up from the foot of the screen, open by the middle. It goes there evenly, as every picture does */
+ const goal=(f,H)=>{const r=f._w.getBoundingClientRect(),y=r.top+r.height/2;return clamp1((H*.94-y)/(H*.38))};
+ const put=(f,v)=>{if(f._f===v)return;const was=f._f,l=clamp1(v/.7),k=l*l*(3-2*l);f._f=v;f._a.style.transform=`translate3d(0,${(-k*106).toFixed(2)}%,0)`;f._b.style.transform=`translate3d(0,${(k*106).toFixed(2)}%,0)`;turned(f,clamp1((v-.28)/.72)*(1+LEAD)-LEAD);if(was!=null&&was<.5&&v>=.5)buzz(5)};
+ const tick=t=>{raf=0;const dt=Math.min(40,t0?t-t0:8),H=s.clientHeight;t0=t;let more=0;
+  for(const[f,g]of[...V].map(f=>[f,goal(f,H)])){const v=f._f;let n=g;if(RM.matches)n=g>.4?1:0;else if(v!=null&&Math.abs(g-v)>.0008){const d=(g-v)*(1-Math.exp(-dt/TLAG)),m=dt/FLOORT;n=v+(d>m?m:d<-m?-m:d);more=1}put(f,n)}
+  if(more)go();else t0=0};
+ const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+ const near=new IntersectionObserver(E=>{for(const x of E){const b=$('.box',x.target);if(x.isIntersecting)fill(b,x.target._o);else empty(b)}},{root:s,rootMargin:'110% 0px 130% 0px'});
+ const vis=new IntersectionObserver(E=>{for(const x of E){if(x.isIntersecting)V.add(x.target);else{V.delete(x.target);put(x.target,x.boundingClientRect.top>0?0:1)}}go()},{root:s,rootMargin:'6% 0px 6% 0px'});
+ const foot=el('fend');s.append(foot);
+ /* the next one down; null at the end of the thread. A sad one is never pulled up from under another */
+ const next=async()=>{const w=Q.shift();if(w)return{s:w[0],ask:w[1]};await links();const l=linkOf(last),to=last.thr&&last.thr.to||l&&l.to,j=joinOf(last);if(!to||!j||seen.has(to))return null;seen.add(to);
+  const q=await byKey(to);if(!q||q.mood=='grim'||q.old)return null;last=q;return{q,ask:j}};
+ const end=()=>{done=1;watch2.disconnect();const t=threadOf(p);if(!t)return;foot.innerHTML=`<button class="loose" data-thread><span>All of it: ${esc(LK2.names[t]||'')}</span>${CURL}</button>`;foot.dataset.id=p.id;foot._p=p};
+ const more=async()=>{if(busy||done)return;busy=1;const n=await next().catch(()=>null);busy=0;if(!e.isConnected)return;if(!n){end();return}
+  const P=n.q||p,k=p.key+F.length,f=el('flo m-'+P.mood,floorHTML(n.ask,n.s,n.q),'section');f.dataset.id=P.id;f._p=P;f._own=!!n.q;f.setAttribute('aria-label',(n.s||n.q).top);
+  f._o=n.q?sceneOf(n.q):n.s.scene&&thingOK(n.s.scene.a)?sceneOf({...p,ph:null,scene:n.s.scene,key:k}):sceneOf({sub:p.sub,top:n.s.top,turn:n.s.turn,line:n.s.line,mood:p.mood,key:k,id:p.id});
+  COL(f,f._o);f._w=$('.well',f);[f._a,f._b]=$$('.lip',f);$('.box',f)._p=P;if(n.q)learnPosts([n.q]);foot.before(f);F.push(f);put(f,0);near.observe(f);vis.observe(f);if(foot.getBoundingClientRect().top<innerHeight*2.6)more()};
+ const watch2=new IntersectionObserver(E=>{if(E[0].isIntersecting)more()},{root:s,rootMargin:'0px 0px 170% 0px'});
+ s.addEventListener('scroll',()=>{go();for(const f of F)if(f._own&&!f._rd&&$('.acts',f).getBoundingClientRect().top<innerHeight){f._rd=1;markSeen(f._p.id);markRead(f._p)}},{passive:true});
+ setTimeout(()=>{if(e.isConnected)watch2.observe(foot)},RM.matches?60:700)}
+document.addEventListener('click',e=>{const T=e.target,b=T.closest&&T.closest('[data-pull],[data-fmore]');if(!b)return;e.stopPropagation();const f=b.closest('.flo'),s=f.closest('.scr');buzz(5);
+ if(b.dataset.fmore!=null){const d=el('frest',floorRest(f._p));b.replaceWith(d);if(!RM.matches)d.animate([{opacity:0,transform:'translate3d(0,-6px,0)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'});return}
+ const r=f._w.getBoundingClientRect();s.scrollTo({top:s.scrollTop+r.top+r.height/2-s.clientHeight*(WIDE()?.5:.34),behavior:RM.matches?'auto':'smooth'})},true);
 /* ---------- behind the door and Explore: older posts, the subjects, the whole library, quizzes, the market table, search ---------- */
 /* a run of posts that grows as it is read, in its own scroller */
 function run(e,next){const s=e._s,h=el('feed');const foot=el('more-end');s.append(h,foot);let busy=false,done=false;const obsN=new IntersectionObserver(E=>{for(const x of E){const b=x.target.querySelector('.box');if(x.isIntersecting)fill(b,x.target._o);else empty(b)}},{root:s,rootMargin:'90% 0px 120% 0px'});
@@ -2282,12 +2365,14 @@ function upFin(){const g=obj(ls.get('dr_upgo',{}));if(!+g.b||APP.build<+g.b)retu
 /* ---- the second version of the app and later: what is open, so Back can follow the finger; the touch under it; what was kept from a notification ---- */
 if(NEWAPP){let was=-1;const n=()=>LAY.length+(sheetOn()?1:0),say=()=>{const k=n();if(k!=was){was=k;APP.say('depth',{n:k})}},soon=()=>{setTimeout(say,0);setTimeout(say,420)},push=history.pushState.bind(history);history.pushState=(...a)=>{push(...a);soon()};addEventListener('popstate',soon);soon();
  /* the page goes with the finger, from either edge, and comes back if the finger does */
- let B=null;const put=(e,x)=>{e.style.transform=x?`translate3d(${x}px,0,0)`:''},dimOf=e=>{const m=e.previousElementSibling;return m&&m.classList.contains('dim')?m:null};
- APP.when('back',m=>{if(m.s=='start'){const L=LAY[LAY.length-1];B=RM.matches?null:sheetOn()?{k:'sheet',e:$('.sbx',sheet),full:sheet.classList.contains('full')}:!L?null:L.tab?{k:'tab',e:L.e}:L.e._x.step?{k:'step',e:L.e}:{k:'lay',e:L.e};if(!B||!B.e){B=null;return}B.d=0;B.e.getAnimations().forEach(a=>a.cancel());if(B.k=='tab'){B.e.classList.add('drag');pdim.classList.add('drag')}}
+ let B=null;
+ APP.when('back',m=>{if(m.s=='start'){const L=LAY[LAY.length-1];B=RM.matches?null:sheetOn()?{k:'sheet',e:$('.sbx',sheet),full:sheet.classList.contains('full')}:!L?null:L.tab?{k:'tab',e:L.e}:{k:'lay',e:L.e};if(!B||!B.e){B=null;return}B.d=0;
+   if(B.k=='sheet')B.e.getAnimations().forEach(a=>a.cancel());else if(B.k=='lay')B.b=layTake(B.e);else{B.b=moving(B.e)?B.e._m.stop()[0]:0;B.e.classList.add('drag');pdim.classList.add('drag')}}
   if(!B)return;const e=B.e,W=innerWidth;
-  if(m.s=='move'){const d=B.d=Math.max(0,Math.min(W,m.x));if(B.k=='sheet'){if(B.full)e.style.opacity=1-d/W*.6;else e.style.transform=`translate3d(0,${(d*.45).toFixed(1)}px,0)`}else if(B.k=='step')e._x.step.drag(d);else{put(e,d);if(B.k=='tab')pdim.style.opacity=.6*(1-d/W);else{e.dataset.x=d;const q=dimOf(e);if(q){q.getAnimations().forEach(a=>a.cancel());q.style.opacity=.6*(1-d/W)}}}return}
-  if(m.s=='cancel'){const d=B.d,o={duration:240,easing:'cubic-bezier(.2,.8,.2,1)'};if(B.k=='step')e._x.step.rest(d);else if(B.k=='tab'){e.offsetWidth;e.classList.remove('drag');pdim.classList.remove('drag');pdim.style.opacity='';put(e,0)}else if(B.k=='sheet'){const t=e.style.transform,p=e.style.opacity;e.style.transform=e.style.opacity='';e.animate([{transform:t||'none',opacity:p||1},{transform:'none',opacity:1}],o)}else{put(e,0);e.dataset.x=0;e.animate([{transform:`translate3d(${d}px,0,0)`},{transform:'none'}],o);const q=dimOf(e);if(q)q.style.opacity=.6}B=null}
-  else if(m.s=='done'){if(B.k=='tab'){e.offsetWidth;e.classList.remove('drag');pdim.classList.remove('drag');pdim.style.opacity='';put(e,0)}B=null}});
+  if(m.s=='move'){const d=B.d=Math.max(0,Math.min(W,(B.b||0)+m.x));if(B.k=='sheet'){if(B.full)e.style.opacity=1-d/W*.6;else e.style.transform=`translate3d(0,${(d*.45).toFixed(1)}px,0)`}else if(B.k=='lay')layPut(e,d);else if(!WIDE()){e._at=d;Object.assign(e.style,xPart(d));Object.assign(pdim.style,dimPart(d))}return}
+  const tab=()=>{e.classList.remove('drag');if(WIDE())pdim.classList.remove('drag')};
+  if(m.s=='cancel'){const o={duration:240,easing:'cubic-bezier(.2,.8,.2,1)'};if(B.k=='tab'){tab();if(!WIDE())pgGo(e,1)}else if(B.k=='sheet'){const t=e.style.transform,p=e.style.opacity;e.style.transform=e.style.opacity='';e.animate([{transform:t||'none',opacity:p||1},{transform:'none',opacity:1}],o)}else layGo(e,0);B=null}
+  else if(m.s=='done'){if(B.k=='tab')tab();B=null}});
  /* left open since yesterday, and the day is already on the phone */
  APP.when('day',m=>take(norm(m.day)));
  APP.when('kept',async m=>{const ok=[];for(const x of m.list||[]){const p=await Promise.race([byId('p:'+x.slice(11),x.slice(0,10)),new Promise(r=>setTimeout(r,6000))]);if(!p)continue;ok.push(x);if(!kept(p.id)){learnPosts([p]);keepSet(p,true);$$('[data-id]').forEach(h=>{if(h._p&&h._p.id==p.id)$$('[data-keep]',h).forEach(k=>{k.classList.add('on');k.setAttribute('aria-pressed',true);$('span',k).textContent='Kept'})})}}if(ok.length)APP.say('keptOk',{list:ok})})}
