@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The worlds of the app (data/worlds.json, src/js/43-worlds.js): is every one whole?
 
-  python3 scripts/worlds.py --check     every stop is a post we have, on its day; four to twelve stops; never more than three of a kind in a row; no sad post; every figure in a
+  python3 scripts/worlds.py --check     every stop is a post we have, on its day; four to twelve stops; never two of a kind side by side; no sad post; every figure in a
                                         stop's words stands in its post; its picture is one the app can draw
 A stop: k the post, d its day, art its picture (the names in WAYS), sh the few words that lead in, t and b its own short telling, n a date shown on what can change."""
 import json, os, re, sys
@@ -40,12 +40,10 @@ def faults():
             miss = [x for x in figures(' '.join([s['sh'], s['t'], s['b']])) if x not in have]
             if miss:
                 out.append(f"{n}: {s['k']}: {', '.join(miss)} is not in the post")
-            subs.append((s['k'], p.get('sub')))
-        run = 1
+            subs.append((s['k'], p.get('corner') or p.get('sub')))
         for a, b in zip(subs, subs[1:]):
-            run = run + 1 if a[1] == b[1] else 1
-            if run > 3:
-                out.append(f'{n}: {run} stops of one kind in a row, up to {b[0]}')
+            if a[1] == b[1]:
+                out.append(f'{n}: {a[0]} and {b[0]} are of one kind, side by side')
     return out
 
 
