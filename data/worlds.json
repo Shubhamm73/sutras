@@ -5,7 +5,7 @@
    "id": "sea",
    "name": "The sea",
    "way": "down",
-   "sub": "Six stories on one line, from the wind down to where no light goes.",
+   "sub": "One line, from the wind down to where no light goes.",
    "light": "sea",
    "scene": {
     "how": "under",

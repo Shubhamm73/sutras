@@ -25,10 +25,12 @@ const layParts=e=>{const d=dimOf(e);return d?[[e,xPart],[d,dimPart]]:[[e,xPart]]
 const layTake=e=>e._x.step?e._x.step.take():(e._at=moving(e)?e._m.stop()[0]:e._at||0);
 const layPut=(e,x)=>{if(e._x.step)return e._x.step.drag(x);e._at=x;for(const[q,f]of layParts(e))Object.assign(q.style,f(x))};
 const layGo=(e,out,v=0,hold)=>{if(e._x.step)return e._x.step.go(out,v);const W=innerWidth,x=layTake(e);e._at=out?W:0;return e._m=SPRING(x,out?W*1.12:0,v,out?16:17,layParts(e),{lo:0,hi:W,hold})};
+/* the keys move the page in front, not Home behind it */
+const keysTo=e=>{const s=e._s||e;s.tabIndex=-1;s.focus({preventScroll:true})};
 function layer(cls,html,o={}){const e=el('layer '+cls,null,'section');e.setAttribute('role','dialog');e.tabIndex=-1;if(o.label)e.setAttribute('aria-label',o.label);const s=el('scr');if(typeof html=='string')s.innerHTML=html;else if(html)s.append(html);e.append(s);e._s=s;e._x=o;views.append(e);
  const L={e,close:o.close,tab:o.tab,back:document.activeElement};LAY.push(L);if(!o.quiet)history.pushState({l:LAY.length},'');document.documentElement.classList.add('over');homeOff();LAY.slice(0,-1).forEach(x=>x.e.inert=true);
  if(!o.step){e.before(el('dim'));if(!RM.matches&&o.anim!==0){e._at=innerWidth;layGo(e,0,0,1)}else layPut(e,0)}
- swipe(e);e.focus({preventScroll:true});navPaint();return e}
+ swipe(e);keysTo(e);navPaint();return e}
 function drop(L,fast){if(L.tab){pageOff(L,fast);return}if(L.close)try{L.close()}catch(x){}if(L.e._x.step){L.e._x.step.close(fast,()=>L.back);return}const e=L.e,d=dimOf(e),fin=()=>{e.remove();if(d)d.remove()};
  e.classList.add('go');if(fast||RM.matches)fin();else{const m=moving(e)&&e._m.to>0?e._m:layGo(e,1);m.f=fin;setTimeout(fin,1e3)}
  try{L.back&&L.back.isConnected&&L.back.focus({preventScroll:true})}catch(x){}}
@@ -75,7 +77,7 @@ function pageOn(k,fast,v=0){const e=pageOf(k),L=LAY.find(x=>x.tab),was=L&&L.e;if
  /* the page on the left of the two lies under: going right the new one slides over, going left the old one slides away */
  else if(was&&PG.indexOf(k)<PG.indexOf(was.dataset.pg)){pgSet(e,1);still(e,f);if(go)pgGo(was,0,0,1);else{pgSet(was,0);was.classList.remove('at')}}
  else{if(go)pgGo(e,1,v,!!was);else{pgSet(e,1);f()}if(was)setTimeout(off,go?640:420)}
- e.focus({preventScroll:true});navPaint();return e}
+ keysTo(e);navPaint();return e}
 function pageOff(L,fast){const e=L.e,f=()=>e.classList.remove('at');e.inert=true;pdim.classList.remove('on');if(slides(fast)){if(!(moving(e)&&e._m.to>0))pgGo(e,0)}else{if(moving(e))e._m.stop();e.style.transform='';pdim.style.opacity='';pgSet(e,0);fast||RM.matches?still(e,f):f()}try{L.back&&L.back.isConnected&&L.back.focus({preventScroll:true})}catch(x){}}
 /* a finger moves the page itself: Explore in from the right edge of Home, and any page back to the right; and it catches one on its way */
 {let id=null,x0=0,y0=0,on=0,b=0,x=0,e=null,dir=0,h=null,ate=0,goal=0;const W=()=>innerWidth,put=q=>{x=Math.max(0,Math.min(OFF(),q));e._at=x;Object.assign(e.style,xPart(x));Object.assign(pdim.style,dimPart(x));navTo((1-Math.min(1,x/W()))*NAVI[e.dataset.pg],0)},
