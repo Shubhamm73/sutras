@@ -664,7 +664,6 @@ piece('second', 'says the post again', lambda p: p['second']['turn'].append(p['t
 piece('second', 'already gives the second turn away', lambda p: (p['second'].update(turn=['He says that money doesn’t stay. Up in the Punjab it comes to one person now and to Griffith later, and it keeps turning like the wheels of a cart.']), p.update(tell=T5)))
 piece('second', 'like a headline', lambda p: p['second'].update(line='Fixed monthly investing scoops double units on dips, lowering average unit cost.'))
 piece('thread', 'no post of an earlier day', lambda p: p['thread'].update(to='today'))
-piece('thread', 'not on', lambda p: p['thread'].update(to='other'))
 piece('thread', 'go together', lambda p: p['thread'].pop('join'))
 piece('thread', 'only announces', lambda p: p['thread'].update(join='This is another story about sharing your food.'))
 piece('words', 'letter by letter', lambda p: p['verse']['words'].append(['कर्म', 'work']))
@@ -674,6 +673,7 @@ piece('try', 'stands neither', lambda p: p.update({'try': {'kind': 'guess', 'ask
 piece('try', 'very end', lambda p: p.update({'try': {'kind': 'guess', 'ask': 'Which verse is it?', 'min': 0, 'max': 1000, 'a': 6, 'say': 'It is the 6th.'}}))
 piece('try', 'taps has', lambda p: p.update({'try': {'kind': 'taps', 'ask': 'Which song?', 'tune': 'jai-ho', 'o': ['a', 'b'], 'a': 0, 'say': 'That one.'}}))
 piece('try', 'a pick has', lambda p: p['try'].update(o=[['only one', 'way']]))
+piece('try', 'on the face already', lambda p: (p['turn'].append('It took them 66 days.'), p.update({'try': {'kind': 'guess', 'ask': 'How long?', 'min': 0, 'max': 365, 'a': 66, 'say': 'Sixty-six days.'}})))
 piece('real', 'real.lic', lambda p: p['real'].update(lic='CC BY-NC 4.0'))
 piece('real', 'real.what', lambda p: p['real'].pop('what'))
 tunes = set(re.findall(r"(?:'([a-z-]+)'|(\b[a-z]+)):\[\d+,\[", open(os.path.join(C.ROOT, 'src', 'js', '19-tunes.js'), encoding='utf-8').read()))
@@ -683,6 +683,21 @@ ok({'second', 'try'} <= set(E.faults(sad, XC)), 'a sad story may have a second t
 WK = {'date': '2027-01-03', 'week': {'top': 'You were sure about three people this week.', 'line': 'You were right about one of them.', 'keys': ['older', 'other', 'today'], 'text': ['You thought that he had forgotten you, and he had only changed his number, so the message went to somebody else and you never knew.'] * 5}}
 ok(E.week_faults(WK, XC) == [], f'a good Sunday piece is refused: {E.week_faults(WK, XC)}')
 ok('belongs to a Sunday' in E.week_faults({**WK, 'date': '2027-01-04'}, XC)[0] and 'last seven days' in ' '.join(E.week_faults({**WK, 'week': {**WK['week'], 'keys': ['older', 'other', 'nobody']}}, XC)), 'a wrong Sunday piece passes')
+# what the practice day of 1 January 2027 ran into: a post joined to an older one takes that one's thread, whatever name it gives; a name in
+# the papers is no headline verb; two verses of one book are two ideas; money and ages as people say them
+import make_links as ML
+lk = ML.make({'date': '2027-01-01', 'posts': [{**whole(), 'key': 'a-new-post', 'thread': {'name': 'A name of my own', 'to': k, 'join': 'One line that joins the two of them.'}} for k in ['moths-porch-light-up']]})
+ok(lk['posts']['a-new-post']['t'] == lk['posts']['moths-porch-light-up']['t'] and lk['posts']['a-new-post'].get('to') == 'moths-porch-light-up', 'a post joined across threads does not hang on the older one')
+lk = ML.make({'date': '2027-01-01', 'posts': [{**whole(), 'key': 'a-new-post', 'thread': {'name': 'A name of my own', 'to': 'dutch-ban-meta-glasses', 'join': 'One line that joins the two of them.'}}]})
+ok(lk['names'].get(lk['posts']['dutch-ban-meta-glasses'].get('t')) == 'A name of my own' and lk['posts']['a-new-post']['t'] == lk['posts']['dutch-ban-meta-glasses']['t'], 'an older post with no thread does not join the new one')
+ok(not V.SHOUT.search('That’s more than Kolkata gave for Ben Stokes.') and V.SHOUT.search('It stokes fear.'), 'Stokes is a cricketer')
+ok(not D.same_idea(D.stems('the Rig Veda 10.71 on speech as a sieve'), D.stems('the Rig Veda 10.191 on walking together')), 'two verses of one book pass for one idea')
+for t, n in (('fifteen point two five crore rupees', 152500000), ('fifteen crore twenty-five lakh', 152500000), ('eighteen forty-one', 1841), ('two point five', 2.5)):
+    ok(D.said_numbers(t) == [n], f'{t} is heard as {D.said_numbers(t)}')
+hp = {'key': 'x', 'top': 'In 153 BC the Senate moved it.', 'turn': ['Hyderabad paid ₹15.25 crore.'], 'line': 'x', 'proof': [[1, 'in 153 BC']], 's': [['A', 'https://a.org/b']], 'tell': {'say': ['Two thousand years बाद भी हम यही करते हैं। fifteen crore twenty-five lakh देकर।']}}
+ok(not D.heard_faults(hp), f'an age or a sum said aloud is refused: {D.heard_faults(hp)}')
+hp['tell']['say'] = ['Three thousand years बाद, seventeen crore देकर।']
+ok(len(D.heard_faults(hp)) == 2, 'a wrong age or sum said aloud passes')
 # a day the writer hands in without any of it is told so; the import never asks
 ok(any('second turn' in x for x in E.day_faults({'date': '2027-01-01', 'posts': [{'key': f'k{i}', 'sub': 'people', 'mood': 'calm'} for i in range(20)]})), 'a day without second turns is not told')
 # the same story in other words (25 and 28 December, 28 and 31 December 2026)
@@ -695,7 +710,6 @@ wb, yb = D.waiting_books('2027-01-01')
 ok({'rig', 'yajur', 'sama', 'atharva'} <= {b['id'] for b, _ in wb['shloka']} and 'gita' in yb['shloka'] and D.book_of({'sub': 'shloka', 'verse': {'by': 'Rig Veda'}}) == 'rig' and D.book_of({'sub': 'shastra', 'work': 'Atharva Veda'}) == 'veda', 'the books do not take turns')
 acc = copy.deepcopy(GV); acc['verse']['lines'][0] = 'मोघ॒मन्नं॑ विन्दते॒ अप्र॑चेताः स॒त्यं ब्र॑वीमि व॒ध इत्स तस्य॑।'
 ok('accent marks' in ' '.join(D.post_faults(acc, CTX)), 'a Vedic verse with its accent marks passes')
-import make_links as ML
 ok(ML.text(ML.make()) == open(ML.OUT, encoding='utf-8').read(), 'data/links.json is out of date: python3 scripts/make_links.py')
 print('beyond the telling: every piece passes whole, and each planted fault costs only itself')
 print('ALL GOOD' if not bad else f'{bad} WRONG')

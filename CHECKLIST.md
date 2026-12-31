@@ -17,7 +17,8 @@ Nothing goes live that misses this: every tap, swipe, screen and transition, inc
 - [x] 10 "do we have Vedas as well": no, now all four take turns in shloka and shastra (lib/scriptures.json).
 - [x] Two leftovers of 30 December. The AI wedding picture never jumped: the check took the thread letting go of a still picture for it. "In the middle of a turn" now looks at a post that isn't sad.
 - [x] The Bedingham story of 31 December went untold because one proof wasn't found on its page. The check read only the first 600,000 bytes of a page, and the words stood lower down, most likely. It reads the whole page now.
-- [ ] Gemini's first edition by rules 5.0, 1 January 2027, and his hand on it all: S23, tablet, MacBook.
+- [x] A practice day of 1 January by a helper that knew only this repository: 20 posts, 19 second turns, 17 threads, a shloka and a shastra from the Rig Veda; it opens cleanly in the app. Mended from its report, rules 5.1: a post may join an older one on any thread; Ben Stokes is no headline word; “fifteen point two five crore” and “two thousand years later” may be said; a guess can't ask for a number the face gives; the checker says how long and how Hindi each story is; `--brief` gives the sizes.
+- [ ] Gemini's first edition by rules 5.1, 1 January 2027, and his hand on it all: S23, tablet, MacBook.
 
 ## 26 Dec 2026: the Android app 1.1 (his word: "I build all ten as 1.1, Listen button included, and ask before publishing")
 - [x] Built and tried on Android 14 and 15, from the live 1.0: the woven update screen; later updates without Android's question; the day brought before he wakes; two widgets; sent links open in the app; notifications with the picture and Keep or Listen; the earphones' button goes on after the app was closed or the phone restarted; Back follows the finger; finer touches; Listen, Your book and Explore on the icon. docs/ANDROID.md.
