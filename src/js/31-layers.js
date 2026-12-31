@@ -39,15 +39,18 @@ addEventListener('keydown',e=>{if(e.key=='Escape')back()});
 /* a finger to the right takes what is open with it, and what is still on its way can be caught, held and sent either way */
 let SWIPED=false;
 function swipe(e){let x0=0,y0=0,b=0,x=0,on=0,ate=0,id=null,h=null;const s=e._s,hold=v=>{on=1;x0=v.clientX;try{e.setPointerCapture(id)}catch(q){}s.style.overflowY='hidden'};
- e.addEventListener('pointerdown',v=>{ate=0;if(v.pointerType=='mouse'||id!=null||LAY[LAY.length-1]?.e!==e||v.target.closest('textarea,input'))return;id=v.pointerId;x0=v.clientX;y0=v.clientY;on=b=x=0;h=handOf();h.add(v);
-  const S=e._x.step,m=S?S.m():e._m;if(m&&m.live&&m.now()[0]>8){b=x=layTake(e);ate=1;hold(v)}},{passive:true});
+ let goal=0;e._down=v=>{ate=0;if(v.pointerType=='mouse'||id!=null||LAY[LAY.length-1]?.e!==e||v.target.closest('textarea,input'))return;id=v.pointerId;x0=v.clientX;y0=v.clientY;on=b=x=0;h=handOf();h.add(v);
+  const S=e._x.step,m=S?S.m():e._m;if(m&&m.live&&m.now()[0]>8){goal=m.to;b=x=layTake(e);ate=1;hold(v)}};e.addEventListener('pointerdown',v=>e._down(v),{passive:true});
  e.addEventListener('pointermove',v=>{if(v.pointerId!==id)return;h.add(v);const dx=v.clientX-x0,dy=v.clientY-y0;if(!on){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){id=null;return}if(dx>12&&dx>Math.abs(dy)*1.6){b=layTake(e);hold(v)}else return}
   x=Math.max(0,b+v.clientX-x0);layPut(e,x)},{passive:true});
  const up=v=>{if(v.pointerId!==id)return;id=null;if(!on)return;s.style.overflowY='';const k=v.type=='pointercancel'?0:h.end(v);setTimeout(()=>ate=0,60);
-  if(v.type!='pointercancel'&&k>-150&&x+k*.25>innerWidth*.4){buzz(5);layGo(e,1,k);history.back()}else layGo(e,0,k)};
+  /* caught and let go again without a pull: it goes on where it was going */
+  if(ate&&Math.abs(x-b)<6&&Math.abs(k)<60?goal>0:v.type!='pointercancel'&&k>-150&&x+k*.25>innerWidth*.4){buzz(5);layGo(e,1,k);history.back()}else layGo(e,0,k)};
  e.addEventListener('pointerup',up);e.addEventListener('pointercancel',up);
  /* a tap that only caught the page presses nothing on it */
  e.addEventListener('click',v=>{if(ate){ate=0;v.stopPropagation();v.preventDefault()}},true)}
+/* a finger that lands beside a page on its way catches it all the same */
+document.addEventListener('pointerdown',v=>{const L=LAY[LAY.length-1];if(!L||L.tab||sheetOn()||L.e.contains(v.target))return;const S=L.e._x.step,m=S?S.m():L.e._m;if(m&&m.live&&L.e._down)L.e._down(v)},{passive:true,capture:true});
 /* ---- the bottom bar: Home, Explore, Listen, your book. It leaves while you read down ---- */
 const nav=$('#nav');const NAVS=[['home','Home'],['look','Explore'],['ear','Listen'],['book','Your book']];
 nav.innerHTML=NAVS.map(([k,l])=>`<button data-nav="${k}" aria-label="${l}">${ic(k)}<span>${l}</span></button>`).join('');
@@ -75,15 +78,16 @@ function pageOn(k,fast,v=0){const e=pageOf(k),L=LAY.find(x=>x.tab),was=L&&L.e;if
  e.focus({preventScroll:true});navPaint();return e}
 function pageOff(L,fast){const e=L.e,f=()=>e.classList.remove('at');e.inert=true;pdim.classList.remove('on');if(slides(fast)){if(!(moving(e)&&e._m.to>0))pgGo(e,0)}else{if(moving(e))e._m.stop();e.style.transform='';pdim.style.opacity='';pgSet(e,0);fast||RM.matches?still(e,f):f()}try{L.back&&L.back.isConnected&&L.back.focus({preventScroll:true})}catch(x){}}
 /* a finger moves the page itself: Explore in from the right edge of Home, and any page back to the right; and it catches one on its way */
-{let id=null,x0=0,y0=0,on=0,b=0,x=0,e=null,dir=0,h=null,ate=0;const W=()=>innerWidth,put=q=>{x=Math.max(0,Math.min(OFF(),q));e._at=x;Object.assign(e.style,xPart(x));Object.assign(pdim.style,dimPart(x));navTo((1-Math.min(1,x/W()))*NAVI[e.dataset.pg],0)},
+{let id=null,x0=0,y0=0,on=0,b=0,x=0,e=null,dir=0,h=null,ate=0,goal=0;const W=()=>innerWidth,put=q=>{x=Math.max(0,Math.min(OFF(),q));e._at=x;Object.assign(e.style,xPart(x));Object.assign(pdim.style,dimPart(x));navTo((1-Math.min(1,x/W()))*NAVI[e.dataset.pg],0)},
   grab=()=>{e.classList.add('drag');pdim.classList.add('drag')};
  const down=v=>{ate=0;if(v.pointerType=='mouse'||id!=null||sheetOn()||WIDE()||RM.matches||v.target.closest('input,textarea,.bks,#nav'))return;const L=LAY[LAY.length-1];if(L&&!L.tab)return;id=v.pointerId;x0=v.clientX;y0=v.clientY;on=0;h=handOf();h.add(v);
-  const m=Object.values(PAGES).find(q=>moving(q)&&q._m.now()[0]>8&&(!L||L.e===q));if(m){e=m;b=m._m.stop()[0];on=ate=1;grab();put(b);return}
+  const m=Object.values(PAGES).find(q=>moving(q)&&q._m.now()[0]>8&&(!L||L.e===q));if(m){e=m;goal=m._m.to;b=m._m.stop()[0];on=ate=1;grab();put(b);return}
   dir=L?1:-1;e=L?L.e:null;b=L?0:OFF()};
  const move=v=>{if(v.pointerId!==id)return;h.add(v);const dx=v.clientX-x0,dy=v.clientY-y0;if(!on){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){id=null;return}if(dx*dir>14&&Math.abs(dx)>Math.abs(dy)*1.7){on=1;x0=v.clientX;if(!e){if(!PAGES.look){id=null;return}e=PAGES.look}if(moving(e))b=e._m.stop()[0];grab()}else return}put(b+v.clientX-x0)};
- const up=v=>{if(v.pointerId!==id)return;id=null;if(!on)return;setTimeout(()=>ate=0,60);const k=v.type=='pointercancel'?0:h.end(v),is=LAY.some(q=>q.e===e),open=v.type=='pointercancel'?is:x+k*.25<W()*(is?.38:.62);e.classList.remove('drag');
+ const up=v=>{if(v.pointerId!==id)return;id=null;if(!on)return;setTimeout(()=>ate=0,60);const k=v.type=='pointercancel'?0:h.end(v),is=LAY.some(q=>q.e===e),open=ate&&Math.abs(x-b)<6&&Math.abs(k)<60?goal<=0:v.type=='pointercancel'?is:x+k*.25<W()*(is?.38:.62);e.classList.remove('drag');
   if(open==is){pgGo(e,is,k);navPaint()}else{buzz(5);if(is){pgGo(e,0,k);history.back()}else pageOn(e.dataset.pg,0,k)}};
- for(const t of[home,views]){t.addEventListener('pointerdown',down,{passive:true});t.addEventListener('pointermove',move,{passive:true});t.addEventListener('pointerup',up);t.addEventListener('pointercancel',up);t.addEventListener('click',v=>{if(ate){ate=0;v.stopPropagation();v.preventDefault()}},true)}}
+ document.addEventListener('pointerdown',v=>{if(home.contains(v.target)||views.contains(v.target)||Object.values(PAGES).some(moving))down(v)},{passive:true});document.addEventListener('pointermove',move,{passive:true});document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
+ for(const t of[home,views]){t.addEventListener('click',v=>{if(ate){ate=0;v.stopPropagation();v.preventDefault()}},true)}}
 /* the thread under the menu */
 const NAVI={home:0,look:1,ear:2,book:3};nav.insertAdjacentHTML('beforeend','<i class="nl"><b></b></i>');const nline=$('.nl',nav);let navAt=0;
 function navTo(i,anim=1){if(i===navAt)return;const far=Math.abs(i-navAt);navAt=i;nline.classList.toggle('drag',!anim);nline.style.setProperty('--ni',i);if(anim&&!RM.matches&&far>.3)nline.firstChild.animate([{transform:'none'},{transform:WIDE()?'scaleY(2.6)':`scaleX(${1.6+far*.7})`,offset:.38},{transform:'none'}],{duration:380,easing:'ease-out'})}
