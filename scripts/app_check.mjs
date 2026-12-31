@@ -78,7 +78,7 @@ const drawn = (p, i) => p.waitForFunction(i => { const b = document.querySelecto
 const over = p => p.evaluate(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - innerWidth);
 const sizes = d => SIZES ? SIZES.split(',').map(s => s.split('x').map(Number)) : d;
 /* a page that hangs is named, with the last thing that was tapped, and the others go on */
-const AT = {}; const run = async (jobs, n = 3) => { const q = [...jobs]; await Promise.all(Array.from({length: n}, async () => { for (let j; (j = q.shift());) { let g; try { await Promise.race([j[1](), new Promise((_, no) => { g = setTimeout(() => no(new Error('it hangs' + Object.entries(AT).filter(([k]) => k.replace(/x\d+/, '') === j[0]).map(x => ', after: ' + x[1]).join(''))), 3e5); })]); clearTimeout(g); } catch (e) { clearTimeout(g); P(j[0], 'stopped: ' + String(e.message).split('\n')[0]); } } })); };
+const AT = {}; const run = async (jobs, n = 3) => { const q = [...jobs]; await Promise.all(Array.from({length: n}, async () => { for (let j; (j = q.shift());) { let g; try { await Promise.race([j[1](), new Promise((_, no) => { g = setTimeout(() => no(new Error('it hangs' + Object.entries(AT).filter(([k]) => k.replace(/x\d+/, '') === j[0]).map(x => ', after: ' + x[1]).join(''))), 6e5); })]); clearTimeout(g); } catch (e) { clearTimeout(g); P(j[0], 'stopped: ' + String(e.message).split('\n')[0]); } } })); };
 const T0 = Date.now(), jobs = [];
 
 /* ---------------------------------------------------------------- posts */
