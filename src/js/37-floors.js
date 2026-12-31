@@ -7,9 +7,9 @@ const floorsOn=p=>!!(MORE.floors&&!p.old&&p.key&&p.mood!='grim'),FLOORT=560;
 /* s: a small post of its own (a second turn, a writer's floor); q: a whole older post */
 function floorHTML(ask,s,q){const g=s||q,W=q?wordsFor(q):[],v=q&&q.verse;
  return `<button class="pull" data-pull><span>${esc(ask)}</span></button><div class="well"><div class="stage"><div class="box"></div></div><i class="lip a"></i><i class="lip b"></i></div>
- <div class="txt">${q&&/^\d{4}/.test(q.d)?`<p class="by">${dlong(q.d)}</p>`:''}<h2 class="top${big(g.top)}">${esc(g.top)}</h2>${v?(W.length&&wordVerse(v,W)||verseHTML(v)):''}<div class="turn">${paras(g.turn)}</div>${v&&v.en?`<p class="en">${esc(v.en)}${v.tr?` <span>${esc(v.tr)}</span>`:''}</p>`:''}${g.line?`<p class="line${lineCls(g.line)}">${esc(g.line)}</p>`:''}${q?(q.more.length||q.second?'<button class="fmore" data-fmore>The rest of this one</button>':'')+actsHTML(q):''}${s&&s.world?`<button class="wgo" data-world="${esc(s.world)}">Go in</button>`:''}</div>`}
+ <div class="txt">${q&&/^\d{4}/.test(q.d)?`<p class="by">${dlong(q.d)}</p>`:''}<h2 class="top${big(g.top)}">${esc(g.top)}</h2>${v?(W.length&&wordVerse(v,W)||verseHTML(v)):''}<div class="turn">${paras(g.turn)}</div>${v&&v.en?`<p class="en">${esc(v.en)}${v.tr?` <span>${esc(v.tr)}</span>`:''}</p>`:''}${g.line?`<p class="line${lineCls(g.line)}">${esc(g.line)}</p>`:''}${q?(q.more.length||q.second?'<button class="fmore" data-fmore>The rest of this one</button>':'')+actsHTML(q):''}</div>`}
 const floorRest=q=>`<div class="more">${moreHTML(q.more)}</div>${q.second?secHTML(q.second):''}<div class="src">${q.s.map(s=>`<a href="${esc(s[1])}" target="_blank" rel="noopener noreferrer">${esc(s[0])}</a>`).join('')}${credit(q.ph)}</div>`;
-function floorsInto(e,p){if(!floorsOn(p))return;const s=e._s,seen=new Set([p.key]),Q=[],V=new Set(),F=[];let last=p,busy=0,done=0,raf=0,t0=0,wide1=0;
+function floorsInto(e,p){if(!floorsOn(p))return;const s=e._s,seen=new Set([p.key]),Q=[],V=new Set(),F=[];let last=p,busy=0,done=0,raf=0,t0=0;
  if(MORE.second&&p.second&&!faceOf(p))Q.push([p.second,ASKS[p.second.kind]||ASKS.found]);
  for(const f of p.floors||[])Q.push([f,f.ask||'And under that?']);
  /* how far a floor has opened: shut while it comes up from the foot of the screen, open by the middle. It goes there evenly, as every picture does */
@@ -23,10 +23,7 @@ function floorsInto(e,p){if(!floorsOn(p))return;const s=e._s,seen=new Set([p.key
  const vis=new IntersectionObserver(E=>{for(const x of E){if(x.isIntersecting)V.add(x.target);else{V.delete(x.target);put(x.target,x.boundingClientRect.top>0?0:1)}}go()},{root:s,rootMargin:'6% 0px 6% 0px'});
  const foot=el('fend');s.append(foot);
  /* the next one down; null at the end of the thread. A sad one is never pulled up from under another */
- const next=async()=>{const w=Q.shift();if(w)return{s:w[0],ask:w[1]};const n=wide1?null:await older();if(n||wide1)return n;
-  /* and under all of them the world it belongs to */
-  wide1=1;await worlds();const W=[...seen].map(worldOf).find(Boolean);return W?{s:{top:W.name,turn:[W.sub],line:'',scene:W.scene,world:W.id},ask:'It’s one story in something bigger.'}:null};
- const older=async()=>{await links();const l=linkOf(last),to=last.thr&&last.thr.to||l&&l.to,j=joinOf(last);if(!to||!j||seen.has(to))return null;seen.add(to);
+ const next=async()=>{const w=Q.shift();if(w)return{s:w[0],ask:w[1]};await links();const l=linkOf(last),to=last.thr&&last.thr.to||l&&l.to,j=joinOf(last);if(!to||!j||seen.has(to))return null;seen.add(to);
   const q=await byKey(to);if(!q||q.mood=='grim'||q.old)return null;last=q;return{q,ask:j}};
  const end=()=>{done=1;watch2.disconnect();const t=threadOf(p);if(!t)return;foot.innerHTML=`<button class="loose" data-thread><span>All of it: ${esc(LK2.names[t]||'')}</span>${CURL}</button>`;foot.dataset.id=p.id;foot._p=p};
  const more=async()=>{if(busy||done)return;busy=1;const n=await next().catch(()=>null);busy=0;if(!e.isConnected)return;if(!n){end();return}

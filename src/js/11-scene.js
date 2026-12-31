@@ -7,7 +7,7 @@ const SCN=(()=>{let w=null,n=0;const wait=new Map();
  const ask=(sp,box)=>new Promise((ok,no)=>{const id=++n;if(box)box._q=id;wait.set(id,[ok,no]);boot().postMessage({id,sp,lt:isLt(),dpr:Math.min(2.5,(devicePixelRatio||1)*(sp.d||1))})});
  const make=(t,b)=>{let e;if(t.b!=null){const p=b[t.b];e=document.createElement('canvas');e.width=p.width;e.height=p.height;const x=e.getContext('bitmaprenderer');if(x)x.transferFromImageBitmap(p);else e.getContext('2d').drawImage(p,0,0)}else e=document.createElement('div');
   e.className=t.c;if(t.s)e.style.cssText=t.s;for(const k of t.k)e.append(make(k,b));return e};
- return{draw:async(sp,box)=>{const m=await ask(sp,box);return make(m.t,m.b)},drop:id=>w&&wait.has(id)&&w.postMessage({drop:id}),pre:L=>boot().postMessage({pre:L}),ink:o=>new Promise((ok,no)=>{const id=++n;wait.set(id,[m=>ok(m.b),no]);boot().postMessage({id,ink:o,lt:isLt()})}),ok:typeof OffscreenCanvas!='undefined'&&typeof Worker!='undefined'}})();
+ return{draw:async(sp,box)=>{const m=await ask(sp,box);return make(m.t,m.b)},drop:id=>w&&wait.has(id)&&w.postMessage({drop:id}),pre:L=>boot().postMessage({pre:L}),ok:typeof OffscreenCanvas!='undefined'&&typeof Worker!='undefined'}})();
 /* a scene the writer named, made safe; or one the app chooses from the words, the subject and the mood (12-pick.js) */
 const thingOK=n=>typeof n=='string'&&THINGS[n];
 /* a wide thing (a crowd, a train) is a smudge inside somebody's chest: it is their shadow instead */
