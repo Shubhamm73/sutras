@@ -2245,7 +2245,7 @@ def fetch_page(url, timeout=20):
                                                    'Accept-Language': 'en'})
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                return 'ok', r.read(600_000).decode('utf-8', 'replace')
+                return 'ok', r.read(6_000_000).decode('utf-8', 'replace')   # whole: until 31 December 2026 only the first 600,000 bytes were read, and words further down a heavy news page counted as missing
         except urllib.error.HTTPError as e:
             if e.code in (404, 410):
                 last = 'gone'

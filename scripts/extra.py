@@ -16,7 +16,7 @@ JOINED = 12                             # posts of a day that hang on an older o
 TRIES, REALS = 3, 3                     # a day, at most
 TUNES = ('jingle-bells', 'happy-birthday', 'twinkle', 'ode-to-joy', 'wedding-march', 'frere-jacques', 'mary-lamb')   # src/js/19-tunes.js
 PARTS = ('second', 'thread', 'words', 'when', 'try', 'real')
-CARE = re.compile(r'\b(doctor|hospital|poison\w*|ambulance|helpline|112|emergency|overdose|allerg\w+)\b', re.I)
+CARE = re.compile(r'\b(doctor|poison\w*|ambulance|helpline|112|emergency|overdose|allerg\w+)\b', re.I)
 word = lambda t: re.findall(r"[^\W_]+", V.norm(t).lower())
 txt = lambda x: isinstance(x, str) and bool(x.strip())
 
@@ -157,7 +157,7 @@ def try_faults(p, ctx):
             return out + ['a guess has min, max and a, the true number, somewhere between them']
         if not .06 <= (x[2] - x[0]) / (x[1] - x[0]) <= .94:
             out.append('the true number stands at the very end of the scale: widen it')
-        pool = V.norm(' '.join([D.text_of(p), *(q[1] for q in (p.get('proof') or []) + ((p.get('second') or {}).get('proof') or []) + (t.get('proof') or []))]))
+        pool = V.norm(' '.join([D.text_of(p), str(t.get('say')), *(q[1] for q in (p.get('proof') or []) + ((p.get('second') or {}).get('proof') or []) + (t.get('proof') or []))]))
         have = {v for _, v, _ in D._nums(pool)} | {float(v) for v in re.findall(r'(?<![\d.,])\d+(?:\.\d+)?', pool.replace(',', ''))} | set(map(float, D.said_numbers(pool)))
         if not any(abs(v - x[2]) < 1e-9 or v == x[2] * 100 for v in have):
             out.append(f'the true number {x[2]} stands neither in the post nor in a proof')

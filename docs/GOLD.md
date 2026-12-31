@@ -1,7 +1,7 @@
 # Gold
 
 Read this the way you’d listen to somebody’s voice before you do an impression of them. Then forget the words and keep the voice. Never reuse a gold post: the checker refuses its idea, picture and line.
-Bold is `top`, italic is `line`. docs/gold.json holds these and more, whole, with `more`. Before you write AI, sport or power, read `ai-great-idea`, `sachin-no-cover-drive` and `google-pays-apple` there.
+Bold is `top`, italic is `line`. docs/gold.json holds these and more, whole. Before you write AI, sport, power, a poem, a saying or a Veda, read one there: `ai-great-idea`, `sachin-no-cover-drive`, `google-pays-apple`, `blake-im-fine`, `one-family-jackal`, `rig-veda-eats-alone`.
 
 ## Shloka
 
@@ -19,8 +19,6 @@ Bold is `top`, italic is `line`. docs/gold.json holds these and more, whole, wit
 >
 > Do: Today, when your mind runs off, bring it back once, and don’t scold it.
 
-Why it works: It looks hard at one word, and the comfort is in that word.
-
 ## Shastra
 
 > **You’ve been meaning to go and see someone. After this project, you said. After Holi.**
@@ -33,8 +31,6 @@ Why it works: It looks hard at one word, and the comfort is in that word.
 >
 > Do: Ring that one person today, before lunch, for no reason.
 
-Why it works: A scene first, then one answer. It isn’t gloomy, and the `do` is a phone call.
-
 ## Being a man
 
 > **“Bhai, gym chal. Saara gussa nikal jayega.”**
@@ -46,8 +42,6 @@ Why it works: A scene first, then one answer. It isn’t gloomy, and the `do` is
 > *Hitting things is easy. Try sitting down while it’s still shouting at you.*
 >
 > Do: The next time it comes, breathe out for longer than you breathe in, ten times, before you type anything.
-
-Why it works: It starts from a friend’s real advice and never calls him weak. More says when ten breaths aren’t enough.
 
 ## Shayari
 
@@ -63,26 +57,6 @@ Why it works: It starts from a friend’s real advice and never calls him weak. 
 >
 > *Knowing it’s pointless has never put anyone to sleep.*
 
-Why it works: It begins in the reader’s own night, explains one thing and leaves the couplet alone.
-
-## Poem
-
-> **“Nothing. I’m fine,” you told him, and you’ve been very polite to him ever since.**
->
-> I was angry with my friend:  
-> I told my wrath, my wrath did end.  
-> I was angry with my foe:  
-> I told it not, my wrath did grow.  
-> (William Blake)
->
-> It sounds like something a child would skip to. But look at how little there is between the two halves. He was just as angry both times. One of them he told.
->
-> Then the poem goes on, and he looks after the anger like a plant. He waters it with his tears, and he gives it sun, and the sun is his smiles. One morning there’s an apple on it, and it shines.
->
-> *“I’m fine” is how you water it.*
-
-Why it works: The four lines are left alone. The turn tells what happens next, and the line hands it back.
-
 ## From a book
 
 > **In the hospital room, everyone tells him he’s looking better today.**
@@ -92,20 +66,6 @@ Why it works: The four lines are left alone. The turn tells what happens next, a
 > Only the boy who does the dirty work in the house won’t join in. Gerasim lifts the sick man’s legs on to his own shoulders, because it hurts less that way, and he sits like that half the night. We shall all of us die, he says. So why should he grudge a little trouble?
 >
 > *He held the legs up, and he didn’t change the subject.*
-
-Why it works: One scene out of a whole novel, and it ends on what somebody did with his hands.
-
-## Famous saying
-
-> **“Vasudhaiva kutumbakam.” The world is one family. It’s on the wall of our Parliament, and no big speech is safe from it.**
->
-> In the Hitopadesha, it’s a jackal who says it. He has seen a plump young deer, and he’d like to eat him. The deer’s old friend, a crow, has just asked what anyone would ask: who is this fellow, and what does he want?
->
-> Only small minds talk like that, says the jackal. To big hearts the whole world is family. The deer is charmed and lets him in. Not long after, the deer is caught in a farmer’s net, and the jackal is sitting close by, waiting.
->
-> *It’s a beautiful line. Check who is saying it, and when he last ate.*
-
-Why it works: The line keeps its beauty, and the reader gets a use for it.
 
 ## People
 
@@ -141,7 +101,22 @@ Why it works: The news is inside “nothing happened”, and each figure means s
 >
 > *Your favourite smell is a germ asking for a lift.*
 
-Why it works: The joke is in the facts. Nobody added a joke.
+## A second turn
+The story: you walk into the kitchen and forget why, because the doorway files the last room away.
+> **Ten years later another team built the rooms again, and the doorways did nothing at all.**
+>
+> They gave 29 people a headset and sent them from room to room, and nobody forgot any more than before. So the team made it harder. Now people had to keep counting while they carried the list in their heads. And this time the doorway got them.
+>
+> *The door only takes what you were barely holding.*
+
+The story: spare trains keep Delhi running in the fog.
+> **In fog that thick the driver can’t see the signal. So somebody walks out and makes sure that the driver will hear it.**
+>
+> A fog signalman goes along the track and fixes two small detonators to the rail, 270 metres before the signal. When the engine rolls over them they go off, bang, bang, and the driver knows what’s coming.
+>
+> *You slept through it on the upper berth. Somebody was standing out there.*
+
+Why they work: You could stop at the story. But each has a new somebody in it, and you’d tell it at lunch even to a friend who had heard the first half.
 
 ## Told aloud
 He heard these two on 26 December 2026 and said yes. Sad news, a friend's story and more are under `told` in docs/gold.json. Never tell the page again: look what each one adds.
@@ -183,11 +158,6 @@ Its card. *who:* an AI agent that wants to pass, changing names in work it copie
 **2. The match, and the man**
 *Fine:* Four overs into Thursday’s T20, India were 36 for 3. / Ishan Kishan slowed down, took singles, and put together 82 off 54 balls while a back spasm tightened up on him. / **Holding your shape when your back locks up wins the series.**  
 *Strong:* Everybody saw Ishan Kishan’s 82 in Cuttack on Thursday, and how his back locked up before the end. / Three Decembers ago he told the Indian team that his mind was worn out, and he went home. When the board made its next list of contracts, his name wasn’t on it. So he played for Jharkhand, and led them to a cup they had never won. / **It took him 785 days to get back from saying he was tired.**
-The first is the scorecard. The second starts where the reader’s own news stopped.
 
-**3. The rule, and somebody under it**
-*Fine:* In a modern war, an army’s drones can stop working because a private company enforces its terms of service. / SpaceX put an 80 mph limit on Starlink dishes. / **When one firm owns the sky’s cables, a contract clause becomes a battlefield order.**  
-*Strong:* Somewhere in your phone plan there’s a page about what the SIM isn’t allowed to be used for. You’ve never read it. / Ukraine’s army has a plan like that. This week SpaceX said it was for land and sea only, so it had put a speed limit on it. Go faster and the connection drops. / **There was nothing wrong with the drones. Their plan didn’t include the sky.**
-
-Some ideas have no such moment. Why mint feels cold, and why your voice sounds odd on a recording, were both true, both well told, and both an article. They were dropped for a steel dabba that heals its own scratches, and for the lane that always seems to move faster.
+Some ideas have no such moment. Why mint feels cold was true, well told, and an article. It was dropped for a steel dabba that heals its own scratches.
 Three beautiful lines in a row are too many as well. Keep one, and let the rest be plain so that it can be heard.

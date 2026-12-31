@@ -1643,6 +1643,128 @@
     "light2": "lamp",
     "place": "room"
    }
+  },
+  {
+   "key": "rig-veda-eats-alone",
+   "sub": "shloka",
+   "mood": "warm",
+   "idea": "the Rig Veda on the person who eats alone while someone waits",
+   "top": "The last piece of barfi is yours. You wait until everyone has left the kitchen.",
+   "verse": {
+    "by": "Rig Veda",
+    "at": "10.117.6",
+    "lines": [
+     "मोघमन्नं विन्दते अप्रचेताः सत्यं ब्रवीमि वध इत्स तस्य।",
+     "नार्यमणं पुष्यति नो सखायं केवलाघो भवति केवलादी॥"
+    ],
+    "roman": [
+     "mogham annam vindate aprachetah satyam bravimi vadha it sa tasya",
+     "naryamanam pushyati no sakhayam kevalagho bhavati kevaladi"
+    ],
+    "en": "The one who doesn’t think of others gets his food for nothing. I tell you the truth, it is his death. He feeds no god and no friend. Whoever eats alone has only his guilt for company.",
+    "words": [
+     [
+      "मोघमन्नं",
+      "food, and all for nothing",
+      "मोघ, in vain; अन्न, food"
+     ],
+     [
+      "विन्दते",
+      "he finds, he gets"
+     ],
+     [
+      "अप्रचेताः",
+      "the one who doesn’t think",
+      "अ, not; प्रचेतस्, thoughtful"
+     ],
+     [
+      "सत्यं ब्रवीमि",
+      "I’m telling the truth"
+     ],
+     [
+      "वध",
+      "death"
+     ],
+     [
+      "नार्यमणं",
+      "nor Aryaman, who looks after friends and guests",
+      "न, not; अर्यमन्, the god"
+     ],
+     [
+      "सखायं",
+      "a friend"
+     ],
+     [
+      "केवलाघो",
+      "only guilt",
+      "केवल, only; अघ, guilt"
+     ],
+     [
+      "केवलादी",
+      "the one who eats alone",
+      "केवल, alone; आदिन्, eating"
+     ]
+    ]
+   },
+   "turn": [
+    "This is from a hymn in the tenth book of the Rig Veda, and all of it is about giving. The poet doesn’t say that the food is stolen, or that it’s bad for you. He says you got it for nothing.",
+    "Look at the last two words. Kevala is only, or alone. Kevaladi is the one who eats alone, and kevalagho is the one who is left with nothing but guilt. He puts them side by side, and there’s hardly a letter between them."
+   ],
+   "line": "You got the whole plate, and nobody to say “taste this” to.",
+   "do": "Offer the last piece of something to somebody today, before you want it yourself.",
+   "more": [
+    "Aryaman is the god who looks after friends and guests, so feeding neither him nor a friend covers just about everybody. Wilson, who put this into English in the nineteenth century, calls such a man inhospitable. Griffith calls him foolish.",
+    "The hymn is hard in one place. Wilson has it that this food is the man’s death, and Griffith says that it will be his ruin. The verse itself doesn’t explain, so we leave it as hard as it is."
+   ],
+   "second": {
+    "kind": "found",
+    "top": "One verse earlier, the poet says why you should share, and it isn’t to be good.",
+    "turn": [
+     "He says that money doesn’t stay. It comes to one person now and to another later, and it keeps turning like the wheels of a cart. So the one who has plenty should look down the longer road. The hungry man at the door may only be where you’ll be next."
+    ],
+    "line": "It’s his turn at your door. The wheel has no side.",
+    "proof": [
+     [
+      2,
+      "Riches come now to one, now to another, and like the wheels of cars are ever rolling"
+     ]
+    ]
+   },
+   "thread": {
+    "name": "Feeding someone"
+   },
+   "s": [
+    [
+     "Wisdom Library, Wilson’s Rig Veda",
+     "https://www.wisdomlib.org/hinduism/book/rig-veda-english-translation/d/doc839964.html"
+    ],
+    [
+     "Sacred Texts, Griffith’s Rig Veda",
+     "https://sacred-texts.com/hin/rigveda/rv10117.htm"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "मोघमन्नं विन्दते अप्रचेताः सत्यं ब्रवीमि वध इत्स तस्य"
+    ],
+    [
+     1,
+     "he who eats alone is nothing but a sinner"
+    ],
+    [
+     2,
+     "All guilt is he who eats with no partaker"
+    ]
+   ],
+   "scene": {
+    "how": "over",
+    "a": "empty-plate",
+    "b": "two-talking",
+    "light": "moon",
+    "light2": "lamp",
+    "place": "room"
+   }
   }
  ],
  "told": [

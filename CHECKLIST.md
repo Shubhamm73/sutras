@@ -4,6 +4,21 @@
 "Always make sure polished, refined, and smooth like butter experience across all app is a must have and non-negotiable."
 Nothing goes live that misses this: every tap, swipe, screen and transition, including older parts that a change touches, is checked on screen at phone, tablet landscape and laptop sizes and timed for smoothness (scripts/feel_check.mjs and scripts/scroll_perf.mjs) before it is pushed.
 
+## 31 Dec 2026: more than the briefing tells (his ask, 30 Dec 2:23 PM IST: "I find nothing else to do in the Sutras"; "So all the ideas will go live tomorrow"; the screens: "Put them live", 11:48 AM), rules 5.0
+- [x] 1 A second turn: once a post was heard, its page shows what comes after it, which the recording doesn't tell. In the fuller story it is always there. 16 of the posts of 31 December have one.
+- [x] 2 Long threads: a post hangs on an older one by a line that is true of both; the loose end under it opens the whole thread.
+- [x] 3 A verse word by word: a tap on a word says what it means and where else it was met.
+- [x] 4 A kept line comes back, once, and asks how it went.
+- [x] 5 The story moved on: an older post says what has changed since.
+- [x] 6 The week joined up, on Sundays, from 3 January 2027.
+- [x] 7 Something to try: a pick, a guess, a tune to tap.
+- [x] 8 The real thing: a photo of it, with its licence.
+- [x] 9 Side by side in time: what else was going on in that year.
+- [x] 10 "do we have Vedas as well": no, now all four take turns in shloka and shastra (lib/scriptures.json).
+- [x] Two leftovers of 30 December. The AI wedding picture never jumped: the check took the thread letting go of a still picture for it. "In the middle of a turn" now looks at a post that isn't sad.
+- [x] The Bedingham story of 31 December went untold because one proof wasn't found on its page. The check read only the first 600,000 bytes of a page, and the words stood lower down, most likely. It reads the whole page now.
+- [ ] Gemini's first edition by rules 5.0, 1 January 2027, and his hand on it all: S23, tablet, MacBook.
+
 ## 26 Dec 2026: the Android app 1.1 (his word: "I build all ten as 1.1, Listen button included, and ask before publishing")
 - [x] Built and tried on Android 14 and 15, from the live 1.0: the woven update screen; later updates without Android's question; the day brought before he wakes; two widgets; sent links open in the app; notifications with the picture and Keep or Listen; the earphones' button goes on after the app was closed or the phone restarted; Back follows the finger; finer touches; Listen, Your book and Explore on the icon. docs/ANDROID.md.
 - [x] Seen on the way: a sideways swipe across a story didn't close it in Chrome and on Android, in the browser too. The scroller inside a layer took the swipe for itself. It closes now.

@@ -13,7 +13,10 @@ Sutras turns an ordinary thing over and shows you the underside. Every post, pic
 | docs/FORMAT.md | what a day file holds (format 3) |
 | docs/SCENES.md, lib/scenes.json | how a post may open; written with the app |
 | scripts/day3.py, scripts/voice.py | the checker for a day and for how it sounds. `python3 scripts/check_day.py` is the way in |
-| scripts/test_day3.py | proves the checker: gold passes, the old stiff cards are caught |
+| scripts/extra.py | the checker of what a post gives beyond its telling: second turn, thread, verse words, year, something to try, the real thing, Sunday’s week. A faulty piece costs only itself |
+| lib/scriptures.json | the books a shloka and a shastra come from, the four Vedas among them, and how often each may come |
+| scripts/make_links.py, data/links.json, lib/links-old.json | how the posts hang together: threads, years, words met before, stories that moved on. Made again with every day, never by hand; links-old holds the posts from before 1 January 2027 |
+| scripts/test_day3.py | proves the checker: gold passes, the old stiff cards and planted faults are caught |
 | scripts/import_day.py | publishes a day; leaves out a post that fails |
 | scripts/make_talk.py, data/audio/talk-DATE.json | the recording: each story in its own words, length and tone, one voice (Kore). Read with the free key, followed sound by sound by open listeners, mended, joined. Its head says how |
 | lib/indian-english.tsv, lib/voice.json | English words in Hindi letters: how an English opening goes to the voice, so that it stays Indian; what the agreed voice sounds like, to measure every morning by, and a greeting and a goodbye in it for a morning whose own went wrong (lib/hello.mp3, lib/bye.mp3) |
@@ -51,6 +54,7 @@ Sutras turns an ordinary thing over and shows you the underside. Every post, pic
 - **After a sad story the day comes back slowly** ("Otherwise, it disconnects because you are in a flow", 26 December): a calm or warm post, then another, nothing funny before that, in the file and in every reader's own 15. Sanskrit is recited as Sanskrit, from the verse's own letters.
 - **A finished day is never kept off the site by a fault in the app or in a check** (27 December: "make sure this should never happen again"). Only a fault in the posts stops it. scripts/last_look.py decides; never add another gate to the deploy.
 - Whatever Home can open with (a weekday, Sunday, after midnight, a late morning with nothing new) does all the app does: the first light, Listen, Keep, Send. A new kind of page gets its line in KINDS in scripts/app_check.mjs in the same commit.
+- **The recording tells the post; the page gives what the ear can’t** (30 December: "I find nothing else to do in the Sutras"). A second turn, the thread, the verse word by word, the years, something to try, the real thing. It is found by who wants it: nothing on Home asks to be opened, and the fuller story stays calm.
 - Smooth on every tap at phone, tablet landscape and laptop, or it doesn't ship. "Polished, refined, and smooth like butter."
 - Only Keep and Send on a post. No streaks, badges or unread counts, ever. The website never asks to send notifications. The Android app may send two, made on the phone itself: today's edition, once, and a quick story on a day Sutras wasn't opened (docs/ANDROID.md). No reading aloud of single cards; the briefing is the only audio.
 - His poets are never dropped from lib/writers.json; adding lesser-known writers is welcome.
@@ -59,7 +63,7 @@ Sutras turns an ordinary thing over and shows you the underside. Every post, pic
 
 ## Before you push
 1. Run: `node tools/build.mjs --check`, `python3 scripts/check_day.py --all`, `python3 scripts/test_day3.py`, `python3 scripts/check_library.py`, `python3 scripts/terms.py --check`, `cmp AGENTS.md CLAUDE.md`. The app's code is in src/: after a change run `node tools/build.mjs` and commit index.html with it.
-2. Test the part, then the whole. While you fix one thing, put `[part: NAMES]` in the commit message (posts, taps, saved, listen, offline, speed, or none) and only those checks run on a `claude/` branch. Before main, one push with no tag so that everything runs, and Checks started by hand. Only the full run counts.
+2. Test the part, then the whole. While you fix one thing, put `[part: NAMES]` in the commit message (posts, taps, kinds, more, saved, listen, offline, scenes, speed, or none) and only those checks run on a `claude/` branch. Before main, one push with no tag so that everything runs, and Checks started by hand. Only the full run counts.
 3. Push app changes to a `claude/` branch first and look at the screenshots of the run yourself. To main only when all is green. Never force-push main, never rewrite history.
 4. inbox/daily-reels-DATE.json on main or on a `day/` branch publishes a day. Never put one there to try something: rehearse.
 5. After pushing to main, see that Checks and Deploy to Cloudflare pass: https://api.github.com/repos/Shubhamm73/sutras/actions/runs?per_page=10

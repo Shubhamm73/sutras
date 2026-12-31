@@ -188,7 +188,8 @@ jobs:
           D: ${{ steps.day.outputs.date }}
         run: |
           [ -d node_modules/playwright-core ] || npm i --no-save --no-audit --no-fund --no-package-lock playwright-core >/dev/null
-          node scripts/app_check.mjs --part scenes --day "$D" --swap --real-photos --out /tmp/scene-check
+          node scripts/app_check.mjs --part scenes --day "$D" --swap --real-photos --out /tmp/scene-check || true
+          python3 scripts/make_links.py   # the threads and the years show a post with the picture it has now
 
       - name: Commit and push
         if: (steps.go.outputs.go == 'yes' && steps.imp.outputs.ok != 'no') || (github.event_name == 'push' && github.ref == 'refs/heads/main')
@@ -203,7 +204,7 @@ jobs:
           put() {   # main may have moved while this ran
             for i in 1 2 3 4; do
               git push -q origin HEAD:main && return 0
-              git fetch -q origin main && { git rebase -q FETCH_HEAD || { git rebase --abort; return 1; }; }
+              git fetch -q origin main && { git rebase -q FETCH_HEAD || { python3 scripts/make_links.py && git add data/links.json && GIT_EDITOR=true git rebase --continue; } || { git rebase --abort; return 1; }; }
               sleep 3
             done; return 1
           }

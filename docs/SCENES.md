@@ -22,7 +22,7 @@ A wrong or missing scene never breaks a post: the app picks one.
 3. Pick the way whose sentence below is true of this post. If two fit, take the one nobody has used today.
 4. Look at it with no words: would a stranger guess there is more to this thing than they thought? If b only repeats a, or is only pretty (a sun under a cup), choose again.
 
-Never use the same way more than 3 times in a day, a thing twice in a day (people may return), or a pair twice in a month.
+Never the same way more than 3 times in a day, a thing twice in a day (people may return), a pair twice in a month.
 
 ## The nine ways
 | how | the sentence that must be true | what the reader sees | example |
@@ -32,13 +32,13 @@ Never use the same way more than 3 times in a day, a thing twice in a day (peopl
 | opens | This is what is in it | the thing splits down the middle, or its lid comes off, and b stands in the light inside | phone, banknote: your free app |
 | under | What you see is the small part | the picture sinks through the floor, and b was below it | raindrops, germs: the smell of rain |
 | behind | Someone or something bigger is behind it | we step back, a turns small, and b stands huge behind it | pawn, king |
-| inside | This is what he or it carries within | a goes dark, and b lights up in its chest | person-stand, birdcage. Best with a person, robot, phone, house, clay-pot, and a small compact b. A crowd or a train is too wide for a chest: use shadow |
+| inside | This is what he or it carries within | a goes dark, and b lights up in its chest | person-stand, birdcage. Best with a person, robot, phone or house, and a small b |
 | reaches | Something far away touches your home | a line of light runs along the ground from a to b, and b lights up | tanker, cooker: oil and your gas bill |
-| counts | It is so many out of so many | a row of the same thing, and n of them light up | person-stand, 3 of 10. `of` is 20 at most. For a big number, use 1 of 10. With a b, n of them turn out to be b, and the rest light up: person-phone, robot, 2 of 3 |
+| counts | It is so many out of so many | a row of the same thing, and n of them light up | person-stand, 3 of 10. `of` is 20 at most. With a b, n of them turn out to be b |
 | still | There is nothing to turn. Stand here a moment | only the light rises, slowly. **Every grim post uses this** with light grey | mine-tower |
 
 ## A post with a real photo (`ph`)
-The photo is the ordinary side, so there is no `a`. Either name what it opens to: `"scene": {"b": "hourglass", "light2": "sun"}`, and the photo’s lower half melts into the light while that thing rises in front of it. Or point at the detail everyone missed: `"scene": {"focus": [30, 45]}` (percent from the left, percent from the top), and the light closes in on it. Do that only if you have looked at the picture. With neither, or on a grim post, the light simply settles on the photo.
+The photo is the ordinary side, so there is no `a`. Either name what it opens to: `"scene": {"b": "hourglass", "light2": "sun"}`, and the photo’s lower half melts into the light while that thing rises in front of it. Or point at the detail everyone missed: `"scene": {"focus": [30, 45]}` (percent from the left, percent from the top), and the light closes in on it. Do that only if you have looked at the picture.
 
 ## Things (a and b)
 **People:** person-stand, person-walk, person-run, person-sit, person-think, person-low, person-phone, person-suit, person-kurta, person-old, person-read, person-point, person-push, person-climb, worker, couple, parent-child, family-table, two-talking, tug, puppet, rope-walker, queue, crowd, people-walking.
@@ -55,14 +55,13 @@ The photo is the ordinary side, so there is no `a`. Either name what it opens to
 
 **Nature and science:** tree, bare-tree, banyan, palm, pines, roots, sprout, leaf, flower, reeds, mushrooms, nest, egg, birds, crow, bat, bee, butterfly, butterflies, ant, snake, turtle, fish, whale, octopus, reef, cat, dog, cow, sheep, elephant, iceberg, volcano, wave, raindrops, balloon, party-balloon, germs, virus, dna, neuron, molecule, atom, planet.
 
-A few that need a word: person-low is someone sitting on the floor with their head on their knees. raindrops is rain falling on cracked earth. germs is bacteria seen close. tug is two people pulling a rope. empty-plinth is where a statue would stand. mine-tower is the wheel above a coal mine. match is a burning match. empty-plate is a wiped thali with its katori. mic on a stage is the moment everyone turns to you. sun is a plain bright disc, also a full moon. With a lid that comes off in “opens”: cooker, pot, clay-pot, tiffin, kettle, gift, ballot-box.
+person-low sits on the floor, head on knees. raindrops is rain on cracked earth. tug is two people pulling a rope. sun is a bright disc, also a full moon. Lids that come off in “opens”: cooker, pot, clay-pot, tiffin, kettle, gift, ballot-box.
 
-A thing isn’t here? Use the nearest name.
 
 ## Lights
-**sun** (midday gold), **dawn** (soft peach), **dusk** (warm orange), **ember** (hot orange), **flame** (candle orange), **lamp** (yellow room light), **gold** (deep gold), **copper** (copper brown), **river** (teal), **sea** (deep blue), **ice** (pale blue), **rain** (grey blue), **steel** (cold white), **moon** (moonlight), **leaf** (green), **moss** (dull green), **glass** (sea green), **rose** (pink), **plum** (mauve), **brick** (brick red), **red** (alarm red), **violet** (violet), **paper** (old paper), **grey** (no colour, for grief).
+sun, dawn (peach), dusk (warm orange), ember (hot orange), flame, lamp (yellow), gold, copper, river (teal), sea (deep blue), ice (pale blue), rain (grey blue), steel (cold white), moon, leaf, moss, glass (sea green), rose, plum, brick, red, violet, paper, grey (for grief).
 Warm (lamp, dusk, dawn, flame) for people and home. Cold (steel, ice, rain, moon) for the polite surface of things. Going from cold to warm feels like the truth coming out. red and brick only for danger or anger. grey only for grief.
 
 ## Places
-**table** (plain and dark, safe for any object), **room** (a room with a window), **street** (a street at night), **city** (a city skyline), **hall** (a pillared hall, power and offices), **stage** (a stage with one spotlight), **racks** (rows of servers), **hills** (hills), **field** (open field), **forest** (trees), **desert** (desert), **water** (sea or river), **deep** (under the sea), **night** (night with a moon), **space** (stars, nothing to stand on), **aurora** (northern lights), **doors** (a lift or doorway).
+table (plain and dark, safe for any object), room, street, city, hall (power and offices), stage, racks (servers), hills, field, forest, desert, water, deep (under the sea), night, space (nothing to stand on), aurora, doors (a lift or doorway).
 

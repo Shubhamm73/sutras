@@ -19,7 +19,8 @@ def ok(cond, what):
         print('  WRONG ' + what[:420])
 
 
-G = json.load(open(os.path.join(C.ROOT, 'docs', 'gold.json'), encoding='utf-8'))['posts']
+ALL_G = json.load(open(os.path.join(C.ROOT, 'docs', 'gold.json'), encoding='utf-8'))['posts']
+G = [p for p in ALL_G if p.get('say')]   # the posts of 24 December 2026; the later ones, made with second turns, are judged at the end
 W = C.roster()
 # a world where nothing ran before, so only the writing is judged
 CTX = {'past': [], 'keys': {'chinakuri-mine-toll'}, 'W': W['writers'], 'no': W['no'], 'printed': {}, 'works': {}, 'authors': {}, 'photos': {}, 'promise': None, 'month': ''}
@@ -630,5 +631,72 @@ y = open(os.path.join(C.ROOT, '.github', 'workflows', 'briefing.yml'), encoding=
 ok('push:' not in y.split('permissions:')[0], 'a push can start the recording')
 key = 'GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}'
 ok(y.count(key) == 1 and y.index('--read\n') < y.index('--left') < y.index('--claim') < y.index(key) < y.index('--read --paid'), 'the paid key is in reach before the free one was tried and the list was written')
+
+# 9. what a post gives beyond its telling: a whole one passes, and each planted fault is named and costs only its own piece
+import extra as E
+GV = next(p for p in ALL_G if p['key'] == 'rig-veda-eats-alone')
+for p in [p for p in ALL_G if p not in G]:
+    ok(not D.post_faults(p, CTX) and not E.faults(p, CTX), f'gold post {p["key"]} is refused: {D.post_faults(p, CTX)} {E.faults(p, CTX)}')
+LK = {'names': {'t': 'Feeding someone', 'u': 'Another'}, 'posts': {'older': {'d': '2026-12-30', 't': 't', 'top': 'x'}, 'other': {'d': '2026-12-30', 't': 'u', 'top': 'x'}, 'today': {'d': '2027-01-01', 't': 't', 'top': 'x'}}}
+XC = {**CTX, 'links': LK, 'date': '2027-01-01'}
+def whole():
+    p = copy.deepcopy(GV)
+    p['thread'] = {'name': 'Feeding someone', 'to': 'older', 'join': 'She gave the last roti away. This one hides it.'}
+    p['when'] = {'y': -1000, 'at': 'the Punjab', 'what': 'A poet sings about somebody who eats alone'}
+    p['try'] = {'kind': 'pick', 'ask': 'Who gets the last piece?', 'o': [['You', 'Nobody saw. You did.'], ['Whoever came last', 'They will remember it.']]}
+    p['real'] = {'u': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Moth-799-yercaud-salem-India.jpg/960px-Moth-799-yercaud-salem-India.jpg', 'w': 960, 'h': 720, 'by': 'Yercaud-elango', 'lic': 'CC BY-SA 4.0',
+                 'pg': 'https://commons.wikimedia.org/wiki/File:Moth-799-yercaud-salem-India.jpg', 'alt': 'An oleander hawk moth on a stone', 'what': 'The moth itself, on a stone in Yercaud.'}
+    return p
+ok(E.faults(whole(), XC) == {}, f'a whole post with every piece is refused: {E.faults(whole(), XC)}')
+ok(not D.shape_faults(whole()), 'the new pieces are taken for a fault of the post')
+def piece(part, why, change):
+    p = whole(); change(p); f = E.faults(p, XC)
+    ok(set(f) == {part} and why in ' | '.join(f[part]), f'{part}: expected “{why}”, got {f}')
+    ok(not D.shape_faults(p), f'a faulty {part} costs the post its place')
+    E.drop(p, part)
+    ok(E.faults(p, XC) == {} and not E.has(p, part), f'{part} is not taken out cleanly')
+T5 = {'tone': 'verse', 'turn': 1, 'say': ['एक आदमी था।', 'Griffith ने eighteen ninety-six में लिखा कि money is like a wheel in Punjab.']}
+piece('second', 'second.kind', lambda p: p['second'].update(kind='more'))
+piece('second', 'second.proof is', lambda p: p['second'].update(proof=[[9, 'words from nowhere at all']]))
+piece('second', 'is in no proof', lambda p: p['second'].update(turn=['He says that money doesn’t stay. It took 48 men and 700 carts to bring it here, and then it went on to the next man in the row, as it does.']))
+piece('second', 'only in the second turn', lambda p: p['second'].update(line='If you feel faint, ring a doctor first.'))
+piece('second', 'says the post again', lambda p: p['second']['turn'].append(p['turn'][0]))
+piece('second', 'already gives the second turn away', lambda p: (p['second'].update(turn=['He says that money doesn’t stay. Up in the Punjab it comes to one person now and to Griffith later, and it keeps turning like the wheels of a cart.']), p.update(tell=T5)))
+piece('second', 'like a headline', lambda p: p['second'].update(line='Fixed monthly investing scoops double units on dips, lowering average unit cost.'))
+piece('thread', 'no post of an earlier day', lambda p: p['thread'].update(to='today'))
+piece('thread', 'not on', lambda p: p['thread'].update(to='other'))
+piece('thread', 'go together', lambda p: p['thread'].pop('join'))
+piece('thread', 'only announces', lambda p: p['thread'].update(join='This is another story about sharing your food.'))
+piece('words', 'letter by letter', lambda p: p['verse']['words'].append(['कर्म', 'work']))
+piece('when', 'stands neither', lambda p: p['when'].update(y=1911))
+piece('when', 'when is', lambda p: p.update(when='1911'))
+piece('try', 'stands neither', lambda p: p.update({'try': {'kind': 'guess', 'ask': 'How many came?', 'min': 0, 'max': 100, 'a': 37, 'say': 'That many came.'}}))
+piece('try', 'very end', lambda p: p.update({'try': {'kind': 'guess', 'ask': 'Which verse is it?', 'min': 0, 'max': 1000, 'a': 6, 'say': 'It is the 6th.'}}))
+piece('try', 'taps has', lambda p: p.update({'try': {'kind': 'taps', 'ask': 'Which song?', 'tune': 'jai-ho', 'o': ['a', 'b'], 'a': 0, 'say': 'That one.'}}))
+piece('try', 'a pick has', lambda p: p['try'].update(o=[['only one', 'way']]))
+piece('real', 'real.lic', lambda p: p['real'].update(lic='CC BY-NC 4.0'))
+piece('real', 'real.what', lambda p: p['real'].pop('what'))
+tunes = set(re.findall(r"(?:'([a-z-]+)'|(\b[a-z]+)):\[\d+,\[", open(os.path.join(C.ROOT, 'src', 'js', '19-tunes.js'), encoding='utf-8').read()))
+ok({a or b for a, b in tunes} == set(E.TUNES), f'the tunes of the app and of the checker differ: {tunes}')
+sad = whole(); sad['mood'] = 'grim'
+ok({'second', 'try'} <= set(E.faults(sad, XC)), 'a sad story may have a second turn or something to play with')
+WK = {'date': '2027-01-03', 'week': {'top': 'You were sure about three people this week.', 'line': 'You were right about one of them.', 'keys': ['older', 'other', 'today'], 'text': ['You thought that he had forgotten you, and he had only changed his number, so the message went to somebody else and you never knew.'] * 5}}
+ok(E.week_faults(WK, XC) == [], f'a good Sunday piece is refused: {E.week_faults(WK, XC)}')
+ok('belongs to a Sunday' in E.week_faults({**WK, 'date': '2027-01-04'}, XC)[0] and 'last seven days' in ' '.join(E.week_faults({**WK, 'week': {**WK['week'], 'keys': ['older', 'other', 'nobody']}}, XC)), 'a wrong Sunday piece passes')
+# a day the writer hands in without any of it is told so; the import never asks
+ok(any('second turn' in x for x in E.day_faults({'date': '2027-01-01', 'posts': [{'key': f'k{i}', 'sub': 'people', 'mood': 'calm'} for i in range(20)]})), 'a day without second turns is not told')
+# the same story in other words (25 and 28 December, 28 and 31 December 2026)
+two = [('chillies-burn-us-not-birds', '2026-12-28', 'chili-burns-mammals-not-birds'), ('touch-me-not-remembers', '2026-12-31', 'mimosa-pudica-leaf-memory')]
+for old, ds, new_ in two:
+    q = next(p for p in json.load(open(os.path.join(C.DATA, f'day-{ds}.json'), encoding='utf-8'))['posts'] if p['key'] == new_)
+    ok((D.same_story(q, D.past(ds))[0] or {}).get('k') == old, f'{new_} tells {old} again and nobody noticed')
+# the books take turns, and the Vedas are among them
+wb, yb = D.waiting_books('2027-01-01')
+ok({'rig', 'yajur', 'sama', 'atharva'} <= {b['id'] for b, _ in wb['shloka']} and 'gita' in yb['shloka'] and D.book_of({'sub': 'shloka', 'verse': {'by': 'Rig Veda'}}) == 'rig' and D.book_of({'sub': 'shastra', 'work': 'Atharva Veda'}) == 'veda', 'the books do not take turns')
+acc = copy.deepcopy(GV); acc['verse']['lines'][0] = 'मोघ॒मन्नं॑ विन्दते॒ अप्र॑चेताः स॒त्यं ब्र॑वीमि व॒ध इत्स तस्य॑।'
+ok('accent marks' in ' '.join(D.post_faults(acc, CTX)), 'a Vedic verse with its accent marks passes')
+import make_links as ML
+ok(ML.text(ML.make()) == open(ML.OUT, encoding='utf-8').read(), 'data/links.json is out of date: python3 scripts/make_links.py')
+print('beyond the telling: every piece passes whole, and each planted fault costs only itself')
 print('ALL GOOD' if not bad else f'{bad} WRONG')
 sys.exit(1 if bad else 0)
