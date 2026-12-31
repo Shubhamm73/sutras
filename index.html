@@ -351,6 +351,8 @@ table{width:100%;border-collapse:collapse;margin-top:.7em;font-size:var(--t2);fo
 /* Sunday's piece */
 .week{padding-bottom:4svh}.week .turn{padding:18px var(--side) 0;max-width:620px;margin:0 auto}.week .turn p{padding:0;color:var(--ink)}.week>.line{padding:0 var(--side);max-width:620px;margin:1.05em auto 0;font:400 var(--t4)/1.4 var(--serif);color:color-mix(in oklab,var(--c2) 46%,var(--ink))}.week .stops{padding-bottom:0}.week .stops::before{bottom:64px}
 @media(min-width:700px){.week .top,.week .turn,.week>.line{max-width:668px}.wide .week .turn,.wide .week>.line{padding-left:0;padding-right:0;margin-left:0;max-width:580px}.wide .week .stops{margin-left:0;max-width:580px}}
+/* on a phone Home's own thread runs down the right side on a Sunday: the pictures stop before it */
+html:not(.wide) .week .stop .box{right:20px;width:116px;-webkit-mask:linear-gradient(90deg,#0000,#000 34% 80%,#0000);mask:linear-gradient(90deg,#0000,#000 34% 80%,#0000)}html:not(.wide) .week .sx{padding-right:122px}
 .wide .stops{--side:8px;padding-top:34px}.wide .sec .top{padding-top:14px}
 @media(hover:hover){.loose:hover,.stop:hover b,.yr:hover .sx,.wo:hover,.mvd:hover{opacity:.78}}
 /* ===== tablet: one calm column, larger. Laptop and wide tablet: the picture stands on the left and the words pass on the right ===== */
