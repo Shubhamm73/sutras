@@ -90,5 +90,41 @@
    "bye": "0.0 0.75 207 0.57"
   },
   "at": "2026-12-30T16:56:24+05:30"
+ },
+ "2026-12-31": {
+  "key": "free",
+  "stories": {
+   "free": 21,
+   "paid": 0
+  },
+  "rupees_at_most": 0,
+  "minutes": 19.6,
+  "heard": 0.965,
+  "cut_out": {},
+  "left_out": {},
+  "voice": {
+   "hello": "0.0 0.7 204 0.48",
+   "moths-porch-light-up": "0.0 0.89 182 0.62",
+   "gita-6-19-windless-lamp": "0.03 0.95 206 0.5",
+   "ikea-effect-own-work": "0.0 0.86 209 0.56",
+   "rbi-2027-fraud-cover-once": "0.0 0.88 219 0.6",
+   "nasa-grooved-runways-roads": "0.0 0.93 185 0.53",
+   "iqbal-nargis-deedawar": "0.03 0.84 144 0.45",
+   "google-gemini-4-code-theft": "0.0 0.86 181 0.66",
+   "chandogya-narada-only-words": "0.09 0.91 194 0.54",
+   "us-cuba-havana-strikes": "0.0 0.86 175 0.65",
+   "mimosa-pudica-leaf-memory": "0.07 0.92 214 0.57",
+   "chekhov-the-bet-five-hours": "0.06 0.92 188 0.67",
+   "al-maarri-tread-lightly": "0.0 0.89 157 0.61",
+   "men-loneliness-nuance-data": "0.0 0.87 158 0.48",
+   "marie-antoinette-let-them-eat-cake": "0.04 0.91 187 0.52",
+   "greenland-shark-eye-age": "0.04 0.92 206 0.68",
+   "doorway-effect-memory-reset": "0.0 0.85 198 0.56",
+   "delhi-fog-69-spare-rakes": "0.0 0.9 207 0.66",
+   "five-hours-sleep-testosterone": "0.0 0.93 197 0.56",
+   "india-saf-used-cooking-oil": "0.09 0.9 207 0.55",
+   "bye": "0.0 0.76 207 0.53"
+  },
+  "at": "2026-12-31T06:25:31+05:30"
  }
 }
