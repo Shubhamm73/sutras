@@ -585,7 +585,7 @@ def heard_faults(p):
             if re.search(rf"(?:^|[.?!।:“,]\s*){w}\b", x_) and not re.search(rf"[^.?!।:“,\s]\s+{w}\b", x_):
                 continue   # it only begins a sentence
             out.append(f'the voice says “{w}”, and neither the post nor a proof does. Add the page’s words that name it to tell.proof, or leave it out')
-    now = int(str((p.get('made_for') or date.today().year)))
+    now = date.today().year
     ages = {now + int(y) for y in re.findall(r'(?<![\d.,])(\d{1,4})\s?BCE?\b', have)} | {now - int(y) for y in re.findall(r'(?<![\d.,])(\d{3,4})(?![\d.,]*\d)', have) if 100 < int(y) < now}
     big = {float(m[1].replace(',', '')) * _BIG[m[2].lower()] for m in re.finditer(r'(?i)(?<![\d.,])([\d,]*\d(?:\.\d+)?)\s+(lakh|crore|million|billion|thousand)', V.norm(have))}
     known = big | {abs(v) for _, v, _ in _nums(V.norm(have))} | {float(x) for x in re.findall(r'(?<![\d.,])\d+(?![\d,]*\.\d)', V.norm(have).replace(',', ''))} | set(said_numbers(have))
