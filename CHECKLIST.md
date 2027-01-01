@@ -10,9 +10,10 @@ Each stage goes live when it is smooth on every tap at phone, tablet landscape a
 - [ ] 1 His own hand on it: S23, tablet, MacBook (Safari).
 - [x] 2 Three worlds (The sea; Money, up close; What people do), and stepping back to where every world hangs as a thread, at the head of Explore. A post's lowest floor is its world. Timed on a phone slowed down six times: under 2% of the frames come late.
 - [ ] 2 His own hand on the sea: S23 first, then tablet and MacBook. What isn't smooth there is made simpler.
-- [ ] 3 Ask Sutras: answers only from its own posts and their pages, on free models, while the app is for him. Built and checked at every size (1 Jan 2027), switched off. Left: his look at the pictures, his key in Cloudflare by his own hand, the forty questions, then `MORE.ask` to 1 and the line in privacy.html.
-- [ ] 4 A world, one step a day, after the fifteenth post.
-- [ ] 5 Six more worlds, two at a time.
+- [x] 3 Ask Sutras: answers only from its own posts and their pages, on free models, while the app is for him. His key went into Cloudflare by his own hand; live on his word, 1 January 2027.
+- [ ] 3 His own try of it: S23, MacBook (Safari).
+- [x] 4 A world, one stop a day, after the fifteenth post. Picked under a world’s name; it goes on the day after it was seen, and otherwise waits, with nothing said. His yes on its picture, 1 January.
+- [x] 5 Six more worlds: Poets, one night; Your own body; Cricket and sport; Who really said it; What the teacher said; Leaves and wild things. His yes on their picture, 1 January. The hidden threads are drawn one at a time while the page rests, so that Home stays smooth.
 - [ ] Two extra floors for three posts a day, written with the edition: not in the rules yet.
 
 ## 31 Dec 2026: more than the briefing tells (his ask, 30 Dec 2:23 PM IST: "I find nothing else to do in the Sutras"; "So all the ideas will go live tomorrow"; the screens: "Put them live", 11:48 AM), rules 5.0

@@ -4,7 +4,7 @@ and is hung at its place. data/worlds.json is the two together, which the app re
 
   python3 scripts/worlds.py             write it (scripts/make_links.py does this too)
   python3 scripts/worlds.py --check     is it up to date, and every world whole: every stop a post we have, on its day; four to twelve stops; never two of a kind
-                                        side by side; no sad post; every figure in a stop's words stands in its post; its picture is one the app can draw
+                                        side by side, but in a world of one kind (`one`); no sad post; every figure in a stop's words stands in its post; its picture is one the app can draw
 A stop: k the post, d its day, art its picture (the names in WAYS, or "scene": the post's own, in `s`), sh the few words that lead in, t and b its own short
 telling, n a date shown on what can change. `also`: posts that belong here and have no stop now; the world still lies under them."""
 import glob, json, os, re, sys
@@ -42,11 +42,11 @@ def posts(extra=None):
     return {ds: {p['key']: p for p in D[ds].get('posts') or [] if p.get('key')} for ds in sorted(D)}
 
 
-def hang(st, s, K):
-    """put a stop after the one it names, or as near to it as it can hang without two of a kind side by side; False when there is no such place"""
+def hang(st, s, K, one=False):
+    """put a stop after the one it names, or as near to it as it can hang without two of a kind side by side (in a world of one kind, `one`, anywhere); False when there is no such place"""
     at = next((i + 1 for i, x in enumerate(st) if x['k'] == s.pop('after', None)), len(st))
     for i in sorted(range(1, len(st) + 1), key=lambda i: (abs(i - at), -i)):
-        if all(K.get(x['k']) != K[s['k']] for x in st[i - 1:i + 1]):
+        if one or all(K.get(x['k']) != K[s['k']] for x in st[i - 1:i + 1]):
             st.insert(i, s)
             return True
     return False
@@ -68,7 +68,7 @@ def make(extra=None):
         room = max(0, MOST - len(st))
         also += [s['k'] for s in new[:-room or None]] if len(new) > room else []
         for s in new[-room:] if room else []:
-            if not hang(st, s, K):
+            if not hang(st, s, K, w.get('one')):
                 also.append(s['k'])
         out.append({**{f: v for f, v in w.items() if f not in ('stops', 'also')}, **({'also': also} if also else {}), 'stops': st})
     return {'v': 1, 'worlds': out}
@@ -112,7 +112,7 @@ def faults():
                 out.append(f"{n}: {s['k']}: {', '.join(miss)} is not in the post")
             subs.append((s['k'], kind(p)))
         for a, b in zip(subs, subs[1:]):
-            if a[1] == b[1]:
+            if a[1] == b[1] and not w.get('one'):
                 out.append(f'{n}: {a[0]} and {b[0]} are of one kind, side by side')
     return out
 
