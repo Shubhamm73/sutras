@@ -90,7 +90,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: ['taps', 'kinds', 'more', 'scenes', 'worlds', 'ask', 'saved,listen,offline', 'speed', 'pace']
+        part: ['taps', 'kinds', 'lessons', 'more', 'scenes', 'worlds', 'ask', 'saved,listen,offline', 'speed', 'pace']
     steps:
       - uses: actions/checkout@v4
       - name: Tools

@@ -118,7 +118,12 @@ def clean3(d, live, old=None):
     """(the day without the posts that fail, the lines to report). With `old` it is a correction of that published day: its order, its recording and what
     it was made with stay"""
     import day3
+    L = day3.L   # the thread of linked lessons (scripts/lessons.py)
     left_out, note, posts, broken = [], 'sources not opened', [], []
+    if any(map(L.is_lesson, day3.posts_of(d))) and not L.has_path(d):
+        d['path'] = {'name': 'Today’s thread'}
+    if L.has_path(d):
+        d['path']['_next'] = L.links_of(d)   # which question leads to which lesson, before anything is left out
     for i, p in enumerate(day3.posts_of(d)):
         for f in ('ph', 'scene'):
             if not isinstance(p.get(f), (dict, type(None))):
@@ -224,10 +229,20 @@ def clean3(d, live, old=None):
         print(f'Spare: {p["key"]}')
     SPARES[:] = [p for p in keep[day3.N_POSTS[1]:] if ageless(p)]   # whole and passed: they wait in data/bank.json
     keep = keep[:day3.N_POSTS[1]]
-    if len(keep) < day3.MIN_LIVE:
+    borrowed = None
+    if L.has_path(d) and old is None and sum(map(L.is_lesson, keep)) < L.LEAST:   # too little is left of today's own thread: a finished one takes its place
+        used = {e['k'] for e in day3.past(d['date'])}
+        borrowed = L.spare(used)
+        if borrowed:
+            print(f'::warning title=A spare thread stands in::only {sum(map(L.is_lesson, keep))} lessons passed, so “{borrowed["path"]["name"]}” from lib/threads.json is today’s thread')
+            keep = [p for p in borrowed['posts']] + [p for p in keep if not L.is_lesson(p)]
+            d['path'] = {**borrowed['path'], '_next': L.links_of(borrowed)}
+    if len(keep) < (L.LEAST if L.has_path(d) else day3.MIN_LIVE):
         fail(f'only {len(keep)} posts pass, and a day needs {day3.MIN_LIVE}; nothing was written, and readers keep the day before')
     d = {k: v for k, v in d.items() if k not in ('cut', 'made', 'read', 'raised', 'dropped')}
     d['posts'] = keep
+    if L.has_path(d):
+        L.mend(d)
     if old is not None:
         if left_out or pieces:
             fail('a corrected post does not pass (above); the published day stays as it is')
@@ -255,11 +270,11 @@ def clean3(d, live, old=None):
     bar = bar + [x for x in day if not day3.HARD.match(x)]   # a fault of style never costs the morning, only the recording, until the writer puts it right
     day = [x for x in day if day3.HARD.match(x)]
     n = sum('tell' in p for p in d['posts'])
-    if n < min(day3.TELL_MIN, len(d['posts'])):
+    if n < min(day3.tell_min(d), len(d['posts'])):
         bar.append(f'only {n} of {len(d["posts"])} stories can be told aloud. ' + '; '.join(f'{k}: {x}' for k, x in quiet[:8]))
     d['made'] = {'rules': day3.RULES, 'at': datetime.now(IST).replace(microsecond=0).isoformat(),
                  'checks': ['format', 'voice', 'proofs copied', 'no repeats'] + ([note] if live else []),
-                 'left_out': left_out, 'untold': quiet, **({'pieces': pieces} if pieces else {}), 'bar': bar or 'passed', 'text': day3.script_hash(d)}
+                 'left_out': left_out, 'untold': quiet, **({'spare': d['path'].get('name')} if borrowed else {}), **({'pieces': pieces} if pieces else {}), 'bar': bar or 'passed', 'text': day3.script_hash(d)}
     for x in bar:
         print(f'::warning title=Not recorded until this is put right and the file is pushed again (DAILY-EDITION.md, Publish)::{x}')
     if day:
@@ -349,7 +364,7 @@ def put(d, ds, again=True):
     if any(e.get('date') == ds for e in idx.get('days', [])):
         fail(f'index.json already lists {ds}')
     if d.get('fmt') == 3:
-        idx.setdefault('days', []).append({'date': ds, 'fmt': 3, 'posts': len(d['posts'])})
+        idx.setdefault('days', []).append({'date': ds, 'fmt': 3, 'posts': len(d['posts']), **({'path': d['path'].get('name', '')} if isinstance(d.get('path'), dict) else {})})
     else:
         idx.setdefault('days', []).append(dict(sorted({'date': ds, **{k: len(d.get(k) or []) for k in check_day.KINDS}}.items())))
     idx['days'].sort(key=lambda e: e.get('date', ''))
@@ -359,7 +374,7 @@ def put(d, ds, again=True):
     if again:
         hist['entries'] = [e for e in hist.get('entries', []) if e.get('d') != ds]
     for p in d.get('posts') or []:
-        e = {'k': p['key'], 'kind': 'post', 'tp': p['sub'], 't': p['top'], 'fp': check_day.fingerprint(p['top']), 'i': p['idea'],
+        e = {'k': p['key'], 'kind': 'post', 'tp': p['topic'] if p['sub'] == 'lesson' else p['sub'], 't': p['top'], 'fp': check_day.fingerprint(p['top']), 'i': p['idea'],
              'c': ' '.join(p['turn'])[:160], 'l': p['line'], 'd': ds, 'lv': 1}
         for a, b in (('corner', 'cn'), ('shelf', 'sh'), ('do', 'do')):
             if p.get(a):

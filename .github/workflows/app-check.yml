@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       part:
-        description: 'Only these parts: posts, taps, scenes, saved, listen, offline, more, worlds, ask, speed, pace (comma-separated); empty means all'
+        description: 'Only these parts: posts, taps, scenes, saved, listen, offline, lessons, more, worlds, ask, speed, pace (comma-separated); empty means all'
         required: false
         default: ''
       day:
@@ -30,7 +30,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: ['posts', 'scenes', 'taps', 'kinds', 'more', 'worlds', 'ask', 'saved,listen,offline', 'speed', 'pace']
+        part: ['posts', 'scenes', 'taps', 'kinds', 'lessons', 'more', 'worlds', 'ask', 'saved,listen,offline', 'speed', 'pace']
     steps:
       - name: Does this part run
         id: go

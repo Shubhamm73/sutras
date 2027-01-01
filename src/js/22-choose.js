@@ -27,7 +27,7 @@ function order(L,pos){const o=L.slice().sort((a,b)=>pos.get(a.id)-pos.get(b.id))
  return o}
 const followed=k=>['p:'+k,'x:'+k,'t:'+k].some(i=>ST.read[i]||ST.saved[i]||ST.seen[i])||Object.keys(ST.read).some(i=>i.endsWith(':'+k));
 /* the reader's day */
-function dayFor(F){const d=F.date,S=ST.days;if(S.d==d&&S.v==1&&Array.isArray(S.ids)){const m=new Map(F.posts.map(p=>[p.id,p]));let L=S.ids.map(i=>m.get(i)||null);
+function dayFor(F){/* a day with a thread is read as it was written: the lessons, then the short ones */if(F.path)return F.posts.filter(p=>!ST.hid[p.id]||p.L);const d=F.date,S=ST.days;if(S.d==d&&S.v==1&&Array.isArray(S.ids)){const m=new Map(F.posts.map(p=>[p.id,p]));let L=S.ids.map(i=>m.get(i)||null);
   /* the edition was made better after this reader opened it, and some of their posts have left it: each empty place goes to a post they
      have not been shown, one of a kind the day still lacks if there is one, and never a sad one first */
   if(F.fmt==3&&L.includes(null)){const free=F.posts.filter(p=>!S.ids.includes(p.id)&&!ST.seen[p.id]&&!ST.read[p.id]);let put=0;
@@ -37,7 +37,9 @@ function dayFor(F){const d=F.date,S=ST.days;if(S.d==d&&S.v==1&&Array.isArray(S.i
  const L=F.fmt==3?choose(F.posts,d):choose(F.posts.filter(p=>p.kind!='meme'),d,12,{people:2,power:2,ai:1,world:2,sport:1,book:1,shastra:1,man:1,shayari:1,news:2});
  ST.days={v:1,d,ids:L.map(p=>p.id)};ls.set('dr_day3',ST.days);return L}
 /* no new edition by ten in the morning: twelve the reader has not been shown, then the reserve. Never an empty page */
-async function dayWithout(F,t){const S=ST.days;const pool=[],have=new Set(),add=P=>{for(const p of P)if(!have.has(p.id)&&!ST.seen[p.id]&&!ST.read[p.id]&&p.sub!='news'){have.add(p.id);pool.push(p)}};
+/* no new thread by ten in the morning: yesterday's waits until it has been read, and then a finished one from the shelf */
+async function threadWithout(F,t){const L=F.posts.filter(p=>p.L),S=ST.days;if(L.some(p=>!ST.read[p.id]))return null;const T=await spares().catch(()=>[]),x=S.d==t&&S.v==3&&T.find(x=>x.posts[0].key==S.k)||T.find(x=>!x.posts.some(p=>ST.read[p.id]||ST.seen[p.id]));if(!x)return null;ST.days={v:3,d:t,k:x.posts[0].key};ls.set('dr_day3',ST.days);learnPosts(x.posts);return x}
+async function dayWithout(F,t){const S=ST.days;const pool=[],have=new Set(),add=P=>{for(const p of P)if(!have.has(p.id)&&!ST.seen[p.id]&&!ST.read[p.id]&&p.sub!='news'&&!p.L){have.add(p.id);pool.push(p)}};
  const all=await index().catch(()=>[]);for(const d of [F&&F.date,...all].filter((x,i,a)=>x&&a.indexOf(x)==i).slice(0,6)){const x=d==(F&&F.date)?F:await loadDay(d);if(x&&x.fmt==3)add(x.posts)}
  const R=await reserve().catch(()=>[]);if(S.d==t&&S.v==2&&Array.isArray(S.ids)){const m=new Map([...KNOW.values(),...pool,...R].map(p=>[p.id,p]));const L=S.ids.map(i=>m.get(i)).filter(Boolean);if(L.length>8){learnPosts(L);return L}}
  add(R);if(pool.length<6)return null;const L=choose(pool,t,wantOf(pool),{...cntOf(pool),news:0,people:3,world:4});ST.days={v:2,d:t,ids:L.map(p=>p.id)};ls.set('dr_day3',ST.days);learnPosts(L);return L}
