@@ -643,6 +643,12 @@ def whole():
     p = copy.deepcopy(GV)
     p['thread'] = {'name': 'Feeding someone', 'to': 'older', 'join': 'She gave the last roti away. This one hides it.'}
     p['when'] = {'y': -1000, 'at': 'the Punjab', 'what': 'A poet sings about somebody who eats alone'}
+    FL = copy.deepcopy(json.load(open(os.path.join(C.ROOT, 'docs', 'gold.json'), encoding='utf-8'))['floors']['floors'])
+    for f in FL:
+        f['proof'] = [[x[0] + len(p['s']), x[1]] for x in f['proof']]   # counted on from the post's own pages
+    p['floors'] = FL
+    p['scene'] = {'how': 'opens', 'a': 'roti', 'b': 'lock', 'light': 'lamp'}
+    p['world'] = {'in': 'money', 'sh': 'And at the end of the street', 'say': 'He eats alone, and nobody at the table has to say a word about it.', 'after': 'small-upi-buzz-stops'}
     p['try'] = {'kind': 'pick', 'ask': 'Who gets the last piece?', 'o': [['You', 'Nobody saw. You did.'], ['Whoever came last', 'They will remember it.']]}
     p['real'] = {'u': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Moth-799-yercaud-salem-India.jpg/960px-Moth-799-yercaud-salem-India.jpg', 'w': 960, 'h': 720, 'by': 'Yercaud-elango', 'lic': 'CC BY-SA 4.0',
                  'pg': 'https://commons.wikimedia.org/wiki/File:Moth-799-yercaud-salem-India.jpg', 'alt': 'An oleander hawk moth on a stone', 'what': 'The moth itself, on a stone in Yercaud.'}
@@ -663,6 +669,14 @@ piece('second', 'only in the second turn', lambda p: p['second'].update(line='If
 piece('second', 'says the post again', lambda p: p['second']['turn'].append(p['turn'][0]))
 piece('second', 'already gives the second turn away', lambda p: (p['second'].update(turn=['He says that money doesn’t stay. Up in the Punjab it comes to one person now and to Griffith later, and it keeps turning like the wheels of a cart.']), p.update(tell=T5)))
 piece('second', 'like a headline', lambda p: p['second'].update(line='Fixed monthly investing scoops double units on dips, lowering average unit cost.'))
+piece('floors', 'the question the reader has', lambda p: p['floors'][0].pop('ask'))
+piece('floors', 'floors 2.proof is', lambda p: p['floors'][1].update(proof=[[9, 'words from nowhere at all']]))
+piece('floors', 'is in no proof', lambda p: p['floors'][0]['turn'].__setitem__(1, 'It took 48 men and 700 carts to bring all of it back to the harbour again.'))
+piece('floors', 'floors 2 says the post again', lambda p: p['floors'][1]['turn'].__setitem__(1, p['floors'][0]['turn'][1]))
+piece('floors', 'same question', lambda p: p['floors'][1].update(ask=p['floors'][0]['ask']))
+piece('world', 'no world', lambda p: p['world'].update({'in': 'moon'}))
+piece('world', 'no stop of', lambda p: p['world'].update(after='greenland-shark-eye-age'))
+piece('world', '4711 is not in the post', lambda p: p['world'].update(say='He eats alone, and 4711 people watch him through the window.'))
 piece('thread', 'no post of an earlier day', lambda p: p['thread'].update(to='today'))
 piece('thread', 'go together', lambda p: p['thread'].pop('join'))
 piece('thread', 'only announces', lambda p: p['thread'].update(join='This is another story about sharing your food.'))
@@ -679,10 +693,16 @@ piece('real', 'real.what', lambda p: p['real'].pop('what'))
 tunes = set(re.findall(r"(?:'([a-z-]+)'|(\b[a-z]+)):\[\d+,\[", open(os.path.join(C.ROOT, 'src', 'js', '19-tunes.js'), encoding='utf-8').read()))
 ok({a or b for a, b in tunes} == set(E.TUNES), f'the tunes of the app and of the checker differ: {tunes}')
 sad = whole(); sad['mood'] = 'grim'
-ok({'second', 'try'} <= set(E.faults(sad, XC)), 'a sad story may have a second turn or something to play with')
+ok({'second', 'floors', 'world', 'try'} <= set(E.faults(sad, XC)), 'a sad story may have a second turn or something to play with')
 WK = {'date': '2027-01-03', 'week': {'top': 'You were sure about three people this week.', 'line': 'You were right about one of them.', 'keys': ['older', 'other', 'today'], 'text': ['You thought that he had forgotten you, and he had only changed his number, so the message went to somebody else and you never knew.'] * 5}}
 ok(E.week_faults(WK, XC) == [], f'a good Sunday piece is refused: {E.week_faults(WK, XC)}')
 ok('belongs to a Sunday' in E.week_faults({**WK, 'date': '2027-01-04'}, XC)[0] and 'last seven days' in ' '.join(E.week_faults({**WK, 'week': {**WK['week'], 'keys': ['older', 'other', 'nobody']}}, XC)), 'a wrong Sunday piece passes')
+# a post that says where it hangs is hung there, never beside one of its own kind; a full world lets its oldest joined post go, and the world still lies under it
+import worlds as WO
+wj = lambda n: WO.make({'date': '2027-01-09', 'posts': [{**whole(), 'key': f'joined-{i}', 'sub': s_, 'corner': None} for i, s_ in enumerate((['book', 'sport', 'poem', 'ai', 'man', 'book', 'sport', 'poem'])[:n])]})['worlds']
+w1, w8 = [next(w for w in wj(n) if w['id'] == 'money') for n in (1, 8)]
+ok([s_['k'] for s_ in w1['stops']][1] == 'joined-0' and w1['stops'][1]['art'] == 'scene' and len(w8['stops']) == WO.MOST and 'joined-0' in w8['also'] and 'joined-7' in [s_['k'] for s_ in w8['stops']], f'a post does not hang at its place in its world: {[s_["k"] for s_ in w1["stops"]]} {w8.get("also")}')
+ok(WO.faults() == [], f'the worlds are not whole: {WO.faults()}')
 # what the practice day of 1 January 2027 ran into: a post joined to an older one takes that one's thread, whatever name it gives; a name in
 # the papers is no headline verb; two verses of one book are two ideas; money and ages as people say them
 import make_links as ML

@@ -1,7 +1,7 @@
 # Gold
 
 Read this the way you’d listen to somebody’s voice before you do an impression of them. Then forget the words and keep the voice. Never reuse a gold post: the checker refuses its idea, picture and line.
-Bold is `top`, italic is `line`. docs/gold.json holds these and more, whole. Before you write AI, sport, power, a poem, a saying or a Veda, read one there: `ai-great-idea`, `sachin-no-cover-drive`, `google-pays-apple`, `blake-im-fine`, `one-family-jackal`, `rig-veda-eats-alone`.
+Bold is `top`, italic is `line`. docs/gold.json holds these and more, whole. Before you write AI, sport, power, a book, a poem, a saying or a Veda, read one there: `ai-great-idea`, `sachin-no-cover-drive`, `google-pays-apple`, `ivan-ilyich-gerasim`, `blake-im-fine`, `one-family-jackal`, `rig-veda-eats-alone`.
 
 ## Shloka
 
@@ -57,16 +57,6 @@ Bold is `top`, italic is `line`. docs/gold.json holds these and more, whole. Bef
 >
 > *Knowing it’s pointless has never put anyone to sleep.*
 
-## From a book
-
-> **In the hospital room, everyone tells him he’s looking better today.**
->
-> In Tolstoy’s story, Ivan Ilyich gets it from his wife, his doctor and his friends. He’s a judge, and he’s dying, and what wears him out more than the pain is that nobody will say so.
->
-> Only the boy who does the dirty work in the house won’t join in. Gerasim lifts the sick man’s legs on to his own shoulders, because it hurts less that way, and he sits like that half the night. We shall all of us die, he says. So why should he grudge a little trouble?
->
-> *He held the legs up, and he didn’t change the subject.*
-
 ## People
 
 > **You skipped the gym and said you were tired.**
@@ -76,8 +66,6 @@ Bold is `top`, italic is `line`. docs/gold.json holds these and more, whole. Bef
 > The mind can’t stand doing one thing and believing another, so it changes whichever is easier. Going to the gym is hard. Changing the reason takes a second.
 >
 > *The excuse isn’t for your friends. It’s so you can live with you.*
-
-Why it works: Everybody has done this, and nobody is told off. The textbook word is nowhere on the face.
 
 ## News
 
@@ -89,7 +77,7 @@ Why it works: Everybody has done this, and nobody is told off. The textbook word
 >
 > *Nobody puts up a statue for the thing that didn’t happen.*
 
-Why it works: The news is inside “nothing happened”, and each figure means something. For grief, read chinakuri-divers-stop in gold.json: short, plain, one human line, and it stops.
+For grief, read chinakuri-divers-stop in gold.json: short, plain, one human line, and it stops.
 
 ## How the world works
 
@@ -116,10 +104,22 @@ The story: spare trains keep Delhi running in the fog.
 >
 > *You slept through it on the upper berth. Somebody was standing out there.*
 
-Why they work: You could stop at the story. But each has a new somebody in it, and you’d tell it at lunch even to a friend who had heard the first half.
+Why they work: Each has a new somebody in it, and you’d tell it at lunch even to a friend who had heard the first half.
+
+## Floors
+The story: a laser on a North Sea rig saw one wave 25.6 metres tall, in a sea of twelve. Whole in gold.json.
+> Was it the only one?
+> **One wave could be a freak. So they went looking for more, from space.**
+> Three weeks of satellite pictures, about 30,000 of them, and in them more than ten giants.
+> *The sailors weren’t exaggerating. Nobody had been counting.*
+>
+> Then how does the sea build one?
+> **In 2019 some people made that wave again, in a round pool.**
+> Waves going one way broke before they got tall. It took two groups meeting nearly face to face.
+> *A wave from one side has a limit. Two that disagree don’t.*
 
 ## Told aloud
-He heard these two on 26 December 2026 and said yes. Sad news, a friend's story and more are under `told` in docs/gold.json. Never tell the page again: look what each one adds.
+Sad news, a friend's story and more are under `told` in docs/gold.json. Never tell the page again: look what each one adds.
 
 A shloka (the post above it says only that the verse shuts the lazy exit):
 > कर्मण्येवाधिकारस्ते मा फलेषु कदाचन। मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि।
@@ -138,7 +138,7 @@ A shloka (the post above it says only that the verse shuts the lazy exit):
 >
 > अब उस एक मुश्किल message को याद कीजिए, जो आप टाल रहे हैं। क्या लिखना है, यह आपका है। Send दबाना आपका है। जवाब क्या आएगा, कब आएगा, आएगा भी या नहीं, वह आपका था ही नहीं। इसमें एक relief है ना? आधा बोझ तो उस चीज़ का था, जो आपकी थी ही नहीं।
 
-Why it works: All four parts are said in words a tired person can use, with an interview and a message in them. It asks the question the listener is asking, twice, and lets Shankaracharya and Gandhi answer. The page has neither.
+Why it works: It asks what the listener is asking, twice, and lets Shankaracharya and Gandhi answer. The page has neither.
 
 A small thing, in half a minute:
 > Banana toffee never really tastes like a banana, है ना?
