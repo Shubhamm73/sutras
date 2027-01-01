@@ -191,14 +191,14 @@ function worldOpen(id,o={}){const w=WL&&WL.L.find(x=>x.id==id);if(!w)return null
   const cut=Math.max(0,G.top[0]-y-20-(G.an||0));wi.style.transform=`translate3d(0,${-(y%320)}px,0)`;wyl.style.clipPath=`inset(${cut.toFixed(0)}px 0 0 0)`;wyl.style.opacity=lead.style.opacity=cut>G.H*(G.an?.17:.4)?0:1;wyl.style.transform=`rotate(${(-sw*2.6).toFixed(3)}deg)`;lead.style.transform=`translate3d(${(sw*22).toFixed(2)}px,0,0) rotate(${(-sw*30).toFixed(2)}deg)`;
   if(more)go();else t0=0};
  const go=()=>{if(!raf&&!dead)raf=requestAnimationFrame(tick)},stop=()=>{play=0;e.classList.remove('playing')};
- function off(){dead=1;ro.disconnect();if(inkDone===redo)inkDone=null;setTimeout(()=>{if(!$('.wld')){for(const o of INKS.values())if(o.b&&o.b.close)o.b.close();INKS.clear();STAMP.clear()}},900)}
+ function off(){dead=1;ro.disconnect();if(inkDone===redo)inkDone=null;setTimeout(()=>{if(!$('.wld')){for(const o of INKS.values())if(o.b&&o.b.close)o.b.close();INKS.clear();STAMP.clear()}},4000)}
  const redo=()=>{dirty=1;go()};inkDone=redo;const ro=new ResizeObserver(()=>{if(!dead)lay()});ro.observe(s);
  s.addEventListener('scroll',go,{passive:true});for(const n of['pointerdown','wheel','keydown','touchstart'])s.addEventListener(n,v=>{if(play&&!(v.target.closest&&v.target.closest('[data-wplay]')))stop()},{passive:true});
  let py=0;s.addEventListener('scroll',()=>{const y=s.scrollTop,bk=$('.bk',e);if(y<120||y<py-3)bk.classList.remove('off');else if(y>py+3&&!play)bk.classList.add('off');py=y},{passive:true});
  e._play=()=>{if(play){stop();return}play={y:s.scrollTop,v:s.clientHeight*.3,t:0};e.classList.add('playing');go()};
  pinch(e);lay();if(o.at!=null){s.scrollTop=Math.max(0,G.top[o.at]-(G.an||(stage?0:0)));ly=s.scrollTop}
  /* everything this world needs is coloured before anybody reaches it */
- if(id!='sea'&&id!='people'&&id!='body')for(const[p,l]of LT)ink('place',p,l,1.1);{const q=[...(D.ready||[])],soon=window.requestIdleCallback?f=>requestIdleCallback(f,{timeout:400}):f=>setTimeout(f,60),one=()=>{if(dead||!q.length)return;q.shift()();soon(one)};setTimeout(()=>soon(one),650)}if(S)S.open(e);return e}
+ {/* the place we come in at, and its neighbours, at once; the others one by one, when the page stands still */const far=id=='sea'||id=='people'||id=='body'?[]:LT.map((q,i)=>[q,Math.abs(i-(o.at||0))]).sort((a,b)=>a[1]-b[1]);for(const[q,n]of far)if(n<2)ink('place',q[0],q[1],1.1);const q=[...far.filter(x=>x[1]>1).map(([x])=>()=>ink('place',x[0],x[1],1.1)),...(D.ready||[])],soon=window.requestIdleCallback?f=>requestIdleCallback(f,{timeout:400}):f=>setTimeout(f,60),one=()=>{if(dead||!q.length)return;q.shift()();soon(one)};setTimeout(()=>soon(one),650)}if(S)S.open(e);return e}
 /* two fingers that close step back out of the world */
 function pinch(e){const s=e._s,F=new Map();let d0=0;const dist=()=>{const[a,b]=[...F.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])};
  e.addEventListener('pointerdown',v=>{if(v.pointerType!='touch')return;F.set(v.pointerId,[v.clientX,v.clientY]);if(F.size==2){d0=dist();F.x=0;s.style.overflowY='hidden'}},{passive:true,capture:true});
@@ -210,8 +210,8 @@ function stepOut(host,w,at=0){let e,s,bg,bk,M=null,Z=null,gone=0;const W=()=>inn
   s.style.transformOrigin='50% 40%';const ease=x=>clamp1(x/W());
   L.push([bg,x=>({opacity:(1-smo(.25,.95,ease(x))).toFixed(3)})],[s,x=>{const q=ease(x),k=Math.exp(Math.log(s0)*q),m=(1-k)/(1-s0);return{transform:q?`translate3d(${((cx-x0)*m).toFixed(2)}px,${((cy-y0)*m).toFixed(2)}px,0) scale(${k.toFixed(4)})`:'none',opacity:(1-smo(.74,1,q)).toFixed(3)}}]);if(bk)L.push([bk,x=>({opacity:(1-clamp1(ease(x)*4)).toFixed(3)})]);
   for(const t of[...$$('.wot,.woh,.wof,.wy',e)]){const q=t.getBoundingClientRect();if(q.bottom>-40&&q.top<innerHeight+40)L.push([t,x=>({opacity:(1-smo(.02,.42,ease(x))).toFixed(3)})])}
-  if(h){const all=$$('.loom [data-world]'),j=all.indexOf(h);all.forEach((a,k)=>{if(k!=j)L.push([a,x=>{const q=ease(x);return{transform:q<1?`translate3d(${((k-j)*120*(1-q)*(1-q)).toFixed(1)}px,0,0)`:'none',opacity:smo(.3,.95,q).toFixed(3)}}])});L.push([h,x=>({opacity:smo(.72,.98,ease(x)).toFixed(3)})])}return L};
- const clean=()=>{for(const a of $$('.loom [data-world]'))a.style.transform=a.style.opacity=''};
+  if(h){const all=$$('.loom [data-world]'),j=all.indexOf(h);/* only the threads in sight move; the others have no part in it */all.forEach((a,k)=>{const q=a.getBoundingClientRect();if(k!=j&&q.right>-130&&q.left<W()+130)a.style.willChange='transform,opacity',L.push([a,x=>{const q=ease(x);return{transform:q<1?`translate3d(${((k-j)*120*(1-q)*(1-q)).toFixed(1)}px,0,0)`:'none',opacity:smo(.3,.95,q).toFixed(3)}}])});L.push([h,x=>({opacity:smo(.72,.98,ease(x)).toFixed(3)})])}return L};
+ const clean=()=>{for(const a of $$('.loom [data-world]'))a.style.transform=a.style.opacity=a.style.willChange=''};
  const S={x:0,m:()=>M,i:()=>{const L=$$('.ws',e),H=innerHeight*.45;let i=0;L.forEach((q,k)=>{if(q.getBoundingClientRect().top<H)i=k});return i},
   open:l=>{S.on(l);S.x=W();S.go(0,0)},on:l=>{e=l;s=e._s;bk=$('.bk',e);bg=el('bgk');e.prepend(bg);e.classList.add('step')},
   take:()=>{if(M&&M.live)S.x=M.stop()[0];return S.x},drag:x=>{S.x=x;if(!Z)Z=parts();for(const[q,f]of Z)Object.assign(q.style,f(x))},

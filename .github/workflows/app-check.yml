@@ -67,7 +67,7 @@ jobs:
           MSG: ${{ github.event.head_commit.message }}
         run: |
           B=${GITHUB_REF#refs/heads/}; git config user.name app-check; git config user.email actions@users.noreply.github.com
-          mkdir -p _look; for n in $(printf '%s' "$MSG" | grep -oE '\[see: *[a-z0-9, -]+\]' | head -1 | sed -E 's/\[see: *//; s/\]//' | tr ',' ' '); do cp app-check/$n*.jpg _look/ 2>/dev/null || true; done
+          mkdir -p _look; for n in $(printf '%s' "$MSG" | grep -oE '\[see: *[a-z0-9*, -]+\]' | head -1 | sed -E 's/\[see: *//; s/\]//' | tr ',' ' '); do cp app-check/$n*.jpg _look/ 2>/dev/null || true; done
           git add -f _look; git commit -q -m "Pictures to look at [part: none]" || exit 0; for i in 1 2 3 4 5; do git pull -q --no-edit origin "$B" && git push -q origin "HEAD:$B" && break; sleep $((i*3)); done
       - uses: actions/upload-artifact@v4
         if: always() && steps.go.outputs.run != ''
