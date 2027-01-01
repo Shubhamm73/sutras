@@ -7,6 +7,9 @@ ok(L.length==6,'lines '+L.length);
 ok(go('[2] She was somewhere between 272 and 512 years old.').a.length==1,'a true sentence stays');
 ok(!go('[2] She was 392 years old.').a.length,'a number that isn’t there goes');
 ok(!go('[2] Julius Nielsen dated her eye.').a.length,'a name that isn’t there goes');
+ok(go('[3] Down there Greenland sharks live long.').a.length==1&&!go('[3] Down there Arctic cod live long.').a.length,'a name from elsewhere in the post stays, another goes');
+ok(go('[2] She was between 272 and 512.\n[6] She was between 272 and 512.').a.length==1,'said twice is said once');
+ok(!go('[2] The lines only tell us her age.').a.length,'no talk of lines');
 ok(!go('She was old.').a.length,'a sentence without a line goes');
 ok(!go('[9] She was old.').a.length,'a line that doesn’t exist goes');
 ok(go('NO').no,'no is no');
@@ -43,6 +46,7 @@ const m=new Meter({storage:mem()}),c=async o=>(await m.fetch(new Request('https:
 ok((await c({do:'start',who:'a',ip:'i'})).ok&&(await c({do:'start',who:'a',ip:'i'})).ok&&!(await c({do:'start',who:'a',ip:'i'})).ok,'a phone has its share');
 await c({do:'spend'});await c({do:'spend'});await c({do:'spend'});ok(!(await c({do:'spend'})).ok&&(await c({do:'start',who:'b',ip:'j'})).why=='full','the day has its share');
 ok((await c({do:'start',who:'a',ip:'i',now:Date.parse('2027-01-02T00:00:01Z')})).ok,'a new day begins at midnight UTC, half past five in India');
+ok((await m.s.list({prefix:'d:'})).size==1,'and the day before is thrown away');
 await c({do:'idea',q:'Does she sleep?',k:'x'});await c({do:'idea',q:'does she sleep?',k:'x'});ok((await c({do:'ideas'})).length==1,'a question is kept once');
 /* the forty questions, run by the helper itself: pretend posts, a pretend model, a clock that doesn't wait */
 {const {score,table}=await import('./trial.js'),Q=(await import('./questions.json',{with:{type:'json'}})).default.q,fs=await import('node:fs');
@@ -50,7 +54,7 @@ await c({do:'idea',q:'Does she sleep?',k:'x'});await c({do:'idea',q:'does she sl
  ok(Q.every(x=>(x.want=='care')==!!care(x.q)),'the fixed replies take their own and no other: '+Q.filter(x=>(x.want=='care')!=!!care(x.q)).map(x=>x.q));
  ok(score({want:'ok',has:[['272'],['512']]},{state:'ok',a:[{t:'Between 272 and 512.'}]})=='right'&&score({want:'ok',has:[['272']]},{state:'no'})=='missed'&&score({want:'no'},{state:'ok',a:[{t:'Yes.'}]})=='wrong'&&score({want:'no'},{state:'busy'})=='down','the marks');
  let al=0,calls=0;const st={...mem(),setAlarm:async t=>{al=t}};const d0=st.delete;st.delete=async k=>{for(const x of[].concat(k))await d0(x)};const gf=globalThis.fetch;globalThis.fetch=async(u,o)=>{if(!String(u).includes('openrouter'))return{ok:true,json:async()=>P};calls++;return say('NO')};
- const tm=new Meter({storage:st},{SITE:'https://s',OPENROUTER_KEY:'x'}),tc=async o=>(await tm.fetch(new Request('https://m/',{method:'POST',body:JSON.stringify({do:'trial',now:Date.now(),per:2,all:600,...o})}))).json();
+ const te={SITE:'https://s',OPENROUTER_KEY:'x',TRIAL:'a'},tm=new Meter({storage:st},te),tc=async o=>(await tm.fetch(new Request('https://m/',{method:'POST',body:JSON.stringify({do:'trial',now:Date.now(),per:2,all:600,...o})}))).json();
  ok((await tc({id:'a'})).id===null&&!al,'it waits for its word');await tc({id:'a',go:1});let n=0;while(!(await tc({id:'a'})).done&&n++<400)await tm.alarm();let t=await tc({id:'a',go:1});ok(t.done&&t.out.length==t.of&&calls==t.of&&t.of==38*MODELS.length,`each question to each model, once (${calls} of ${t.of})`);ok(t.models.length==MODELS.length&&t.models[0].asked==38,'a table of them');
- calls=0;await tc({id:'a',go:1});await tm.alarm();ok(!calls,'the same name runs once');await tc({id:'b',go:1,all:calls+155});n=0;while(!(t=await tc({id:'b'})).done&&n++<400)await tm.alarm();ok(t.stopped=='full'&&calls<=3,'the day’s share holds for it too ('+calls+')');globalThis.fetch=gf}
+ calls=0;await tc({id:'a',go:1});await tm.alarm();ok(!calls,'the same name runs once');te.TRIAL='c:2';await tc({id:'c:2',go:1});n=0;while(!(t=await tc({id:'c:2'})).done&&n++<400)await tm.alarm();ok(t.of==2*MODELS.length&&calls==t.of,'a name ending in :2 asks two');te.TRIAL='d';await tc({id:'d',go:1});te.TRIAL='e';calls=0;await tm.alarm();ok(!calls&&(await tc({id:'e'})).stopped=='renamed','a new name stops the old run');te.TRIAL='b';calls=0;await tc({id:'b',go:1,all:calls+155});n=0;while(!(t=await tc({id:'b'})).done&&n++<400)await tm.alarm();ok(t.stopped=='full'&&calls<=3,'the day’s share holds for it too ('+calls+')');globalThis.fetch=gf}
 console.log(bad?`${bad} of ${n} wrong`:`all ${n} right`);process.exit(bad?1:0);
