@@ -1,0 +1,43 @@
+name: Deploy the Ask helper
+# The small Worker behind Ask Sutras, "sutras-ask" (ask/wrangler.jsonc). It is apart from the site: if it breaks, the site doesn't notice.
+# Runs only when something in ask/ changes on main, and by hand. Its key, OPENROUTER_KEY, is a secret that the owner sets in Cloudflare; it is never here,
+# and a deploy leaves it as it is. Until it is there the helper answers "off". To stop Ask: "ON": "no" in ask/wrangler.jsonc.
+on:
+  push:
+    branches: [main]
+    paths: ['ask/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deploy-ask
+  cancel-in-progress: false
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Its own checks; no model is asked
+        run: node ask/test.mjs
+      - name: Deploy
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        working-directory: ask
+        run: |
+          set -o pipefail
+          go() { npx --yes wrangler@4 deploy 2>&1 | tee /tmp/ask.log; }
+          go || { echo "::warning::Cloudflare did not take it; trying again."; sleep 20; go; }
+      - name: It answers, and the page finds it where it looks
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: |
+          U=$(grep -oE "https://[a-z0-9.-]+/ask" src/js/38-ask.js | head -1); U=${U%/ask}
+          for i in $(seq 1 12); do
+            r=$(curl -fsS -X POST -H 'content-type: application/json' -H 'origin: https://sutras.singh-shubhamm73.workers.dev' -d '{}' "$U/ask" 2>/dev/null || curl -sS -X POST -H 'content-type: application/json' -H 'origin: https://sutras.singh-shubhamm73.workers.dev' -d '{}' "$U/ask")
+            case "$r" in '{"state":"off"}') echo "It is there, and waits for its key."; exit 0;; '{"state":"none"}') echo "It is there, and has its key."; exit 0;; esac; sleep 10
+          done
+          echo "::error::$U does not answer as it should: $r"; exit 1
