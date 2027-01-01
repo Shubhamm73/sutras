@@ -4,6 +4,21 @@
 "Always make sure polished, refined, and smooth like butter experience across all app is a must have and non-negotiable."
 Nothing goes live that misses this: every tap, swipe, screen and transition, including older parts that a change touches, is checked on screen at phone, tablet landscape and laptop sizes and timed for smoothness (scripts/feel_check.mjs and scripts/scroll_perf.mjs) before it is pushed.
 
+## 2 Jan 2027: a thread of lessons, and Gemini alone (his ask, 1:09 AM IST: "let's go ahead and change the Sutras app itself, and we have to make sure from tomorrow's run everything will be taken care by Gemini by itself")
+What he said that it answers: "The app is not complete. I don't trust the content it has inside it... if I go away from the app, I don't like coming back." "I like all the topics there in the explore menu, and I want none to be left alone." "I can't stick to one topic for very long." "Sutra is talking back to you like that way, like Lord Krishna or Lord Shiva or Lord Rama, based on the content... when there is a news or something about a very casual thing, then Sutra is talking like a friend." And of the two lessons he was shown: "I like the way."
+- [x] A day is a thread: six lessons in six topics, each ending on a question the next one answers; the last waits for the next day.
+- [x] All 29 topics have a lesson at least once a week; the checker refuses a day that would leave one alone.
+- [x] Four voices, each with its type: overheard (gods and sages, with the verse), a storyteller, a friend, a quiet one.
+- [x] Who, when and the way to the page near the top of every lesson, and how much of it was read.
+- [x] The place is kept; the open question waits at the top of Home.
+- [x] After the thread, four or five short posts: news, ai, sport, power, and one poem. Shlokas, people, books, sayings and how the world works are lessons now.
+- [x] The briefing stays: every story told, about 13 minutes where it was 17 to 25.
+- [x] Explore lists every subject by name. Everything kept, read and noted stays; older days open as they were.
+- [x] The rules rewritten (6.0, 7,600 words with the examples), a checker for lessons with its own test, a practice day by a writer that saw only this repository. Its thread is the spare in lib/threads.json.
+- [ ] His yes on the preview. Then live, before Sunday 3 January, 6 AM.
+- [ ] Gemini's rehearsal, and its first day by these rules.
+- [ ] His own hand on it: S23, tablet, MacBook.
+
 ## 31 Dec 2026: the next level, in five stages (his ask, 11:49 AM IST: "there is no limit to get as much information as they want and as immersive experience as any possible application can provide"; 12:23 PM: "build everything from 'The plan'")
 Each stage goes live when it is smooth on every tap at phone, tablet landscape and laptop. "Pause" stops the work at a safe step; "restart" goes on from there.
 - [x] 1 The one movement: whatever opens can be caught on its way by a finger, held, and sent back or on. Floors: a post doesn't end; the thread hangs down and the page parts along it, first the second turn, then the older posts of its thread. Checked in Chrome at every size.

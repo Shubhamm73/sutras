@@ -391,8 +391,8 @@ def held(ds, again=''):
     out += [f'{k}: {x}' for k, v in by.items() for x in v]
     mark = {p['key']: day3.face_mark(p) for p in day3.posts_of(d)}
     n = sum(mark.get(p['key']) == p.get('of') for p in t['posts'])
-    if n < day3.TELL_MIN:
-        out.append(f'only {n} stories can be told aloud; {day3.TELL_MIN} at least')
+    if n < day3.tell_min(d):
+        out.append(f'only {n} stories can be told aloud; {day3.tell_min(d)} at least')
     return out
 
 

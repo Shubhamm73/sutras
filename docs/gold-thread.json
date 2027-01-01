@@ -1,0 +1,1018 @@
+{
+ "what": "A whole thread, as gold. Read one lesson here in the voice you are about to write. docs/GOLD.md says why they work.",
+ "path": {
+  "name": "When to let go",
+  "open": "Everybody tells you not to give up. This thread is about the other skill."
+ },
+ "posts": [
+  {
+   "key": "ticket-already-paid",
+   "sub": "lesson",
+   "topic": "psych",
+   "voice": "story",
+   "mood": "light",
+   "idea": "money already spent pulls us back to the show",
+   "top": "The ticket you’ve already paid for",
+   "turn": [
+    "It’s the autumn of 1982, and there’s a short queue at a theatre window in Ohio. Stand behind the third person. She’s come for a season ticket, ten plays, fifteen dollars.",
+    "The man at the window looks down at a list she can’t see. Then he tells her there’s a promotion on, and she can have hers for eight."
+   ],
+   "origin": {
+    "who": "Hal Arkes and Catherine Blumer, Ohio University",
+    "y": 1985,
+    "what": "The psychology of sunk cost",
+    "p": 1
+   },
+   "body": [
+    "She’s pleased, and she walks off with it. The person after her pays thirteen. The one after that pays the full fifteen, and never hears that there was a promotion at all.",
+    "Chance wrote that list. It decided what the first sixty people would pay. So the ones who paid full price didn’t love theatre any more than she did. They were only unlucky at the window.",
+    {
+     "h": "Counting the stubs"
+    },
+    "The tickets came in three colours. All season, when the lights came up, somebody went through the stubs and counted whose seats had been filled.",
+    {
+     "fig": "pairs",
+     "cols": [
+      "First five plays",
+      "Last five"
+     ],
+     "rows": [
+      [
+       "Full price",
+       4.11,
+       2.28
+      ],
+      [
+       "$7 off",
+       3.29,
+       2.18
+      ],
+      [
+       "$2 off",
+       3.32,
+       1.54
+      ]
+     ],
+     "cap": "Plays each person went to. What they’d paid tugged at them for half a season, and then it went slack."
+    },
+    "If the plays were all that mattered, the three lines would lie on top of each other. They don’t, not at first. The people who’d paid most came out on more cold evenings.",
+    "And by spring you could hardly tell them apart. Nobody had talked them out of it. An old payment just stops hurting.",
+    {
+     "h": "What’s doing the pulling"
+    },
+    {
+     "pick": "You’ve booked two trips for one weekend. Michigan cost $100. Wisconsin cost $50, and it’s the one you’d enjoy more. Nobody will take either ticket back. Where do you go?",
+     "o": [
+      [
+       "Michigan",
+       "So did 33 of the 61 people they asked. The money’s gone whichever bus you take, and the question had already told you which weekend is better."
+      ],
+      [
+       "Wisconsin",
+       "You and 28 of the 61 people they asked. The other 33 went to the trip they’d enjoy less, because it had cost more."
+      ]
+     ]
+    },
+    "Arkes and Blumer thought it came down to one small wish.",
+    {
+     "who": "Arkes and Blumer",
+     "q": "the desire not to appear wasteful",
+     "by": "in their paper",
+     "p": 1
+    },
+    "You can watch that wish at any unlimited thali, around the time somebody who’s already full asks for one more puri, because it’s paid for. The money left when they sat down. The puri doesn’t bring it back. It only adds a stomach ache to the bill.",
+    {
+     "h": "I wouldn’t bet my house on one theatre"
+    },
+    "It was a small test. Six buyers had to be left out, because they’d come as couples with different tickets, and the gap between the rest only just counted.",
+    "So in 2014 teams at 36 places asked more than 6,300 people about a big match on a freezing day. The ones who were told they’d paid for the ticket were a little keener to go than the ones who’d got it free. A little. But it was there.",
+    "There’s a neat way to test yourself. Pretend that a stranger has just handed you the ticket for nothing. Would you still go in?"
+   ],
+   "line": "The money left when you bought it. You’re the one who’s still sitting there.",
+   "ask": "That’s one person arguing with one wallet. What happens when two people have both paid, and each is waiting for the other to stop?",
+   "s": [
+    [
+     "Arkes and Blumer, 1985",
+     "https://cognition.aau.at/bg/BA/Arkes%20%26%20Blumer%201985.pdf"
+    ],
+    [
+     "36 sites test it again, 2014",
+     "https://research.unipd.it/bitstream/11577/2688304/1/ManyLabs.2014.SP.fulltext.pdf"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "The first 60 people who approached the ticket window to purchase season tickets"
+    ],
+    [
+     1,
+     "The no-discount group used significantly more tickets (4.11) than both the $2 discount group (3.32)"
+    ],
+    [
+     1,
+     "and the $7 discount group (3.29)"
+    ],
+    [
+     1,
+     "1982-1983 season"
+    ],
+    [
+     1,
+     "$100 ski trip to Michigan 33"
+    ],
+    [
+     1,
+     "$50 ski trip to Wisconsin 28"
+    ],
+    [
+     1,
+     "the normal price ticket ($15)"
+    ],
+    [
+     1,
+     "the desire not to appear wasteful"
+    ],
+    [
+     1,
+     "these six people were buying tickets as couples"
+    ],
+    [
+     1,
+     "(2.28, 1.54, 2.18, for the no-discount, $2 discount, and $7 discount groups, respectively)"
+    ],
+    [
+     2,
+     "In total, there were 36 samples and settings that collected data from a total of 6,344 participants"
+    ]
+   ],
+   "scene": {
+    "how": "opens",
+    "a": "receipt",
+    "b": "chain",
+    "light": "lamp",
+    "light2": "ember",
+    "place": "stage"
+   },
+   "read": [
+    "whole",
+    "part"
+   ]
+  },
+  {
+   "key": "auction-nobody-can-win",
+   "sub": "lesson",
+   "topic": "game",
+   "voice": "friend",
+   "mood": "light",
+   "idea": "the dollar auction where the second bidder pays too",
+   "answer": "Every time, going on was cheaper than stopping, as long as the other one stopped next.",
+   "top": "Bas, ek aur",
+   "turn": [
+    "Okay, sit. I’ve got a game for you, and you’re going to lose it.",
+    "It’s late, at a wedding. Dinner’s done, the uncles have loosened up, and one of them is holding up a hundred-rupee note. It’s for sale, he says. Highest bid takes it."
+   ],
+   "origin": {
+    "who": "Martin Shubik, economist at Yale",
+    "y": 1971,
+    "what": "The Dollar Auction game",
+    "p": 1
+   },
+   "body": [
+    "You can start at five rupees. Free money, na?",
+    "There’s just one small rule. Whoever comes second also pays what they bid, and gets nothing.",
+    "You heard that. Everybody heard that. Nobody’s thinking about it, because someone’s already shouting.",
+    {
+     "say": "Somebody",
+     "t": "Five!"
+    },
+    {
+     "say": "Somebody else",
+     "t": "Ten!"
+    },
+    "Arre, who won’t give ten for a hundred? Hands go up all over the place. Then they start coming down, and in the end there are only two of you left. You, and your cousin. Of course it’s your cousin.",
+    {
+     "say": "You",
+     "t": "Ninety."
+    },
+    {
+     "say": "Your cousin",
+     "t": "Ninety-five."
+    },
+    "Ruko. Do the hisaab first. Stop here, and you’ve paid ninety for nothing. Say a hundred and win, and you pay a hundred, you get a hundred. Zero loss. So obviously:",
+    {
+     "say": "You",
+     "t": "A hundred."
+    },
+    "Now your cousin isn’t stupid either. Same hisaab. Stop, and ninety-five is gone. Say a hundred and five, for a hundred-rupee note, and only five is gone.",
+    {
+     "say": "Your cousin",
+     "t": "A hundred and five."
+    },
+    "Pagal? No, yaar. That was the sensible thing to do. Your turn.",
+    {
+     "pick": "You’re at a hundred. Would you rather lose a hundred, or ten?",
+     "o": [
+      [
+       "I’m stopping",
+       "Good sense. You’ve just paid a hundred rupees for nothing, and your cousin is grinning at you across the table. Still sure?"
+      ],
+      [
+       "A hundred and ten!",
+       "Thought so. Your cousin has already said a hundred and fifteen."
+      ]
+     ]
+    },
+    {
+     "fig": "turns",
+     "names": [
+      "You",
+      "Your cousin"
+     ],
+     "v": [
+      80,
+      85,
+      90,
+      95,
+      100,
+      105,
+      110,
+      115,
+      120,
+      125,
+      130,
+      135,
+      140,
+      145,
+      150
+     ],
+     "pre": "₹",
+     "mark": [
+      100,
+      "what the note is worth"
+     ],
+     "invented": true,
+     "cap": "The two of you, a few minutes later. Above the line you both lose, and every step still felt right."
+    },
+    "Now go back and find me the stupid bid. Take your time.",
+    "There isn’t one, na? Every time, going on was cheaper than stopping, as long as the other one stopped next. And the other one was thinking exactly that about you.",
+    "But something did change on the way up. At five rupees, you wanted the note. At a hundred and five, be honest, were you even looking at it? You just didn’t want to come second. Not to your cousin.",
+    {
+     "h": "So who thought of this?"
+    },
+    "Martin Shubik. Three pages, with a dollar bill. And he’d clearly been having fun, because he tells you how to set it up.",
+    {
+     "who": "Martin Shubik",
+     "q": "…the best time is during a party when spirits are high",
+     "by": "1971",
+     "p": 2
+    },
+    "See? He knew about the uncles. And how much do people end up paying for his one dollar?",
+    {
+     "who": "Martin Shubik",
+     "q": "A total of payments between three and five dollars is not uncommon.",
+     "by": "1971",
+     "p": 2
+    },
+    "Then he says the serious part. It’s “a paradigm for escalation”. Matlab, this is how things climb when nobody can climb down. Two brothers and one strip of land. Each of them pays the vakil for one more year, because otherwise the last nine were for nothing.",
+    "So look around for the person holding the note. In the land case it isn’t either brother.",
+    {
+     "h": "Does it always go like this?"
+    },
+    "No, and I won’t oversell it to you. Three researchers in Bari, in Italy, ran it in a lab, with a prize worth ten. One pair went to 59 and 60. For ten! But plenty of the others never went past ten. And a team in 2012 saw no runaway at all.",
+    "So it’s a trap that can open. It needs two people who are each sure that the other one is about to give up.",
+    "And at the start, it’s easy to get out. When it’s at five rupees, lean over and say, “Yaar, let me have it, we’ll split the ninety-five.” By a hundred and five, there’s nothing left to split."
+   ],
+   "line": "When you can’t afford to stop, see who’s holding the note.",
+   "ask": "You two could only find out who’d give up first by paying for it. Two stags on a Scottish hillside have the same problem, and they don’t pay in rupees. So how do they settle it?",
+   "s": [
+    [
+     "Shubik’s paper",
+     "https://journals.sagepub.com/doi/abs/10.1177/002200277101500111"
+    ],
+    [
+     "An economist who quotes it",
+     "https://conversableeconomist.com/2011/11/15/martin-shubiks-dollar-auction-game/"
+    ],
+    [
+     "The auctions in Bari, 2016, and what a team saw in 2012",
+     "https://mpra.ub.uni-muenchen.de/72608/1/MPRA_paper_72608.pdf"
+    ]
+   ],
+   "proof": [
+    [
+     2,
+     "the best time is during a party when spirits are high"
+    ],
+    [
+     2,
+     "A total of payments between three and five dollars is not uncommon."
+    ],
+    [
+     2,
+     "This simple game is a paradigm for escalation."
+    ],
+    [
+     2,
+     "both the highest bidder and the second highest bidder will pay"
+    ],
+    [
+     3,
+     "the highest bidder obtained 10 ECU"
+    ],
+    [
+     3,
+     "although escalation does not occur, some participants are willing to pay more than the value of"
+    ],
+    [
+     3,
+     "2 59 30 4 20 10 3 1 11.2"
+    ],
+    [
+     3,
+     "2 60 31 5 22 11 4 1.1 11.5"
+    ]
+   ],
+   "scene": {
+    "how": "reaches",
+    "a": "mic",
+    "b": "banknote",
+    "light": "dusk",
+    "light2": "gold",
+    "place": "stage"
+   },
+   "tell": {
+    "tone": "friend",
+    "turn": 4,
+    "say": [
+     "अच्छा, एक game खेलते हैं. And I’ll tell you now, you’re going to lose it.",
+     "शादी का घर है, रात हो चुकी है, सब खा चुके हैं. एक चाचाजी सौ रुपये का note हवा में लहरा रहे हैं. बोली लगाओ, highest bid takes it. You can start at five rupees. Free money, है ना?",
+     "बस एक छोटी सी शर्त है. जो second आएगा, he also pays his bid, और उसे मिलेगा कुछ नहीं. यह बात सबने सुनी. सोचा किसी ने नहीं.",
+     "पाँच से शुरू हुई बात, देखते देखते ninety पर आ गई. Everybody else has dropped out. अब बस आप हैं, और सामने आपका cousin. He says ninety-five.",
+     "अब ज़रा हिसाब लगाइए. Stop here, and your ninety is gone. Say a hundred, and at least you get the note. तो आप hundred बोलते हैं. अब cousin वही हिसाब लगाता है. वह बोलता है a hundred and five, उसी सौ रुपये के note के लिए. पागल लगता है, पर है नहीं. उसके लिए रुकना ज़्यादा महँगा था.",
+     "पूरी कहानी में एक भी बोली बेवकूफ़ी की नहीं थी. That is what’s scary about it. हर बार आगे बढ़ना सस्ता लगा, बस यह मानकर कि सामने वाला अब रुक जाएगा. और वह भी आपके बारे में यही मान रहा था.",
+     "यह game Martin Shubik नाम के economist ने nineteen seventy-one में लिखा था, एक dollar के note के साथ. He said it’s best played at a party, and people often ended up paying three to five dollars for that one dollar. फिर उन्होंने कहा, झगड़े भी ऐसे ही बढ़ते हैं.",
+     "ज़मीन के एक टुकड़े पर दो भाई हर साल वकील को पैसे देते हैं, क्योंकि रुक गए तो पिछले nine years बेकार. And the one holding the note, वह इन दोनों में से कोई नहीं है.",
+     "पर सोचिए, कौन पहले हार मानेगा, यह जानने का कोई सस्ता तरीका हो तो? Scotland की एक पहाड़ी पर दो हिरन भी यही पूछ रहे हैं, और they don’t pay in rupees."
+    ],
+    "proof": [
+     [
+      2,
+      "A total of payments between three and five dollars is not uncommon."
+     ]
+    ]
+   },
+   "read": [
+    "summary",
+    "whole",
+    "whole"
+   ]
+  },
+  {
+   "key": "stags-who-shout",
+   "sub": "lesson",
+   "topic": "anim",
+   "voice": "story",
+   "mood": "tense",
+   "idea": "red deer roar so that they need not fight",
+   "answer": "So a few minutes of listening tells you a fair amount about how the fight would go.",
+   "top": "The shouting that saves a fight",
+   "turn": [
+    "It’s October on the island of Rum, and the wind is coming straight off the sea. Lie down in the wet grass. There’s a stag below us who has hardly had time to eat.",
+    "He’s holding a group of females, and every four to six days somebody comes to take them. Here’s somebody now, two or three hundred metres off. He stops. He roars."
+   ],
+   "origin": {
+    "who": "Tim Clutton-Brock and Steve Albon, Cambridge",
+    "y": 1979,
+    "what": "The Roaring of Red Deer",
+    "p": 1
+   },
+   "body": [
+    "The holder roars back. Then he waits. The other one roars, and waits. They take turns, like two people on a bad phone line.",
+    "This goes on for minutes. And then, usually, the visitor turns round and goes home.",
+    "If he doesn’t, he comes closer, and something stranger happens. The two of them walk side by side, up and down, very stiff. Only after that does one of them lower his head. They lock antlers and push.",
+    {
+     "fig": "share",
+     "n": 14,
+     "of": 50,
+     "yes": "14 fights",
+     "no": "One of them walks away",
+     "cap": "One strand for each time a stag came within a hundred metres of another. Most challengers had already turned back further off."
+    },
+    "You can see why they’d rather shout. In a single year about 23% of the stags like him show some injury from fighting, and around 6% are damaged for good.",
+    {
+     "h": "But anybody can shout"
+    },
+    "That bothered the two scientists. So they sat out on this hillside from dawn to dusk, counting roars. They ranked ten stags by the fights they’d won and lost. Then they looked at how fast each of them roared when he was challenged, and the two lists nearly matched.",
+    "Roaring uses much of the same chest that fighting does, and a stag who’s worn out can’t keep it up. So a few minutes of listening tells you a fair amount about how the fight would go.",
+    "Some didn’t listen. Six times a challenger who’d been out-roared went in anyway.",
+    {
+     "who": "Clutton-Brock and Albon",
+     "q": "the challenger never won",
+     "by": "in their paper",
+     "p": 1
+    },
+    {
+     "h": "The horn and the handbrake"
+    },
+    "Now think of two cars nose to nose in a narrow lane, both drivers leaning on the horn. It settles nothing, because a horn costs nothing to press. Then one of them switches off the engine, pulls the handbrake and opens a newspaper. Now there’s some news in the lane.",
+    "A builder who says “guarantee, sir” is pressing the horn. One who’ll sign for a cut in his money for every late month is roaring. A builder who expected to be late couldn’t afford to.",
+    {
+     "h": "Nobody has asked the stag"
+    },
+    "Does the loser size up his rival, or does he only notice that he himself is getting tired? From the grass you can’t tell, because either way the weaker one leaves sooner. In 2003 two researchers pointed out that a great many studies had mixed the two up.",
+    "The light’s going. Down there it’s quiet again, and he’s eating at last."
+   ],
+   "line": "A promise that costs nothing to make tells you nothing.",
+   "ask": "The stag has a rival to tell him it’s over. Most of what you might leave has no rival. It just gives a little less than it did. How do you know when to go?",
+   "s": [
+    [
+     "Clutton-Brock and Albon, 1979",
+     "https://people.it.tamu.edu/~j-packard/scienceinaction/prey_pdf/Clutton-brock&Albon1979.pdf"
+    ],
+    [
+     "The mix-up, pointed out in 2003",
+     "https://pure.qub.ac.uk/en/publications/mis-measure-of-animal-contests/"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "most harem-holders have to defend their harems once every 4-6 days"
+    ],
+    [
+     1,
+     "around 23% of harem-holding stags show some sign of fighting injury each year"
+    ],
+    [
+     1,
+     "approximately 6% are permanently injured"
+    ],
+    [
+     1,
+     "For a sample of 50 cases where an approaching stag came to within 100 m of its opponent"
+    ],
+    [
+     1,
+     "only one out of 14 was preceded by neither"
+    ],
+    [
+     1,
+     "the challenger never won"
+    ],
+    [
+     1,
+     "Mean and maximum roaring rates during contest were significantly correlated with our measure of fighting ability"
+    ],
+    [
+     2,
+     "Mis-measure of animal contests"
+    ]
+   ],
+   "scene": {
+    "how": "shadow",
+    "a": "speech-bubble",
+    "b": "sword",
+    "light": "rain",
+    "light2": "dusk",
+    "place": "hills"
+   },
+   "read": [
+    "whole",
+    "summary"
+   ]
+  },
+  {
+   "key": "when-to-leave-a-bush",
+   "sub": "lesson",
+   "topic": "math",
+   "voice": "friend",
+   "mood": "light",
+   "idea": "leave when the next minute gives less than the average round",
+   "answer": "The moment the next minute here would bring you no more than that, go.",
+   "top": "When to leave a berry bush",
+   "turn": [
+    "You’re picking berries. First minute, they come off in handfuls. Third minute, you’re lifting leaves to look. By the sixth you’re finding them one at a time and calling it relaxing.",
+    "There’s another bush across the field, as full as this one was. But it’s a walk, and while you walk you pick nothing. So, when do you go?"
+   ],
+   "origin": {
+    "who": "Eric Charnov, biologist",
+    "y": 1976,
+    "what": "Optimal foraging, the marginal value theorem",
+    "p": 1
+   },
+   "body": [
+    "“When it’s empty” can’t be right. The last three berries take for ever. “The minute it slows down” can’t be right either, or you’d spend your whole day walking.",
+    "So it’s somewhere in between. And the nice thing is, you can say where.",
+    "Take one whole round. One walk, one bush, all of it. How many berries a minute did that come to? Call it your field’s rate. Now watch the bush in front of you. The moment the next minute here would bring you no more than that, go.",
+    {
+     "fig": "line",
+     "x": "minutes, walk included",
+     "y": "berries",
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       9
+      ],
+      [
+       5,
+       15
+      ],
+      [
+       6,
+       19
+      ],
+      [
+       7,
+       22
+      ],
+      [
+       8,
+       24
+      ],
+      [
+       9,
+       25.3
+      ],
+      [
+       10,
+       26
+      ],
+      [
+       11,
+       26.4
+      ]
+     ],
+     "mark": [
+      7,
+      "leave here"
+     ],
+     "from0": true,
+     "invented": true,
+     "cap": "Three minutes of walking, then the picking. The straight line is the field’s rate, and it only just touches the curve. After that, every minute here costs you."
+    },
+    "You know this already. Three hours’ drive to see a friend, and you stay for dinner, and probably breakfast. The friend downstairs gets one cup of chai. The longer the walk, the longer you stay.",
+    {
+     "h": "See what it doesn’t ask"
+    },
+    "It never asks how long you’ve been standing here. It doesn’t want to hear about the scratches on your arms.",
+    "And it doesn’t care what this bush used to be like. That’s the one that gets all of us, na? “It’s not what it was.” Of course it isn’t. No bush ever is. The only question is whether it’s still better than the field, walk and all.",
+    {
+     "h": "Do real creatures do this?"
+    },
+    "Small ones do, roughly. Charnov and two friends gave chickadees some fake trees, blocks of wood with mealworms hidden in the holes. Where food was plentiful all round, the birds gave up on a slow block sooner. Where it was scarce, they hung on.",
+    "Charnov was careful about it, though. He wrote that his theorem",
+    {
+     "who": "Eric Charnov",
+     "q": "has yet to be tested in a quantitative manner",
+     "by": "1976",
+     "p": 1
+    },
+    "People did test it later, and when we miss, we mostly miss on one side. Rats, monkeys, you, me. We stay too long.",
+    {
+     "h": "Where I’d stop trusting it"
+    },
+    "It thinks you know the field. In your first job you don’t, and moving around is partly how you find out.",
+    "And it only counts berries. It can tell you that this job has stopped teaching you as fast as the next one would. It’s got no column for the junior you promised to train."
+   ],
+   "line": "Every bush slows down. Ask if it’s still better than the walk.",
+   "ask": "So the sum says go, and forget what you put in. But do you have to walk away with nothing?",
+   "s": [
+    [
+     "Charnov, 1976",
+     "https://paulseabright.com/wp-content/uploads/2014/08/Charnov-1976-TPB.pdf"
+    ],
+    [
+     "Rats who stay too long, 2017",
+     "https://escholarship.org/content/qt34r7r29b/qt34r7r29b.pdf"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "when the marginal capture rate in the patch drops to the average capture rate for the habitat"
+    ],
+    [
+     1,
+     "several blocks of wood with mealworms in holes"
+    ],
+    [
+     1,
+     "has yet to be tested in a quantitative manner"
+    ],
+    [
+     1,
+     "Krebs, Ryan, and Charnov"
+    ]
+   ],
+   "scene": {
+    "how": "still",
+    "a": "basket",
+    "light": "leaf",
+    "light2": "dawn",
+    "place": "field"
+   },
+   "read": [
+    "whole",
+    "whole"
+   ]
+  },
+  {
+   "key": "what-the-tree-takes-back",
+   "sub": "lesson",
+   "topic": "mnat",
+   "voice": "quiet",
+   "mood": "calm",
+   "idea": "a tree empties its leaf before it lets it fall",
+   "answer": "Before the leaf goes, the tree takes it apart from the inside, and draws what it can back into the branch.",
+   "top": "What the tree takes back",
+   "turn": [
+    "A sal forest in March. The ground is loud with dry leaves.",
+    "Look up. The same trees are already putting out new ones."
+   ],
+   "origin": {
+    "who": "Leonardus Vergutz and four others",
+    "y": 2012,
+    "what": "A survey of 86 studies from around the world",
+    "p": 1
+   },
+   "body": [
+    "It looks as if the wind did it. The wind only came at the end.",
+    "A leaf is expensive. It’s full of things that the roots had to find in the soil and haul up the trunk.",
+    "Before the leaf goes, the tree takes it apart from the inside, and draws what it can back into the branch.",
+    {
+     "fig": "bars",
+     "of": 100,
+     "suf": "%",
+     "rows": [
+      [
+       "Potassium",
+       70.1
+      ],
+      [
+       "Phosphorus",
+       64.9
+      ],
+      [
+       "Nitrogen",
+       62.1
+      ],
+      [
+       "Magnesium",
+       28.6
+      ],
+      [
+       "Calcium",
+       10.9
+      ]
+     ],
+     "cap": "How much comes home, on average, before a leaf falls. The rest goes down with it."
+    },
+    "Calcium stays. It’s built into the walls of the leaf, and you can’t carry the walls.",
+    {
+     "h": "Then the stalk comes loose"
+    },
+    "At the foot of every leaf there’s a narrow band of cells whose whole job is to come apart. While the leaf is well, it sends word down the stalk, and the band holds.",
+    "The word grows faint. The band gives. Now a breeze will do.",
+    {
+     "h": "Then it heals"
+    },
+    "On the branch a new skin forms over the place. Look closely at a bare twig. Those small neat marks are where leaves used to be. They’re scars, and they’re closed.",
+    {
+     "h": "And then it spends"
+    },
+    "In the dry forests of northern India, most trees in one count opened their new leaves in May. The hottest month, before the rain, with the soil baked hard.",
+    "They’re living on what they took back.",
+    "Two trees on one hillside can be far apart, and a dying leaf is hard to weigh. So hold the numbers loosely. The order is the thing. Empty it, loosen it, heal, and only then spend.",
+    "People who leave a city often start from the other end. They go first, in a hurry. In May they find out what they forgot to bring."
+   ],
+   "line": "Take what you can carry. Leave the walls.",
+   "ask": "The tree drops the leaf, and it’s done with it. Some things can’t be dropped. A parent who needs you. Work that’s yours. Can you let go of something and still go on doing it?",
+   "s": [
+    [
+     "Vergutz and others, 2012",
+     "https://jacksonlab.stanford.edu/sites/g/files/sbiybj20871/files/media/file/em2012a.pdf"
+    ],
+    [
+     "When 24 Indian trees open their leaves",
+     "https://www.afs-journal.org/articles/forest/full_html/2010/03/f09262/f09262.html"
+    ],
+    [
+     "How a plant sheds a part, 2019",
+     "https://www.mdpi.com/2223-7747/8/6/187/html"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "We used a global meta-analysis of 86 studies"
+    ],
+    [
+     1,
+     "Mean N and P resorptions (NR, PR) globally were 62.1% and 64.9%, respectively"
+    ],
+    [
+     1,
+     "Average nutrient resorption for K (KR 70.1%) was the highest for all nutrients examined"
+    ],
+    [
+     1,
+     "showed lower average resorption efficiencies (23.2%, 10.9%, and 28.6%, respectively)"
+    ],
+    [
+     1,
+     "As a structural element in plants, particularly in cell walls, Ca tends to be resorbed less"
+    ],
+    [
+     2,
+     "majority ca. 55% species"
+    ]
+   ],
+   "scene": {
+    "how": "under",
+    "a": "bare-tree",
+    "b": "roots",
+    "light": "dusk",
+    "light2": "leaf",
+    "place": "forest"
+   },
+   "read": [
+    "whole",
+    "whole",
+    "whole"
+   ]
+  },
+  {
+   "key": "arjuna-would-like-to-leave",
+   "sub": "lesson",
+   "topic": "veda",
+   "voice": "overheard",
+   "mood": "calm",
+   "idea": "krishna tells arjuna which giving up is possible",
+   "answer": "So you can put down an act. Or you can go on with it, and put down your claim on what it brings.",
+   "top": "Arjuna would like to leave",
+   "turn": [
+    "Come and stand here, just behind the chariot. They don’t know that we’re listening.",
+    "There’s an army on either side, and one chariot in the space between. The man in it has come to fight. He’s just had a proper look at who he’d be fighting: his teachers, his uncles, his cousins."
+   ],
+   "origin": {
+    "who": "The Bhagavad Gita",
+    "what": "Chapters 1, 2 and 18",
+    "p": 1
+   },
+   "body": [
+    {
+     "who": "Arjuna",
+     "at": "Gita 1.30",
+     "u": "https://heritage.iitk.ac.in/SBG/1.30",
+     "lines": [
+      "गाण्डीवं स्रंसते हस्तात्",
+      "त्वक्चैव परिदह्यते ।",
+      "न च शक्नोम्यवस्थातुं",
+      "भ्रमतीव च मे मनः ॥"
+     ],
+     "roman": [
+      "gāṇḍīvaṃ sraṃsate hastāt tvakcaiva paridahyate",
+      "na ca śaknomyavasthātuṃ bhramatīva ca me manaḥ"
+     ],
+     "en": "Gandiva is slipping from my hand, and my skin burns. I can’t stay standing. My mind seems to spin.",
+     "lit": "The bow Gandiva slips from my hand and my skin is burning. I can stand no longer. My mind seems to reel.",
+     "shaken": true
+    },
+    "Gandiva is his bow. He hasn’t given a reason yet. He’s only told you what his body is doing. If you’ve ever sat outside an interview room, you know this body.",
+    "Reasons come later, a good many of them. And then this.",
+    {
+     "who": "Arjuna",
+     "at": "Gita 2.9",
+     "u": "https://heritage.iitk.ac.in/SBG/2.9",
+     "lines": [
+      "न योत्स्य इति गोविन्दम्",
+      "उक्त्वा तूष्णीं बभूव ह ॥"
+     ],
+     "roman": [
+      "na yotsya iti govindam uktvā tūṣṇīṃ babhūva ha"
+     ],
+     "en": "I won’t fight.",
+     "lit": "I will not fight, and became silent",
+     "shaken": true
+    },
+    "That’s all he says to Krishna, and the verse adds that he fell silent. You’d think that was the end of it. But they talk, and go on talking, until the eighteenth chapter. By then Arjuna has heard nearly everything. And look what he asks.",
+    {
+     "who": "Arjuna",
+     "at": "Gita 18.1",
+     "u": "https://heritage.iitk.ac.in/SBG/18.1",
+     "lines": [
+      "संन्यासस्य महाबाहो",
+      "तत्त्वमिच्छामि वेदितुम् ।",
+      "त्यागस्य च हृषीकेश",
+      "पृथक्केशिनिषूदन ॥"
+     ],
+     "roman": [
+      "saṃnyāsasya mahābāho tattvamicchāmi veditum",
+      "tyāgasya ca hṛṣīkeśa pṛthakkeśiniṣūdana"
+     ],
+     "en": "I want to know the truth about renunciation, Krishna, and about giving up, each apart.",
+     "lit": "I desire to know the truth about renunciation (Sannyasa) and abnegation (Tyaga) severally, O Krsna."
+    },
+    "It’s a careful question. I hear another one underneath it. Is there some good way to leave, one that nobody could call running? That’s only me guessing. He doesn’t say it.",
+    "So you can put down an act. Or you can go on with it, and put down your claim on what it brings. Krishna stays with the second one. He goes through the ways in which people give things up, and there are three.",
+    {
+     "who": "Krishna",
+     "at": "Gita 18.7",
+     "u": "https://heritage.iitk.ac.in/SBG/18.7",
+     "lines": [
+      "नियतस्य तु संन्यासः",
+      "कर्मणो नोपपद्यते ।",
+      "मोहात्तस्य परित्यागस्",
+      "तामसः परिकीर्तितः ॥"
+     ],
+     "roman": [
+      "niyatasya tu saṃnyāsaḥ karmaṇo nopapadyate",
+      "mohāttasya parityāgastāmasaḥ parikīrtitaḥ"
+     ],
+     "en": "But to renounce the acts you are bound to is not proper. To abandon them through delusion is called tamasic.",
+     "lit": "But the renunciation of obligatory acts is not proper. Abandonment of these through delusion is declared to be Tamasika."
+    },
+    "Tamas is darkness. You know this one. It’s the letter from the bank that you couldn’t make sense of, so it went into the drawer.",
+    {
+     "who": "Krishna",
+     "at": "Gita 18.8",
+     "u": "https://heritage.iitk.ac.in/SBG/18.8",
+     "lines": [
+      "दुःखमित्येव यत्कर्म",
+      "कायक्लेशभयात्त्यजेत् ।",
+      "स कृत्वा राजसं त्यागं",
+      "नैव त्यागफलं लभेत् ॥"
+     ],
+     "roman": [
+      "duḥkhamityeva yatkarma kāyakleśabhayāttyajet",
+      "sa kṛtvā rājasaṃ tyāgaṃ naiva tyāgaphalaṃ labhet"
+     ],
+     "en": "Whoever gives up an act as painful, from fear of trouble to the body, has done a rajasic giving up. They do not gain its fruit.",
+     "lit": "He who renounces acts as painful from fear of bodily suffering, performs a Rajasika abandonment; he does not gain the fruit of abandonment."
+    },
+    "Rajas is the restless one. Krishna doesn’t say that you shouldn’t be tired. He says that it won’t work. You put the thing down, you wait for the peace to arrive, and it doesn’t.",
+    {
+     "who": "Krishna",
+     "at": "Gita 18.9",
+     "u": "https://heritage.iitk.ac.in/SBG/18.9",
+     "lines": [
+      "कार्यमित्येव यत्कर्म",
+      "नियतं क्रियतेऽर्जुन ।",
+      "सङ्गं त्यक्त्वा फलं चैव",
+      "स त्यागः सात्त्विको मतः ॥"
+     ],
+     "roman": [
+      "kāryamityeva yatkarma niyataṃ kriyate’rjuna",
+      "saṅgaṃ tyaktvā phalaṃ caiva sa tyāgaḥ sāttviko mataḥ"
+     ],
+     "en": "When an act is done, Arjuna, only because it ought to be done, renouncing attachment and its fruits, that giving up is regarded as sattvic.",
+     "lit": "When actions are performed as what ought to be done, O Arjuna, renouncing attachment and also fruits, such abandonment is regarded as Sattvika."
+    },
+    {
+     "fig": "chain",
+     "nodes": [
+      "you",
+      "the work",
+      "the fruit"
+     ],
+     "rows": [
+      [
+       "Let go in confusion",
+       1,
+       "knot"
+      ],
+      [
+       "Let go because it hurts",
+       1,
+       "cut"
+      ],
+      [
+       "Let go of the fruit",
+       2,
+       "cut"
+      ]
+     ],
+     "cap": "Krishna’s three. Only in the last one does your hand still reach the work."
+    },
+    "Sattva is what’s clear. Nothing has left the hands. They’ve only opened a little.",
+    "Wait here a moment. He’s about to say why the other two were never really possible.",
+    {
+     "who": "Krishna",
+     "at": "Gita 18.11",
+     "u": "https://heritage.iitk.ac.in/SBG/18.11",
+     "lines": [
+      "न हि देहभृता शक्यं",
+      "त्यक्तुं कर्माण्यशेषतः ।",
+      "यस्तु कर्मफलत्यागी",
+      "स त्यागीत्यभिधीयते ॥"
+     ],
+     "roman": [
+      "na hi dehabhṛtā śakyaṃ tyaktuṃ karmāṇyaśeṣataḥ",
+      "yastu karmaphalatyāgī sa tyāgītyabhidhīyate"
+     ],
+     "en": "It is impossible for one who carries a body to give up acting entirely. The one who gives up the fruit of acting is called the renouncer.",
+     "lit": "For, it is impossible for one who bears a body to abandon actions entirely. But he who abandons the fruits of actions is called the abandoner.",
+     "big": true
+    },
+    "Dehabhrit. One who carries a body. You’re carrying one now. By evening it’ll be hungry, and it’ll get up and do something about that. So doing nothing was never on the list, for him or for you.",
+    {
+     "h": "Those who came later"
+    },
+    "People have argued over this verse for more than a thousand years. Shankara says that somebody who holds on to no body could lay down action altogether.",
+    {
+     "who": "Shankara",
+     "q": "total renunciation of actions is possible only for one who has realized the supreme Truth",
+     "by": "in Swami Gambirananda’s English",
+     "p": 1
+    },
+    "So for him there is a real way out. It’s the last step of a very long climb, though, and not a side door. Ramanuja says there’s no such door. You eat, you drink, and that’s already work.",
+    {
+     "h": "A doubt, if you have one"
+    },
+    "I do. If I don’t care how it turns out, why would I do it well? Here’s the best I can offer. Caring isn’t the same as claiming. A good surgeon aims at a living patient with everything they have. What they can’t do is own what happens next. That answer is mine, and it isn’t in the verse, so test it.",
+    "Somewhere today, someone is looking after a mother who isn’t going to get better. There’ll be nothing to show for it. There’s still tea to be made at four, and it can be made the way she likes it.",
+    {
+     "h": "Back to the chariot"
+    },
+    "The armies are still waiting. You’d expect him to finish with an order.",
+    {
+     "who": "Krishna",
+     "at": "Gita 18.63",
+     "u": "https://heritage.iitk.ac.in/SBG/18.63",
+     "lines": [
+      "इति ते ज्ञानमाख्यातं",
+      "गुह्याद्गुह्यतरं मया ।",
+      "विमृश्यैतदशेषेण",
+      "यथेच्छसि तथा कुरु ॥"
+     ],
+     "roman": [
+      "iti te jñānamākhyātaṃ guhyādguhyataraṃ mayā",
+      "vimṛśyaitadaśeṣeṇa yathecchasi tathā kuru"
+     ],
+     "en": "So this knowledge, more secret than any secret, has been told to you. Reflect on it fully. Then do as you will.",
+     "lit": "Thus the knowledge, the mystery of mysteries, has been declared to you by Me. Reflecting on it fully, do what you will.",
+     "big": true
+    },
+    "No order, then."
+   ],
+   "line": "He came asking for a way out. He was handed a way to stay.",
+   "ask": "If you take your eyes off the fruit, how will you ever know whether you’re getting better at the work?",
+   "s": [
+    [
+     "Shankara and Ramanuja on 18.11",
+     "https://www.dharmasutra.org/citation/bhagavad-gita-chapter-18-shloka-11"
+    ],
+    [
+     "The Gita at IIT Kanpur",
+     "https://heritage.iitk.ac.in/SBG/18.11"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "total renunciation of actions is possible only for one who has realized the supreme Truth"
+    ],
+    [
+     1,
+     "It is impossible for one who has a body and has to nourish it"
+    ]
+   ],
+   "scene": {
+    "how": "shadow",
+    "a": "flag",
+    "b": "knot",
+    "light": "dusk",
+    "light2": "sun",
+    "place": "field"
+   },
+   "tell": {
+    "tone": "verse",
+    "turn": 3,
+    "say": [
+     "आइए, रथ के ठीक पीछे खड़े होते हैं। उन्हें नहीं पता कि हम सुन रहे हैं। दोनों तरफ़ सेनाएँ हैं, और बीच में अर्जुन, जिसके हाथ से धनुष फिसल रहा है।",
+     "शुरू में ही वह कह देता है, मैं नहीं लड़ूँगा। फिर बात चलती रहती है, अठारहवें अध्याय तक। और वहाँ भी उसका सवाल वही है। संन्यास क्या है, और त्याग क्या है? शायद वह पूछ रहा है, क्या छोड़ने का कोई ऐसा रास्ता है जिसे कोई भागना न कहे? यह मेरा अंदाज़ा है, उसने कहा नहीं।",
+     "कृष्ण तीन तरह का छोड़ना बताते हैं। एक, जो समझ में नहीं आया इसलिए छोड़ दिया। Bank की वह चिट्ठी, जो drawer में पड़ी है। दूसरा, जो तकलीफ़ के डर से छोड़ा। कृष्ण कहते हैं, उससे छोड़ने का फल भी नहीं मिलता। और तीसरा, काम करते रहना, पर उसके फल से हाथ हटा लेना। फिर वे वह बात कहते हैं, जिसके लिए हम यहाँ आए थे।",
+     "न हि देहभृता शक्यं त्यक्तुं कर्माण्यशेषतः। यस्तु कर्मफलत्यागी स त्यागीत्यभिधीयते।",
+     "देहभृत्, यानी जो शरीर लेकर चल रहा है। कृष्ण कहते हैं, जिसके पास शरीर है, वह काम पूरी तरह छोड़ ही नहीं सकता। शाम तक भूख लगेगी, और आप उठेंगे। तो कुछ न करना, यह रास्ता था ही नहीं। जो फल छोड़ता है, त्यागी वही कहलाता है।",
+     "अब मन में एक सवाल आता है ना? अगर नतीजे की परवाह ही नहीं, तो काम अच्छा क्यों करूँ? देखिए, परवाह करना एक बात है, और उस पर हक़ जताना दूसरी। अच्छा surgeon पूरी जान लगाता है। पर आगे क्या होगा, वह उसका नहीं है।",
+     "आज कहीं कोई अपनी माँ की देखभाल कर रहा है, जो अब ठीक नहीं होंगी। दिखाने को कुछ नहीं बचेगा। फिर भी चार बजे की चाय वैसी ही बन सकती है, जैसी उन्हें पसंद है।",
+     "और आख़िर में कृष्ण कोई हुक्म नहीं देते। कहते हैं, इस पर पूरा सोच लो, फिर जैसा चाहो वैसा करो। तो एक सवाल हम भी साथ ले चलते हैं। अगर नज़र फल से हटा ली, तो पता कैसे चलेगा कि हम बेहतर हो रहे हैं?"
+    ],
+    "proof": []
+   },
+   "read": [
+    "part",
+    "whole"
+   ]
+  }
+ ]
+}

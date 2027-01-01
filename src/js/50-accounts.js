@@ -34,7 +34,7 @@ async function acSignOut(){const c=acCfg(),s=AC.s;AC.s=null;acSave();AC.err='';t
    max: counts per day, the larger wins. prof: per-topic counts, the larger wins. walk: trails, both kept.
    whole: the newer copy wins. Settings, text size, place in the list and searches stay on each device. */
 const ACK={dr_saved:'ids',dr_liked:'ids',dr_notes:'ids',dr_hl:'ids',dr_hid:'ids',dr_read:'ids',dr_seen:'ids',dr_rev:'ids',dr_lean:'ids',dr_guess:'ids',dr_words:'ids',dr_calls:'ids',dr_heard:'ids',
- dr_act:'max',dr_done:'max',dr_learn_days:'max',dr_prof:'prof',dr_walk:'walk',dr_mix:'whole',dr_verse:'whole',dr_trails:'whole',dr_taste3:'whole',dr_day3:'whole',dr_ret3:'whole',dr_way:'whole'};
+ dr_act:'max',dr_done:'max',dr_learn_days:'max',dr_prof:'prof',dr_walk:'walk',dr_mix:'whole',dr_verse:'whole',dr_trails:'whole',dr_taste3:'whole',dr_day3:'whole',dr_ret3:'whole',dr_way:'whole',dr_place:'whole'};
 let acSM=ls.get('dr_sm',null);if(!acSM||typeof acSM!='object')acSM={m:{},w:{}};if(!acSM.m)acSM.m={};if(!acSM.w)acSM.w={};
 const acHave={},acHaveAll=()=>{for(const k in ACK)if(ACK[k]=='ids'){const v=ls.get(k,{});acHave[k]=new Set(v&&typeof v=='object'?Object.keys(v):[])}};
 let acSMT=0;const acSMsave=()=>{clearTimeout(acSMT);acSMT=setTimeout(()=>ls.set('dr_sm',acSM),400)};

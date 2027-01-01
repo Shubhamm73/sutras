@@ -1,11 +1,11 @@
 /* ---------- the day files: format 3 is read as it is; the older days (format 2) are put into the same shape ---------- */
 /* the thirteen kinds. The first days of format 3 and everything saved from them used three other names: kindOf reads both */
 const SUBS={shloka:'Shloka',shastra:'Shastra',man:'Being a man',shayari:'Shayari',poem:'Poem',book:'From a book',saying:'Famous saying',people:'People',ai:'AI',sport:'Sport',power:'Power and money',news:'News',world:'How the world works'};
-const WASSUB={thinkers:'book',science:'world',cricket:'sport'},kindOf=k=>SUBS[k]?k:WASSUB[k]||'people',NEWK=/^(shloka|shastra|man|poem|book|saying|sport|world)$/;
-const cap1=t=>t?t[0].toUpperCase()+t.slice(1):'',kindName=p=>p.old&&TP[p.tp]?TP[p.tp][0]:p.sub=='world'&&p.corner?cap1(p.corner):SUBS[p.sub]||'';
+const WASSUB={thinkers:'book',science:'world',cricket:'sport'},kindOf=(k,t)=>k=='lesson'?(TP[t]||TP.wis)[1]:SUBS[k]?k:WASSUB[k]||'people',NEWK=/^(shloka|shastra|man|poem|book|saying|sport|world)$/;
+const cap1=t=>t?t[0].toUpperCase()+t.slice(1):'',kindName=p=>p.L?TP[p.L.tp][0]:p.old&&TP[p.tp]?TP[p.tp][0]:p.sub=='world'&&p.corner?cap1(p.corner):SUBS[p.sub]||'';
 const COUNT={shloka:1,shastra:1,man:1,shayari:1,poem:1,book:1,saying:1,people:1,ai:1,sport:1,power:1,news:1,world:3},COUNT12={people:2,power:2,ai:1,world:2,sport:1,book:1,shayari:1,news:2};
 /* the older topics, by the subject they sit under now */
-const TP={micro:['Economics','power'],game:['Game theory','people'],psych:['Psychology','people'],pers:['Persuasion','people'],ethics:['Ethics','book'],math:['Math','world'],ml:['Machine learning','ai'],philo:['Philosophy','book'],veda:['Shastras and Vedas','shastra'],macro:['The economy','power'],fin:['Finance','power'],wis:['Wisdom','book'],cs:['Computing','ai'],ai:['AI','ai'],power:['Power','power'],hist:['History','book'],how:['How things work','world'],big:['Big ideas','book'],story:['True stories','people'],nature:['Nature','world'],words:['Words','shayari'],money:['Money','power'],stat:['Statistics','world'],bio:['Biology','world'],phys:['Physics','world'],chem:['Everyday chemistry','world'],envs:['Environmental science','world'],mnat:['Mother nature','world'],anim:['Animal kingdom','world'],grit:['Manhood and mental toughness','man'],news:['World news','news'],world:['World news','news'],markets:['Markets','power'],poem:['Poetry and shayari','shayari'],meme:['Memes','people'],wow:['Wait, what?','world']};
+const TP={micro:['Economics','power'],game:['Game theory','people'],psych:['Psychology','people'],pers:['Persuasion','people'],ethics:['Ethics','book'],math:['Math','world'],ml:['Machine learning','ai'],philo:['Philosophy','book'],veda:['Shastras and Vedas','shastra'],macro:['The economy','power'],fin:['Finance','power'],wis:['Wisdom','book'],cs:['Computing','ai'],ai:['AI','ai'],power:['Power','power'],hist:['History','book'],how:['How things work','world'],big:['Big ideas','book'],story:['True stories','people'],nature:['Nature','world'],words:['Words','shayari'],money:['Money','power'],stat:['Statistics','world'],bio:['Biology','world'],phys:['Physics','world'],chem:['Everyday chemistry','world'],envs:['Environmental science','world'],mnat:['Mother nature','world'],anim:['Animal kingdom','world'],grit:['Manhood and mental toughness','man'],news:['World news','news'],world:['World news','news'],markets:['Markets','power'],poem:['Poetry and shayari','shayari'],meme:['Memes','people'],sport:['Sport','sport'],wow:['Wait, what?','world']};
 const src=a=>(Array.isArray(a)?a:[]).filter(s=>Array.isArray(s)&&okU(s[1])).slice(0,6).map(s=>[str(String(s[0]),80)||host(s[1]),s[1]]);
 const phOf=h=>isObj(h)&&okU(h.u)&&+h.w>0&&+h.h>0?{u:h.u,w:+h.w,h:+h.h,by:str(String(h.by||''),80),lic:str(String(h.lic||''),40),pg:okU(h.pg)?h.pg:'',alt:str(String(h.alt||''),200)}:null;
 const list=(a,n,m)=>(Array.isArray(a)?a:typeof a=='string'?[a]:[]).filter(x=>typeof x=='string'&&x.trim()).slice(0,n).map(x=>x.trim().slice(0,m));
@@ -19,11 +19,21 @@ const tryOf=t=>{if(!isObj(t)||!str(t.ask,240))return null;const o={kind:t.kind,a
  if(t.kind=='pick'){const O=(Array.isArray(t.o)?t.o:[]).filter(x=>Array.isArray(x)&&str(x[0],90)&&str(x[1],240)).slice(0,4).map(x=>[str(x[0],90),str(x[1],240)]);return O.length>1?{...o,o:O}:null}
  if(t.kind=='taps'){const O=list(t.o,4,60);return TUNES[t.tune]&&O.length>1&&+t.a>=0&&+t.a<O.length&&o.say?{...o,tune:t.tune,o:O,a:+t.a}:null}return null};
 const whenOf=w=>isObj(w)&&Number.isInteger(w.y)&&str(w.what,120)?{y:w.y,at:str(w.at,40),what:str(w.what,120)}:null;
-function norm3(p,d){if(!isObj(p)||!str(p.top,400)||!p.key)return null;const key=String(p.key).slice(0,90);
+/* a lesson of the day's thread (docs/FORMAT.md). L holds what only a lesson has; `more` its words, for search and for Ask */
+const LVOICE=/^(story|friend|overheard|quiet)$/;
+const pieceOf=b=>{if(typeof b=='string')return str(b,1800)||null;if(!isObj(b))return null;if(str(b.h,120))return{h:str(b.h,120)};
+ if(Array.isArray(b.lines)&&str(b.en,700))return{v:1,who:str(b.who,50),at:str(b.at,50),u:okU(b.u)?b.u:'',lines:list(b.lines,8,160),roman:list(b.roman,8,240),en:str(b.en,700),lit:str(b.lit,900),big:!!b.big,shaken:!!b.shaken};
+ if(str(b.q,800))return{q:str(b.q,800),who:str(b.who,70),by:str(String(b.by||''),90)};if(str(b.say,50)&&str(b.t,400))return{say:str(b.say,50),t:str(b.t,400)};
+ if(str(b.pick,300)){const O=(Array.isArray(b.o)?b.o:[]).filter(x=>Array.isArray(x)&&str(x[0],90)&&str(x[1],500)).slice(0,4).map(x=>[str(x[0],90),str(x[1],500)]);return O.length>1?{pick:str(b.pick,300),o:O}:null}
+ if(str(b.fig,10))return b;if(isObj(b.photo)){const h=phOf(b.photo);return h?{ph:h,cap:str(b.cap,300)}:null}return null};
+const lesOf=p=>{const o=obj(p.origin),B=(Array.isArray(p.body)?p.body:[]).slice(0,90).map(pieceOf).filter(Boolean);return{tp:TP[p.topic]?p.topic:'wis',voice:LVOICE.test(p.voice)?p.voice:'story',ask:str(p.ask,320),answer:str(p.answer,400),body:B,read:Array.isArray(p.read)?p.read:[],
+  from:{who:str(o.who,120),y:Number.isInteger(o.y)?o.y:null,what:str(o.what,160),p:+o.p||0}}};
+const lesText=B=>B.map(b=>typeof b=='string'?b:b.h||b.en&&b.who+' '+b.en||b.q&&b.who+' '+b.q||b.t||b.cap||'').filter(Boolean);
+function norm3(p,d){if(!isObj(p)||!str(p.top,400)||!p.key)return null;const key=String(p.key).slice(0,90),L=p.sub=='lesson'?lesOf(p):null;
  const v=isObj(p.verse)&&Array.isArray(p.verse.lines)&&p.verse.lines.length?{by:[str(p.verse.by,80),str(String(p.verse.at||''),40)].filter(Boolean).join(' '),years:str(String(p.verse.years||''),30),lines:list(p.verse.lines,8,200),roman:list(p.verse.roman,8,200),en:str(p.verse.en,500),tr:str(p.verse.tr,80),own:!!p.verse.own,words:wordsOf(p.verse.words)}:null;
- return{id:'p:'+key,key,d,sub:kindOf(p.sub),k15:NEWK.test(p.sub),corner:str(p.corner,30),do:str(p.do,240),side:p.side,idea:str(p.idea,200),mood:['light','warm','calm','tense','grim'].includes(p.mood)?p.mood:'light',top:str(p.top,300),turn:list(p.turn,4,900),line:str(p.line,220),
-  more:(Array.isArray(p.more)?p.more:[]).slice(0,8).map(m=>typeof m=='string'?m.trim().slice(0,1400):isObj(m)&&str(m.q,300)&&str(m.a,900)?{q:str(m.q,300),a:str(m.a,900)}:null).filter(Boolean),
-  s:src([...(Array.isArray(p.s)?p.s:[]),...[p.second,...(Array.isArray(p.floors)?p.floors:[])].flatMap(x=>isObj(x)&&Array.isArray(x.s)?x.s:[])]),ph:phOf(p.ph),scene:p.scene,after:str(p.after,90),news:str(p.new,240),kept:!!p.kept,verse:v,second:p.mood=='grim'?null:secOf(p.second),floors:p.mood=='grim'?[]:(Array.isArray(p.floors)?p.floors:[]).map(secOf).filter(Boolean).slice(0,3),thr:thrOf(p.thread),tr:p.mood=='grim'?null:tryOf(p.try),real:realOf(p.real),when:whenOf(p.when),who:str(p.who,90),work:[str(p.work,120),str(String(p.at||''),40)].filter(Boolean).join(' ')}}
+ return{id:'p:'+key,key,d,L,sub:kindOf(p.sub,p.topic),k15:NEWK.test(p.sub),corner:str(p.corner,30),do:str(p.do,240),side:p.side,idea:str(p.idea,200),mood:['light','warm','calm','tense','grim'].includes(p.mood)?p.mood:'light',top:str(p.top,300),turn:list(p.turn,4,900),line:str(p.line,220),
+  more:L?lesText(L.body):(Array.isArray(p.more)?p.more:[]).slice(0,8).map(m=>typeof m=='string'?m.trim().slice(0,1400):isObj(m)&&str(m.q,300)&&str(m.a,900)?{q:str(m.q,300),a:str(m.a,900)}:null).filter(Boolean),
+  s:src([...(Array.isArray(p.s)?p.s:[]),...[p.second,...(Array.isArray(p.floors)?p.floors:[])].flatMap(x=>isObj(x)&&Array.isArray(x.s)?x.s:[])]),ph:phOf(p.ph),scene:p.scene,after:str(p.after,90),news:str(p.new,240),kept:!!p.kept,verse:v,second:p.mood=='grim'?null:secOf(p.second),floors:p.mood=='grim'?[]:(Array.isArray(p.floors)?p.floors:[]).map(secOf).filter(Boolean).slice(0,3),thr:thrOf(p.thread),tr:p.mood=='grim'?null:tryOf(p.try),real:realOf(p.real),when:whenOf(p.when),who:L?L.from.who:str(p.who,90),work:[str(p.work,120),str(String(p.at||''),40)].filter(Boolean).join(' ')}}
 /* one older card -> the new shape. Everything it said is kept: the longer parts go into the fuller story */
 const un=s=>String(s||'').replace(/\*/g,'').trim();
 const tbl=(cap,rows,cols)=>rows&&rows.length?{t:un(cap),cols,rows}:null;
@@ -69,11 +79,13 @@ function posts2(d){const dt=d.date,o=[],A=(a,k,id)=>(Array.isArray(a)?a:[]).forE
  (Array.isArray(d.wow)?d.wow:[]).forEach((w,i)=>{if(!isObj(w)||!w.t)return;const n=norm2({...w,s:[w.s],tp:'wow'},dt,'wow');if(n){n.id='wow:'+dt+':'+i;o.push(n)}});
  (Array.isArray(d.memes)?d.memes:[]).forEach((m,i)=>{if(!isObj(m)||!m.t)return;const n=norm2({t:m.t,b:m.why,s:[m.s],xp:m.xp,tp:'meme'},dt,'meme');if(n){n.id='meme:'+dt+':'+i;n.key=m.key;if(m.k!='clip'&&okU(m.m))n.ph={u:m.m,w:+m.w||1,h:+m.h||1,by:str(m.by,80),lic:'',pg:'',alt:str(m.alt,200)};o.push(n)}});
  return o}
+const pathOf=(j,P)=>{const L=P.filter(p=>p.L);if(!isObj(j.path)||L.length<2)return null;L.forEach((p,i)=>{p.L.i=i});P.sort((a,b)=>(a.L?0:1)-(b.L?0:1));return{name:str(j.path.name,60)||'Today’s thread',open:str(j.path.open,240),n:L.length}};
 const DAYF={};/* date -> {date, fmt, posts, tomorrow, mkt, updated} */
 function norm(j){if(!isObj(j)||!/^\d{4}-\d\d-\d\d$/.test(j.date||''))return null;
  if(+j.fmt>=3||Array.isArray(j.posts)){const seen=new Set(),P=(j.posts||[]).map(p=>norm3(p,j.date)).filter(p=>p&&!seen.has(p.id)&&seen.add(p.id));if(!P.length)return null;
   /* posts whose thread could not be laid round the thing in their picture (scripts/app_check.mjs, part scenes): theirs is the plain one */const pl=isObj(j.made)&&Array.isArray(j.made.plain)?j.made.plain.map(x=>String(Array.isArray(x)?x[0]:x)):[];for(const p of P)if(pl.includes(p.key))p.plain=1;
-  return{date:j.date,fmt:3,updated:str(j.updated,40),posts:P,tomorrow:isObj(j.tomorrow)?str(j.tomorrow.t,240):'',week:isObj(j.week)?j.week:null,mkt:isObj(j.mkt)&&Array.isArray(j.mkt.rows)?{rows:j.mkt.rows.filter(isObj).slice(0,10)}:null}}
+  /* the day's thread: its lessons come first, each knows its place */const T=pathOf(j,P);
+  return{date:j.date,fmt:3,updated:str(j.updated,40),path:T,posts:P,tomorrow:isObj(j.tomorrow)?str(j.tomorrow.t,240):'',week:isObj(j.week)?j.week:null,mkt:isObj(j.mkt)&&Array.isArray(j.mkt.rows)?{rows:j.mkt.rows.filter(isObj).slice(0,10)}:null}}
  const P=posts2(j);if(!P.length)return null;return{date:j.date,fmt:2,updated:str(j.updated,40),posts:P,tomorrow:'',mkt:Array.isArray(j.mkt)?{when:'From the edition of '+dshort(j.date),rows:j.mkt.filter(isObj).slice(0,10),s:[]}:null}}
 const getJ=(u,o)=>fetch(u,o||{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
 const LK='dailyreels-latest';
@@ -85,6 +97,7 @@ const LOCAL=FAKE?null:(l=>{/* the Android app may have brought the day before it
 let INDEX=null;const index=()=>INDEX||(INDEX=getJ('data/index.json').then(j=>((j&&j.days)||[]).filter(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.date)).map(x=>x.date).filter(d=>d<=(FAKE||'9999')).sort().reverse()).then(a=>{if(!a.length)INDEX=null;return a}));
 const DAYP={};const loadDay=d=>DAYF[d]?Promise.resolve(DAYF[d]):DAYP[d]||(DAYP[d]=getJ('data/day-'+d+'.json').then(j=>{const n=norm(j);delete DAYP[d];if(n)DAYF[d]=n;return n}));
 let RESV=null;const reserve=()=>RESV||(RESV=getJ('lib/reserve.json').then(j=>{const P=((j&&j.posts)||[]).map(p=>norm3(p,'reserve')).filter(Boolean);if(!P.length)RESV=null;return P}));
+/* finished threads that stand in when a morning brought no new one (lib/threads.json) */let THRS=null;const spares=()=>THRS||(THRS=getJ('lib/threads.json').then(j=>{const o=((j&&j.threads)||[]).map(t=>{const P=(t.posts||[]).map(p=>norm3(p,'spare')).filter(Boolean);return{path:pathOf(t,P),posts:P}}).filter(t=>t.path);if(!o.length)THRS=null;return o}));
 let LIBR=null;/* the timeless library and the first lessons */
 const library=()=>LIBR||(LIBR=Promise.all([getJ('lib/timeless.json'),getJ('lib/starter.json')]).then(([t,s])=>{const o=[];((t&&t.cards)||[]).forEach(c=>{const n=norm2(c,'library','timeless');if(n){n.id='t:'+c.key;o.push(n)}});((s&&s.cards)||[]).forEach(c=>{const n=norm2(c,'library',c.lines?'poem':'lesson');if(n){n.id=c.id;o.push(n)}});if(!o.length)LIBR=null;return o}));
 /* any post by its id, from what is loaded, the day it was made on, the library, or the copy kept with a save */
@@ -92,7 +105,7 @@ const KNOW=new Map();const learnPosts=P=>{for(const p of P)if(!KNOW.has(p.id))KN
 async function byId(id,d){if(KNOW.has(id))return KNOW.get(id);const m=/^(?:n|m|wow|meme):(\d{4}-\d\d-\d\d):/.exec(id);d=/^\d{4}-/.test(d||'')?d:m&&m[1];
  if(d){const x=await loadDay(d);if(x)learnPosts(x.posts);if(KNOW.has(id))return KNOW.get(id)}
  if(/^(t:|l\d|p\d)/.test(id)){learnPosts(await library());if(KNOW.has(id))return KNOW.get(id)}
- if(id.startsWith('p:')){learnPosts(await reserve());if(KNOW.has(id))return KNOW.get(id)}
+ if(id.startsWith('p:')){learnPosts(await reserve());for(const t of await spares())learnPosts(t.posts);if(KNOW.has(id))return KNOW.get(id)}
  const S=ST.saved[id]||ST.notes[id]||ST.liked[id]||ST.hl[id];if(isObj(S)){const n=S.v3?norm3({...S,turn:S.turn||[]},S.d):norm2(S,S.d||'',S.lines?'poem':'lesson');if(n){n.id=id;return n}}
  /* an old link names no day: look back through the days for it */
  if(/^[pxt]:/.test(id))for(const q of (await index()).slice(0,120)){const x=await loadDay(q);if(x){learnPosts(x.posts);if(KNOW.has(id))return KNOW.get(id)}}

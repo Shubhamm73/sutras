@@ -4,7 +4,7 @@ moved on (src/js/36-more.js). It is made whole each time from the day files and 
 were made before the writer joined them), so it can always be made again and nobody edits it by hand.
   python3 scripts/make_links.py            write it (scripts/import_day.py does this for every day)
   python3 scripts/make_links.py --check    say whether it is up to date
-Keys: names {thread id: name}; posts {key: d day, t thread id, to the older post it is joined to, join the line, top, a thing, l light, w [year, place, what]};
+Keys: names {thread id: name}; posts {key: i its place in the day's thread of lessons, d day, t thread id, to the older post it is joined to, join the line, top, a thing, l light, w [year, place, what]};
 next {key: {k, d, t}} the newer post of a story; words {key: words} of the first verses; met {word: [[key, day, where]]}."""
 import glob, json, os, re, sys, unicodedata
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -53,7 +53,19 @@ def make(extra=None):
             if s.get('light'):
                 e['l'] = s['light']
             th = p.get('thread') if isinstance(p.get('thread'), dict) else None
-            if th and str(th.get('name') or '').strip():
+            pa = D[date].get('path') if p.get('sub') == 'lesson' else None
+            if isinstance(pa, dict) and pa.get('name'):   # a lesson hangs on its day's thread, by the question that led to it
+                i = 'path-' + date
+                names[i] = pa['name']
+                e['t'], th = i, {}
+                L = [q for q in D[date]['posts'] if q.get('sub') == 'lesson']
+                j = [q['key'] for q in L].index(k)
+                e['i'] = j
+                if j:
+                    e['to'], e['join'] = L[j - 1]['key'], str(L[j - 1].get('ask') or '')
+            if 'i' in e:
+                pass
+            elif th and str(th.get('name') or '').strip():
                 n, o_ = th['name'].strip(), posts.get(th.get('to')) if th.get('join') else None
                 i = o_.get('t') if o_ and o_.get('t') else by.get(n.lower())   # a post joined to an older one hangs on that one's thread
                 if not i:
