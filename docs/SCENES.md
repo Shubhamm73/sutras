@@ -58,7 +58,7 @@ person-low sits on the floor, head on knees. raindrops is rain on cracked earth.
 
 ## Lights
 sun, dawn (peach), dusk (warm orange), ember (hot orange), flame, lamp (yellow), gold, copper, river (teal), sea (deep blue), ice (pale blue), rain (grey blue), steel (cold white), moon, leaf, moss, glass (sea green), rose, plum, brick, red, violet, paper, grey (for grief).
-Warm (lamp, dusk, dawn, flame) for people and home. Cold (steel, ice, rain, moon) for the polite surface of things. Going from cold to warm feels like the truth coming out. red and brick only for danger or anger.
+Warm (lamp, dusk, dawn, flame) for people and home. Cold (steel, ice, rain, moon) for the polite surface of things: cold to warm feels like the truth coming out. red and brick only for danger or anger.
 
 ## Places
 table (plain and dark, safe for any object), room, street, city, hall (power and offices), stage, racks (servers), hills, field, forest, desert, water, deep (under the sea), night, space (nothing to stand on), aurora, doors (a lift or doorway).

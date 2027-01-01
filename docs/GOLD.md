@@ -107,7 +107,7 @@ The story: spare trains keep Delhi running in the fog.
 Why they work: Each has a new somebody in it, and you’d tell it at lunch even to a friend who had heard the first half.
 
 ## Floors
-The story: a laser on a North Sea rig saw one wave 25.6 metres tall, in a sea of twelve. Whole, under `floors` in gold.json.
+The story: a laser on a North Sea rig saw one wave 25.6 metres tall, in a sea of twelve. Whole in gold.json.
 > Was it the only one?
 > **One wave could be a freak. So they went looking for more, from space.**
 > Three weeks of satellite pictures, about 30,000 of them, and in them more than ten giants.

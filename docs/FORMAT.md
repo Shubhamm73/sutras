@@ -63,8 +63,8 @@ In `tell.say`, a Hindi, Urdu or Sanskrit verse is spoken word for word, a shloka
 "real": {"u", "w", "h", "by", "lic", "pg", "alt", "what": "what the reader sees, in one line"}
 ```
 second: `top`, `turn` (one or two paragraphs, 35 to 70 words) and `line` as in a post. Up to two pages of its own in `s`; in `proof` the pages are counted through the post's `s` and on into this one. It opens on the post's picture; add `scene` only for a better one.
-floors: a list of two, each written like `second`, with `ask` (70 characters) in place of `kind`.
-world: `in` and `after` from `--brief`; `sh` leads in (36 characters), `say` has 190. The post’s own `top` and scene stand there with it. Never a grim post.
+floors: a list of two, each like `second`, with `ask` (70 characters) in place of `kind`. Its pages are counted through the post’s `s` and then its own only.
+world: `in` and `after` from `--brief`; `sh` leads in (36 characters), `say` has 190 and names the month if it will age. The post’s `top` and scene stand there too. One post a day for each world.
 when: BCE years are negative. `what` stands beside other years, so it names who and what.
 try: a guess has `pre` or `suf` for the unit, and `a` is the true number. A pick has "o": [["what they choose", "what comes of it"], ...], 2 to 4, each worked out from the page. taps has "tune" (jingle-bells, happy-birthday, twinkle, ode-to-joy, wedding-march, frere-jacques, mary-lamb), "o": the names to choose from, "a": the place of the right one, from 0, and `say`.
 real: a photo as below, of the thing itself, on a post without `ph`.

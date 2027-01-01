@@ -70,12 +70,12 @@ Whoever has heard the day finds a post empty if the voice told everything. So ea
 - It has its own `proof`. At least 14 of the 20 have one, no kind more than six times, a sad post never.
 
 ## Floors
-Two or three posts of the day go on down. Under the second turn lie two more small posts, about 80 words each, and each answers what the one above makes a reader ask (`ask`): a wave of 25 metres: was it the only one? Then how does the sea build one?
-A floor goes deeper, never sideways. It has its own `proof`, and the telling keeps quiet about it too. Choose the stories where you kept on reading.
+Two or three posts of the day go on down. Under their second turn lie two more, and each answers what the one above makes a reader ask (`ask`): a wave of 25 metres: was it the only one? Then how does the sea build one?
+A floor goes deeper, never sideways. The telling keeps quiet about it too. Choose where you kept on reading.
 
 ## What holds the days together
 - **thread:** each post hangs on a thread that `--brief` prints, or on a new one. `to` is the older post it touches, and `join` says what one does to the other: "Don't shake the room, said the last one. This one asks who left the window open." Never "a similar story". At least 12 posts have a `to`.
-- **world:** `--brief` lists the worlds, long pictures with posts hung along them. If a post truly belongs in one, say where it hangs.
+- **world:** `--brief` lists the worlds, long pictures with posts hung along them. If a post belongs in one, say where it hangs.
 - **words:** on a shloka and on shayari, every word of the verse with its meaning, from a word-by-word page.
 - **when:** the year and the place, if the story has one.
 - **try:** one to three posts let the reader do something first: guess a number, choose, or name a tune from its knocks. Only where the answer surprises.
