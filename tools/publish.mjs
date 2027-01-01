@@ -47,6 +47,16 @@ for (const f of readdirSync(join(root, 'data')).filter(f => /^day-\d{4}-\d\d-\d\
   }
 }
 
+/* the words of every post for the helper behind Ask Sutras (ask/worker.js): it is sent keys, and reads the posts here itself */
+mkdirSync(join(out, 'ask'), {recursive: true});
+for (const f of readdirSync(join(root, 'data')).filter(f => /^day-\d{4}-\d\d-\d\d\.json$/.test(f))) {
+  const day = JSON.parse(readFileSync(join(root, 'data', f), 'utf8'));
+  if (day.fmt === 3) for (const p of day.posts || []) if (/^[a-z0-9-]{3,80}$/.test(p.key || '')) {
+    const {key, top, turn, line, more, proof, second, floors, when} = p, v = p.verse;
+    writeFileSync(join(out, 'ask', key + '.json'), JSON.stringify({key, top, turn, line, more, proof, second, floors, when, verse: v && {by: v.by, at: v.at, en: v.en}, date: day.date}));
+  }
+}
+
 /* which app this is: scripts/last_look.py asks the site for it before the next change */
 { let sha = process.env.APP_SHA || ''; if (!sha) try { sha = execFileSync('git', ['rev-parse', 'HEAD'], {cwd: root, encoding: 'utf8'}).trim(); } catch (e) {} if (/^[0-9a-f]{40}$/.test(sha)) writeFileSync(join(out, 'app.txt'), sha + '\n'); }
 
