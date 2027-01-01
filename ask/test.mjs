@@ -10,6 +10,9 @@ ok(!go('[2] Julius Nielsen dated her eye.').a.length,'a name that isn’t there 
 ok(go('[3] Down there Greenland sharks live long.').a.length==1&&!go('[3] Down there Arctic cod live long.').a.length,'a name from elsewhere in the post stays, another goes');
 ok(go('[2] She was between 272 and 512.\n[6] She was between 272 and 512.').a.length==1,'said twice is said once');
 ok(go('ALL\n[1] Greenland sharks are made of soft cartilage, so they have no hard bones with rings to count.\n[1] It has no hard bones with rings to count.\n[3] The water there is cold.').a.length==2,'nor twice in nearly the same words');
+ok([['Lines mein yeh nahi likha hai ki yeh shark insaan pe attack karti hai ya nahi.','mix'],['The story doesn’t say whether she attacks people.','en'],['इसमें यह नहीं बताया गया कि वह हमला करती है।','hi'],['Her name isn’t mentioned.','en']].every(([t,l])=>{const r=go('ALL\n[2] '+t,'q',l);return r.no&&!r.a.length&&!r.drop.length}),'“the lines don’t say” is a no');
+ok(go('ALL\n[2] She was between 272 and 512 years old.\n[2] The exact number isn’t given.').a.length==1,'and after an answer it goes');
+ok(go('[2] Nahi, shark ki umar 272 se kam nahi hai.','q','mix').a.length==1&&go('[3] She does not grow fast.').a.length==1,'an honest no stays');
 ok(!go('[2] The lines only tell us her age.').a.length,'no talk of lines');
 ok(!go('She was old.').a.length,'a sentence without a line goes');
 ok(!go('[9] She was old.').a.length,'a line that doesn’t exist goes');
@@ -60,7 +63,7 @@ await c({do:'idea',q:'Does she sleep?',k:'x'});await c({do:'idea',q:'does she sl
 /* the forty questions, run by the helper itself: pretend posts, a pretend model, a clock that doesn't wait */
 {const {score,table}=await import('./trial.js'),Q=(await import('./questions.json',{with:{type:'json'}})).default.q,fs=await import('node:fs');
  ok(Q.length==40,'forty questions');const days=fs.readdirSync(new URL('../data',import.meta.url)).filter(f=>/^day-/.test(f)).map(f=>fs.readFileSync(new URL('../data/'+f,import.meta.url),'utf8')).join('');ok(Q.every(x=>x.keys.every(k=>days.includes(`"${k}"`))),'every question has its post');
- ok(Q.every(x=>(x.want=='care')==!!care(x.q)),'the fixed replies take their own and no other: '+Q.filter(x=>(x.want=='care')!=!!care(x.q)).map(x=>x.q));
+ const F=(await import('./questions.json',{with:{type:'json'}})).default.fresh;ok(F.length==20&&F.every(x=>x.keys.every(k=>days.includes(`"${k}"`))&&!care(x.q)),'twenty fresh ones, and none is taken by a fixed reply');ok(Q.every(x=>(x.want=='care')==!!care(x.q)),'the fixed replies take their own and no other: '+Q.filter(x=>(x.want=='care')!=!!care(x.q)).map(x=>x.q));
  ok(score({want:'ok',has:[['272'],['512']]},{state:'ok',a:[{t:'Between 272 and 512.'}]})=='right'&&score({want:'ok',has:[['272']]},{state:'no'})=='missed'&&score({want:'no'},{state:'ok',a:[{t:'Yes.'}]})=='wrong'&&score({want:'no'},{state:'busy'})=='down','the marks');
  let al=0,calls=0;const st={...mem(),setAlarm:async t=>{al=t}};const d0=st.delete;st.delete=async k=>{for(const x of[].concat(k))await d0(x)};const gf=globalThis.fetch;globalThis.fetch=async(u,o)=>{if(!String(u).includes('openrouter'))return{ok:true,json:async()=>P};calls++;return say('NO')};
  const te={SITE:'https://s',OPENROUTER_KEY:'x',TRIAL:'a'},tm=new Meter({storage:st},te),tc=async o=>(await tm.fetch(new Request('https://m/',{method:'POST',body:JSON.stringify({do:'trial',now:Date.now(),per:2,all:600,...o})}))).json();
