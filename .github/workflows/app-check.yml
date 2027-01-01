@@ -51,7 +51,7 @@ jobs:
         run: |
           if [ -n "$LIVE" ]; then npm i --no-save --no-audit --no-fund playwright-core; node scripts/app_check.mjs --part live --live "$LIVE"; exit $?; fi
           npm i --no-save --no-audit --no-fund playwright-core esbuild@0.24
-          node tools/build.mjs --check && node tools/publish.mjs --plain
+          node tools/build.mjs --check && node tools/publish.mjs
           f=$(ls rehearsal/daily-reels-*.json 2>/dev/null | sort | tail -1); f=${f:-$(grep -l '"fmt": *3' data/day-*.json | sort | tail -1)}; [ -n "$DAY" ] && f="data/day-$DAY.json"
           node scripts/app_check.mjs --root dist --part "${{ steps.go.outputs.run }}" --day-file "${f:-scripts/fixtures/sample-day.json}"
       - name: Pictures of the photo posts on this work branch, when the commit says [look]
