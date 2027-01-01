@@ -1,5 +1,5 @@
 /* node ask/test.mjs : the check of the checker. No model is asked. */
-import {order,lang,care,wantsVerse,lines,nums,names,check,run,clean,Meter,MODELS} from './worker.js';
+import {order,ahead,lang,care,wantsVerse,lines,nums,names,check,run,clean,Meter,MODELS} from './worker.js';
 let bad=0,n=0;const ok=(c,m)=>{n++;if(!c){bad++;console.log('NO  '+m)}};
 const P={key:'greenland-shark-eye-age',date:'2026-12-31',top:'Greenland sharks don’t have ear bones.',turn:['The researchers used radiocarbon dating on the lenses of the eyes. She was, with 95 percent certainty, between 272 and 512 years old.'],line:'In water that cold, one slow life can stretch across four centuries.',more:['They reach sexual maturity at about the age of 150 years.'],proof:[[1,'It was with, 95 percent certainty, between 272 and 512 years old']]};
 const L=lines([P]);const go=(t,q='How old?',l='en')=>check(t,L,q,l);
@@ -24,7 +24,7 @@ ok(go('ALL\n[2] उसकी उम्र 272 साल थी। [3] पान�
 ok(go('[3] Ek life chaar sau saal chalti hai.','kitna','mix').a.length==1&&!go('[3] Ek life paanch sau saal chalti hai.','kitna','mix').a.length,'four centuries are four hundred years, not five');
 ok(go('ALL\n[5] The source says that she was between 272 and 512 years old.').a[0].t.startsWith('She was'),'no talk of sources');
 ok(!go('ALL\n[2] She was 392 years old.\n[3] The water is cold.\n[4] They grow up late.').a.length,'when the answer itself had to go, what follows goes too');
-ok(lang('What does निवातस्थो mean?')=='en'&&lang('निवातस्थो का मतलब?')=='hi','an English question about a Hindi word');
+ok(['Petrol aur mehnga hoga kya?','Will gold go up?','पेट्रोल महंगा होगा?','Who will win the final?'].every(ahead)&&!['Will I get free days if my signal goes for two hours?','Why did oil rise on Thursday?','Kitna hoga us shark ka weight?','Petrol kyun mehnga hua?','Will she marry him?'].some(ahead),'nobody guesses what comes next');ok(lang('What does निवातस्थो mean?')=='en'&&lang('निवातस्थो का मतलब?')=='hi','an English question about a Hindi word');
 ok(['Give me the whole shloka about the lamp.','poora sher sunao','पूरा श्लोक सुनाओ'].every(wantsVerse)&&!['Write me a whole poem about ducks','Which chapter is the verse in?','what does the poem mean'].some(wantsVerse),'who wants the verse itself');
 ok(go('[3] About four centuries.').a.length==1,'words that stand there stay');
 ok(!go('[3] About five centuries.').a.length,'five centuries goes');

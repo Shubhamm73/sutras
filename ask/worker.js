@@ -30,6 +30,11 @@ export const care=q=>(CARE.find(([,r])=>r.test(q))||[])[0]||null;
 /* who wants the verse itself gets ours, and no model is asked */
 export const wantsVerse=q=>/\b(whole|full|entire|complete|poor[ai]|pur[ai]|sunao|recite|original)\b.{0,30}\b(verse|shloka|shlok|sher|shayari|poem|lines?|kavita|mantra|ghazal)\b|\b(verse|shloka|shlok|sher|shayari|poem|kavita|mantra|ghazal)\b.{0,20}\b(sunao|batao|dikhao|poor[ai]|pur[ai]|in full)\b|(पूरा|पूरी|सुनाओ|सुनाइए).{0,20}(श्लोक|शेर|कविता|मंत्र|ग़ज़ल|शायरी)|(श्लोक|शेर|कविता|मंत्र|ग़ज़ल|शायरी).{0,20}(सुनाओ|सुनाइए|पूरा|पूरी|दिखाओ)/i.test(q)&&!/\b(write|make|compose|likho|banao)\b|लिखो|बनाओ/i.test(q);
 
+/* nobody knows a price, a match or an election before it comes: “I don’t know”, and no model is asked to guess */
+const WHAT='petrol|diesel|oil|gold|silver|sona|chaandi|share|stock|market|bazaar|sensex|nifty|rupee|dollar|bitcoin|price|rate|keemat|daam|bhav|inflation|mehngai|पेट्रोल|सोना|तेल|शेयर|कीमत|दाम|रुपया|महंगाई',NEXT='hoga|hogi|honge|jayega|jaega|jaayega|badhega|badhegi|girega|giregi|will|going to|gonna|tomorrow|next (?:week|month|year)|होगा|होगी|जाएगा|जाएगी|बढ़ेगा|बढ़ेगी|गिरेगा|गिरेगी';
+const B='(?<![\\p{L}\\p{M}])',E='(?![\\p{L}\\p{M}])',AHEAD=new RegExp(`${B}(?:${WHAT})s?${E}.*${B}(?:${NEXT})${E}|${B}(?:${NEXT})${E}.*${B}(?:${WHAT})s?${E}|who (?:will|is going to) win|kaun jeete?ga|कौन जीतेगा`,'iu');
+export const ahead=q=>AHEAD.test(q);
+
 /* a post as numbered lines */
 export const lines=ps=>{const L=[];const put=(k,t)=>{if(typeof t=='string'&&t.trim()){const D=[];const x=t.replace(/\{([^|}]*)\|([^}]*)\}/g,(_,a,b)=>(D.push(a.trim()+' means: '+b.trim()),a)).replace(/\s+/g,' ').trim();L.push({k,t:x});for(const d of D)L.push({k,t:d})}};
  for(const p of ps){const one=(o)=>{if(!o)return;put(p.key,o.top);[].concat(o.turn||[]).forEach(t=>put(p.key,t));put(p.key,o.line);[].concat(o.more||[]).forEach(t=>typeof t=='string'?put(p.key,t):t&&t.q&&put(p.key,t.q+' '+t.a));[].concat(o.proof||[]).forEach(x=>put(p.key,'Source: “'+x[1]+'”'))};
@@ -42,7 +47,7 @@ After NO${verse?' or VERSE':''} write nothing more. After ALL or PART come the s
 - 1 to 3 short, warm sentences, the way a wise friend talks. The first one answers exactly what was asked. If the true answer is no, it begins with no. If the lines say that it isn’t settled, or that people don’t agree, the first sentence says so, and never a plain yes.
 - A line about others of its kind is no answer about this one: then the word is NO.
 - Each sentence on its own row, beginning with the numbers of the lines it rests on in square brackets, like: [2,5] The low end is 272 years.
-- Say only what the lines say. Never add a fact, number, name, date or cause of your own, and never draw a conclusion they don’t draw, even if you are sure of it. What will happen next (a price, a match, an election) is never yours to say: if that is the question, the word is NO.
+- Say only what the lines say. Never add a fact, number, name, date or cause of your own, and never draw a conclusion they don’t draw, even if you are sure of it.
 - ${l=='hi'?'Write in simple Hindi, in Devanagari.':l=='mix'?'Write in easy Hindi mixed with English, in Latin letters, the way the reader wrote.':'Write in plain English.'}
 - Keep numbers exactly as the lines write them.
 - If the lines don’t say, the word is NO, and never a sentence that says so.
@@ -78,7 +83,7 @@ export const check=(raw,L,q,l)=>{const keep=[],drop=[];let lead=false,no=false,v
  const firstGone=lead||drop.length>keep.length;return{a:firstGone?[]:keep.slice(0,4),no:firstGone||!keep.length,part,verse,drop}};
 
 /* ---- one try after another, never more than ALL ---- */
-export const run=async({q,ps,l,key,resting={},fetcher=fetch,now=Date.now,spend=async()=>true,models=order(l),heard=()=>{}})=>{const L=lines(ps),V=ps.find(p=>p.verse);if(V&&wantsVerse(q))return{state:'verse',verse:V.key,tried:[['none','ok']]};const msg=prompt(q,L,l,V),t0=now(),tried=[];let unsure=null,no=0;
+export const run=async({q,ps,l,key,resting={},fetcher=fetch,now=Date.now,spend=async()=>true,models=order(l),heard=()=>{}})=>{if(ahead(q))return{state:'no',tried:[['none','ok']]};const L=lines(ps),V=ps.find(p=>p.verse);if(V&&wantsVerse(q))return{state:'verse',verse:V.key,tried:[['none','ok']]};const msg=prompt(q,L,l,V),t0=now(),tried=[];let unsure=null,no=0;
  for(const m of models){if(!m.id.endsWith(':free')||no&&!m.quick)continue;if((resting[m.id]||0)>now()){tried.push([m.id,'resting']);continue}const left=ALL-(now()-t0);if(left<2500)break;if(!await spend(m.id))return{state:'full',tried};
   const ac=new AbortController,tm=setTimeout(()=>ac.abort(),Math.min(m.ms,left));
   try{const r=await fetcher('https://openrouter.ai/api/v1/chat/completions',{method:'POST',signal:ac.signal,headers:{authorization:'Bearer '+key,'content-type':'application/json'},body:JSON.stringify({model:m.id,messages:msg,max_tokens:m.extra?1400:420,temperature:.2,...m.extra})});
