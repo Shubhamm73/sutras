@@ -603,8 +603,8 @@
       "how": "over",
       "a": "house",
       "b": "birdcage",
-      "light": "rain",
-      "light2": "brick",
+      "light": "moon",
+      "light2": "lamp",
       "place": "field"
      },
      "tell": {
