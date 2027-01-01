@@ -36,6 +36,7 @@ Rules:
 - Each sentence on its own row, beginning with the numbers of the lines it rests on in square brackets, like: [2,5] The low end is 272 years.
 - ${l=='hi'?'Write in simple Hindi, in Devanagari.':l=='mix'?'Write in easy Hindi mixed with English, in Latin letters, the way the reader wrote.':'Write in plain English.'}
 - Keep numbers exactly as the lines write them.
+- The reader never sees these lines: don’t speak of “the lines” or “the page”, and say nothing twice.
 - If the lines don’t answer the question, write only: NO
 - If they answer a part of it, answer that part, then write a last row: NO
 - Never write out a verse, a poem or a song.${verse?' If the reader wants the verse itself, write only: VERSE':''}
@@ -56,9 +57,11 @@ export const check=(raw,L,q,l)=>{const keep=[],drop=[];let no=false,verse=false;
   let ix=[];for(const p of m[1].split(',')){const[a,b]=p.split(/[–-]/).map(x=>parseInt(x));if(a)for(let i=a;i<=(b||a)&&i<a+12;i++)ix.push(i)}ix=[...new Set(ix)].filter(i=>L[i-1]);const t=m[2].replace(/\s*\[[\d,\s–-]+\]/g,'').trim();
   if(!ix.length){drop.push([t,'no such line']);continue}
   const src=ix.map(i=>L[i-1].t).join(' '),have=nums(src),qn=nums(q),bad=[...nums(t)].filter(n=>!have.has(n)&&!qn.has(n)&&n>2);if(bad.length){drop.push([t,'number '+bad]);continue}
-  const S=fold(src+' '+q),nm=names(t).filter(n=>!S.includes(fold(n)));if(nm.length&&l!='mix'||nm.length>1){drop.push([t,'name '+nm]);continue}
+  /* a number has to stand in the very lines it points to; a name may come from anywhere in the same post */const ks=new Set(ix.map(i=>L[i-1].k)),S=fold(L.filter(x=>ks.has(x.k)).map(x=>x.t).join(' ')+' '+q),nm=names(t).filter(n=>!S.includes(fold(n)));if(nm.length&&l!='mix'||nm.length>1){drop.push([t,'name '+nm]);continue}
   if(/https?:|www\.|@\w/.test(t)){drop.push([t,'link']);continue}
   if(DEV.test(t)&&l!='hi'){drop.push([t,'script']);continue}if(t.length>320){drop.push([t,'long']);continue}
+  /* talk of its own numbered lines is for nobody */if(/\b(the|these|those) lines? (only |don|do |say|tell|give|mention)|\blines? \[?\d/i.test(t)){drop.push([t,'lines']);continue}
+  if(keep.some(x=>fold(x.t).replace(/\W+$/,'')==fold(t).replace(/\W+$/,'')))continue;
   keep.push({t,from:[...new Set(ix.map(i=>L[i-1].k))]})}
  /* the first sentence carries the answer: if it had to go, what follows it may lean on it */
  const firstGone=drop.length&&!keep.length||drop.length>keep.length;return{a:firstGone?[]:keep.slice(0,4),no:no||firstGone,verse,drop}};
