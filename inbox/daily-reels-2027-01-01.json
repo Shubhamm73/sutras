@@ -1001,9 +1001,9 @@
       ],
       "line": "One of cricket’s calmest batters almost left his knighthood sitting in the spam folder.",
       "more": [
-        "Across his 16 years for New Zealand, he played 110 Tests, 175 ODIs, and 93 T20Is, piling up 19,346 runs in all.",
-        "He led the team to the first World Test Championship title against India in 2021, staying unbeaten on 52 in the chase.",
-        "Both his 33 Test hundreds and his 54.06 average sit at the top of New Zealand’s completed-career record."
+        "Across his long career for New Zealand, he played 110 Tests, 175 ODIs, and 93 T20Is, piling up 19,346 runs in all.",
+        "He led the team to the first World Test Championship title in 2021, and was Player of the Tournament at the 2019 World Cup.",
+        "His 9,515 Test runs and 33 Test hundreds both stand as New Zealand records."
       ],
       "ph": {
         "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Kane_Williamson_in_Cricket_World_Cup_2019.jpg/960px-Kane_Williamson_in_Cricket_World_Cup_2019.jpg",
@@ -1016,18 +1016,18 @@
       },
       "s": [
         [
-          "Livemint",
-          "https://www.livemint.com/sports/cricket-news/from-wtc-glory-to-knighthood-kane-williamson-receives-new-zealands-top-honour-for-services-to-cricket-11798705884460.html"
-        ],
-        [
           "Gloucestershire Live",
           "https://www.gloucestershirelive.co.uk/sport/other-sport/former-gloucestershire-batter-kane-williamson-11298293"
+        ],
+        [
+          "Livemint",
+          "https://www.livemint.com/sports/cricket-news/from-wtc-glory-to-knighthood-kane-williamson-receives-new-zealands-top-honour-for-services-to-cricket-11798705884460.html"
         ]
       ],
       "proof": [
         [
           1,
-          "The 36-year-old has been appointed a Knight Companion of the New Zealand Order of Merit (KNZM), making him Sir Kane Williamson."
+          "Williamson, now 36, was 20 when he joined Gloucestershire"
         ],
         [
           1,
@@ -1035,15 +1035,23 @@
         ],
         [
           1,
-          "9,515 Test runs, including 33 centuries"
+          "His 9,515 Test runs, including 33 centuries, are also a New Zealand record."
         ],
         [
           1,
-          "19,346 international runs"
+          "with 19,346 runs across the three formats."
         ],
         [
-          2,
+          1,
+          "He finished his career with 110 Tests, 175 ODIs and 93 T20Is."
+        ],
+        [
+          1,
           "He becomes the second New Zealand cricketer to receive a knighthood following former allrounder Richard Hadlee."
+        ],
+        [
+          1,
+          "13:24, 31 Dec 2026"
         ]
       ],
       "scene": {
@@ -1060,15 +1068,15 @@
         "line": "Big honours usually show up years after the cold county games that nobody watched.",
         "proof": [
           [
-            2,
+            1,
             "Williamson, now 36, was 20 when he joined Gloucestershire, under former New Zealand all-rounder John Bracewell, as an overseas player for the 2011 season"
           ],
           [
-            2,
+            1,
             "He played 50 matches for the club across all formats, scoring 2,041 runs and four centuries."
           ],
           [
-            2,
+            1,
             "The other three all came in the space of ten days in May 2012"
           ]
         ]
@@ -1081,7 +1089,7 @@
       "when": {
         "y": 2026,
         "at": "New Zealand",
-        "what": "Kane Williamson knighted in 2027 New Year Honours"
+        "what": "Kane Williamson knighted in New Year Honours"
       },
       "tell": {
         "tone": "play",
@@ -1090,13 +1098,13 @@
           "सोचिए आपके पुराने Hotmail inbox में एक mail आए कि आपको देश का सबसे बड़ा सम्मान मिलने वाला है। You’d probably mark it spam and go make chai. Kane Williamson के साथ ठीक यही हुआ।",
           "On Thursday, New Zealand gave him a knighthood, making him Sir Kane Williamson. He is only the second cricketer from New Zealand ever to receive it, after Richard Hadlee.",
           "पर जब reporters ने पूछा कि उन्हें ख़बर सुनकर कैसा लगा, तो Williamson ने हँसते हुए बताया कि उनका बहुत पुराना email address है, इसलिए पहली नज़र में उन्हें लगा कोई scam mail होगा, और उन्होंने जल्दी खोला भी नहीं।",
-          "This comes six months after he retired in June twenty twenty-six, with nine thousand five hundred fifteen Test runs, thirty-three centuries, and nineteen thousand three hundred forty-six international runs. और अभी भी सबसे शांत बात यह लगी कि वह mail ही खोलने से हिचकिचा गए।"
+          "This comes six months after he retired in June, with nine thousand five hundred fifteen Test runs, thirty-three centuries, and nineteen thousand three hundred forty-six international runs. और अभी भी सबसे शांत बात यह लगी कि वह mail ही खोलने से हिचकिचा गए।"
         ],
         "s": [],
         "proof": [
           [
             1,
-            "The announcement came six months after Williamson retired from international cricket in June 2026."
+            "Williamson retired from international cricket in June as New Zealand's leading run-scorer"
           ]
         ]
       }
@@ -1317,115 +1325,123 @@
           ],
           [
             2,
-            "Reuters ties the jump to reports that Washington may weigh new strikes on Iran."
+            "Reuters ties the jump to reports that Washington may resume strikes on Iran."
           ]
         ]
       }
     },
     {
-      "key": "cant-tickle-yourself-cerebellum",
+      "key": "cold-water-face-heart-rate",
       "sub": "world",
       "corner": "body",
-      "idea": "cerebellum cancels self-tickling by predicting your own hand movement",
+      "idea": "cold water on your face triggers the diving reflex and slows your heart",
       "mood": "light",
-      "top": "Try tickling your own ribs right now. Same fingers, same spot, and nothing happens.",
+      "top": "Splash cold water on your face on a rough morning, and it feels like just a quick wake-up.",
       "turn": [
-        "Researchers Sarah-Jayne Blakemore, Daniel Wolpert and Chris Frith mapped out why. When your brain tells your hand to move, it also sends a little forecast of what that touch will feel like.",
-        "So when the real touch arrives and matches the guess, your brain turns the signal down in the areas that feel touch. The cerebellum helps build that forecast, which means your own hand can never surprise you."
+        "Hold your breath while cold water hits your nose and face, and a much older reflex wakes up inside you. Your body shifts into the diving reflex, a trick shared with seals and ducks that slows your heart down by ten to twenty-five percent.",
+        "Nerves on your face send the word to your brain, and the vagus nerve tells the heart to ease off. That saves oxygen for your heart, your lungs, and your brain."
       ],
-      "line": "A tickle isn’t about your skin. It’s about whether your brain saw it coming.",
+      "line": "Cold water on your face does more than wake you up. It tells your heart to slow down.",
       "more": [
-        "Their 2000 review in Neuroreport points out how this same filter works on everyday noise, which is why you tune out your own footsteps.",
-        "As the gap widens between what your brain expected and what it feels, the filter lets more of it through and it starts to tickle.",
-        "That little check helps you tell apart a touch you made from one that came from someone else."
+        "Strangely enough, putting your hands or legs into cold water does not trigger this slow-down. It takes cooling and wetting the face and nostrils together.",
+        "In a 1991 bedside study of 20 healthy adults by W. A. Berk and colleagues, cold-water face immersion slowed pulse by 15.5 beats a minute, more than any other reflex they tested.",
+        "And it works even more strongly in diving mammals. A Weddell seal can drop its heart rate from about 125 beats a minute all the way down to 10 on a long dive."
       ],
       "s": [
         [
-          "PubMed",
-          "https://pubmed.ncbi.nlm.nih.gov/10943682/"
+          "Wikipedia",
+          "https://en.wikipedia.org/wiki/Diving_reflex"
         ],
         [
-          "note.com (citing Blakemore 1999)",
-          "https://note.com/pokemimi/n/n1e2bb48265ee?hl=en"
+          "PubMed",
+          "https://pubmed.ncbi.nlm.nih.gov/2042688/"
         ]
       ],
       "proof": [
         [
           1,
-          "Neuroreport. 2000 Aug 3;11(11):R11-6."
+          "the human heart rate slows down ten to twenty-five percent."
         ],
         [
           1,
-          "as the discrepancy between predicted and actual sensory feedback increases during self-produced tactile stimulation there is a concomitant decrease in the level of sensory attenuation and an increase in tickliness."
+          "The diving reflex is triggered specifically by chilling and wetting the nostrils and face while breath-holding"
         ],
         [
           1,
-          "the cerebellum might be involved in generating the prediction of the sensory consequences of movement."
+          "In humans, the diving reflex is not induced when limbs are introduced to cold water."
         ],
         [
           1,
-          "mediated by somatosensory cortex and anterior cingulate cortex"
+          "The tenth (X) cranial nerve (the vagus nerve) – part of the autonomic nervous system – then produces bradycardia"
+        ],
+        [
+          1,
+          "Seals experience changes that are even more dramatic, going from about 125 beats per minute to as low as 10 on an extended dive."
+        ],
+        [
+          2,
+          "Am J Med. 1991 Jun;90(6):725-9."
+        ],
+        [
+          2,
+          "Twenty healthy volunteers with no history of heart disease performed face immersion in cold water"
+        ],
+        [
+          2,
+          "cold-water face immersion to maximum endurance 15.5 (12.3 to 18.5)"
         ]
       ],
       "scene": {
         "how": "shadow",
-        "a": "hand",
-        "b": "bell",
-        "light": "paper",
-        "light2": "lamp",
-        "place": "room"
+        "a": "raindrop",
+        "b": "whale",
+        "light": "ice",
+        "light2": "sea",
+        "place": "water"
       },
       "second": {
         "kind": "found",
-        "top": "Add a tiny pause to your own hand on a robot lever, and suddenly you tickle yourself.",
+        "top": "Two communities of sea divers carry deeper versions of that same reflex inside them.",
         "turn": [
-          "In 1999, Blakemore’s team hooked a lever up to a robot that stroked people’s palms when they moved it. Then they made the robot wait a little bit each time, from a tenth of a second up to three tenths. The longer they waited, the more it tickled.",
-          "At 0.2 seconds, it felt just as ticklish as when the robot ran by itself, even though only 2 out of 16 people even noticed the pause."
+          "The Sama-Bajau people of Southeast Asia have lived for ages by diving for food on a single breath. Over time, their bodies picked up larger spleens and a stronger squeeze on blood flow out in their limbs.",
+          "And in South Korea, the Haenyeo women divers show a sharp drop in heart rate and handle the cold well too, with signs in their genes that help them stay down longer."
         ],
-        "line": "Your brain spots a fifth-of-a-second surprise long before you notice it yourself.",
+        "line": "A reflex sitting quiet in all of us grew sharper in the families who lived beneath the sea.",
         "proof": [
           [
-            2,
-            "In 1999, Blakemore and colleagues built a device using a robot."
+            1,
+            "the nomadic Sama-Bajau people of Southeast Asia have enlarged spleens and more intense peripheral vasoconstriction during breath-hold diving"
           ],
           [
-            2,
-            "As they introduced delays of 0.1, 0.2, and 0.3 seconds, the larger the delay, the more ticklish it felt."
-          ],
-          [
-            2,
-            "At the point of a 0.2-second delay, the difference in ticklishness compared to when the robot stroked on its own disappeared."
-          ],
-          [
-            2,
-            "only 2 out of 16 people noticed the delay."
+            1,
+            "the Haenyeo women divers of South Korea have pronounced bradycardia and exceptional cold tolerance during breath-hold diving"
           ]
         ]
       },
       "thread": {
         "name": "Your brain, behind your back",
         "to": "doorway-effect-memory-reset",
-        "join": "The doorway wipes your last room’s notes; the cerebellum wipes your own hand’s surprise before it lands."
+        "join": "Just as a doorway quietly clears your notes, cold water on your face quietly slows your pulse."
       },
       "when": {
-        "y": 2000,
-        "at": "University College London",
-        "what": "Blakemore, Wolpert & Frith review on self-tickling"
+        "y": 1991,
+        "at": "Wayne State University",
+        "what": "Berk study compares diving reflex with bedside maneuvers"
       },
       "tell": {
         "tone": "play",
         "turn": 1,
         "say": [
-          "Try tickling your own ribs right now. वही उँगलियाँ, वही जगह, पर हँसी नहीं आएगी। Every kid tests this once and assumes their own fingers are just bad at the job.",
-          "पर University College London की एक team ने, जिसमें Sarah-Jayne Blakemore, Daniel Wolpert और Chris Frith शामिल थे, इसका कारण साफ़ किया। When you move your own hand, your brain also fires a quiet forecast saying, इस जगह इतना हल्का touch आने वाला है।",
-          "The cerebellum helps make that guess. और जब असली touch ठीक वैसा ही आता है जैसा दिमाग़ ने सोचा था, तो somatosensory cortex और anterior cingulate cortex उस signal की आवाज़ दबा देते हैं।",
-          "It is just like hearing a joke when you already know the punchline. गुदगुदी त्वचा का खेल नहीं, उस छोटे surprise का खेल है जो आपका दिमाग़ खुद रद्द कर देता है।"
+          "सुबह नींद भगाने के लिए ठंडा पानी चेहरे पर मारते हैं, तो लगता है बस ताज़गी के लिए है। Yet if cold water hits your nose and face while you hold your breath, a much older switch flips inside your body.",
+          "इसे diving reflex कहते हैं, और यह सिर्फ़ सील या बत्तखों में नहीं, हम सब में है। जैसे ही ठंड और पानी चेहरे पर लगते हैं, nerves दिमाग़ को ख़बर देती हैं और vagus nerve दिल की धड़कन ten to twenty-five percent तक धीमी कर देती है।",
+          "And here is the twist. Put your hands or feet in icy water, और दिल को कुछ फ़र्क़ नहीं पड़ता। It only fires when the face and nostrils get cool and wet together.",
+          "Nineteen ninety-one में twenty healthy volunteers पर हुई एक study में ठंडे पानी में चेहरा डालने से pulse fifteen point five beats per minute तक गिरी, जो बाक़ी सभी reflexes से ज़्यादा थी। अगली बार ठंडा पानी चेहरे पर लगे, तो समझ जाइए आपका शरीर अंदर से थोड़ा आराम भी माँग रहा है।"
         ],
         "s": [],
         "proof": [
           [
-            1,
-            "Wellcome Department of Cognitive Neurology, Institute of Neurology, University College London, UK."
+            2,
+            "In healthy subjects, the diving reflex is the most potent of the vagally mediated reflexes utilized in clinical practice."
           ]
         ]
       }
@@ -2074,7 +2090,7 @@
       ],
       "line": "He could get England’s best batters out, and still wasn’t handed a cup inside the room.",
       "more": [
-        "Born in 1875 in Dharwad to a family of leather workers, Baloo and his brother Shivram started out with old gear left behind by army officers in Pune.",
+        "He grew up in Dharwad, arriving in 1875 as the eldest son in an army family from a leather-working community, and started playing in Pune with cast-off gear.",
         "In 1913, the Hindu team captain MD Pai said out loud that the job should have gone to Baloo, yet selectors still wouldn’t pick a Dalit captain.",
         "When he was dropped in 1920, his brothers Vithal and Shivram walked out in protest, and three years later Vithal captained the team to a famous win."
       ],
