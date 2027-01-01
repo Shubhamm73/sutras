@@ -1,0 +1,1286 @@
+{
+ "fmt": 3,
+ "date": "2027-01-03",
+ "updated": "2027-01-03T07:20:00+05:30",
+ "path": {
+  "name": "Small things that hold",
+  "open": "A pinch of salt, a bead, a loaf, an envelope. Watch what each of them does that a wall, a guard or an army couldn’t.",
+  "next": {
+   "idea": "a small boy learns to touch the rabbit he is afraid of, a little nearer each day, while he eats",
+   "s": [
+    [
+     "Mary Cover Jones and Peter, 1924",
+     "https://www.yorku.ca/pclassic/Jones/intro.htm"
+    ]
+   ]
+  }
+ },
+ "posts": [
+  {
+   "key": "ask-the-salt",
+   "sub": "lesson",
+   "topic": "stat",
+   "voice": "friend",
+   "mood": "light",
+   "idea": "counting hidden refugees from the salt on a contractor’s bill",
+   "top": "Ask the salt",
+   "turn": [
+    "Okay, you’re a clerk in Delhi, in the months of Partition, and there’s a bill on your desk. So many sacks of rice, so much dal, so much salt. It’s for the people sheltering inside the Red Fort.",
+    "You don’t know how many people that is. Nobody does. The man who wrote the bill says it’s a lot."
+   ],
+   "origin": {
+    "who": "J. M. Sengupta, Indian Statistical Institute",
+    "y": 1947,
+    "what": "The salt method, as C. R. Rao told it in a lecture",
+    "p": 1
+   },
+   "body": [
+    "They’re Muslim families who’ve run from the killing in the city. The government has said it’ll feed them, and it’s hired contractors to do it. And one of the Secretaries looks at what the contractors are charging, and he doesn’t like the smell of it.",
+    "So do the obvious thing, na? Send somebody in to count.",
+    "Two statisticians fly to Delhi to do exactly that. And the guards at the gate won’t let them through. They aren’t from the community inside, and these aren’t the months for strangers.",
+    "Ruko. Stand there with them for a minute. You can’t go in, you can’t ask, and the only paper you’ve got was written by a man you don’t trust. What do you do?",
+    "One thing they did have. Back in Calcutta they’d gone from house to house, asking families what they cook and how much of it. So they knew, roughly, what one person gets through in a day.",
+    {
+     "h": "Three answers from one bill"
+    },
+    "Now it’s just hisaab. Take the rice on the bill and divide it by what one person eats. That’s how many people there must be. Do it again with the dal. Do it again with the salt.",
+    "Same fort, same people. You’d expect the same answer three times, give or take.",
+    {
+     "fig": "bars",
+     "rows": [
+      [
+       "Rice",
+       30253
+      ],
+      [
+       "Pulses",
+       21122
+      ],
+      [
+       "Salt",
+       10891
+      ]
+     ],
+     "cap": "People inside the fort, going by each line of the bill. One fort, and three very different crowds."
+    },
+    {
+     "pick": "You have to write one number on the file. Which line do you believe?",
+     "o": [
+      [
+       "The rice",
+       "The contractors would’ve been delighted with you. Rice was the costly one, so every sack that never reached the kitchen was good money."
+      ],
+      [
+       "The one in the middle",
+       "It feels fair, and it’s how most arguments at home get settled. But why would the truth sit in the middle, when everybody pulling on this bill is pulling the same way?"
+      ],
+      [
+       "The salt",
+       "So did they. Now ask yourself what a cheat would’ve earned by adding to it."
+      ]
+     ]
+    },
+    "Think about it slowly, because it’s lovely. Who pads a bill with salt? It costs next to nothing. You’d have to invent a small mountain of it to buy yourself one good shawl.",
+    "And people can’t be very different about it. You can go without dal for a week if you must. Hardly anybody eats their food without salt, and nobody takes a second helping.",
+    "So it was the one line on the page that no one had bothered to lie about.",
+    {
+     "h": "But were they right?"
+    },
+    "You’d want to check. So did they. There was a smaller crowd across the city, at Humayun’s Tomb, and there a volunteer from the same community could walk in and count. They did the salt sum for that place too, and it agreed with the count.",
+    "The Secretary was pleased, and the salt’s number was the one he accepted.",
+    "I should tell you how I know this, though. The idea is put down to J. M. Sengupta of the Indian Statistical Institute. The story is C. R. Rao’s, from a lecture some forty years later, and I’ve only read a long piece of it that somebody copied out. And one good match at one tomb is a nice sign. It isn’t a law.",
+    "Your mother does this, by the way. She doesn’t ask how many of your friends came over while she was out. She looks at the sugar."
+   ],
+   "line": "Don’t ask the figure everybody’s watching. Ask the one nobody thought to fix.",
+   "ask": "They stood outside and worked out the inside from what went in. Turn it round: you’re the one shut in, with no window and no calendar. How would you know how many years had gone by?",
+   "s": [
+    [
+     "Rao’s 1989 lecture, quoted at length",
+     "https://www.dualnoise.com/2013/06/estimating-number-of-refugees-inside.html"
+    ],
+    [
+     "Who had the idea",
+     "https://mahabahu.com/statistics-in-search-of-truth/"
+    ],
+    [
+     "A professor at the same Institute tells it",
+     "https://www.inkl.com/news/data-and-the-quest-for-truth"
+    ]
+   ],
+   "read": [
+    "part",
+    "part",
+    "part"
+   ],
+   "proof": [
+    [
+     1,
+     "the three estimates based on rice, pulses and salt were, 30,253, 21,122, and 10,891 respectively."
+    ],
+    [
+     1,
+     "the guards did not allow them to go inside as they were not members of the same community as the refugees."
+    ],
+    [
+     1,
+     "Two statisticians who had experience in conducting sample surveys went to Delhi by air"
+    ],
+    [
+     1,
+     "They chose the smallest number based on salt"
+    ],
+    [
+     1,
+     "The experts had conducted household surveys in Calcutta"
+    ],
+    [
+     1,
+     "The statisticians used the same formula there and found that the salt estimate agreed with the number counted"
+    ],
+    [
+     1,
+     "in his 1989 lecture"
+    ],
+    [
+     2,
+     "The salt method arose out of an idea suggested by late J.M. Sengupta of ISI"
+    ],
+    [
+     3,
+     "As rice was the most expensive, its quantity was probably exaggerated."
+    ]
+   ],
+   "scene": {
+    "how": "opens",
+    "a": "gate",
+    "b": "crowd",
+    "light": "dusk",
+    "light2": "lamp",
+    "place": "city"
+   },
+   "tell": {
+    "tone": "friend",
+    "turn": 5,
+    "say": [
+     "दिल्ली में बँटवारे के दिन हैं, and you’re a clerk with a bill on your desk. So much rice, so much dal, so much नमक. It’s for the families sheltering inside लाल क़िला.",
+     "अब मुश्किल यह है कि अंदर कितने लोग हैं, nobody knows. The government has hired contractors to feed them, और bill कुछ ज़्यादा ही बड़ा लग रहा है. So send somebody in to count, है ना?",
+     "Two statisticians fly in to do just that. और gate पर guards उन्हें रोक देते हैं. They can’t go in, they can’t ask, और हाथ में बस वही bill है, जिस पर भरोसा नहीं.",
+     "पर एक चीज़ उनके पास थी. They had done house surveys in Calcutta, so they knew roughly how much one person eats in a day. तो bill का चावल लो, एक आदमी की ख़ुराक से भाग दो, and you get the number of people. Then do it with the dal. फिर नमक से.",
+     "चावल बोला, a little over thirty thousand. दाल बोली, twenty-one thousand. और नमक? Not even eleven thousand. One fort, और तीन अलग अलग भीड़.",
+     "They trusted the salt. सोचिए क्यों. Rice is expensive, so every extra sack is money in somebody’s pocket. पर नमक बढ़ाकर किसी को क्या मिलेगा? It was the one line nobody had bothered to lie about.",
+     "फिर उन्होंने इसे परखा भी. At Humayun’s Tomb there was a smaller crowd, and a volunteer could walk in and count. नमक वाला हिसाब और असली गिनती मिल गई. This is C R Rao’s story, told some forty years later, और मैंने उसका एक हिस्सा ही पढ़ा है.",
+     "तो बाहर खड़े लोगों ने अंदर का हाल जान लिया, just from what went in. अब उल्टा सोचिए. You’re the one shut inside, with no window and no calendar. कितने साल निकल गए, how would you know?"
+    ]
+   }
+  },
+  {
+   "key": "seventeen-springs-by-taste",
+   "sub": "lesson",
+   "topic": "bio",
+   "voice": "quiet",
+   "mood": "calm",
+   "idea": "a cicada underground counts years by the sap in a root",
+   "answer": "When the tree above her buds, the thin water in its roots turns rich for a little while, and that is how a year reaches her.",
+   "top": "She has never seen a spring",
+   "turn": [
+    "May, at night, under a tree in America. The ground is moving.",
+    "Small brown creatures are climbing out of it, and making for the trunk. They went down as babies. They are seventeen."
+   ],
+   "origin": {
+    "who": "Richard Karban and two others, University of California, Davis",
+    "y": 2000,
+    "what": "How 17-year cicadas keep track of time",
+    "p": 1
+   },
+   "body": [
+    "Each one finds a place on the bark and holds on. Its back splits. Something soft and white pulls itself out, and waits for its wings to dry.",
+    "It’s a periodical cicada. It has five or six weeks now, and then it will die.",
+    {
+     "h": "Before tonight, a root"
+    },
+    "She found the root the summer she hatched, about two feet down, and she has been drinking from it ever since.",
+    "No light comes there. Nobody tells her anything.",
+    "And still, all over the wood, they choose the same few nights. A year too soon, and she would come up alone.",
+    "She can’t see the spring. She can taste it.",
+    "When the tree above her buds, the thin water in its roots turns rich for a little while, and that is how a year reaches her.",
+    "Thin. Thin. Then rich.",
+    "One.",
+    {
+     "h": "The tree that lied"
+    },
+    "In California there was a man who wanted to know whether she was counting the years, or counting the tree.",
+    {
+     "who": "Richard Karban",
+     "q": "I’ve dreamed about tricking cicadas into emerging early for most of my adult life",
+     "by": "to Discover magazine, 2000",
+     "p": 2
+    },
+    "He and two others took young ones that were fifteen years old, and gave them peach trees to drink from. Then they made the trees have two springs in one year.",
+    "The insects came up a year early.",
+    "They had lived for sixteen years. They had tasted seventeen springs.",
+    "So it was the tree she trusted, all along. It had never given her a reason not to.",
+    {
+     "h": "Where she keeps the number"
+    },
+    "Nobody has found it. One taste a year, for longer than most dogs live, and something in her holds the count.",
+    {
+     "who": "Martha Weiss",
+     "q": "Where they’re putting their little chalk marks on the wall, we don’t know",
+     "by": "Georgetown University, 2024",
+     "p": 3
+    },
+    "Sometimes the count slips. When it does, it’s mostly by one year, or by four. Some of her cousins stop at thirteen. Why the numbers are so high is still being argued over.",
+    "And this was one trick, on one kind of tree. It tells you what she listens to. It doesn’t tell you how she remembers.",
+    "There’s a kind of knowing like hers in some houses. Somebody who hasn’t left the bed since winter says, one morning, that the mangoes must have come. They’ve smelled them on your hands.",
+    "Under the tree it’s nearly quiet now. The ground is full of small round holes, and the bark is covered in empty coats, each one still holding on."
+   ],
+   "line": "She never saw a single spring. She never missed one either.",
+   "ask": "She can take her time. It’s dark, and nobody is looking for her. How would you keep a count, past two million, with people watching you the whole way?",
+   "s": [
+    [
+     "The study’s own summary, 2000",
+     "https://bvbvf1.bib-bvb.de/vufind/PrimoRecord/cdi_proquest_miscellaneous_17813958"
+    ],
+    [
+     "Discover on Karban’s trick, 2000",
+     "https://www.discovermagazine.com/tree-sucking-clock-watchers-14666"
+    ],
+    [
+     "Scientific American, 2024",
+     "https://www.scientificamerican.com/article/how-do-periodical-cicadas-know-when-to-emerge"
+    ],
+    [
+     "The US farm department’s leaflet on them",
+     "https://gutenberg.org/cache/epub/59315/pg59315-images.html"
+    ]
+   ],
+   "read": [
+    "whole",
+    "part",
+    "part",
+    "part"
+   ],
+   "proof": [
+    [
+     1,
+     "We altered the seasonal cycles of trees supporting cicada nymphs and thereby induced premature metamorphosis"
+    ],
+    [
+     1,
+     "cicadas accomplish a consistently accurate 17‐year preadult development time by counting host seasonal cycles"
+    ],
+    [
+     2,
+     "I've dreamed about tricking cicadas into emerging early for most of my adult life"
+    ],
+    [
+     2,
+     "peach trees that had been manipulated to blossom twice every year"
+    ],
+    [
+     3,
+     "Each year as a tree buds and blossoms, its xylem is briefly richer in amino acids."
+    ],
+    [
+     3,
+     "Where they're putting their little chalk marks on the wall, we don't know"
+    ],
+    [
+     3,
+     "cicadas most commonly mistime their emergence by either one or four years"
+    ],
+    [
+     4,
+     "The adults live 5 or 6 weeks."
+    ],
+    [
+     4,
+     "When the proper night comes, in April or May, the nymphs leave the ground in vast numbers and head for upright objects."
+    ]
+   ],
+   "scene": {
+    "how": "under",
+    "a": "tree",
+    "b": "clock",
+    "light": "moon",
+    "light2": "leaf",
+    "place": "forest"
+   },
+   "tell": {
+    "tone": "story",
+    "turn": 5,
+    "say": [
+     "मई की रात है, and somewhere in America, the soil under a tree has started to stir. छोटे भूरे जीव बाहर आ रहे हैं, and they’re climbing the trunk. They went down as babies. अब उनकी उम्र है seventeen years.",
+     "हर एक की पीठ खुलती है. Something soft and white comes out. अब उसके पास पंख हैं, and five or six weeks. बस इतना ही समय.",
+     "इससे पहले बस एक जड़ थी. About two feet down, in the dark, she drank from that one root. न धूप पहुँचती है, न कोई ख़बर. And still they all come up on the same few nights.",
+     "वह बसंत देख नहीं सकती. But she can taste it. When the tree above her buds, the water in the root turns rich for a little while. एक बार वह स्वाद आया, मतलब एक साल गया.",
+     "California में Richard Karban ने इसे परखा. He chose some that had already done fifteen years down there, and gave them peach trees that had been made to flower twice in a year. पेड़ ने झूठ बोला, और उन्होंने मान लिया.",
+     "They came up a year early. उम्र सोलह साल की थी, but they had tasted seventeen springs. So she was never counting the years. वह पेड़ को गिन रही थी.",
+     "यह गिनती वह रखती कहाँ है, nobody has found out. कुछ घरों में भी कोई ऐसा होता है, who hasn’t left the bed since winter, and one morning says, आम आ गए होंगे. They smelled them on your hands.",
+     "She can take her time, क्योंकि वहाँ अँधेरा है, and nobody is looking for her. पर अगर आपको twenty lakh से भी आगे गिनना हो, with people watching you all the way, तो आप अपनी गिनती कहाँ छुपाएँगे?"
+    ]
+   }
+  },
+  {
+   "key": "man-who-prayed-in-steps",
+   "sub": "lesson",
+   "topic": "story",
+   "voice": "story",
+   "mood": "tense",
+   "idea": "nain singh measured tibet with a rosary of a hundred beads",
+   "answer": "At every hundredth step he lets one bead slip, and to anybody watching, he’s a pilgrim saying his prayers.",
+   "top": "The man who prayed in steps",
+   "turn": [
+    "A caravan from Ladakh is plodding across Tibet in the winter, towards Lhasa. One of the travellers keeps to himself. He walks a little apart, with a rosary in his hand and his lips moving.",
+    "The others leave him alone. You don’t interrupt a man at his prayers."
+   ],
+   "origin": {
+    "who": "Nain Singh of Milam, for the Survey of India",
+    "y": 1866,
+    "what": "The walk to Lhasa, as Peter Hopkirk tells it",
+    "p": 1
+   },
+   "body": [
+    "If you did, you might notice his feet. Each step is exactly as long as the one before it. Uphill, downhill, over stones, with a cold coming on.",
+    "You might even count his beads. A Buddhist rosary has a hundred and eight. His has a hundred.",
+    "At every hundredth step he lets one bead slip, and to anybody watching, he’s a pilgrim saying his prayers.",
+    {
+     "h": "The headmaster from Milam"
+    },
+    "His name is Nain Singh, and he runs the school in Milam, a village high up in Kumaon. He’s traded in Tibet. He can read and write the language.",
+    "The British have mapped India, and then the mountains stop them. Beyond is a great white patch on the paper, and the Viceroy has strictly forbidden his officers to go and fill it in.",
+    "So the Survey has brought two cousins down to Dehra Dun instead, and taught them to walk.",
+    "It sounds like nothing. Try it from your door to the corner shop. The same step every time, and somebody talking to you. Now do it for a year, and don’t lose count.",
+    "The rest went into the luggage. The cylinder of a prayer wheel is meant for a scroll of prayers. His had notes in it. He needed mercury to measure the stars by, so it was sealed up inside cowrie shells.",
+    {
+     "h": "Lhasa"
+    },
+    "He walks into the city in January. He stays about three months, and at night, when it’s clear, he goes out and looks at the sky.",
+    "Then one day he sees a man beheaded in public. The man had entered Lhasa without permission.",
+    "I don’t know what went through him. I haven’t found that he ever said. But nobody had given him permission either.",
+    "He finishes his measurements. In April he leaves, and he goes on counting.",
+    {
+     "h": "What he brought home"
+    },
+    "Peter Hopkirk, who wrote the book on these men, puts the walk at 1200 miles and 2,500,000 steps. Other tellings have more, and the books can’t agree on the length of his step: thirty-three inches in one, nearer thirty-one in another. I couldn’t open the Survey’s own report, so hold the total loosely.",
+    "His stars you can test for yourself. He worked out how far north Lhasa lies, and a modern atlas moves his answer by next to nothing.",
+    "The reports never gave his name. They called him the Pundit, the teacher, to keep him hidden. He was going to be needed again, and he did go again. Later on, London sent him its gold medal, with the name on it.",
+    "You’ve seen a man like him on the morning local. Eyes half shut, one hand on the strap, lips going. You thought that was a prayer too. It was the school fees, plus the gas, plus whatever he owes his brother."
+   ],
+   "line": "Nobody checks the sums of a man who seems to be praying.",
+   "ask": "Lhasa could take the head off a man it didn’t want. Suppose the man you want gone has the law, the police and the key to your house, and you mustn’t touch him. What have you got left?",
+   "s": [
+    [
+     "Peter Hopkirk on the pundits",
+     "https://www.pbs.org/wgbh/pages/frontline/shows/tibet/ascend/pundits.html"
+    ],
+    [
+     "More of Hopkirk, with the numbers",
+     "https://arrs.run/ARRS-root%20dir/AR_Himalaya.htm"
+    ],
+    [
+     "Derek Waller’s history of the pundits",
+     "https://core.ac.uk/download/232564131.pdf"
+    ],
+    [
+     "Kenneth Mason of the Survey on its explorers",
+     "https://wgbis.ces.iisc.ac.in/biodiversity/sahyadri/wgbis_info/Indian_explorers.htm"
+    ]
+   ],
+   "read": [
+    "part",
+    "part",
+    "part",
+    "part"
+   ],
+   "proof": [
+    [
+     1,
+     "At every hundredth pace a bead was slipped."
+    ],
+    [
+     1,
+     "the headmaster of a village school at Milam"
+    ],
+    [
+     1,
+     "the Ladakhi caravan men avoided questioning or talking to him at such times."
+    ],
+    [
+     1,
+     "the public beheading of another traveller who had entered Lhasa without permission."
+    ],
+    [
+     1,
+     "thirty-three inches in the case of Nain Singh."
+    ],
+    [
+     2,
+     "in which he had walked 1200 miles and counted 2,500,000 individual paces"
+    ],
+    [
+     2,
+     "the Viceroy's strict ban on British officers venturing there"
+    ],
+    [
+     3,
+     "with two thousand paces adding up to almost a mile"
+    ],
+    [
+     4,
+     "the Gold Medal of the Royal Geographical Society"
+    ]
+   ],
+   "scene": {
+    "how": "shadow",
+    "a": "person-walk",
+    "b": "map-pin",
+    "light": "ice",
+    "light2": "lamp",
+    "place": "hills"
+   },
+   "tell": {
+    "tone": "story",
+    "turn": 2,
+    "say": [
+     "Tibet की सर्दी है, and a caravan from Ladakh is on its way to Lhasa. One man walks a little apart. हाथ में माला है, होंठ हिल रहे हैं. Nobody disturbs him.",
+     "कोई ध्यान से देखता, he would notice the feet. Uphill or downhill, हर क़दम बिलकुल एक जैसा. And a rosary should have a hundred and eight beads. उसकी माला में बस एक सौ हैं.",
+     "हर सौवें क़दम पर वह एक मनका सरका देता है. To everyone else, he is praying. असल में वह रास्ता नाप रहा है.",
+     "नाम है Nain Singh, headmaster of a village school in Kumaon. The British wanted a map of Tibet, पर उनके अपने अफ़सरों को वहाँ जाने की मनाही थी. So in Dehra Dun, two cousins were taught how to walk. हर क़दम बराबर, however tired you are.",
+     "उनके prayer wheel में मंत्र की जगह notes छुपे थे. The mercury was sealed inside cowrie shells. जनवरी में वे Lhasa पहुँचे, and stayed about three months.",
+     "एक दिन उन्होंने देखा कि एक मुसाफ़िर का सिर सबके सामने काट दिया गया, because he had come into the city without permission. इजाज़त तो Nain Singh के पास भी नहीं थी. He finished his work, and in April he left, still counting.",
+     "He came home with about twenty-five lakh steps. कुछ किताबें इससे ज़्यादा भी कहती हैं, so hold that number loosely. The reports never gave his name. बस the Pundit लिखा था. Years later, London sent him a gold medal, और इस बार नाम के साथ.",
+     "Lhasa जिसे नहीं चाहता था, उसका सिर ले सकता था. But suppose the man you want gone has the law, the police, और आपके घर की चाबी भी. And you’re not allowed to touch him. तब आपके हाथ में क्या बचता है?"
+    ]
+   }
+  },
+  {
+   "key": "captain-becomes-a-verb",
+   "sub": "lesson",
+   "topic": "words",
+   "voice": "story",
+   "mood": "light",
+   "idea": "captain boycott, the man who was left alone until he was a word",
+   "answer": "Nobody has to touch him. They’ve only stopped: stopped reaping for him, stopped baking for him, stopped shoeing his horses.",
+   "top": "The man who became a verb",
+   "turn": [
+    "A man and his wife are walking behind a flock of sheep, in the west of Ireland, in October 1880. You can see that they aren’t used to it.",
+    "Behind them come two tall policemen in full uniform, with loaded guns. They’re guarding the shepherds."
+   ],
+   "origin": {
+    "who": "Bernard Becker, a London reporter who went to look",
+    "y": 1881,
+    "what": "Disturbed Ireland",
+    "p": 1
+   },
+   "body": [
+    "The man is Captain Boycott. He looks after Lord Erne’s land beside Lough Mask, and this autumn the tenants have asked him for lower rents. He’s told them to pay, or get out.",
+    "Nobody has to touch him. They’ve only stopped: stopped reaping for him, stopped baking for him, stopped shoeing his horses.",
+    {
+     "h": "One after another"
+    },
+    "The farm workers went first, and left the corn standing. Then the house servants came to say they were sorry, but the people were against it. The postman still brings the letters. He looks as if he’d rather not.",
+    "And last Tuesday, the laundress sent word that she was finished with them too. So the young ladies of the house have been out reaping, and somebody will have to see to the collars.",
+    "The reporter goes round asking why. People tell him they’re sorry for the family. But they “dare not” help.",
+    "Don’t step over that word. Some of them were brave. Some were only afraid of the neighbours, and from the road you couldn’t have told which was which.",
+    {
+     "h": "An army comes for the potatoes"
+    },
+    "Boycott writes to the newspapers in London. Fifty men come down from the north to save his crop, and around 900 soldiers come to save the fifty men.",
+    "The priest, Father John O’Malley, has told everybody to stay indoors. So the roads are empty and the shops are shut, and the column tramps through the village in driving rain with nobody to look at it. Almost nobody. There’s one old woman, leaning on a wall.",
+    {
+     "who": "Father O’Malley",
+     "q": "Did I not warn you to let the British army alone?",
+     "by": "as Michael Davitt told it, 1904",
+     "p": 2
+    },
+    "He tells her to be off home, before she hurts somebody.",
+    "Davitt had helped to start the whole campaign, so you’re hearing that from the winning side. The potatoes are on firmer ground.",
+    {
+     "fig": "bars",
+     "rows": [
+      [
+       "What the crop was worth",
+       350
+      ],
+      [
+       "What it cost to save",
+       10000
+      ]
+     ],
+     "cap": "In pounds. This is a later historian’s figure, and “up to” is his word. Davitt says 3500. Even then, they’d have done better to buy the potatoes."
+    },
+    {
+     "h": "The ugly word"
+    },
+    "All it needed now was a name. People give the priest the credit for that, though nobody wrote down the moment.",
+    "By 11 November a Dublin newspaper was already complaining about “the ugly word” that had been added to the English language. Boycotting. The man himself was still sitting in his house.",
+    "At the end of the month he and his wife left, in an army ambulance.",
+    "They came back the next August, and that’s the part I like. Nothing had been lost or stolen while they were away.",
+    "You’ve seen a small one. There’s a housing society where one uncle has fought with all four floors about the parking. Nobody says a word to him. But on Holi his doorbell doesn’t ring."
+   ],
+   "line": "He had the law, the police and an army. He couldn’t get a shirt washed.",
+   "ask": "It held because everybody was watching everybody. Now it’s Saturday evening, your week’s pay is in your pocket, and nobody’s watching. Who stops you?",
+   "s": [
+    [
+     "Becker’s letters from Ireland, 1881",
+     "https://gutenberg.org/files/19160/19160-h/19160-h.htm"
+    ],
+    [
+     "Michael Davitt’s account, 1904",
+     "https://igp-web.com/IGPArchives/ire/mayo/history/boycott.html"
+    ],
+    [
+     "A Mayo historian sorts man from myth",
+     "https://historyireland.com/?p=6391"
+    ],
+    [
+     "The word in a Dublin paper, 1880",
+     "https://wordhistories.net/2017/08/06/boycott-contemporary-account/"
+    ]
+   ],
+   "read": [
+    "part",
+    "part",
+    "part",
+    "part"
+   ],
+   "proof": [
+    [
+     1,
+     "Behind the shepherd were two tall members of the Royal Irish Constabulary in full uniform and with carbines loaded."
+    ],
+    [
+     1,
+     "Last Tuesday the laundress refused to wash for the family any longer."
+    ],
+    [
+     1,
+     "setting the young ladies to reaping and binding"
+    ],
+    [
+     1,
+     "the people have to say is that they are sorry, but that they 'dare not.'"
+    ],
+    [
+     2,
+     "Did I not warn you to let the British army alone?"
+    ],
+    [
+     2,
+     "it cost the sum of £3500 to the state and to the supporters of the expedition"
+    ],
+    [
+     2,
+     "the baker in the nearest town refused to serve Lough Mask House with bread"
+    ],
+    [
+     3,
+     "There were around 900 soldiers stationed in and around Ballinrobe and the Neale"
+    ],
+    [
+     3,
+     "it was reckoned that it had cost up to £10,000 to save a harvest worth at most £350"
+    ],
+    [
+     3,
+     "On 14 October 1880 Boycott wrote to the London Times setting out his predicament"
+    ],
+    [
+     3,
+     "found that nothing had been lost or stolen in their absence"
+    ],
+    [
+     4,
+     "the policy which has added the ugly word “Boycotting” to the English language."
+    ],
+    [
+     4,
+     "Thursday 11th November of that year"
+    ]
+   ],
+   "scene": {
+    "how": "over",
+    "a": "person-suit",
+    "b": "birdcage",
+    "light": "rain",
+    "light2": "brick",
+    "place": "field"
+   },
+   "tell": {
+    "tone": "story",
+    "turn": 2,
+    "say": [
+     "Ireland का पश्चिम, October, eighteen eighty. एक आदमी और उसकी पत्नी भेड़ें चरा रहे हैं, and they’re not very good at it. Behind them walk two tall policemen with loaded guns. पुलिस गड़रियों की रखवाली कर रही है.",
+     "नाम है Captain Boycott. He looks after a big landlord’s land, and he’s told the farmers, किराया पूरा दो, या निकलो.",
+     "गाँव वालों ने लड़ाई नहीं की. They just stopped. The farm workers left, then the servants in the house. The baker won’t send bread. लोहार घोड़ों को नाल नहीं लगाता. And last Tuesday, धोबिन ने भी मना कर दिया.",
+     "A reporter asks them why. लोग कहते हैं, दुख तो है, but they dare not help. Remember that too. कुछ लोग बहादुर थे, and some were only afraid of the neighbours.",
+     "फिर fifty आदमी बाहर से आते हैं उसके आलू निकालने, and about nine hundred soldiers come to guard those fifty. The priest, Father O’Malley, has told everybody to stay at home. सड़कें ख़ाली, दुकानें बंद, and it’s pouring. Only one old woman has come out to look, और वे उसी को डाँट देते हैं. मैंने कहा था ना, British army को तंग मत करना!",
+     "हिसाब लगाया गया, and it came to this. Three hundred and fifty pounds की फ़सल, and up to ten thousand pounds to save it.",
+     "By November, a Dublin newspaper was complaining that English had a new and ugly word. Boycotting. और वह आदमी अभी अपने ही घर में बैठा था.",
+     "यह चला इसलिए, because everybody was watching everybody. अब सोचिए, शनिवार की शाम है, your week’s pay is in your pocket, and nobody is watching you. तब आपको कौन रोकेगा?"
+    ]
+   }
+  },
+  {
+   "key": "two-faces-on-an-envelope",
+   "sub": "lesson",
+   "topic": "money",
+   "voice": "friend",
+   "mood": "warm",
+   "idea": "labourers saved more when their money sat in two sealed envelopes",
+   "answer": "So who stops you? Your own two children, looking up at you from the paper, and a second envelope that’s still shut.",
+   "top": "Two small faces on an envelope",
+   "turn": [
+    "Chalo, Saturday. You’ve been on the site since Monday, and now somebody’s counting notes into your hand. 670 rupees. It’s the same every week.",
+    "You’d like to put a little of it away. You say so every Saturday. By Monday it’s gone, and you couldn’t even tell me where."
+   ],
+   "origin": {
+    "who": "Dilip Soman and Amar Cheema",
+    "y": 2011,
+    "what": "Earmarking and partitioning",
+    "p": 1
+   },
+   "body": [
+    "Arre, don’t feel bad. There isn’t a bank in your town. And money at home is like a plate of jalebi on the table. Nobody ate it. It just got less.",
+    "Two researchers went to a building project like yours, in rural India, and found 146 labourers who’d try something. Each of them was the only one earning at home. Each had two small children. Before this they were putting away less than one rupee in a hundred.",
+    "Here’s the plan. On payday somebody comes to your house. You hand over forty rupees, or eighty. It goes into an envelope, the envelope gets sealed, and it stays with you. That’s all. It’s your money. Tear it open tonight if you like.",
+    {
+     "h": "What was printed on it"
+    },
+    "But for some of the men there was something on that envelope. A photograph. Their own children.",
+    "And for some, the money went into two envelopes instead of one. Same forty rupees. Twenty here, twenty there. Bas, that’s the whole trick.",
+    {
+     "pick": "After fourteen weeks, which of the two had done more for the savings?",
+     "o": [
+      [
+       "The children’s faces",
+       "I’d have said so too. They did help, by about forty-six rupees. The plain second envelope did nearly four times that."
+      ],
+      [
+       "The second envelope",
+       "Sahi pakde. The boring one won, and it wasn’t even close."
+      ]
+     ]
+    },
+    {
+     "fig": "pairs",
+     "cols": [
+      "One envelope",
+      "Two envelopes"
+     ],
+     "rows": [
+      [
+       "No photo",
+       230,
+       377
+      ],
+      [
+       "Their children’s photo",
+       251,
+       450
+      ]
+     ],
+     "cap": "Rupees saved, on average. The photo alone moves things a little. Going from one envelope to two is the big jump."
+    },
+    "So who stops you? Your own two children, looking up at you from the paper, and a second envelope that’s still shut.",
+    "Socho. You open the first one, because something couldn’t wait. Fine, it happens. If there’s only one, that’s the end of it. It’s open now, so you may as well.",
+    "With two, you’re standing there again. You’ve got to decide all over again, with the first one lying torn on the bed.",
+    {
+     "h": "Now the small print"
+    },
+    "They opened them all the time. Ask the men for forty, and in any week about 59% had torn at least one. Ask for eighty, and it was 85%. Bigger promise, more torn paper. And the ones who’d promised eighty ended up with hardly any more than the ones who’d promised forty.",
+    "It’s one site, for fourteen weeks. And a person came to the door every Saturday, which your cupboard won’t do for you. Did the photos work by guilt, or by reminding a man what he was saving for? They say honestly that they couldn’t tell.",
+    "Your nani could’ve told them about the envelopes, though. There was the dabba behind the rice, and the knot in her saree, and one old note lying flat in the Ramayana. You thought she’d forgotten where she kept things."
+   ],
+   "line": "You’ll break one promise to yourself. So make two small ones.",
+   "ask": "But all of that needs you there, awake, looking at the paper. What stops things when there isn’t a second to spare, and nobody’s left to decide?",
+   "s": [
+    [
+     "Soman and Cheema’s paper, 2011",
+     "https://www.russellsage.org/sites/default/files/u137/jmr-C-s014-s021-online.pdf"
+    ]
+   ],
+   "read": [
+    "part"
+   ],
+   "proof": [
+    [
+     1,
+     "Participants were 146 laborers earning weekly wages"
+    ],
+    [
+     1,
+     "670 rupees, or US$15.50, per week paid in cash each Saturday"
+    ],
+    [
+     1,
+     "the savings envelopes had photographs of their children printed on them"
+    ],
+    [
+     1,
+     "the amount was partitioned equally into two envelopes."
+    ],
+    [
+     1,
+     "(Mno partition = 230 vs. Mpartition present = 377"
+    ],
+    [
+     1,
+     "Mno partition = 251 vs. Mpartitioned = 450"
+    ],
+    [
+     1,
+     "Mno partition = 241 vs. Mpartitioned = 414"
+    ],
+    [
+     1,
+     "Xlow target = 59% vs. Xhigh target = 85%"
+    ],
+    [
+     1,
+     "we were unable to disentangle these two mechanisms"
+    ]
+   ],
+   "scene": {
+    "how": "opens",
+    "a": "envelope",
+    "b": "parent-child",
+    "light": "paper",
+    "light2": "sun",
+    "place": "room"
+   },
+   "tell": {
+    "tone": "friend",
+    "turn": 4,
+    "say": [
+     "चलो, शनिवार है. You’ve worked on the site all week, and now there’s six hundred and seventy rupees in your hand. हर शनिवार सोचते हो, इस बार कुछ बचाऊँगा. By Monday it’s gone.",
+     "बुरा मत मानो. There isn’t a bank in your town. और घर में रखा पैसा मेज़ पर रखी जलेबी जैसा है. Nobody ate it, बस कम होती जाती है.",
+     "Dilip Soman and Amar Cheema went to a building project in rural India, and asked one hundred and forty-six मज़दूर, कुछ आज़माओगे? Every payday someone comes to your house. Forty rupees या eighty, sealed in an envelope, and it stays with you. फाड़ना चाहो तो आज ही फाड़ लो.",
+     "कुछ लिफ़ाफ़ों पर एक photo छपी थी. Their own children, looking straight at them. और कुछ लोगों को वही पैसे दो लिफ़ाफ़ों में मिले. Same money, बस दो हिस्से.",
+     "अब बताओ, किससे ज़्यादा बचा? I would have said the photo. उससे फ़र्क़ पड़ा, पर थोड़ा. It was the plain second envelope that did it. After fourteen weeks, एक लिफ़ाफ़े वालों के पास थे two hundred and forty-one rupees, and the others had four hundred and fourteen.",
+     "क्यों? क्योंकि पहला फट भी गया, तो दूसरा अभी बंद है. So the question comes back, and the first one is right there, torn.",
+     "वैसे लिफ़ाफ़े खुलते रहे, every single week. And this was one place, for fourteen weeks. पर नानी को यह पहले से पता था, है ना? One note behind the rice, एक साड़ी की गाँठ में, and one inside the Ramayana.",
+     "पर इस सब के लिए तुम्हारा वहाँ होना ज़रूरी है, awake, looking at the paper. What if there isn’t a second to think? जब फ़ैसला करने वाला कोई बचा ही न हो, then what stops things?"
+    ]
+   }
+  },
+  {
+   "key": "brake-that-wants-to-be-on",
+   "sub": "lesson",
+   "topic": "how",
+   "voice": "story",
+   "mood": "grim",
+   "idea": "a train brake that comes on by itself when the train breaks",
+   "answer": "On a train built that way, coming apart is the very thing that puts the brake on.",
+   "top": "The brake that wants to be on",
+   "turn": [
+    "On 12 June 1889, a holiday train stops on a hill outside Armagh, in the north of Ireland. There are about 940 people on it. Most of them are children, and they’re going to the sea.",
+    "The engine can’t pull them any further. Mr Elliott, who’s in charge, climbs down to look."
+   ],
+   "origin": {
+    "who": "George Westinghouse of Pittsburgh",
+    "y": 1872,
+    "what": "Patent 124,404, steam-power air-brakes",
+    "p": 2
+   },
+   "body": [
+    "He has two choices. There’s another train coming up behind, and it could push. Or he could cut this one in two, take the front half on, and come back for the rest.",
+    {
+     "who": "James Elliott",
+     "q": "I calculated that, I should save time by dividing the train",
+     "by": "to the inquiry, 1889",
+     "p": 1
+    },
+    "So they part it behind the fifth carriage. Ten are left standing on the slope, with one hand brake screwed down at the back, and stones behind some of the wheels.",
+    "You’d think they’d be safe enough. The train had brakes all the way along it.",
+    {
+     "h": "What the pipe was doing"
+    },
+    "Those brakes worked by sucking. A pipe ran the whole length of the train, the engine drew the air out of it, and that pulled the blocks against the wheels. They held for as long as the pipe was whole.",
+    "To part the train, you have to open the pipe. On ten carriages, every block let go.",
+    "Then the front half eased back a little before it pulled away. It was only a bump. The stones were crushed, and the carriages began to roll, down the hill, towards the train that was coming up.",
+    "Seventy-eight people died.",
+    {
+     "h": "Somebody had already turned it round"
+    },
+    "The inspector, Major-General Hutchinson, thought Elliott was the one most to blame for that morning. He also wrote that another kind of brake would in all human probability have prevented it.",
+    "It wasn’t a dream of his. George Westinghouse had patented one in America seventeen years earlier.",
+    "Look at how little he changed. He put a small tank of air under each carriage. If a carriage comes loose, by accident or any other way, a port opens, and the air from its own tank goes straight to its own brake.",
+    "Nobody has to notice. Nobody has to run. On a train built that way, coming apart is the very thing that puts the brake on.",
+    "It has its price. A brake like that can’t tell a disaster from a leak. So it stops you for both, and sometimes a whole train stands in a field for an hour while a man with a torch looks for a hole.",
+    {
+     "h": "The chain over your window"
+    },
+    "You’ve slept under it. The red chain in the coach, with the fine printed next to it. It isn’t a bell for the driver. When somebody pulls it because Mausi is still on the platform, they’re making a break in the pipe. The air goes out, and the train does the rest."
+   ],
+   "line": "The safest brake is the one that has to be held off.",
+   "ask": "You’ve got a brake like that in you. One bad fright and it’s on, and it can stay on long after the danger has gone. How do you get a fear to let go?",
+   "s": [
+    [
+     "The official inquiry into Armagh, 1889",
+     "https://sinton-family-trees.com/armagh-disaster/report.php"
+    ],
+    [
+     "Westinghouse’s patent, 1872",
+     "https://patents.google.com/patent/US124404"
+    ],
+    [
+     "What the chain in your coach does",
+     "https://m.indiarailinfo.com/faq/post/1949"
+    ]
+   ],
+   "read": [
+    "part",
+    "part",
+    "whole"
+   ],
+   "proof": [
+    [
+     1,
+     "ARMAGH TRAIN DISASTER on 12th June 1889"
+    ],
+    [
+     1,
+     "with about 940 passengers, children and adults."
+    ],
+    [
+     1,
+     "I calculated that, I should save time by dividing the train"
+    ],
+    [
+     1,
+     "the train was then divided between the fifth and sixth vehicles from the engine"
+    ],
+    [
+     1,
+     "fitted throughout with the non-automatic vacuum brake"
+    ],
+    [
+     1,
+     "doing this of course released all the brake blocks"
+    ],
+    [
+     1,
+     "The bump received by the rear portion of the train when the driver set back slightly"
+    ],
+    [
+     1,
+     "no less than 78 deaths of passengers"
+    ],
+    [
+     1,
+     "would in all human probability have been prevented"
+    ],
+    [
+     2,
+     "when a car becomes disconnected from the train by accident or otherwise,"
+    ],
+    [
+     2,
+     "by which the air from such auxiliary reservoir will be admitted freely to the brake-cylinder,"
+    ],
+    [
+     3,
+     "The alarm chain in a passenger coach is designed to create a break in the continuity of the brake pipes"
+    ]
+   ],
+   "scene": {
+    "how": "still",
+    "a": "train",
+    "light": "grey",
+    "place": "hills"
+   },
+   "tell": {
+    "tone": "sad",
+    "turn": 5,
+    "say": [
+     "June, eighteen eighty-nine. Ireland के Armagh शहर के बाहर, a train has stopped on a hill. It’s a holiday train, बच्चों से भरी हुई, going to the sea. इंजन से अब और नहीं खिंच रही.",
+     "Mister Elliott has two choices. पीछे एक और train आ रही है, it could push them. Or he could cut this one in two, आधी आगे ले जाओ, और बाक़ी के लिए लौट आओ. He thinks this will save time.",
+     "तो ten डिब्बे ढलान पर खड़े रह गए, with one hand brake, and some stones behind the wheels.",
+     "उस train के brake एक pipe के सहारे चलते थे. As long as the pipe is whole, the brakes hold. Train को अलग करने के लिए pipe खोलनी पड़ी, and on ten carriages, every brake let go. हल्का सा धक्का लगा. The stones were crushed. डिब्बे नीचे लुढ़कने लगे, towards the train that was coming up.",
+     "उस दिन seventy-eight लोग घर नहीं लौटे.",
+     "The inspector wrote that a different brake would almost certainly have prevented it. और वह brake बन चुका था. George Westinghouse had put a small tank of air under every carriage. If a carriage breaks loose, उसकी अपनी हवा उसका brake लगा देती है. Breaking apart is what stops it.",
+     "आप उसके नीचे सो चुके हैं. खिड़की के ऊपर वह लाल chain. It isn’t a bell for the driver. खींचते ही pipe में रास्ता खुलता है, the air goes out, and the train stops itself.",
+     "ऐसा एक brake आपके अंदर भी है. One bad fright, और वह लग जाता है, and it can stay on long after the danger is gone. उस डर से कोई कैसे कहे कि अब छोड़ दो?"
+    ]
+   }
+  },
+  {
+   "key": "bodhana-eleven-blitz-silver",
+   "sub": "sport",
+   "mood": "warm",
+   "idea": "bodhana sivanandan, eleven, wins silver at the world blitz",
+   "top": "She was five, and her father was getting ready to throw some old things out. There was a chess set in the pile.",
+   "turn": [
+    "On Wednesday in Istanbul, Bodhana Sivanandan played for the women’s world title in blitz, the kind of chess where a whole game is over in minutes. She’s 11. On the first day she’d beaten three women who have been world champions, and Koneru Humpy was one of them.",
+    "She lost the final 3-1 to Zhu Jiner of China. But nobody so young has ever won a medal at a senior world championship."
+   ],
+   "line": "Before you throw out the box, let the five-year-old look in it.",
+   "more": [
+    "The third game ended in an argument. Zhu stopped it and claimed a draw, because the same position had come up three times. On the broadcast, Tania Sachdev said the claim was right but the way it was made was wrong. The English federation was still waiting to hear from the people who run world chess.",
+    "Bodhana lives in Harrow, in London. Her parents came to Britain from Tiruchirappalli in 2007. She started playing in the lockdown, when there wasn’t much else for a five-year-old to do."
+   ],
+   "s": [
+    [
+     "ChessBase",
+     "https://en.chessbase.com/post/british-schoolgirl-11-wins-silver-at-world-blitz-championship"
+    ],
+    [
+     "IANS",
+     "https://ianslive.in/zhu-jiner-wins-world-blitz-championship-11-year-old-bodhana-sivanandan-makes-history-by-claiming-silver--20261230232807"
+    ],
+    [
+     "Wikipedia",
+     "https://en.wikipedia.org/wiki/Bodhana_Sivanandan"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "found a chess set among belongings her father was preparing to throw away."
+    ],
+    [
+     1,
+     "the youngest player ever to win a medal at a senior individual world chess championship."
+    ],
+    [
+     1,
+     "The claim is right, but the method is wrong."
+    ],
+    [
+     2,
+     "11-year-old Bodhana emerged as the star of the event as she stunned everyone by reaching the final."
+    ],
+    [
+     2,
+     "Zhu Jiner won the title by winning 3-1 in the four-game final"
+    ],
+    [
+     3,
+     "Tiruchirappalli, Tamil Nadu, India, to the United Kingdom in 2007."
+    ]
+   ],
+   "scene": {
+    "how": "behind",
+    "a": "crates",
+    "b": "king",
+    "light": "steel",
+    "light2": "gold",
+    "place": "room"
+   },
+   "tell": {
+    "tone": "friend",
+    "turn": 1,
+    "say": [
+     "पाँच साल की थी वह, and her father was about to throw some old things out. उस ढेर में एक chess set पड़ा था.",
+     "अब सुनिए. On Wednesday in Istanbul, Bodhana Sivanandan was playing for the women’s world blitz title. She’s eleven. पहले ही दिन उसने तीन world champions को हराया, and one of them was our own Koneru Humpy.",
+     "Final वह हार गई, three to one. But at a senior world championship, no child of her age had ever stood on the podium.",
+     "तो पुराना डिब्बा फेंकने से पहले, let the five-year-old look inside."
+    ]
+   }
+  },
+  {
+   "key": "gurez-neighbours-dug",
+   "sub": "news",
+   "mood": "grim",
+   "idea": "gurez avalanche: the neighbours dug for days before word got out",
+   "top": "Last Sunday the snow came down on a village in Gurez, in Kashmir. The phones were already dead.",
+   "turn": [
+    "So nobody outside knew. People from Hussangam, close by, came with their bare hands and a few shovels, and they dug for days. On Thursday one of them found a signal and rang for help.",
+    "The army walked through the night and got there on Friday. In the whole valley, 73 people have died since Christmas, and ten are still missing. Most of them lived in that one village, Gund Gul Sheikh."
+   ],
+   "line": "For four days, the rescue was the neighbours.",
+   "more": [
+    "The army, the air force, the police and the disaster force are all there now. On Friday 120 people were taken out, and a teenager was found alive in the snow. The injured are being treated in hospitals lower down.",
+    "The families had put away food for the whole winter, about six months of it, and that’s under the snow as well. Those who are out have lost their houses and their stores together. Helicopters fly when the weather lets them."
+   ],
+   "s": [
+    [
+     "The Tribune",
+     "https://www.tribuneindia.com/news/india/13-found-dead-in-another-remote-village-as-twin-gurez-avalanche-toll-climbs-to-61/"
+    ],
+    [
+     "The Express Gazette",
+     "https://www.express-gazette.com/world/kashmir-villagers-dug-survivors-from-the-snow-for-days-before-help-arrived-350375"
+    ],
+    [
+     "Kashmir Observer",
+     "https://kashmirobserver.net/2027/01/01/army-reaches-gurez-village-after-10-hour-trek-107-rescued/"
+    ],
+    [
+     "NationPress",
+     "https://www.nationpress.com/all/gurez-avalanche-wipes-out-six-months-of-food"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "73 killed in multiple snow tragedies since Dec 25"
+    ],
+    [
+     1,
+     "120 people were evacuated on Friday"
+    ],
+    [
+     1,
+     "The news of the tragedy reached the authorities on December 31 when locals managed to alert them."
+    ],
+    [
+     2,
+     "dug with their bare hands and a few shovels."
+    ],
+    [
+     2,
+     "Since mobile phones weren't working, we couldn't inform the administration."
+    ],
+    [
+     3,
+     "on foot during the night"
+    ],
+    [
+     4,
+     "We used to store six months' worth of supplies in one room, but it is all lost."
+    ]
+   ],
+   "ph": {
+    "u": "https://images-assets.nasa.gov/image/iss070e091714/iss070e091714~medium.jpg",
+    "w": 853,
+    "h": 1280,
+    "by": "NASA, Expedition 70 crew",
+    "lic": "NASA (public domain)",
+    "pg": "https://images.nasa.gov/details/iss070e091714",
+    "alt": "The Kashmir valley and the Himalayas around it, photographed from the International Space Station in February 2024."
+   },
+   "scene": {
+    "how": "still",
+    "light": "grey"
+   },
+   "tell": {
+    "tone": "sad",
+    "turn": 1,
+    "say": [
+     "पिछले रविवार को Kashmir के Gurez में एक गाँव पर बर्फ़ टूट पड़ी. The phones were already dead, so nobody outside knew.",
+     "पास के गाँव से लोग आए, a few shovels between them, and some just used their hands. They didn’t stop for days. गुरुवार को किसी को signal मिला, and he called for help.",
+     "The army walked through the night, और शुक्रवार को पहुँची. पूरी घाटी में seventy-three लोग जा चुके हैं, and ten are still missing. अब army, air force, police और पड़ोसी, सब साथ में ढूँढ रहे हैं."
+    ]
+   }
+  },
+  {
+   "key": "robot-in-the-staff-room",
+   "sub": "ai",
+   "mood": "warm",
+   "idea": "marks rose a little where ai was bought for teachers, not pupils",
+   "top": "It’s ten at night, and a teacher is making one worksheet three times: an easy one, a middling one and a hard one.",
+   "turn": [
+    "More than 350 school districts in America bought an AI for exactly that. It was for the teacher. The children never touched it.",
+    "Two years on, marks there had gone up a little more than in districts that hadn’t bought one, and most of all in middle-school maths. Poorer schools gained as much as richer ones. Nobody’s sure why, but the likeliest guess is that more children got work that fitted them."
+   ],
+   "line": "Maybe the best seat for the robot is in the staff room.",
+   "more": [
+    "Don’t order one tonight. These districts chose to buy it, and they were doing better than most to begin with. The economists tried to allow for that, but it isn’t the same as tossing a coin. And they know who bought it, not which teachers used it.",
+    "In Turkey, somebody did toss the coin. Over ten weeks the average mark didn’t move, and pupils of the weaker teachers did a little worse. It costs about four dollars a child, so the money isn’t the hard part. Knowing what to ask it for is."
+   ],
+   "s": [
+    [
+     "The Hechinger Report",
+     "https://hechingerreport.org/proof-points-ai-chatbots-teachers/"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "identified more than 350 districts that had purchased one of six teacher-facing platforms"
+    ],
+    [
+     1,
+     "create instructional materials like worksheets, quizzes and lesson plans"
+    ],
+    [
+     1,
+     "licensing the software costs about $4 per student"
+    ],
+    [
+     1,
+     "the study alone can't establish that differentiation is the main driver of the positive results"
+    ],
+    [
+     1,
+     "a randomized trial in Turkey by researchers at the University of Pennsylvania earlier this year"
+    ]
+   ],
+   "scene": {
+    "how": "behind",
+    "a": "exam-paper",
+    "b": "robot",
+    "light": "lamp",
+    "light2": "glass",
+    "place": "table"
+   },
+   "tell": {
+    "tone": "friend",
+    "turn": 1,
+    "say": [
+     "रात के दस बजे हैं, and a teacher is making the same worksheet three times. एक आसान, एक बीच की, एक मुश्किल.",
+     "America में three hundred and fifty से ज़्यादा school districts ने इसी के लिए AI ख़रीदा. It was for the teacher, बच्चों के लिए नहीं. Two years later, marks there had gone up a little more, most of all in maths. और ग़रीब schools को भी उतना ही फ़ायदा हुआ.",
+     "पक्का कोई नहीं जानता कि क्यों. In a trial in Turkey, the average didn’t move at all. But it’s a nice thought, कि robot की सबसे अच्छी जगह शायद staff room में है."
+    ]
+   }
+  },
+  {
+   "key": "makhfi-wherever-god",
+   "sub": "shayari",
+   "mood": "calm",
+   "idea": "zeb-un-nissa, shut in a fort, finds one god in every shrine",
+   "top": "Aurangzeb’s daughter signed her poems Makhfi. It means the hidden one.",
+   "turn": [
+    "When her brother rose against their father, she was locked up for helping him, and she spent the rest of her years in prison.",
+    "And this is what’s in the book that carries her name. She stands a mosque and a temple side by side, and finds the same God at home in both. She doesn’t argue it. She only says “mine”, twice."
+   ],
+   "line": "They built four walls round her, and she wouldn’t build one round God.",
+   "more": [
+    "The English is Jessie Duncan Westbrook’s, from 1913. She worked from Magan Lal’s version of the Persian, so you’re hearing the princess through two other people.",
+    "Scholars have also doubted whether every poem in the Book of the Hidden One is really hers, and nobody has settled it. Somebody wrote it down under her name, in any case, and somebody kept it.",
+    "Keep it for the evening when a voice at your table asks whose God it is."
+   ],
+   "s": [
+    [
+     "Her Diwan in English, 1913",
+     "https://sacred-texts.com/isl/zun/zun04.htm"
+    ],
+    [
+     "The same book at Global Grey",
+     "https://www.globalgreyebooks.com/ebooks/magan-lal_jessie-duncan-westbrook_diwan-of-zeb-un-nissa.epub"
+    ],
+    [
+     "Her life, at Persian Literature in Translation",
+     "https://persian.packhum.org/bio?anum=0224"
+    ],
+    [
+     "The translators’ introduction",
+     "https://sacred-texts.com/isl/zun/zun03.htm"
+    ]
+   ],
+   "proof": [
+    [
+     1,
+     "Wherever God is worshipped is my God."
+    ],
+    [
+     2,
+     "Wherever God is worshipped is my God."
+    ],
+    [
+     2,
+     "Or in the Temple pilgrim feet have trod,"
+    ],
+    [
+     3,
+     "was imprisoned after having been complicit in her brother Akbar’s unsuccessful rebellion"
+    ],
+    [
+     4,
+     "the hidden one"
+    ],
+    [
+     3,
+     "spent the rest of her years in prison."
+    ]
+   ],
+   "verse": {
+    "by": "Zeb-un-Nissa",
+    "years": "1638–1702",
+    "year": 1913,
+    "tr": "Jessie Duncan Westbrook, 1913",
+    "lines": [
+     "Whether it be in Mecca’s holiest shrine,",
+     "Or in the Temple pilgrim feet have trod,",
+     "Still Thou art mine,",
+     "Wherever God is worshipped is my God."
+    ],
+    "en": "In the shrine at Mecca or in the temple the pilgrims walk to, you are mine. Any place where God is worshipped, that is my God."
+   },
+   "scene": {
+    "how": "reaches",
+    "a": "mosque",
+    "b": "temple",
+    "light": "dusk",
+    "light2": "dawn",
+    "place": "night"
+   },
+   "tell": {
+    "tone": "poem",
+    "turn": 2,
+    "say": [
+     "औरंगज़ेब की बेटी ज़ेबुन्निसा को सात साल की उम्र में पूरा क़ुरान याद था। बड़ी होकर वह अपनी शायरी के नीचे मख़्फ़ी लिखने लगी। मख़्फ़ी, यानी छुपी हुई।",
+     "भाई ने पिता से बग़ावत की, बहन ने भाई का साथ दिया, और पिता ने उसे क़ैद कर दिया। बाक़ी उम्र वहीं कटी। और उसके नाम की किताब में यह लिखा है।",
+     "Whether it be in Mecca’s holiest shrine, or in the Temple pilgrim feet have trod, still Thou art mine, wherever God is worshipped is my God.",
+     "मक्का का सबसे पाक घर हो, या वह मंदिर जहाँ यात्री चलकर जाते हैं, तू हर जगह मेरा है। जहाँ भी ख़ुदा की इबादत होती है, वह मेरा ही ख़ुदा है।",
+     "उसके चारों तरफ़ दीवारें थीं, और उसने ख़ुदा के चारों तरफ़ एक भी नहीं उठाई। जब घर में कोई पूछे कि यह किसका भगवान है, तब यह पढ़ दीजिए।"
+    ],
+    "proof": [
+     [
+      4,
+      "she knew the Koran by heart"
+     ]
+    ]
+   }
+  }
+ ],
+ "hello": "सुप्रभात, रविवार है, so sit down with your chai. आज छोटी छोटी चीज़ें बड़े काम करने वाली हैं.",
+ "bye": "बस, आज इतना ही. अपना ध्यान रखिए, and go and look at the sugar.",
+ "mkt": {
+  "rows": [
+   {
+    "l": "Sensex",
+    "v": "82,154.55",
+    "ch": "−0.12%",
+    "d": "2027-01-01",
+    "s": [
+     "https://www.deccanherald.com/business/markets/stock-markets-end-first-trading-session-of-2027-on-bearish-note-amid-sharp-rally-in-oil-prices-4274401",
+     "https://www.nationpress.com/business/sensex-nifty-start-2027-marginally-lower"
+    ]
+   },
+   {
+    "l": "Nifty 50",
+    "v": "25,275.50",
+    "ch": "−0.14%",
+    "d": "2027-01-01",
+    "s": [
+     "https://www.deccanherald.com/business/markets/stock-markets-end-first-trading-session-of-2027-on-bearish-note-amid-sharp-rally-in-oil-prices-4274401",
+     "https://www.nationpress.com/business/sensex-nifty-start-2027-marginally-lower"
+    ]
+   },
+   {
+    "l": "USD/INR",
+    "v": "₹93.56",
+    "ch": "+0.11%",
+    "d": "2027-01-01",
+    "s": [
+     "https://www.etvbharat.com/en/business/rupee-vs-us-dollar-exchnage-rate-on-january-1-2027-enn27010101067",
+     "https://dailypioneer.com/business/rupee-slips-10-paise-as-crude-oil-jumps-over-7-amid-iran-tensions"
+    ]
+   },
+   {
+    "l": "Gold",
+    "v": "$3,584.70",
+    "ch": "+1.82%",
+    "d": "2026-12-31",
+    "s": [
+     "https://kavimarketbrief.substack.com/p/market-brief-dec-31-2026-priced-for",
+     "https://en.bloomingbit.io/feed/news/127788"
+    ]
+   },
+   {
+    "l": "Brent",
+    "v": "$90.33",
+    "ch": "+7.13%",
+    "d": "2026-12-31",
+    "s": [
+     "https://edgeconsultancykw.com/oil-update-31-december-2026/",
+     "https://kavimarketbrief.substack.com/p/market-brief-dec-31-2026-priced-for"
+    ]
+   }
+  ]
+ }
+}

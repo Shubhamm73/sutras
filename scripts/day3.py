@@ -73,6 +73,9 @@ def shelf():
             j = json.load(open(p, encoding='utf-8'))
             for c in j.get('posts') or j.get('cards') or []:
                 out.append({'k': c.get('key', ''), 'i': c.get('idea') or c.get('sh') or '', 't': c.get('top') or c.get('t', ''), 'd': n, 'tp': c.get('sub') or c.get('tp')})
+    p = os.path.join(C.ROOT, 'lib', 'threads.json')
+    if os.path.exists(p):
+        out += [{'k': c['key'], 'i': c['idea'], 't': c['top'], 'd': 'the reserve', 'tp': c['topic']} for t in json.load(open(p, encoding='utf-8'))['threads'] for c in t['posts']]
     out += [{'k': '', 'i': t.split(':')[0], 't': t, 'd': 'the starter lessons', 'tp': ''} for t in C.starter_titles()]
     return out
 
@@ -817,7 +820,7 @@ def bar_faults(d):
     """the reserve is for a morning that needs it. Until 25 December the file also carried the writer's own claims about each post (read,
     raised, cut): made-up ones passed, and writing them cost more than they gave"""
     keys = {e['k'] for e in shelf() if e.get('d') == 'the reserve'}
-    took = [p.get('key') for p in posts_of(d)[:N_POSTS[1]] if p.get('key') in keys]
+    took = [p.get('key') for p in posts_of(d)[:N_POSTS[1]] if p.get('key') in keys and not L.is_lesson(p)]   # a spare thread comes whole
     return [f'{len(took)} posts come from the reserve; {FROM_SHELF} at most, so it is still there on a morning that needs it: {", ".join(took)}'] if len(took) > FROM_SHELF else []
 
 

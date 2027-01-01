@@ -48,7 +48,7 @@ Three or four minutes, 400 to 800 words. It is one scene and one idea, not an ar
 - Say it aloud. If you'd never say it to a friend, it's wrong. Whole sentences, small words, one thought in a paragraph.
 - People do things. Ideas don't. "You skipped the gym" is somebody.
 - Each sentence needs the one before it. If it could stand alone as a headline, join it or cut it.
-- Hard words come after the thing they name, or not at all. {word|what it means} explains one where it stands.
+- No sentence longer than one breath, 38 words at most. Hard words come after the thing they name, or not at all.
 - "It isn't X. It's Y" is lovely once. In every lesson it's a machine. So are three short sentences in a row, a list of three, a paragraph that ends on a wise line, "here's the thing", "quietly".
 - Dry, never cute. Kind: never laugh at a caste, faith, region, body, gender or a private person.
 
@@ -58,7 +58,7 @@ Three or four minutes, 400 to 800 words. It is one scene and one idea, not an ar
 - *Forced:* ends on "trees let go too". A shared word is not an answer.
 - *Real:* "What happens when two people have both paid, and each is waiting for the other to stop?" and then an auction at a wedding, where exactly that happens.
 - **The test:** copy into `answer` the sentence of the next lesson that answers the question. Read the two together, aloud, to somebody who doesn't know the lessons. If you have to explain why they belong together, they don't.
-- Not six roads to one lesson. Each answer brings something new: agrees, doubts, turns it round, shows its price.
+- Six lessons, six different first words. Not six roads to one lesson. Each answer brings something new: agrees, doubts, turns it round, shows its price.
 - The thread has a **name** (two to five plain words) and a line that opens it.
 - **Yesterday's last question is waiting.** `--brief` prints it. Your first lesson answers it.
 - **Your own last question waits for tomorrow,** so find its answer today: `path.next` holds the idea and a page you opened.
@@ -68,10 +68,10 @@ Three or four minutes, 400 to 800 words. It is one scene and one idea, not an ar
 ## After the thread: today
 Four or five short posts, told as a friend: one to three of news, the rest from ai, sport and power, and at the very end one poem or shayari.
 - **top:** the ordinary side, something they did or heard. **turn:** what is really going on, in one to three short paragraphs, 40 to 90 words. Never tease. **line:** what they'd repeat at lunch. **more:** two or three paragraphs behind a tap.
-- News: only what a thoughtful friend would tell you. Two different sites, four days old at most, and a real photo on at least one post. If a year from now nobody would care, leave it out.
+- News: only what a thoughtful friend would tell you. Two different sites, four days old at most, and a real photo where a free one exists. If a year from now nobody would care, leave it out.
 - The poem goes to the poets `--brief` names. Say what the lines say, whole, and when they'd help. Never mend a poet's line.
-- Sad news: what happened, who is helping, and it stops. What follows a sad post is calm or warm.
-- Nothing is told twice, ever. A story that has moved on may continue: `after` names the earlier post, `new` what changed.
+- Sad news: what happened, who is helping, and it stops. Whatever follows a sad story, lesson or post, is calm or warm.
+- Nothing is told twice, ever, and what `--taken` finds in the library counts as told. A story that has moved on may continue: `after` names the earlier post, `new` what changed.
 
 ## Step by step
 **1. Start clean.** Fresh copy of main. If today is already published, stop.
@@ -92,14 +92,15 @@ Four or five short posts, told as a friend: one to three of news, the rest from 
 
 **9. Tell it aloud** (below).
 
-**10. Check.** `python3 scripts/check_day.py --incoming /tmp/day.json` until it passes, then once with `--live`, which opens every page. It prints the thread, question and answer, at the end: **read that, every time.** Fix by writing better, never by dropping a source. If it trips on a line you believe in, say it another way.
+**10. Check.** `python3 scripts/check_day.py --incoming /tmp/day.json` until it passes, then once with `--live`, which opens every page. It prints the thread, question and answer, at the end: **read that, every time.** Fix by writing better, never by dropping a source. If it trips on a line you believe in, say it another way. If it adds SOURCES NOT CHECKED, no page was opened: compare every proof with its page yourself.
 
 **11. Publish**, watch it go live, by 8 AM if you can. Late beats dull.
 
 ## Telling it aloud
 The day is heard too, in about 15 minutes: every story gets a `tell`, and it isn't the page read out. A lesson takes one and a half to two and a half minutes, a small story half a minute, 600 to 960 seconds in all.
-- The same voice as on the page: overheard, story, friend, quiet. **English and Hindi in one sentence**, as people here talk, from the first sentence: about half and half, Hindi in Devanagari, never a third or less. Numbers, years and money stay English, in words: "fifteen years", "nineteen seventy-one".
-- An overheard lesson and the poem are told nearly all in Hindi. The one verse that matters most stands in a paragraph of its own, letter by letter, because the voice recites it. Then what it says, piece by piece, and the question in the listener's mind.
+- The same voice as on the page: overheard, story, friend, quiet. **English and Hindi in one sentence**, as people here talk, from the first sentence: 40 to 50% Hindi over the day, in Devanagari. Numbers, years and money stay English, in words: "fifteen years", "nineteen seventy-one".
+- **Not the page's words:** never eight words in a row that stand on the page. The listener may have read it.
+- An overheard lesson and the poem are told nearly all in Hindi, and don't count in that share. The one verse that matters most stands in a paragraph of its own, letter by letter, because the voice recites it. Then what it says, piece by piece, and the question in the listener's mind.
 - **A lesson's telling ends on its question**, in other words than the page.
 - `hello` and `bye` are one warm sentence each. No story says "next".
 

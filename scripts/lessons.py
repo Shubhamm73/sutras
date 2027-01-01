@@ -509,7 +509,7 @@ def day_faults(d, live=False):
         out.append(f'{len(S)} short posts after the thread; {SHORTS[0]} or {SHORTS[1]}')
     nx = pa.get('next')
     if not (isinstance(nx, dict) and txt(nx.get('idea')) and isinstance(nx.get('s'), list) and nx['s'] and all(isinstance(x, list) and len(x) == 2 and re.match(r'^https://[^\s/]+\.[^\s/]+/\S+$', str(x[1])) for x in nx['s'])):
-        out.append('path.next is missing: {"idea": what answers the last question, "s": [["what it is", "https://the page you opened"]]}. A question nobody has an answer to is not left waiting')
+        out.append('path.next is missing or its page is not an https address: {"idea": what answers the last question, "s": [["what it is", "https://the page you opened"]]}. A question nobody has an answer to is not left waiting')
     # the topics take turns
     T = names()
     tp = [p.get('topic') for p in L]
@@ -585,9 +585,6 @@ def day_faults(d, live=False):
         out.append('no news today? One or two things a friend would tell you about this morning')
     if sub.count('shayari') + sub.count('poem') != 1 or S and S[-1].get('sub') not in ('shayari', 'poem'):
         out.append('the day ends on one poem or one shayari, after everything else')
-    ph = [p for p in S if p.get('sub') in ('news', 'sport')]
-    if ph and not any(p.get('ph') for p in ph):
-        out.append('no news or sport post has a real photo; look again on Wikimedia Commons for the place, the person or the thing itself')
     seen = {}
     for p in P:
         sc = p.get('scene') if isinstance(p.get('scene'), dict) else {}
