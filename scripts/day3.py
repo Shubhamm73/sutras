@@ -67,7 +67,7 @@ def past(before):
 def shelf():
     """ideas that are taken without having run: the gold posts, the reserve, the old library and the starter lessons"""
     out = []
-    for f, n in (('docs/gold.json', 'the gold posts'), ('lib/reserve.json', 'the reserve'), (os.path.join(C.DATA, 'bank.json'), 'the reserve'), ('lib/timeless.json', 'the library')):
+    for f, n in (('docs/gold.json', 'the gold posts'), ('docs/gold-thread.json', 'the gold posts'), ('lib/reserve.json', 'the reserve'), (os.path.join(C.DATA, 'bank.json'), 'the reserve'), ('lib/timeless.json', 'the library')):
         p = os.path.join(C.ROOT, f)
         if os.path.exists(p):
             j = json.load(open(p, encoding='utf-8'))
@@ -1270,6 +1270,8 @@ def brief(day=None):
     """everything the writer needs from the past, on one page: python3 scripts/check_day.py --brief"""
     ds = day or str(datetime.now(IST).date())
     ctx = context(ds)
+    if ds >= L.topics()['from']:
+        return brief6(ds, ctx)
     print(f'BEFORE YOU WRITE {ds}\n')
     pr = ctx['promise']
     if pr and pr[0]:
@@ -1296,9 +1298,9 @@ def brief(day=None):
             held.setdefault(x['id'], []).append(f'“{((q["verse"].get("roman") or q["verse"]["lines"])[0])}”')
     print('\nPOETS, longest waiting first. One of the two, the shayari or the poem, goes to “his list”; the other to one who should be better known.')
     for k in ('shayari', 'poem'):
-        for tag, L in ((f'{k}, his list', his[k][:HIS_TURN]), (f'{k}, should be better known', less[k][:3])):
+        for tag, Q in ((f'{k}, his list', his[k][:HIS_TURN]), (f'{k}, should be better known', less[k][:3])):
             print(f' {tag}:')
-            for x in L:
+            for x in Q:
                 print(f'  {x["n"]} ({x["years"]}), last {last.get(x["id"], "never")}. {x["idea"]}\n     '
                       + ('NO LINES of theirs may be printed: tell the life and the idea, with lines of our own (own: true). ' if x['lines'] == 'own' else 'Lines you may use: ') + x['may'])
                 for y in (x.get('start') or [])[:1]:
@@ -1339,6 +1341,46 @@ def brief(day=None):
         print('\nYESTERDAY’S TOPS, so today sounds different:')
         for x, t in tops:
             print(f'  {x} {t}')
+    return 0
+
+
+def brief6(ds, ctx):
+    """the same for a day with a thread of lessons: what waits, whose turn it is, and what was told"""
+    print(f'BEFORE YOU WRITE {ds}\n')
+    L.brief(ds, ctx)
+    pr = ctx['promise']
+    if pr and pr[0]:
+        print(f'\nPROMISED on {pr[1]}: “{pr[0].get("t")}” If it fits, one lesson or short post of today tells it: {pr[0].get("idea")}.')
+    lim = str(date.fromisoformat(ds) - timedelta(days=8))
+    R = [e for e in ctx['past'] if e.get('d', '')[:2] == '20' and e['d'] >= max(lim, FMT3) and e.get('tp') in ('news', 'power', 'cricket', 'sport', 'ai')]
+    print('\nNEWS, AI, SPORT, POWER of the last week. Tell none again. If one moved on, a post may continue it: after = its key, new = what changed.')
+    for e in R:
+        print(f'  {e["d"]}  {e["k"]}: {e["t"]}')
+    wait, yest = waiting_books(ds)
+    print('\nBOOKS for Shastras and Vedas, longest waiting first. When that topic has its turn, take one of these. Read each verse on its own page.')
+    seen, n = set(), 0
+    for sub in wait:
+        for b, last in wait[sub][:3]:
+            if b['id'] not in seen and b['id'] not in yest[sub]:
+                seen.add(b['id'])
+                print(f'  {b["n"]}, last {last or "never"}. Read it at {b["read"]}.' + (f' {b["note"]}.' if b.get('note') else ''))
+    sv = {v for k, v in ctx['printed'].items() if C.DEVA.search(k)}
+    print('  Verses already shown: ' + '; '.join(sorted(sv | set(books()['told']))))
+    his, less, last = poets(ds, ctx['W'])
+    must = not any(x and x.get('his') for q in past_days3(ds)[-1:] for p in posts_of(q) if p.get('sub') in ('shayari', 'poem') for x in [C.writer_of((p.get('verse') or {}).get('by'), ctx['W'])])
+    print('\nTHE POEM of today, one. ' + ('It goes to a poet of his list:' if must else 'Yesterday’s was one of his list, so today’s may also go to one who should be better known:'))
+    for k in ('shayari', 'poem'):
+        for tag, Q in ((f'{k}, his list', his[k][:3]), (f'{k}, should be better known', [] if must else less[k][:2])):
+            for x in Q:
+                print(f'  {tag}: {x["n"]} ({x["years"]}), last {last.get(x["id"], "never")}. {x["idea"]} '
+                      + ('NO LINES of theirs may be printed: lines of our own on their idea (own: true). ' if x['lines'] == 'own' else 'Lines you may use: ') + x['may'])
+                for y in (x.get('start') or [])[:1]:
+                    print(f'     a place to start: “{y["first"]}” ({y["from"]}); {" and ".join(y["read"])}')
+    print_asked(ctx)
+    pic = [f'{s.get("a")}+{s.get("b")}' for d in past_days3(ds) if d['date'] >= ctx['month'] for s in (p.get('scene') or {} for p in posts_of(d)) if s.get('a')]
+    if pic:
+        print('\nPICTURES of the last month, not again as the same pair: ' + ', '.join(pic))
+    print('\nTold since December is a long list. Before you open a page for an idea, ask python3 scripts/check_day.py --taken "onion farmer money order" "why mint feels cold" (as many at once as you like).')
     return 0
 
 
