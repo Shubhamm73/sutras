@@ -39,7 +39,8 @@ export const prompt=(q,L,l,verse)=>[{role:'system',content:`You answer a reader 
 Your first row is one word, by itself:
 ALL if the lines answer the question. PART if they answer only a part of what was asked. NO if they don’t, or if it is no question about them.${verse?' VERSE if the reader wants the verse itself written out.':''}
 After NO${verse?' or VERSE':''} write nothing more. After ALL or PART come the sentences:
-- 1 to 3 short, warm sentences, the way a wise friend talks. The first one answers exactly what was asked. If the true answer is no, it begins with no.
+- 1 to 3 short, warm sentences, the way a wise friend talks. The first one answers exactly what was asked. If the true answer is no, it begins with no. If the lines say that it isn’t settled, or that people don’t agree, the first sentence says so, and never a plain yes.
+- A line about others of its kind is no answer about this one: then the word is NO.
 - Each sentence on its own row, beginning with the numbers of the lines it rests on in square brackets, like: [2,5] The low end is 272 years.
 - Say only what the lines say. Never add a fact, number, name, date or cause of your own, and never draw a conclusion they don’t draw, even if you are sure of it.
 - ${l=='hi'?'Write in simple Hindi, in Devanagari.':l=='mix'?'Write in easy Hindi mixed with English, in Latin letters, the way the reader wrote.':'Write in plain English.'}
