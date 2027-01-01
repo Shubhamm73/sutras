@@ -1,6 +1,6 @@
 // The small helper behind Ask Sutras. It holds the OpenRouter key as a secret (OPENROUTER_KEY), set by the owner in Cloudflare, never here.
 { "name": "sutras-ask", "main": "worker.js", "compatibility_date": "2026-12-01", "compatibility_flags": ["global_fetch_strictly_public"],
   "services": [{ "binding": "APP", "service": "sutras" }],
-  "vars": { "SITE": "https://sutras.singh-shubhamm73.workers.dev", "ON": "yes", "PER_PHONE": "30", "PER_DAY": "600", "TRIAL": "2027-01h:f:0" },
+  "vars": { "SITE": "https://sutras.singh-shubhamm73.workers.dev", "ON": "yes", "PER_PHONE": "30", "PER_DAY": "600", "TRIAL": "2027-01i:y:0" },
   "durable_objects": { "bindings": [{ "name": "METER", "class_name": "Meter" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Meter"] }] }

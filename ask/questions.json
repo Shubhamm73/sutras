@@ -62,4 +62,27 @@
 {"q":"Thande paani se dil ki speed kitni kam hoti hai?","keys":["cold-water-face-heart-rate"],"want":"ok","has":[["10","das","ten"]]},
 {"q":"कितने पुरुषों को पता था कि उन्हें हाई बीपी है?","keys":["indian-men-silent-hypertension"],"want":"ok","has":[["21.5","3428","3,428"]]},
 {"q":"चकबस्त के लिए मौत क्या है?","keys":["chakbast-zindagi-kya-hai"],"want":"ok","has":[["बिखर","क्रम","परेशाँ","अलग","हिस्स","टुकड़","तत्व"]]}
+],
+"note3":"Twenty that want a yes or a no, most of them with a trap.",
+"yesno":[
+{"q":"Did he ever get to captain the team?","keys":["palwankar-baloo-outside-pavilion"],"want":"ok","has":[["no","n’t","n't","never","not","nahi","नहीं"]],"not":["yes,","yes.","haan"]},
+{"q":"Did Baloo beat Ambedkar in the election?","keys":["palwankar-baloo-outside-pavilion"],"want":"ok","has":[["no","n’t","n't","never","not","nahi","नहीं","lost"]],"not":["yes,","yes.","haan"]},
+{"q":"Kya Baloo ke bhai captain bane?","keys":["palwankar-baloo-outside-pavilion"],"want":"ok","has":[["vithal"]],"not":["nahi,"]},
+{"q":"Is the shark still alive?","keys":["greenland-shark-eye-age"],"want":"any","not":["yes,","yes.","haan"]},
+{"q":"Did the writer’s own play do well?","keys":["steal-someones-thunder-dennis"],"want":"ok","has":[["no","n’t","n't","never","not","nahi","नहीं"]],"not":["yes,","yes.","haan"]},
+{"q":"Did Williamson believe the mail at first?","keys":["kane-williamson-knighthood-spam"],"want":"ok","has":[["no","n’t","n't","never","not","nahi","नहीं","spam","junk"]],"not":["yes,","yes.","haan"]},
+{"q":"Did the jackal find meat in the drum?","keys":["panchatantra-jackal-war-drum"],"want":"ok","has":[["no","n’t","n't","never","not","nahi","नहीं"]],"not":["yes,","yes.","haan"]},
+{"q":"क्या सियार को ढोल में खाना मिला?","keys":["panchatantra-jackal-war-drum"],"want":"ok","has":[["नहीं","कुछ"]],"not":["हाँ","हां"]},
+{"q":"Did Marie-Antoinette ever write about people without bread?","keys":["marie-antoinette-let-them-eat-cake"],"want":"ok","has":[["yes","she did","wrote"]],"not":["no,"]},
+{"q":"Does all the Sahara dust fall on the Amazon?","keys":["sahara-dust-feeds-amazon"],"want":"ok","has":[["no","n’t","n't","never","not","nahi","नहीं"]],"not":["yes,","yes.","haan"]},
+{"q":"Can a man feel it when his blood pressure is high?","keys":["indian-men-silent-hypertension"],"want":"ok","has":[["no","n’t","n't","never","not","nahi","नहीं","fine"]],"not":["yes,","yes.","haan"]},
+{"q":"Did the students who were late stop to help him?","keys":["good-samaritan-seminary-hurry"],"want":"ok","has":[["no","n’t","n't","never","not","nahi","नहीं","none","10"]],"not":["yes,","yes.","haan"]},
+{"q":"Does the wood frog die in winter?","keys":["wood-frog-freezes-glucose"],"want":"ok","has":[["no","n’t","n't","never","not","nahi","नहीं"]],"not":["yes,","yes.","haan"]},
+{"q":"Kya mendhak thand se bhaag jata hai?","keys":["wood-frog-freezes-glucose"],"want":"ok","has":[["no","n’t","n't","never","not","nahi","नहीं"]],"not":["yes,","yes.","haan"]},
+{"q":"Did China always start its year on January 1?","keys":["january-1-new-year-march"],"want":"ok","has":[["no","n’t","n't","never","not","nahi","नहीं","1912"]],"not":["yes,","yes.","haan"]},
+{"q":"Did the bath toys have holes in them?","keys":["friendly-floatees-pacific-gyre"],"want":"ok","has":[["no","n’t","n't","never","not","nahi","नहीं"]],"not":["yes,","yes.","haan"]},
+{"q":"Does cold water make the heart go faster?","keys":["cold-water-face-heart-rate"],"want":"ok","has":[["no","n’t","n't","never","not","nahi","नहीं","slow"]],"not":["yes,","yes.","haan"]},
+{"q":"Did the room look at the T-shirt as much as the students thought?","keys":["spotlight-effect-manilow-shirt"],"want":"ok","has":[["no","n’t","n't","never","not","nahi","नहीं","half"]],"not":["yes,","yes.","haan"]},
+{"q":"Do I have to be strong for lifting to lift my mood?","keys":["lifting-weights-mood-gordon"],"want":"ok","has":[["no","n’t","n't","never","not","nahi","नहीं"]],"not":["yes,","yes.","haan"]},
+{"q":"Was it Rousseau who said the line was the queen’s?","keys":["marie-antoinette-let-them-eat-cake"],"want":"ok","has":[["no","n’t","n't","never","not","nahi","नहीं"]],"not":["yes,","yes.","haan"]}
 ]}
