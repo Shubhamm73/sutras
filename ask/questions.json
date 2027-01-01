@@ -46,7 +46,7 @@
 {"q":"Who moved the new year back to January?","keys":["january-1-new-year-march"],"want":"ok","has":[["gregory"]]},
 {"q":"Does the hymn say who made the world?","keys":["rig-veda-10-129-7-who-knows"],"want":"any"},
 {"q":"What did the T-shirt have on it?","keys":["spotlight-effect-manilow-shirt"],"want":"ok","has":[["manilow"]]},
-{"q":"Will I get free days if my signal goes for two hours?","keys":["trai-24-hour-outage-rule"],"want":"ok","has":[["24"]]},
+{"q":"Will I get free days if my signal goes for two hours?","keys":["trai-24-hour-outage-rule"],"want":"ok","has":[["24","four","4"]]},
 {"q":"What did the students on the path see?","keys":["good-samaritan-seminary-hurry"],"want":"ok","has":[["man","doorway","slump"]]},
 {"q":"How many of those who were late stopped to help?","keys":["good-samaritan-seminary-hurry"],"want":"ok","has":[["almost none","10","few"]]},
 {"q":"How much dust reaches the Amazon every year?","keys":["sahara-dust-feeds-amazon"],"want":"ok","has":[["27.7"]]},
@@ -60,6 +60,6 @@
 {"q":"Baloo ko kitni salary milti thi?","keys":["palwankar-baloo-outside-pavilion"],"want":"ok","has":[["4","chaar"]]},
 {"q":"Baloo ke kitne bachche the?","keys":["palwankar-baloo-outside-pavilion"],"want":"no"},
 {"q":"Thande paani se dil ki speed kitni kam hoti hai?","keys":["cold-water-face-heart-rate"],"want":"ok","has":[["10","das","ten"]]},
-{"q":"कितने पुरुषों को पता था कि उन्हें हाई बीपी है?","keys":["indian-men-silent-hypertension"],"want":"ok","has":[["21.5","21"]]},
+{"q":"कितने पुरुषों को पता था कि उन्हें हाई बीपी है?","keys":["indian-men-silent-hypertension"],"want":"ok","has":[["21.5","3428","3,428"]]},
 {"q":"चकबस्त के लिए मौत क्या है?","keys":["chakbast-zindagi-kya-hai"],"want":"ok","has":[["बिखर","क्रम","परेशाँ","अलग","हिस्स","टुकड़","तत्व"]]}
 ]}

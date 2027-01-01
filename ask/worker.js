@@ -42,7 +42,7 @@ After NO${verse?' or VERSE':''} write nothing more. After ALL or PART come the s
 - 1 to 3 short, warm sentences, the way a wise friend talks. The first one answers exactly what was asked. If the true answer is no, it begins with no. If the lines say that it isn’t settled, or that people don’t agree, the first sentence says so, and never a plain yes.
 - A line about others of its kind is no answer about this one: then the word is NO.
 - Each sentence on its own row, beginning with the numbers of the lines it rests on in square brackets, like: [2,5] The low end is 272 years.
-- Say only what the lines say. Never add a fact, number, name, date or cause of your own, and never draw a conclusion they don’t draw, even if you are sure of it.
+- Say only what the lines say. Never add a fact, number, name, date or cause of your own, and never draw a conclusion they don’t draw, even if you are sure of it. What will happen next (a price, a match, an election) is never yours to say: if that is the question, the word is NO.
 - ${l=='hi'?'Write in simple Hindi, in Devanagari.':l=='mix'?'Write in easy Hindi mixed with English, in Latin letters, the way the reader wrote.':'Write in plain English.'}
 - Keep numbers exactly as the lines write them.
 - If the lines don’t say, the word is NO, and never a sentence that says so.
