@@ -10,7 +10,7 @@ Each stage goes live when it is smooth on every tap at phone, tablet landscape a
 - [ ] 1 His own hand on it: S23, tablet, MacBook (Safari).
 - [x] 2 Three worlds (The sea; Money, up close; What people do), and stepping back to where every world hangs as a thread, at the head of Explore. A post's lowest floor is its world. Timed on a phone slowed down six times: under 2% of the frames come late.
 - [ ] 2 His own hand on the sea: S23 first, then tablet and MacBook. What isn't smooth there is made simpler.
-- [ ] 3 Ask Sutras: answers only from its own posts and their pages, on free models, while the app is for him.
+- [ ] 3 Ask Sutras: answers only from its own posts and their pages, on free models, while the app is for him. Built and checked at every size (1 Jan 2027), switched off. Left: his look at the pictures, his key in Cloudflare by his own hand, the forty questions, then `MORE.ask` to 1 and the line in privacy.html.
 - [ ] 4 A world, one step a day, after the fifteenth post.
 - [ ] 5 Six more worlds, two at a time.
 - [ ] Two extra floors for three posts a day, written with the edition: not in the rules yet.
