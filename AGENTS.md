@@ -13,11 +13,11 @@ Sutras turns an ordinary thing over and shows you the underside. Every post, pic
 | docs/FORMAT.md | what a day file holds (format 3) |
 | docs/SCENES.md, lib/scenes.json | how a post may open; written with the app |
 | scripts/day3.py, scripts/voice.py | the checker for a day and for how it sounds. `python3 scripts/check_day.py` is the way in |
-| scripts/extra.py | the checker of what a post gives beyond its telling: second turn, thread, verse words, year, something to try, the real thing, Sunday’s week. A faulty piece costs only itself |
+| scripts/extra.py | the checker of what a post gives beyond its telling: second turn, floors, thread, its place in a world, verse words, year, something to try, the real thing, Sunday’s week. A faulty piece costs only itself |
 | lib/scriptures.json | the books a shloka and a shastra come from, the four Vedas among them, and how often each may come |
 | scripts/make_links.py, data/links.json, lib/links-old.json | how the posts hang together: threads, years, words met before, stories that moved on. Made again with every day, never by hand; links-old holds the posts from before 1 January 2027 |
 | ask/, .github/workflows/ask.yml | the small helper behind Ask Sutras, apart from the site (docs/APP.md). Only free models, 600 calls a day; its key is a secret in Cloudflare, set by the owner's own hand |
-| data/worlds.json, scripts/worlds.py | the worlds: a few posts on one long moving picture, by hand; the checker looks every stop up in its day |
+| lib/worlds.json, data/worlds.json, scripts/worlds.py | the worlds: a few posts on one long moving picture. lib/ holds them as made by hand; data/ has the posts that joined since, and is made again with every day, never by hand; the checker looks every stop up in its day |
 | scripts/test_day3.py | proves the checker: gold passes, the old stiff cards and planted faults are caught |
 | scripts/import_day.py | publishes a day; leaves out a post that fails |
 | scripts/make_talk.py, data/audio/talk-DATE.json | the recording: each story in its own words, length and tone, one voice (Kore). Read with the free key, followed sound by sound by open listeners, mended, joined. Its head says how |

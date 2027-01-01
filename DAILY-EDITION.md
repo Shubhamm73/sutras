@@ -54,7 +54,7 @@ The reader is one person in India with a phone and a cup of chai. They are cleve
 - No conspiracy, no cheap cynic. The boring reason is often true.
 
 ## A second turn
-Many people hear the day first. If the voice has told them everything, the post is empty when they open it. So each post keeps one more true thing, and it stands in front once they've heard the story. It's a small post of its own, and it begins where the story ended.
+Whoever has heard the day finds a post empty if the voice told everything. So each post keeps one more true thing: a small post of its own, which begins where the story ended.
 
 | kind | what it brings |
 |---|---|
@@ -69,8 +69,13 @@ Many people hear the day first. If the voice has told them everything, the post 
 - **The telling never gives it away**, no name, no number, no hint. But whatever keeps somebody safe is said on the face and aloud.
 - It has its own `proof`. At least 14 of the 20 have one, no kind more than six times, a sad post never.
 
+## Floors
+Two or three posts of the day go on down. Under the second turn lie two more small posts, about 80 words each, and each answers what the one above makes a reader ask (`ask`): a wave of 25 metres: was it the only one? Then how does the sea build one?
+A floor goes deeper, never sideways. It has its own `proof`, and the telling keeps quiet about it too. Choose the stories where you kept on reading.
+
 ## What holds the days together
 - **thread:** each post hangs on a thread that `--brief` prints, or on a new one. `to` is the older post it touches, and `join` says what one does to the other: "Don't shake the room, said the last one. This one asks who left the window open." Never "a similar story". At least 12 posts have a `to`.
+- **world:** `--brief` lists the worlds, long pictures with posts hung along them. If a post truly belongs in one, say where it hangs.
 - **words:** on a shloka and on shayari, every word of the verse with its meaning, from a word-by-word page.
 - **when:** the year and the place, if the story has one.
 - **try:** one to three posts let the reader do something first: guess a number, choose, or name a tune from its knocks. Only where the answer surprises.
@@ -87,7 +92,7 @@ Make 20 posts. The first 15 are the day for a new reader: **one of every kind, a
 | man | Being a man: strength, anger, discipline, fear, fathers, friends, money, the body, what men don't say. Straight, warm, never macho, never at a woman's cost. If someone may need real help, say so. Leave `do` |
 | shayari | Urdu or Persian lines that help somebody through a hard day, and their deep meaning |
 | poem | The same care for a doha, a Hindi, an English or a world poem. Of shayari and poem, one goes to a poet of his list and one to a writer who should be better known (`--brief`) |
-| book | One small piece of a self-help book, a novel, a biography or a thinker: a scene or one idea, never the summary. The shelf changes every day |
+| book | One small piece of a self-help book, a novel, a biography or a thinker: a scene or one idea, never the summary |
 | saying | A line everybody quotes: who really said it, what it meant there, and how people use it wrongly. Check the origin on a page that did the digging |
 | people | What we do for one reason and call another. Marriage, pride, money between relatives, office, loneliness, weddings |
 | ai | What came out in the last two weeks and what it changes for an ordinary person, or a way to use it that saves an evening, with the words to type |
@@ -96,18 +101,18 @@ Make 20 posts. The first 15 are the day for a new reader: **one of every kind, a
 | news | Only what a thoughtful friend would tell you. If a year from now nobody would care, leave it out |
 | world | How the world works, from three different corners (three posts about your own nerves are one corner): physics, chemistry, biology, body, animals, plants, oceans, space, environment, maths, made things, cities, or a new one of yours. `--brief` lists who has waited longest |
 
-- **The three with `do`** (shloka, shastra, man) are for living, and the reader wants to use them. `do` is one small act for today, not three: "Ring that one person before lunch", never "be patient". Copy Sanskrit letter by letter from a good edition and check it on a second. Say plainly what the text says, the hard part too: if the verse says death, so does `en`. Never preach. With a Veda, say whose hymn it is and what it was sung for, read no modern science into it, and when scholars disagree about a word, say that.
+- **The three with `do`** (shloka, shastra, man) are for living, and the reader wants to use them. `do` is one small act for today, not three: "Ring that one person before lunch", never "be patient". Say plainly what the text says, the hard part too: if the verse says death, so does `en`. Never preach. With a Veda, say whose hymn it is and what it was sung for, read no modern science into it, and when scholars disagree about a word, say that.
 - If ai, sport, power or news has nothing real today, another kind takes its place, two at most. A truly big news day may have a second.
 - Put the posts in reading order. Never two of a kind side by side, at least two others between shloka, shastra, shayari and poem, the first one easy to love, short on top (95 characters) and never grim, the fifteenth quiet. **After a sad story the day comes back slowly:** a calm or warm post, then another, and nothing light or funny before that. So mark `mood` honestly (a poem about a lost child is grim too), two grim posts at most, and with one sad story at least seven posts are calm or warm (nine with two), because the app picks each reader's 15.
 - Look in India first: a fare from Kanpur beats a study in Chicago.
 - No two posts share an idea, a figure or a picture. No post mentions another, because every reader gets a different 15.
 - Nothing is told twice, ever. Look at the running stories: one that has moved on continues, `after` names the earlier post, and you tell only what changed.
-- `tomorrow` is one line about a post whose page is open in front of you (`s`) and whose card is full (step 3). No such post, no line. The next day keeps it, tells what turned out untrue, or lets it go.
+- `tomorrow` is one line about a post whose page is open in front of you (`s`) and whose card is full (step 3). No such post, no line.
 
 ## Step by step
 **1. Start clean.** Fresh copy of main. If today is already published, stop.
 
-**2. Look back.** `python3 scripts/check_day.py --brief` prints what was promised, whose turn it is, the threads, and what was told lately. For older days, `--taken "your idea" "another"` finds the nearest. The checker sees a repeat only in nearly the same words, so this is yours to do, before you open a page.
+**2. Look back.** `python3 scripts/check_day.py --brief` prints what was promised, whose turn it is, the threads, the worlds, what a reader asked in vain, and what was told lately. For older days, `--taken "your idea" "another"` finds the nearest. The checker sees a repeat only in nearly the same words, so this is yours to do, before you open a page.
 
 **3. Choose before you write.** This is where a day becomes good.
    Begin with somebody who wants something. What did people here do, say, hide or put up with this week? Who in the old story did what nobody expected? In today's news, who did what, and what did it cost them? List about 40 ideas, a line each. Then give the best ones a card in a scratch file:
@@ -118,11 +123,11 @@ Make 20 posts. The first 15 are the day for a new reader: **one of every kind, a
 
    If nobody stands in **who**, it's an article: look for another moment, or drop it. Go on with the best 25 or so.
 
-**4. Open the pages.** Finish each card from real pages, copy out the exact words it rests on, and find its second turn. If **who**, **really?** or **last** is still empty, it goes. Stop when 20 are full. News needs two different sites and a page from the last four days. If a page won't open, use another publisher, never a cached or archive copy. If your tool sums pages up, ask it for short exact quotes.
+**4. Open the pages.** Finish each card from real pages, copy out the exact words it rests on, and find its second turn, and for two or three the floors. If **who**, **really?** or **last** is still empty, it goes. Stop when 20 are full. News needs two different sites and a page from the last four days. If a page won't open, use another publisher, never a cached or archive copy. If your tool sums pages up, ask it for short exact quotes.
 
 **5. Write the faces.** Look at the pairs at the end of docs/GOLD.md again. Then write straight from the cards: `top` is **who** or **you** (six at most open on "you"), `turn` is **really?**, `line` is **last**. Keep **last** out of the turn, or the line has nothing left to give.
 
-**6. Read it once as somebody else**, all 20 in a row, as the tired person with the chai. Where did you stop? Cover each line: if nothing is lost, it only said the turn again. Don't polish a weak post: go back for another moment, or take a finished one that nobody has seen: `python3 scripts/check_day.py --shelf KIND` (two a day at most; copy it whole, with its key, and write its tell). When the faces stand, write the second turns, then more. Then read "Told aloud" in docs/GOLD.md and tell all 20, saying each aloud.
+**6. Read it once as somebody else**, all 20 in a row, as the tired person with the chai. Where did you stop? Cover each line: if nothing is lost, it only said the turn again. Don't polish a weak post: go back for another moment, or take a finished one that nobody has seen: `python3 scripts/check_day.py --shelf KIND` (two a day at most; copy it whole, with its key, and write its tell). When the faces stand, write the second turns, the floors, then more. Then read "Told aloud" in docs/GOLD.md and tell all 20, saying each aloud.
 
 **7. Pictures and markets.** docs/SCENES.md: choose how each post opens. News and sport get a real photo when a free one exists. Then `mkt`, five last closes, every day: leave out only a figure you can’t confirm, never the table.
 
@@ -156,9 +161,9 @@ Put the day on main as inbox/daily-reels-TODAY.json:
 4. Google Drive, for a tool signed in to the owner's account that can't reach GitHub: save it in the folder "Daily reels inbox" (https://drive.google.com/drive/folders/1P26X1FVUrgY979Cxv_HeG7wsgtW0L2Z5) as daily-reels-TODAY.json before 6:55 AM, touch nothing else there, and stop.
 5. None of these: hand the file to the person, to upload at https://github.com/Shubhamm73/sutras/upload/main/inbox.
 
-The workflow "Import today's feed" checks the day again, opens every source, and puts it live. A post that fails is left out, as long as 14 are left. A telling that fails costs that story its sound, a faulty second turn or thread only itself (`made.pieces`). Then "Make the spoken briefing" records the day, once, and the run holds the day for it, 20 minutes at most, so that both go live together: a run that seems to stand still is waiting.
-Watch it: https://api.github.com/repos/Shubhamm73/sutras/actions/runs?head_sha=YOUR_COMMIT_SHA (no sign-in needed). If it fails, .../check-runs/JOB_ID/annotations lists the reasons. Fix the file and push again, three times at most.
-**When data/day-TODAY.json is on main, a few minutes after your push, read its `made.bar`.** "passed" means it will be recorded. Anything else is a list of what's missing: the day has no recording until you put that right and push the whole file again, the same way, today.
+The workflow "Import today's feed" checks the day again, opens every source, and puts it live. A post that fails is left out, as long as 14 are left. A telling that fails costs that story its sound, a faulty second turn, floor or thread only itself (`made.pieces`). Then the day is recorded, once, and waits for that, 20 minutes at most: a run that seems to stand still is waiting.
+Watch it: https://api.github.com/repos/Shubhamm73/sutras/actions/runs?head_sha=YOUR_COMMIT_SHA. If it fails, .../check-runs/JOB_ID/annotations lists the reasons. Fix the file and push again, three times at most.
+**When data/day-TODAY.json is on main, a few minutes after your push, read its `made.bar`.** "passed" means it will be recorded. Anything else lists what's missing: no recording until you put that right and push the whole file again, today.
 All well: say nothing. Otherwise one short line: what was left out or failed, and whether there is a recording.
 
 ## Rehearsal

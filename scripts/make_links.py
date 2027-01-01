@@ -107,6 +107,8 @@ def write(extra=None):
     t = text(make(extra))
     if not os.path.exists(OUT) or open(OUT, encoding='utf-8').read() != t:
         open(OUT, 'w', encoding='utf-8').write(t)
+    import worlds   # the posts that hang in a world (data/worlds.json)
+    worlds.write(extra)
     return t
 
 

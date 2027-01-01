@@ -1,5 +1,5 @@
-"""What a post gives beyond its telling (docs/FORMAT.md, "More than the briefing"): the second turn, the thread, the words of a verse, the year,
-something to try, the real thing; and on Sundays the week joined up. scripts/day3.py calls it.
+"""What a post gives beyond its telling (docs/FORMAT.md, "More than the briefing"): the second turn, the floors under it, the thread, its place in a
+world, the words of a verse, the year, something to try, the real thing; and on Sundays the week joined up. scripts/day3.py calls it.
 A faulty piece never costs the post, the day or the recording: the writer is told to put it right, and the import takes only that piece out and
 names it in made.pieces.
 Standard library only.
@@ -15,7 +15,8 @@ SECOND_SAME, SECOND_LEAST = 6, 14       # of one kind in a day, and how many of 
 JOINED = 12                             # posts of a day that hang on an older one
 TRIES, REALS = 3, 3                     # a day, at most
 TUNES = ('jingle-bells', 'happy-birthday', 'twinkle', 'ode-to-joy', 'wedding-march', 'frere-jacques', 'mary-lamb')   # src/js/19-tunes.js
-PARTS = ('second', 'thread', 'words', 'when', 'try', 'real')
+FLOORED, FLOORS = (2, 3), 2             # posts of a day that go deeper, and how many floors each
+PARTS = ('second', 'floors', 'thread', 'world', 'words', 'when', 'try', 'real')
 CARE = re.compile(r'\b(doctor|poison\w*|ambulance|helpline|112|emergency|overdose|allerg\w+)\b', re.I)
 word = lambda t: re.findall(r"[^\W_]+", V.norm(t).lower())
 txt = lambda x: isinstance(x, str) and bool(x.strip())
@@ -31,64 +32,117 @@ def tame(p, name, *texts):
     return [f'{name} holds a character the page can’t show plainly (straight quotes, <, >, *, a backslash)'] if re.search(r'[<>`\\"*]', t) else [f'{name} still holds a placeholder'] if C.PLACEHOLDER.search(t) else []
 
 
-def as_post(p):
-    """the second turn as a post of its own, so that it is judged like any other face"""
-    s = p['second']
+def as_post(p, s):
+    """a second turn or a floor as a post of its own, so that it is judged like any other face"""
     return {**{k: p.get(k) for k in ('key', 'sub', 'mood')}, 'top': s.get('top'), 'turn': s.get('turn') or [], 'line': s.get('line'), 'idea': p.get('idea'), 'more': [],
             's': [*(p.get('s') or []), *(s.get('s') or [])], 'proof': s.get('proof') or [], 'verse': None, 'who': p.get('who'), 'work': p.get('work')}
 
 
-def second_faults(p, ctx):
+def said(x):
+    """every seven words in a row of a text"""
+    w = word(x if isinstance(x, str) else f'{x.get("q")} {x.get("a")}')
+    return [tuple(w[i:i + 7]) for i in range(len(w) - 6)]
+
+
+def small_faults(p, s, n, over):
+    """a small post of its own inside a post: a second turn or a floor. n: its name; over: the texts a reader has met before they come to it"""
     import day3 as D
+    out = []
+    if not (txt(s.get('top')) and len(s['top']) <= 150 and txt(s.get('line')) and len(s['line']) <= 115 and isinstance(s.get('turn'), list) and 1 <= len(s['turn']) <= 2 and all(map(txt, s['turn']))):
+        return [f'{n} has a top (150 characters at most), a turn of 1 or 2 paragraphs and a line (115 at most), like a post']
+    k = len(V.words(' '.join(s['turn'])))
+    if not 20 <= k <= 95:
+        out.append(f'{n}.turn is {k} words; about 35 to 70')
+    if not (s.get('s') is None or isinstance(s['s'], list) and len(s['s']) <= 2 and all(isinstance(x, list) and len(x) == 2 and all(map(txt, x)) and re.match(r'^https://[^\s/]+\.[^\s/]+/\S+$', x[1]) for x in s['s'])):
+        return out + [f'{n}.s is up to 2 more pages, opened for it: ["Publisher", "https://the exact page"], or leave it out']
+    q = as_post(p, s)
+    k = len(q['s'])
+    if not (isinstance(s.get('proof'), list) and s['proof'] and all(isinstance(x, list) and len(x) == 2 and isinstance(x[0], int) and 1 <= x[0] <= k and isinstance(x[1], str) and 3 <= len(x[1].split()) <= 60 for x in s['proof'])):
+        return out + [f'{n}.proof is [[page, "the page’s own words"], ...]: pages 1 to {k} are those in s and then those in {n}.s']
+    out += tame(p, n, s['top'], *s['turn'], s['line'])
+    out += [f'{n}: {x}' for x in V.face_faults(q) + V.all_faults(q) + D.science_faults(q) + D.figure_faults(q) + D.borrowed_faults(q)]
+    same = {x for t in over if isinstance(t, (str, dict)) for x in said(t)}
+    hit = next((x for x in said(all_text(s)) if x in same), None)
+    if hit:
+        out.append(f'{n} says the post again: “{" ".join(hit)}”')
+    t = ' '.join(map(str, (p.get('tell') or {}).get('say') or []))
+    if t:
+        out += given_away(p, s, n, t)
+    care = CARE.search(all_text(s))
+    if care and not re.search(care.group(0)[:5], D.text_of({**p, 'more': []}) + ' ' + t, re.I) and not re.search(r'डॉक्टर|अस्पताल|ज़हर', t):
+        out.append(f'“{care.group(0)}” is only in {"the second turn" if n == "second" else n}. What keeps somebody safe is said at once, on the face and in the telling')
+    if s.get('scene') is not None:
+        out += [f'{n}.{x}' for x in D.scene_faults({'scene': s['scene'], 'mood': p.get('mood')})]
+    return out
+
+
+def face_of(p):
+    return [p.get('top'), p.get('line'), *(p.get('turn') or []), *(p.get('more') or [])]
+
+
+def second_faults(p, ctx):
     s = p['second']
     if not isinstance(s, dict) or set(s) - {'kind', 'top', 'turn', 'line', 's', 'proof', 'scene'}:
         return ['second is {"kind", "top", "turn", "line", "s", "proof"}, and "scene" if it opens on another picture']
     if p.get('mood') == 'grim':
         return ['a sad story has no second: say it once and stop']
-    out = []
-    if s.get('kind') not in SECOND:
-        out.append(f'second.kind is one of {", ".join(SECOND)}')
-    if not (txt(s.get('top')) and len(s['top']) <= 150 and txt(s.get('line')) and len(s['line']) <= 115 and isinstance(s.get('turn'), list) and 1 <= len(s['turn']) <= 2 and all(map(txt, s['turn']))):
-        return out + ['second has a top (150 characters at most), a turn of 1 or 2 paragraphs and a line (115 at most), like a post']
-    n = len(V.words(' '.join(s['turn'])))
-    if not 20 <= n <= 95:
-        out.append(f'second.turn is {n} words; about 35 to 70')
-    if not (s.get('s') is None or isinstance(s['s'], list) and len(s['s']) <= 2 and all(isinstance(x, list) and len(x) == 2 and all(map(txt, x)) and re.match(r'^https://[^\s/]+\.[^\s/]+/\S+$', x[1]) for x in s['s'])):
-        return out + ['second.s is up to 2 more pages, opened for it: ["Publisher", "https://the exact page"], or leave it out']
-    q = as_post(p)
-    k = len(q['s'])
-    if not (isinstance(s.get('proof'), list) and s['proof'] and all(isinstance(x, list) and len(x) == 2 and isinstance(x[0], int) and 1 <= x[0] <= k and isinstance(x[1], str) and 3 <= len(x[1].split()) <= 60 for x in s['proof'])):
-        return out + [f'second.proof is [[page, "the page’s own words"], ...]: pages 1 to {k} are those in s and then those in second.s']
-    out += tame(p, 'second', s['top'], *s['turn'], s['line'])
-    out += [f'second: {x}' for x in V.face_faults(q) + V.all_faults(q) + D.science_faults(q) + D.figure_faults(q) + D.borrowed_faults(q)]
-    same = {tuple(w[i:i + 7]) for t in (p.get('top'), p.get('line'), *(p.get('turn') or []), *(x if isinstance(x, str) else f'{x.get("q")} {x.get("a")}' for x in p.get('more') or [] if isinstance(x, (str, dict)))) for w in [word(t)] for i in range(len(w) - 6)}
-    w = word(all_text(s))
-    hit = next((w[i:i + 7] for i in range(len(w) - 6) if tuple(w[i:i + 7]) in same), None)
-    if hit:
-        out.append(f'second says the post again: “{" ".join(hit)}”')
-    t = ' '.join(map(str, (p.get('tell') or {}).get('say') or []))
-    if t:
-        out += given_away(p, t)
-    care = CARE.search(all_text(s))
-    if care and not re.search(care.group(0)[:5], D.text_of({**p, 'more': []}) + ' ' + t, re.I) and not re.search(r'डॉक्टर|अस्पताल|ज़हर', t):
-        out.append(f'“{care.group(0)}” is only in the second turn. What keeps somebody safe is said at once, on the face and in the telling')
-    sc = s.get('scene')
-    if sc is not None:
-        out += ['second.' + x for x in D.scene_faults({'scene': sc, 'mood': p.get('mood')})]
+    return ([] if s.get('kind') in SECOND else [f'second.kind is one of {", ".join(SECOND)}']) + small_faults(p, s, 'second', face_of(p))
+
+
+def floors_faults(p, ctx):
+    F = p['floors']
+    if not (isinstance(F, list) and 1 <= len(F) <= FLOORS and all(isinstance(f, dict) and not set(f) - {'ask', 'top', 'turn', 'line', 's', 'proof', 'scene'} for f in F)):
+        return [f'floors is a list of {FLOORS}, each {{"ask", "top", "turn", "line", "s", "proof"}}, and "scene" if it opens on another picture']
+    if p.get('mood') == 'grim':
+        return ['a sad story has no floors: say it once and stop']
+    out, sec = [], p.get('second') if isinstance(p.get('second'), dict) else {}
+    over = [*face_of(p), sec.get('top'), *(sec.get('turn') or []), sec.get('line')]
+    for i, f in enumerate(F, 1):
+        if not (txt(f.get('ask')) and 8 <= len(f['ask']) <= 70) or '—' in f['ask']:
+            out.append(f'floors {i}: ask is the question the reader has by now, 70 characters at most')
+        else:
+            out += tame(p, f'floors {i}', f['ask'])
+        g = small_faults(p, f, f'floors {i}', over)
+        out += g
+        if not g:
+            over += [f['top'], *f['turn'], f['line']]
+    if len({str(f.get('ask')).lower() for f in F}) < len(F):
+        out.append('two floors ask the same question')
     return out
 
 
-def given_away(p, t):
-    """what the voice has already told: the names and numbers that belong to the second turn alone"""
+def world_faults(p, ctx):
+    import worlds as W
+    h = p['world']
+    if not isinstance(h, dict) or set(h) - {'in', 'sh', 'say', 'after'} or not (txt(h.get('sh')) and len(h['sh']) <= 36 and txt(h.get('say')) and 20 <= len(h['say']) <= 190):
+        return ['world is {"in": which one, "sh": up to 36 characters that lead in, "say": one or two sentences (190 characters), "after": the stop it hangs under}']
+    w = next((w for w in W.make()['worlds'] if w['id'] == h.get('in')), None)
+    if not w:
+        return [f'there is no world {h.get("in")!r}; --brief lists them']
+    if p.get('mood') == 'grim':
+        return ['a sad story hangs in no world']
+    if not isinstance(p.get('scene'), dict):
+        return ['a post that hangs in a world needs its scene: that is its picture there']
+    out = tame(p, 'world', h['sh'], h['say'])
+    if h.get('after') and h['after'] not in {s['k'] for s in w['stops']}:
+        out.append(f'world.after {h["after"]!r} is no stop of {w["name"]}')
+    miss = W.unproved(h['sh'] + ' ' + h['say'], p)
+    if miss:
+        out.append(f'world.say: {", ".join(miss)} is not in the post')
+    return out + [f'world: {x}' for x in V.all_faults({'top': h['say'], 'turn': [], 'line': '', 'mood': p.get('mood'), 'sub': p.get('sub')})]
+
+
+def given_away(p, s, n, t):
+    """what the voice has already told: the names and numbers that belong to the second turn, or to a floor, alone"""
     import day3 as D
-    s, have = p['second'], V.norm(D.text_of(p)).lower()
+    have = V.norm(D.text_of(p)).lower()
     face = ' '.join([s['top'], *s['turn'], s['line']])
     names = {x for x in re.findall(r"(?<![.?!“] )(?<!^)\b[A-Z][a-zA-Z\u00C0-\u024F]{3,}", face) if x.lower() not in have and x.lower() not in V.SMALL and x.lower() not in D.KNOWN}
     nums = {v for _, v, _ in D._nums(V.norm(face))} - {v for _, v, _ in D._nums(have)}
     said = set(map(float, D.said_numbers(t)))
     both = [x for x in names if re.search(rf'\b{re.escape(x)}\b', t)] + [f'{v:g}' for v in nums if v in said]
     if len(both) > 1 or both and len(both) == len(names) + len(nums):
-        return [f'the telling already gives the second turn away: {", ".join(sorted(both))}. The listener must find it here for the first time: tell it only here']
+        return [f'the telling already gives {"the second turn" if n == "second" else n} away: {", ".join(sorted(both))}. The listener must find it here for the first time: tell it only here']
     return []
 
 
@@ -186,7 +240,7 @@ def real_faults(p, ctx):
 
 
 HOLD = {'words': lambda p: (p.get('verse') or {}).get('words') if isinstance(p.get('verse'), dict) else None}
-JUDGE = {'second': second_faults, 'thread': thread_faults, 'words': words_faults, 'when': when_faults, 'try': try_faults, 'real': real_faults}
+JUDGE = {'second': second_faults, 'floors': floors_faults, 'world': world_faults, 'thread': thread_faults, 'words': words_faults, 'when': when_faults, 'try': try_faults, 'real': real_faults}
 
 
 def has(p, part):
@@ -215,12 +269,13 @@ def drop(p, part):
 
 
 def pages(p):
-    """second's proofs with their addresses, for the last look at the sources"""
-    s = p.get('second')
-    if not isinstance(s, dict):
-        return []
-    S = [*(p.get('s') or []), *(s.get('s') or [])]
-    return [(S[n - 1][1], q) for n, q in s.get('proof') or []]
+    """the proofs of the second turn and the floors with their addresses, for the last look at the sources"""
+    out = []
+    for n, s in [('second', p.get('second')), *(('floors', f) for f in (p.get('floors') if isinstance(p.get('floors'), list) else []))]:
+        if isinstance(s, dict):
+            S = [*(p.get('s') or []), *(s.get('s') or [])]
+            out += [(n, S[i - 1][1], q) for i, q in s.get('proof') or []]
+    return out
 
 
 def day_faults(d, ctx=None):
@@ -237,6 +292,12 @@ def day_faults(d, ctx=None):
         n = [p['key'] for p in sec if p['second'].get('kind') == k]
         if len(n) > SECOND_SAME:
             out.append(f'{len(n)} second turns are of the kind “{k}” ({SECOND_SAME} at most): {", ".join(n)}')
+    fl = [p['key'] for p in P if p.get('floors')]
+    if not FLOORED[0] <= len(fl) <= FLOORED[1] or any(len(p['floors']) < FLOORS for p in P if isinstance(p.get('floors'), list)):
+        out.append(f'{len(fl)} posts have floors{": " + ", ".join(fl) if fl else ""}; {FLOORED[0]} or {FLOORED[1]}, with {FLOORS} floors each')
+    w = [p['world'].get('in') for p in P if isinstance(p.get('world'), dict)]
+    if len(set(w)) < len(w):
+        out.append('two posts of a day hang in one world; one a day for each, so that it grows slowly')
     j = [p for p in P if isinstance(p.get('thread'), dict) and p['thread'].get('to')]
     if len(j) < JOINED:
         out.append(f'{len(j)} posts hang on an older one; at least {JOINED}. `--brief` lists the threads with their posts. Nothing on: ' + ', '.join(p['key'] for p in glad if p not in j))

@@ -14,8 +14,6 @@ A scene is one ordinary thing and its underside. It stays on screen while the re
 | place | where a stands | may be left out: a plain dark surface |
 | n, of | counts only: 3 of 10 people | counts only |
 
-A wrong or missing scene never breaks a post: the app picks one.
-
 ## How to choose, in this order
 1. Take the one object in `top` that a reader could touch. That is **a**. (“Your mother counts whistles”: cooker.)
 2. Take the one object the `turn` is really about. That is **b**. (Hotter water: thermometer.) If it is a feeling, take the thing that stands for it: a lock, a knot, a puppet, a bare tree.
@@ -60,7 +58,7 @@ person-low sits on the floor, head on knees. raindrops is rain on cracked earth.
 
 ## Lights
 sun, dawn (peach), dusk (warm orange), ember (hot orange), flame, lamp (yellow), gold, copper, river (teal), sea (deep blue), ice (pale blue), rain (grey blue), steel (cold white), moon, leaf, moss, glass (sea green), rose, plum, brick, red, violet, paper, grey (for grief).
-Warm (lamp, dusk, dawn, flame) for people and home. Cold (steel, ice, rain, moon) for the polite surface of things. Going from cold to warm feels like the truth coming out. red and brick only for danger or anger. grey only for grief.
+Warm (lamp, dusk, dawn, flame) for people and home. Cold (steel, ice, rain, moon) for the polite surface of things. Going from cold to warm feels like the truth coming out. red and brick only for danger or anger.
 
 ## Places
 table (plain and dark, safe for any object), room, street, city, hall (power and offices), stage, racks (servers), hills, field, forest, desert, water, deep (under the sea), night, space (nothing to stand on), aurora, doors (a lift or doorway).

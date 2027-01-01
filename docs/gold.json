@@ -1870,5 +1870,64 @@
     ]
    }
   }
- ]
+ ],
+ "floors": {
+  "story": "draupner-rogue-wave-1995, 29 December 2026: a laser on a North Sea rig saw a wave 25.6 metres tall",
+  "floors": [
+   {
+    "ask": "Was it the only one?",
+    "top": "One wave could be a freak. So they went looking for more, from space.",
+    "turn": [
+     "Two cruise ships in the South Atlantic had just had their bridge windows smashed by waves of thirty metres. And it so happened that Europe had satellites up there, taking small radar pictures of the sea as they went over it.",
+     "So some people sat down and went through three weeks of those pictures, around 30,000 of them. They’d have been glad of one giant. They found more than ten, and each of them was over 25 metres."
+    ],
+    "line": "The sailors weren’t exaggerating. Nobody had been counting.",
+    "s": [
+     [
+      "European Space Agency",
+      "https://www.esa.int/Applications/Observing_the_Earth/Ship-sinking_monster_waves_revealed_by_ESA_satellites"
+     ]
+    ],
+    "proof": [
+     [
+      1,
+      "more than ten individual giant waves around the globe above 25 metres in height"
+     ],
+     [
+      1,
+      "had their bridge windows smashed by 30-metre rogue waves in the South Atlantic"
+     ],
+     [
+      1,
+      "around 30,000 separate imagettes"
+     ]
+    ]
+   },
+   {
+    "ask": "Then how does the sea build one?",
+    "top": "In 2019 some people made that wave again, in a round pool.",
+    "turn": [
+     "The pool is in Edinburgh, and it has wave machines all the way round its edge, so a wave can come at you from anywhere. When they sent the waves one way, it was no good. They broke before they were tall enough, and that’s what keeps the sea in check.",
+     "It only worked when two groups of waves met at about 120 degrees, nearly face to face. Then they didn’t fall over. The water had nowhere to go but up."
+    ],
+    "line": "A wave from one side has a limit. Two that disagree don’t.",
+    "s": [
+     [
+      "ScienceDaily, from the University of Oxford",
+      "https://www.sciencedaily.com/releases/2019/01/190122125553.htm"
+     ]
+    ],
+    "proof": [
+     [
+      1,
+      "When waves are not crossing, wave breaking limits the height that a wave can achieve."
+     ],
+     [
+      1,
+      "the crossing angle between the two groups was approximately 120 degrees"
+     ]
+    ]
+   }
+  ]
+ }
 }
