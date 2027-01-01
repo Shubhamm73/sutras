@@ -10,17 +10,19 @@ const lessonsOf=d=>{const P=d=='spare'?[...KNOW.values()].filter(p=>p.L&&p.d=='s
 /* where the reader goes on: in the middle of a lesson, or at the first one not yet read */
 function placeOf(L){const a=L.length?placeAt(L[0].d):{},i=L.findIndex(p=>p.key==a.k);if(i>=0&&!ST.read[L[i].id])return{p:L[i],mid:a.n>1};const n=L.slice(i+1).concat(L.slice(0,i+1)).find(p=>!ST.read[p.id]);return n?{p:n,was:L[L.indexOf(n)-1]}:null}
 const beganIn=L=>L.some(p=>ST.read[p.id])||!!placeAt(L[0].d).k;
-/* ---- the top of Home: the thread of today, or where you stopped in it ---- */
+/* ---- the top of Home: the thread of today, or where you stopped in it. Of a long question only the end stands there: the last sentence, with
+   the one before it when that is short enough, or when the last says too little alone ---- */
+const askEnd=t=>{const S=String(t||'').match(/[^.!?]+[.!?]+[”’"]?\s*/g)||[String(t||'')];let s=S.pop();while(S.length&&(s.length<30||(S[S.length-1]+s).trim().length<=104))s=S.pop()+s;return s.trim().replace(/^(?:But|So|And) (.)/,(m,c)=>c.toUpperCase())};
 function headIn(){const P=DAY.path,L=LIST.filter(p=>p.L);if(!L.length)return'';const on=placeOf(L),q=obj(ST.place.ask),late=Object.entries(obj(ST.place.at)).filter(([d,a])=>/^\d{4}/.test(d)&&d<DAY.date&&!a.f&&a.nm&&ddiff(today(),d)<8).sort().pop();let h;
- if(!on)h=`<p class="by">Left open for the next thread</p><p class="tq">${esc(L[L.length-1].L.ask)}</p>`;
- else if(!beganIn(L))h=q.t&&q.d<L[0].d&&ddiff(today(),q.d)<4?`<p class="by">You left this open</p><p class="tq">${esc(q.t)}</p>`:`<p class="opn">${esc(P.open)}</p>`;
+ if(!on)h=`<p class="by">Left open for the next thread</p><p class="tq">${esc(askEnd(L[L.length-1].L.ask))}</p>`;
+ else if(!beganIn(L))h=q.t&&q.d<L[0].d&&ddiff(today(),q.d)<4?`<p class="by">You left this open</p><p class="tq">${esc(askEnd(q.t))}</p>`:`<p class="opn">${esc(P.open)}</p>`;
  else if(on.mid||!on.was||!ST.read[on.was.id])h=`<p class="by">You stopped here</p><button class="tgo1" data-goon><b>${esc(on.p.top)}</b>${CURL}</button>`;
- else h=`<p class="by">Still open</p><button class="tgo1" data-goon><b>${esc(on.was.L.ask)}</b>${CURL}</button>`;
+ else h=`<p class="by">Still open</p><button class="tgo1" data-goon><b>${esc(askEnd(on.was.L.ask))}</b>${CURL}</button>`;
  return h+(late?`<button class="told" data-goon="${late[0]}">Or go back to “${esc(late[1].nm)}”</button>`:'')}
 const headHTML=()=>DAY&&DAY.path&&!SENT?`<div class="thd">${headIn()}</div>`:'';
 const pathEnd=()=>{const L=LIST.filter(p=>p.L);return L.length&&L.every(p=>ST.read[p.id])?{top:L[L.length-1].L.ask,say:'That one waits for tomorrow’s thread.',door:'Older posts'}:{top:'That’s all for today.',say:'The thread waits where you left it.',door:'Older posts'}};
 /* written again when a lesson closes; what the reader looks at stays where it is */
-function headFresh(){const h=$('.thd',home);if(!h||!DAY||!DAY.path)return;const n=headIn(),e=$('.end',home),S=pathEnd();if(e){$('.top',e).textContent=S.top;$('.turn p',e).textContent=S.say}if(h.innerHTML===n)return;const a=h.offsetHeight;h.innerHTML=n;const d=h.offsetHeight-a;if(d){if(scrollY>h.offsetTop+a)scrollBy(0,d);THR.lay()}}
+function headFresh(){const h=$('.thd',home);if(!h||!DAY||!DAY.path)return;const n=headIn(),e=$('.end',home),S=pathEnd();if(e){$('.top',e).textContent=S.top;$('.turn p',e).textContent=S.say}if(h.innerHTML===n)return;const q=$('.post',home),at=()=>q.getBoundingClientRect().top+scrollY,a=at(),low=scrollY>h.offsetTop+h.offsetHeight;h.innerHTML=n;const d=at()-a;if(d){if(low)scrollBy(0,d);THR.shift(d)}}
 /* ---- who, when and where: under the first words on Home, and as a way to the page itself at the top of the lesson ---- */
 const HOWREAD={whole:'Read in full',part:'Read in part',summary:'Only its summary is open'},yr=y=>y==null?'':y<0?-y+' BCE':String(y);
 const prfHTML=(p,link)=>{const o=p.L.from,i=o.p-1,s=p.s[i],w=[o.who,yr(o.y)].filter(Boolean).join(', ');if(!w)return'';const how=HOWREAD[p.L.read[i]]||'',t=`<b>${esc(w)}</b>${o.what?`<span>${esc(o.what)}</span>`:''}`;return link&&s?`<a class="prf" href="${esc(s[1])}" target="_blank" rel="noopener noreferrer">${t}<small>${how?how+'. ':''}<u>See it for yourself</u></small></a>`:`<p class="prf">${t}</p>`};
@@ -38,10 +40,12 @@ const pieceHTML=(b,i,B,you)=>{if(typeof b=='string')return`<p>${terms(b)}</p>`;i
  if(b.ph)return`<figure class="lph"><img src="${esc(b.ph.u)}" width="${b.ph.w}" height="${b.ph.h}" alt="${esc(b.ph.alt)}" loading="lazy" referrerpolicy="no-referrer"><figcaption>${esc(b.cap)}</figcaption>${credit(b.ph)}</figure>`;
  const s=figHTML(b);return s?`<figure class="lfg">${s}<figcaption>${esc(str(b.cap,300))}${b.invented?' <i>Made up, to show the idea.</i>':''}</figcaption></figure>`:''};
 /* ---- a picture that shows something, drawn with the thread ---- */
+/* 12,34,567: written here, because the browser's own way costs a slow phone a tenth of a second the first time */
+const inNum=v=>{const[a,b]=String(Math.round(Math.abs(v)*100)/100).split('.');return(v<0?'-':'')+a.replace(/(\d)(?=(\d\d)+\d$)/g,'$1,')+(b?'.'+b:'')};
 const figHTML=f=>{try{const r=THR.rng('f'+(f.cap||'')),T=(x,y,t,c='',a='')=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" class="${c}"${a?` text-anchor="${a}"`:''}>${esc(t)}</text>`,
   /* a length of thread between points: two strands that leave each other a little */
   th=(P,c='')=>{let o='';for(const k of[0,1]){let d='M'+P[0].map(v=>v.toFixed(1)).join(' ');for(let i=1;i<P.length;i++){const[a,b]=[P[i-1],P[i]],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(L/26));for(let j=1;j<=n;j++){const t=j/n,m=(j-.5)/n,w=(k?-1:1)*(j%2?1:-1)*r(.6,1.7),nx=-(b[1]-a[1])/(L||1),ny=(b[0]-a[0])/(L||1);d+=`Q${(a[0]+(b[0]-a[0])*m+nx*w*1.6).toFixed(1)} ${(a[1]+(b[1]-a[1])*m+ny*w*1.6).toFixed(1)} ${(a[0]+(b[0]-a[0])*t).toFixed(1)} ${(a[1]+(b[1]-a[1])*t).toFixed(1)}`}}o+=`<path class="th${k?' t2':''} ${c}" d="${d}"/>`}return o},
-  dot=(x,y,c='',q=4.6)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${q}" class="dt ${c}"/>`,fm=v=>(f.pre||'')+(typeof v=='number'?v.toLocaleString('en-IN',{maximumFractionDigits:2}):v)+(f.suf||''),
+  dot=(x,y,c='',q=4.6)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${q}" class="dt ${c}"/>`,fm=v=>(f.pre||'')+(typeof v=='number'?inNum(v):v)+(f.suf||''),
   S=(h,b)=>`<svg viewBox="0 0 360 ${h}" role="img" aria-label="${esc(f.cap||'')}">${b}</svg>`;let b='';
  if(f.fig=='bars'){const m=+f.of||Math.max(...f.rows.map(x=>x[1]));f.rows.forEach(([n,v],i)=>{const y=18+i*56,w=Math.max(3,v/m*350);b+=T(0,y,n)+T(360,y,fm(v),'ty','end');if(f.of)b+=`<path class="ax" d="M4 ${y+16}H356"/>`;b+=th([[4,y+16],[4+w,y+16]])+dot(4+w,y+16)});return S(f.rows.length*56-4,b)}
  if(f.fig=='pairs'){const m=Math.max(...f.rows.flatMap(x=>[x[1],x[2]])),W0=Math.min(230,338-8*Math.max(...f.rows.flatMap(x=>[fm(x[1]).length+f.cols[0].length,fm(x[2]).length+f.cols[1].length])));f.rows.forEach(([n,p,q],i)=>{const y=18+i*104;b+=T(0,y,n);[[p,f.cols[0],'off'],[q,f.cols[1],'']].forEach(([v,c,k],j)=>{const yy=y+20+j*34,w=Math.max(3,v/m*W0);b+=th([[4,yy],[4+w,yy]],k)+dot(4+w,yy,k)+T(14+w,yy+5,fm(v)+' '+c,k?'m':'ty')})});return S(f.rows.length*104-16,b)}
