@@ -126,5 +126,42 @@
    "bye": "0.0 0.76 207 0.53"
   },
   "at": "2026-12-31T06:25:31+05:30"
+ },
+ "2027-01-01": {
+  "key": "free",
+  "stories": {
+   "free": 22,
+   "paid": 0
+  },
+  "rupees_at_most": 0,
+  "minutes": 21.3,
+  "heard": 0.944,
+  "cut_out": {},
+  "left_out": {},
+  "voice": {
+   "hello": "0.0 0.76 228 0.47",
+   "january-1-new-year-march": "0.0 0.92 189 0.45",
+   "rig-veda-10-129-7-who-knows": "0.0 0.94 187 0.64",
+   "spotlight-effect-manilow-shirt": "0.03 0.87 203 0.57",
+   "ecommerce-rules-2027-prior-price": "0.0 0.9 182 0.56",
+   "wood-frog-freezes-glucose": "0.13 0.89 204 0.63",
+   "chakbast-zindagi-kya-hai": "0.23 0.88 167 0.47",
+   "gemini-blocks-cracking-encryption": "0.0 0.86 193 0.6",
+   "kane-williamson-knighthood-spam": "0.09 0.9 213 0.55",
+   "panchatantra-jackal-war-drum": "0.04 0.91 209 0.44",
+   "brent-oil-ends-2026-90-33": "0.0 0.92 201 0.61",
+   "cold-water-face-heart-rate": "0.0 0.89 207 0.54",
+   "booker-washington-sweeping-exam": "0.0 0.9 186 0.58",
+   "indian-men-silent-hypertension": "0.0 0.9 208 0.6",
+   "steal-someones-thunder-dennis": "0.0 0.88 204 0.57",
+   "william-blake-auguries-innocence": "0.12 0.82 160 0.55",
+   "sahara-dust-feeds-amazon": "0.1 0.9 179 0.59",
+   "good-samaritan-seminary-hurry": "0.05 0.93 192 0.57",
+   "palwankar-baloo-outside-pavilion": "0.13 0.94 174 0.47",
+   "trai-24-hour-outage-rule": "0.0 0.84 228 0.54",
+   "lifting-weights-mood-gordon": "0.05 0.91 182 0.48",
+   "bye": "0.0 0.79 168 0.54"
+  },
+  "at": "2027-01-01T06:41:17+05:30"
  }
 }
