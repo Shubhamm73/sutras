@@ -335,7 +335,7 @@
    ],
    "scene": {
     "how": "reaches",
-    "a": "person-kurta",
+    "a": "mic",
     "b": "banknote",
     "light": "dusk",
     "light2": "gold",
@@ -987,8 +987,8 @@
     ]
    ],
    "scene": {
-    "how": "inside",
-    "a": "person-low",
+    "how": "shadow",
+    "a": "flag",
     "b": "knot",
     "light": "dusk",
     "light2": "sun",

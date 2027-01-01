@@ -153,7 +153,7 @@
      "scene": {
       "how": "opens",
       "a": "gate",
-      "b": "crowd",
+      "b": "weighing-scale",
       "light": "dusk",
       "light2": "lamp",
       "place": "city"
@@ -433,8 +433,8 @@
      ],
      "scene": {
       "how": "shadow",
-      "a": "person-walk",
-      "b": "map-pin",
+      "a": "knotted-thread",
+      "b": "compass",
       "light": "ice",
       "light2": "lamp",
       "place": "hills"
@@ -601,7 +601,7 @@
      ],
      "scene": {
       "how": "over",
-      "a": "person-suit",
+      "a": "house",
       "b": "birdcage",
       "light": "rain",
       "light2": "brick",
@@ -745,7 +745,7 @@
      "scene": {
       "how": "opens",
       "a": "envelope",
-      "b": "parent-child",
+      "b": "nest",
       "light": "paper",
       "light2": "sun",
       "place": "room"

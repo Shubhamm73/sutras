@@ -73,6 +73,7 @@ planted(T, lambda p: body(p, 'h').update(h='Why it matters'), 'belongs to an art
 # ---------- the voice ----------
 planted(T, lambda p: p.update(top='The psychology of sunk costs: why we stay'), 'title of an article', 'a name like an article')
 planted(S, lambda p: p['body'].__setitem__(0, 'Furthermore, acoustic signalling facilitates assessment of comparative resource-holding potential, thereby substantially minimising expenditure associated with physical escalation, consequently optimising reproductive fitness outcomes across repeated seasonal competitive interactions throughout mating aggregations.'), 'breath|report|word|machine', 'a paragraph from a paper')
+planted(Q, lambda p: p['scene'].update(a='person-sit'), 'draws a person', 'a drawn person')
 planted(Q, lambda p: p['body'].insert(2, {'say': 'Somebody', 't': 'Wah!'}), 'friend’s voice only', 'a shout in a quiet lesson')
 planted(A, lambda p: p.update(line='Whoever comes second also pays what they bid, and gets nothing.'), 'line repeats', 'a line that was said already')
 

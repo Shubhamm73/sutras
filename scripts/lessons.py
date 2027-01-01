@@ -32,6 +32,9 @@ HOLY = re.compile(rf'\b({GODS})\b', re.I)
 BODY = {'h': {'h'}, 'who': {'who', 'at', 'u', 'lines', 'roman', 'en', 'lit', 'big', 'shaken', 'q', 'by', 'p'}, 'say': {'say', 't'}, 'pick': {'pick', 'o'},
         'fig': {'fig', 'rows', 'cols', 'pts', 'from0', 'x', 'y', 'mark', 'names', 'v', 'pre', 'suf', 'of', 'n', 'yes', 'no', 'nodes', 'cap', 'invented'},
         'photo': {'photo', 'cap'}}
+# drawn people, which Sutras doesn't show (older days still do)
+FOLK = {'worker', 'couple', 'parent-child', 'family-table', 'two-talking', 'tug', 'puppet', 'rope-walker', 'queue', 'crowd', 'people-walking',
+        'batter', 'bowler'}
 FIELDS = {'key', 'sub', 'topic', 'voice', 'mood', 'idea', 'top', 'turn', 'body', 'line', 'ask', 'answer', 'origin', 's', 'read', 'proof', 'scene', 'tell', 'when', 'ph'}
 txt = lambda x: isinstance(x, str) and bool(x.strip())
 is_lesson = lambda p: isinstance(p, dict) and p.get('sub') == 'lesson'
@@ -453,6 +456,10 @@ def lesson_faults(p, ctx):
             if n and n in ctx['printed'] and ctx['printed'][n].split(',')[-1].strip() > str(date.fromisoformat(ctx.get('date') or '2027-01-01') - timedelta(days=60)):
                 bad(f'the verse {ln[:40]} was read not long ago ({ctx["printed"][n]})')
                 break
+    sc = p.get('scene') if isinstance(p.get('scene'), dict) else {}
+    who = [sc[k] for k in 'ab' if str(sc.get(k)).startswith('person-') or sc.get(k) in FOLK]
+    if who:
+        bad(f'the scene draws a person ({", ".join(who)}). Draw the thing they left, held or sat on')
     return out + D.scene_faults(p)
 
 
