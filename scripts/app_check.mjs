@@ -43,8 +43,8 @@ const MIME = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.j
 /* the day looked at: a file, a date, or the newest */
 const dayFile = opt('--day-file', ''), days = fs.readdirSync(path.join(ROOT, 'data')).filter(f => /^day-[\d-]+\.json$/.test(f)).sort().map(f => f.slice(4, 14));
 const readDay = f => JSON.parse(fs.readFileSync(f, 'utf8')), dayAt = d => path.join(ROOT, 'data', 'day-' + d + '.json'), theDay = readDay(dayFile ? path.resolve(REPO, dayFile) : dayAt(opt('--day', days[days.length - 1])));
-/* second turns, floors and Sunday's piece are in the days made before the thread (3 January 2027): the parts about them look at the newest of those */
-const before = PARTS.every(p => p === 'more' || p === 'ask') && (theDay.posts || []).some(q => q.sub === 'lesson') && days.slice().reverse().find(d => { const j = readDay(dayAt(d)); return j.fmt === 3 && !j.path; });
+/* second turns, floors and Sunday's piece are in the days made before the thread (3 January 2027): the parts about them, and the phone with years of saved posts, look at the newest of those */
+const before = PARTS.every(p => ['more', 'ask', 'saved'].includes(p)) && (theDay.posts || []).some(q => q.sub === 'lesson') && days.slice().reverse().find(d => { const j = readDay(dayAt(d)); return j.fmt === 3 && !j.path; });
 const DAYJ = before ? readDay(dayAt(before)) : theDay, DAY = DAYJ.date;
 const body = JSON.stringify(DAYJ);
 /* each page may have its own idea of the site: over = {path: string|Buffer|null (404)|function} */

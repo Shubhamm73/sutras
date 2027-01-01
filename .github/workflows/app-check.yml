@@ -30,7 +30,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: ['posts', 'scenes', 'taps', 'kinds', 'lessons', 'more', 'worlds', 'ask', 'saved,listen,offline', 'speed', 'pace']
+        part: ['posts', 'scenes', 'taps', 'kinds', 'lessons', 'more', 'worlds', 'ask', 'saved', 'listen,offline', 'speed', 'pace']
     steps:
       - name: Does this part run
         id: go

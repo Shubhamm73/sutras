@@ -186,6 +186,13 @@ def holy_faults(p):
             for q in re.findall(r'“([^”]+)”', V.norm(t)):
                 if len(q.split()) >= 4 and flat(q) not in flat(said):
                     out.append(f'“{q[:80]}” is put in a mouth beside {HOLY.search(t).group(0)}, and no verse in this lesson says it. Give the verse as a {{"who"}} piece, or let Sutra say it as Sutra')
+        # the same without quote marks: “Krishna says that ...” may only retell what the verses here say
+        for x in V.sents(V.norm(t)):
+            m = re.search(rf'\b({GODS})\b\W+(?:\w+\W+)?(?:says?|said|tells?|told|promises?|promised|warns?|warned|wants?|advises?|teaches|commands?|insists?)\b(.+)', x, re.I)
+            a = STEM(HOLY.sub(' ', m.group(2))) - PLAIN if m else set()
+            new = {w for w in a if not any(w[:4] == y[:4] for y in STEM(said))}
+            if len(new) >= 3 and len(new) > .6 * len(a):
+                out.append(f'“{x[:110]}”: no verse in this lesson says that. Let {m.group(1)} speak in a {{"who"}} piece, or say it as Sutra, as your own thought')
     for b in blocks(p, 'say'):
         if HOLY.search(str(b.get('say'))):
             out.append(f'{b["say"]} can’t be given a line with "say": that is for people we made up. A verse is a {{"who", "at", "u", "lines", "roman", "en", "lit"}} piece')
