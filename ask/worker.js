@@ -41,10 +41,11 @@ export const lines=ps=>{const L=[];const put=(k,t)=>{if(typeof t=='string'&&t.tr
   one(p);one(p.second);[].concat(p.floors||[]).forEach(one);if(p.verse)put(p.key,`This post holds a verse by ${p.verse.by}${p.verse.at?' '+p.verse.at:''}. In plain words: ${p.verse.en||''}`);if(p.when)put(p.key,`${p.when.y}, ${p.when.at}: ${p.when.what}`);if(p.date)put(p.key,'This post is from '+p.date)}return L};
 
 export const prompt=(q,L,l,verse)=>[{role:'system',content:`You answer a reader of Sutras, a small app that shows the underside of ordinary things. You know nothing except the numbered lines below.
-Your first row is one word, by itself:
+Your first row begins with THINK: and is for yourself; the reader never sees it. In at most 25 words: who or what exactly the question is about, and what the lines say of that very one (not of a brother, a friend or others like it).
+Your second row is one word, by itself:
 ALL if the lines answer the question. PART if they answer only a part of what was asked. NO if they don’t, or if it is no question about them.${verse?' VERSE if the reader wants the verse itself written out.':''}
 After NO${verse?' or VERSE':''} write nothing more. After ALL or PART come the sentences:
-- 1 to 3 short, warm sentences, the way a wise friend talks. The first one answers exactly what was asked. If the true answer is no, it begins with no. If the lines say that it isn’t settled, or that people don’t agree, the first sentence says so, and never a plain yes.
+- 1 to 3 short, warm sentences, the way a wise friend talks. The first one answers exactly what was asked, about that very one. To a yes-or-no question it begins with yes only if the lines say so of that very one; if what they say means no, it begins with no. If the lines say that it isn’t settled, or that people don’t agree, the first sentence says so, and never a plain yes.
 - A line about others of its kind is no answer about this one: then the word is NO.
 - Each sentence on its own row, beginning with the numbers of the lines it rests on in square brackets, like: [2,5] The low end is 272 years.
 - Say only what the lines say. Never add a fact, number, name, date or cause of your own, and never draw a conclusion they don’t draw, even if you are sure of it.
@@ -66,7 +67,7 @@ const COMMON=new Set('I I’m I’d I’ll I’ve I\'m A An The This That These 
 export const names=s=>[...s.matchAll(/(^|[.!?:“"(]\s*|\s)([A-Z][\p{L}’'-]+)/gu)].filter(m=>m[1].trim()==''&&m.index>0).map(m=>m[2].replace(/[’']s$/,'')).filter(w=>!COMMON.has(w));
 const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const UNSAID=/\b(lines?|post|story|text|page|source|sutras|kahani|yahan|yahaan|ismein|isme)\b.{0,60}\b(nahi|nahin|nahee)\b.{0,12}\b(likh|bata|diya|kaha|hai$|hai\.)|\b(lines?|post|story|text|page|source)s? (do(es)?n[’']t|do(es)? not|never) (say|tell|mention|give|answer|explain)|\b(is|are|was)(n[’']t| not) (said|mentioned|given|stated|written|answered)\b|\b(no|not any) mention of\b|(लाइन|पंक्ति|कहानी|पोस्ट|इसमें|यहाँ|यहां).{0,70}नहीं (लिखा|बताया|दिया|कहा)|(उल्लेख|ज़िक्र|जिक्र|जानकारी) नहीं/i;
-export const check=(raw,L,q,l)=>{const keep=[],drop=[];let lead=false,no=false,verse=false,part=false;const rows=String(raw||'').replace(/<think>[\s\S]*?<\/think>/g,'').replace(/([।.!?”"])\s+(?=\[\d)/g,'$1\n').replace(/([।.!?”"])\s+NO\s*$/,'$1').split(/\n+/),plain=x=>fold(x).replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').trim();let n0=0;
+export const check=(raw,L,q,l)=>{const keep=[],drop=[];let lead=false,no=false,verse=false,part=false;const rows=String(raw||'').replace(/<think>[\s\S]*?<\/think>/g,'').replace(/([।.!?”"])\s+(?=\[\d)/g,'$1\n').replace(/([।.!?”"])\s+NO\s*$/,'$1').split(/\n+/),word=rows.findIndex(r=>/^\W*(ALL|PART|NO|VERSE)\W*$/.test(r));/* what it says to itself first is for nobody */if(word>0&&word<6&&!rows.slice(0,word).some(r=>/^\s*\[\d/.test(r)))rows.splice(0,word);while(rows.length&&/^\W*THINK\b/i.test(rows[0]))rows.shift();const plain=x=>fold(x).replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').trim();let n0=0;
  for(let r of rows){r=r.replace(/^[\s*•>-]+/,'').replace(/\*\*/g,'').trim();if(!r)continue;n0++;if(/^(ALL|PART|NO|VERSE)\b[.:!]?$/.test(r)){if(n0==1){if(r[0]=='N')return{a:[],no:true,verse,drop};if(r[0]=='V')return{a:[],no,verse:true,drop};part=r[0]=='P'}continue}
   const m=r.match(/^\[([\d,\s–-]+)\]\s*(.+)$/);if(!m){drop.push([r,'no line']);continue}
   const d0=drop.length,first=!keep.length&&!drop.some(x=>x[1]!='no line');try{let ix=[];for(const p of m[1].split(',')){const[a,b]=p.split(/[–-]/).map(x=>parseInt(x));if(a)for(let i=a;i<=(b||a)&&i<a+12;i++)ix.push(i)}ix=[...new Set(ix)].filter(i=>L[i-1]);let t=m[2].replace(/\s*\[[\d,\s–-]+\]/g,'').replace(/^(the|our) (page|source)s? (also )?(says?|tells? us)( that)?:? */i,'').replace(/^(Source|स्रोत):? */i,'').trim();t=t[0].toUpperCase()+t.slice(1);
@@ -117,8 +118,8 @@ export class Meter{constructor(s,env){this.s=s.storage;this.env=env}
   await this.s.put('o:'+String(T.i).padStart(4,'0'),{m:m?m.id:'reader',by:m?undefined:r.tried.map(t=>t[0].split('/').pop().slice(0,4)+':'+t[1]).join(' '),q:x.q,want:x.want,s:score(x,r),state:r.state,a:(r.a||[]).map(a=>a.t),raw:raw.slice(0,600),why:r.tried[0]&&r.tried[0][1],err:r.tried[0]&&r.tried[0][1]!='ok'?r.tried[0][2]:undefined,drop:(r.tried[r.tried.length-1]||[])[3]||0,ms:raw?Date.now()-t1:0});
   await this.s.put('trial',{...T,i:T.i+1});await this.s.setAlarm(t0+EVERY)}}
 /* what a fixed reply answers never reaches a model, so it isn't asked here. All models get a question before the next one comes */
-/* NAME:3 asks only the first three, to see whether a model answers at all; NAME:99:2 asks only the first two models; NAME:99:0 asks the way a reader does, one model after another; NAME:f:0 the same with the twenty fresh ones */
-const TODO=id=>{const[,n,m]=String(id).split(':');return(n=='f'?Q40.fresh:Q40.q).filter(x=>x.want!='care').slice(0,+n||99).flatMap(x=>m==='0'?[[x,null]]:MODELS.slice(0,+m||9).map(o=>[x,o]))};
+/* NAME:3 asks only the first three, to see whether a model answers at all; NAME:99:2 asks only the first two models; NAME:99:0 asks the way a reader does, one model after another; NAME:f:0 the same with the twenty fresh ones, NAME:y:0 with the yes-or-no ones */
+const TODO=id=>{const[,n,m]=String(id).split(':');return(n=='f'?Q40.fresh:n=='y'?Q40.yesno:Q40.q).filter(x=>x.want!='care').slice(0,+n||99).flatMap(x=>m==='0'?[[x,null]]:MODELS.slice(0,+m||9).map(o=>[x,o]))};
 
 /* a question that goes on to the writer carries nothing that points to a person */
 export const clean=q=>/\d{5,}|@|https?:|\b(my name|mera naam|i am|main hoon|my (wife|husband|son|daughter|boss|friend))\b|मेरा नाम/i.test(q)?null:q;
