@@ -9,8 +9,8 @@ import {score,table,EVERY} from './trial.js';
 export const MODELS=[
  {id:'google/gemma-4-31b-it:free',ms:7000},
  {id:'z-ai/glm-5.3:free',ms:14000,extra:{reasoning:{effort:'low',exclude:true}}},
- {id:'prime-intellect/intellect-4:free',ms:7000},
- {id:'nvidia/nemotron-3.5-super-vl:free',ms:7000}];
+ {id:'prime-intellect/intellect-4:free',ms:14000,extra:{reasoning:{effort:'low',exclude:true}}},
+ {id:'nvidia/nemotron-3.5-super-vl:free',ms:14000,extra:{reasoning:{enabled:false}}}];
 export const REST=10*60e3,ALL=26e3;
 
 const DEV=/[\u0900-\u097F]/,digits=s=>s.replace(/[०-९]/g,d=>d.charCodeAt(0)-0x966);
@@ -69,7 +69,7 @@ export const run=async({q,ps,l,key,resting={},fetcher=fetch,now=Date.now,spend=a
   const ac=new AbortController,tm=setTimeout(()=>ac.abort(),Math.min(m.ms,left));
   try{const r=await fetcher('https://openrouter.ai/api/v1/chat/completions',{method:'POST',signal:ac.signal,headers:{authorization:'Bearer '+key,'content-type':'application/json'},body:JSON.stringify({model:m.id,messages:msg,max_tokens:m.extra?1400:420,temperature:.2,...m.extra})});
    if(r.status==401||r.status==402||r.status==403){tried.push([m.id,r.status]);return{state:'key',tried}}
-   const j=r.ok?await r.json():null,c=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;if(!r.ok||!c||j.error){tried.push([m.id,r.status]);continue}
+   const j=await r.json().catch(()=>null),c=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;if(!r.ok||!c||j.error){/* why, for the forty questions: the words of the error, or what an empty answer was spent on */const e=j&&j.error,x=j&&j.choices&&j.choices[0];tried.push([m.id,r.status,e?[e.code,e.message,e.metadata&&(e.metadata.raw||JSON.stringify(e.metadata))].filter(Boolean).join(' · ').slice(0,400):x?`empty, ${x.finish_reason}, ${JSON.stringify(j.usage||{}).slice(0,260)}`:'']);continue}
    heard(c);const o=check(c,L,q,l);tried.push([m.id,'ok',now()-t0,o.drop.length]);
    if(o.verse&&V)return{state:'verse',verse:V.key,tried};if(o.a.length)return{state:'ok',a:o.a,part:o.no,tried};
    if(o.no&&!o.drop.length)return{state:'no',tried};unsure=true}/* it made something up: ask the next one */
@@ -85,19 +85,20 @@ export class Meter{constructor(s,env){this.s=s.storage;this.env=env}
   else if(b.do=='idea'){const e=await this.s.get('ideas')||[];if(!e.some(x=>fold(x.q)==fold(b.q))){e.unshift({q:b.q,k:b.k,d});await this.s.put('ideas',e.slice(0,120))}r={ok:true}}
   else if(b.do=='ideas')r=await this.s.get('ideas')||[];
   else if(b.do=='trial'){const t=await this.s.get('trial');if(b.go&&b.id&&(!t||t.id!=b.id)){await this.s.delete([...(await this.s.list({prefix:'o:'})).keys()]);await this.s.put('trial',{id:b.id,i:0,all:b.all});await this.s.setAlarm(b.now+500)}
-   const T=await this.s.get('trial'),out=[...(await this.s.list({prefix:'o:'})).values()];r=T?{id:T.id,done:!!T.done,stopped:T.stopped,of:TODO().length,models:table(out,MODELS.map(m=>m.id)),out}:{id:null}}
+   const T=await this.s.get('trial'),out=[...(await this.s.list({prefix:'o:'})).values()];r=T?{id:T.id,done:!!T.done,stopped:T.stopped,of:TODO(T.id).length,models:table(out,MODELS.map(m=>m.id)),out}:{id:null}}
   else r={n:o.n};
   return Response.json(r)}
  async spend(all){const d=new Date().toISOString().slice(0,10),o=await this.s.get('d:'+d)||{n:0,who:{}};if(o.n>=all)return false;o.n++;await this.s.put('d:'+d,o);return true}
  /* one question to one model, then the next in five seconds. A key that doesn't work, or a day that is used up, stops it */
- async alarm(){const T=await this.s.get('trial');if(!T||T.done)return;const L=TODO(),[x,m]=L[T.i]||[];if(!x){await this.s.put('trial',{...T,done:true});return}
+ async alarm(){const T=await this.s.get('trial');if(!T||T.done)return;if(T.id!=this.env.TRIAL){/* another run was named meanwhile */await this.s.put('trial',{...T,done:true,stopped:'renamed'});return}const L=TODO(this.env.TRIAL),[x,m]=L[T.i]||[];if(!x){await this.s.put('trial',{...T,done:true});return}
   let raw='';const t0=Date.now(),ps=(await Promise.all(x.keys.map(k=>post(this.env,k).then(r=>r.ok?r.json():null).catch(()=>null)))).filter(Boolean),t1=Date.now();
   const r=ps.length?await run({q:x.q,ps,l:lang(x.q),key:this.env.OPENROUTER_KEY,models:[m],heard:c=>raw=c,spend:()=>this.spend(T.all)}):{state:'busy',tried:[['no post']]};
   if(r.state=='key'||r.state=='full'){await this.s.put('trial',{...T,done:true,stopped:r.state});return}
-  await this.s.put('o:'+String(T.i).padStart(4,'0'),{m:m.id,q:x.q,want:x.want,s:score(x,r),state:r.state,a:(r.a||[]).map(a=>a.t),raw:raw.slice(0,600),why:r.tried[0]&&r.tried[0][1],drop:r.tried[0]&&r.tried[0][3]||0,ms:raw?Date.now()-t1:0});
+  await this.s.put('o:'+String(T.i).padStart(4,'0'),{m:m.id,q:x.q,want:x.want,s:score(x,r),state:r.state,a:(r.a||[]).map(a=>a.t),raw:raw.slice(0,600),why:r.tried[0]&&r.tried[0][1],err:r.tried[0]&&r.tried[0][1]!='ok'?r.tried[0][2]:undefined,drop:r.tried[0]&&r.tried[0][3]||0,ms:raw?Date.now()-t1:0});
   await this.s.put('trial',{...T,i:T.i+1});await this.s.setAlarm(t0+EVERY)}}
 /* what a fixed reply answers never reaches a model, so it isn't asked here. All models get a question before the next one comes */
-const TODO=()=>Q40.q.filter(x=>x.want!='care').flatMap(x=>MODELS.map(m=>[x,m]));
+/* a name that ends in :3 asks only the first three, to see whether a model answers at all */
+const TODO=id=>Q40.q.filter(x=>x.want!='care').slice(0,+(String(id).split(':')[1]||99)).flatMap(x=>MODELS.map(m=>[x,m]));
 
 /* a question that goes on to the writer carries nothing that points to a person */
 export const clean=q=>/\d{5,}|@|https?:|\b(my name|mera naam|i am|main hoon|my (wife|husband|son|daughter|boss|friend))\b|मेरा नाम/i.test(q)?null:q;
