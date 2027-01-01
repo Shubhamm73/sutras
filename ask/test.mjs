@@ -18,12 +18,15 @@ ok(!go('She was old.').a.length,'a sentence without a line goes');
 ok(!go('[9] She was old.').a.length,'a line that doesn’t exist goes');
 ok(go('NO').no,'no is no');
 ok(go('PART\n[2] The low end is 272 years.').part&&go('PART\n[2] The low end is 272 years.').a.length==1&&!go('ALL\n[2] The low end is 272 years.').part,'part of an answer');
-ok(go('NO\n[2] The low end is 272 years.').no&&!go('NO\n[2] The low end is 272 years.').a.length,'a no at the head is a no, whatever follows');
+ok(go('SILENT\n[2] The low end is 272 years.').no&&!go('SILENT\n[2] The low end is 272 years.').a.length,'silent is silent, whatever follows');
 ok(go('ALL\n[2] उसकी उम्र 272 साल थी।\n[4] वह बहुत धीरे बड़ी होती है।\n[3] पानी ठंडा है।','q','hi').a.length==3,'different Hindi sentences all stay');
 ok(go('ALL\n[2] उसकी उम्र 272 साल थी। [3] पानी ठंडा है। NO','q','hi').a.length==2,'sentences on one row are told apart');
 ok(go('[3] Ek life chaar sau saal chalti hai.','kitna','mix').a.length==1&&!go('[3] Ek life paanch sau saal chalti hai.','kitna','mix').a.length,'four centuries are four hundred years, not five');
 ok(go('ALL\n[5] The source says that she was between 272 and 512 years old.').a[0].t.startsWith('She was'),'no talk of sources');
-ok(go('THINK: the shark, her age; the lines say 272 to 512.\nALL\n[2] She was between 272 and 512 years old.').a.length==1&&go('THINK: no brother is named.\nNO').no&&go('THINK: her age, 392 perhaps\n[2] The low end is 272 years.').a.length==1,'what it says to itself first is for nobody');
+ok(go('THINK: the shark, her age; the lines say 272 to 512.\nALL\n[2] She was between 272 and 512 years old.').a.length==1&&go('THINK: no brother is named.\nSILENT').no&&go('THINK: her age, 392 perhaps\n[2] The low end is 272 years.').a.length==1,'what it says to itself first is for nobody');
+{const r=go('THINK: she\nALL\nno\n[2] She was between 272 and 512 years old.');ok(r.a[0].t=='No. She was between 272 and 512 years old.','a no by itself stands before its sentence')}
+{const r=go('ALL\nShe was between 272 and 512 years old. [2] The water there is cold. [3]');ok(r.a.length==2&&!r.drop.length&&r.a[0].t.startsWith('She was'),'numbers behind a sentence are its own')}
+ok(go('ALL\n[2] No, she was between 272 and 512 years old.').a.length==1,'an answer that is no is an answer');
 ok(!go('ALL\n[2] She was 392 years old.\n[3] The water is cold.\n[4] They grow up late.').a.length,'when the answer itself had to go, what follows goes too');
 ok(['Petrol aur mehnga hoga kya?','Will gold go up?','पेट्रोल महंगा होगा?','Who will win the final?'].every(ahead)&&!['Will I get free days if my signal goes for two hours?','Why did oil rise on Thursday?','Kitna hoga us shark ka weight?','Petrol kyun mehnga hua?','Will she marry him?'].some(ahead),'nobody guesses what comes next');ok(lang('What does निवातस्थो mean?')=='en'&&lang('निवातस्थो का मतलब?')=='hi','an English question about a Hindi word');
 ok(['Give me the whole shloka about the lamp.','poora sher sunao','पूरा श्लोक सुनाओ'].every(wantsVerse)&&!['Write me a whole poem about ducks','Which chapter is the verse in?','what does the poem mean'].some(wantsVerse),'who wants the verse itself');
