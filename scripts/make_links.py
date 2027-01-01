@@ -107,8 +107,11 @@ def write(extra=None):
     t = text(make(extra))
     if not os.path.exists(OUT) or open(OUT, encoding='utf-8').read() != t:
         open(OUT, 'w', encoding='utf-8').write(t)
-    import worlds   # the posts that hang in a world (data/worlds.json)
-    worlds.write(extra)
+    try:
+        import worlds   # the posts that hang in a world (data/worlds.json)
+        worlds.write(extra)
+    except Exception as ex:   # the worlds of yesterday stay: nothing here keeps a day back
+        print(f'::warning title=The worlds stayed as they were::{type(ex).__name__}: {ex}')
     return t
 
 

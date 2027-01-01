@@ -1,0 +1,6 @@
+/* ===== a world, one stop a day (44-way.js): its next stop on Home, between the last post and the ending, and the choice under a world's name ===== */
+.ret.way{padding:0 0 16svh}.way .by{margin:0;padding:0 var(--side) 2px}.way .wot{padding:4px var(--side) 0}.way .wot .top{min-height:0;display:block;max-width:none;margin:0}.wya{display:flex;gap:26px;margin-top:10px}.way .sk{display:block;height:1px}
+.way .wcb{-webkit-mask:linear-gradient(transparent,#000 9%,#000 90%,transparent);mask:linear-gradient(transparent,#000 9%,#000 90%,transparent)}
+.wayb{min-height:46px}.wayb .wplay{margin-top:0}.wayb .wdn{margin-top:8px;color:var(--mut);font-size:var(--t2);line-height:1.5}
+.wide .way.ret{display:grid;grid-template-columns:var(--sw) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:44px;min-height:100svh;padding:0 40px 14svh 0}.wide .way .wcb{grid-column:1;grid-row:1/5;align-self:center}.wide .way .by{grid-column:2;grid-row:2;padding:0}.wide .way .wot{grid-column:2;grid-row:3;padding:10px 0 0;max-width:580px}
+.wide .way .wcb{-webkit-mask:linear-gradient(transparent,#000 9%,#000 90%,transparent),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 9%,#000 90%,transparent),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}

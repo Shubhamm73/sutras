@@ -64,7 +64,7 @@ function paint(){for(const o of[near,eye,foot,vis])o.disconnect();LIVE.clear();C
  f.append(el('hd',greet(DAY?DAY.show||DAY.date:today())));
  if(SENT){const a=postEl(SENT);a.classList.add('sent');f.append(a)}
  const bk=!SENT&&LIST.length>7?backPick():null,rid=!SENT&&LIST.length>7&&!bk?retPick():null;
- LIST.forEach((p,i)=>{const a=postEl(p);a._i=i;f.append(a);if(i==5&&rid)f.append(retEl(rid))});f.append(endEl());home.replaceChildren(f);DAWN.veil($('article.post',home));step();THR.lay();links().then(()=>{looseLate();if(!SENT&&LIST.length>7)backPut()})}
+ LIST.forEach((p,i)=>{const a=postEl(p);a._i=i;f.append(a);if(i==5&&rid)f.append(retEl(rid))});f.append(endEl());home.replaceChildren(f);DAWN.veil($('article.post',home));step();THR.lay();if(!SENT)wayPut();links().then(()=>{looseLate();if(!SENT&&LIST.length>7)backPut()})}
 const onPost=i=>{if(i>=2)tally('r3');if(i>=5)tally('r6');if(i>=8)tally('r9')};
 let SENT=null;
 /* where an opened post stands: its scene right at the top, so no end of the thread shows above it, and the turn just under it */

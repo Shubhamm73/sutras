@@ -239,4 +239,4 @@ async function sundayPaint(F){const K=weekKeeps();let P=[];if(K.length<5){const 
  /* a kept line comes back as the whole post it was, in the same dress as any other day */
  for(const k of K){const p=await byId(k.id,k.s.d).catch(()=>null)||{id:k.id,key:k.id,d:k.s.d||'',top:k.s.top||k.s.t||lineOf(k.s),turn:k.s.turn||(k.s.b?[String(k.s.b).replace(/\*/g,'')]:[]),line:lineOf(k.s),sub:kindOfKept(k.s),mood:k.s.mood||'calm',idea:'',more:[],s:k.s.s||[],scene:k.s.scene,verse:k.s.verse,do:k.s.do};const a=postEl(p);a._i=null;f.append(a)}
  P.forEach((p,i)=>{const a=postEl(p);a._i=null;f.append(a)});
- f.append(endEl({top:'New posts come on Monday morning.',say:'Nothing to catch up on.',door:'Older posts'+(F.date==today()?', and today’s':'')}));if(!sunPage())return;home.replaceChildren(f);DAWN.veil($('article.post',home));step();THR.lay()}
+ f.append(endEl({top:'New posts come on Monday morning.',say:'Nothing to catch up on.',door:'Older posts'+(F.date==today()?', and today’s':'')}));if(!sunPage())return;home.replaceChildren(f);DAWN.veil($('article.post',home));step();THR.lay();wayPut()}
