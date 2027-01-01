@@ -69,7 +69,7 @@ export const check=(raw,L,q,l)=>{const keep=[],drop=[];let lead=false,no=false,v
   if(/https?:|www\.|@\w/.test(t)){drop.push([t,'link']);continue}
   if(DEV.test(t)&&l!='hi'){drop.push([t,'script']);continue}if(t.length>320){drop.push([t,'long']);continue}
   /* talk of its own numbered lines is for nobody */if(/\b(the|these|those) lines? (only |don|do |say|tell|give|mention)|\blines? \[?\d/i.test(t)){drop.push([t,'lines']);continue}
-  if(keep.some(x=>plain(x.t)==plain(t)))continue;
+  if(keep.some(x=>plain(x.t)==plain(t)))continue;/* nor the same thing in other words: nearly every word of it has stood already */if(keep.length){const W=x=>plain(x).split(' ').filter(w=>w.length>2),had=new Set(keep.flatMap(x=>W(x.t))),w=W(t),old=w.filter(x=>had.has(x)).length;if(w.length&&old/w.length>=.8)continue}
   keep.push({t,from:[...new Set(ix.map(i=>L[i-1].k))]})}finally{if(first&&drop.length>d0)lead=true}}
  /* the first sentence carries the answer: if it had to go, what follows it may lean on it */
  const firstGone=lead||drop.length>keep.length;return{a:firstGone?[]:keep.slice(0,4),no:firstGone||!keep.length,part,verse,drop}};

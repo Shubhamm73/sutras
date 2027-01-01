@@ -9,6 +9,7 @@ ok(!go('[2] She was 392 years old.').a.length,'a number that isn’t there goes'
 ok(!go('[2] Julius Nielsen dated her eye.').a.length,'a name that isn’t there goes');
 ok(go('[3] Down there Greenland sharks live long.').a.length==1&&!go('[3] Down there Arctic cod live long.').a.length,'a name from elsewhere in the post stays, another goes');
 ok(go('[2] She was between 272 and 512.\n[6] She was between 272 and 512.').a.length==1,'said twice is said once');
+ok(go('ALL\n[1] Greenland sharks are made of soft cartilage, so they have no hard bones with rings to count.\n[1] It has no hard bones with rings to count.\n[3] The water there is cold.').a.length==2,'nor twice in nearly the same words');
 ok(!go('[2] The lines only tell us her age.').a.length,'no talk of lines');
 ok(!go('She was old.').a.length,'a sentence without a line goes');
 ok(!go('[9] She was old.').a.length,'a line that doesn’t exist goes');
