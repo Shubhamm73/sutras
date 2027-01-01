@@ -36,18 +36,6 @@
    ]
   },
   {
-   "key": "wood-frog-freezes-glucose",
-   "of": "dd770f58a639",
-   "tone": "story",
-   "turn": 1,
-   "say": [
-    "अगर सर्दियों में हमारे शरीर के अंदर बर्फ़ जम जाए, then it is over. Ice crystals are sharp, and they break living cells from the inside. So animals usually leave, dig a warm burrow, or die.",
-    "पर North America में एक छोटा-सा मेंढक है, नाम है wood frog, सिर्फ़ five to seven centimetres लंबा, और ये Arctic Circle के पार भी मिलता है। यह न भागता है, न गड्ढा खोदता है। It just hides under dead leaves and lets winter come right in.",
-    "जैसे ही ठंड शुरू होती है, इसका liver खून और कोशिकाओं में गाढ़ा glucose और urea भर देता है। वह गाढ़ी चीनी कोशिकाओं के अंदर बर्फ़ नहीं बनने देती, so the cells stay safe.",
-    "Meanwhile, up to sixty-five to seventy percent of the water outside those cells freezes solid. धड़कन बंद, साँस बंद, और दिमाग़ शांत। In Alaska they stay frozen for around one hundred ninety-three days. Then spring warms the forest, and the frog gets right back up."
-   ]
-  },
-  {
    "key": "spotlight-effect-manilow-shirt",
    "of": "84509722e182",
    "tone": "play",
@@ -58,6 +46,30 @@
     "बाहर आकर उनसे पूछा गया कि कमरे के कितने लोग उस चेहरे को पहचान लेंगे। They guessed forty-six percent। सच में कितनों ने पहचाना? सिर्फ़ twenty-three percent। Exactly half।",
     "And it wasn’t even only about awkward things. In a second round with shirts people liked wearing, wearers guessed forty-eight percent and only eight percent noticed. हर कोई अपने-अपने दिमाग़ की फिल्म में busy रहता है।",
     "So the next time you trip over one word in a presentation, ज़रा साँस लीजिए। The bright spotlight following you around the room is mostly the torch you are carrying yourself."
+   ]
+  },
+  {
+   "key": "ecommerce-rules-2027-prior-price",
+   "of": "b8852f1b4fb0",
+   "tone": "news",
+   "turn": 1,
+   "say": [
+    "Online sale देखते ही जो सबसे बड़ा नंबर चमकता है, वह असली छूट नहीं, पुराना कटा हुआ दाम होता है। And for years, you had no easy way to tell if a price went up last Tuesday just to drop back on Friday.",
+    "From today, January one, India’s new e-commerce rules change that line. Whenever a platform puts up a discount, it now has to print the prior price too, meaning the lowest price that item was offered at over the thirty days before.",
+    "इसके साथ दो और बड़े बदलाव हैं। Paid listings को साफ़-साफ़ ad लिखकर दिखाना होगा, ताकि आप समझ सकें कौन-सा product पैसे देकर ऊपर रखा गया है। And apps cannot twist search results to mislead you.",
+    "सभी sites को हर साल dark patterns पर self-audit करके उसका certificate भी दिखाना होगा, क्योंकि National Consumer Helpline पर शिकायतें बहुत बढ़ गई थीं। अगली बार sale दिखे, तो कटे हुए दाम से ज़्यादा उस thirty-day price को देखिएगा।"
+   ]
+  },
+  {
+   "key": "wood-frog-freezes-glucose",
+   "of": "dd770f58a639",
+   "tone": "story",
+   "turn": 1,
+   "say": [
+    "अगर सर्दियों में हमारे शरीर के अंदर बर्फ़ जम जाए, then it is over. Ice crystals are sharp, and they break living cells from the inside. So animals usually leave, dig a warm burrow, or die.",
+    "पर North America में एक छोटा-सा मेंढक है, नाम है wood frog, सिर्फ़ five to seven centimetres लंबा, और ये Arctic Circle के पार भी मिलता है। यह न भागता है, न गड्ढा खोदता है। It just hides under dead leaves and lets winter come right in.",
+    "जैसे ही ठंड शुरू होती है, इसका liver खून और कोशिकाओं में गाढ़ा glucose और urea भर देता है। वह गाढ़ी चीनी कोशिकाओं के अंदर बर्फ़ नहीं बनने देती, so the cells stay safe.",
+    "Meanwhile, up to sixty-five to seventy percent of the water outside those cells freezes solid. धड़कन बंद, साँस बंद, और दिमाग़ शांत। In Alaska they stay frozen for around one hundred ninety-three days. Then spring warms the forest, and the frog gets right back up."
    ]
   },
   {
@@ -74,18 +86,6 @@
    ]
   },
   {
-   "key": "ecommerce-rules-2027-prior-price",
-   "of": "b8852f1b4fb0",
-   "tone": "news",
-   "turn": 1,
-   "say": [
-    "Online sale देखते ही जो सबसे बड़ा नंबर चमकता है, वह असली छूट नहीं, पुराना कटा हुआ दाम होता है। And for years, you had no easy way to tell if a price went up last Tuesday just to drop back on Friday.",
-    "From today, January one, India’s new e-commerce rules change that line. Whenever a platform puts up a discount, it now has to print the prior price too, meaning the lowest price that item was offered at over the thirty days before.",
-    "इसके साथ दो और बड़े बदलाव हैं। Paid listings को साफ़-साफ़ ad लिखकर दिखाना होगा, ताकि आप समझ सकें कौन-सा product पैसे देकर ऊपर रखा गया है। And apps cannot twist search results to mislead you.",
-    "सभी sites को हर साल dark patterns पर self-audit करके उसका certificate भी दिखाना होगा, क्योंकि National Consumer Helpline पर शिकायतें बहुत बढ़ गई थीं। अगली बार sale दिखे, तो कटे हुए दाम से ज़्यादा उस thirty-day price को देखिएगा।"
-   ]
-  },
-  {
    "key": "gemini-blocks-cracking-encryption",
    "of": "9c4f29f5ed1b",
    "tone": "news",
@@ -95,6 +95,18 @@
     "On December twenty-seven, Google DeepMind said it is rolling out safeguards on its latest Gemini models, Carbon and Neon, to stop anyone from using them to crack widely used cryptography or weaken the maths behind it.",
     "ऐसा क्यों हुआ? इसी महीने US की cyber agencies ने सलाह दी कि सबको जल्दी से post-quantum encryption पर जाना चाहिए, क्योंकि AI इस ख़तरे को तेज़ी से बढ़ा रहा है। Anthropic और OpenAI ने भी इसी महीने ऐसे ही नियम लगाए।",
     "Google says defenders can still use Gemini to port code to stronger locks, check proofs, and review security. मतलब दरवाज़ा तोड़ने के औज़ार बंद किए जा रहे हैं, पर दरवाज़ा मज़बूत करने की मदद अभी खुली है।"
+   ]
+  },
+  {
+   "key": "kane-williamson-knighthood-spam",
+   "of": "1fa8e09b766e",
+   "tone": "play",
+   "turn": 1,
+   "say": [
+    "सोचिए आपके पुराने Hotmail inbox में एक mail आए कि आपको देश का सबसे बड़ा सम्मान मिलने वाला है। You’d probably mark it spam and go make chai. Kane Williamson के साथ ठीक यही हुआ।",
+    "On Thursday, New Zealand gave him a knighthood, making him Sir Kane Williamson. He is only the second cricketer from New Zealand ever to receive it, after Richard Hadlee.",
+    "पर जब reporters ने पूछा कि उन्हें ख़बर सुनकर कैसा लगा, तो Williamson ने हँसते हुए बताया कि उनका बहुत पुराना email address है, इसलिए पहली नज़र में उन्हें लगा कोई scam mail होगा, और उन्होंने जल्दी खोला भी नहीं।",
+    "This comes six months after he retired in June, with nine thousand five hundred fifteen Test runs, thirty-three centuries, and nineteen thousand three hundred forty-six international runs. और अभी भी सबसे शांत बात यह लगी कि वह mail ही खोलने से हिचकिचा गए।"
    ]
   },
   {
@@ -110,28 +122,27 @@
    ]
   },
   {
-   "key": "cant-tickle-yourself-cerebellum",
-   "of": "f273ad8833a2",
-   "tone": "play",
+   "key": "brent-oil-ends-2026-90-33",
+   "of": "f23fcd4444ae",
+   "tone": "news",
    "turn": 1,
    "say": [
-    "Try tickling your own ribs right now. वही उँगलियाँ, वही जगह, पर हँसी नहीं आएगी। Every kid tests this once and assumes their own fingers are just bad at the job.",
-    "पर University College London की एक team ने, जिसमें Sarah-Jayne Blakemore, Daniel Wolpert और Chris Frith शामिल थे, इसका कारण साफ़ किया। When you move your own hand, your brain also fires a quiet forecast saying, इस जगह इतना हल्का touch आने वाला है।",
-    "The cerebellum helps make that guess. और जब असली touch ठीक वैसा ही आता है जैसा दिमाग़ ने सोचा था, तो somatosensory cortex और anterior cingulate cortex उस signal की आवाज़ दबा देते हैं।",
-    "It is just like hearing a joke when you already know the punchline. गुदगुदी त्वचा का खेल नहीं, उस छोटे surprise का खेल है जो आपका दिमाग़ खुद रद्द कर देता है।"
+    "कल साल के आख़िरी दिन oil market में अचानक बड़ी हलचल दिखी। On Thursday, Brent crude for March delivery jumped six dollars and one cent, up seven point one three percent, to settle at ninety dollars thirty-three cents a barrel in London.",
+    "वजह क्या थी? ऐसी ख़बरें आईं कि Washington फिर से Iran पर हमलों पर सोच रहा है, हालाँकि President Trump ने Axios से कहा कि अभी कोई फ़ैसला नहीं हुआ है। दूसरी तरफ़, Saudi-led coalition ने बताया कि उसने southern Red Sea से twenty-six sea mines हटाए हैं।",
+    "पर असली कहानी सिर्फ़ एक दिन की नहीं है। Across all of twenty twenty-six, Brent rose forty-eight percent in dollars from sixty dollars eighty-five cents at the end of twenty twenty-five. In pounds it jumped fifty-seven percent, and in euros sixty-five percent.",
+    "US crude WTI also closed above eighty dollars at eighty point eight seven. और भारत जैसे बड़े importer के लिए इसका मतलब सीधा import bill और रुपये पर दबाव से जुड़ता है। साल बदला है, पर कच्चे तेल की यह कहानी अभी यहीं खड़ी है।"
    ]
   },
   {
-   "key": "william-blake-auguries-innocence",
-   "of": "635c02f6378f",
-   "tone": "poem",
+   "key": "cold-water-face-heart-rate",
+   "of": "1a54c201cdc4",
+   "tone": "play",
    "turn": 1,
    "say": [
-    "नए साल की पहली सुबह हम सब कोई बड़ी योजना ढूँढते हैं, कोई बड़ा लक्ष्य, कोई भारी बदलाव। जैसे बड़ा दिन तभी होगा जब हाथ में कुछ बहुत बड़ा हो।",
-    "William Blake की ये चार छोटी पंक्तियाँ बिल्कुल दूसरी तरफ़ दिखाती हैं।",
-    "To see a World in a Grain of Sand, And a Heaven in a Wild Flower, Hold Infinity in the palm of your hand, And Eternity in an hour.",
-    "रेत के एक छोटे-से कण में पूरी दुनिया देखना, एक जंगली फूल में जन्नत देखना। हथेली के भीतर अनंत को थाम लेना, और बस एक घंटे के भीतर पूरी अनंतता को महसूस करना।",
-    "Blake कहते थे कि सब कुछ नापने की आदत हमें देखना भुला देती है। आज का दिन बड़ा करने के लिए लंबी list की ज़रूरत नहीं। जिस एक घंटे में आप बैठे हैं, बस उसी में पूरा रह जाना काफ़ी है।"
+    "सुबह नींद भगाने के लिए ठंडा पानी चेहरे पर मारते हैं, तो लगता है बस ताज़गी के लिए है। Yet if cold water hits your nose and face while you hold your breath, a much older switch flips inside your body.",
+    "इसे diving reflex कहते हैं, और यह सिर्फ़ सील या बत्तखों में नहीं, हम सब में है। जैसे ही ठंड और पानी चेहरे पर लगते हैं, nerves दिमाग़ को ख़बर देती हैं और vagus nerve दिल की धड़कन ten to twenty-five percent तक धीमी कर देती है।",
+    "And here is the twist. Put your hands or feet in icy water, और दिल को कुछ फ़र्क़ नहीं पड़ता। It only fires when the face and nostrils get cool and wet together.",
+    "Nineteen ninety-one में twenty healthy volunteers पर हुई एक study में ठंडे पानी में चेहरा डालने से pulse fifteen point five beats per minute तक गिरी, जो बाक़ी सभी reflexes से ज़्यादा थी। अगली बार ठंडा पानी चेहरे पर लगे, तो समझ जाइए आपका शरीर अंदर से थोड़ा आराम भी माँग रहा है।"
    ]
   },
   {
@@ -171,15 +182,16 @@
    ]
   },
   {
-   "key": "palwankar-baloo-outside-pavilion",
-   "of": "36d3b3e7a515",
-   "tone": "story",
+   "key": "william-blake-auguries-innocence",
+   "of": "635c02f6378f",
+   "tone": "poem",
    "turn": 1,
    "say": [
-    "Cricket के पुराने heroes की तस्वीर हमारे मन में साफ़ होती है, सफ़ेद कपड़े, pavilion में चाय, और तालियाँ। In eighteen ninety-two, the Poona Club hired a seventeen year old boy on four rupees a month to roll the pitch and bowl in the nets.",
-    "His name was Palwankar Baloo, and he turned into India’s finest bowler of his time. Nineteen eleven में जब पहली all-Indian टीम England गई, तो ज़्यादातर मैच हारी, पर अकेले Baloo ने one hundred fourteen wickets लिए, सिर्फ़ eighteen point eight four के average से।",
-    "He even took eight wickets against Cambridge. फिर भी देश के matches में जब चाय का वक़्त होता, तो उन्हें pavilion से बाहर मिट्टी के कुल्हड़ या matka में चाय दी जाती थी, और खाना भी अलग ही खाना पड़ता था।",
-    "जो गेंदबाज़ मैदान में पूरी टीम को खड़ा रखता था, उसे अंदर बैठने तक की इजाज़त नहीं थी। Test cricket nineteen thirty-two में शुरू हुआ, और शायद इसीलिए हम ऐसे कई पहले सितारों को भूल गए।"
+    "नए साल की पहली सुबह हम सब कोई बड़ी योजना ढूँढते हैं, कोई बड़ा लक्ष्य, कोई भारी बदलाव। जैसे बड़ा दिन तभी होगा जब हाथ में कुछ बहुत बड़ा हो।",
+    "William Blake की ये चार छोटी पंक्तियाँ बिल्कुल दूसरी तरफ़ दिखाती हैं।",
+    "To see a World in a Grain of Sand, And a Heaven in a Wild Flower, Hold Infinity in the palm of your hand, And Eternity in an hour.",
+    "रेत के एक छोटे-से कण में पूरी दुनिया देखना, एक जंगली फूल में जन्नत देखना। हथेली के भीतर अनंत को थाम लेना, और बस एक घंटे के भीतर पूरी अनंतता को महसूस करना।",
+    "Blake कहते थे कि सब कुछ नापने की आदत हमें देखना भुला देती है। आज का दिन बड़ा करने के लिए लंबी list की ज़रूरत नहीं। जिस एक घंटे में आप बैठे हैं, बस उसी में पूरा रह जाना काफ़ी है।"
    ]
   },
   {
@@ -204,6 +216,18 @@
     "These students were training to become priests, and they were heading across campus to give a sermon on the Good Samaritan, वही कहानी जो अनजान आदमी की मदद करना सिखाती है।",
     "चलते हुए हर student को रास्ते में एक आदमी दरवाज़े के पास गिरकर खाँसता और कराहता हुआ मिला। When they had time to spare, sixty-three percent stopped to help.",
     "But when an assistant simply said they were running late, only ten percent stopped. वक्त की कमी दिल को बुरा नहीं बनाती, बस नज़र इतनी छोटी कर देती है कि बगल में गिरा इंसान भी छूट जाता है।"
+   ]
+  },
+  {
+   "key": "palwankar-baloo-outside-pavilion",
+   "of": "36d3b3e7a515",
+   "tone": "story",
+   "turn": 1,
+   "say": [
+    "Cricket के पुराने heroes की तस्वीर हमारे मन में साफ़ होती है, सफ़ेद कपड़े, pavilion में चाय, और तालियाँ। In eighteen ninety-two, the Poona Club hired a seventeen year old boy on four rupees a month to roll the pitch and bowl in the nets.",
+    "His name was Palwankar Baloo, and he turned into India’s finest bowler of his time. Nineteen eleven में जब पहली all-Indian टीम England गई, तो ज़्यादातर मैच हारी, पर अकेले Baloo ने one hundred fourteen wickets लिए, सिर्फ़ eighteen point eight four के average से।",
+    "He even took eight wickets against Cambridge. फिर भी देश के matches में जब चाय का वक़्त होता, तो उन्हें pavilion से बाहर मिट्टी के कुल्हड़ या matka में चाय दी जाती थी, और खाना भी अलग ही खाना पड़ता था।",
+    "जो गेंदबाज़ मैदान में पूरी टीम को खड़ा रखता था, उसे अंदर बैठने तक की इजाज़त नहीं थी। Test cricket nineteen thirty-two में शुरू हुआ, और शायद इसीलिए हम ऐसे कई पहले सितारों को भूल गए।"
    ]
   },
   {
