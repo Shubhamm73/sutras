@@ -20,7 +20,7 @@ import extra as X
 import lessons as L
 import voice as V
 
-RULES = '6.0'               # goes up with every change to the writing rules or this file; written into the day as `made`
+RULES = '6.1'               # goes up with every change to the writing rules or this file; written into the day as `made`
 SUBS = ('shloka', 'shastra', 'man', 'shayari', 'poem', 'book', 'saying', 'people', 'ai', 'sport', 'power', 'news', 'world')
 OLD_SUBS = {'thinkers': 'book', 'science': 'world', 'cricket': 'sport'}   # 24 December 2026 only
 SHOWN = {**{s: 1 for s in SUBS}, 'world': 3}      # the first 15: the day for someone new
@@ -36,7 +36,7 @@ MOODS = ('light', 'warm', 'calm', 'tense', 'grim')
 GENTLE = ('calm', 'warm')     # what may follow a sad story; nothing light until one of these has been told
 FIELDS = {'key', 'sub', 'side', 'idea', 'mood', 'top', 'turn', 'line', 'more', 'say', 's', 'proof', 'ph', 'scene', 'after', 'new',
           'kept', 'verse', 'who', 'work', 'at', 'do', 'corner', 'shelf', 'tell', 'second', 'floors', 'thread', 'world', 'when', 'try', 'real'}   # say: only in posts finished before 27 December 2026; nothing reads it
-DAY_FIELDS = {'fmt', 'date', 'updated', 'posts', 'tomorrow', 'week', 'hello', 'bye', 'mkt', 'path', 'made', 'dropped', 'cut', 'read', 'raised'}   # the last three: older files. Nothing reads them any more
+DAY_FIELDS = {'fmt', 'date', 'updated', 'posts', 'tomorrow', 'week', 'hello', 'bye', 'mkt', 'path', 'reader', 'made', 'dropped', 'cut', 'read', 'raised'}   # the last three: older files. Nothing reads them any more
 N_POSTS, MIN_LIVE = (18, 20), 14
 HAND_IN = 26                  # the first 20 are the day; what comes after them waits in data/bank.json, when it never ages
 TONES = ('verse', 'poem', 'sad', 'news', 'friend', 'play', 'story')   # how a story is told; scripts/make_talk.py says each to the voice in a few words
@@ -1240,6 +1240,9 @@ def check(D, published=False):
         kept = {e['k'] for e in shelf() if e.get('d') == 'the reserve'}
         for p in posts_of(D.d) if isinstance(D.d.get('path'), dict) else []:
             by.setdefault(str(p.get('key')), []).extend(L.writer_faults(p, kept) if not kind_faults(p) else [])
+        if isinstance(D.d.get('path'), dict) and 'posts' in D.d:
+            import reader
+            day += reader.reader_faults(D.d)
         for p in posts_of(D.d):
             for f in X.faults(p, ctx).values() if not kind_faults(p) else []:
                 by.setdefault(str(p.get('key')), []).extend(f)

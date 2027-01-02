@@ -13,6 +13,7 @@ Sutras turns an ordinary thing over and shows you the underside. Since 3 January
 | docs/FORMAT.md | what a day file holds (format 3) |
 | docs/SCENES.md, lib/scenes.json | how a post may open; written with the app |
 | scripts/day3.py, scripts/voice.py | the checker for a day and for how it sounds. `python3 scripts/check_day.py` is the way in |
+| scripts/reader.py, scripts/fixtures/reader.json | the second reader (DAILY-EDITION.md, steps 8 and 10): the day on a sheet without names, among dull and good pieces of ours; what the reader's answer means; the day's `reader` record. The pieces in the fixture are there to test a reader, and nobody making a day opens it |
 | scripts/lessons.py, scripts/test_lessons.py, lib/topics.json | the checker of the thread, the turns of the 29 topics (each at least once a week, Sunday to Saturday), and its proof |
 | lib/threads.json | finished threads for a morning whose own did not pass, or never came. When one was used, add another |
 | scripts/extra.py | the checker of what a post of 31 December to 2 January gives beyond its telling (second turn, floors, worlds ...). Nothing new is asked to have it |

@@ -137,6 +137,14 @@ def clean3(d, live, old=None):
             posts.append(p)
     bar = day3.bar_faults({**d, 'posts': posts + broken})   # judged as it was handed in
     # the plain parts are put right here: a slip in them says nothing about the posts
+    if isinstance(d.get('path'), dict) and isinstance(d.get('posts'), list):   # a word for whoever watches: a day is not lost over it
+        import reader
+        try:
+            for x in reader.reader_faults(d)[:6]:
+                print(f'::warning title=The second reader::{x}')
+        except (TypeError, ValueError, KeyError, AttributeError, IndexError) as ex:
+            d.pop('reader', None)
+            print(f'::warning title=The second reader::its record could not be read ({ex})')
     for k in sorted(set(d) - day3.DAY_FIELDS):
         print(f'::warning::the day field {k} is not one the app knows; it was left out')
         d.pop(k)
