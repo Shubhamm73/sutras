@@ -10,7 +10,7 @@ const cuesOf=()=>CUES||(CUES=(async()=>{let j=await getJ(CUEDIR+'cues.json');try
 /* the clips this reading will use, fetched while the greeting plays: ready the moment they are due, and kept with the recording for offline */
 async function cuesReady(C){PL.C=C;if(!C)return;PL.cue=PL.seg.map(s=>s.n>=0&&s.n<LIST.length?cueFor(C,LIST[s.n],s.n):null);const F=new Set(['bell.mp3',...PL.cue.filter(Boolean).map(x=>x.f)]);let k=null;try{k=await caches.open('sutras-audio')}catch(e){}
  for(const f of F){if(CUEB[f]||!PL.on)continue;try{let r=k&&await k.match(CUEDIR+f);if(!r){r=await fetch(CUEDIR+f);if(!r.ok)continue;if(k)await k.put(CUEDIR+f,r.clone())}CUEB[f]=URL.createObjectURL(await r.blob())}catch(e){}}}
-function cueFor(C,p,n){if(!C||!p)return null;const L=C['world/'+p.corner]&&p.sub=='world'?C['world/'+p.corner]:C[p.sub]||C[Object.keys(WASSUB).find(o=>WASSUB[o]==p.sub)];if(!Array.isArray(L)||!L.length)return null;const u=PL.used||(PL.used={});let k=(hash(PL.d+'|'+p.sub)+n)%L.length;if(L.length>1&&u[p.sub]===k)k=(k+1)%L.length;u[p.sub]=k;const x=L[k];return x&&typeof x.f=='string'&&/^[\w-]+\.(mp3|ogg|m4a)$/.test(x.f)?x:null}
+function cueFor(C,p,n){if(!C||!p)return null;if(p.L)return{f:'bell.mp3',dur:2.2};const L=C['world/'+p.corner]&&p.sub=='world'?C['world/'+p.corner]:C[p.sub]||C[Object.keys(WASSUB).find(o=>WASSUB[o]==p.sub)];if(!Array.isArray(L)||!L.length)return null;const u=PL.used||(PL.used={});let k=(hash(PL.d+'|'+p.sub)+n)%L.length;if(L.length>1&&u[p.sub]===k)k=(k+1)%L.length;u[p.sub]=k;const x=L[k];return x&&typeof x.f=='string'&&/^[\w-]+\.(mp3|ogg|m4a)$/.test(x.f)?x:null}
 const later2=(f,ms)=>{const g=PL.gap;PL.w=setTimeout(()=>{if(PL.on&&PL.gap===g&&g)f()},ms)};
 let gapN=0;
 /* from one part to the next. After a sad one the quiet is longer, before the bell says anything */
@@ -50,7 +50,7 @@ function seg(i){const s=PL.seg[i];if(!s){stop();return}clearTimeout(PL.w);clearT
 const artOf=n=>home.querySelectorAll('article.post:not(.sent)')[n];
 function follow(s,open){if(LAY.length||document.hidden)return;if(s.n<0){glide(0,600);return}const a=artOf(s.n);if(!a){const e=$('.end',home);if(e)glide(open?openY(e):goTop(e),1200);return}$$('.now',home).forEach(x=>x.classList.remove('now'));a.classList.add('now');fill($('.box',a),a._o);glide(open?openY(a):goTop(a),open?1700:1100)}
 document.addEventListener('visibilitychange',()=>{if(PL.on&&!document.hidden&&PL.seg[PL.i])follow(PL.seg[PL.i],PL.open==PL.i)});
-function endPart(){const s=PL.seg[PL.i],p=s.n>=0&&LIST[s.n];if(p){markRead(p);markHeard(p)}nextPart(PL.i+1)}
+function endPart(){const s=PL.seg[PL.i],p=s.n>=0&&LIST[s.n];if(p){if(!p.L)markRead(p);markHeard(p)}nextPart(PL.i+1)}
 function tick(){const a=PL.a;if(!PL.on||PL.wait||!PL.seg.length)return;if(PL.nat)natTick();const s=PL.seg[PL.i],t=a.currentTime,tt=s.tt||s.t0+(s.t1-s.t0)*.38;
  if(!PL.gap){if(PL.open!=PL.i&&s.n>=0&&t>=tt-.7){PL.open=PL.i;follow(s,1)}
   /* the last quarter second is timed, so not a sound of the next part is heard before its bell */

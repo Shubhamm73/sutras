@@ -6,7 +6,7 @@ const lineCls=t=>t.length<=64?' b':'';
 const verseHTML=v=>v?`<div class="verse${/[\u0900-\u097f]/.test(v.lines[0])?' dv':''}" lang="${/[\u0900-\u097f]/.test(v.lines[0])?'hi':'en'}">${v.lines.map(l=>`<span>${esc(l)}</span>`).join('')}</div>${v.by?`<p class="by">${esc(v.own?'After '+v.by:v.by)}</p>`:''}`:'';
 const doHTML=p=>p.do?`<p class="do"><svg viewBox="0 0 26 16" aria-hidden="true"><path d="M1 9C6 9 9 15 13 12S13 2 10 4s1 9 6 8 6-4 9-4"/></svg><span>${esc(p.do)}</span></p>`:'';
 const actsHTML=p=>`<div class="acts"><button class="kb${kept(p.id)?' on':''}" data-keep aria-pressed="${kept(p.id)}">${ic('keep')}<span>${kept(p.id)?'Kept':'Keep'}</span></button><button data-send>${ic('send')}<span>Send</span></button></div>`;
-function postEl(p){learnPosts([p]);const a=el('post s-'+p.sub+' m-'+p.mood+(p.verse?' vs':''),null,'article'),f=faceOf(p),o=faceScene(p);a.dataset.id=p.id;a._f=f;COL(a,o);a._p=p;a._o=o;
+function postEl(p){learnPosts([p]);if(p.L)return lessonEl(p);const a=el('post s-'+p.sub+' m-'+p.mood+(p.verse?' vs':''),null,'article'),f=faceOf(p),o=faceScene(p);a.dataset.id=p.id;a._f=f;COL(a,o);a._p=p;a._o=o;
  const g=f||p;a.innerHTML=`<h2 class="top${big(g.top)}">${esc(g.top)}</h2><div class="stage"><div class="box"></div></div><div class="words">${f?heardLine:sinceHTML(p)}${f?'':verseHTML(p.verse)}<i class="mk"></i><div class="turn">${paras(g.turn)}</div>${g.line?`<p class="line${lineCls(g.line)}">${esc(g.line)}</p>`:''}${f?'':doHTML(p)}${looseHTML(p)}${actsHTML(p)}</div>`;
  $('.box',a)._p=p;watch(a);return a}
 /* ---- what is near is drawn, what is far gives its pictures back ---- */
@@ -20,7 +20,7 @@ const foot=new IntersectionObserver(E=>{for(const e of E)if(e.isIntersecting){co
 document.addEventListener('visibilitychange',()=>{if(!CUR)return;if(document.hidden){const p=CUR._p;time.set(p.id,(time.get(p.id)||0)+(performance.now()-curT))}curT=performance.now()});
 const LIVE=new Set();
 const vis=new IntersectionObserver(E=>{for(const e of E)e.isIntersecting?LIVE.add(e.target):LIVE.delete(e.target);step()},{rootMargin:'20% 0px 20% 0px'});
-function watch(a){a._hold=p=>turned(a,p>0?Math.min(1,p):-LEAD);/* a check can hold a picture anywhere in its turn; 0 is shut */a._at=open=>open?openY(a):goTop(a);/* where the briefing stands with it */near.observe(a);vis.observe(a);if(a._p){eye.observe(a);const f=$('.acts',a);if(f)foot.observe(f)}}
+function watch(a){a._hold=p=>turned(a,p>0?Math.min(1,p):-LEAD);/* a check can hold a picture anywhere in its turn; 0 is shut */a._at=open=>open?openY(a):goTop(a);/* where the briefing stands with it */near.observe(a);vis.observe(a);if(a._p){eye.observe(a);const f=$('.acts',a);if(f&&!a._p.L)foot.observe(f)}}
 /* the turn follows the scroll and never runs ahead of the eye. Where the post stands says how far its picture should have turned; the picture
    goes there evenly, and takes at least TFULL for the whole of it. A slow finger turns it by hand; a quick swipe sees it turn at its own
    pace, where it used to be over in a few frames. The heights are those of the small viewport (svh), so an address bar that comes or goes
@@ -51,7 +51,7 @@ const step=turnRun(LIVE);
 addEventListener('scroll',step,{passive:true});addEventListener('resize',()=>{gapV++;step()},{passive:true});
 RM.addEventListener&&RM.addEventListener('change',()=>location.reload());
 /* ---- the page of the day ---- */
-const greet=d=>`<p class="day">${wday(d)}, ${dlong(d)}</p><div class="mean"><span class="su" lang="sa">सूत्र<i></i></span><p>Every ordinary thing has a loose end. <span class="nb">Pull it.</span></p></div>`;
+const greet=d=>`<p class="day">${wday(d)}, ${dlong(d)}</p><div class="mean"><span class="su" lang="sa">सूत्र<i></i></span><p>${DAY&&DAY.path&&!SENT&&LIST.some(p=>p.L)?`Today’s thread: <b>${esc(DAY.path.name)}</b>.`:'Every ordinary thing has a loose end.'} <span class="nb">Pull it.</span></p></div>${headHTML(d)}`;
 function retPick(){/* a line kept weeks ago comes back once, in the middle of a day: after two weeks, then two months, then half a year */
  const t=today(),r=ST.ret;if(r._d==t)return r._id&&ST.saved[r._id]?r._id:null;const W=[14,60,180],c=Object.entries(ST.saved).filter(([id,s])=>isObj(s)&&(s.line||s.take)&&(s._at||s._sv)&&!LIST.some(p=>p.id==id)).map(([id,s])=>{const n=(r[id]||0),age=(Date.now()-(s._at||s._sv))/864e5;return[id,n<3&&age>=W[n]?age-W[n]:-1]}).filter(x=>x[1]>=0).sort((a,b)=>b[1]-a[1]);
  const id=c.length?c[0][0]:null;r._d=t;r._id=id;if(id)r[id]=(r[id]||0)+1;saveST('ret');return id}
@@ -64,7 +64,7 @@ function paint(){for(const o of[near,eye,foot,vis])o.disconnect();LIVE.clear();C
  f.append(el('hd',greet(DAY?DAY.show||DAY.date:today())));
  if(SENT){const a=postEl(SENT);a.classList.add('sent');f.append(a)}
  const bk=!SENT&&LIST.length>7?backPick():null,rid=!SENT&&LIST.length>7&&!bk?retPick():null;
- LIST.forEach((p,i)=>{const a=postEl(p);a._i=i;f.append(a);if(i==5&&rid)f.append(retEl(rid))});f.append(endEl());home.replaceChildren(f);DAWN.veil($('article.post',home));step();THR.lay();if(!SENT)wayPut();links().then(()=>{looseLate();if(!SENT&&LIST.length>7)backPut()})}
+ LIST.forEach((p,i)=>{const a=postEl(p);a._i=i;if(i&&!p.L&&LIST[i-1].L)f.append(el('ret brk',`<p class="by">Left open for the next thread</p><p class="lk">${esc(askEnd(LIST[i-1].L.ask))}</p><h2 class="sk">And from today</h2>`,'section'));f.append(a);if(rid&&(DAY.path?i==DAY.path.n:i==5))f.append(retEl(rid))});f.append(DAY&&DAY.path&&!SENT?endEl(pathEnd()):endEl());home.replaceChildren(f);DAWN.veil($('article.post',home));headWide();step();THR.lay();if(!SENT)wayPut();links().then(()=>{looseLate();if(!SENT&&LIST.length>7)backPut()})}
 const onPost=i=>{if(i>=2)tally('r3');if(i>=5)tally('r6');if(i>=8)tally('r9')};
 let SENT=null;
 /* where an opened post stands: its scene right at the top, so no end of the thread shows above it, and the turn just under it */

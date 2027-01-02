@@ -52,7 +52,8 @@ mkdirSync(join(out, 'ask'), {recursive: true});
 for (const f of readdirSync(join(root, 'data')).filter(f => /^day-\d{4}-\d\d-\d\d\.json$/.test(f))) {
   const day = JSON.parse(readFileSync(join(root, 'data', f), 'utf8'));
   if (day.fmt === 3) for (const p of day.posts || []) if (/^[a-z0-9-]{3,80}$/.test(p.key || '')) {
-    const {key, top, turn, line, more, proof, second, floors, when} = p, v = p.verse;
+    const {key, top, turn, line, proof, second, floors, when} = p, v = p.verse, n = b => typeof b === 'string' ? b : b.h || (b.lines ? `${b.who}, ${b.at}: ${b.en}` : b.q ? `${b.who}: “${b.q}” (${b.by || ''})` : b.t ? `${b.say}: ${b.t}` : b.pick || b.cap || '');
+    const more = p.sub === 'lesson' ? [...(p.body || []).map(n).filter(Boolean), p.ask] : p.more;
     writeFileSync(join(out, 'ask', key + '.json'), JSON.stringify({key, top, turn, line, more, proof, second, floors, when, verse: v && {by: v.by, at: v.at, en: v.en}, date: day.date}));
   }
 }

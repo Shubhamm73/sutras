@@ -1,0 +1,180 @@
+{
+ "about": "The topics of Explore that take turns as lessons, each at least once a week, Sunday to Saturday (Shubham, 2 January 2027: \"I want none to be left alone\"). scripts/lessons.py keeps the count. News and poetry come every day by themselves. Never drop one; his word alone adds or takes away.",
+ "from": "2027-01-03",
+ "topics": [
+  {
+   "id": "micro",
+   "n": "Economics",
+   "group": "Money and the economy",
+   "what": "one person, one price, one choice and what it costs"
+  },
+  {
+   "id": "macro",
+   "n": "The economy",
+   "group": "Money and the economy",
+   "what": "what happens to everybody at once: prices, jobs, the rupee, a bad monsoon"
+  },
+  {
+   "id": "fin",
+   "n": "Finance",
+   "group": "Money and the economy",
+   "what": "how lending, shares, insurance and risk really work"
+  },
+  {
+   "id": "money",
+   "n": "Money",
+   "group": "Money and the economy",
+   "what": "money at home: what we do with it and what it does to us"
+  },
+  {
+   "id": "psych",
+   "n": "Psychology",
+   "group": "Mind and behaviour",
+   "what": "what minds do, from a study that held up"
+  },
+  {
+   "id": "pers",
+   "n": "Persuasion",
+   "group": "Mind and behaviour",
+   "what": "how somebody got a yes, and how to notice it"
+  },
+  {
+   "id": "game",
+   "n": "Game theory",
+   "group": "Mind and behaviour",
+   "what": "what I do depends on what you do"
+  },
+  {
+   "id": "grit",
+   "n": "Manhood and mental toughness",
+   "group": "Mind and behaviour",
+   "what": "strength, fear, anger, fathers, friends, what men don’t say. Warm, never macho, never at a woman’s cost"
+  },
+  {
+   "id": "philo",
+   "n": "Philosophy",
+   "group": "Big ideas",
+   "what": "one thinker, one hard question, asked plainly"
+  },
+  {
+   "id": "ethics",
+   "n": "Ethics",
+   "group": "Big ideas",
+   "what": "a real case where good people disagree"
+  },
+  {
+   "id": "wis",
+   "n": "Wisdom",
+   "group": "Big ideas",
+   "what": "what a book or a life teaches about living; one scene, never the summary"
+  },
+  {
+   "id": "veda",
+   "n": "Shastras and Vedas",
+   "group": "Big ideas",
+   "what": "the Gita, a Veda, an Upanishad, the epics, a Niti, overheard. --brief says whose turn it is"
+  },
+  {
+   "id": "big",
+   "n": "Big ideas",
+   "group": "Big ideas",
+   "what": "one idea that changed how everybody thinks"
+  },
+  {
+   "id": "phys",
+   "n": "Physics",
+   "group": "Science",
+   "what": "a thing that falls, glows, cools or hums near you"
+  },
+  {
+   "id": "chem",
+   "n": "Everyday chemistry",
+   "group": "Science",
+   "what": "what happens in the kitchen, the bathroom, the battery"
+  },
+  {
+   "id": "bio",
+   "n": "Biology",
+   "group": "Science",
+   "what": "cells, bodies, germs, sleep"
+  },
+  {
+   "id": "envs",
+   "n": "Environmental science",
+   "group": "Science",
+   "what": "air, water, heat, waste, and what was measured"
+  },
+  {
+   "id": "mnat",
+   "n": "Mother nature",
+   "group": "Science",
+   "what": "trees, rivers, weather, mountains"
+  },
+  {
+   "id": "anim",
+   "n": "Animal kingdom",
+   "group": "Science",
+   "what": "one animal with a problem"
+  },
+  {
+   "id": "how",
+   "n": "How things work",
+   "group": "Science",
+   "what": "a made thing, opened up"
+  },
+  {
+   "id": "math",
+   "n": "Math",
+   "group": "Numbers and machines",
+   "what": "an idea you can hold in your hand, no formula on show"
+  },
+  {
+   "id": "stat",
+   "n": "Statistics",
+   "group": "Numbers and machines",
+   "what": "how a number fools us, and how to ask it again"
+  },
+  {
+   "id": "cs",
+   "n": "Computing",
+   "group": "Numbers and machines",
+   "what": "how a machine is told what to do"
+  },
+  {
+   "id": "ml",
+   "n": "Machine learning",
+   "group": "Numbers and machines",
+   "what": "how a machine learns from examples, and where it goes wrong"
+  },
+  {
+   "id": "ai",
+   "n": "AI",
+   "group": "Numbers and machines",
+   "what": "what today’s tools can and can’t do, and who checked"
+  },
+  {
+   "id": "hist",
+   "n": "History",
+   "group": "History and true stories",
+   "what": "one day, one room, somebody deciding"
+  },
+  {
+   "id": "story",
+   "n": "True stories",
+   "group": "History and true stories",
+   "what": "it happened to somebody, and there are papers to show it"
+  },
+  {
+   "id": "power",
+   "n": "Power",
+   "group": "History and true stories",
+   "what": "who decides, who pays, how it changed hands"
+  },
+  {
+   "id": "words",
+   "n": "Words",
+   "group": "Poetry and words",
+   "what": "where a word or a famous line came from, and who really said it"
+  }
+ ]
+}

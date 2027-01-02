@@ -1,5 +1,5 @@
 /* Sutras service worker: the app opens offline, and each day's news is always fetched fresh first. */
-const V='dr-v20',SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon.svg','./fonts/inter-latin.woff2','./fonts/noto-serif-latin.woff2'];
+const V='dr-v21',SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon.svg','./fonts/inter-latin.woff2','./fonts/noto-serif-latin.woff2'];
 /* a host that answers ./index.html with a redirect to ./ (Cloudflare does) gives a "redirected" copy, which a browser refuses
    to open as a page; clean() keeps the same page without that mark, so the offline copy always opens */
 const clean=res=>res&&res.redirected?res.blob().then(b=>new Response(b,{status:res.status,statusText:res.statusText,headers:res.headers})):Promise.resolve(res);
@@ -30,7 +30,7 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
  /* icons and other files: saved copy first */
  e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>put(V,r,res))))});
 /* the app asks, once it is idle, for the last week of days, the library, today's pictures and the fonts to be kept ready for offline reading */
-const FONTS=['inter-latin','inter-latin-ext','noto-serif-latin','noto-serif-latin-ext','noto-serif-devanagari'].map(f=>'./fonts/'+f+'.woff2');
+const FONTS=['inter-latin','inter-latin-ext','noto-serif-latin','noto-serif-latin-ext','noto-serif-devanagari','literata-latin','literata-latin-ext','literata-italic-latin','literata-italic-latin-ext','figtree-latin','figtree-latin-ext','cormorant-garamond-latin','cormorant-garamond-latin-ext','tiro-devanagari-sanskrit-devanagari'].map(f=>'./fonts/'+f+'.woff2');
 self.addEventListener('message',e=>{const w=e.data&&e.data.warm;if(!Array.isArray(w))return;const base=new URL(self.registration.scope).pathname;
  const days=w.filter(x=>typeof x=='string'&&/^((data|lib)\/[a-z0-9-]+\.json|art\/(p\/)?[a-z0-9-]+\.webp)$/.test(x)).slice(0,260);
  e.waitUntil(caches.open(V).then(async c=>{for(const f of FONTS){if(!(await c.match(f)))try{const r=await fetch(f);if(r.ok)await c.put(f,r)}catch(x){}}

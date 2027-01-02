@@ -4,7 +4,7 @@ const keptList=()=>Object.entries(ST.saved).filter(([,s])=>isObj(s)&&lineOf(s)).
 const lineBtn=(k)=>{const o=sceneOf({sub:k.s.sub?kindOf(k.s.sub):(TP[k.s.tp]||TP.wis)[1],top:k.s.top||k.s.t||'',turn:[],mood:k.s.mood||'calm',key:k.id,scene:k.s.scene}),c=LIGHTS[o.light2]||'#EFB765';return `<button class="kl" style="--c2:${c}" data-openid="${esc(k.id)}" data-d="${esc(k.s.d||'')}"><b>${esc(lineOf(k.s))}</b>${(k.s.top||k.s.t||'')!=lineOf(k.s)?`<span>${esc(k.s.top||k.s.t||'')}</span>`:''}</button>`};
 const monthOf=t=>{const d=IST(t);return MONS[d.getMonth()]+(d.getFullYear()!=IST().getFullYear()?' '+d.getFullYear():'')};
 /* what the reader made or gathered, in four parts */
-const LIVEK=/^(shloka|shastra|man)$/,kindOfKept=s=>s.sub?kindOf(s.sub):(TP[s.tp]||TP.wis)[1];
+const LIVEK=/^(shloka|shastra|man)$/,kindOfKept=s=>s.sub?kindOf(s.sub,s.topic):(TP[s.tp]||TP.wis)[1];
 const liveList=()=>keptList().filter(k=>k.s.do||LIVEK.test(kindOfKept(k.s)));
 const notesList=()=>Object.entries(ST.notes).filter(([,n])=>isObj(n)&&n._note).sort((a,b)=>(b[1]._at||0)-(a[1]._at||0));
 const marksList=()=>Object.entries(ST.hl).flatMap(([id,s])=>isObj(s)&&Array.isArray(s._hl)?s._hl.map(h=>[id,s,typeof h=='string'?h:h&&(h.t||h.x)]).filter(x=>x[2]):[]);
@@ -228,7 +228,7 @@ async function histOpen(){const e=layer('older',`<header class="lh"><h1>What you
 /* ---- Sunday ---- */
 const isSunday=()=>wday(today())=='Sunday';
 /* Sunday has a page of its own, until the reader presses Listen: the day's own posts come up then, and the page follows the voice as on any day */
-let sunOut='';const sunPage=()=>isSunday()&&!SENT&&!Q.has('plain')&&!Q.has('all')&&sunOut!=today();
+let sunOut='';const sunPage=()=>isSunday()&&!SENT&&!Q.has('plain')&&!Q.has('all')&&!(DAY&&DAY.path)&&sunOut!=today();
 function dayUp(){if(!DAY||!sunPage())return;sunOut=today();scrollTo(0,0);LIST=dayFor(DAY);paint();if(!RM.matches)home.animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease-out'})}
 function weekKeeps(){const t0=Date.now()-7*864e5;return keptList().filter(k=>k.at>=t0||(FAKE&&k.at))}
 async function sundayPaint(F){const K=weekKeeps();let P=[];if(K.length<5){const ds=[...new Set([F.date,...await index()])].filter(d=>ddiff(today(),d)<=7&&d!=today()).slice(0,7),pool=[];for(const d of ds){const x=d==F.date?F:await loadDay(d);if(x)pool.push(...x.posts.filter(p=>p.sub!='news'&&p.mood!='grim'&&p.kind!='meme'&&!ST.hid[p.id]&&!ST.saved[p.id]))}

@@ -64,9 +64,10 @@ def talk(ds):
 def write_talk(d):
     """from the day as it was handed in: the stories that may be told, in the day's order. The app never opens this file"""
     import day3
+    V = lambda p: day3.L.for_voice(p) if day3.L.is_lesson(p) else p   # a lesson that overhears a scripture is recited like a shloka
     P = [{'key': p['key'], 'of': day3.face_mark(p), **{k: p['tell'][k] for k in ('tone', 'turn', 'say')},
           **({'verse': day3.verse_para(p), 'lines': p['verse']['lines']} if p['sub'] in ('shloka', 'shastra') and day3.verse_para(p) else {})}
-         for p in day3.posts_of(d) if isinstance(p.get('tell'), dict)]
+         for p in map(V, day3.posts_of(d)) if isinstance(p.get('tell'), dict)]
     os.makedirs(B.OUT, exist_ok=True)
     with open(path(d['date']), 'w', encoding='utf-8') as f:
         f.write(json.dumps({'date': d['date'], 'hello': d.get('hello'), 'bye': d.get('bye'), 'posts': P}, ensure_ascii=False, indent=1))
