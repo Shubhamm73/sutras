@@ -163,5 +163,40 @@
    "bye": "0.0 0.79 168 0.54"
   },
   "at": "2027-01-01T06:41:17+05:30"
+ },
+ "2027-01-02": {
+  "key": "free",
+  "stories": {
+   "free": 20,
+   "paid": 0
+  },
+  "rupees_at_most": 0,
+  "minutes": 18.3,
+  "heard": 0.966,
+  "cut_out": {},
+  "left_out": {},
+  "voice": {
+   "hello": "0.0 0.78 183 0.56",
+   "edouard-benedictus-safety-glass": "0.04 0.93 180 0.57",
+   "bhartrihari-niti-8-pride": "0.0 0.93 192 0.63",
+   "periodical-cicadas-17-years": "0.08 0.93 190 0.59",
+   "gurez-tulail-avalanche-jan-2027": "0.04 0.9 162 0.56",
+   "rig-veda-10-34-gambler": "0.03 0.91 190 0.41",
+   "rbi-recovery-agent-2027": "0.0 0.92 186 0.61",
+   "india-la28-olympic-cricket": "0.0 0.85 200 0.56",
+   "hafez-rose-beloved-face": "0.0 0.83 151 0.52",
+   "china-draft-ai-law-2027": "0.0 0.91 163 0.65",
+   "red-herring-cobbett-1807": "0.0 0.89 208 0.63",
+   "ravidas-begampura-city": "0.04 0.91 163 0.56",
+   "men-crying-once-a-month": "0.0 0.91 184 0.54",
+   "dostoevsky-brothers-karamazov-onion": "0.0 0.94 197 0.63",
+   "leidenfrost-water-hot-tawa": "0.0 0.88 224 0.52",
+   "illusion-explanatory-depth-zipper": "0.0 0.88 207 0.64",
+   "pt-usha-1984-hundredth-second": "0.04 0.93 188 0.46",
+   "used-car-ten-day-form-29c": "0.0 0.89 188 0.57",
+   "shuji-nakamura-blue-led": "0.0 0.91 193 0.65",
+   "bye": "0.0 0.8 176 0.57"
+  },
+  "at": "2027-01-02T06:23:52+05:30"
  }
 }
