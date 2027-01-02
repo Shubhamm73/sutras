@@ -14,10 +14,12 @@ What he said that it answers: "The app is not complete. I don't trust the conten
 - [x] After the thread, four or five short posts: news, ai, sport, power, and one poem. Shlokas, people, books, sayings and how the world works are lessons now.
 - [x] The briefing stays: every story told, about 13 minutes where it was 17 to 25.
 - [x] Explore lists every subject by name. Everything kept, read and noted stays; older days open as they were.
-- [x] The rules rewritten (6.0, 7,700 words with the examples), a checker for lessons with its own test, a practice day by a writer that saw only this repository. Its thread is the spare in lib/threads.json.
+- [x] The rules rewritten (6.0, 8,000 words with the examples), a checker for lessons with its own test, a practice day by a writer that saw only this repository. Its thread is the spare in lib/threads.json.
 - [x] The whole thread in one look (his ask, 2 Jan, 8:34 AM: "where is the full linkage of all the stories loke you shown in the first mock 'When to let go'?"): woven at the top of Home, the question between two lessons, and the map again under every lesson.
 - [x] Gemini's rehearsal, 2 January ("How trust holds"): it would have gone live whole, 39 of 39 proofs word for word. Read against its pages: made-up speakers beside real history, a few claims no page has, a misprinted verse, figures in three headlines. Each is now a fault the writer is told of before publishing (writer_faults in scripts/lessons.py), and a last reading with the pages open is a step of its own.
 - [x] His yes on the preview ("Put it live", 2 Jan, 9:07 AM IST). Live the same morning, before Sunday 3 January, 6 AM.
+- [x] A second reader before anything goes out (his ask, 2 Jan, 10:00 AM: "Is there anyway to gemini to catch boring, vague and shallow post beforehand? Cause I just don't want to keep verifying each and everything"). A fresh reader gets the day's pieces without names, among dull and good ones of ours, and the script judges the reader too (scripts/reader.py). Tried twice on older Sutras by a cold reader that is not Gemini: 9 of 13 weak ones caught, none of 15 good ones thrown out. What it let through was short trivia with one real fact.
+- [x] A second spare thread: Gemini's practice day, "How trust holds", corrected against its sources. The second reader found two of its lessons dull (Gargi, the guard cell); told again, both were read to the end.
 - [ ] Gemini's first day by these rules.
 - [ ] His own hand on it: S23, tablet, MacBook.
 

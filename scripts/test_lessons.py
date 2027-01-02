@@ -145,6 +145,52 @@ if os.path.exists(SP):
             ok(not f, f'spare {p["key"]}: {f}')
     ok(L.spare(set()) and not L.spare({p['key'] for t in TH for p in t['posts']}), 'a spare thread is told twice')
 
+# ---------- the second reader: a kind one is found out, a real one is heard ----------
+import tempfile, reader
+reader.OUT = tempfile.mkdtemp()
+TWO = copy.deepcopy(T['threads'][0]) if (T := json.load(open(os.path.join(C.ROOT, 'lib', 'threads.json'), encoding='utf-8'))) else {}
+TWO.update(date='2099-01-01', posts=TWO['posts'][:3])
+weak_, strong_, last_ = (p['key'] for p in TWO['posts'])
+
+
+def read_by(d, kind=False, sleepy=(), **kw):
+    """an answer as a reader gives it: our dull ones last, and `sleepy` before them; a kind reader likes everything"""
+    reader.ask(d, False, 1)
+    k = json.load(open(os.path.join(reader.OUT, 'key.json')))
+    G = {x: t for _, mine, _ in reader.groups(d, False) for x, t in mine.items()}
+    Z = {y['k']: y['t'] for v in reader.known().values() if isinstance(v, dict) for g in v.values() for y in g}
+    low = lambda v: v[1] == 'dull' or v[2] in sleepy
+    first = lambda t: next(s for s in re.split(r'(?<=[.?!])\s+|\n+', reader.plain(t)) if len(s) > 12)
+    P = {a: {'stop': first(G.get(v[2]) or Z[v[2]]), 'new': 'nothing' if low(v) and not kind else 'Somebody did a thing in 1958', 'lunch': 'nothing' if low(v) and not kind else 'Listen to this',
+             'anywhere': kw.get('say', {}).get(v[2], []), 'blur': [], 'finish': 'no' if low(v) and not kind else 'yes'} for a, v in k['key'].items()}
+    order = sorted(P, key=lambda a: (low(k['key'][a]), k['key'][a][1] != 'good', a))
+    return k, {'pieces': P, 'order': order if not kind else order[::-1], 'out': []}
+
+
+d2 = copy.deepcopy(TWO)
+ok(any('nobody but the writer' in x for x in reader.reader_faults(d2)), 'a day that nobody has read goes through')
+k, a = read_by(d2, kind=True)
+ok(reader.hear(d2, a, k, 0)[0] is None and 'reader' not in d2, 'a reader who likes our dull pieces is believed')
+k, a = read_by(d2)
+a['pieces'].pop(next(iter(a['pieces'])))
+ok(reader.hear(d2, a, k, 0)[0] is None, 'an answer with a piece left out is believed')
+wise = reader.plain(TWO['posts'][1]['line'])
+k, a = read_by(d2, sleepy=[weak_], say={strong_: [wise]})
+said = reader.hear(d2, a, k, 0)[0]
+ok(said and any(x.startswith(weak_ + ': DULL') for x in said) and not any(x.startswith(strong_ + ': DULL') for x in said), f'the dull piece of a day is not named, or a good one is: {said}')
+f = ' | '.join(reader.reader_faults(d2))
+ok(f'{weak_}: the second reader found it dull' in f and f'{strong_}: the second reader stopped at' in f, f'what the reader said can stay as it was: {f[:300]}')
+d2['posts'][1]['line'] = 'Something else stands here now, and it has a name.'
+ok(f'{strong_}: the second reader stopped at' not in ' | '.join(reader.reader_faults(d2)), 'a mended line is still held against it')
+ok(reader.unread(d2) == [weak_], f'a piece with one new line has to be read again, or the dull one need not be: {reader.unread(d2)}')
+ok(reader.let_go(d2) == (0, 0), 'a lesson may go missing after one reading')
+k, a = read_by(d2, sleepy=[weak_])
+reader.hear(d2, a, k, 0)
+d2['posts'] = [p for p in d2['posts'] if p['key'] != weak_]
+ok(reader.let_go(d2) == (1, 0), f'what two readings found dull cannot go out: {reader.let_go(d2)}')
+ok(all(len(v['dull']) >= 2 and v['good'] for v in reader.known().values() if isinstance(v, dict)), 'there are too few known pieces to test a reader with')
+ok(reader.parse('Here it is:\n```json\n{"pieces": {"A": {}}, "order": []}\n```') and not reader.parse('All good!'), 'an answer with words around it is not found')
+
 # ---------- the rules can be read in one sitting ----------
 words = sum(len(open(os.path.join(C.ROOT, f), encoding='utf-8').read().split()) for f in ('DAILY-EDITION.md', 'docs/GOLD.md', 'docs/FORMAT.md', 'docs/SCENES.md'))
 ok(words < 8000, f'the writer has to read {words} words; 8,000 is the most')

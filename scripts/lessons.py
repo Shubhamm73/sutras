@@ -563,9 +563,11 @@ def day_faults(d, live=False):
     out += order_faults(P) + tell_day(d, live)
     if live:
         return out
-    if len(L) != LESSONS:
+    import reader
+    fewer = reader.let_go(d)   # what a second reading still found dull may be missing
+    if not LESSONS - fewer[0] <= len(L) <= LESSONS:
         out.append(f'{len(L)} lessons; a thread has {LESSONS}')
-    if not SHORTS[0] <= len(S) <= SHORTS[1]:
+    if not SHORTS[0] - fewer[1] <= len(S) <= SHORTS[1]:
         out.append(f'{len(S)} short posts after the thread; {SHORTS[0]} or {SHORTS[1]}')
     nx = pa.get('next')
     if not (isinstance(nx, dict) and txt(nx.get('idea')) and isinstance(nx.get('s'), list) and nx['s'] and all(isinstance(x, list) and len(x) == 2 and re.match(r'^https://[^\s/]+\.[^\s/]+/\S+$', str(x[1])) for x in nx['s'])):
@@ -580,7 +582,7 @@ def day_faults(d, live=False):
     except ValueError:
         miss, need, last = [], 0, {}
     got = [t for t in tp if t in miss]
-    if len(got) < need:
+    if len(got) < need - (LESSONS - len(L) if fewer[0] else 0):
         out.append(f'{len(got)} of the six topics are ones this week has not had; {need} must be, or a topic is left alone this week. Still waiting: {", ".join(f"{t} ({T[t]})" for t in miss)}')
     # each question is answered by the next lesson
     w = waiting(str(d.get('date'))) if re.fullmatch(r'\d{4}-\d\d-\d\d', str(d.get('date'))) else None

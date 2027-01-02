@@ -39,7 +39,7 @@ Three or four minutes, 400 to 800 words. It is one scene and one idea, not an ar
 1. **It begins with somebody doing something.** A queue at a theatre window in Ohio. An uncle with a hundred-rupee note. Put the reader there: "Stand behind the third person." Never begin with "have you ever", "most of us think", or the name of the idea.
 2. **They see it happen before you explain it.** Then a name, if it needs one.
 3. **They do some of the thinking.** A choice, a small sum, a look at a picture where it says more than a sentence would.
-4. **The proof is in the story.** Who did this, when, how many, and where to read it (`origin`, `s`). Then say how far it goes: one small study, twice tried, disputed, only read in part. This is where people start to trust you.
+4. **The proof is in the story.** Who did this, when, how many, and where to read it (`origin`, `s`). Then say how far it goes: one small study, twice tried, disputed, only read in part. 
 5. **It comes home once.** One moment from a life in India, seen exactly: the third puri at an unlimited thali. Not three.
 6. **It stops on a thing, not a moral.** `line` is the one sentence they'd keep, and it hasn't been said yet.
 7. **It leaves a question** (`ask`).
@@ -54,9 +54,7 @@ Three or four minutes, 400 to 800 words. It is one scene and one idea, not an ar
 
 ## The thread
 **The question is the hard part, so make it first.** A good question is the one that a clever reader has in the mouth at the end of this lesson. The next lesson is about something else entirely, and its story answers that question for good.
-- *Forced:* a lesson on sunk costs, then "What can physics teach us about letting go?" That announces a topic. Nobody was wondering it.
-- *Forced:* ends on "trees let go too". A shared word is not an answer.
-- *Real:* "What happens when two people have both paid, and each is waiting for the other to stop?" and then an auction at a wedding, where exactly that happens.
+- Forced and real ones stand side by side in docs/GOLD.md. Announcing a topic, or sharing a word, answers nothing.
 - **The test:** copy into `answer` the sentence of the next lesson that answers the question. Read the two together, aloud, to somebody who doesn't know the lessons. If you have to explain why they belong together, they don't.
 - Six lessons, six different first words. Not six roads to one lesson. Each answer brings something new: agrees, doubts, turns it round, shows its price.
 - The thread has a **name** (two to five plain words) and a line that opens it.
@@ -80,28 +78,36 @@ Four or five short posts, told as a friend: one to three of news, the rest from 
 
 **3. Plan the thread before you open a page.** In a scratch file, write for each of the six: topic, voice, **who** (one person or creature, and what they want), **what happens**, **what nobody expects**, the question it leaves. Make three plans and keep the one you'd want to read at midnight. If nobody stands in **who**, it's an article: find another story.
 
-**4. Open the pages.** Every lesson stands on the thing itself: the paper, the book, the letter, the verse, the museum's page. Not a blog about it, not a school's summary. Copy out the exact words you will lean on (`proof`): who and when, the numbers, the scene, the doubt. Write in `read` how much of each page you read. If a story turns out to be untrue, smaller than you thought, or has no good page, drop it and mend the thread. If a page won't open, use another publisher, never a cached copy. If your tool sums pages up, ask it for short exact quotes.
+**4. Open the pages.** Every lesson stands on the thing itself: the paper, the book, the letter, the verse, the museum's page. Not a blog about it, not a school's summary. Copy out the exact words you will lean on (`proof`): who and when, the numbers, the scene, the doubt. Write in `read` how much of each page you read. If a story turns out untrue, small, or has no good page, drop it. If a page won't open, use another publisher, never a cached copy. If your tool sums pages up, ask for exact quotes.
 
 **5. Write the lessons** one after another, in order, each after reading one in its voice in docs/GOLD.md. Write straight on from the last question, as the same person talking on.
 
-**6. Read all six once, as the tired person with the chai.** Where did you stop? Which two sound alike? Cut what only shows that you read a lot. Look at every picture: what does it show that the words don't? If nothing, take it out. Then the questions and answers alone, in a row.
+**6. Read all six once.** Which two sound alike? What only shows that you read a lot? What does a picture show that the words don't? Cut it. Then the questions and answers alone, in a row.
 
-**Then once more with the pages open, a finger on each sentence.** Whatever it says about the world, the page says too, or it goes. That holds for what you know from elsewhere, what “some fans” thought, who came off better in a study, and what the coin in the reader's pocket looks like. For every person, place and body you name, the page's sentence stands in `proof`.
+**Then once more with the pages open, a finger on each sentence.** Whatever it says about the world, the page says too, or it goes. That holds for what you know from elsewhere, what “some fans” thought, who came off better in a study, and the coin in the reader's pocket. For every person, place and body you name, the page's sentence stands in `proof`.
 
 **7. The short posts,** then `mkt`: five last closes, every day. Leave out only a figure you can't confirm.
 
-**8. Pictures.** docs/SCENES.md: how each lesson and post opens. Inside a lesson, a drawing (`fig`) only where seeing it is understanding it, with the page's own numbers.
+**8. The second reader.** Nobody hears their own dullness.
+1. `python3 scripts/reader.py ask /tmp/day.json` writes /tmp/reader/sheet.md: your pieces, shuffled, without names, among some of ours.
+2. Give that sheet to a fresh reader. Best is a new run of your own tool from the shell: `agy -p "$(cat /tmp/reader/sheet.md)" --print-timeout 20m > /tmp/reader/answer.json`. Or a sub-agent, told only the line that `ask` prints. If neither works, read it yourself, as the person it describes.
+3. `python3 scripts/reader.py hear /tmp/day.json /tmp/reader/answer.json` says what is dull and which lines go. **Dull means another story, or the same one told again from the moment they'd tell a friend. Never a better sentence.** Open its page, mend the thread's questions, and put every new line through the last part of step 6. No longer than before, nothing invented.
+4. Ask once more: only what changed is read. What is still dull goes out, two lessons and one short post at most, and the thread is joined over the gap. Then go on.
 
-**9. Tell it aloud** (below).
+`hear` writes the `reader` record. Never edit it.
 
-**10. Check.** `python3 scripts/check_day.py --incoming /tmp/day.json` until it passes, then once with `--live`, which opens every page. It prints the thread, question and answer, at the end: **read that, every time.** Fix by writing better, never by dropping a source. If it trips on a line you believe in, say it another way. If it adds SOURCES NOT CHECKED, no page was opened: compare every proof with its page yourself.
+**9. Pictures.** docs/SCENES.md: how each lesson and post opens. Inside a lesson, a drawing (`fig`) only where seeing it is understanding it, with the page's own numbers.
 
-**11. Publish**, watch it go live, by 8 AM if you can. Late beats dull.
+**10. Tell it aloud** (below). Then have it heard, the same way, with `--aloud` after `ask` and `hear`. A dull telling is told again, once.
+
+**11. Check.** `python3 scripts/check_day.py --incoming /tmp/day.json` until it passes, then once with `--live`, which opens every page. It prints the thread, question and answer, at the end: **read that, every time.** Fix by writing better, never by dropping a source. If it adds SOURCES NOT CHECKED, no page was opened: compare every proof with its page yourself.
+
+**12. Publish**, watch it go live, by 8 AM if you can.
 
 ## Telling it aloud
 The day is heard too, in about 15 minutes: every story gets a `tell`, and it isn't the page read out. A lesson takes one and a half to two and a half minutes, a small story half a minute, 600 to 960 seconds in all.
 - The same voice as on the page: overheard, story, friend, quiet. **English and Hindi in one sentence**, as people here talk, from the first sentence: 40 to 50% Hindi over the day, in Devanagari. Numbers, years and money stay English, in words: "fifteen years", "nineteen seventy-one".
-- **Not the page's words:** never eight words in a row that stand on the page. The listener may have read it.
+- **Not the page's words:** never eight words in a row that stand on the page.
 - An overheard lesson and the poem are told nearly all in Hindi, and don't count in that share. The one verse that matters most stands in a paragraph of its own, letter by letter, because the voice recites it. Then what it says, piece by piece, and the question in the listener's mind.
 - **A lesson's telling ends on its question**, in other words than the page.
 - `hello` and `bye` are one warm sentence each. No story says "next".
@@ -125,7 +131,7 @@ Put the day on main as inbox/daily-reels-TODAY.json:
 4. Google Drive, for a tool signed in to the owner's account that can't reach GitHub: save it in the folder "Daily reels inbox" (https://drive.google.com/drive/folders/1P26X1FVUrgY979Cxv_HeG7wsgtW0L2Z5) as daily-reels-TODAY.json before 6:55 AM, touch nothing else there, and stop.
 5. None of these: hand the file to the person, to upload at https://github.com/Shubhamm73/sutras/upload/main/inbox.
 
-The workflow "Import today's feed" checks the day again, opens every source, and puts it live. A post that fails is left out. If fewer than four lessons are left, a finished thread from lib/threads.json takes their place and today's short posts stay. A telling that fails costs that story its sound. Then the day is recorded, once, and waits for that, 20 minutes at most: a run that seems to stand still is waiting.
+The workflow "Import today's feed" checks the day again, opens every source, and puts it live. A post that fails is left out. If fewer than four lessons are left, a finished thread from lib/threads.json takes their place and today's short posts stay. A telling that fails costs that story its sound. Then the day is recorded, once. A run that stands still for 20 minutes is waiting for that.
 Watch it: https://api.github.com/repos/Shubhamm73/sutras/actions/runs?head_sha=YOUR_COMMIT_SHA. If it fails, .../check-runs/JOB_ID/annotations lists the reasons. Fix the file and push again, three times at most.
 **When data/day-TODAY.json is on main, a few minutes after your push, read its `made.bar`.** "passed" means it will be recorded. Anything else lists what's missing: no recording until you put that right and push the whole file again, today.
 All well: say nothing. Otherwise one short line: what was left out or failed, and whether there is a recording.
@@ -133,7 +139,7 @@ All well: say nothing. Otherwise one short line: what was left out or failed, an
 ## Rehearsal
 The whole job for DATE, publishing nothing.
 - Work as if it were the morning of DATE: `--brief DATE`, `"date": "DATE"`, and only news and pages dated the day before or earlier.
-- Do steps 2 to 10. If DATE is already published, don't open it.
+- Do steps 2 to 11. If DATE is already published, don't open it.
 - Save the finished file as rehearsal/daily-reels-DATE.json in your copy of the repository, never in inbox/. Push nothing, unless the line that started you says to: then commit only that file to a new branch named rehearse/DATE, never to main. Then say in one line where the file is and what in these rules was unclear.
 
 ## Redo of today
