@@ -71,7 +71,7 @@ a{color:var(--sf);text-decoration:none}img{display:block;-webkit-user-drag:none}
 .wd,.fc{position:absolute;inset:0;transform-origin:50% 60%}.w-over{perspective:calc(1100*var(--k));perspective-origin:50% 60%}.wd{transform-style:preserve-3d;animation-name:wd}.fc{backface-visibility:hidden}.f2{transform:rotateX(180deg)}
 @keyframes wd{0%,8%{transform:rotateX(0)}36%{transform:rotateX(-13deg)}50%{transform:rotateX(-90deg)}64%{transform:rotateX(-167deg)}92%,100%{transform:rotateX(-180deg)}}
 .f1{animation-name:f1}.f2{animation-name:f2}/* the two sides change places when the sheet stands on its edge, so one of them is always there */@keyframes f1{0%,50.01%{opacity:1}50.02%,100%{opacity:0}}@keyframes f2{0%,49.98%{opacity:0;transform:rotateX(180deg)}49.99%,100%{opacity:1;transform:rotateX(180deg)}}
-.w-over .ln{animation-name:lnv}@keyframes lnv{0%,8%{opacity:0;transform:scaleX(.1)}42%,58%{opacity:1;transform:none}84%,100%{opacity:0;transform:none}}
+.w-over .ln{height:calc(3*var(--k));box-shadow:0 0 calc(20*var(--k)) calc(3*var(--k)) color-mix(in oklab,var(--c2) 75%,#FFE2B0);animation-name:lnv}@keyframes lnv{0%,8%{opacity:0;transform:scaleX(.1)}42%,58%{opacity:1;transform:none}84%,100%{opacity:0;transform:none}}
 /* shadow */
 .w-shadow .s1{opacity:.7;transform-origin:50% 96%;animation-name:s1}@keyframes s1{0%{opacity:.66;transform:skewX(-6deg)}60%,100%{opacity:0;transform:skewX(-6deg) scale(1.5)}}
 .w-shadow .s2{transform-origin:40% 96%;animation-name:s2}@keyframes s2{0%,28%{opacity:0;transform:scale(.62)}90%,100%{opacity:.86;transform:none}}
@@ -200,7 +200,7 @@ html:not(.wide) .post:not(.end)>.stage{margin-bottom:calc(15svh - 20px)}html:not
 @keyframes lit{0%{opacity:.35}35%{opacity:1;filter:brightness(1.35)}100%{opacity:1}}
 .since{color:var(--mut);font-size:var(--t2);line-height:1.45}.words .since{margin:14px 0 0}
 .by{color:var(--mut);font-size:var(--t2);margin-top:8px}
-.verse{margin-top:20px;font:italic 400 var(--t4)/1.6 var(--serif)}.verse span,.rom span{display:block;text-wrap:balance}.verse.dv{font:400 var(--t4)/1.85 var(--deva);font-style:normal;letter-spacing:0;overflow-wrap:anywhere}/* one long Sanskrit word stays whole, and inside the page, with the largest text too */.verse.dv{font-size:min(var(--t4),6.6vw)}.wide .verse.dv{font-size:min(var(--t4),2.6vw)}
+.verse{margin-top:20px;font:italic 400 var(--t4)/1.6 var(--serif)}.verse span,.rom span{display:block;text-wrap:balance}.rom{overflow-wrap:anywhere}/* a whole compound in one word is wider than a phone */.verse.dv{font:400 var(--t4)/1.85 var(--deva);font-style:normal;letter-spacing:0;overflow-wrap:anywhere}/* one long Sanskrit word stays whole, and inside the page, with the largest text too */.verse.dv{font-size:min(var(--t4),6.6vw)}.wide .verse.dv{font-size:min(var(--t4),2.6vw)}
 .acts{display:flex;gap:26px;margin:22px 0 0 -8px;color:var(--sf);font-size:var(--t2);font-weight:500}.acts button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 8px}.acts .on .ic{fill:currentColor}
 .ret{padding:3svh var(--side) 15svh}.ret::before,.sun::before{content:'';position:absolute;inset:-6svh 0 0;background:radial-gradient(60% 46% at 50% 38%,color-mix(in oklab,var(--c2) 24%,transparent),transparent);pointer-events:none}.ret>*{position:relative}.ret .line{display:block;width:100%;margin-top:14px}
 .end{padding-bottom:18svh;cursor:default}.none{padding:24svh 0 0}.none p,.none .acts{padding:10px var(--side) 0;color:var(--mut)}.none .acts{margin-left:0;color:var(--sf)}
