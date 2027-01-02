@@ -6,7 +6,7 @@ that each question has its answer in the next lesson, that the topics take turns
 something. What it can't see: whether the answer satisfies. So it prints the thread, question and answer, for the writer to read (read_aloud).
 Standard library only.
 """
-import json, math, os, re
+import json, math, os, re, unicodedata
 from datetime import date, timedelta
 
 import check_day as C
@@ -271,6 +271,59 @@ def pool(p):
     """the page's own words this lesson has copied, and the verses"""
     return V.norm(' '.join([str(x[1]) for x in p.get('proof') or [] if isinstance(x, list) and len(x) == 2] + [str(x[1]) for x in (p.get('tell') or {}).get('proof') or [] if isinstance(x, list) and len(x) == 2]
                            + [str(b.get(k) or '') for b in blocks(p, 'who') for k in ('lit', 'q', 'at')] + re.findall(r'(?<!\d)(?:1[5-9]|20)\d\d(?!\d)', ' '.join(f'{a} {b}' for a, b in p.get('s') or [])) + [str((p.get('origin') or {}).get('y') or '')]))
+
+
+# who may call out a line in a friend's lesson: the reader's own people, never somebody of a study or of history
+OWN = re.compile(r'(you|me|somebody( else)?|nobody|everybody|your [a-z]+( [a-z]+)?|the (uncle|aunty|cousin|neighbour|shopkeeper|conductor|driver|waiter)( next to you)?|[A-Z][a-z]+ (uncle|aunty|bhai|didi|ji|mausi|chacha))', re.I)
+TALK = re.compile(r'\b(?:some|many|most|several|plenty of|a lot of)\s+(?:[a-z-]+\s+)?(fans|critics|users|viewers|experts|scholars|parents|locals|readers|lawyers|analysts|officials|people online)\b(?=[^.?!]{0,70}\b(?:worr|fear|sa(?:y|id)|argu|complain|wonder|th(?:ink|ought)|felt|feel|accus|ask|believ|expect))', re.I)
+COMMON = set('monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september october november december i indian india english hindi sanskrit british european american god gods chalo arre beta bhai didi ji mr mrs dr sir whatsapp tv ok okay lets ive holi diwali ramayana mahabharata gita'.split())
+
+
+def _bare(s):
+    return re.sub(r'[^a-z0-9 ]', '', unicodedata.normalize('NFKD', str(s)).lower().replace('-', ' '))
+
+
+def unproved_names(p):
+    """names of people, places and bodies in a lesson that stand in none of its page's words. Sentences that speak to the reader are their own scene"""
+    have = set(_bare(' '.join([pool(p), str(p.get('origin')), str(p.get('s')), str(p.get('top'))] + [str(b.get(k) or '') for b in blocks(p, 'who') for k in ('who', 'by', 'at', 'en', 'lit')])).split())
+    out = []
+    for x in [*(p.get('turn') or []), *paras(p)]:
+        for s in V.sents(re.sub(r'\{([^|}]*)\|[^}]*\}', r'\1', x)):
+            if re.search(r'\b(you|your|you’ve|you’re|you’d|we|our|my)\b', s, re.I):
+                continue
+            for m in re.finditer(r'(?<=[a-z,;:’”] )([A-Z][\w’\'-]+(?: [A-Z][\w’\'-]+)*)', s):
+                n = re.sub(r'[’\']s\b', '', m.group(1))
+                if any(w not in COMMON and w not in have and w.rstrip('s') not in have for w in _bare(n).split()):
+                    out.append(n)
+    return list(dict.fromkeys(out))
+
+
+def writer_faults(p, kept=()):
+    """what the writer puts right before publishing. The import never leaves a story out for these: by then a good story with a small fault is
+    better than none"""
+    out, tx = [], ' '.join(str(x) for x in [*(p.get('turn') or []), *(paras(p) if is_lesson(p) else p.get('more') or [])] if isinstance(x, str))
+    own = V.norm(' '.join(str(x[1]) for x in p.get('proof') or [] if isinstance(x, list) and len(x) == 2)).lower()
+    for m in TALK.finditer(tx):
+        if m.group(1).lower() not in own:
+            out.append(f'“{tx[m.start():m.end() + 40].strip()}…” says what people thought, and no page’s words for it stand in proof. Copy them there, or take it out')
+    if not is_lesson(p):
+        if p.get('key') not in kept and re.search(r'\d', str(p.get('top'))):
+            out.append('top has a figure in it. It is the ordinary side, something a person sees or does; the news and its figures come in turn')
+        return out
+    for b in blocks(p, 'say'):
+        if not OWN.fullmatch(str(b.get('say')).strip()):
+            out.append(f'“{b.get("say")}” calls out a line you made up, beside real history, so the reader takes it for a true quote. Only people of your own scene do that (You, Your cousin); what really was said is a {{"who", "q"}} piece')
+    for b in speeches(p):
+        if 'क्श' in ' '.join(map(str, b.get('lines') or [])):
+            out.append(f'the verse {b.get("at")} is mistyped: क्श is never Sanskrit, it is क्ष (अक्षरं). Pages mistype too: read it on a second site, letter by letter')
+    # a year is that year, not one near it
+    for y in dict.fromkeys(re.findall(r'(?<![\d.,₹$])(1[0-4]\d\d)(?![\d,.]\d|\d)', tx)):
+        if y not in re.findall(r'\d+', pool(p)):
+            out.append(f'the year {y} is in no proof. Add the page’s words that give it')
+    n = unproved_names(p)
+    if len(n) > 3:
+        out.append(f'these names stand in none of the page’s words: {", ".join(n[:9])}. For each, copy the page’s sentence about it into proof, or take it out. Three at most may go without')
+    return out
 
 
 def body_faults(p):

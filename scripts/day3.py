@@ -1237,6 +1237,9 @@ def check(D, published=False):
             by.setdefault(str(p.get('key')), []).extend(f)
     if not published:   # the pieces beyond the telling: the writer puts them right; the import only takes a faulty one out
         ctx = context(str(D.d.get('date', '')), D.d)
+        kept = {e['k'] for e in shelf() if e.get('d') == 'the reserve'}
+        for p in posts_of(D.d) if isinstance(D.d.get('path'), dict) else []:
+            by.setdefault(str(p.get('key')), []).extend(L.writer_faults(p, kept) if not kind_faults(p) else [])
         for p in posts_of(D.d):
             for f in X.faults(p, ctx).values() if not kind_faults(p) else []:
                 by.setdefault(str(p.get('key')), []).extend(f)

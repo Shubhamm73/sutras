@@ -73,6 +73,23 @@ planted(T, lambda p: body(p, 'h').update(h='Why it matters'), 'belongs to an art
 # ---------- the voice ----------
 planted(T, lambda p: p.update(top='The psychology of sunk costs: why we stay'), 'title of an article', 'a name like an article')
 planted(S, lambda p: p['body'].__setitem__(0, 'Furthermore, acoustic signalling facilitates assessment of comparative resource-holding potential, thereby substantially minimising expenditure associated with physical escalation, consequently optimising reproductive fitness outcomes across repeated seasonal competitive interactions throughout mating aggregations.'), 'breath|report|word|machine', 'a paragraph from a paper')
+# what the writer puts right, and the import lets through
+def told(key, change, want, why):
+    p = K[key]
+    q = copy.deepcopy(p)
+    change(q)
+    f = ' | '.join(L.writer_faults(q))
+    ok(want in f, f'the writer is not told of {why}: {f[:200]}')
+    ok(not L.writer_faults(p), f'the writer is told of something in a gold lesson: {L.writer_faults(p)}')
+
+
+told(M, lambda p: p['body'].insert(4, {'say': 'London shopkeeper, 1661', 't': 'This one is light.'}), 'you made up', 'a made-up voice beside real history')
+told(M, lambda p: p['body'].insert(4, 'Some fans worried that the whole thing would be a flop from the start.'), 'what people thought', 'a crowd’s feelings that no page has')
+told(M, lambda p: p['body'].insert(4, 'It was settled in 1016, long before anybody kept a proper book of such things.'), '1016', 'a year that is near one in proof')
+told(M, lambda p: p['body'].insert(4, 'Then came Amron Elijah from Sicily, and with him Samhun of Tunis, and behind them Joseph of Fustat.'), 'none of the page’s words', 'people whom no page’s words carry')
+told('arjuna-would-like-to-leave', lambda p: next(b for b in L.speeches(p))['lines'].append('तद्वा एतदक्शरं गार्ग्यदृष्टं'), 'mistyped', 'a mistyped verse')
+ok('figure in it' in ' '.join(L.writer_faults({'key': 'x', 'sub': 'news', 'top': 'The duty fell to 71.1% this week.', 'turn': ['So.']})), 'a headline with a figure goes through')
+ok(not L.writer_faults({'key': 'x', 'sub': 'news', 'top': 'The duty fell to 71.1% this week.', 'turn': ['So.']}, {'x'}), 'a kept post is asked for a new headline')
 planted(Q, lambda p: p['scene'].update(a='person-sit'), 'draws a person', 'a drawn person')
 planted(Q, lambda p: p['body'].insert(2, {'say': 'Somebody', 't': 'Wah!'}), 'friend’s voice only', 'a shout in a quiet lesson')
 planted(A, lambda p: p.update(line='Whoever comes second also pays what they bid, and gets nothing.'), 'line repeats', 'a line that was said already')

@@ -28,7 +28,7 @@ One JSON file: UTF-8, plain text only, curly quotes “ ” ’, no HTML, no * o
 | line | the one line they keep, up to 115 characters, not said before |
 | ask | the question it leaves, 30 to 230 characters, one to three sentences, ending in "?" |
 | answer | the sentence of **this** lesson that answers the question before it, copied exactly. The day's first lesson has it when a question was waiting |
-| origin | {"who": "Hal Arkes and Catherine Blumer, Ohio University", "y": 1985, "what": "The psychology of sunk cost", "p": 1}: who found, wrote or did it, the year (−300 for 300 BCE; none for a scripture), the work, and which page in `s` it is |
+| origin | {"who": "Hal Arkes and Catherine Blumer, Ohio University", "y": 1985, "what": "The psychology of sunk cost", "p": 1}: who found, wrote or did it and where they worked, as the work's own first page says, the year (−300 for 300 BCE; none for a scripture), the work, and which page in `s` it is |
 | s | 1 to 5 pages you opened: ["what it is, in plain words", "https://the exact page"] |
 | read | how much of each page you read, in the same order: "whole", "part" or "summary". The reader sees it |
 | proof | [[1, "the page's own words"], ...]: at least four (a verse counts as two), copied exactly, 2 to 60 words, where 1 is the first page in `s`. Every number in digits stands in one |
@@ -49,7 +49,7 @@ A paragraph is a plain string, 80 words at most. {word\|what it means} explains 
 - **h:** a heading named after a thing in this story, at most five, never "Background" or "Why it matters". Never first or last.
 - **who with lines:** somebody in a scripture speaks. `big` for the one or two verses that should have the screen to themselves, `shaken` for somebody who trembles. At least two in an overheard lesson.
 - **who with q:** a real person's own words, 32 at most, from page `p`, and the same words in `proof`.
-- **say:** the friend's voice only: a line that a made-up person calls out.
+- **say:** the friend's voice only: a line that somebody of **your own scene** calls out (You, Your cousin). Never a “student in group two” or a “shopkeeper, 1661”: beside real history it reads as a true quote.
 - **pick:** one a lesson, two or three answers, and each answer teaches.
 - A real photo only of the thing itself. At most one.
 
@@ -71,7 +71,7 @@ bars: how much of each (2 to 7). pairs: the same things before and after (1 to 4
 |---|---|
 | key, mood, idea, scene | as above |
 | sub | news, ai, sport or power, and last shayari or poem |
-| top | the ordinary side, up to 150 characters |
+| top | the ordinary side, up to 150 characters: what a person sees or does, no figure, never the news itself. Not “India cut the duty on Scotch to 71.1%” but “The Scotch at your shop costs what it did in December.” |
 | turn | 1 to 3 paragraphs, 40 to 90 words together, at most three figures |
 | line | up to 115 characters |
 | more | 2 or 3 paragraphs, 60 to 120 words together |
