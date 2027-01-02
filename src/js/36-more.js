@@ -24,7 +24,7 @@ addEventListener('sutras-heard',e=>{for(const p of e.detail||[])markHeard(p);fac
 addEventListener('scroll',()=>{if(faceLate&&!PL.on)facesSoon()},{passive:true});
 /* ---- a loose end: one line at the foot of a post, never two. Something to try, or the line that joins it to an older one ---- */
 const CURL='<svg viewBox="0 0 34 16" aria-hidden="true"><path d="M1 8C8 8 10 15 15 12S15 2 12 4s0 10 6 9 6-5 15-5"/></svg>';
-function looseHTML(p,story){if(p.mood=='grim')return'';if(!story&&MORE.tries&&p.tr)return`<button class="loose" data-try><span>${esc(p.tr.ask)}</span>${CURL}</button>`;const j=joinOf(p);if(j)return`<button class="loose" data-thread><span>${esc(j)}</span>${CURL}</button>`;return story&&threadOf(p)?`<button class="loose" data-thread><span>${esc(LK2.names[threadOf(p)]||'')}</span>${CURL}</button>`:''}
+function looseHTML(p,story){if(p.mood=='grim'||p.L)return'';/* a lesson hangs on the day's thread, with its question over it */if(!story&&MORE.tries&&p.tr)return`<button class="loose" data-try><span>${esc(p.tr.ask)}</span>${CURL}</button>`;const j=joinOf(p);if(j)return`<button class="loose" data-thread><span>${esc(j)}</span>${CURL}</button>`;return story&&threadOf(p)?`<button class="loose" data-thread><span>${esc(LK2.names[threadOf(p)]||'')}</span>${CURL}</button>`:''}
 /* posts made before the writer joined them get theirs once data/links.json is here, where nobody is looking */
 function looseLate(){let n=0;for(const a of $$('article.post',home)){if(!a._p||$('.loose',a))continue;const t=$('.acts',a),h=t&&t.getBoundingClientRect().top>innerHeight+8?looseHTML(a._p):'';if(h){t.insertAdjacentHTML('beforebegin',h);n=1}}if(n)THR.lay()}
 /* ---- a whole thread: its posts from the newest back, each joined to the older one by its own line ---- */

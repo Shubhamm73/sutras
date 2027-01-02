@@ -167,7 +167,7 @@ html:not(.wide) .end .stage{position:relative}html:not(.wide) .end .words{paddin
 .sda .tK{view-timeline:--k block}.sda .tK .tl{animation:tu 1s linear both;animation-timeline:--k;animation-range:exit-crossing -88svh exit-crossing -66svh}.sda .tK .ty{animation:tz3 1s linear both;animation-timeline:--k;animation-range:exit-crossing calc(var(--i)*22svh - 88svh - 1px) exit-crossing calc(var(--i)*22svh - 87.6svh)}.sda .tK .bd{animation:tz 1s linear both;animation-timeline:--k;animation-range:exit-crossing calc(var(--i)*1svh - 87svh) exit-crossing calc(var(--i)*1svh - 83svh)}
 /* the first of the day draws itself: out of the word, down, and over the first thing */
 .hdl .tl{animation:tu 1.1s .35s cubic-bezier(.5,.1,.5,1) both}.sda .wf{animation:tz3 .01s 3.1s both}
-.sda .tS.first .tl{animation:tu 1.7s 1.4s cubic-bezier(.35,.1,.3,1) both;animation-timeline:auto;animation-range:normal}
+.sda .tS.first .tl{animation:tu 1.7s 1.4s cubic-bezier(.35,.1,.3,1) both;animation-timeline:auto;animation-range:normal}.hdl.long .tl{animation-duration:2.1s;animation-timing-function:cubic-bezier(.35,.15,.45,1)}
 }
 /* the words that leave when a line is sent (sentLine) */.sent2{position:fixed;inset:0;z-index:55;pointer-events:none}.sent2 canvas{width:100%;height:100%}
 /* the day's first light (24-dawn.js): the dark, and the loose end that hangs in it */
@@ -432,6 +432,14 @@ html:not(.wide) .week .stop .box{right:20px;width:116px;-webkit-mask:linear-grad
 .tgo1{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 18px 6px 0;max-width:100%;color:var(--sf);text-align:left}.tgo1 b{font:500 var(--t4)/1.3 var(--sbook);text-wrap:pretty}.tgo1 svg{flex:none;width:34px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
 .told{display:block;min-height:44px;color:var(--mut);font-size:var(--t2);text-align:left}
 @media(min-width:700px){.hd .thd{max-width:620px;margin-left:auto;margin-right:auto}}
+/* the whole thread: six lessons on one line that goes from side to side */
+.wvl{position:relative;z-index:2;list-style:none;margin:20px 0 0;padding:6px 0 0}.wvl li+li{margin-top:13px}.wvl button{display:block;position:relative;width:100%;min-height:48px;padding:1px 36px 1px 34px;text-align:left}.wvl .r button{padding:1px 34px 1px 36px;text-align:right}
+.wvl b{display:block;font:500 var(--t3)/1.28 var(--sbook);color:var(--ink);text-wrap:balance}.wvl small{display:block;font:400 var(--t2)/1.4 var(--schat);color:var(--mut)}.wvl em{font-style:normal;color:var(--yn)}.wvl em::before{content:'·';margin:0 .45em;color:var(--mut)}
+.kt{position:absolute;left:1px;top:4px;width:15px;height:15px;border-radius:50%;border:2.5px solid #F4C98A;background:var(--bg)}.r .kt{left:auto;right:1px}.done .kt{background:#F4C98A}.nowl .kt{background:var(--sf);border-color:var(--sf);box-shadow:0 0 0 4px var(--bg),0 0 0 5.5px var(--sf)}.done b{color:color-mix(in oklab,var(--ink) 66%,var(--mut))}
+.wvy{position:absolute;left:0;top:0;z-index:-1;overflow:visible;fill:none;stroke:#F4C98A;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.whole{margin-top:38px}.whole h3{font:500 var(--ls)/1.3 var(--sbook)}.lt :is(.wvy){stroke:#9A5A0C}.lt .kt{border-color:#9A5A0C}.lt .done .kt{background:#9A5A0C}
+/* the question one lesson leaves and the next one answers, between the two */
+.lk{display:block;font:400 calc(var(--ls)*.95)/1.42 var(--sbook);letter-spacing:0;color:color-mix(in oklab,var(--yn) 78%,var(--ink));text-wrap:pretty;margin-bottom:30px;padding-right:22px}.brk .by{margin:0 0 4px}.brk .lk{margin-bottom:9svh}
 /* a lesson on Home */
 .post.les>.top,.story.les .top{font:500 calc(var(--t6)*1.02)/1.1 var(--sbook);letter-spacing:-.015em}.post.les.v-overheard>.top,.story.les.v-overheard .top{font-family:var(--sgod);font-size:calc(var(--t6)*1.2);line-height:1.04}.post.les.v-friend>.top,.story.les.v-friend .top{font-family:var(--schat);font-weight:700}
 .post.les>.top{flex-direction:column;align-items:flex-start;justify-content:flex-end}.les .top small{display:block;font:500 var(--t2)/1.3 var(--schat);letter-spacing:0;color:color-mix(in oklab,var(--c2) 52%,var(--mut));margin-bottom:8px}.les .top span{text-wrap:balance}
@@ -463,7 +471,7 @@ html:not(.wide) .week .stop .box{right:20px;width:116px;-webkit-mask:linear-grad
 .lend{margin-top:52px;padding-top:30px;border-top:1px solid var(--ln)}.lq{font:400 calc(var(--ls)*1.2)/1.45 var(--vf);text-wrap:pretty}.lgo{min-height:64px;margin-top:14px}.lgo .tgo1 b{font:500 var(--ls)/1.3 var(--schat)}.lgo .by{padding-top:10px}
 .les .src{margin-top:40px;font:400 var(--t2)/1.5 var(--schat)}.les .src h3{font-weight:500;color:var(--ink);font-size:var(--t2);margin-bottom:4px}.les .src a{display:block;margin:0;padding:9px 0 0}.les .src small{display:block;font-size:var(--t1)}.les .cr a{display:inline;padding:0}
 /* wide: the picture stands on the left, the words pass on the right, the rail between them */
-.wide .post.les .top{max-width:600px;display:block}.wide .lesl .txt{padding-left:0}.wide .rail{left:calc(var(--navw) + max(0px,(100vw - var(--navw) - 1460px)/2) + var(--sw) + 20px)}.wide .thd .tq,.wide .thd .tgo1 b{font-size:var(--t3);line-height:1.42}.wide .thd{max-width:1460px!important;margin:0 auto;padding:76px 40px 0 calc(var(--sw) + 44px)}.wide .hd:has(.thd) + .post>.top{padding-top:max(46svh,300px)}.wide .hd:has(.thd) .day{display:block}
+.wide .post.les .top{max-width:600px;display:block}.wide .lesl .txt{padding-left:0}.wide .rail{left:calc(var(--navw) + max(0px,(100vw - var(--navw) - 1460px)/2) + var(--sw) + 20px)}.wide .thd .tq,.wide .thd .tgo1 b{font-size:var(--t3);line-height:1.42}.wide .thd{max-width:1460px!important;margin:0 auto;padding:76px 40px 0 calc(var(--sw) + 44px)}.wide .hd:has(.thd) + .post>.top{padding-top:max(46svh,calc(var(--thh,300px) + 44px))}.wide .thd .wvl{max-width:470px;margin-top:10px}.wide .thd .wvl li+li{margin-top:7px}.wide .thd .wvl button{min-height:40px}.wide .hd:has(.thd) .day{display:block}
 .wide .lesl .beat{min-height:78svh}.wide{--ls:20px}.wide[data-tsz=s]{--ls:18.5px}.wide[data-tsz=l]{--ls:22.5px}.wide[data-tsz=x]{--ls:25px}
 /* Explore: every subject by its name */
 .sj{position:relative;padding:6px var(--side) 18px;min-height:112px;overflow:clip}.sj h2{position:relative;z-index:1;font:400 var(--t5)/1.2 var(--serif);letter-spacing:-.018em;padding:14px 0 4px;text-shadow:0 0 14px var(--bg),0 0 6px var(--bg)}.sj .box{position:absolute;right:0;top:-12px;width:146px;height:128px;margin:0;-webkit-mask:linear-gradient(90deg,#0000,#000 34%);mask:linear-gradient(90deg,#0000,#000 34%);opacity:.9}.sj .st *{animation-play-state:paused;animation-delay:-.9s}
@@ -1050,7 +1058,7 @@ const YARN=(()=>{const TAU=Math.PI*2,f1=v=>Math.round(v*10)/10;
    Its path comes from the date and the posts, so no two are alike. Pieces:  hd (from the word), G (between posts), S (in a scene: the outline o, the plain thread v),
    W (beside the words), bead, end (the knot). 25-thread.css moves them: only a dash along a small drawing, a scale and an opacity. ---------- */
 const THR=(()=>{const AB=Array.from({length:92},(_,i)=>String.fromCharCode(35+i)).filter(c=>c!='\\').slice(0,90).join('');
- let J=null,JP=null,over=null,W=0,vh=0,ON=[],HD=null,HDF=null,SV=0;/* how far down the screen it is drawn: --ty in 25-thread.css */const tipY=()=>WIDE()?.8:.72;
+ let J=null,JP=null,over=null,W=0,vh=0,ON=[],HD=null,SV=0;/* how far down the screen it is drawn: --ty in 25-thread.css */const tipY=()=>WIDE()?.8:.72;
  const lines=()=>J?Promise.resolve(J):JP||(JP=fetch('art/lines.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>J=j));
  const outline=n=>{const s=J&&J[n];if(!s)return null;const o=[];for(let i=0;i<s.length;i+=3){const v=AB.indexOf(s[i])*8100+AB.indexOf(s[i+1])*90+AB.indexOf(s[i+2]);o.push([(v/853|0)/852,v%853/852])}return o};
  const rng=s=>{let a=hash(s)||1;return(lo=0,hi=1)=>{a=Math.imul(a^a>>>15,2246822519);a^=a+Math.imul(a^a>>>7,3266489917);return lo+((a^a>>>14)>>>0)/4294967296*(hi-lo)}};
@@ -1165,13 +1173,13 @@ const THR=(()=>{const AB=Array.from({length:92},(_,i)=>String.fromCharCode(35+i)
  /* the small viewport: what the movements in 25-thread.css count from */
  let PB=null;const svh=()=>{if(!PB){PB=el('');PB.style.cssText='position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';document.body.append(PB)}return PB.offsetHeight||innerHeight};
  /* read the page once, then write it once */
- const lay=()=>{/* a post the reader took away is passed by */const all=$$('.post',home),posts=all.filter(a=>a.offsetHeight||(a._th=null));W=home.clientWidth;vh=innerHeight;SV=svh();if(!posts.length||!J)return;const H=home.getBoundingClientRect(),wide=WIDE(),L=posts.map(a=>{const s=$('.stage',a),b=$('.box',a),t=$('.top',a),w=$('.words',a),ac=$('.acts',a),l=$('.line',a),pr=a.getBoundingClientRect(),rg=document.createRange();rg.selectNodeContents(t);const tr=rg.getBoundingClientRect(),wr=w.getBoundingClientRect(),cs=getComputedStyle(w);
+ const lay=()=>{headWide();/* a post the reader took away is passed by */const all=$$('.post',home),posts=all.filter(a=>a.offsetHeight||(a._th=null));W=home.clientWidth;vh=innerHeight;SV=svh();if(!posts.length||!J)return;const H=home.getBoundingClientRect(),wide=WIDE(),L=posts.map(a=>{const s=$('.stage',a),b=$('.box',a),t=$('.top',a),w=$('.words',a),ac=$('.acts',a),l=$('.line',a),pr=a.getBoundingClientRect(),rg=document.createRange();rg.selectNodeContents(t);const tr=rg.getBoundingClientRect(),wr=w.getBoundingClientRect(),cs=getComputedStyle(w);
    const sh=s.offsetHeight,bw=b.offsetWidth,top=wide?pr.top+(SV-sh)/2:t.getBoundingClientRect().bottom,bx=b.getBoundingClientRect().left;
    /* a line that came back stands between two posts: the thread runs past it, and makes its figure after */
    const rt=a.previousElementSibling,rl=rt&&rt.classList.contains('ret')&&$('.line,.sk',rt),sk=rl?rl.getBoundingClientRect().bottom+34-H.top:0;
    return{sk,a,s,sh,bw,bx:bx-H.left,top:top-H.top,pt:pr.top-H.top,sl:s.getBoundingClientRect().left-H.left,tt:tr.top-H.top,wl:wr.left+parseFloat(cs.paddingLeft)-H.left,wr:wr.right-parseFloat(cs.paddingRight)-H.left,ac:(ac?ac.getBoundingClientRect().bottom:wr.bottom)-H.top,ly:l?l.getBoundingClientRect().top+Math.min(18,l.offsetHeight/2)-H.top:0}});
   const hdw=$('.hd .su',home),hr=hdw&&hdw.getBoundingClientRect(),bl=hdw&&$('i',hdw),mp=$('.hd .mean p',home),mr=mp&&(()=>{const g=document.createRange();g.selectNodeContents(mp);return g.getBoundingClientRect()})(),hd=$('.hd',home),date=DAY&&(DAY.show||DAY.date)||today(),figs=figures(all.map(a=>a._p||{id:'end',mood:'calm',sub:'end'}),date).filter((_,i)=>posts.includes(all[i]));
-  if(!over)YARN.tiles(rng(date+'|yarn'));else over.remove();$$('.tS,.tk,.tcv',home).forEach(e=>e.remove());HD=HDF=null;over=el('thr');over.setAttribute('aria-hidden','true');ON=[];
+  if(!over)YARN.tiles(rng(date+'|yarn'));else over.remove();$$('.tS,.tk,.tcv',home).forEach(e=>e.remove());HD=null;over=el('thr');over.setAttribute('aria-hidden','true');ON=[];
   /* the two sides it may hang on, in the margins of a phone. On a laptop there is one place, the gutter */
   const side=(m,right)=>wide?m.bx+m.bw+22:right?Math.min(W-9.5,m.wr+11):Math.max(9.5,m.wl-11);
   let was=null,D0=null;const out=[];
@@ -1180,7 +1188,7 @@ const THR=(()=>{const AB=Array.from({length:92},(_,i)=>String.fromCharCode(35+i)
    const xa=side(m,right),xb=side(m,!right),ay=wide?Math.round(m.sh*.2):0,bt=wide?Math.round(Math.min(m.sh*.86,SV*.8-(SV-m.sh)/2-10)):m.sh,by=wide&&!grim?Math.round(Math.max(bt,Math.min(m.sh*.985,lowOf(o)*k))):bt,y2=m.top+ay,ca=col(o.light),cb=col(o.light2,ca);
    if(was&&m.sk>was.y){const h=m.sk-was.y,e=strip(was.x,was.y,h,was.c,grim,r);out.push(e);ON.push({k:'W',e,y:was.y,h,x:was.x,c:was.c,gr:grim});was.y=m.sk}
    if(was){const y0=was.y,h=y2-y0,zone=Math.max(40,Math.min(h-10,m.tt-(wide?26:10)-y0)),x0=wide?xa-40:0,w=wide?m.wr-x0:W,e=svg('tG'+(grim?' gr':''),w,h,wide?beside(40,zone,h,grim?'':figs[i],r,w-6):between(was.x,xa,zone,h,grim?'':figs[i],r,9.5,W-9.5),was.c,ca,0,0,0,h,r);if(wide)e.style.left=f1(x0)+'px';e.style.top=f1(y0)+'px';e.style.setProperty('--h',f1(h)+'px');out.push(e);ON.push({k:'G',e,y:y0,h,c:was.c,c2:ca,gr:grim})}
-   else if(hr){const x0=hr.left-H.left-2,y0=(bl?bl.getBoundingClientRect().bottom-parseFloat(getComputedStyle(hdw).fontSize)*SHI:hr.top)-H.top,xe=xa,mx=mr?mr.right-H.left+10:hr.right-H.left+150,w0=W,key=date+'|'+p.id+'|'+all.indexOf(m.a);HDF=(h,r)=>{const e=svg('tG hdl',w0,h,headline(x0,xe,h,Math.min(26,h*.3),figs[0],r,mx),'#F4C98A',ca,0,0,0,h,r,.4);e.style.top=f1(y0-1.5)+'px';e.style.setProperty('--h',f1(h)+'px');return{k:'G',e,y:y0-1.5,h,c:'#F4C98A',c2:ca}};HDF.r=()=>rng(key);HD=HDF(y2-y0+2,r);out.push(HD.e)}
+   else if(hr){const x0=hr.left-H.left-2,y0=(bl?bl.getBoundingClientRect().bottom-parseFloat(getComputedStyle(hdw).fontSize)*SHI:hr.top)-H.top,xe=xa,mx=mr?mr.right-H.left+10:hr.right-H.left+150,w0=W;const HDF=(h,r)=>{/* through the six lessons at the top of Home on its way down */const wv=!wide&&$('.hd .wvl',home),O=home.getBoundingClientRect(),K=wv&&wv.offsetWidth?WEAVE.spots(wv,O.left,O.top+y0-1.5):null;const rr=Math.min(26,h*.3);let way=headline(x0,xe,K&&K.length?rr+2:h,rr,figs[0],r,mx);if(K&&K.length){way+=WEAVE.way(K,xe,rr+2,xe,Math.min(h-4,K[K.length-1].b+46))+`L${f1(xe)} ${f1(h)}`}const e=svg('tG hdl'+(K?' long':''),w0,h,way,'#F4C98A',ca,0,0,0,h,r,.4);e.style.top=f1(y0-1.5)+'px';e.style.setProperty('--h',f1(h)+'px');return{k:'G',e,y:y0-1.5,h,c:'#F4C98A',c2:ca}};HD=HDF(y2-y0+2,r);out.push(HD.e)}
    /* in the scene */
    const Q=m.a._th={o:null,v:null,c:null};if(!wide||!grim){const sw=wide?Math.max(m.s.offsetWidth,xa-m.sl+10):m.s.offsetWidth,put=(cls,d,far)=>{const e=svg('tS '+cls+(i?'':' first')+(grim?' gr':''),sw,m.sh,d,ca,grim?ca:cb,0,ay,0,by,r,far);m.s.append(e);return e},
      d=p.plain?'':wide?lasso(o,xa-m.sl,ay,by,k,m.bx-m.sl,r):inside(o,p,xa-m.sl,xb-m.sl,k,m.bx-m.sl,m.sh,r),ft=FT;
@@ -1231,9 +1239,10 @@ const THR=(()=>{const AB=Array.from({length:92},(_,i)=>String.fromCharCode(35+i)
  let RO=null,fl0=0;const watchPlace=()=>{if(RO||!window.ResizeObserver)return;RO=new ResizeObserver(()=>{if(!over||!over.isConnected||!home.clientWidth)return;const p=place();if(p&&p!=sig){/* once the first drawing is over, without drawing it again */if(performance.now()-fl0>4500&&!home.classList.contains('waits'))home.classList.add('relaid');later(160)}});RO.observe(home)};
  return{wake:()=>{st0=performance.now();sy=scrollY;sway()},svh:()=>SV||(SV=svh()),
   /* the words at the top of Home grew or shrank by d, and everything under them moved as one: the thread moves with it, and only its
-     first stretch is drawn again. Laying all of it costs a slow phone a third of a second, just as the reader comes back to Home */
-  shift:d=>{if(!over||!over.isConnected||!HD||HD.h+d<60)return later();const u=HD.e.style.getPropertyValue('--u');for(const e of over.children)if(e!==HD.e&&e.style.top)e.style.top=f1(parseFloat(e.style.top)+d)+'px';for(const q of ON)q.y+=d;
-   const n=HDF(HD.h+d,HDF.r());if(u)n.e.style.setProperty('--u',u);n.e.setAttribute('class',HD.e.getAttribute('class'));n.u=HD.u;HD.e.replaceWith(n.e);HD=n;home.classList.add('relaid');sig=place();fk=null},
+     first stretch grows longer. Laying all of it costs a slow phone a third of a second, just as the reader comes back to Home */
+  shift:d=>{if(!over||!over.isConnected||!HD||HD.h+d<60)return later();for(const e of over.children)if(e!==HD.e&&e.style.top)e.style.top=f1(parseFloat(e.style.top)+d)+'px';for(const q of ON)q.y+=d;
+   /* under its first corner it goes straight down: everything from there on moves, and the straight part takes up the difference */
+   const e=HD.e,Y=27;for(const q of e.querySelectorAll('path'))q.setAttribute('d',q.getAttribute('d').replace(/(-?[\d.]+) (-?[\d.]+)/g,(m,x,y)=>+y>Y?x+' '+f1(+y+d):m));HD.h+=d;e.style.height=e.firstChild.style.height=f1(HD.h)+'px';e.style.setProperty('--h',f1(HD.h)+'px');home.classList.add('relaid');sig=place();fk=null},
   lay:()=>{fl0=0;home.classList.remove('relaid');later()},lines,figures,between,rng,FN,inside,_t:(L,d)=>{const f=figures(L,d);return L.map((p,i)=>{const r=rng(d+'|'+p.id+'|'+i);r();return{f:f[i],d:between(i%2?9:403,i%2?403:9,110,190,p.mood=='grim'?'':f[i],r,9,403)}})}}})();
 const SHI=.5985;/* the line a Devanagari word hangs from, above its baseline, in ems. Browsers place the baseline differently, so it is measured */
 /* ---------- the day, woven. At the end the thread hangs a small cloth from its string of beads and weaves the day into it: one figure for
@@ -1404,7 +1413,7 @@ function paint(){for(const o of[near,eye,foot,vis])o.disconnect();LIVE.clear();C
  f.append(el('hd',greet(DAY?DAY.show||DAY.date:today())));
  if(SENT){const a=postEl(SENT);a.classList.add('sent');f.append(a)}
  const bk=!SENT&&LIST.length>7?backPick():null,rid=!SENT&&LIST.length>7&&!bk?retPick():null;
- LIST.forEach((p,i)=>{const a=postEl(p);a._i=i;if(i&&!p.L&&LIST[i-1].L)f.append(el('ret brk','<h2 class="sk">And from today</h2>','section'));f.append(a);if(rid&&(DAY.path?i==DAY.path.n:i==5))f.append(retEl(rid))});f.append(DAY&&DAY.path&&!SENT?endEl(pathEnd()):endEl());home.replaceChildren(f);DAWN.veil($('article.post',home));step();THR.lay();if(!SENT)wayPut();links().then(()=>{looseLate();if(!SENT&&LIST.length>7)backPut()})}
+ LIST.forEach((p,i)=>{const a=postEl(p);a._i=i;if(i&&!p.L&&LIST[i-1].L)f.append(el('ret brk',`<p class="by">Left open for the next thread</p><p class="lk">${esc(askEnd(LIST[i-1].L.ask))}</p><h2 class="sk">And from today</h2>`,'section'));f.append(a);if(rid&&(DAY.path?i==DAY.path.n:i==5))f.append(retEl(rid))});f.append(DAY&&DAY.path&&!SENT?endEl(pathEnd()):endEl());home.replaceChildren(f);DAWN.veil($('article.post',home));headWide();step();THR.lay();if(!SENT)wayPut();links().then(()=>{looseLate();if(!SENT&&LIST.length>7)backPut()})}
 const onPost=i=>{if(i>=2)tally('r3');if(i>=5)tally('r6');if(i>=8)tally('r9')};
 let SENT=null;
 /* where an opened post stands: its scene right at the top, so no end of the thread shows above it, and the turn just under it */
@@ -1806,7 +1815,7 @@ addEventListener('sutras-heard',e=>{for(const p of e.detail||[])markHeard(p);fac
 addEventListener('scroll',()=>{if(faceLate&&!PL.on)facesSoon()},{passive:true});
 /* ---- a loose end: one line at the foot of a post, never two. Something to try, or the line that joins it to an older one ---- */
 const CURL='<svg viewBox="0 0 34 16" aria-hidden="true"><path d="M1 8C8 8 10 15 15 12S15 2 12 4s0 10 6 9 6-5 15-5"/></svg>';
-function looseHTML(p,story){if(p.mood=='grim')return'';if(!story&&MORE.tries&&p.tr)return`<button class="loose" data-try><span>${esc(p.tr.ask)}</span>${CURL}</button>`;const j=joinOf(p);if(j)return`<button class="loose" data-thread><span>${esc(j)}</span>${CURL}</button>`;return story&&threadOf(p)?`<button class="loose" data-thread><span>${esc(LK2.names[threadOf(p)]||'')}</span>${CURL}</button>`:''}
+function looseHTML(p,story){if(p.mood=='grim'||p.L)return'';/* a lesson hangs on the day's thread, with its question over it */if(!story&&MORE.tries&&p.tr)return`<button class="loose" data-try><span>${esc(p.tr.ask)}</span>${CURL}</button>`;const j=joinOf(p);if(j)return`<button class="loose" data-thread><span>${esc(j)}</span>${CURL}</button>`;return story&&threadOf(p)?`<button class="loose" data-thread><span>${esc(LK2.names[threadOf(p)]||'')}</span>${CURL}</button>`:''}
 /* posts made before the writer joined them get theirs once data/links.json is here, where nobody is looking */
 function looseLate(){let n=0;for(const a of $$('article.post',home)){if(!a._p||$('.loose',a))continue;const t=$('.acts',a),h=t&&t.getBoundingClientRect().top>innerHeight+8?looseHTML(a._p):'';if(h){t.insertAdjacentHTML('beforebegin',h);n=1}}if(n)THR.lay()}
 /* ---- a whole thread: its posts from the newest back, each joined to the older one by its own line ---- */
@@ -1951,25 +1960,42 @@ const lessonsOf=d=>{const P=d=='spare'?[...KNOW.values()].filter(p=>p.L&&p.d=='s
 /* where the reader goes on: in the middle of a lesson, or at the first one not yet read */
 function placeOf(L){const a=L.length?placeAt(L[0].d):{},i=L.findIndex(p=>p.key==a.k);if(i>=0&&!ST.read[L[i].id])return{p:L[i],mid:a.n>1};const n=L.slice(i+1).concat(L.slice(0,i+1)).find(p=>!ST.read[p.id]);return n?{p:n,was:L[L.indexOf(n)-1]}:null}
 const beganIn=L=>L.some(p=>ST.read[p.id])||!!placeAt(L[0].d).k;
+/* ---- the whole thread: its six lessons on one line, from side to side. At the top of Home the day's own yarn runs through it (headline in
+   23-thread.js); under a lesson, and on a wide screen, it draws its own. here: the lesson being read ---- */
+function weaveHTML(L,here){const on=here?null:placeOf(L),began=beganIn(L);return`<ol class="wvl">${L.map((p,i)=>{const now=here?p.id==here.id:began&&on&&on.p.id==p.id,done=!!ST.read[p.id]&&!now,say=here?now?'you are here':'':now?on.mid?'you stopped here':'next':'';
+ return`<li class="${i%2?'r ':''}${done?'done ':''}${now?'nowl':''}"><button data-lesson="${esc(p.id)}"${now&&here?' aria-current="true"':''}><i class="kt"></i><b>${esc(p.top)}</b><small>${esc(kindName(p))}${say?`<em>${say}</em>`:done?'<span class="vh">, read</span>':''}</small></button></li>`}).join('')}</ol>`}
+/* the way of the yarn through the knots: down into each, and across between two of them. from and to are where it comes in and goes on */
+const WEAVE=(()=>{const f=v=>(Math.round(v*10)/10)+'';
+ /* ol's knots and the gaps over them, counted from x0, y0 */
+ const spots=(ol,x0,y0)=>$$('li',ol).map(li=>{const k=$('.kt',li).getBoundingClientRect(),b=li.getBoundingClientRect();return{x:k.left+k.width/2-x0,y:k.top+k.height/2-y0,t:b.top-y0,b:b.bottom-y0}});
+ const across=(x,y,m,X,Y,i)=>{const s=X>x?1:-1,R=Math.min(15,m-y,Y-m,Math.abs(X-x)/2),d=Math.abs(X-x)-2*R,w=i%2?-3.4:3.4;return Math.abs(X-x)<34?`C${f(x)} ${f(y+(Y-y)*.5)} ${f(X)} ${f(Y-(Y-y)*.5)} ${f(X)} ${f(Y)}`
+   :`L${f(x)} ${f(m-R)}C${f(x)} ${f(m-R*.3)} ${f(x+s*R*.4)} ${f(m)} ${f(x+s*R)} ${f(m)}C${f(x+s*(R+d*.33))} ${f(m+w)} ${f(x+s*(R+d*.67))} ${f(m-w)} ${f(X-s*R)} ${f(m)}C${f(X-s*R*.4)} ${f(m)} ${f(X)} ${f(m+R*.3)} ${f(X)} ${f(m+R)}L${f(X)} ${f(Y)}`};
+ const way=(K,x,y,X,Y)=>{let d='',q={x,y,b:y};K.forEach((k,i)=>{d+=across(q.x,q.y,i?(q.b+k.t)/2:k.t-3,k.x,k.y,i);q=k});return X==null?d:d+across(q.x,q.y,Math.min(q.b+10,Y-16),X,Y,K.length)};
+ /* its own yarn, where the day's doesn't pass */
+ const own=ol=>{if(!ol||!ol.offsetWidth)return;const was=$('svg.wvy',ol),size=ol.offsetWidth+'x'+ol.offsetHeight;if(was){if(was._s===size)return;was.remove()}const o=ol.getBoundingClientRect(),K=spots(ol,o.left,o.top);if(!K.length)return;const r=THR.rng(DAY&&DAY.date||'w'),z=K[K.length-1],d=`M${f(K[0].x)} 0`+way(K,K[0].x,0).replace(/^[LC][^LC]*/,m=>m)+`L${f(z.x)} ${f(o.height)}`,s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  s.setAttribute('class','wvy');s.setAttribute('aria-hidden','true');s.style.width=f(o.width)+'px';s.style.height=f(o.height)+'px';s.innerHTML=YARN.strands(d,r).map((q,i)=>`<path class="y${i}" d="${YARN.pen(q)}"/>`).join('');s._s=size;ol.prepend(s)};
+ return{spots,way,own}})();
 /* ---- the top of Home: the thread of today, or where you stopped in it. Of a long question only the end stands there: the last sentence, with
    the one before it when that is short enough, or when the last says too little alone ---- */
 const askEnd=t=>{const S=String(t||'').match(/[^.!?]+[.!?]+[”’"]?\s*/g)||[String(t||'')];let s=S.pop();while(S.length&&(s.length<30||(S[S.length-1]+s).trim().length<=104))s=S.pop()+s;return s.trim().replace(/^(?:But|So|And) (.)/,(m,c)=>c.toUpperCase())};
 function headIn(){const P=DAY.path,L=LIST.filter(p=>p.L);if(!L.length)return'';const on=placeOf(L),q=obj(ST.place.ask),late=Object.entries(obj(ST.place.at)).filter(([d,a])=>/^\d{4}/.test(d)&&d<DAY.date&&!a.f&&a.nm&&ddiff(today(),d)<8).sort().pop();let h;
  if(!on)h=`<p class="by">Left open for the next thread</p><p class="tq">${esc(askEnd(L[L.length-1].L.ask))}</p>`;
  else if(!beganIn(L))h=q.t&&q.d<L[0].d&&ddiff(today(),q.d)<4?`<p class="by">You left this open</p><p class="tq">${esc(askEnd(q.t))}</p>`:`<p class="opn">${esc(P.open)}</p>`;
- else if(on.mid||!on.was||!ST.read[on.was.id])h=`<p class="by">You stopped here</p><button class="tgo1" data-goon><b>${esc(on.p.top)}</b>${CURL}</button>`;
+ else if(on.mid||!on.was||!ST.read[on.was.id])h='';
  else h=`<p class="by">Still open</p><button class="tgo1" data-goon><b>${esc(askEnd(on.was.L.ask))}</b>${CURL}</button>`;
- return h+(late?`<button class="told" data-goon="${late[0]}">Or go back to “${esc(late[1].nm)}”</button>`:'')}
+ return h+weaveHTML(L)+(late?`<button class="told" data-goon="${late[0]}">Or go back to “${esc(late[1].nm)}”</button>`:'')}
 const headHTML=()=>DAY&&DAY.path&&!SENT?`<div class="thd">${headIn()}</div>`:'';
 const pathEnd=()=>{const L=LIST.filter(p=>p.L);return L.length&&L.every(p=>ST.read[p.id])?{top:L[L.length-1].L.ask,say:'That one waits for tomorrow’s thread.',door:'Older posts'}:{top:'That’s all for today.',say:'The thread waits where you left it.',door:'Older posts'}};
+/* on a wide screen the top of Home stands beside the first picture: the first title waits under it */
+function headWide(){const h=$('.hd .thd',home);if(!h||!WIDE())return;WEAVE.own($('.wvl',h));home.style.setProperty('--thh',Math.ceil(h.getBoundingClientRect().bottom-home.getBoundingClientRect().top)+'px')}
 /* written again when a lesson closes; what the reader looks at stays where it is */
-function headFresh(){const h=$('.thd',home);if(!h||!DAY||!DAY.path)return;const n=headIn(),e=$('.end',home),S=pathEnd();if(e){$('.top',e).textContent=S.top;$('.turn p',e).textContent=S.say}if(h.innerHTML===n)return;const q=$('.post',home),at=()=>q.getBoundingClientRect().top+scrollY,a=at(),low=scrollY>h.offsetTop+h.offsetHeight;h.innerHTML=n;const d=at()-a;if(d){if(low)scrollBy(0,d);THR.shift(d)}}
+function headFresh(){const h=$('.thd',home);if(!h||!DAY||!DAY.path)return;const n=headIn(),e=$('.end',home),S=pathEnd();if(e){$('.top',e).textContent=S.top;$('.turn p',e).textContent=S.say}if(h._n===n)return;const q=$('.post',home),at=()=>q.getBoundingClientRect().top+scrollY,a=at(),low=scrollY>h.offsetTop+h.offsetHeight;h.innerHTML=n;h._n=n;headWide();const d=at()-a;if(d){if(low)scrollBy(0,d);THR.shift(d)}}
 /* ---- who, when and where: under the first words on Home, and as a way to the page itself at the top of the lesson ---- */
 const HOWREAD={whole:'Read in full',part:'Read in part',summary:'Only its summary is open'},yr=y=>y==null?'':y<0?-y+' BCE':String(y);
 const prfHTML=(p,link)=>{const o=p.L.from,i=o.p-1,s=p.s[i],w=[o.who,yr(o.y)].filter(Boolean).join(', ');if(!w)return'';const how=HOWREAD[p.L.read[i]]||'',t=`<b>${esc(w)}</b>${o.what?`<span>${esc(o.what)}</span>`:''}`;return link&&s?`<a class="prf" href="${esc(s[1])}" target="_blank" rel="noopener noreferrer">${t}<small>${how?how+'. ':''}<u>See it for yourself</u></small></a>`:`<p class="prf">${t}</p>`};
 /* ---- on Home ---- */
 function lessonEl(p){const a=el('post les s-'+p.sub+' m-'+p.mood+' v-'+p.L.voice,null,'article'),o=sceneOf(p);a.dataset.id=p.id;a._f=null;COL(a,o);a._p=p;a._o=o;
- a.innerHTML=`<h2 class="top b"><small>${esc(kindName(p))} </small><span>${esc(p.top)}</span></h2><div class="stage"><div class="box"></div></div><div class="words"><i class="mk"></i><div class="turn">${p.turn.map(x=>`<p>${terms(x)}</p>`).join('')}</div>${prfHTML(p)}<div class="acts"><button data-read>${ic('next')}<span>${ST.read[p.id]?'Read it again':placeN(p)?'Go on reading':'Read on'}</span></button></div></div>`;
+ const was=LIST[LIST.indexOf(p)-1];a.innerHTML=`<h2 class="top b">${was&&was.L&&was.d==p.d?`<em class="lk">${esc(askEnd(was.L.ask))}</em>`:''}<small>${esc(kindName(p))} </small><span>${esc(p.top)}</span></h2><div class="stage"><div class="box"></div></div><div class="words"><i class="mk"></i><div class="turn">${p.turn.map(x=>`<p>${terms(x)}</p>`).join('')}</div>${prfHTML(p)}<div class="acts"><button data-read>${ic('next')}<span>${ST.read[p.id]?'Read it again':placeN(p)?'Go on reading':'Read on'}</span></button></div></div>`;
  $('.box',a)._p=p;watch(a);return a}
 /* ---- the pieces of a lesson ---- */
 const GODLY=/krishna|k[rṛ][sṣ]n|shiva|śiva|\brama\b|rāma|vishnu|brahma|devi|durga|parvati|lakshmi|saraswati|hanuman|ganesh|indra|\byama\b|agni|varuna|surya|buddha|mahavira|yajnavalkya/i;
@@ -2000,7 +2026,7 @@ const figHTML=f=>{try{const r=THR.rng('f'+(f.cap||'')),T=(x,y,t,c='',a='')=>`<te
 /* ---- the lesson itself ---- */
 function lessonBody(p){const L=p.L,B=L.body,n=ST.notes[p.id]&&ST.notes[p.id]._note,you=(B.find(b=>b.say&&/^you$/i.test(b.say))||B.find(b=>b.say)||{}).say,t=p.turn.length;
  return`<div class="stage"><div class="box"></div></div><div class="txt"><h2 class="top b"><small>${esc(kindName(p))} </small><span>${esc(p.top)}</span></h2>${prfHTML(p,1)}<div class="lb">${p.turn.map((x,i)=>`<div data-n="${i}"><p>${terms(x)}</p></div>`).join('')}${B.map((b,i)=>`<div data-n="${t+i}"${typeof b=='string'?'':' class="pc"'}>${pieceHTML(b,i,B,you)}</div>`).join('')}${B.length?'':'<p class="by">The rest opens when you’re online.</p>'}</div>
- ${p.line?`<p class="line${lineCls(p.line)}">${esc(p.line)}</p>`:''}${n?`<button class="mynote" data-note>${esc(n)}</button>`:''}${actsHTML(p)}<div class="lend"><p class="lq">${esc(L.ask)}</p><div class="lgo"></div></div>
+ ${p.line?`<p class="line${lineCls(p.line)}">${esc(p.line)}</p>`:''}${n?`<button class="mynote" data-note>${esc(n)}</button>`:''}${actsHTML(p)}<div class="lend"><p class="lq">${esc(L.ask)}</p><div class="lgo"></div><div class="whole"></div></div>
  <div class="src"><h3>Where it comes from</h3>${p.s.map((s,i)=>`<a href="${esc(s[1])}" target="_blank" rel="noopener noreferrer">${esc(s[0])}</a>${HOWREAD[L.read[i]]?`<small>${HOWREAD[L.read[i]]}</small>`:''}`).join('')}${credit(p.ph)}</div>${askHTML(p)}</div>`}
 /* the one after this: the next lesson of its day, and after the last one the first of the next day's thread */
 async function lessonNext(p){const L=lessonsOf(p.d),i=L.findIndex(q=>q.id==p.id);if(i>=0&&L[i+1])return L[i+1];if(!/^\d{4}/.test(p.d))return null;if(i<0){const F=await loadDay(p.d);if(!F)return null;learnPosts(F.posts);const M=F.posts.filter(q=>q.L),j=M.findIndex(q=>q.id==p.id);if(M[j+1])return M[j+1]}
@@ -2008,17 +2034,19 @@ async function lessonNext(p){const L=lessonsOf(p.d),i=L.findIndex(q=>q.id==p.id)
 function lessonIn(e,a,p,o){const s=e._s,bk=$('.bk',e),rl=el('rail','<i></i>');rl.setAttribute('aria-hidden','true');e.classList.add('lesl','v-'+p.L.voice);e.append(rl);const bar=rl.firstChild,N=$$('[data-n]',a),end=$('.lend',a),nm=(DAY&&LIST.some(q=>q.id==p.id)&&DAY.path||obj(DAYF[p.d]).path||{}).name||'';let py=0,q=0,was=0,tr=0,fin=!!ST.read[p.id];
  const at=placeN(p);if(at&&!o.top){const go=()=>{const z=N[Math.min(at,N.length-1)];if(z)s.scrollTop=z.getBoundingClientRect().top+s.scrollTop-innerHeight*.2};go();requestAnimationFrame(go);if(document.fonts)document.fonts.ready.then(()=>{if(Math.abs(s.scrollTop-py)<30)go()})}
  else if(!fin)placeSet(p.d,{k:p.key,n:0,nm});
- const look=()=>{q=0;const H=end.getBoundingClientRect().top,y=s.scrollTop;bar.style.transform=`scaleY(${clamp1(y/Math.max(1,y+H-innerHeight*.6)).toFixed(4)})`;
+ const look=()=>{q=0;const H=end.getBoundingClientRect().top,y=s.scrollTop;if(H<innerHeight*1.5)whole();bar.style.transform=`scaleY(${clamp1(y/Math.max(1,y+H-innerHeight*.6)).toFixed(4)})`;
   if(!fin){if(B&&H<innerHeight*.86){fin=true;markRead(p);const L=lessonsOf(p.d),last=p.L.i==L.length-1;placeSet(p.d,{k:p.key,n:0,nm,f:L.length&&L.every(x=>x.id==p.id||ST.read[x.id])?1:0});if(last)ST.place.ask={d:/^\d{4}/.test(p.d)?p.d:today(),t:p.L.ask}}
    else{const t=performance.now();clearTimeout(tr);if(t-was<500)tr=setTimeout(()=>e.isConnected&&look(),520);else{was=t;const i=N.findIndex(z=>z.getBoundingClientRect().bottom>innerHeight*.3);if(i>=0&&i!=placeAt(p.d).n)placeSet(p.d,{k:p.key,n:i,nm})}}}},B=p.L.body.length;
  s.addEventListener('scroll',()=>{const y=s.scrollTop;if(y<120||y<py-3)bk.classList.remove('off');else if(y>py+3)bk.classList.add('off');py=y;if(!q)q=requestAnimationFrame(look)},{passive:true});setTimeout(()=>e.isConnected&&look(),900);
+ const all=lessonsOf(p.d),wh=$('.whole',a);const whole=()=>{if(all.length>1&&!wh.firstChild)wh.innerHTML=`<h3>${nm?esc(nm):'The whole thread'}</h3>`+weaveHTML(all,p);WEAVE.own($('.wvl',wh))};
  lessonNext(p).then(n=>{const g=$('.lgo',a);if(n){g.innerHTML=`<button class="tgo1" data-gonext><b>Go on</b>${CURL}</button>`;g._n=n}else g.innerHTML='<p class="by">That one waits for the next thread.</p>'}).catch(()=>{})}
 /* closed: Home stands where the reader got to */
 function lessonShut(e,p){if(plT)placeSave();if(e._on)return;/* the way back is smooth first; then the top of Home is written again */setTimeout(headFresh,scrollY<innerHeight*.5?60:460);const a=$$('article.post',home).find(x=>x._p&&x._p.id==p.id);if(!a)return;const t=$('[data-read] span',a);if(t)t.textContent=ST.read[p.id]?'Read it again':placeN(p)?'Go on reading':'Read on';if(e._from!==a){const r=a.getBoundingClientRect();if(r.bottom<innerHeight*.3||r.top>innerHeight*.7)scrollTo(0,goTop(a))}}
 /* the next lesson comes in over this one and takes its place, so one step back is always Home */
 function lessonGo(n){const old=LAY[LAY.length-1],e=storyOpen(n,{next:1,quiet:1});if(!e)return;old.e._on=1;setTimeout(()=>{const i=LAY.indexOf(old);if(i<0||i==LAY.length-1)return;LAY.splice(i,1);drop(old,true);if(e.isConnected)keysTo(e)},RM.matches?0:760)}
-document.addEventListener('click',async e=>{const T=e.target,b=T.closest&&T.closest('[data-read],[data-goon],[data-gonext],[data-pk]');if(!b){const f=T.closest&&T.closest('.pc:has(>.pk:not(.on))+.pc>.lfg');if(f)$('.pk',f.parentElement.previousElementSibling).classList.add('on');return}e.stopPropagation();
+document.addEventListener('click',async e=>{const T=e.target,b=T.closest&&T.closest('[data-read],[data-goon],[data-gonext],[data-pk],[data-lesson]');if(!b){const f=T.closest&&T.closest('.pc:has(>.pk:not(.on))+.pc>.lfg');if(f)$('.pk',f.parentElement.previousElementSibling).classList.add('on');return}e.stopPropagation();
  /* the drawing that holds the answer comes clear with the choice, or when it is tapped itself */if(b.dataset.pk!=null){const k=b.closest('.pk'),x=$('.pa',k);$$('button',k).forEach(z=>z.setAttribute('aria-pressed',z===b));k.classList.add('on');x.textContent=b.dataset.pk;buzz(5);if(!RM.matches)x.animate([{opacity:0},{opacity:1}],{duration:260});return}
+ if(b.dataset.lesson){if(b.hasAttribute('aria-current')){const s=b.closest('.scr');if(s)s.scrollTo({top:0,behavior:RM.matches?'auto':'smooth'});return}const n=KNOW.get(b.dataset.lesson);if(n){if(b.closest('.story'))lessonGo(n);else storyOpen(n)}return}
  if(b.dataset.gonext!=null){const n=b.parentElement._n;if(n)lessonGo(n);return}
  if(b.dataset.read!=null){const a=b.closest('article.post');if(a)storyOpen(a._p,{from:a});return}
  const d=b.dataset.goon;let L=LIST.filter(p=>p.L);if(d){const F=await loadDay(d);if(!F)return;learnPosts(F.posts);L=F.posts.filter(p=>p.L)}const on=placeOf(L);if(on)storyOpen(on.p)},true);
