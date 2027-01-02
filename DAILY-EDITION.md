@@ -86,6 +86,8 @@ Four or five short posts, told as a friend: one to three of news, the rest from 
 
 **6. Read all six once, as the tired person with the chai.** Where did you stop? Which two sound alike? Cut what only shows that you read a lot. Look at every picture: what does it show that the words don't? If nothing, take it out. Then the questions and answers alone, in a row.
 
+**Then once more with the pages open, a finger on each sentence.** Whatever it says about the world, the page says too, or it goes. That holds for what you know from elsewhere, what “some fans” thought, who came off better in a study, and what the coin in the reader's pocket looks like. For every person, place and body you name, the page's sentence stands in `proof`.
+
 **7. The short posts,** then `mkt`: five last closes, every day. Leave out only a figure you can't confirm.
 
 **8. Pictures.** docs/SCENES.md: how each lesson and post opens. Inside a lesson, a drawing (`fig`) only where seeing it is understanding it, with the page's own numbers.

@@ -10,25 +10,42 @@ const lessonsOf=d=>{const P=d=='spare'?[...KNOW.values()].filter(p=>p.L&&p.d=='s
 /* where the reader goes on: in the middle of a lesson, or at the first one not yet read */
 function placeOf(L){const a=L.length?placeAt(L[0].d):{},i=L.findIndex(p=>p.key==a.k);if(i>=0&&!ST.read[L[i].id])return{p:L[i],mid:a.n>1};const n=L.slice(i+1).concat(L.slice(0,i+1)).find(p=>!ST.read[p.id]);return n?{p:n,was:L[L.indexOf(n)-1]}:null}
 const beganIn=L=>L.some(p=>ST.read[p.id])||!!placeAt(L[0].d).k;
+/* ---- the whole thread: its six lessons on one line, from side to side. At the top of Home the day's own yarn runs through it (headline in
+   23-thread.js); under a lesson, and on a wide screen, it draws its own. here: the lesson being read ---- */
+function weaveHTML(L,here){const on=here?null:placeOf(L),began=beganIn(L);return`<ol class="wvl">${L.map((p,i)=>{const now=here?p.id==here.id:began&&on&&on.p.id==p.id,done=!!ST.read[p.id]&&!now,say=here?now?'you are here':'':now?on.mid?'you stopped here':'next':'';
+ return`<li class="${i%2?'r ':''}${done?'done ':''}${now?'nowl':''}"><button data-lesson="${esc(p.id)}"${now&&here?' aria-current="true"':''}><i class="kt"></i><b>${esc(p.top)}</b><small>${esc(kindName(p))}${say?`<em>${say}</em>`:done?'<span class="vh">, read</span>':''}</small></button></li>`}).join('')}</ol>`}
+/* the way of the yarn through the knots: down into each, and across between two of them. from and to are where it comes in and goes on */
+const WEAVE=(()=>{const f=v=>(Math.round(v*10)/10)+'';
+ /* ol's knots and the gaps over them, counted from x0, y0 */
+ const spots=(ol,x0,y0)=>$$('li',ol).map(li=>{const k=$('.kt',li).getBoundingClientRect(),b=li.getBoundingClientRect();return{x:k.left+k.width/2-x0,y:k.top+k.height/2-y0,t:b.top-y0,b:b.bottom-y0}});
+ const across=(x,y,m,X,Y,i)=>{const s=X>x?1:-1,R=Math.min(15,m-y,Y-m,Math.abs(X-x)/2),d=Math.abs(X-x)-2*R,w=i%2?-3.4:3.4;return Math.abs(X-x)<34?`C${f(x)} ${f(y+(Y-y)*.5)} ${f(X)} ${f(Y-(Y-y)*.5)} ${f(X)} ${f(Y)}`
+   :`L${f(x)} ${f(m-R)}C${f(x)} ${f(m-R*.3)} ${f(x+s*R*.4)} ${f(m)} ${f(x+s*R)} ${f(m)}C${f(x+s*(R+d*.33))} ${f(m+w)} ${f(x+s*(R+d*.67))} ${f(m-w)} ${f(X-s*R)} ${f(m)}C${f(X-s*R*.4)} ${f(m)} ${f(X)} ${f(m+R*.3)} ${f(X)} ${f(m+R)}L${f(X)} ${f(Y)}`};
+ const way=(K,x,y,X,Y)=>{let d='',q={x,y,b:y};K.forEach((k,i)=>{d+=across(q.x,q.y,i?(q.b+k.t)/2:k.t-3,k.x,k.y,i);q=k});return X==null?d:d+across(q.x,q.y,Math.min(q.b+10,Y-16),X,Y,K.length)};
+ /* its own yarn, where the day's doesn't pass */
+ const own=ol=>{if(!ol||!ol.offsetWidth)return;const was=$('svg.wvy',ol),size=ol.offsetWidth+'x'+ol.offsetHeight;if(was){if(was._s===size)return;was.remove()}const o=ol.getBoundingClientRect(),K=spots(ol,o.left,o.top);if(!K.length)return;const r=THR.rng(DAY&&DAY.date||'w'),z=K[K.length-1],d=`M${f(K[0].x)} 0`+way(K,K[0].x,0).replace(/^[LC][^LC]*/,m=>m)+`L${f(z.x)} ${f(o.height)}`,s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  s.setAttribute('class','wvy');s.setAttribute('aria-hidden','true');s.style.width=f(o.width)+'px';s.style.height=f(o.height)+'px';s.innerHTML=YARN.strands(d,r).map((q,i)=>`<path class="y${i}" d="${YARN.pen(q)}"/>`).join('');s._s=size;ol.prepend(s)};
+ return{spots,way,own}})();
 /* ---- the top of Home: the thread of today, or where you stopped in it. Of a long question only the end stands there: the last sentence, with
    the one before it when that is short enough, or when the last says too little alone ---- */
 const askEnd=t=>{const S=String(t||'').match(/[^.!?]+[.!?]+[”’"]?\s*/g)||[String(t||'')];let s=S.pop();while(S.length&&(s.length<30||(S[S.length-1]+s).trim().length<=104))s=S.pop()+s;return s.trim().replace(/^(?:But|So|And) (.)/,(m,c)=>c.toUpperCase())};
 function headIn(){const P=DAY.path,L=LIST.filter(p=>p.L);if(!L.length)return'';const on=placeOf(L),q=obj(ST.place.ask),late=Object.entries(obj(ST.place.at)).filter(([d,a])=>/^\d{4}/.test(d)&&d<DAY.date&&!a.f&&a.nm&&ddiff(today(),d)<8).sort().pop();let h;
  if(!on)h=`<p class="by">Left open for the next thread</p><p class="tq">${esc(askEnd(L[L.length-1].L.ask))}</p>`;
  else if(!beganIn(L))h=q.t&&q.d<L[0].d&&ddiff(today(),q.d)<4?`<p class="by">You left this open</p><p class="tq">${esc(askEnd(q.t))}</p>`:`<p class="opn">${esc(P.open)}</p>`;
- else if(on.mid||!on.was||!ST.read[on.was.id])h=`<p class="by">You stopped here</p><button class="tgo1" data-goon><b>${esc(on.p.top)}</b>${CURL}</button>`;
+ else if(on.mid||!on.was||!ST.read[on.was.id])h='';
  else h=`<p class="by">Still open</p><button class="tgo1" data-goon><b>${esc(askEnd(on.was.L.ask))}</b>${CURL}</button>`;
- return h+(late?`<button class="told" data-goon="${late[0]}">Or go back to “${esc(late[1].nm)}”</button>`:'')}
+ return h+weaveHTML(L)+(late?`<button class="told" data-goon="${late[0]}">Or go back to “${esc(late[1].nm)}”</button>`:'')}
 const headHTML=()=>DAY&&DAY.path&&!SENT?`<div class="thd">${headIn()}</div>`:'';
 const pathEnd=()=>{const L=LIST.filter(p=>p.L);return L.length&&L.every(p=>ST.read[p.id])?{top:L[L.length-1].L.ask,say:'That one waits for tomorrow’s thread.',door:'Older posts'}:{top:'That’s all for today.',say:'The thread waits where you left it.',door:'Older posts'}};
+/* on a wide screen the top of Home stands beside the first picture: the first title waits under it */
+function headWide(){const h=$('.hd .thd',home);if(!h||!WIDE())return;WEAVE.own($('.wvl',h));home.style.setProperty('--thh',Math.ceil(h.getBoundingClientRect().bottom-home.getBoundingClientRect().top)+'px')}
 /* written again when a lesson closes; what the reader looks at stays where it is */
-function headFresh(){const h=$('.thd',home);if(!h||!DAY||!DAY.path)return;const n=headIn(),e=$('.end',home),S=pathEnd();if(e){$('.top',e).textContent=S.top;$('.turn p',e).textContent=S.say}if(h.innerHTML===n)return;const q=$('.post',home),at=()=>q.getBoundingClientRect().top+scrollY,a=at(),low=scrollY>h.offsetTop+h.offsetHeight;h.innerHTML=n;const d=at()-a;if(d){if(low)scrollBy(0,d);THR.shift(d)}}
+function headFresh(){const h=$('.thd',home);if(!h||!DAY||!DAY.path)return;const n=headIn(),e=$('.end',home),S=pathEnd();if(e){$('.top',e).textContent=S.top;$('.turn p',e).textContent=S.say}if(h._n===n)return;const q=$('.post',home),at=()=>q.getBoundingClientRect().top+scrollY,a=at(),low=scrollY>h.offsetTop+h.offsetHeight;h.innerHTML=n;h._n=n;headWide();const d=at()-a;if(d){if(low)scrollBy(0,d);THR.shift(d)}}
 /* ---- who, when and where: under the first words on Home, and as a way to the page itself at the top of the lesson ---- */
 const HOWREAD={whole:'Read in full',part:'Read in part',summary:'Only its summary is open'},yr=y=>y==null?'':y<0?-y+' BCE':String(y);
 const prfHTML=(p,link)=>{const o=p.L.from,i=o.p-1,s=p.s[i],w=[o.who,yr(o.y)].filter(Boolean).join(', ');if(!w)return'';const how=HOWREAD[p.L.read[i]]||'',t=`<b>${esc(w)}</b>${o.what?`<span>${esc(o.what)}</span>`:''}`;return link&&s?`<a class="prf" href="${esc(s[1])}" target="_blank" rel="noopener noreferrer">${t}<small>${how?how+'. ':''}<u>See it for yourself</u></small></a>`:`<p class="prf">${t}</p>`};
 /* ---- on Home ---- */
 function lessonEl(p){const a=el('post les s-'+p.sub+' m-'+p.mood+' v-'+p.L.voice,null,'article'),o=sceneOf(p);a.dataset.id=p.id;a._f=null;COL(a,o);a._p=p;a._o=o;
- a.innerHTML=`<h2 class="top b"><small>${esc(kindName(p))} </small><span>${esc(p.top)}</span></h2><div class="stage"><div class="box"></div></div><div class="words"><i class="mk"></i><div class="turn">${p.turn.map(x=>`<p>${terms(x)}</p>`).join('')}</div>${prfHTML(p)}<div class="acts"><button data-read>${ic('next')}<span>${ST.read[p.id]?'Read it again':placeN(p)?'Go on reading':'Read on'}</span></button></div></div>`;
+ const was=LIST[LIST.indexOf(p)-1];a.innerHTML=`<h2 class="top b">${was&&was.L&&was.d==p.d?`<em class="lk">${esc(askEnd(was.L.ask))}</em>`:''}<small>${esc(kindName(p))} </small><span>${esc(p.top)}</span></h2><div class="stage"><div class="box"></div></div><div class="words"><i class="mk"></i><div class="turn">${p.turn.map(x=>`<p>${terms(x)}</p>`).join('')}</div>${prfHTML(p)}<div class="acts"><button data-read>${ic('next')}<span>${ST.read[p.id]?'Read it again':placeN(p)?'Go on reading':'Read on'}</span></button></div></div>`;
  $('.box',a)._p=p;watch(a);return a}
 /* ---- the pieces of a lesson ---- */
 const GODLY=/krishna|k[rṛ][sṣ]n|shiva|śiva|\brama\b|rāma|vishnu|brahma|devi|durga|parvati|lakshmi|saraswati|hanuman|ganesh|indra|\byama\b|agni|varuna|surya|buddha|mahavira|yajnavalkya/i;
@@ -59,7 +76,7 @@ const figHTML=f=>{try{const r=THR.rng('f'+(f.cap||'')),T=(x,y,t,c='',a='')=>`<te
 /* ---- the lesson itself ---- */
 function lessonBody(p){const L=p.L,B=L.body,n=ST.notes[p.id]&&ST.notes[p.id]._note,you=(B.find(b=>b.say&&/^you$/i.test(b.say))||B.find(b=>b.say)||{}).say,t=p.turn.length;
  return`<div class="stage"><div class="box"></div></div><div class="txt"><h2 class="top b"><small>${esc(kindName(p))} </small><span>${esc(p.top)}</span></h2>${prfHTML(p,1)}<div class="lb">${p.turn.map((x,i)=>`<div data-n="${i}"><p>${terms(x)}</p></div>`).join('')}${B.map((b,i)=>`<div data-n="${t+i}"${typeof b=='string'?'':' class="pc"'}>${pieceHTML(b,i,B,you)}</div>`).join('')}${B.length?'':'<p class="by">The rest opens when you’re online.</p>'}</div>
- ${p.line?`<p class="line${lineCls(p.line)}">${esc(p.line)}</p>`:''}${n?`<button class="mynote" data-note>${esc(n)}</button>`:''}${actsHTML(p)}<div class="lend"><p class="lq">${esc(L.ask)}</p><div class="lgo"></div></div>
+ ${p.line?`<p class="line${lineCls(p.line)}">${esc(p.line)}</p>`:''}${n?`<button class="mynote" data-note>${esc(n)}</button>`:''}${actsHTML(p)}<div class="lend"><p class="lq">${esc(L.ask)}</p><div class="lgo"></div><div class="whole"></div></div>
  <div class="src"><h3>Where it comes from</h3>${p.s.map((s,i)=>`<a href="${esc(s[1])}" target="_blank" rel="noopener noreferrer">${esc(s[0])}</a>${HOWREAD[L.read[i]]?`<small>${HOWREAD[L.read[i]]}</small>`:''}`).join('')}${credit(p.ph)}</div>${askHTML(p)}</div>`}
 /* the one after this: the next lesson of its day, and after the last one the first of the next day's thread */
 async function lessonNext(p){const L=lessonsOf(p.d),i=L.findIndex(q=>q.id==p.id);if(i>=0&&L[i+1])return L[i+1];if(!/^\d{4}/.test(p.d))return null;if(i<0){const F=await loadDay(p.d);if(!F)return null;learnPosts(F.posts);const M=F.posts.filter(q=>q.L),j=M.findIndex(q=>q.id==p.id);if(M[j+1])return M[j+1]}
@@ -67,17 +84,19 @@ async function lessonNext(p){const L=lessonsOf(p.d),i=L.findIndex(q=>q.id==p.id)
 function lessonIn(e,a,p,o){const s=e._s,bk=$('.bk',e),rl=el('rail','<i></i>');rl.setAttribute('aria-hidden','true');e.classList.add('lesl','v-'+p.L.voice);e.append(rl);const bar=rl.firstChild,N=$$('[data-n]',a),end=$('.lend',a),nm=(DAY&&LIST.some(q=>q.id==p.id)&&DAY.path||obj(DAYF[p.d]).path||{}).name||'';let py=0,q=0,was=0,tr=0,fin=!!ST.read[p.id];
  const at=placeN(p);if(at&&!o.top){const go=()=>{const z=N[Math.min(at,N.length-1)];if(z)s.scrollTop=z.getBoundingClientRect().top+s.scrollTop-innerHeight*.2};go();requestAnimationFrame(go);if(document.fonts)document.fonts.ready.then(()=>{if(Math.abs(s.scrollTop-py)<30)go()})}
  else if(!fin)placeSet(p.d,{k:p.key,n:0,nm});
- const look=()=>{q=0;const H=end.getBoundingClientRect().top,y=s.scrollTop;bar.style.transform=`scaleY(${clamp1(y/Math.max(1,y+H-innerHeight*.6)).toFixed(4)})`;
+ const look=()=>{q=0;const H=end.getBoundingClientRect().top,y=s.scrollTop;if(H<innerHeight*1.5)whole();bar.style.transform=`scaleY(${clamp1(y/Math.max(1,y+H-innerHeight*.6)).toFixed(4)})`;
   if(!fin){if(B&&H<innerHeight*.86){fin=true;markRead(p);const L=lessonsOf(p.d),last=p.L.i==L.length-1;placeSet(p.d,{k:p.key,n:0,nm,f:L.length&&L.every(x=>x.id==p.id||ST.read[x.id])?1:0});if(last)ST.place.ask={d:/^\d{4}/.test(p.d)?p.d:today(),t:p.L.ask}}
    else{const t=performance.now();clearTimeout(tr);if(t-was<500)tr=setTimeout(()=>e.isConnected&&look(),520);else{was=t;const i=N.findIndex(z=>z.getBoundingClientRect().bottom>innerHeight*.3);if(i>=0&&i!=placeAt(p.d).n)placeSet(p.d,{k:p.key,n:i,nm})}}}},B=p.L.body.length;
  s.addEventListener('scroll',()=>{const y=s.scrollTop;if(y<120||y<py-3)bk.classList.remove('off');else if(y>py+3)bk.classList.add('off');py=y;if(!q)q=requestAnimationFrame(look)},{passive:true});setTimeout(()=>e.isConnected&&look(),900);
+ const all=lessonsOf(p.d),wh=$('.whole',a);const whole=()=>{if(all.length>1&&!wh.firstChild)wh.innerHTML=`<h3>${nm?esc(nm):'The whole thread'}</h3>`+weaveHTML(all,p);WEAVE.own($('.wvl',wh))};
  lessonNext(p).then(n=>{const g=$('.lgo',a);if(n){g.innerHTML=`<button class="tgo1" data-gonext><b>Go on</b>${CURL}</button>`;g._n=n}else g.innerHTML='<p class="by">That one waits for the next thread.</p>'}).catch(()=>{})}
 /* closed: Home stands where the reader got to */
 function lessonShut(e,p){if(plT)placeSave();if(e._on)return;/* the way back is smooth first; then the top of Home is written again */setTimeout(headFresh,scrollY<innerHeight*.5?60:460);const a=$$('article.post',home).find(x=>x._p&&x._p.id==p.id);if(!a)return;const t=$('[data-read] span',a);if(t)t.textContent=ST.read[p.id]?'Read it again':placeN(p)?'Go on reading':'Read on';if(e._from!==a){const r=a.getBoundingClientRect();if(r.bottom<innerHeight*.3||r.top>innerHeight*.7)scrollTo(0,goTop(a))}}
 /* the next lesson comes in over this one and takes its place, so one step back is always Home */
 function lessonGo(n){const old=LAY[LAY.length-1],e=storyOpen(n,{next:1,quiet:1});if(!e)return;old.e._on=1;setTimeout(()=>{const i=LAY.indexOf(old);if(i<0||i==LAY.length-1)return;LAY.splice(i,1);drop(old,true);if(e.isConnected)keysTo(e)},RM.matches?0:760)}
-document.addEventListener('click',async e=>{const T=e.target,b=T.closest&&T.closest('[data-read],[data-goon],[data-gonext],[data-pk]');if(!b){const f=T.closest&&T.closest('.pc:has(>.pk:not(.on))+.pc>.lfg');if(f)$('.pk',f.parentElement.previousElementSibling).classList.add('on');return}e.stopPropagation();
+document.addEventListener('click',async e=>{const T=e.target,b=T.closest&&T.closest('[data-read],[data-goon],[data-gonext],[data-pk],[data-lesson]');if(!b){const f=T.closest&&T.closest('.pc:has(>.pk:not(.on))+.pc>.lfg');if(f)$('.pk',f.parentElement.previousElementSibling).classList.add('on');return}e.stopPropagation();
  /* the drawing that holds the answer comes clear with the choice, or when it is tapped itself */if(b.dataset.pk!=null){const k=b.closest('.pk'),x=$('.pa',k);$$('button',k).forEach(z=>z.setAttribute('aria-pressed',z===b));k.classList.add('on');x.textContent=b.dataset.pk;buzz(5);if(!RM.matches)x.animate([{opacity:0},{opacity:1}],{duration:260});return}
+ if(b.dataset.lesson){if(b.hasAttribute('aria-current')){const s=b.closest('.scr');if(s)s.scrollTo({top:0,behavior:RM.matches?'auto':'smooth'});return}const n=KNOW.get(b.dataset.lesson);if(n){if(b.closest('.story'))lessonGo(n);else storyOpen(n)}return}
  if(b.dataset.gonext!=null){const n=b.parentElement._n;if(n)lessonGo(n);return}
  if(b.dataset.read!=null){const a=b.closest('article.post');if(a)storyOpen(a._p,{from:a});return}
  const d=b.dataset.goon;let L=LIST.filter(p=>p.L);if(d){const F=await loadDay(d);if(!F)return;learnPosts(F.posts);L=F.posts.filter(p=>p.L)}const on=placeOf(L);if(on)storyOpen(on.p)},true);

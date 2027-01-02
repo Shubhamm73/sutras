@@ -14,9 +14,11 @@ What he said that it answers: "The app is not complete. I don't trust the conten
 - [x] After the thread, four or five short posts: news, ai, sport, power, and one poem. Shlokas, people, books, sayings and how the world works are lessons now.
 - [x] The briefing stays: every story told, about 13 minutes where it was 17 to 25.
 - [x] Explore lists every subject by name. Everything kept, read and noted stays; older days open as they were.
-- [x] The rules rewritten (6.0, 7,600 words with the examples), a checker for lessons with its own test, a practice day by a writer that saw only this repository. Its thread is the spare in lib/threads.json.
+- [x] The rules rewritten (6.0, 7,700 words with the examples), a checker for lessons with its own test, a practice day by a writer that saw only this repository. Its thread is the spare in lib/threads.json.
+- [x] The whole thread in one look (his ask, 2 Jan, 8:34 AM: "where is the full linkage of all the stories loke you shown in the first mock 'When to let go'?"): woven at the top of Home, the question between two lessons, and the map again under every lesson.
+- [x] Gemini's rehearsal, 2 January ("How trust holds"): it would have gone live whole, 39 of 39 proofs word for word. Read against its pages: made-up speakers beside real history, a few claims no page has, a misprinted verse, figures in three headlines. Each is now a fault the writer is told of before publishing (writer_faults in scripts/lessons.py), and a last reading with the pages open is a step of its own.
 - [ ] His yes on the preview. Then live, before Sunday 3 January, 6 AM.
-- [ ] Gemini's rehearsal, and its first day by these rules.
+- [ ] Gemini's first day by these rules.
 - [ ] His own hand on it: S23, tablet, MacBook.
 
 ## 31 Dec 2026: the next level, in five stages (his ask, 11:49 AM IST: "there is no limit to get as much information as they want and as immersive experience as any possible application can provide"; 12:23 PM: "build everything from 'The plan'")
